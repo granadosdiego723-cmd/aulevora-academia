@@ -563,6 +563,12 @@ test('Phase 2: Firebase Starter Tier stores only owner-scoped, editable practice
   assert.doesNotMatch(progressRules, /!\('quizScores' in incoming\(\)\)/);
   assert.match(progressRules, /'quizScores',\s*'lastArea'/);
   assert.match(progressRules, /isValidStudentCourseProgress\(incoming\(\)\)/);
+  assert.match(progressRules, /!\('progressPercent' in incoming\(\)\)/);
+  assert.match(progressRules, /!\('quizAttemptCount' in incoming\(\)\)/);
+  assert.match(progressRules, /!\('serverScoreVersion' in incoming\(\)\)/);
+  assert.match(rules, /'progressPercent',\s*'quizAttemptCount',\s*'serverScoreVersion'/);
+  const progressUpdateRules = progressRules.slice(progressRules.indexOf('allow update:'), progressRules.indexOf('allow delete:'));
+  assert.doesNotMatch(progressUpdateRules, /'progressPercent'|'quizAttemptCount'|'serverScoreVersion'/);
   assert.match(attemptRules, /allow create: if false;/);
   assert.match(attemptRules, /allow update, delete: if false;/);
   assert.match(rules, /quizScores: map \(optional, student-editable practice scores/);
