@@ -47,8 +47,8 @@ export interface StudentCourseProgressRecord {
 
 /**
  * Self-study fields that a student may update directly.
- * NOTE: quizScores is intentionally NOT accepted from arbitrary client input;
- * formative quiz scores are evaluated strictly on the backend via POST /api/collection/:code/submit-quiz.
+ * quizScores are personal practice/self-assessment results. They are owner-scoped but editable by the student,
+ * so they must never be used as official grades, certification evidence, or instructor assessment records.
  */
 export interface SaveStudyProgressInput {
   completedUnits: string[];
@@ -81,7 +81,7 @@ export interface ServerQuizSubmissionResponse {
   scorePercent: number;
   passingScore: number;
   passed: boolean;
-  attemptNumber: number;
+  attemptNumber: number | null;
   gradedAt: string;
   persistedToFirestore: boolean;
   storageNotice: string | null;
@@ -213,15 +213,12 @@ function normalizeRecord(
     0,
     Math.min(20, Math.floor(Number(raw.lastSubtopicIndex) || 0))
   );
-  const progressPercent =
-    typeof raw.progressPercent === 'number' && Number.isFinite(raw.progressPercent)
-      ? Math.max(0, Math.min(100, Math.round(raw.progressPercent)))
-      : calculateStudentProgressPercent(
-          completedModules,
-          quizScores,
-          projectNotes,
-          projectSubmissionUrl
-        );
+  const progressPercent = calculateStudentProgressPercent(
+    completedModules,
+    quizScores,
+    projectNotes,
+    projectSubmissionUrl
+  );
 
   return {
     userId,
@@ -300,14 +297,14 @@ export async function listAllStudentCourseProgress(
 }
 
 /**
- * Persists strictly validated self-study progress fields (completedUnits, completedModules,
- * lastArea, projectNotes, projectSubmissionUrl) while preserving server-graded quizScores.
+ * Persists owner-scoped self-study data and student-editable practice quiz scores.
+ * Practice scores are not authoritative and must never affect official grades/certificates.
  */
 export async function saveStudentCourseProgress(
   user: User,
   courseCode: CollectionCourseCode,
   input: SaveStudyProgressInput,
-  currentServerQuizScores: Record<string, number> = {}
+  currentPracticeQuizScores: Record<string, number> = {}
 ): Promise<SaveProgressResult> {
   if (!user?.uid || !isValidCollectionCourseCode(courseCode)) {
     throw new Error('Identificador de usuario o curso no válido.');
@@ -323,7 +320,7 @@ export async function saveStudentCourseProgress(
     .filter((m) => VALID_MODULE_KEYS.has(m))
     .slice(0, 6);
 
-  const preservedQuizScores = sanitizeQuizScoresMap(currentServerQuizScores);
+  const preservedQuizScores = sanitizeQuizScoresMap(currentPracticeQuizScores);
   const projectNotes = input.projectNotes.trim().slice(0, 4000);
   const projectSubmissionUrl = input.projectSubmissionUrl.trim().slice(0, 500);
 
@@ -368,6 +365,7 @@ export async function saveStudentCourseProgress(
     const existing = await getDoc(ref);
 
     if (!existing.exists()) {
+      // Practice scores are stored as student-owned, editable self-assessment data.
       await setDoc(ref, {
         userId: user.uid,
         courseCode,
@@ -379,15 +377,12 @@ export async function saveStudentCourseProgress(
         lastSubtopicIndex,
         projectNotes,
         projectSubmissionUrl,
-        progressPercent,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
     } else {
-      // Always preserve authoritative quizScores already stored in Firestore
-      const storedScores = sanitizeQuizScoresMap(
-        (existing.data() as Record<string, unknown>).quizScores
-      );
+      // These are explicitly self-reported practice scores, never official grades.
+      const storedScores = preservedQuizScores;
       const safeProgressPercent = calculateStudentProgressPercent(
         completedModules,
         storedScores,
@@ -397,11 +392,11 @@ export async function saveStudentCourseProgress(
       await updateDoc(ref, {
         completedUnits,
         completedModules,
+        quizScores: storedScores,
         lastArea,
         lastSubtopicIndex,
         projectNotes,
         projectSubmissionUrl,
-        progressPercent: safeProgressPercent,
         updatedAt: serverTimestamp(),
       });
       localRecord.quizScores = storedScores;

@@ -723,12 +723,13 @@ service cloud.firestore {
     //   - catalogCourseId: string (required, immutable, 1..64 chars)
     //   - completedUnits: list (required, max 80 strings)
     //   - completedModules: list (required, max 6 strings)
-    //   - quizScores: map (required, max 10 entries)
+    //   - quizScores: map (optional, student-editable practice scores; never official grades)
     //   - lastArea: string (required, 1..40 chars)
     //   - lastSubtopicIndex: int (required, 0..20)
     //   - projectNotes: string (required, 0..4000 chars)
     //   - projectSubmissionUrl: string (optional, 0..500 chars, empty or https://)
-    //   - progressPercent: int (required, 0..100)
+    //   - Legacy progressPercent / quizAttemptCount / serverScoreVersion may remain unchanged on old records;
+    //     clients cannot add them on create or modify them on update.
     //   - createdAt: timestamp (required, immutable)
     //   - updatedAt: timestamp (required, == request.time)
     function isValidCollectionCode(val) {
@@ -824,6 +825,8 @@ service cloud.firestore {
           'projectNotes',
           'projectSubmissionUrl',
           'progressPercent',
+          'quizAttemptCount',
+          'serverScoreVersion',
           'createdAt',
           'updatedAt'
         ])
@@ -833,11 +836,9 @@ service cloud.firestore {
           'catalogCourseId',
           'completedUnits',
           'completedModules',
-          'quizScores',
           'lastArea',
           'lastSubtopicIndex',
           'projectNotes',
-          'progressPercent',
           'createdAt',
           'updatedAt'
         ])
@@ -856,7 +857,7 @@ service cloud.firestore {
           '05_MODULO_5',
           '06_MODULO_6'
         ])
-        && isValidQuizScoresMap(data.quizScores)
+        && (!('quizScores' in data) || isValidQuizScoresMap(data.quizScores))
         && isValidCollectionArea(data.lastArea)
         && data.lastSubtopicIndex is int
         && data.lastSubtopicIndex >= 0
@@ -864,9 +865,18 @@ service cloud.firestore {
         && data.projectNotes is string
         && data.projectNotes.size() <= 4000
         && isSafeOptionalHttpsUrl(data, 'projectSubmissionUrl')
-        && data.progressPercent is int
-        && data.progressPercent >= 0
-        && data.progressPercent <= 100
+        // Legacy metadata may remain on existing documents, but clients cannot create or change it.
+        && (!('progressPercent' in data) || (
+          data.progressPercent is int
+          && data.progressPercent >= 0
+          && data.progressPercent <= 100
+        ))
+        && (!('quizAttemptCount' in data) || (
+          data.quizAttemptCount is int
+          && data.quizAttemptCount >= 0
+          && data.quizAttemptCount <= 100
+        ))
+        && (!('serverScoreVersion' in data) || data.serverScoreVersion == 1)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -1034,6 +1044,11 @@ service cloud.firestore {
           && isValidCollectionCode(courseCode)
           && exists(/databases/$(database)/documents/users/$(userId))
           && isValidStudentCourseProgress(incoming())
+          // Practice scores are student-owned and editable; never use them as official grades.
+          // Server metadata is not accepted in a newly created client document.
+          && !('progressPercent' in incoming())
+          && !('quizAttemptCount' in incoming())
+          && !('serverScoreVersion' in incoming())
           && incoming().userId == request.auth.uid
           && incoming().courseCode == courseCode
           && incoming().createdAt == request.time
@@ -1056,7 +1071,6 @@ service cloud.firestore {
             'lastSubtopicIndex',
             'projectNotes',
             'projectSubmissionUrl',
-            'progressPercent',
             'updatedAt'
           ]);
         allow delete: if isSuperAdmin();
@@ -1071,14 +1085,8 @@ service cloud.firestore {
         allow list: if isSignedIn()
           && isValidId(userId)
           && (userId == request.auth.uid || isSuperAdmin());
-        allow create: if isVerifiedUser()
-          && isValidId(userId)
-          && isValidId(attemptId)
-          && userId == request.auth.uid
-          && exists(/databases/$(database)/documents/users/$(userId))
-          && isValidStudentQuizAttempt(incoming())
-          && incoming().userId == request.auth.uid
-          && incoming().createdAt == request.time;
+        // Quiz attempt history remains disabled until a trusted write path is configured.
+        allow create: if false;
         allow update, delete: if false;
       }
     }

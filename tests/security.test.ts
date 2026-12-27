@@ -84,13 +84,6 @@ function createTestCollectionServer() {
   const app = express();
   app.use(express.json());
 
-  const persistedAttempts: Array<{
-    uid: string;
-    courseCode: string;
-    quizId: string;
-    scorePercent: number;
-  }> = [];
-
   const mockRequireAuth = (req: Request, res: Response, next: NextFunction) => {
     const authHeader = req.headers.authorization || '';
     const token = authHeader.replace(/^Bearer\s+/i, '').trim();
@@ -126,22 +119,13 @@ function createTestCollectionServer() {
         catalogCourseId === COLLECTION_TO_CATALOG_ID['NX-AI-101']
       );
     },
-    persistQuizAttempt: async (params) => {
-      persistedAttempts.push({
-        uid: params.uid,
-        courseCode: params.courseCode,
-        quizId: params.quizId,
-        scorePercent: params.scorePercent,
-      });
-      return { persisted: true, attemptNumber: persistedAttempts.length };
-    },
   });
 
   app.all('/api/*', (_req, res) => {
     res.status(404).json({ error: 'Endpoint de API no encontrado.', code: 'NOT_FOUND' });
   });
 
-  return { app, persistedAttempts };
+  return { app };
 }
 
 test('Phase 1 & 3: All 5 courses have 100% extractable server quiz keys (30 module quizzes + 5 final exams = 250 questions)', () => {
@@ -299,7 +283,7 @@ test('Phase 1 & 8: RBAC Matrix on protected faculty doc endpoint (Unauth, Studen
 });
 
 test('Phase 3 & 8: POST /api/collection/:code/submit-quiz enforces auth, validates answers, ignores forged scores, and never leaks correct letters', async () => {
-  const { app, persistedAttempts } = createTestCollectionServer();
+  const { app } = createTestCollectionServer();
   const server = http.createServer(app);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const addr = server.address();
@@ -374,9 +358,10 @@ test('Phase 3 & 8: POST /api/collection/:code/submit-quiz enforces auth, validat
     assert.equal(forgedBody.evaluationType, 'formative_self_assessment');
     // Must never return correct answer letters
     assert.equal(JSON.stringify(forgedBody).includes('correctAnswer'), false);
-    // Persisted strictly under Student A's verified UID, ignoring body.userId
-    assert.equal(persistedAttempts[0].uid, TEST_USERS.student_a.uid);
-    assert.equal(persistedAttempts[0].scorePercent, 0);
+    // Starter Tier has no privileged server write; the UI stores this as editable practice data.
+    assert.equal(forgedBody.persistedToFirestore, false);
+    assert.equal(forgedBody.attemptNumber, null);
+    assert.match(String(forgedBody.storageNotice), /autoevaluación editable/i);
 
     // 4. Student B submits all correct answers for EXAMEN_FINAL (20 Qs)
     const finalKey = extractQuizAnswerKey('NX-AI-101', 'EXAMEN_FINAL');
@@ -393,7 +378,8 @@ test('Phase 3 & 8: POST /api/collection/:code/submit-quiz enforces auth, validat
     assert.equal(finalBody.scorePercent, 100);
     assert.equal(finalBody.correctCount, 20);
     assert.equal(finalBody.passed, true);
-    assert.equal(persistedAttempts[1].uid, TEST_USERS.student_b.uid);
+    assert.equal(finalBody.persistedToFirestore, false);
+    assert.equal(finalBody.attemptNumber, null);
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
@@ -441,10 +427,9 @@ test('Phase 2, 4 & 5: Firestore Rules, Storage Rules, and Firebase Client Privac
 });
 
 test('Phase 6 & 7: Production Server Security Headers, Structured JSON Errors, HTTP 404, and Separated Rate Limiting', async () => {
-  const srv = spawn('npx.cmd', ['tsx', 'server.ts'], {
+  const srv = spawn(process.execPath, ['--import', 'tsx', 'server.ts'], {
     env: { ...process.env, NODE_ENV: 'production', PORT: '3458' },
     stdio: 'ignore',
-    shell: true,
   });
 
   const base = 'http://127.0.0.1:3458';
@@ -563,4 +548,44 @@ test('Phase 1 unit check: sanitizePublicCourseMarkdown strips inline answers & t
   assert.equal(cleaned.includes('Clave de respuestas'), false);
   assert.equal(cleaned.includes('Respuesta correcta'), false);
   assert.equal(cleaned.includes('Enunciado...'), true);
+});
+
+
+test('Phase 2: Firebase Starter Tier stores only owner-scoped, editable practice scores (never official grades)', () => {
+  const rules = fs.readFileSync(path.resolve(process.cwd(), 'firestore.rules'), 'utf8');
+  const progressStart = rules.indexOf('match /courseProgress/{courseCode}');
+  const attemptsStart = rules.indexOf('match /quizAttempts/{attemptId}', progressStart);
+  const nextSection = rules.indexOf('// 2. Course-Scoped Subcollections', attemptsStart);
+  assert.ok(progressStart >= 0 && attemptsStart > progressStart && nextSection > attemptsStart);
+
+  const progressRules = rules.slice(progressStart, attemptsStart);
+  const attemptRules = rules.slice(attemptsStart, nextSection);
+  assert.doesNotMatch(progressRules, /!\('quizScores' in incoming\(\)\)/);
+  assert.match(progressRules, /'quizScores',\s*'lastArea'/);
+  assert.match(progressRules, /isValidStudentCourseProgress\(incoming\(\)\)/);
+  assert.match(progressRules, /!\('progressPercent' in incoming\(\)\)/);
+  assert.match(progressRules, /!\('quizAttemptCount' in incoming\(\)\)/);
+  assert.match(progressRules, /!\('serverScoreVersion' in incoming\(\)\)/);
+  assert.match(rules, /'progressPercent',\s*'quizAttemptCount',\s*'serverScoreVersion'/);
+  const progressUpdateRules = progressRules.slice(progressRules.indexOf('allow update:'), progressRules.indexOf('allow delete:'));
+  assert.doesNotMatch(progressUpdateRules, /'progressPercent'|'quizAttemptCount'|'serverScoreVersion'/);
+  assert.match(attemptRules, /allow create: if false;/);
+  assert.match(attemptRules, /allow update, delete: if false;/);
+  assert.match(rules, /quizScores: map \(optional, student-editable practice scores/);
+
+  const progressService = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/services/studentProgressService.ts'),
+    'utf8'
+  );
+  const createWriteStart = progressService.indexOf('await setDoc(ref, {');
+  const createWriteEnd = progressService.indexOf('\n      });', createWriteStart);
+  const updateWriteStart = progressService.indexOf('await updateDoc(ref, {', createWriteEnd);
+  const updateWriteEnd = progressService.indexOf('\n      });', updateWriteStart);
+  assert.ok(createWriteStart >= 0 && createWriteEnd > createWriteStart);
+  assert.ok(updateWriteStart > createWriteEnd && updateWriteEnd > updateWriteStart);
+  const clientCreatePayload = progressService.slice(createWriteStart, createWriteEnd);
+  const clientUpdatePayload = progressService.slice(updateWriteStart, updateWriteEnd);
+  assert.match(clientCreatePayload, /quizScores/);
+  assert.match(clientUpdatePayload, /quizScores/);
+  assert.doesNotMatch(clientCreatePayload + clientUpdatePayload, /quizAttemptCount|serverScoreVersion|progressPercent/);
 });

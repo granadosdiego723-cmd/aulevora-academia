@@ -188,6 +188,7 @@ export type FirestoreRestValue =
 
 export interface FirestoreRestDocument {
   name?: string;
+  updateTime?: string;
   fields?: Record<string, FirestoreRestValue>;
 }
 
@@ -280,6 +281,7 @@ export interface FirestoreCommitWrite {
   }>;
   currentDocument?: {
     exists?: boolean;
+    updateTime?: string;
   };
 }
 
