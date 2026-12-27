@@ -29,3 +29,5 @@ jobs:
         run: npm run build
       - name: Security regression tests
         run: npm test
+      - name: Render Docker image build
+        run: docker build --tag nexus-academy:ci .
