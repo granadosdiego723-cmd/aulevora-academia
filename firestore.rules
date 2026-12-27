@@ -728,6 +728,8 @@ service cloud.firestore {
     //   - lastSubtopicIndex: int (required, 0..20)
     //   - projectNotes: string (required, 0..4000 chars)
     //   - projectSubmissionUrl: string (optional, 0..500 chars, empty or https://)
+    //   - Legacy progressPercent / quizAttemptCount / serverScoreVersion may remain unchanged on old records;
+    //     clients cannot add them on create or modify them on update.
     //   - createdAt: timestamp (required, immutable)
     //   - updatedAt: timestamp (required, == request.time)
     function isValidCollectionCode(val) {
