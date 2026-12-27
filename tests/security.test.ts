@@ -441,10 +441,9 @@ test('Phase 2, 4 & 5: Firestore Rules, Storage Rules, and Firebase Client Privac
 });
 
 test('Phase 6 & 7: Production Server Security Headers, Structured JSON Errors, HTTP 404, and Separated Rate Limiting', async () => {
-  const srv = spawn('npx.cmd', ['tsx', 'server.ts'], {
+  const srv = spawn(process.execPath, ['--import', 'tsx', 'server.ts'], {
     env: { ...process.env, NODE_ENV: 'production', PORT: '3458' },
     stdio: 'ignore',
-    shell: true,
   });
 
   const base = 'http://127.0.0.1:3458';
