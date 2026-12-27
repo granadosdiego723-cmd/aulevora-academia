@@ -188,6 +188,7 @@ export type FirestoreRestValue =
 
 export interface FirestoreRestDocument {
   name?: string;
+  updateTime?: string;
   fields?: Record<string, FirestoreRestValue>;
 }
 
