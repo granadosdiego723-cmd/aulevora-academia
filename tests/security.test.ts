@@ -564,3 +564,30 @@ test('Phase 1 unit check: sanitizePublicCourseMarkdown strips inline answers & t
   assert.equal(cleaned.includes('Respuesta correcta'), false);
   assert.equal(cleaned.includes('Enunciado...'), true);
 });
+
+
+test('Phase 2: server-owned quiz results cannot be written by browser clients', () => {
+  const rules = fs.readFileSync(path.resolve(process.cwd(), 'firestore.rules'), 'utf8');
+  const progressStart = rules.indexOf('match /courseProgress/{courseCode}');
+  const attemptsStart = rules.indexOf('match /quizAttempts/{attemptId}', progressStart);
+  const nextSection = rules.indexOf('// 2. Course-Scoped Subcollections', attemptsStart);
+  assert.ok(progressStart >= 0 && attemptsStart > progressStart && nextSection > attemptsStart);
+
+  const progressRules = rules.slice(progressStart, attemptsStart);
+  const attemptRules = rules.slice(attemptsStart, nextSection);
+  assert.match(progressRules, /!\('quizScores' in incoming\(\)\)/);
+  assert.match(progressRules, /!\('progressPercent' in incoming\(\)\)/);
+  assert.match(progressRules, /!\('quizAttemptCount' in incoming\(\)\)/);
+  assert.match(progressRules, /!\('serverScoreVersion' in incoming\(\)\)/);
+  assert.doesNotMatch(progressRules, /'quizScores',\s*'lastArea'/);
+  assert.doesNotMatch(progressRules, /'progressPercent',\s*'updatedAt'/);
+  assert.match(attemptRules, /allow create: if false;/);
+  assert.match(attemptRules, /allow update, delete: if false;/);
+
+  const progressService = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/services/studentProgressService.ts'),
+    'utf8'
+  );
+  assert.equal(progressService.includes('quizScores: preservedQuizScores'), false);
+  assert.equal(progressService.includes('progressPercent: safeProgressPercent'), false);
+});
