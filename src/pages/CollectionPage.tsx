@@ -240,10 +240,11 @@ export function CollectionPage({
         lastSubtopicIndex: nextValues.lastSubtopicIndex ?? activeSubtopicIdx,
         projectNotes: nextValues.projectNotes ?? base.projectNotes,
         projectSubmissionUrl: nextValues.projectSubmissionUrl ?? base.projectSubmissionUrl,
+        quizScores: nextValues.quizScores ?? base.quizScores,
       };
       const optimisticPercent = calculateStudentProgressPercent(
         merged.completedModules,
-        base.quizScores,
+        merged.quizScores,
         merged.projectNotes,
         merged.projectSubmissionUrl
       );
@@ -258,7 +259,7 @@ export function CollectionPage({
         user,
         selectedCode as CollectionCourseCode,
         merged,
-        base.quizScores
+        merged.quizScores
       );
       setProgressSaving(false);
       if (result.syncedToCloud) {
@@ -314,29 +315,15 @@ export function CollectionPage({
 
   const handleServerQuizGraded = useCallback(
     (graded: ServerQuizSubmissionResponse) => {
-      setProgress((prev) => {
-        if (!prev) return prev;
-        const nextScores = { ...prev.quizScores, [graded.quizId]: graded.scorePercent };
-        return {
-          ...prev,
-          quizScores: nextScores,
-          progressPercent: calculateStudentProgressPercent(
-            prev.completedModules,
-            nextScores,
-            prev.projectNotes,
-            prev.projectSubmissionUrl
-          ),
-          updatedAt: new Date(),
-        };
-      });
-      setProgressNotice({
-        type: graded.persistedToFirestore ? 'ok' : 'warn',
-        text: graded.persistedToFirestore
-          ? `Evaluación calificada por el servidor (${graded.scorePercent}%) y guardada en tu cuenta.`
-          : graded.storageNotice || `Evaluación calificada por el servidor (${graded.scorePercent}%).`,
-      });
+      if (!progress || !user || !selectedCode) return;
+      const nextScores = { ...progress.quizScores, [graded.quizId]: graded.scorePercent };
+      const lastArea = graded.quizId === 'EXAMEN_FINAL' ? 'PROJECT_EVAL' : graded.quizId;
+      void persistProgressUpdate(
+        { quizScores: nextScores, lastArea },
+        `Autoevaluación guardada en tu progreso personal: ${graded.scorePercent}%. No es una calificación oficial.`
+      );
     },
-    []
+    [progress, user, selectedCode, persistProgressUpdate]
   );
 
   const handleSaveProjectSubmission = useCallback(
