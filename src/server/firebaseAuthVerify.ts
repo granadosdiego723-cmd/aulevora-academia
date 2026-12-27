@@ -281,6 +281,7 @@ export interface FirestoreCommitWrite {
   }>;
   currentDocument?: {
     exists?: boolean;
+    updateTime?: string;
   };
 }
 
