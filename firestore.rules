@@ -1064,7 +1064,7 @@ service cloud.firestore {
         allow list: if isSignedIn()
           && isValidId(userId)
           && (userId == request.auth.uid || isSuperAdmin());
-        // The trusted backend service identity alone writes quiz attempt history.
+        // Quiz attempt history remains disabled until a trusted write path is configured.
         allow create: if false;
         allow update, delete: if false;
       }
