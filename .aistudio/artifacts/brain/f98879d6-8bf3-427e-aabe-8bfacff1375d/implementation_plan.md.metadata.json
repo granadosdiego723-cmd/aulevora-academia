@@ -1,0 +1,6 @@
+{
+  "summary":  "Plan de arquitectura e implementación del sistema de control de acceso basado en roles (RBAC) para NEXUS ACADEMY con SUPER_ADMIN (NEXUS CONTROL y NEXUS ADMIN), INSTRUCTOR (NEXUS FACULTY) y STUDENT (NEXUS CAMPUS), autenticación unificada con redirección automática, verificación en backend Express, reglas endurecidas de Cloud Firestore y auditoría inmutable de operaciones administrativas.",
+  "updatedAt":  "2026-12-26T22:10:08.916933636Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

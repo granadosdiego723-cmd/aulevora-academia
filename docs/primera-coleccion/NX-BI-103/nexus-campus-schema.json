@@ -1,0 +1,1192 @@
+{
+  "editorial_status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna de NEXUS ACADEMY sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "course_id": "nx-bi-103",
+  "course_code": "NX-BI-103",
+  "title": "Marketing Digital para Principiantes",
+  "school": "NEXUS BUSINESS & INNOVATION",
+  "level": "NEXUS 01 STARTER",
+  "modality": "Autogestiva y en línea",
+  "description": "Curso introductorio autogestivo en línea de 12 horas (6 módulos, 18 lecciones) que desarrolla bases sólidas de marketing digital: fundamentos del intercambio de valor, transición tradicional-digital, público objetivo, propuesta de valor, identidad digital, estrategia de contenidos, redes sociales, SEO inicial y local, email marketing con consentimiento bajo el marco mexicano (LFPDPPP y LFPC), conceptos básicos de publicidad digital, métricas/KPIs, análisis de resultados con GA4 y UTM, y diseño de un Plan Básico de Marketing Digital realizable sin herramientas de pago obligatorias.",
+  "objectives": {
+    "general": "Diseñar un plan básico e integrado de marketing digital para un emprendimiento, negocio local o proyecto real o simulado, articulando público objetivo, propuesta de valor, identidad digital, contenidos, SEO inicial, email marketing con consentimiento, conceptos fundamentales de pauta digital y un sistema elemental de métricas (KPIs) para evaluar y mejorar resultados sin depender de herramientas de pago obligatorias.",
+    "learning_outcomes": [
+      "Explicar los fundamentos del marketing, sus elementos básicos (4P) y las diferencias y sinergias entre el marketing tradicional y el digital a lo largo del recorrido del cliente (buyer's journey).",
+      "Definir un público objetivo específico mediante un buyer persona documentado y redactar una propuesta de valor clara, verificable y diferenciada.",
+      "Evaluar la coherencia de la identidad y presencia digital de un proyecto en sus puntos de contacto prioritarios, incluyendo la ficha local gratuita.",
+      "Diseñar una estrategia básica de contenidos y un calendario editorial para redes sociales alineados con objetivos medibles y comunicación veraz.",
+      "Aplicar fundamentos de SEO técnico básico, SEO local y email marketing con permiso expreso, integrando Aviso de Privacidad y derechos ARCO acordes con el marco mexicano vigente.",
+      "Distinguir el funcionamiento conceptual del tráfico orgánico frente a la publicidad digital pagada (subasta, objetivos de campaña y transparencia publicitaria).",
+      "Calcular e interpretar indicadores fundamentales (alcance, impresiones, frecuencia, CTR, tasa de apertura, tasa de clics y tasa de conversión) y estructurar el seguimiento básico con parámetros UTM para proponer acciones de mejora continua."
+    ]
+  },
+  "duration_hours": 12,
+  "prerequisites": [
+    "No se requieren conocimientos previos de marketing, publicidad ni programación.",
+    "Manejo básico de navegador web, correo electrónico y procesador de textos u hojas de cálculo.",
+    "Comprensión lectora en español a nivel bachillerato o equivalente.",
+    "Acceso a computadora o tableta con internet y herramientas gratuitas (Google Docs/Sheets o LibreOffice)."
+  ],
+  "modules": [
+    {
+      "module_id": "m1",
+      "module_number": 1,
+      "title": "Fundamentos del Marketing y Transición al Entorno Digital",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "01_MODULO_1.md",
+      "objective": "Comprender qué es el marketing desde una perspectiva de creación de valor, distinguir características y sinergias entre marketing tradicional y digital, y mapear las etapas del recorrido del cliente.",
+      "lesson_ids": [
+        "m1-l1",
+        "m1-l2",
+        "m1-l3"
+      ],
+      "activity_id": "act-m1",
+      "assessment_id": "quiz-m1",
+      "description": "Comprender qué es el marketing desde una perspectiva de creación de valor, distinguir características y sinergias entre marketing tradicional y digital, y mapear las etapas del recorrido del cliente.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Definir el marketing y sus elementos básicos (4P) diferenciándolo de la venta aislada o la publicidad improvisada.",
+        "Comparar medios tradicionales y canales digitales en función de segmentación, interacción, medición y costo operativo.",
+        "Identificar las etapas del recorrido del cliente (*reconocimiento, consideración y decisión*) para elegir acciones de comunicación adecuadas a cada momento."
+      ],
+      "lessons": [
+        "m1-l1",
+        "m1-l2",
+        "m1-l3"
+      ],
+      "activity": "act-m1",
+      "quiz": "quiz-m1",
+      "references": [
+        "American Marketing Association (AMA). (2013). *Definitions of Marketing*. Consultado el 2026-12-26 en https://www.ama.org/the-definition-of-marketing-what-is-marketing/",
+        "Google Analytics Help. (2026). *Dimensions, metrics, and key events in GA4*. Consultado el 2026-12-26 en https://support.google.com/analytics",
+        "Google Search Central. (2026). *Search Engine Optimization (SEO) Starter Guide*. Consultado el 2026-12-26 en https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+        "HubSpot Academy. (2026). *Digital Marketing Course / Curso de Certificación en Marketing Digital*. Consultado el 2026-12-26 en https://academy.hubspot.com/courses/digital-marketing y https://academy.hubspot.com/es/courses/digital-marketing",
+        "Meta Business Help Center. (2026). *About Reach, Impressions and Campaign Objectives*. Consultado el 2026-12-26 en https://www.facebook.com/business/help",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC)*. Consultado el 2026-12-26 en https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "module_id": "m2",
+      "module_number": 2,
+      "title": "Público Objetivo, Propuesta de Valor e Identidad Digital",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "02_MODULO_2.md",
+      "objective": "Definir con precisión el público objetivo mediante un buyer persona, formular una propuesta de valor verificable y estructurar una identidad y presencia digital coherente.",
+      "lesson_ids": [
+        "m2-l1",
+        "m2-l2",
+        "m2-l3"
+      ],
+      "activity_id": "act-m2",
+      "assessment_id": "quiz-m2",
+      "description": "Definir con precisión el público objetivo mediante un buyer persona, formular una propuesta de valor verificable y estructurar una identidad y presencia digital coherente.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Segmentar una audiencia mediante criterios demográficos, geográficos, psicográficos y conductuales para construir un *buyer persona* fundamentado.",
+        "Redactar una declaración de propuesta de valor comprensible, verificable y orientada a beneficios concretos del cliente.",
+        "Auditar y alinear la identidad digital básica de un negocio pequeño en sus canales clave (biografía, elementos visuales, mensaje y ficha local)."
+      ],
+      "lessons": [
+        "m2-l1",
+        "m2-l2",
+        "m2-l3"
+      ],
+      "activity": "act-m2",
+      "quiz": "quiz-m2",
+      "references": [
+        "American Marketing Association (AMA). (2013). *Definitions of Marketing*. Consultado el 2026-12-26 en https://www.ama.org/the-definition-of-marketing-what-is-marketing/",
+        "Google Business Profile Help. (2026). *Manage your Business Profile*. Consultado el 2026-12-26 en https://support.google.com/business",
+        "HubSpot Academy. (2026). *Digital Marketing Course / Curso de Certificación en Marketing Digital*. Consultado el 2026-12-26 en https://academy.hubspot.com/courses/digital-marketing y https://academy.hubspot.com/es/courses/digital-marketing",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC)*. Consultado el 2026-12-26 en https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "module_id": "m3",
+      "module_number": 3,
+      "title": "Estrategia de Contenidos y Gestión de Redes Sociales",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "03_MODULO_3.md",
+      "objective": "Diseñar una estrategia básica de contenidos con pilares temáticos, seleccionar redes sociales adecuadas y gestionar un calendario editorial y una comunidad con criterios éticos.",
+      "lesson_ids": [
+        "m3-l1",
+        "m3-l2",
+        "m3-l3"
+      ],
+      "activity_id": "act-m3",
+      "assessment_id": "quiz-m3",
+      "description": "Diseñar una estrategia básica de contenidos con pilares temáticos, seleccionar redes sociales adecuadas y gestionar un calendario editorial y una comunidad con criterios éticos.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Estructurar pilares de contenido útiles que respondan a necesidades reales en cada etapa del recorrido del cliente.",
+        "Seleccionar canales sociales con criterio estratégico y organizar un calendario editorial realista utilizando herramientas gratuitas.",
+        "Aplicar protocolos básicos de atención, interacción comunitaria y comunicación veraz en entornos sociales."
+      ],
+      "lessons": [
+        "m3-l1",
+        "m3-l2",
+        "m3-l3"
+      ],
+      "activity": "act-m3",
+      "quiz": "quiz-m3",
+      "references": [
+        "Content Marketing Institute (CMI). (s. f.). *What is Content Marketing?* Consultado el 2026-12-26 en https://contentmarketinginstitute.com/what-is-content-marketing/",
+        "Google Business Profile Help. (2026). *Interact with customers and respond to reviews*. Consultado el 2026-12-26 en https://support.google.com/business",
+        "HubSpot Academy. (2026). *Digital Marketing Course / Curso de Certificación en Marketing Digital*. Consultado el 2026-12-26 en https://academy.hubspot.com/courses/digital-marketing y https://academy.hubspot.com/es/courses/digital-marketing",
+        "Meta Business Help Center. (2026). *Meta Business Suite*. Consultado el 2026-12-26 en https://www.facebook.com/business/help",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC)*. Consultado el 2026-12-26 en https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "module_id": "m4",
+      "module_number": 4,
+      "title": "Fundamentos de SEO e Introducción al Email Marketing",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "04_MODULO_4.md",
+      "objective": "Aplicar principios básicos de SEO general y SEO local, y estructurar comunicaciones iniciales de email marketing con consentimiento expreso y cumplimiento del marco mexicano.",
+      "lesson_ids": [
+        "m4-l1",
+        "m4-l2",
+        "m4-l3"
+      ],
+      "activity_id": "act-m4",
+      "assessment_id": "quiz-m4",
+      "description": "Aplicar principios básicos de SEO general y SEO local, y estructurar comunicaciones iniciales de email marketing con consentimiento expreso y cumplimiento del marco mexicano.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Explicar cómo descubren, indexan y muestran páginas los motores de búsqueda, y aplicar buenas prácticas básicas de SEO en página.",
+        "Configurar conceptualmente una estrategia de SEO local y selección inicial de palabras clave orientada a la intención de búsqueda.",
+        "Diseñar un flujo básico de captación y envío de correo electrónico con permiso verificable (doble *opt-in*) y respeto al Aviso de Privacidad y derechos ARCO en México."
+      ],
+      "lessons": [
+        "m4-l1",
+        "m4-l2",
+        "m4-l3"
+      ],
+      "activity": "act-m4",
+      "quiz": "quiz-m4",
+      "references": [
+        "Brevo Help Center. (2026). *Double opt-in forms and consent tracking*. Consultado el 2026-12-26 en https://help.brevo.com/",
+        "Diario Oficial de la Federación (DOF). (2025). *Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)*. México. Consultado el 2026-12-26.",
+        "Google Business Profile Help. (2026). *Manage your Business Profile*. Consultado el 2026-12-26 en https://support.google.com/business",
+        "Google Search Central. (2026). *Search Engine Optimization (SEO) Starter Guide*. Consultado el 2026-12-26 en https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+        "Google Search Console Help. (2026). *About Search Console*. Consultado el 2026-12-26 en https://support.google.com/webmasters",
+        "HubSpot Academy. (2026). *Curso de Certificación en Marketing Digital*. Consultado el 2026-12-26 en https://academy.hubspot.com/es/courses/digital-marketing",
+        "Mailchimp Help Center. (2026). *The Importance of Permission*. Consultado el 2026-12-26 en https://mailchimp.com/help/",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC), Artículo 76 Bis*. Consultado el 2026-12-26 en https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "module_id": "m5",
+      "module_number": 5,
+      "title": "Publicidad Digital: Conceptos Básicos y Ecosistema de Pauta",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "05_MODULO_5.md",
+      "objective": "Comprender los fundamentos conceptuales de la publicidad digital pagada (subasta, buscadores y redes sociales), objetivos de campaña, presupuesto piloto y transparencia publicitaria sin requerir inversión real.",
+      "lesson_ids": [
+        "m5-l1",
+        "m5-l2",
+        "m5-l3"
+      ],
+      "activity_id": "act-m5",
+      "assessment_id": "quiz-m5",
+      "description": "Comprender los fundamentos conceptuales de la publicidad digital pagada (subasta, buscadores y redes sociales), objetivos de campaña, presupuesto piloto y transparencia publicitaria sin requerir inversión real.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Diferenciar tráfico orgánico y tráfico pagado y explicar cómo opera conceptualmente una subasta publicitaria digital.",
+        "Comparar los principios básicos de la publicidad en buscadores (Google Ads) y en redes sociales (Meta Ads) según intención de demanda y objetivos de campaña.",
+        "Diseñar la ficha conceptual de una campaña piloto responsable, coherente con la propuesta de valor y con las normas mexicanas de veracidad publicitaria."
+      ],
+      "lessons": [
+        "m5-l1",
+        "m5-l2",
+        "m5-l3"
+      ],
+      "activity": "act-m5",
+      "quiz": "quiz-m5",
+      "references": [
+        "Diario Oficial de la Federación (DOF). (2025). *Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)*. México. Consultado el 2026-12-26.",
+        "Google Ads Help. (2026). *About CTR, CPC, Ad Rank, and Quality Score*. Consultado el 2026-12-26 en https://support.google.com/google-ads",
+        "HubSpot Academy. (2026). *Digital Marketing Course*. Consultado el 2026-12-26 en https://academy.hubspot.com/courses/digital-marketing",
+        "Meta Business Help Center. (2026). *About Reach, Impressions, Frequency, and Campaign Objectives*. Consultado el 2026-12-26 en https://www.facebook.com/business/help",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC)*. Consultado el 2026-12-26 en https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "module_id": "m6",
+      "module_number": 6,
+      "title": "Métricas, Análisis de Resultados y Diseño de Estrategia Básica",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "06_MODULO_6.md",
+      "objective": "Calcular e interpretar KPIs esenciales, aplicar trazabilidad con GA4 y parámetros UTM e integrar todos los elementos en un Plan Básico de Marketing Digital.",
+      "lesson_ids": [
+        "m6-l1",
+        "m6-l2",
+        "m6-l3"
+      ],
+      "activity_id": "act-m6",
+      "assessment_id": "quiz-m6",
+      "description": "Calcular e interpretar KPIs esenciales, aplicar trazabilidad con GA4 y parámetros UTM e integrar todos los elementos en un Plan Básico de Marketing Digital.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Calcular e interpretar correctamente alcance, impresiones, frecuencia, CTR, tasa de apertura, tasa de clics y tasa de conversión sin depender de cifras promedio genéricas fuera de contexto.",
+        "Configurar conceptualmente el seguimiento de fuentes de tráfico mediante parámetros UTM y distinguir dimensiones, métricas y eventos clave en Google Analytics 4.",
+        "Integrar objetivos SMART, audiencia, propuesta de valor, canales, contenidos, SEO, email y tablero de medición en un Plan Básico de Marketing Digital coherente."
+      ],
+      "lessons": [
+        "m6-l1",
+        "m6-l2",
+        "m6-l3"
+      ],
+      "activity": "act-m6",
+      "quiz": "quiz-m6",
+      "references": [
+        "Google Ads Help. (2026). *About CTR and Impressions*. Consultado el 2026-12-26 en https://support.google.com/google-ads",
+        "Google Analytics Help. (2026). *Dimensions, metrics, key events, and URL builders (UTM)*. Consultado el 2026-12-26 en https://support.google.com/analytics",
+        "Google Business Profile Help. (2026). *Manage your Business Profile*. Consultado el 2026-12-26 en https://support.google.com/business",
+        "Google Developers / GA Dev Tools. (2026). *Campaign URL Builder*. Consultado el 2026-12-26 en https://ga-dev-tools.google/",
+        "Google Search Console Help. (2026). *Performance report metrics*. Consultado el 2026-12-26 en https://support.google.com/webmasters",
+        "HubSpot Academy. (2026). *Digital Marketing Course / Curso de Certificación en Marketing Digital*. Consultado el 2026-12-26 en https://academy.hubspot.com/courses/digital-marketing y https://academy.hubspot.com/es/courses/digital-marketing",
+        "Mailchimp Help Center. (2026). *About Open and Click Rates*. Consultado el 2026-12-26 en https://mailchimp.com/help/",
+        "Meta Business Help Center. (2026). *Reach, Impressions, and Frequency*. Consultado el 2026-12-26 en https://www.facebook.com/business/help"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "m1-l1",
+      "module_id": "m1",
+      "order": 1,
+      "title": "¿Qué es el marketing? Valor, intercambio y la mezcla básica (4P)",
+      "duration_minutes": 30,
+      "objective": "Comprender la definición formal de marketing como proceso de creación y entrega de valor y reconocer las 4P.",
+      "file": "01_MODULO_1.md",
+      "content": "En el lenguaje cotidiano suele reducirse el marketing a \"hacer anuncios\", \"subir publicaciones a redes\" o \"convencer a la gente de comprar cosas que no necesita\". Sin embargo, la disciplina del marketing es mucho más amplia y anterior a la publicidad. Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Cafetería de barrio en Puebla (\"Café del Callejón\"):",
+        "*Producto:* Bebidas de café veracruzano y poblano recién molido, pan dulce horneado cada mañana y espacio tranquilo con Wi-Fi para trabajar.",
+        "*Precio:* Paquetes matutinos claros con café y pieza de pan visibles desde la entrada y en su menú digital.",
+        "*Plaza:* Local cerca de oficinas y universidades, más opción de pedido anticipado para recoger sin fila."
+      ],
+      "key_concepts": [
+        "El marketing consiste en crear, comunicar, entregar e intercambiar valor, no únicamente en anunciar (AMA, 2013).",
+        "El valor siempre se evalúa desde la perspectiva del cliente.",
+        "Las 4P (Producto, Precio, Plaza y Promoción) deben funcionar de manera coherente; la promoción amplifica lo que ya existe."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "American Marketing Association (AMA). (2013). *Definitions of Marketing*. https://www.ama.org/the-definition-of-marketing-what-is-marketing/",
+        "HubSpot Academy. (2026). *Curso de Certificación en Marketing Digital*. https://academy.hubspot.com/es/courses/digital-marketing",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC)*. https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "lesson_id": "m1-l2",
+      "module_id": "m1",
+      "order": 2,
+      "title": "Marketing tradicional y digital: diferencias, sinergias y canales",
+      "duration_minutes": 30,
+      "objective": "Distinguir marketing tradicional y digital, clasificar medios propios, ganados y pagados e identificar sinergias offline-online.",
+      "file": "01_MODULO_1.md",
+      "content": "A menudo se presenta el marketing tradicional y el marketing digital como rivales excluyentes. En la práctica, ambos comparten exactamente el mismo objetivo —crear y comunicar valor para un público definido—, pero operan sobre medios, dinámicas de comunicación y niveles de medición distintos (HubSpot Academy, 2026). Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Panadería artesanal en Guadalajara (\"Horno de Masa Madre Tapatío\"):",
+        "*Acción tradicional:* Muestra degustaciones frente al local los sábados y entrega bolsas de papel kraft con su logotipo y horario.",
+        "*Acción digital:* Publica en historias de Instagram los horarios exactos en que sale el pan caliente y mantiene su ficha gratuita de Google Business Profile con fotos y ubicación precisa.",
+        "*Sinergia:* La bolsa física incluye un código QR para recibir el menú semanal de temporada por WhatsApp o correo electrónico (previo consentimiento)."
+      ],
+      "key_concepts": [
+        "El marketing tradicional y el digital comparten el objetivo de crear valor, pero difieren en interacción, segmentación, agilidad y medición.",
+        "Clasificar los canales en medios propios, ganados y pagados permite equilibrar control, credibilidad y alcance.",
+        "La integración *offline* + *online* multiplica resultados, especialmente en negocios locales mexicanos."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "Google Analytics Help. (2026). *About dimensions, metrics, and key events in Google Analytics 4*. https://support.google.com/analytics",
+        "HubSpot Academy. (2026). *Digital Marketing Course*. https://academy.hubspot.com/courses/digital-marketing",
+        "Meta Business Help Center. (2026). *Reach, impressions, and campaign objectives*. https://www.facebook.com/business/help"
+      ]
+    },
+    {
+      "lesson_id": "m1-l3",
+      "module_id": "m1",
+      "order": 3,
+      "title": "El recorrido del cliente digital (buyer's journey)",
+      "duration_minutes": 25,
+      "objective": "Comprender las etapas de reconocimiento, consideración, decisión y posventa para alinear cada mensaje con el nivel de madurez del cliente.",
+      "file": "01_MODULO_1.md",
+      "content": "Las personas rara vez compran la primera vez que escuchan sobre un negocio desconocido, especialmente cuando el producto requiere confianza o una inversión relevante. El recorrido del cliente (*buyer's journey*) es el proceso activo de investigación y evaluación que realiza una persona desde que identifica una necesidad o problema hasta que elige una solución (HubSpot Academy,  Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Tienda de productos naturales en CDMX (\"Botánica Urbana CDMX\"):",
+        "*Reconocimiento:* Publica un video breve explicando cómo leer las etiquetas de jabones artesanales y qué ingredientes evitar en piel sensible.",
+        "*Consideración:* Comparte una tabla comparativa entre sus tres líneas de jabones (avena, carbón activado y caléndula) indicando para qué tipo de piel sirve cada una.",
+        "*Decisión:* Ofrece un paquete de prueba con precio total claro (incluyendo costo de envío en CDMX) y enlace directo para resolver dudas antes de comprar."
+      ],
+      "key_concepts": [
+        "El *buyer's journey* describe el proceso de Reconocimiento → Consideración → Decisión (y Retención).",
+        "Cada etapa responde a preguntas distintas y exige contenidos y llamados a la acción coherentes.",
+        "Acompañar con información útil en lugar de presionar acelera la confianza."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "HubSpot Academy. (2026). *Digital Marketing Course & Inbound Marketing Framework*. https://academy.hubspot.com/courses/digital-marketing y https://academy.hubspot.com/es/courses/digital-marketing",
+        "Google Search Central. (2026). *Search Engine Optimization (SEO) Starter Guide* (satisfacción de la intención del usuario). https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ]
+    },
+    {
+      "lesson_id": "m2-l1",
+      "module_id": "m2",
+      "order": 4,
+      "title": "Segmentación y construcción del buyer persona",
+      "duration_minutes": 30,
+      "objective": "Aplicar criterios de segmentación y construir un buyer persona sustentado en observaciones reales.",
+      "file": "02_MODULO_2.md",
+      "content": "Segmentar el mercado significa dividir un conjunto amplio y heterogéneo de personas en grupos más pequeños que comparten necesidades, hábitos o características comunes, de modo que puedas atender mejor a uno o varios de esos grupos. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Estudio de clases locales en Monterrey (\"Estudio Movimiento Regio\"):",
+        "*Segmento general:* Personas trabajadoras que viven o laboran a menos de 15 minutos del estudio.",
+        "*Buyer persona (\"Sofía, oficinista en San Pedro / zona centro\"):* 32 años, trabaja en esquema híbrido frente a computadora. *Objetivo:* reducir rigidez de espalda y estrés sin traslados largos. *Punto de dolor:* los gimnasios saturados la intimidan y los horar",
+        "*(Ejemplo didáctico)* Tienda de productos naturales en CDMX (\"Botánica Urbana CDMX\"):"
+      ],
+      "key_concepts": [
+        "Segmentar permite enfocar esfuerzos limitados en quienes más valoran tu solución.",
+        "Un *buyer persona* traduce datos reales (necesidades, puntos de dolor, objeciones y canales) en una guía práctica de comunicación (HubSpot Academy, 2026).",
+        "Investigar mediante entrevistas breves, mensajes frecuentes y reseñas públicas no cuesta dinero y mejora radicalmente la claridad estratégica."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "HubSpot Academy. (2026). *Digital Marketing Course — Buyer Personas & Audience Strategy*. https://academy.hubspot.com/courses/digital-marketing",
+        "American Marketing Association (AMA). (2013). *Definitions of Marketing*. https://www.ama.org/the-definition-of-marketing-what-is-marketing/"
+      ]
+    },
+    {
+      "lesson_id": "m2-l2",
+      "module_id": "m2",
+      "order": 5,
+      "title": "Propuesta de valor clara y diferenciación",
+      "duration_minutes": 30,
+      "objective": "Formular una propuesta de valor verificable, centrada en beneficios y diferenciada para negocios pequeños.",
+      "file": "02_MODULO_2.md",
+      "content": "La propuesta de valor es la promesa clara y verificable del conjunto de beneficios que un cliente recibirá al elegir tu producto o servicio, explicando qué problema resuelve y en qué se diferencia de otras opciones disponibles. No es un eslogan poético ni una frase vacía como \"calidad y buen servicio\"; es una declaración concreta que ayuda al usuario a comprender en pocos segun Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Panadería artesanal en Guadalajara (\"Horno de Masa Madre Tapatío\"):",
+        "*Borrador débil:* \"El mejor pan artesanal con amor y calidad\". (Genérico e incomprobable).",
+        "*Propuesta de valor clara:* \"Pan de masa madre fermentado naturalmente y horneado cada mañana en Guadalajara, con lista clara de ingredientes y reserva en línea para que lo recojas caliente sin hacer fila\".",
+        "*(Ejemplo didáctico)* Taller de cerámica artesanal en Oaxaca (\"Barro y Mano\"):"
+      ],
+      "key_concepts": [
+        "Una propuesta de valor responde claramente: qué ofreces, a quién ayudas y qué te diferencia de forma comprobable.",
+        "Traduce siempre tus características técnicas en beneficios tangibles para el cliente.",
+        "La diferenciación honesta y verificable construye confianza y cumple con principios de transparencia comercial (PROFECO — LFPC, s. f.)."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "HubSpot Academy. (2026). *Curso de Certificación en Marketing Digital*. https://academy.hubspot.com/es/courses/digital-marketing",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC), Artículos 32 y 38*. https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "lesson_id": "m2-l3",
+      "module_id": "m2",
+      "order": 6,
+      "title": "Identidad y presencia digital en puntos de contacto clave",
+      "duration_minutes": 25,
+      "objective": "Alinear identidad verbal, visual, consistencia NAP y puntos de contacto gratuitos como Google Business Profile.",
+      "file": "02_MODULO_2.md",
+      "content": "Tu identidad digital es el conjunto coherente de elementos verbales, visuales y de comportamiento mediante los cuales las personas reconocen y recuerdan a tu marca en internet. Tu presencia digital, por su parte, es el conjunto de espacios donde esa identidad cobra vida y puede ser encontrada por tu audiencia: motores de búsqueda, mapas locales, redes sociales, sitio web o mens Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Cafetería de barrio en Puebla (\"Café del Callejón\"):",
+        "*Antes de ordenar su presencia:* Tenía un nombre distinto en Facebook y en Google Maps, horarios desactualizados del año anterior y fotografías oscuras.",
+        "*Después de aplicar coherencia:* Unificó nombre, logotipo legible y horarios en Google Business Profile e Instagram; fijó tres colores cálidos (café oscuro, crema y terracota) en plantillas gratuitas de Canva; y añadió en su biografía su dirección exacta, hora",
+        "*(Ejemplo didáctico)* Estudio de clases locales en Monterrey (\"Estudio Movimiento Regio\"):"
+      ],
+      "key_concepts": [
+        "La identidad digital integra voz, elementos visuales y consistencia de datos; la presencia digital los despliega en los puntos de contacto clave.",
+        "Es preferible mantener pocos canales bien cuidados y actualizados que muchos abandonados.",
+        "En negocios locales, Google Business Profile (gratuito) y la consistencia de nombre, dirección y teléfono son esenciales (Google Business Profile Help, 2026)."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "Google Business Profile Help. (2026). *Manage your Business Profile on Google Search and Maps*. https://support.google.com/business",
+        "HubSpot Academy. (2026). *Digital Marketing Course*. https://academy.hubspot.com/courses/digital-marketing",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC), Artículo 76 Bis*. https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "lesson_id": "m3-l1",
+      "module_id": "m3",
+      "order": 7,
+      "title": "Fundamentos del marketing de contenidos: pilares y formatos",
+      "duration_minutes": 30,
+      "objective": "Definir pilares temáticos útiles, formatos sostenibles, reutilización de contenidos y llamados a la acción claros.",
+      "file": "03_MODULO_3.md",
+      "content": "Según la definición oficial del Content Marketing Institute (CMI), *\"el marketing de contenidos es un enfoque estratégico de marketing enfocado en crear y distribuir contenido valioso, relevante y consistente para atraer y retener a una audiencia claramente definida y, en última instancia, impulsar acciones rentables del cliente\"* (Content Marketing Institute, s. f.). Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Taller de cerámica artesanal en Oaxaca (\"Barro y Mano\"):",
+        "*Pilar Educativo:* Carrusel \"Cómo cuidar y lavar tus piezas de cerámica artesanal para que duren años\".",
+        "*Pilar Proceso:* Video corto de 30 segundos mostrando el torno y el esmaltado libre de plomo.",
+        "*Pilar Prueba social:* Fotografía compartida (con autorización) de una cafetería local sirviendo bebidas en tazas del taller."
+      ],
+      "key_concepts": [
+        "El marketing de contenidos busca atraer y retener a una audiencia definida mediante información valiosa, relevante y consistente (Content Marketing Institute, s. f.).",
+        "Definir 3 a 4 pilares temáticos equilibra educación, transparencia, prueba social y oferta.",
+        "Reutilizar una misma idea en distintos formatos ahorra tiempo a emprendedores y equipos pequeños."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "Content Marketing Institute (CMI). (s. f.). *What is Content Marketing?* https://contentmarketinginstitute.com/what-is-content-marketing/",
+        "HubSpot Academy. (2026). *Curso de Certificación en Marketing Digital — Estrategia de Contenidos*. https://academy.hubspot.com/es/courses/digital-marketing"
+      ]
+    },
+    {
+      "lesson_id": "m3-l2",
+      "module_id": "m3",
+      "order": 8,
+      "title": "Redes sociales: selección de canales y calendario editorial",
+      "duration_minutes": 30,
+      "objective": "Seleccionar redes sociales prioritarias según el buyer persona y organizar un calendario editorial gratuito.",
+      "file": "03_MODULO_3.md",
+      "content": "Las redes sociales son plataformas digitales interactivas donde las personas consumen contenido, conversan y descubren marcas, productos y recomendaciones. Sin embargo, cada red tiene códigos visuales, hábitos de consumo y fortalezas distintas (HubSpot Academy, 2026). Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Cafetería de barrio en Puebla (\"Café del Callejón\"):",
+        "*Canales elegidos:* Instagram (mostrar bebidas, ambiente y pan del día) + Facebook (conectar con vecinos y eventos de la zona), ambos programados gratuitamente desde Meta Business Suite, complementados con Google Business Profile. Descartó LinkedIn por no ser ",
+        "*Calendario semanal ejemplo:*",
+        "Martes (Educativo / Reconocimiento): Carrusel \"Diferencia entre extracción en prensa francesa y método filtrado\"."
+      ],
+      "key_concepts": [
+        "Elegir 1 o 2 redes sociales prioritarias según tu *buyer persona* y tu capacidad operativa es mejor que dispersarte.",
+        "Un calendario editorial ordena pilares, etapas, formatos y llamados a la acción en una hoja de cálculo gratuita (HubSpot Academy, 2026).",
+        "Herramientas nativas gratuitas como Meta Business Suite facilitan la programación y administración centralizada de Facebook e Instagram."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "HubSpot Academy. (2026). *Curso de Certificación en Marketing Digital — Gestión de Redes Sociales y Calendarios Editoriales*. https://academy.hubspot.com/es/courses/digital-marketing",
+        "Meta Business Help Center. (2026). *Meta Business Suite & Organic Management*. https://www.facebook.com/business/help"
+      ]
+    },
+    {
+      "lesson_id": "m3-l3",
+      "module_id": "m3",
+      "order": 9,
+      "title": "Comunidad, conversación y comunicación ética",
+      "duration_minutes": 25,
+      "objective": "Aplicar buenas prácticas de atención, gestión constructiva de comentarios críticos, veracidad y respeto a derechos de autor.",
+      "file": "03_MODULO_3.md",
+      "content": "Las redes sociales se llaman *sociales* porque no son vallas publicitarias digitales, sino espacios de conversación. Publicar contenido y desaparecer sin responder preguntas o comentarios desperdicia la principal ventaja del entorno digital: la interacción bidireccional (HubSpot Academy, 2026). Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Estudio de clases locales en Monterrey (\"Estudio Movimiento Regio\"):",
+        "Una persona comenta en una publicación: *\"Fui ayer y no había tapetes disponibles, me dio pena preguntar\"*.",
+        "*Respuesta inadecuada:* Ignorar o borrar el comentario.",
+        "*Respuesta constructiva:* *\"Hola, lamentamos mucho esa experiencia y agradecemos que nos lo compartas. Ya reforzamos el inventario de tapetes en recepción para todas las sesiones. Te escribimos por mensaje directo para invitarte sin costo a tu siguiente clase "
+      ],
+      "key_concepts": [
+        "La gestión de redes sociales exige conversación y escucha activa, no solo publicación unilateral.",
+        "Atender quejas con empatía y transparencia puede fortalecer la reputación frente a toda la comunidad.",
+        "El respeto a la veracidad comercial (LFPC), permisos de imagen y derechos de autor protege tanto a tu audiencia como a tu negocio."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "Google Business Profile Help. (2026). *Interact with customers and respond to reviews*. https://support.google.com/business",
+        "HubSpot Academy. (2026). *Digital Marketing Course — Ethical Marketing & Social Media*. https://academy.hubspot.com/courses/digital-marketing",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC), Artículos 32, 38 y 76 Bis*. https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "lesson_id": "m4-l1",
+      "module_id": "m4",
+      "order": 10,
+      "title": "Fundamentos de SEO: rastreo, indexación y contenido útil",
+      "duration_minutes": 30,
+      "objective": "Explicar cómo funciona Google Search y aplicar buenas prácticas básicas de SEO en página y monitoreo en Google Search Console.",
+      "file": "04_MODULO_4.md",
+      "content": "SEO (*Search Engine Optimization*, u Optimización para Motores de Búsqueda) es el proceso de ayudar a los motores de búsqueda a comprender tu contenido y ayudar a los usuarios a encontrar tu sitio web y decidir si desean visitarlo a través de los resultados orgánicos (no pagados) de búsqueda (Google Search Central, 2026). Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Taller de cerámica artesanal en Oaxaca (\"Barro y Mano\"):",
+        "*Título poco claro:* \"Inicio | Barro y Mano\".",
+        "*Título optimizado para usuarios y buscadores:* \"Vajillas de cerámica artesanal hecha a mano en Oaxaca | Barro y Mano\".",
+        "*Texto alt de imagen:* \"Taza de cerámica de barro esmaltada en color terracota hecha a mano en Oaxaca\" (en lugar de IMG_4029.jpg)."
+      ],
+      "key_concepts": [
+        "El SEO ayuda a los buscadores a rastrear, indexar y mostrar tus páginas y a los usuarios a encontrar respuestas útiles (Google Search Central, 2026).",
+        "Prioriza contenido original, títulos descriptivos, URLs limpias, texto alt en imágenes y buena lectura móvil.",
+        "Google Search Console es una herramienta oficial gratuita para monitorear tu desempeño orgánico (Google Search Console Help, 2026)."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "Google Search Central. (2026). *Search Engine Optimization (SEO) Starter Guide*. https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+        "Google Search Console Help. (2026). *Monitor and troubleshoot your site's presence in Google Search*. https://support.google.com/webmasters"
+      ]
+    },
+    {
+      "lesson_id": "m4-l2",
+      "module_id": "m4",
+      "order": 11,
+      "title": "SEO local y visibilidad orgánica gratuita",
+      "duration_minutes": 25,
+      "objective": "Identificar palabras clave por intención de búsqueda local y optimizar una ficha gratuita de Google Business Profile.",
+      "file": "04_MODULO_4.md",
+      "content": "Para la mayoría de los emprendimientos mexicanos con atención presencial o cobertura en una ciudad específica (cafeterías, panaderías, estudios, consultorios, talleres), el SEO local es el punto de partida más práctico y rápido del posicionamiento orgánico. El SEO local busca que tu negocio aparezca de forma relevante cuando una persona busca un producto o servicio acompañado d Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Estudio de clases locales en Monterrey (\"Estudio Movimiento Regio\"):",
+        "Identificó cuatro palabras clave locales realistas: *\"clases de pilates principiantes Monterrey\"*, *\"estudio de pilates horario vespertino Monterrey\"*, *\"clases de movilidad espalda oficina\"* y *\"clase muestra pilates\"*.",
+        "Completó su Google Business Profile con horarios reales, fotos del salón luminoso, listado de clases y un código QR en recepción que invita a los alumnos a dejar su opinión sincera en Google Maps.",
+        "*(Ejemplo didáctico)* Cafetería de barrio en Puebla (\"Café del Callejón\"):"
+      ],
+      "key_concepts": [
+        "El SEO local conecta tu negocio con personas que buscan soluciones activas en tu misma ciudad o colonia.",
+        "Priorizar frases específicas (*long-tail*) alineadas con la intención de búsqueda es más efectivo para principiantes que competir por términos genéricos.",
+        "Google Business Profile es gratuito y central para gestionar información, fotos, catálogo y reseñas en Búsqueda y Maps (Google Business Profile Help, 2026)."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "Google Business Profile Help. (2026). *Add, claim, verify, and edit your Business Profile*. https://support.google.com/business",
+        "Google Search Central. (2026). *Search Engine Optimization (SEO) Starter Guide*. https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ]
+    },
+    {
+      "lesson_id": "m4-l3",
+      "module_id": "m4",
+      "order": 12,
+      "title": "Introducción al email marketing: permiso expreso, estructura y marco legal en México",
+      "duration_minutes": 30,
+      "objective": "Diseñar captación y envíos de correo con consentimiento verificable (doble opt-in), Aviso de Privacidad (LFPDPPP) y baja clara (LFPC).",
+      "file": "04_MODULO_4.md",
+      "content": "El email marketing consiste en enviar comunicaciones relevantes por correo electrónico a personas que han otorgado su permiso explícito para recibirlas, con el fin de educar, fortalecer la relación, compartir novedades o invitar a una acción comercial (HubSpot Academy, 2026; Mailchimp Help Center, 2026). Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Panadería artesanal en Guadalajara (\"Horno de Masa Madre Tapatío\"):",
+        "Coloca un formulario en su página (y un QR en mostrador) con la casilla no premarcada: *\"Sí, deseo recibir cada jueves el menú de panes de temporada y promociones por correo electrónico\"* + enlace al Aviso de Privacidad.",
+        "Al suscribirse, el cliente recibe un correo de doble confirmación y, tras confirmar, un correo de bienvenida agradeciendo su interés, explicando los días de horneado especial y ofreciendo un enlace claro para darse de baja cuando desee.",
+        "*(Ejemplo didáctico)* Tienda de productos naturales en CDMX (\"Botánica Urbana CDMX\"):"
+      ],
+      "key_concepts": [
+        "El email marketing es un medio propio de alto valor solo cuando se basa en consentimiento expreso y verificable (Mailchimp Help Center, 2026; Brevo Help Center, 2026).",
+        "En México es fundamental respaldar la captación con un Aviso de Privacidad, respeto a los derechos ARCO y opción sencilla de baja (DOF — LFPDPPP, 2025; PROFECO — LFPC, s. f.).",
+        "Un correo efectivo cuida remitente, asunto honesto, cuerpo breve, CTA claro y pie de página transparente."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "Brevo Help Center. (2026). *Double opt-in forms and consent tracking*. https://help.brevo.com/",
+        "Diario Oficial de la Federación (DOF). (2025). *Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)*. México.",
+        "HubSpot Academy. (2026). *Curso de Certificación en Marketing Digital — Email Marketing*. https://academy.hubspot.com/es/courses/digital-marketing",
+        "Mailchimp Help Center. (2026). *The Importance of Permission, Open Rates, and Click Rates*. https://mailchimp.com/help/",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC), Artículo 76 Bis*. https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "lesson_id": "m5-l1",
+      "module_id": "m5",
+      "order": 13,
+      "title": "Tráfico orgánico vs. pagado y lógica de subasta publicitaria",
+      "duration_minutes": 30,
+      "objective": "Distinguir alcance orgánico de tráfico pagado y explicar la subasta publicitaria (puja, relevancia, Ad Rank, Quality Score y modelos CPC/CPM/CPA).",
+      "file": "05_MODULO_5.md",
+      "content": "En el entorno digital existen dos grandes vías para atraer atención hacia tu propuesta de valor: - Tráfico orgánico: Visitas e interacciones obtenidas sin pagar directamente por cada aparición o clic (por ejemplo, resultados naturales en Google mediante SEO, visitas a Google Business Profile o alcance natural en redes sociales). Construye activos duraderos, pero requiere tiempo Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Estudio de clases locales en Monterrey (\"Estudio Movimiento Regio\"):",
+        "Durante meses fortaleció su SEO local y su perfil de Instagram de forma orgánica. Al abrir un nuevo horario nocturno, diseña una campaña piloto temporal para captar solicitudes de clase muestra en un radio cercano al estudio. Como su página de destino carga rá"
+      ],
+      "key_concepts": [
+        "Orgánico construye base duradera; pagado acelera el alcance cuando ya existe claridad estratégica.",
+        "Las subastas digitales equilibran puja y relevancia/calidad, no solo tamaño del presupuesto (Google Ads Help, 2026).",
+        "Conocer los modelos CPC, CPM y CPA permite leer cualquier propuesta o plataforma publicitaria con criterio."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "Google Ads Help. (2026). *About Clickthrough rate (CTR), CPC, Ad Rank, and Quality Score*. https://support.google.com/google-ads",
+        "HubSpot Academy. (2026). *Digital Marketing Course — Paid Advertising Basics*. https://academy.hubspot.com/courses/digital-marketing",
+        "Meta Business Help Center. (2026). *How Meta's Ad Auction Works*. https://www.facebook.com/business/help"
+      ]
+    },
+    {
+      "lesson_id": "m5-l2",
+      "module_id": "m5",
+      "order": 14,
+      "title": "Anuncios en buscadores (SEM) y redes sociales: objetivos y formatos",
+      "duration_minutes": 30,
+      "objective": "Comparar Google Ads Search/Display frente a Meta Ads, objetivos oficiales de campaña y relación entre alcance, impresiones, frecuencia y fatiga publicitaria.",
+      "file": "05_MODULO_5.md",
+      "content": "No todas las plataformas publicitarias captan al cliente en el mismo estado mental. La diferencia estratégica fundamental entre anunciarse en buscadores y anunciarse en redes sociales radica en captar demanda existente frente a generar o despertar demanda: Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Cafetería de barrio en Puebla (\"Café del Callejón\"):",
+        "*Escenario A (Lanzamiento de menú de otoño en su colonia):* Elige conceptualmente un anuncio en Meta Ads con objetivo de Reconocimiento o Interacción segmentado a pocos kilómetros alrededor del local, mostrando una foto real del producto de temporada.",
+        "*Escenario B (Persona buscando dónde trabajar con buen café):* Un anuncio en Google Ads (Búsqueda) activado por búsquedas locales precisas dirige al usuario a una página clara con ubicación, Wi-Fi y horario.",
+        "*(Ejemplo didáctico)* Tienda de productos naturales en CDMX (\"Botánica Urbana CDMX\"):"
+      ],
+      "key_concepts": [
+        "Buscadores (SEM) captan intención de búsqueda activa; redes sociales generan descubrimiento visual y segmentado.",
+        "En Meta Ads, el objetivo de campaña guía cómo optimiza la entrega el algoritmo (Meta Business Help Center, 2026).",
+        "Distinguir alcance, impresiones y frecuencia permite detectar oportunamente la fatiga publicitaria."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "Google Ads Help. (2026). *Search Network and Display Network fundamentals*. https://support.google.com/google-ads",
+        "Meta Business Help Center. (2026). *Reach, Impressions, Frequency, and Campaign Objectives*. https://www.facebook.com/business/help"
+      ]
+    },
+    {
+      "lesson_id": "m5-l3",
+      "module_id": "m5",
+      "order": 15,
+      "title": "Presupuesto piloto, segmentación responsable y veracidad publicitaria",
+      "duration_minutes": 25,
+      "objective": "Plantear campañas piloto acotadas con hipótesis, pruebas A/B simples y cumplimiento de veracidad comercial y privacidad en México.",
+      "file": "05_MODULO_5.md",
+      "content": "Uno de los temores más legítimos de quien inicia en marketing digital es \"perder dinero en anuncios sin saber qué pasó\". La mejor protección frente a ese riesgo es tratar cualquier primera campaña no como una apuesta definitiva, sino como un experimento piloto controlado: un presupuesto acotado que estás dispuesto a destinar a validar una hipótesis concreta (por ejemplo, si un  Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Panadería artesanal en Guadalajara (\"Horno de Masa Madre Tapatío\"):",
+        "*Diseño conceptual de campaña piloto (sin ejecutar pago real):*",
+        "*Objetivo:* Interacción (mensajes para reserva de fin de semana).",
+        "*Segmentación:* Radio cercano al local en Guadalajara (donde los clientes realmente pueden recoger pan recién horneado)."
+      ],
+      "key_concepts": [
+        "Toda primera campaña digital debe plantearse como un piloto acotado con hipótesis, tope de presupuesto, fechas definidas y coherencia con la página de destino.",
+        "Segmentar únicamente en tu zona real de cobertura y probar una variable a la vez optimiza el aprendizaje.",
+        "La publicidad digital en México debe ser veraz, comprobable, transparente en precios y respetuosa del Aviso de Privacidad (PROFECO — LFPC, s. f.; DOF — LFPDPPP, 2025)."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "Diario Oficial de la Federación (DOF). (2025). *Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)*. México.",
+        "HubSpot Academy. (2026). *Digital Marketing Course — Paid Advertising & Ethics*. https://academy.hubspot.com/courses/digital-marketing",
+        "Meta Business Help Center. (2026). *Campaign Objectives & Advertising Standards*. https://www.facebook.com/business/help",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). *Ley Federal de Protección al Consumidor (LFPC), Artículos 32, 38 y 76 Bis*. https://www.gob.mx/profeco"
+      ]
+    },
+    {
+      "lesson_id": "m6-l1",
+      "module_id": "m6",
+      "order": 16,
+      "title": "KPIs y métricas esenciales: alcance, impresiones, CTR, apertura y conversión",
+      "duration_minutes": 30,
+      "objective": "Diferenciar métricas de vanidad y KPIs, y calcular e interpretar correctamente las fórmulas esenciales y sus limitaciones técnicas.",
+      "file": "06_MODULO_6.md",
+      "content": "Una métrica es cualquier dato cuantitativo que registra una actividad (por ejemplo, número de publicaciones, clics, impresiones o seguidores). Un KPI (*Key Performance Indicator* o Indicador Clave de Desempeño) es una métrica seleccionada estratégicamente porque mide de forma directa si estás cumpliendo un objetivo concreto del negocio (HubSpot Academy, 2026). Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "*(Ejemplo didáctico con datos ficticios de ejercicio)* Tienda de productos naturales en CDMX (\"Botánica Urbana CDMX\"):",
+        "En una semana de prueba de su resultado orgánico y boletín mensual registra estos datos ficticios para practicar las fórmulas:",
+        "*Búsqueda orgánica (Google Search Console):* 800 impresiones y 40 clics → CTR = (40 ÷ 800) × 100 = 5 %.",
+        "*Boletín enviado con permiso:* 200 correos entregados, 70 aperturas registradas y 16 clics únicos al catálogo → Tasa de apertura = (70 ÷ 200) × 100 = 35 %; Tasa de clics = (16 ÷ 200) × 100 = 8 %."
+      ],
+      "key_concepts": [
+        "Los KPIs son métricas seleccionadas directamente en función de tus objetivos, distintas de las métricas de vanidad.",
+        "Dominar las fórmulas de Frecuencia, CTR, Tasa de apertura, Tasa de clics y Tasa de conversión permite diagnosticar en qué parte del embudo mejorar.",
+        "Compara tus métricas contra tu propia evolución temporal y recuerda las limitaciones técnicas de seguimiento como la privacidad en aperturas de correo."
+      ],
+      "activity": "act-m6",
+      "references": [
+        "Google Ads Help. (2026). *About Clickthrough rate (CTR) and Impressions*. https://support.google.com/google-ads",
+        "Google Analytics Help. (2026). *Key events and conversion rates in GA4*. https://support.google.com/analytics",
+        "Google Search Console Help. (2026). *Performance report metrics*. https://support.google.com/webmasters",
+        "HubSpot Academy. (2026). *Curso de Certificación en Marketing Digital — KPIs y Medición*. https://academy.hubspot.com/es/courses/digital-marketing",
+        "Mailchimp Help Center. (2026). *About Open and Click Rates*. https://mailchimp.com/help/",
+        "Meta Business Help Center. (2026). *Reach, Impressions, and Frequency*. https://www.facebook.com/business/help"
+      ]
+    },
+    {
+      "lesson_id": "m6-l2",
+      "module_id": "m6",
+      "order": 17,
+      "title": "Análisis de resultados, Google Analytics 4 y parámetros UTM",
+      "duration_minutes": 30,
+      "objective": "Distinguir dimensiones, métricas y eventos clave en GA4, construir parámetros UTM consistentes y aplicar un ciclo de mejora continua.",
+      "file": "06_MODULO_6.md",
+      "content": "Recopilar datos sin analizarlos no produce mejoras. Analizar resultados significa cruzar *qué ocurrió* (métricas) con *de dónde vino y en qué contexto* (dimensiones) para responder preguntas prácticas como: *\"¿Qué canal trajo visitantes que realmente completaron el formulario?\"* o *\"¿Qué publicación generó más clics hacia el menú?\"*. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Estudio de clases locales en Monterrey (\"Estudio Movimiento Regio\"):",
+        "Comparte el enlace de su formulario de clase muestra en tres sitios usando UTM consistentes:",
+        "Biografía de Instagram: ?utm_source=instagram&utm_medium=social&utm_campaign=clase_muestra",
+        "Correo de bienvenida: ?utm_source=boletin&utm_medium=email&utm_campaign=clase_muestra"
+      ],
+      "key_concepts": [
+        "Google Analytics 4 (gratuito en versión estándar) analiza el rendimiento combinando dimensiones, métricas y eventos clave (Google Analytics Help, 2026).",
+        "Los parámetros UTM (utm_source, utm_medium, utm_campaign) permiten atribuir con claridad el origen de tus visitas; deben escribirse en minúsculas, de forma consistente y nunca en enlaces internos.",
+        "El valor del análisis está en cerrar el ciclo: medir → interpretar → ajustar → volver a medir."
+      ],
+      "activity": "act-m6",
+      "references": [
+        "Google Analytics Help. (2026). *Dimensions, metrics, key events, and URL builders (UTM parameters)*. https://support.google.com/analytics",
+        "Google Developers / GA Dev Tools. (2026). *Campaign URL Builder*. https://ga-dev-tools.google/"
+      ]
+    },
+    {
+      "lesson_id": "m6-l3",
+      "module_id": "m6",
+      "order": 18,
+      "title": "Integración de un Plan Básico de Marketing Digital",
+      "duration_minutes": 25,
+      "objective": "Integrar objetivos SMART, audiencia, canales, SEO, email, pauta conceptual y KPIs en un plan ejecutable con herramientas gratuitas.",
+      "file": "06_MODULO_6.md",
+      "content": "Un Plan Básico de Marketing Digital no necesita ser un informe de ochenta páginas lleno de jerga incomprensible. Para un emprendimiento, negocio local o proyecto independiente, el mejor plan es un documento claro y vivo (de pocas páginas) que conecta en una sola línea lógica: dónde estamos, a quién servimos, qué prometemos, qué objetivos perseguimos, qué canales y acciones ejec Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "*(Ejemplo didáctico)* Cafetería de barrio en Puebla (\"Café del Callejón\") — Síntesis de objetivo SMART:",
+        "*Objetivo débil:* \"Vender más por redes sociales\".",
+        "*Objetivo SMART:* \"Incrementar las solicitudes de pedidos anticipados mediante el enlace del menú digital y mejorar la presencia local en Google Maps durante los próximos 60 días, publicando 3 piezas semanales, actualizando la ficha de Google Business Profile "
+      ],
+      "key_concepts": [
+        "Un buen Plan Básico de Marketing Digital articula audiencia, propuesta de valor, canales, contenidos, ética y medición alrededor de objetivos SMART (HubSpot Academy, 2026).",
+        "Es completamente viable diseñar y arrancar la estrategia utilizando un conjunto sólido de herramientas gratuitas.",
+        "La disciplina de revisión periódica convierte un documento estático en un sistema de aprendizaje continuo."
+      ],
+      "activity": "act-m6",
+      "references": [
+        "Google Analytics Help. (2026). *GA4 & Campaign URL Builder*. https://support.google.com/analytics",
+        "Google Business Profile Help. (2026). *Manage your Business Profile*. https://support.google.com/business",
+        "Google Search Console Help. (2026). *About Search Console*. https://support.google.com/webmasters",
+        "HubSpot Academy. (2026). *Digital Marketing Course — SMART Goals & Strategy Planning*. https://academy.hubspot.com/courses/digital-marketing"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "act-m1",
+      "module_id": "m1",
+      "title": "Diagnóstico 4P y Mapa del Recorrido del Cliente para un Emprendimiento Local",
+      "duration_minutes": 20,
+      "weight_points": 5,
+      "paid_tools_required": false,
+      "file": "01_MODULO_1.md"
+    },
+    {
+      "activity_id": "act-m2",
+      "module_id": "m2",
+      "title": "Perfil de Buyer Persona, Propuesta de Valor y Auditoría de Presencia Digital",
+      "duration_minutes": 20,
+      "weight_points": 5,
+      "paid_tools_required": false,
+      "file": "02_MODULO_2.md"
+    },
+    {
+      "activity_id": "act-m3",
+      "module_id": "m3",
+      "title": "Diseño de Pilares de Contenido y Calendario Editorial Semanal",
+      "duration_minutes": 20,
+      "weight_points": 5,
+      "paid_tools_required": false,
+      "file": "03_MODULO_3.md"
+    },
+    {
+      "activity_id": "act-m4",
+      "module_id": "m4",
+      "title": "Kit Inicial de Visibilidad Orgánica (Palabras Clave + Correo de Bienvenida Ético)",
+      "duration_minutes": 20,
+      "weight_points": 5,
+      "paid_tools_required": false,
+      "file": "04_MODULO_4.md"
+    },
+    {
+      "activity_id": "act-m5",
+      "module_id": "m5",
+      "title": "Ficha de Diseño Conceptual de una Campaña Piloto (Sin Inversión Real)",
+      "duration_minutes": 20,
+      "weight_points": 5,
+      "paid_tools_required": false,
+      "file": "05_MODULO_5.md"
+    },
+    {
+      "activity_id": "act-m6",
+      "module_id": "m6",
+      "title": "Tablero Básico de KPIs, Cálculo de Fórmulas y Etiquetado UTM",
+      "duration_minutes": 20,
+      "weight_points": 5,
+      "paid_tools_required": false,
+      "file": "06_MODULO_6.md"
+    }
+  ],
+  "assessments": [
+    {
+      "assessment_id": "diag-01",
+      "type": "diagnostic",
+      "title": "Examen Diagnóstico Inicial",
+      "question_count": 10,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 0,
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    },
+    {
+      "assessment_id": "quiz-m1",
+      "type": "module_quiz",
+      "module_id": "m1",
+      "title": "Evaluación del Módulo 1",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 2.5,
+      "file": "01_MODULO_1.md"
+    },
+    {
+      "assessment_id": "quiz-m2",
+      "type": "module_quiz",
+      "module_id": "m2",
+      "title": "Evaluación del Módulo 2",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 2.5,
+      "file": "02_MODULO_2.md"
+    },
+    {
+      "assessment_id": "quiz-m3",
+      "type": "module_quiz",
+      "module_id": "m3",
+      "title": "Evaluación del Módulo 3",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 2.5,
+      "file": "03_MODULO_3.md"
+    },
+    {
+      "assessment_id": "quiz-m4",
+      "type": "module_quiz",
+      "module_id": "m4",
+      "title": "Evaluación del Módulo 4",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 2.5,
+      "file": "04_MODULO_4.md"
+    },
+    {
+      "assessment_id": "quiz-m5",
+      "type": "module_quiz",
+      "module_id": "m5",
+      "title": "Evaluación del Módulo 5",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 2.5,
+      "file": "05_MODULO_5.md"
+    },
+    {
+      "assessment_id": "quiz-m6",
+      "type": "module_quiz",
+      "module_id": "m6",
+      "title": "Evaluación del Módulo 6",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 2.5,
+      "file": "06_MODULO_6.md"
+    },
+    {
+      "assessment_id": "final-exam",
+      "type": "final_exam",
+      "title": "Examen Final Integrador",
+      "question_count": 20,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 15,
+      "module_distribution": {
+        "m1": 3,
+        "m2": 3,
+        "m3": 3,
+        "m4": 4,
+        "m5": 3,
+        "m6": 4
+      },
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    }
+  ],
+  "final_project": {
+    "project_id": "proj-nx-bi-103",
+    "title": "Plan Básico de Marketing Digital para un Emprendimiento o Negocio Local",
+    "weight_percent": 40,
+    "max_score": 100,
+    "paid_tools_required": false,
+    "file": "07_EVALUACIONES_Y_PROYECTO.md",
+    "required_sections": [
+      "1. Portada, contexto del proyecto y diagnóstico 4P",
+      "2. Objetivos SMART (60 a 90 días)",
+      "3. Público objetivo, Buyer Persona y Recorrido del Cliente",
+      "4. Propuesta de valor e identidad digital",
+      "5. Estrategia de contenidos y calendario editorial (2 semanas)",
+      "6. Plan inicial de SEO y visibilidad local",
+      "7. Plan inicial de email marketing con consentimiento (LFPDPPP / LFPC)",
+      "8. Diseño conceptual de campaña piloto (sin inversión real)",
+      "9. Tablero de KPIs, enlaces UTM y rutina de mejora continua"
+    ]
+  },
+  "rubric": {
+    "total_points": 100,
+    "performance_levels": [
+      {
+        "level": "Excelente",
+        "percentage": 100
+      },
+      {
+        "level": "Competente",
+        "percentage": 80
+      },
+      {
+        "level": "En desarrollo",
+        "percentage": 55
+      },
+      {
+        "level": "Inicial",
+        "percentage": 25
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "rub-1",
+        "name": "Diagnóstico 4P y Objetivos SMART",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "rub-2",
+        "name": "Público Objetivo, Propuesta de Valor e Identidad Digital",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "rub-3",
+        "name": "Estrategia de Contenidos y Redes Sociales",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "rub-4",
+        "name": "SEO Inicial y Email Marketing Ético",
+        "max_points": 20
+      },
+      {
+        "criterion_id": "rub-5",
+        "name": "Campaña Piloto Conceptual y Cumplimiento Ético",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "rub-6",
+        "name": "Tablero de KPIs, UTM, Coherencia Global y Presentación",
+        "max_points": 20
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Alcance (Reach)",
+      "definition": "Número estimado de cuentas o personas únicas que vieron una publicación o anuncio al menos una vez."
+    },
+    {
+      "term": "Atributo alt (Texto alternativo)",
+      "definition": "Descripción breve en HTML asociada a una imagen web para accesibilidad y comprensión por buscadores."
+    },
+    {
+      "term": "Aviso de Privacidad",
+      "definition": "Documento obligatorio en México que informa al titular qué datos personales se recaban, sus finalidades y cómo ejercer derechos ARCO."
+    },
+    {
+      "term": "Buyer Persona",
+      "definition": "Representación semi-ficticia del cliente ideal construida a partir de datos y observaciones reales."
+    },
+    {
+      "term": "Calendario editorial",
+      "definition": "Tabla de planificación que organiza fechas, canales, pilares temáticos, formatos y llamados a la acción."
+    },
+    {
+      "term": "Consentimiento expreso",
+      "definition": "Autorización libre, específica, informada y verificable de una persona para recibir comunicaciones o tratar sus datos."
+    },
+    {
+      "term": "Conversión / Evento clave (Key Event)",
+      "definition": "Acción valiosa definida como meta (registro, solicitud o compra); en GA4 se registra como evento clave y puede exportarse a Google Ads como conversión."
+    },
+    {
+      "term": "CPC (Costo por clic)",
+      "definition": "Modelo de cobro publicitario donde se paga cada vez que un usuario hace clic en el anuncio."
+    },
+    {
+      "term": "CTA (Call to Action)",
+      "definition": "Instrucción clara que invita al usuario a realizar una acción concreta."
+    },
+    {
+      "term": "CTR (Click-Through Rate)",
+      "definition": "Porcentaje de impresiones que derivaron en un clic: (Clics ÷ Impresiones) × 100."
+    },
+    {
+      "term": "Derechos ARCO",
+      "definition": "Derechos de Acceso, Rectificación, Cancelación y Oposición sobre datos personales en México (LFPDPPP)."
+    },
+    {
+      "term": "Dimensión",
+      "definition": "Atributo descriptivo o categórico que segmenta datos en analítica web (fuente, canal, página o dispositivo)."
+    },
+    {
+      "term": "Doble confirmación (Double Opt-In)",
+      "definition": "Proceso en el que el suscriptor confirma su correo mediante un enlace de verificación antes de ingresar a la lista activa."
+    },
+    {
+      "term": "Email marketing",
+      "definition": "Envío de correos relevantes a una lista propia de personas que otorgaron permiso previo."
+    },
+    {
+      "term": "Fatiga publicitaria",
+      "definition": "Pérdida de interés y desempeño causada por mostrar repetidamente el mismo anuncio a la misma audiencia."
+    },
+    {
+      "term": "Frecuencia",
+      "definition": "Número promedio de veces que una persona única vio el mismo anuncio: Impresiones ÷ Alcance."
+    },
+    {
+      "term": "Impresiones",
+      "definition": "Número total de veces que un contenido, anuncio o resultado aparece en pantalla, incluyendo repeticiones."
+    },
+    {
+      "term": "Indexación",
+      "definition": "Análisis y almacenamiento de páginas web por parte de un motor de búsqueda para mostrarlas ante consultas relevantes."
+    },
+    {
+      "term": "Intención de búsqueda",
+      "definition": "Propósito real detrás de una consulta en un buscador (informativa, navegación, comercial o transaccional)."
+    },
+    {
+      "term": "KPI (Key Performance Indicator)",
+      "definition": "Indicador clave seleccionado estratégicamente para medir el avance directo hacia un objetivo prioritario."
+    },
+    {
+      "term": "Marketing",
+      "definition": "Actividad, conjunto de instituciones y procesos para crear, comunicar, entregar e intercambiar ofertas con valor para clientes, socios y sociedad (AMA, 2013)."
+    },
+    {
+      "term": "Marketing de contenidos",
+      "definition": "Enfoque estratégico orientado a crear y distribuir contenido valioso, relevante y consistente para una audiencia definida (CMI)."
+    },
+    {
+      "term": "Mezcla de marketing (4P)",
+      "definition": "Marco integrado por Producto, Precio, Plaza y Promoción."
+    },
+    {
+      "term": "Parámetros UTM",
+      "definition": "Etiquetas añadidas a URLs externas (utm_source, utm_medium, utm_campaign) para atribuir el origen del tráfico en GA4."
+    },
+    {
+      "term": "Propuesta de valor",
+      "definition": "Promesa clara y verificable de los beneficios y diferenciación que recibe un cliente al elegir una oferta."
+    },
+    {
+      "term": "SEO (Search Engine Optimization)",
+      "definition": "Prácticas técnicas y de contenido para facilitar que buscadores y usuarios encuentren páginas en resultados orgánicos."
+    }
+  ],
+  "references": [
+    {
+      "source": "American Marketing Association (AMA)",
+      "title": "Definitions of Marketing (July 2013)",
+      "url": "https://www.ama.org/the-definition-of-marketing-what-is-marketing/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "HubSpot Academy",
+      "title": "Digital Marketing Certification Course",
+      "url": "https://academy.hubspot.com/courses/digital-marketing",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "HubSpot Academy (ES)",
+      "title": "Curso de Certificación en Marketing Digital",
+      "url": "https://academy.hubspot.com/es/courses/digital-marketing",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Content Marketing Institute (CMI)",
+      "title": "What is Content Marketing?",
+      "url": "https://contentmarketinginstitute.com/what-is-content-marketing/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Google Search Central",
+      "title": "Search Engine Optimization (SEO) Starter Guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Google Search Console Help",
+      "title": "Monitor and troubleshoot your site's presence in Google Search",
+      "url": "https://support.google.com/webmasters",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Google Business Profile Help",
+      "title": "Manage your Business Profile on Google Search and Maps",
+      "url": "https://support.google.com/business",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Google Analytics Help",
+      "title": "Dimensions, metrics, key events, and URL builders (UTM)",
+      "url": "https://support.google.com/analytics",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Google Developers (GA Dev Tools)",
+      "title": "Campaign URL Builder",
+      "url": "https://ga-dev-tools.google/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Google Ads Help",
+      "title": "Clickthrough rate (CTR), Impressions, CPC, Ad Rank, and Quality Score",
+      "url": "https://support.google.com/google-ads",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Meta Business Help Center",
+      "title": "Reach, Impressions, Frequency, Campaign Objectives, and Meta Business Suite",
+      "url": "https://www.facebook.com/business/help",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Mailchimp Help Center",
+      "title": "Permission/Consent, Open Rates, Click Rates, and Click Maps",
+      "url": "https://mailchimp.com/help/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Brevo Help Center",
+      "title": "Double Opt-In (DOI) and Consent Tracking",
+      "url": "https://help.brevo.com/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Diario Oficial de la Federación (DOF — México)",
+      "title": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, DOF 2025)",
+      "url": "https://www.dof.gob.mx/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Procuraduría Federal del Consumidor (PROFECO — México)",
+      "title": "Ley Federal de Protección al Consumidor (LFPC), Artículos 32, 38 y 76 Bis",
+      "url": "https://www.gob.mx/profeco",
+      "consultation_date": "2026-12-26",
+      "verification_status": "verified"
+    }
+  ],
+  "completion_requirements": {
+    "grading_weights": {
+      "activities_percent": 30,
+      "assessments_percent": 30,
+      "final_project_percent": 40
+    },
+    "minimum_passing_score": 70,
+    "scale_max": 100,
+    "mandatory_deliverables": [
+      "Completar las 6 actividades prácticas (1 por módulo).",
+      "Completar las 6 evaluaciones de módulo y el examen final integrador de 20 reactivos.",
+      "Entregar el Proyecto Integrador (Plan Básico de Marketing Digital en 9 apartados)."
+    ],
+    "institutional_notice": "Propuesta académica interna de NEXUS ACADEMY en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+  }
+}

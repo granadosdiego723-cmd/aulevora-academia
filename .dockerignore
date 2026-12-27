@@ -1,0 +1,27 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment & secrets (never bake secrets into container layers)
+.env
+.env.*
+!.env.example
+
+# Editor, OS & local tooling
+.git/
+.gitignore
+.vscode/
+.agents/
+.aistudio/
+.antigravity/
+.DS_Store
+*.log
+bun.lock
+
+# Tests & non-runtime docs
+firestore.rules.test.ts
+security_spec.md
+README.md
+DEPLOY_CLOUD_RUN.md

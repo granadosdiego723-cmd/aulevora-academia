@@ -1,0 +1,1196 @@
+{
+  "editorial_status": "NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "course_id": "nx-ds-101",
+  "course_code": "NX-DS-101",
+  "title": "Fundamentos del Diseño Gráfico desde Cero",
+  "school": "NEXUS DESIGN & CREATIVE",
+  "level": "NEXUS 01 STARTER",
+  "modality": "Autogestiva y en línea",
+  "description": "Curso introductorio autogestivo de 12 horas orientado a dominar los fundamentos universales del diseño gráfico y la comunicación visual —elementos básicos, composición, leyes de Gestalt, jerarquía visual, tipografía funcional, teoría del color y accesibilidad W3C WCAG 2.2, composición de imágenes, formatos técnicos de exportación e identidad visual básica— 100 % realizable con herramientas gratuitas y transferible entre Canva Free, Figma, Penpot, Inkscape, GIMP y Photopea.",
+  "objectives": {
+    "general": "Diseñar piezas gráficas funcionales y un sistema de identidad visual básica coherente, accesible y correctamente exportado para medios digitales y de impresión básica, aplicando de manera fundamentada los elementos del diseño, los principios de composición, la jerarquía visual, la tipografía, la teoría del color y los criterios técnicos de formato mediante herramientas digitales gratuitas.",
+    "learning_outcomes": [
+      "Diferenciar el diseño gráfico como disciplina de comunicación visual orientada a objetivos frente a la expresión artística libre o la decoración, identificando los elementos básicos (punto, línea, forma, textura, espacio y color) presentes en piezas reales.",
+      "Estructurar composiciones visuales equilibradas y escaneables aplicando contraste, alineación, repetición, proximidad, equilibrio, espacio negativo, leyes de Gestalt y retículas básicas.",
+      "Seleccionar y jerarquizar tipografías funcionales en pantalla e impreso aplicando criterios de anatomía tipográfica, clasificación, emparejamiento, interlineado y longitud de línea.",
+      "Construir y auditar paletas cromáticas armónicas verificando cuantitativamente el contraste de texto (4.5:1 normal, 3:1 grande) y elementos gráficos (3:1) conforme a W3C WCAG 2.2 nivel AA.",
+      "Integrar y editar fotografías y gráficos dentro de composiciones visuales respetando encuadre, proporción, punto focal y contraste texto-imagen.",
+      "Seleccionar y ejecutar exportaciones técnicas adecuadas diferenciando gráficos raster y vectoriales, resolución (PPI/DPI), modelos RGB vs. CMYK y formatos PNG, JPG, SVG y PDF con herramientas gratuitas.",
+      "Desarrollar una identidad visual básica y un kit coherente de piezas gráficas transferible entre herramientas gratuitas y documentado en una mini guía de marca."
+    ]
+  },
+  "duration_hours": 12,
+  "prerequisites": [
+    "No requiere conocimientos previos de diseño gráfico ni artes visuales.",
+    "Manejo básico de computadora (navegación web, gestión de archivos y carpetas, descarga y carga de documentos).",
+    "Computadora con navegador actualizado y acceso a internet para utilizar herramientas gratuitas (Canva Free, Figma, Penpot, Adobe Color, WebAIM Contrast Checker, Photopea) y software libre opcional (Inkscape, GIMP)."
+  ],
+  "modules": [
+    {
+      "module_id": "nx-ds-101-m1",
+      "number": 1,
+      "title": "Introducción al Diseño Gráfico y Comunicación Visual",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "01_MODULO_1.md",
+      "objective": "Comprender el propósito comunicativo del diseño gráfico, analizar el proceso de comunicación visual en función de un mensaje y una audiencia determinados, e identificar los elementos visuales primarios que estructuran cualquier pieza gráfica.",
+      "lesson_ids": [
+        "nx-ds-101-l1-1",
+        "nx-ds-101-l1-2",
+        "nx-ds-101-l1-3"
+      ],
+      "description": "Comprender el propósito comunicativo del diseño gráfico, analizar el proceso de comunicación visual en función de un mensaje y una audiencia determinados, e identificar los elementos visuales primarios que estructuran cualquier pieza gráfica.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Explica con sus propias palabras qué es el diseño gráfico y lo distingue de la decoración arbitraria y del arte de expresión libre.",
+        "Analiza una pieza gráfica identificando su objetivo comunicativo, público destinatario, mensaje central, canal y llamada a la acción.",
+        "Reconoce y emplea intencionalmente los elementos básicos del diseño (punto, línea, forma, textura, espacio y noción introductoria de color) en ejercicios sencillos con herramientas gratuitas."
+      ],
+      "lessons": [
+        "nx-ds-101-l1-1",
+        "nx-ds-101-l1-2",
+        "nx-ds-101-l1-3"
+      ],
+      "activity": "nx-ds-101-act-m1",
+      "quiz": "nx-ds-101-quiz-m1",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ds-101-m2",
+      "number": 2,
+      "title": "Composición, Principios de Gestalt y Jerarquía Visual",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "02_MODULO_2.md",
+      "objective": "Aplicar los principios fundamentales de composición, equilibrio, percepción de Gestalt y jerarquía visual para organizar información en un lienzo de forma ordenada, coherente y fácil de recorrer.",
+      "lesson_ids": [
+        "nx-ds-101-l2-1",
+        "nx-ds-101-l2-2",
+        "nx-ds-101-l2-3"
+      ],
+      "description": "Aplicar los principios fundamentales de composición, equilibrio, percepción de Gestalt y jerarquía visual para organizar información en un lienzo de forma ordenada, coherente y fácil de recorrer.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Organiza elementos gráficos y bloques de texto aplicando los cuatro principios operativos de contraste, alineación, repetición y proximidad.",
+        "Distingue y construye composiciones con equilibrio simétrico, asimétrico o radial, aprovechando las leyes de Gestalt para agrupar información sin sobrecargar el diseño.",
+        "Diseña recorridos de lectura claros mediante niveles definidos de jerarquía visual y el uso de márgenes y retículas básicas."
+      ],
+      "lessons": [
+        "nx-ds-101-l2-1",
+        "nx-ds-101-l2-2",
+        "nx-ds-101-l2-3"
+      ],
+      "activity": "nx-ds-101-act-m2",
+      "quiz": "nx-ds-101-quiz-m2",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ds-101-m3",
+      "number": 3,
+      "title": "Tipografía Funcional y Legibilidad",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "03_MODULO_3.md",
+      "objective": "Seleccionar, configurar y combinar tipografías con criterio funcional y comunicativo, garantizando legibilidad, lecturabilidad y jerarquía textual clara tanto en pantallas digitales como en materiales impresos básicos.",
+      "lesson_ids": [
+        "nx-ds-101-l3-1",
+        "nx-ds-101-l3-2",
+        "nx-ds-101-l3-3"
+      ],
+      "description": "Seleccionar, configurar y combinar tipografías con criterio funcional y comunicativo, garantizando legibilidad, lecturabilidad y jerarquía textual clara tanto en pantallas digitales como en materiales impresos básicos.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Reconoce los elementos anatómicos básicos de las letras y clasifica las principales familias tipográficas (Serif, Sans-serif, Slab Serif, Script y Display) según su tono y función.",
+        "Ajusta variables esenciales de microtipografía (tamaño, peso, interlineado, longitud de línea y espaciado entre caracteres) para optimizar la lectura cómoda.",
+        "Construye combinaciones tipográficas equilibradas (1 o 2 familias) y define una hoja de estilos textuales aplicable en cualquier editor gráfico gratuito."
+      ],
+      "lessons": [
+        "nx-ds-101-l3-1",
+        "nx-ds-101-l3-2",
+        "nx-ds-101-l3-3"
+      ],
+      "activity": "nx-ds-101-act-m3",
+      "quiz": "nx-ds-101-quiz-m3",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ds-101-m4",
+      "number": 4,
+      "title": "Teoría del Color, Armonía y Accesibilidad Visual",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "04_MODULO_4.md",
+      "objective": "Aplicar los principios de la teoría del color y las armonías cromáticas para diseñar paletas equilibradas y verificarlas objetivamente según los estándares internacionales de accesibilidad visual W3C WCAG 2.2.",
+      "lesson_ids": [
+        "nx-ds-101-l4-1",
+        "nx-ds-101-l4-2",
+        "nx-ds-101-l4-3"
+      ],
+      "description": "Aplicar los principios de la teoría del color y las armonías cromáticas para diseñar paletas equilibradas y verificarlas objetivamente según los estándares internacionales de accesibilidad visual W3C WCAG 2.2.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Distingue las tres propiedades fundamentales del color (tono, saturación y luminosidad) y reconoce cómo el contexto cultural y de uso influye en su interpretación.",
+        "Construye paletas cromáticas coherentes utilizando reglas clásicas de armonía y proporciones de uso (color dominante, secundario, acento y neutros).",
+        "Evalúa y corrige cuantitativamente combinaciones de color para texto y gráficos aplicando los umbrales de WCAG 2.2 nivel AA (4.5:1 y 3:1) mediante herramientas gratuitas verificadas."
+      ],
+      "lessons": [
+        "nx-ds-101-l4-1",
+        "nx-ds-101-l4-2",
+        "nx-ds-101-l4-3"
+      ],
+      "activity": "nx-ds-101-act-m4",
+      "quiz": "nx-ds-101-quiz-m4",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ds-101-m5",
+      "number": 5,
+      "title": "Composición de Imágenes, Gráficos Vectoriales y Formatos de Exportación",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "05_MODULO_5.md",
+      "objective": "Integrar fotografías y gráficos dentro de composiciones visuales con encuadre y contraste efectivos, diferenciando técnicamente entre imágenes raster y vectoriales, resolución, modelos de color (RGB frente a CMYK) y formatos de exportación (PNG, JPG, SVG y PDF) en herramientas gratuitas.",
+      "lesson_ids": [
+        "nx-ds-101-l5-1",
+        "nx-ds-101-l5-2",
+        "nx-ds-101-l5-3"
+      ],
+      "description": "Integrar fotografías y gráficos dentro de composiciones visuales con encuadre y contraste efectivos, diferenciando técnicamente entre imágenes raster y vectoriales, resolución, modelos de color (RGB frente a CMYK) y formatos de exportación (PNG, JPG, SVG y PDF) en herramientas gratuitas.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Selecciona, recorta y compone fotografías junto con bloques de texto aplicando encuadre intencional, punto focal y técnicas de contraste texto-imagen sin distorsionar proporciones.",
+        "Explica con precisión técnica las diferencias entre gráficos raster y vectoriales, resolución (PPI/DPI) y modelos de color RGB y CMYK según el destino digital o impreso.",
+        "Elige y ejecuta exportaciones adecuadas en PNG, JPG, SVG y PDF, superando limitaciones de planes gratuitos mediante flujos combinados con herramientas gratuitas o de código abierto."
+      ],
+      "lessons": [
+        "nx-ds-101-l5-1",
+        "nx-ds-101-l5-2",
+        "nx-ds-101-l5-3"
+      ],
+      "activity": "nx-ds-101-act-m5",
+      "quiz": "nx-ds-101-quiz-m5",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ds-101-m6",
+      "number": 6,
+      "title": "Creación de Piezas Gráficas e Identidad Visual Básica",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "06_MODULO_6.md",
+      "objective": "Integrar los fundamentos de comunicación visual, composición, tipografía, color accesible, imágenes y formatos de exportación en el diseño de un sistema de identidad visual básica y piezas gráficas coherentes transferibles entre herramientas gratuitas.",
+      "lesson_ids": [
+        "nx-ds-101-l6-1",
+        "nx-ds-101-l6-2",
+        "nx-ds-101-l6-3"
+      ],
+      "description": "Integrar los fundamentos de comunicación visual, composición, tipografía, color accesible, imágenes y formatos de exportación en el diseño de un sistema de identidad visual básica y piezas gráficas coherentes transferibles entre herramientas gratuitas.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Articula los componentes mínimos de una identidad visual básica (marca/logotipo sencillo, paleta documentada, sistema tipográfico y estilo gráfico) en una mini guía de marca.",
+        "Adapta un mismo mensaje visual a distintos formatos y canales manteniendo coherencia de identidad, jerarquía y legibilidad.",
+        "Ejecuta un control de calidad integral y traslada sus decisiones de diseño entre herramientas gratuitas (Canva, Figma, Penpot, Inkscape, GIMP y Photopea) sin depender de una única plataforma."
+      ],
+      "lessons": [
+        "nx-ds-101-l6-1",
+        "nx-ds-101-l6-2",
+        "nx-ds-101-l6-3"
+      ],
+      "activity": "nx-ds-101-act-m6",
+      "quiz": "nx-ds-101-quiz-m6",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "nx-ds-101-l1-1",
+      "module_id": "nx-ds-101-m1",
+      "number": "1.1",
+      "title": "¿Qué es el diseño gráfico y qué lo diferencia del arte o la decoración?",
+      "duration_minutes": 20,
+      "objective": "Definir el alcance del diseño gráfico como disciplina funcional de comunicación visual y distinguirlo del arte autónomo y de la ornamentación sin propósito.",
+      "content": "El diseño gráfico es la disciplina que planifica, selecciona y organiza elementos visuales —como texto, formas, imágenes y color— para comunicar una idea, informar, orientar una acción o identificar una marca ante una audiencia específica (Interaction Design Foundation [IxDF], 2026; Canva Design School, 2026). A diferencia de una ocurrencia estética improvisada, el diseño gráfi Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Mismo tema, tres enfoques distintos: Imagina un taller gratuito de huerto urbano.",
+        "*Enfoque artístico:* Una ilustración abstracta y poética sobre la relación entre concreto y naturaleza, sin texto ni horarios. Puede emocionar, pero no informa del taller.",
+        "*Enfoque decorativo:* Un folleto saturado con 15 estampas de hojas, bordes dorados y cuatro tipos de letra cursiva donde la fecha queda escondida en una esquina.",
+        "*Enfoque de diseño gráfico:* Un cartel limpio con un titular directo (\"Taller gratuito de huerto urbano\"), una fotografía nítida de una maceta con brotes, fecha y lugar destacados con claridad y un código QR o enlace visible para inscribirse."
+      ],
+      "key_concepts": [
+        "El diseño gráfico es comunicación visual intencional orientada a resolver un problema específico.",
+        "A diferencia del arte (abierto a múltiples interpretaciones) y de la decoración (ornamento sin función), el diseño se evalúa por su claridad, eficacia y pertinencia para una audiencia.",
+        "El criterio visual es independiente del software: las herramientas cambian, pero el pensamiento de diseño permanece."
+      ],
+      "activity": "nx-ds-101-act-m1",
+      "references": [
+        "Canva Design School. (2026). *Graphic Design Basics* (https://www.canva.com/design-school/courses/graphic-design-basics-from-the-experts/). Consultado el 2026-12-26.",
+        "Interaction Design Foundation (IxDF). (2026). *The Key Elements & Principles of Visual Design* (https://www.interaction-design.org/literature/article/the-key-elements-and-design-principles-of-visual-design). Consultado el 2026-12-26.",
+        "Lupton, E., & Phillips, J. C. (2015). *Graphic Design: The New Basics* (2.ª ed.). Princeton Architectural Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l1-2",
+      "module_id": "nx-ds-101-m1",
+      "number": "1.2",
+      "title": "Comunicación visual: emisor, mensaje, canal, audiencia y propósito comunicativo",
+      "duration_minutes": 20,
+      "objective": "Aplicar un esquema estructurado de comunicación visual para planificar piezas gráficas coherentes con el mensaje, el soporte y el público destinatario antes de abrir cualquier editor.",
+      "content": "Toda pieza de diseño gráfico participa en un acto de comunicación visual: alguien (el emisor) necesita transmitir un significado concreto (el mensaje) a un grupo determinado de personas (la audiencia o receptor) a través de un medio físico o digital (el canal), utilizando un sistema compartido de signos visuales (el código: palabras, formas, colores, fotografías e íconos) (Canv Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Ficha de comunicación visual (mini brief) para un club de lectura juvenil:",
+        "*Emisor:* Biblioteca comunitaria municipal.",
+        "*Audiencia:* Jóvenes de 15 a 22 años usuarios de redes sociales locales.",
+        "*Objetivo:* Lograr inscripciones presenciales y en línea para la sesión mensual."
+      ],
+      "key_concepts": [
+        "Diseñar eficazmente exige definir antes emisor, audiencia, mensaje principal, propósito/acción y canal.",
+        "Una pieza gráfica debe tener un foco comunicativo dominante y minimizar el ruido visual.",
+        "El canal de distribución condiciona la cantidad de texto, el tamaño de los elementos y la estructura de la composición."
+      ],
+      "activity": "nx-ds-101-act-m1",
+      "references": [
+        "Canva Design School. (2026). *Graphic Design Essentials* (https://www.canva.com/design-school/courses/graphic-design-essentials/). Consultado el 2026-12-26.",
+        "Interaction Design Foundation (IxDF). (2026). *The Key Elements & Principles of Visual Design* (https://www.interaction-design.org/literature/article/the-key-elements-and-design-principles-of-visual-design). Consultado el 2026-12-26.",
+        "Williams, R. (2014). *The Non-Designer's Design Book* (4.ª ed.). Peachpit Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l1-3",
+      "module_id": "nx-ds-101-m1",
+      "number": "1.3",
+      "title": "Elementos básicos del diseño: punto, línea, forma, textura y espacio",
+      "duration_minutes": 20,
+      "objective": "Identificar las propiedades expresivas y funcionales de los elementos visuales fundamentales (punto, línea, forma, textura, espacio y su articulación inicial con el color) para utilizarlos de forma deliberada en piezas gráficas.",
+      "content": "Así como el lenguaje verbal se construye combinando letras, sílabas y palabras, el lenguaje visual se articula a partir de un conjunto reducido de elementos básicos del diseño: el punto, la línea, la forma, la textura, el espacio y el color (Lupton & Phillips, 2015; IxDF, 2026). En este módulo analizaremos en detalle los cinco primeros y presentaremos el papel estructural del c Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Tarjeta de presentación minimalista descompuesta por elementos:",
+        "*Espacio:* Margen perimetral amplio que evita que el texto toque los bordes.",
+        "*Forma:* Un rectángulo vertical o un círculo pequeño que aloja el monograma de la marca.",
+        "*Línea:* Una línea fina horizontal que separa el nombre y cargo de los datos de contacto."
+      ],
+      "key_concepts": [
+        "Punto, línea, forma, textura, espacio y color conforman el vocabulario base de todo diseño gráfico.",
+        "Cada elemento cumple funciones tanto estructurales (organizar, separar, guiar) como expresivas (calma, dinamismo, precisión, calidez).",
+        "El espacio negativo es un componente activo que da respiro, orden y claridad al diseño."
+      ],
+      "activity": "nx-ds-101-act-m1",
+      "references": [
+        "Canva Design School. (2026). *Graphic Design Essentials* (https://www.canva.com/design-school/courses/graphic-design-essentials/). Consultado el 2026-12-26.",
+        "Interaction Design Foundation (IxDF). (2026). *The Key Elements & Principles of Visual Design* (https://www.interaction-design.org/literature/article/the-key-elements-and-design-principles-of-visual-design). Consultado el 2026-12-26.",
+        "Lupton, E., & Phillips, J. C. (2015). *Graphic Design: The New Basics* (2.ª ed.). Princeton Architectural Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l2-1",
+      "module_id": "nx-ds-101-m2",
+      "number": "2.1",
+      "title": "Principios de composición: contraste, alineación, repetición y proximidad",
+      "duration_minutes": 20,
+      "objective": "Aplicar los cuatro principios fundamentales de organización visual (contraste, repetición, alineación y proximidad) para transformar piezas desordenadas en composiciones claras y profesionales.",
+      "content": "En su obra de referencia *The Non-Designer's Design Book*, Robin Williams (2014) sintetizó cuatro principios prácticos que explican la mayoría de las diferencias entre un diseño improvisado y uno estructurado: Proximidad, Alineación, Repetición y Contraste (conocidos por su acrónimo en inglés *CRAP*, o *PARC*). Estos principios coinciden directamente con las bases enseñadas en  Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Tarjeta de contacto antes y después:",
+        "*Antes (sin principios):* Nombre centrado arriba, teléfono en la esquina inferior izquierda, correo en la esquina inferior derecha, logotipo flotando al centro-izquierda y tres colores distintos sin relación. El ojo salta por toda la tarjeta.",
+        "*Después (con PARC):* Todos los textos alineados a un único eje izquierdo (Alineación); nombre y puesto juntos arriba, bloque de contacto unido abajo con separación clara entre ambos grupos (Proximidad); nombre en negrita grande y puesto en tamaño menor gris o",
+        "Ejemplo didáctico 2 — Contraste débil vs. contraste efectivo: En un anuncio de curso, usar una fuente de 20 pt para el título y 18 pt para el subtítulo crea confusión. Subir el título a 42 pt en negrita y mantener el subtítulo en 16 pt regular establece de inm"
+      ],
+      "key_concepts": [
+        "Proximidad agrupa lo relacionado y separa lo distinto.",
+        "Alineación conecta visualmente los elementos mediante ejes invisibles coherentes.",
+        "Repetición unifica el diseño y construye consistencia visual.",
+        "Contraste crea interés y evita conflictos: si dos elementos son distintos, deben verse claramente distintos."
+      ],
+      "activity": "nx-ds-101-act-m2",
+      "references": [
+        "Canva Design School. (2026). *Graphic Design Basics* (https://www.canva.com/design-school/courses/graphic-design-basics-from-the-experts/) y *Graphic Design Essentials* (https://www.canva.com/design-school/courses/graphic-design-essentials/). Consultado el 202",
+        "Williams, R. (2014). *The Non-Designer's Design Book* (4.ª ed.). Peachpit Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l2-2",
+      "module_id": "nx-ds-101-m2",
+      "number": "2.2",
+      "title": "Equilibrio, espacio negativo y leyes de percepción de Gestalt",
+      "duration_minutes": 20,
+      "objective": "Comprender cómo el cerebro humano percibe el peso visual y agrupa estímulos mediante las leyes de Gestalt para crear composiciones equilibradas y limpias.",
+      "content": "El cerebro humano no interpreta una imagen píxel por píxel de manera aislada; busca automáticamente patrones, orden y conjuntos completos (IxDF, 2026). A comienzos del siglo XX, la psicología de la Gestalt formuló principios que describen cómo percibimos la forma y el agrupamiento visual. Décadas después, esos principios siguen siendo la base científica del diseño gráfico y del Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Simetría frente a asimetría en una portada de informe:",
+        "*Versión simétrica:* Logotipo centrado arriba, título centrado al medio y año centrado abajo. Segura y solemne, ideal para un diploma o memoria institucional tradicional.",
+        "*Versión asimétrica:* Una franja fotográfica vertical ocupando el 45 % derecho del lienzo, compensada a la izquierda por el título alineado a la izquierda, una línea de acento y espacio negativo generoso arriba y abajo. Más contemporánea y editorial.",
+        "Ejemplo didáctico 2 — Similitud y región común en un listado de precios o talleres: Si ofreces tres cursos en una publicación y colocas cada uno dentro de un rectángulo sutil del mismo tamaño (región común) usando el mismo color para las fechas de los tres (si"
+      ],
+      "key_concepts": [
+        "El peso visual depende del tamaño, color, contraste y densidad de cada elemento.",
+        "El equilibrio puede ser simétrico (estable y formal), asimétrico (dinámico y compensado) o radial.",
+        "Las leyes de Gestalt (figura-fondo, proximidad, similitud, continuidad, cierre y región común) explican cómo agrupar información aprovechando la percepción natural del cerebro."
+      ],
+      "activity": "nx-ds-101-act-m2",
+      "references": [
+        "Interaction Design Foundation (IxDF). (2026). *Gestalt Principles of Form Perception* (https://www.interaction-design.org/literature/book/the-glossary-of-human-computer-interaction/gestalt-principles-of-form-perception). Consultado el 2026-12-26.",
+        "Lupton, E., & Phillips, J. C. (2015). *Graphic Design: The New Basics* (2.ª ed.). Princeton Architectural Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l2-3",
+      "module_id": "nx-ds-101-m2",
+      "number": "2.3",
+      "title": "Jerarquía visual, patrones de lectura y retículas básicas",
+      "duration_minutes": 20,
+      "objective": "Construir recorridos de lectura claros mediante niveles explícitos de jerarquía visual, patrones de escaneo (Z y F) y retículas modulares simples aplicables en cualquier herramienta de diseño.",
+      "content": "La jerarquía visual es el orden intencional de importancia que asignamos a los elementos de un diseño para guiar el ojo del espectador: qué debe ver primero, qué debe leer después y qué queda como detalle complementario (Lupton & Phillips, 2015; Canva Design School, 2026; IxDF, 2026). Sin jerarquía, todos los elementos compiten al mismo volumen visual, como si cinco personas gr Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Prueba del entrecerrado de ojos (*squint test*): Toma una pieza terminada y mírala a un brazo de distancia entrecerrando ligeramente los ojos. Deberías distinguir claramente solo 2 o 3 manchas o niveles de peso (primero el foco principal,",
+        "Ejemplo didáctico 2 — Retícula de 2 columnas para un volante informativo: Margen exterior de 1.5 cm en los cuatro lados; arriba, un bloque a lo ancho de ambas columnas para el titular (Nivel 1); debajo, columna izquierda con la fotografía o ilustración y colum"
+      ],
+      "key_concepts": [
+        "La jerarquía visual establece el orden exacto de lectura en 3 niveles claros: foco principal, información clave y detalles.",
+        "Los patrones Z (piezas visuales ligeras) y F (piezas con más texto) ayudan a anticipar el recorrido natural del ojo.",
+        "Las retículas y márgenes garantizan alineación consistente y orden en cualquier software gráfico."
+      ],
+      "activity": "nx-ds-101-act-m2",
+      "references": [
+        "Canva Design School. (2026). *Graphic Design Basics* (https://www.canva.com/design-school/courses/graphic-design-basics-from-the-experts/). Consultado el 2026-12-26.",
+        "Interaction Design Foundation (IxDF). (2026). *The Key Elements & Principles of Visual Design* (https://www.interaction-design.org/literature/article/the-key-elements-and-design-principles-of-visual-design). Consultado el 2026-12-26.",
+        "Lupton, E. (2024). *Thinking with Type* (3.ª ed.). Princeton Architectural Press.",
+        "Lupton, E., & Phillips, J. C. (2015). *Graphic Design: The New Basics* (2.ª ed.). Princeton Architectural Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l3-1",
+      "module_id": "nx-ds-101-m3",
+      "number": "3.1",
+      "title": "Anatomía tipográfica y clasificaciones principales",
+      "duration_minutes": 20,
+      "objective": "Distinguir los conceptos de familia tipográfica y fuente, identificar los rasgos anatómicos básicos de los caracteres y reconocer las cinco grandes categorías tipográficas de uso habitual en diseño gráfico.",
+      "content": "En el lenguaje cotidiano solemos usar *tipografía* y *fuente* como sinónimos, pero en el diseño gráfico conviene precisar la diferencia (Google Fonts Knowledge, 2026; Lupton, 2024). Una familia tipográfica (*typeface*) es el diseño completo compartido por un conjunto de estilos relacionados —por ejemplo, *Inter*, *Merriweather* o *Roboto*—. Una fuente (*font*) es cada variante  Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Elección según personalidad de marca:",
+        "*Clínica oftalmológica:* Una Sans-serif geométrica o humanista limpia con altura de x amplia (comunica precisión, higiene y máxima legibilidad para pacientes con baja visión).",
+        "*Editorial independiente de ensayo:* Una Serif clásica de buena lectura para títulos y textos largos (comunica rigor intelectual y tradición literaria).",
+        "*Panadería artesanal:* Una Serif cálida o Slab Serif acompañada de un acento breve en Script solo para el lema corto (\"Horneado cada mañana\"), manteniendo los precios y horarios en una Sans-serif clara."
+      ],
+      "key_concepts": [
+        "Una *familia tipográfica* agrupa múltiples variantes (*fuentes*) como regular, negrita y cursiva.",
+        "La altura de x y la apertura de las contraformas influyen directamente en la comodidad de lectura.",
+        "Las categorías Serif y Sans-serif sostienen el grueso de la lectura funcional; Slab Serif, Script y Display deben aplicarse con moderación y en tamaños o funciones concretas."
+      ],
+      "activity": "nx-ds-101-act-m3",
+      "references": [
+        "Google Fonts Knowledge. (2026). *Introducing Type* y *Using Variable Fonts on the Web* (https://fonts.google.com/knowledge). Consultado el 2026-12-26.",
+        "Lupton, E. (2024). *Thinking with Type* (3.ª ed.). Princeton Architectural Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l3-2",
+      "module_id": "nx-ds-101-m3",
+      "number": "3.2",
+      "title": "Legibilidad, lecturabilidad y microtipografía esencial",
+      "duration_minutes": 20,
+      "objective": "Ajustar con precisión los parámetros de tamaño, interlineado, longitud de línea, alineación y espaciado entre caracteres para maximizar la legibilidad y la lecturabilidad de cualquier pieza gráfica.",
+      "content": "En tipografía profesional se distinguen dos cualidades complementarias que a menudo se mezclan (Google Fonts Knowledge, 2026; Lupton, 2024): - Legibilidad (*legibility*): Qué tan fácilmente puede distinguirse una letra individual de otra (por ejemplo, que una `I` mayúscula, una `l` minúscula y un `1` no se confundan entre sí). Depende sobre todo del diseño interno de la familia Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Ajuste de un titular y un párrafo en una publicación:",
+        "*Versión sin microtipografía:* Titular en 48 px con interlineado 1.6 (las dos líneas del título parecen separadas) y párrafo en 16 px con interlineado 1.0 (los ascendentes y descendentes casi se chocan) abarcando todo el ancho del lienzo (100 caracteres por lí",
+        "*Versión corregida:* Titular en 48 px con interlineado 1.15 (bloque sólido); párrafo en 16 px con interlineado 1.45 y ancho acotado a unos 55 caracteres por línea, alineado a la izquierda.",
+        "Ejemplo didáctico 2 — Etiqueta en mayúsculas: Una categoría pequeña como NUEVO TALLER en 12 px negrita se lee con mucha mayor limpieza y aire si aumentas ligeramente el *tracking* (por ejemplo, +5 % a +8 % según la herramienta)."
+      ],
+      "key_concepts": [
+        "Legibilidad se refiere a distinguir cada letra; lecturabilidad se refiere a la comodidad de leer bloques completos.",
+        "Usa interlineado cercano a 1.3–1.5 en párrafos y más compacto (1.05–1.2) en titulares grandes.",
+        "Controla la longitud de línea (aprox. 45–75 caracteres en texto continuo), prefiere alineación izquierda y nunca distorsiones una fuente."
+      ],
+      "activity": "nx-ds-101-act-m3",
+      "references": [
+        "Google Fonts Knowledge. (2026). *Using Type* y *Readability & Accessibility* (https://fonts.google.com/knowledge). Consultado el 2026-12-26.",
+        "Lupton, E. (2024). *Thinking with Type* (3.ª ed.). Princeton Architectural Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l3-3",
+      "module_id": "nx-ds-101-m3",
+      "number": "3.3",
+      "title": "Emparejamiento tipográfico y sistemas de jerarquía textual",
+      "duration_minutes": 20,
+      "objective": "Construir combinaciones tipográficas armónicas (con una o dos familias) y documentar una escala jerárquica reutilizable que asegure consistencia entre distintas piezas gráficas.",
+      "content": "Uno de los temores más habituales al empezar a diseñar es decidir qué fuentes combinar entre sí. Frente a miles de opciones gratuitas, muchos principiantes caen en dos extremos opuestos: usar cinco o seis fuentes diferentes en un mismo cartel (caos visual) o combinar dos fuentes tan parecidas —por ejemplo, dos *Sans-serif* casi idénticas— que generan una fricción incómoda sin a Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Tres pares gratuitos verificables en Google Fonts (disponibles también en Canva, Figma, Penpot e Inkscape):",
+        "*Par editorial / cultural:* Playfair Display (Bold para titulares) + Source Sans 3 o Lato (Regular para cuerpo).",
+        "*Par moderno / tecnológico:* Montserrat o Poppins (Bold para titulares) + Inter o Open Sans (Regular para cuerpo).",
+        "*Par monofamiliar minimalista:* Work Sans en pesos ExtraBold (H1), SemiBold (H2), Regular (Body) y Medium en mayúsculas con *tracking* abierto (Etiquetas)."
+      ],
+      "key_concepts": [
+        "Limita tus diseños a 1 o 2 familias tipográficas bien seleccionadas.",
+        "Combina por contraste claro (Serif + Sans-serif, o diferentes pesos de una misma familia robusta) y evita pares casi idénticos.",
+        "Documenta una escala jerárquica (H1, H2, Body, Caption) y verifica siempre soporte completo de caracteres en español."
+      ],
+      "activity": "nx-ds-101-act-m3",
+      "references": [
+        "Canva Design School. (2026). *Graphic Design Basics* (https://www.canva.com/design-school/courses/graphic-design-basics-from-the-experts/). Consultado el 2026-12-26.",
+        "Google Fonts Knowledge. (2026). *Choosing Type* (https://fonts.google.com/knowledge). Consultado el 2026-12-26.",
+        "Lupton, E. (2024). *Thinking with Type* (3.ª ed.). Princeton Architectural Press.",
+        "Williams, R. (2014). *The Non-Designer's Design Book* (4.ª ed.). Peachpit Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l4-1",
+      "module_id": "nx-ds-101-m4",
+      "number": "4.1",
+      "title": "Fundamentos del color: círculo cromático, propiedades y psicología contextual",
+      "duration_minutes": 20,
+      "objective": "Identificar las propiedades medibles del color (tono, saturación y luminosidad), su temperatura visual y el papel del contexto en las asociaciones emocionales del color.",
+      "content": "Desde la física, el color es la respuesta perceptiva de nuestro sistema visual ante distintas longitudes de onda de la luz reflejada o emitida. Desde el diseño gráfico, el color se organiza y manipula de forma práctica mediante el círculo cromático (rueda de color) y tres propiedades fundamentales: tono (*hue*), saturación (*saturation*) y luminosidad o valor (*lightness / valu Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Mismo tono, tres personalidades distintas mediante saturación y luminosidad:",
+        "Azul puro muy saturado (#0055FF): energía digital, tecnología activa, enlaces o botones.",
+        "Azul marino oscuro de baja luminosidad (#0F172A): formalidad institucional, seriedad financiera o fondo oscuro elegante.",
+        "Azul pastel muy claro (#DBEAFE): suavidad, fondo de tarjeta informativa o clima relajado."
+      ],
+      "key_concepts": [
+        "Todo color se controla con tres variables: tono (qué color es), saturación (qué tan intenso es) y luminosidad/valor (qué tan claro u oscuro es).",
+        "Las asociaciones emocionales del color dependen del contexto cultural, el sector y el grado de saturación/luminosidad.",
+        "Registrar los códigos HEX exactos permite trasladar cualquier paleta con fidelidad entre herramientas gratuitas."
+      ],
+      "activity": "nx-ds-101-act-m4",
+      "references": [
+        "Adobe Color. (2026). *Interactive Color Wheel & Harmonies* (https://color.adobe.com). Consultado el 2026-12-26.",
+        "Interaction Design Foundation (IxDF). (2026). *What is Color Harmony?* (https://www.interaction-design.org/literature/topics/color-harmony). Consultado el 2026-12-26.",
+        "Lupton, E., & Phillips, J. C. (2015). *Graphic Design: The New Basics* (2.ª ed.). Princeton Architectural Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l4-2",
+      "module_id": "nx-ds-101-m4",
+      "number": "4.2",
+      "title": "Armonías cromáticas y construcción de paletas equilibradas",
+      "duration_minutes": 20,
+      "objective": "Construir paletas de color funcionales y equilibradas combinando esquemas clásicos de armonía cromática con roles y proporciones claras de aplicación.",
+      "content": "Una armonía cromática es una combinación de colores basada en relaciones geométricas dentro del círculo cromático que resulta visualmente coherente y agradable (Adobe Color, 2026; IxDF, 2026). Herramientas gratuitas como Adobe Color (`color.adobe.com`) permiten explorar estas armonías de manera interactiva o extraer paletas a partir de una fotografía de referencia. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Paleta funcional para una app o academia de programación juvenil (armonía complementaria azul + ámbar con neutros):",
+        "Neutro claro (60 % fondo): #F8FAFC",
+        "Neutro oscuro (texto): #0F172A",
+        "Primario (estructura / marca): #1D4ED8 (azul profundo)"
+      ],
+      "key_concepts": [
+        "Las armonías clásicas (monocromática, análoga, complementaria, complementaria dividida y tríada) ofrecen estructuras confiables para elegir tonos.",
+        "Toda paleta práctica necesita neutros (fondo y texto) además de colores primario, secundario y acento.",
+        "La proporción de uso (por ejemplo, la pauta práctica 60-30-10) es clave para mantener jerarquía y evitar saturación visual."
+      ],
+      "activity": "nx-ds-101-act-m4",
+      "references": [
+        "Adobe Color. (2026). *Color Wheel, Harmonies & Extract Theme* (https://color.adobe.com). Consultado el 2026-12-26.",
+        "Canva Design School. (2026). *Graphic Design Essentials* (https://www.canva.com/design-school/courses/graphic-design-essentials/). Consultado el 2026-12-26.",
+        "Interaction Design Foundation (IxDF). (2026). *What is Color Harmony?* (https://www.interaction-design.org/literature/topics/color-harmony) y *UI Color Palette Best Practices* (https://www.interaction-design.org/literature/article/ui-color-palette-best-practic"
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l4-3",
+      "module_id": "nx-ds-101-m4",
+      "number": "4.3",
+      "title": "Contraste accesible y estándares W3C WCAG 2.2 en diseño inclusivo",
+      "duration_minutes": 20,
+      "objective": "Verificar y corregir combinaciones de color en textos, botones, íconos y gráficos aplicando los criterios oficiales de contraste de la Recomendación W3C WCAG 2.2 nivel AA y considerando la diversidad en la percepción del color.",
+      "content": "Un diseño hermoso que una persona con baja visión, fatiga ocular, pantalla bajo luz solar directa o deficiencia en la percepción cromática no logra leer es un diseño que excluye a parte de su audiencia. La accesibilidad visual no es un requisito secundario ni exclusivo de programadores web: es una responsabilidad ética y técnica del diseño gráfico desde el primer día. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Corrección de un botón típico que falla contraste:",
+        "*Combinación problemática:* Texto blanco (#FFFFFF) sobre botón amarillo brillante (#FACC15). Aunque a simple vista \"se ve llamativo\", su contraste es muy bajo y falla WCAG 1.4.3 tanto en texto normal como en texto grande.",
+        "*Dos soluciones accesibles:* (a) Cambiar el texto del botón amarillo a neutro muy oscuro (#111827), logrando un contraste elevadísimo; o (b) Oscurecer el botón a un ámbar/ocre profundo (#92400E) si deseas mantener texto blanco con contraste superior a 4.5:1.",
+        "Ejemplo didáctico 2 — Gráfica de resultados accesible: En un gráfico circular o de barras donde \"Aprobado\" es verde y \"Pendiente\" es rojo, añade directamente el texto de la categoría y un ícono distintivo (✓ frente a !) o diferente luminosidad para que cualqui"
+      ],
+      "key_concepts": [
+        "WCAG 2.2 (1.4.3 Nivel AA) exige al menos 4.5:1 para texto normal y 3:1 para texto grande (≥ 18 pt o ≥ 14 pt negrita).",
+        "WCAG 2.2 (1.4.11 Nivel AA) exige al menos 3:1 para íconos significativos, gráficas y componentes de interfaz.",
+        "Nunca comuniques información crítica únicamente mediante color; verifica siempre tus pares con WebAIM Contrast Checker y el simulador de Adobe Color."
+      ],
+      "activity": "nx-ds-101-act-m4",
+      "references": [
+        "Adobe Color. (2026). *Accessibility Tools — Contrast Checker & Color Blindness Simulator* (https://color.adobe.com). Consultado el 2026-12-26.",
+        "W3C. (2023). *Web Content Accessibility Guidelines (WCAG) 2.2 — 1.4.3 Contrast (Minimum) & 1.4.11 Non-text Contrast* (https://www.w3.org/TR/WCAG22/, https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum, https://www.w3.org/WAI/WCAG22/Understanding/non-t",
+        "WebAIM. (2026). *Contrast Checker* (https://webaim.org/resources/contrastchecker/). Consultado el 2026-12-26."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l5-1",
+      "module_id": "nx-ds-101-m5",
+      "number": "5.1",
+      "title": "Composición fotográfica, encuadre y relación texto-imagen",
+      "duration_minutes": 20,
+      "objective": "Seleccionar, recortar y componer fotografías dentro de piezas gráficas manteniendo el punto focal, la proporción natural y la legibilidad del texto superpuesto.",
+      "content": "Las fotografías aportan realismo, contexto humano e impacto inmediato a una pieza gráfica, pero también introducen una gran cantidad de detalle visual (luces, sombras, colores y texturas) que puede competir ferozmente con tu texto (Canva Design School, 2026). Por eso, usar una imagen en diseño gráfico no significa simplemente \"pegar una foto que se vea bien\", sino componerla en Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Encabezado web para un curso de cocina saludable:",
+        "*Error habitual:* Foto muy colorida llena de verduras, platos y cubiertos ocupando el 100 % del banner con texto verde claro encima. Resultado: nadie puede leer el titular.",
+        "*Solución aplicada:* Se recorta la foto dejando los ingredientes agrupados en el tercio derecho y se aplica un degradado suave desde el color neutro oscuro (#0F172A, 85 % opacidad a la izquierda hasta 0 % a la derecha), colocando el titular blanco y el botón a",
+        "Ejemplo didáctico 2 — Recorte con intención: En una tarjeta cuadrada (1:1), recortar una foto horizontal de un escritorio acercándose a la libreta y el café convierte una escena lejana y confusa en un punto focal nítido y atractivo."
+      ],
+      "key_concepts": [
+        "Compón las fotografías apoyándote en el punto focal, la regla de los tercios y la dirección de la mirada.",
+        "Recorta para encajar marcos; nunca estires ni aplastes una imagen.",
+        "Protege siempre la legibilidad del texto sobre imágenes mediante espacio negativo natural, veladura/degradado, contenedores sólidos o diseños divididos."
+      ],
+      "activity": "nx-ds-101-act-m5",
+      "references": [
+        "Canva Design School. (2026). *Graphic Design Basics* (https://www.canva.com/design-school/courses/graphic-design-basics-from-the-experts/) y *Canva Essentials* (https://www.canva.com/design-school/courses/canva-essentials/). Consultado el 2026-12-26.",
+        "Lupton, E., & Phillips, J. C. (2015). *Graphic Design: The New Basics* (2.ª ed.). Princeton Architectural Press.",
+        "W3C. (2023). *Web Content Accessibility Guidelines (WCAG) 2.2* (https://www.w3.org/TR/WCAG22/). Consultado el 2026-12-26."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l5-2",
+      "module_id": "nx-ds-101-m5",
+      "number": "5.2",
+      "title": "Raster vs. vectorial, resolución (PPI/DPI) y modelos de color RGB vs. CMYK",
+      "duration_minutes": 20,
+      "objective": "Diferenciar la arquitectura técnica de gráficos raster y vectoriales, interpretar la resolución en pantallas e impresos (PPI/DPI) y seleccionar correctamente entre los modelos de color RGB y CMYK.",
+      "content": "Detrás de toda imagen digital existen dos formas fundamentalmente distintas de almacenar información visual: gráficos raster (o mapas de bits) y gráficos vectoriales (Adobe, 2026). Comprender esta diferencia explica por qué una fotografía se ve borrosa al ampliarla demasiado mientras que un logotipo bien hecho puede imprimirse desde una tarjeta de 5 cm hasta una lona de 5 metro Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — ¿Por qué mi logotipo se ve borroso en una lona? Un emprendedor creó su logotipo como una imagen de 300 × 300 px en formato JPG y la envió a imprimir en un letrero de 1 metro. Al ser una imagen raster diminuta, el software de impresión est",
+        "Ejemplo didáctico 2 — Cambio de color al imprimir un volante: Un anuncio escolar diseñado en RGB con verde fosforescente luce radiante en Instagram, pero al imprimirse en papel bond en una imprenta se transforma en un verde más opaco porque las tintas CMYK tie"
+      ],
+      "key_concepts": [
+        "Raster (píxeles): ideal para fotografías; se pixela si se amplía de más.",
+        "Vectorial (matemático): infinitamente escalable; indispensable para logotipos, íconos y trazos limpios.",
+        "RGB (luz, modelo aditivo) es para pantallas; CMYK (tinta, modelo sustractivo) es para impresión comercial (estándar habitual de 300 DPI en lectura cercana)."
+      ],
+      "activity": "nx-ds-101-act-m5",
+      "references": [
+        "Adobe. (2026). *Color models and color spaces* (https://helpx.adobe.com/support/color-models-and-color-spaces.html) y *Raster vs. Vector* (https://www.adobe.com/creativecloud/file-types/image/comparison/raster-vs-vector.html). Consultado el 2026-12-26.",
+        "Canva Help Center. (2026). *Download or save designs* (https://www.canva.com/help/download-or-save-designs/). Consultado el 2026-12-26."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l5-3",
+      "module_id": "nx-ds-101-m5",
+      "number": "5.3",
+      "title": "Formatos de archivo y exportación profesional (PNG, JPG, SVG y PDF) con herramientas gratuitas",
+      "duration_minutes": 20,
+      "objective": "Seleccionar el formato de archivo más adecuado según el tipo de contenido y canal de entrega (PNG, JPG, SVG o PDF), conociendo con transparencia las capacidades y límites de los planes gratuitos y cómo resolverlos mediante herramientas libres.",
+      "content": "Elegir el formato de exportación correcto determina si tu diseño cargará rápido en la web, si mantendrá transparencia alrededor de un logotipo, si escalará sin perder calidad o si se imprimirá con fidelidad (Adobe, 2026; MDN Web Docs, 2026). Un diseñador principiante suele exportar todo en el primer formato que sugiere su programa; un diseñador formado elige el formato en funci Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Elección de formato por entregable para una cafetería local:",
+        "*Logotipo para el sitio web y proveedor de bordado/impresión:* SVG (y copia PDF vectorial) creado en Inkscape o Figma.",
+        "*Logotipo listo para pegar sobre fotos en historias de Instagram:* PNG con fondo transparente a buena resolución (p. ej., 1000 px de ancho).",
+        "*Fotografía promocional de una taza de café para el blog:* JPG de calidad alta (peso ligero para carga rápida)."
+      ],
+      "key_concepts": [
+        "JPG para fotografías ligeras sin transparencia; PNG para gráficos nítidos y transparencia; SVG para logotipos e íconos vectoriales escalables; PDF para documentos y salida de impresión.",
+        "Canva Free cubre PNG opaco, JPG y PDF (RGB); para SVG nativo y PNG transparente gratuitos utiliza Inkscape, Penpot, Figma, GIMP o Photopea.",
+        "Conserva archivos editables maestros y usa nombres de archivo claros y ordenados."
+      ],
+      "activity": "nx-ds-101-act-m5",
+      "references": [
+        "Adobe. (2026). *Image file types* (https://www.adobe.com/express/discover/tips/image-file-types). Consultado el 2026-12-26.",
+        "Canva Help Center. (2026). *Download or save designs* (https://www.canva.com/help/download-or-save-designs/). Consultado el 2026-12-26.",
+        "MDN Web Docs. (2026). *Image file type and format guide* (https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types). Consultado el 2026-12-26.",
+        "Documentación oficial de herramientas verificadas (2026-12-26): Inkscape (https://inkscape.org), Penpot (https://penpot.app), Figma (https://www.figma.com), GIMP (https://www.gimp.org), Photopea (https://www.photopea.com)."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l6-1",
+      "module_id": "nx-ds-101-m6",
+      "number": "6.1",
+      "title": "Componentes de un sistema de identidad visual básica",
+      "duration_minutes": 20,
+      "objective": "Definir los elementos esenciales de una identidad visual básica para un proyecto o emprendimiento y organizarlos en una mini guía de estilo (brand board) clara y reutilizable.",
+      "content": "Un error muy extendido consiste en pensar que una identidad visual es sinónimo exclusivo de tener un logotipo. En realidad, el logotipo es solo la firma de un proyecto; la identidad visual es el sistema completo de signos y reglas repetibles (logotipo y sus variantes, paleta cromática documentada, tipografías jerarquizadas, estilo de formas/íconos y tratamiento de imágenes) que Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Prueba de reducción y monocromo de un logotipo: Antes de aprobar tu logotipo, redúcelo a 32 × 32 px en pantalla (tamaño de un ícono pequeño) y conviértelo a negro puro sobre blanco. Si todavía se distingue con claridad y no pierde detalle",
+        "Ejemplo didáctico 2 — Identidad básica para \"Raíz Urbana\" (emprendimiento ficticio de macetas y huertos):",
+        "*Logotipo:* Imagotipo minimalista en vector (hoja geométrica formada por dos curvas simples + nombre en tipografía Sans-serif limpia), con versiones a color, oscuro y blanco.",
+        "*Paleta:* Fondo marfil #FAF8F5, texto bosque oscuro #1B2A22, primario verde botánico #2D5A3D, secundario salvia suave #E5EFE8, acento terracota #B45309 (todas verificadas en WCAG AA)."
+      ],
+      "key_concepts": [
+        "Una identidad visual básica es un sistema articulado por logotipo con variantes, paleta HEX accesible, tipografía jerarquizada, recursos gráficos coherentes y criterio fotográfico.",
+        "Los mejores logotipos iniciales son simples, vectoriales y funcionan igual de bien a tamaño pequeño y en un solo color.",
+        "Documentar todo en una mini guía (*brand board*) vuelve repetible y profesional el diseño de cualquier proyecto."
+      ],
+      "activity": "nx-ds-101-act-m6",
+      "references": [
+        "Canva Design School. (2026). *Graphic Design Essentials* (https://www.canva.com/design-school/courses/graphic-design-essentials/). Consultado el 2026-12-26.",
+        "Google Fonts Knowledge. (2026). *Choosing Type* (https://fonts.google.com/knowledge). Consultado el 2026-12-26.",
+        "Lupton, E., & Phillips, J. C. (2015). *Graphic Design: The New Basics* (2.ª ed.). Princeton Architectural Press.",
+        "W3C. (2023). *Web Content Accessibility Guidelines (WCAG) 2.2* (https://www.w3.org/TR/WCAG22/). Consultado el 2026-12-26.",
+        "Williams, R. (2014). *The Non-Designer's Design Book* (4.ª ed.). Peachpit Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l6-2",
+      "module_id": "nx-ds-101-m6",
+      "number": "6.2",
+      "title": "Diseño de piezas gráficas coherentes para múltiples canales",
+      "duration_minutes": 20,
+      "objective": "Diseñar y adaptar una misma campaña o mensaje gráfico a diferentes formatos y canales (digitales e impresos básicos) preservando la identidad visual, la jerarquía y las zonas seguras de cada soporte.",
+      "content": "Un error clásico al adaptar un diseño de un formato a otro —por ejemplo, convertir una publicación cuadrada (`1:1`) en una historia vertical (`9:16`) o en un encabezado panorámico (`16:9`)— es simplemente estirar el lienzo o encoger todo al centro dejando franjas vacías incómodas. La adaptación profesional de piezas consiste en reorganizar la retícula para el nuevo formato mant Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Adaptación coherente de un evento a tres formatos:",
+        "*Encabezado 16:9:* Composición dividida horizontal; foto a la derecha, titular + fecha + botón a la izquierda.",
+        "*Post 4:5:* Foto ocupando el 45 % superior, bloque limpio de color neutro abajo con titular, fecha y llamada a la acción.",
+        "*Historia 9:16:* Zona superior libre de texto (para el encabezado de la app), foto con veladura suave en el centro, titular grande y botón de acción bien situado arriba de la zona inferior segura."
+      ],
+      "key_concepts": [
+        "Adaptar una pieza a otro formato significa reorganizar su retícula, no estirar ni encoger el lienzo mecánicamente.",
+        "Mantén constantes los elementos de identidad (colores, fuentes, logo y estilo gráfico) y adapta la composición y extensión del texto al canal y sus zonas seguras.",
+        "Si partes de una plantilla, transfórmala por completo para que responda a tu identidad visual y no al diseño genérico original."
+      ],
+      "activity": "nx-ds-101-act-m6",
+      "references": [
+        "Canva Design School. (2026). *Canva Essentials* (https://www.canva.com/design-school/courses/canva-essentials/) y *Graphic Design Basics* (https://www.canva.com/design-school/courses/graphic-design-basics-from-the-experts/). Consultado el 2026-12-26.",
+        "Williams, R. (2014). *The Non-Designer's Design Book* (4.ª ed.). Peachpit Press."
+      ]
+    },
+    {
+      "lesson_id": "nx-ds-101-l6-3",
+      "module_id": "nx-ds-101-m6",
+      "number": "6.3",
+      "title": "Control de calidad visual y transferencia entre herramientas gratuitas",
+      "duration_minutes": 20,
+      "objective": "Aplicar una lista de verificación integral de calidad previa a la publicación y transferir sistemáticamente cualquier fundamento de diseño entre herramientas gratuitas (Canva, Figma, Penpot, Inkscape, GIMP y Photopea).",
+      "content": "Incluso diseñadores con años de experiencia cometen errores tipográficos, desalineaciones de 3 píxeles o fallos de contraste cuando llevan horas mirando el mismo archivo. Por eso, la última etapa de todo proceso gráfico riguroso no es \"exportar de inmediato\", sino ejecutar una revisión de calidad estructurada (control previo o *preflight*) que examine la pieza con ojos frescos  Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Ejemplo didáctico 1 — Detección real en control de calidad: Al revisar una publicación aparentemente terminada con la lista de 8 puntos, el estudiante detecta tres fallos que había pasado por alto: (1) escribió *\"Sabado\"* sin tilde, (2) el texto pequeño del pi",
+        "Ejemplo didáctico 2 — Migración limpia de una identidad de Canva Free a Figma o Penpot: Como la identidad está documentada con códigos HEX, fuentes abiertas de Google Fonts y logotipo en SVG, recrear la hoja de estilos en Figma o Penpot toma menos de 10 minuto"
+      ],
+      "key_concepts": [
+        "El control de calidad estructurado (8 puntos: claridad, jerarquía, alineación, ortografía/tipografía, contraste WCAG, imágenes, consistencia y exportación) protege cada entrega.",
+        "Los fundamentos del diseño gráfico son universales y completamente transferibles entre herramientas gratuitas y abiertas.",
+        "Un flujo híbrido gratuito (Inkscape/Figma/Penpot + GIMP/Photopea + WebAIM/Adobe Color + Canva Free) cubre todas las necesidades de un diseñador en formación sin barreras de pago."
+      ],
+      "activity": "nx-ds-101-act-m6",
+      "references": [
+        "Canva Help Center. (2026). *Download or save designs* (https://www.canva.com/help/download-or-save-designs/). Consultado el 2026-12-26.",
+        "W3C. (2023). *Web Content Accessibility Guidelines (WCAG) 2.2* (https://www.w3.org/TR/WCAG22/). Consultado el 2026-12-26.",
+        "Sitios oficiales de herramientas verificados el 2026-12-26: Inkscape (https://inkscape.org), Penpot (https://penpot.app), Figma (https://www.figma.com), GIMP (https://www.gimp.org), Photopea (https://www.photopea.com), WebAIM (https://webaim.org/resources/cont"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "nx-ds-101-act-m1",
+      "module_id": "nx-ds-101-m1",
+      "title": "Radiografía de Comunicación Visual y Tablero de Elementos Básicos",
+      "duration_minutes": 40,
+      "weight_percent": 5,
+      "deliverable": "Documento visual de 4 páginas (PDF o 4 PNG): 3 análisis de piezas reales + 1 tablero de 4 microcomposiciones con punto, línea, forma y espacio negativo."
+    },
+    {
+      "activity_id": "nx-ds-101-act-m2",
+      "module_id": "nx-ds-101-m2",
+      "title": "Rediseño Estructural de un Volante Informativo Desordenado",
+      "duration_minutes": 40,
+      "weight_percent": 5,
+      "deliverable": "Volante informativo en PNG o PDF Standard + captura de pantalla mostrando márgenes y retícula aplicada."
+    },
+    {
+      "activity_id": "nx-ds-101-act-m3",
+      "module_id": "nx-ds-101-m3",
+      "title": "Hoja de Estilos Tipográficos y Tarjeta Editorial Funcional",
+      "duration_minutes": 40,
+      "weight_percent": 5,
+      "deliverable": "Archivo de 2 páginas (PDF o 2 PNG): hoja de estilos tipográficos (H1–Caption con prueba de español) + tarjeta editorial aplicando dicha escala."
+    },
+    {
+      "activity_id": "nx-ds-101-act-m4",
+      "module_id": "nx-ds-101-m4",
+      "title": "Construcción y Auditoría WCAG 2.2 de una Paleta Cromática de 5 Colores",
+      "duration_minutes": 40,
+      "weight_percent": 5,
+      "deliverable": "Lámina visual (PNG o PDF) con paleta HEX de 5 colores con roles, tabla de 4 pares verificados en WebAIM Contrast Checker (WCAG 2.2 AA) y vista previa aplicada."
+    },
+    {
+      "activity_id": "nx-ds-101-act-m5",
+      "module_id": "nx-ds-101-m5",
+      "title": "Producción Fotográfica y Exportación Multiformato con Tabla de Control Técnico",
+      "duration_minutes": 40,
+      "weight_percent": 5,
+      "deliverable": "Paquete de 5 archivos exportados (sello SVG, sello PNG transparente, pieza promocional PNG y JPG, muestra PDF) + tabla técnica comparativa."
+    },
+    {
+      "activity_id": "nx-ds-101-act-m6",
+      "module_id": "nx-ds-101-m6",
+      "title": "Mini Tablero de Identidad (Brand Board) y Adaptación de Campaña a Dos Formatos",
+      "duration_minutes": 40,
+      "weight_percent": 5,
+      "deliverable": "Logotipo vectorial SVG + lámina mini brand board + 2 piezas coherentes adaptadas a formato 1:1 y 9:16 con zonas seguras."
+    }
+  ],
+  "assessments": {
+    "diagnostic": {
+      "assessment_id": "nx-ds-101-diag",
+      "title": "Examen Diagnóstico Inicial",
+      "question_count": 10,
+      "weight_percent": 0,
+      "file": "07_EVALUACIONES_Y_PROYECTO.md",
+      "answer_key": [
+        "B",
+        "C",
+        "A",
+        "B",
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    },
+    "module_quizzes": [
+      {
+        "assessment_id": "nx-ds-101-quiz-m1",
+        "module_id": "nx-ds-101-m1",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "01_MODULO_1.md",
+        "answer_key": [
+          "B",
+          "B",
+          "C",
+          "A",
+          "C"
+        ]
+      },
+      {
+        "assessment_id": "nx-ds-101-quiz-m2",
+        "module_id": "nx-ds-101-m2",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "02_MODULO_2.md",
+        "answer_key": [
+          "B",
+          "A",
+          "C",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "assessment_id": "nx-ds-101-quiz-m3",
+        "module_id": "nx-ds-101-m3",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "03_MODULO_3.md",
+        "answer_key": [
+          "B",
+          "B",
+          "C",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "assessment_id": "nx-ds-101-quiz-m4",
+        "module_id": "nx-ds-101-m4",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "04_MODULO_4.md",
+        "answer_key": [
+          "B",
+          "C",
+          "A",
+          "B",
+          "B"
+        ]
+      },
+      {
+        "assessment_id": "nx-ds-101-quiz-m5",
+        "module_id": "nx-ds-101-m5",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "05_MODULO_5.md",
+        "answer_key": [
+          "C",
+          "A",
+          "B",
+          "D",
+          "B"
+        ]
+      },
+      {
+        "assessment_id": "nx-ds-101-quiz-m6",
+        "module_id": "nx-ds-101-m6",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "06_MODULO_6.md",
+        "answer_key": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "C"
+        ]
+      }
+    ],
+    "final_exam": {
+      "assessment_id": "nx-ds-101-final-exam",
+      "title": "Examen Final Integrador",
+      "question_count": 20,
+      "weight_percent": 15,
+      "file": "07_EVALUACIONES_Y_PROYECTO.md",
+      "module_distribution": {
+        "M1": 3,
+        "M2": 3,
+        "M3": 3,
+        "M4": 4,
+        "M5": 4,
+        "M6": 3
+      },
+      "answer_key": [
+        "B",
+        "B",
+        "B",
+        "A",
+        "B",
+        "B",
+        "B",
+        "A",
+        "B",
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "B"
+      ]
+    }
+  },
+  "final_project": {
+    "project_id": "nx-ds-101-proyecto-integrador",
+    "title": "Identidad Visual Básica y Kit de Piezas Gráficas para un Proyecto o Emprendimiento",
+    "weight_percent": 40,
+    "file": "07_EVALUACIONES_Y_PROYECTO.md",
+    "free_tools_supported": [
+      "Canva Free",
+      "Figma (plan gratuito)",
+      "Penpot",
+      "Inkscape",
+      "GIMP",
+      "Photopea",
+      "Adobe Color",
+      "WebAIM Contrast Checker"
+    ],
+    "deliverables": [
+      "Mini Brief de Comunicación Visual (1 página)",
+      "Logotipo vectorial con variantes (color, positivo y negativo) en SVG y PNG transparente",
+      "Mini Guía de Identidad Visual (Brand Board) con paleta HEX de 5 colores verificada en WCAG 2.2 AA y sistema tipográfico",
+      "Kit de 4 piezas gráficas coherentes (post 1:1 o 4:5 en PNG y JPG, historia 9:16 con zonas seguras, encabezado 16:9 y pieza imprimible A4/Carta o tarjeta en PDF)",
+      "Tabla de Control Técnico de Exportación",
+      "Nota breve de reflexión y transferencia entre herramientas gratuitas"
+    ]
+  },
+  "rubric": {
+    "total_points": 100,
+    "performance_levels": [
+      "Excelente",
+      "Satisfactorio",
+      "En desarrollo",
+      "Inicial / Insuficiente"
+    ],
+    "criteria": [
+      {
+        "id": "rubric-1",
+        "name": "Planificación comunicativa e identidad visual (Brief + Logotipo + Guía)",
+        "max_points": 20,
+        "levels": {
+          "excelente": 20,
+          "satisfactorio": 16,
+          "en_desarrollo": 11,
+          "inicial": 5
+        }
+      },
+      {
+        "id": "rubric-2",
+        "name": "Composición, retícula, equilibrio y jerarquía visual",
+        "max_points": 20,
+        "levels": {
+          "excelente": 20,
+          "satisfactorio": 16,
+          "en_desarrollo": 11,
+          "inicial": 5
+        }
+      },
+      {
+        "id": "rubric-3",
+        "name": "Tipografía funcional y microtipografía",
+        "max_points": 15,
+        "levels": {
+          "excelente": 15,
+          "satisfactorio": 12,
+          "en_desarrollo": 8,
+          "inicial": 4
+        }
+      },
+      {
+        "id": "rubric-4",
+        "name": "Teoría del color y accesibilidad verificada (WCAG 2.2 AA)",
+        "max_points": 15,
+        "levels": {
+          "excelente": 15,
+          "satisfactorio": 12,
+          "en_desarrollo": 8,
+          "inicial": 4
+        }
+      },
+      {
+        "id": "rubric-5",
+        "name": "Composición fotográfica e integración texto-imagen",
+        "max_points": 15,
+        "levels": {
+          "excelente": 15,
+          "satisfactorio": 12,
+          "en_desarrollo": 8,
+          "inicial": 4
+        }
+      },
+      {
+        "id": "rubric-6",
+        "name": "Exportación multiformato, transferencia y documentación técnica",
+        "max_points": 15,
+        "levels": {
+          "excelente": 15,
+          "satisfactorio": 12,
+          "en_desarrollo": 8,
+          "inicial": 4
+        }
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Alineación",
+      "definition": "Principio de composición que establece conexiones visuales claras entre elementos mediante ejes horizontales o verticales coherentes."
+    },
+    {
+      "term": "Altura de x (x-height)",
+      "definition": "Altura de las letras minúsculas sin ascendentes ni descendentes; una altura de x amplia suele mejorar la legibilidad en pantallas."
+    },
+    {
+      "term": "Área de respeto",
+      "definition": "Margen libre mínimo que rodea a un logotipo y que no debe ser invadido por otros textos, bordes o gráficos."
+    },
+    {
+      "term": "Armonía cromática",
+      "definition": "Combinación estructurada de colores basada en sus posiciones relativas dentro del círculo cromático (monocromática, análoga, complementaria, complementaria dividida o tríada)."
+    },
+    {
+      "term": "Brief",
+      "definition": "Documento breve previo al diseño que resume emisor, objetivo comunicativo, audiencia, mensaje central, tono, canal y requisitos de la pieza."
+    },
+    {
+      "term": "CMYK",
+      "definition": "Modelo de color sustractivo basado en cuatro tintas (Cian, Magenta, Amarillo y Negro) utilizado en impresión comercial."
+    },
+    {
+      "term": "Código HEX",
+      "definition": "Representación hexadecimal de seis caracteres precedida por # que identifica con exactitud un color RGB en pantalla."
+    },
+    {
+      "term": "Composición",
+      "definition": "Organización intencional de todos los elementos visuales dentro de un formato para construir orden, equilibrio y claridad comunicativa."
+    },
+    {
+      "term": "Contraste",
+      "definition": "Diferencia marcada entre elementos (tamaño, peso, forma o luminosidad) que crea jerarquía, interés visual y legibilidad accesible."
+    },
+    {
+      "term": "DPI / PPI",
+      "definition": "Unidades de resolución: píxeles por pulgada (PPI) en pantallas/imágenes digitales y puntos de tinta por pulgada (DPI) en impresión (referencia 300 DPI en lectura cercana)."
+    },
+    {
+      "term": "Emparejamiento tipográfico (font pairing)",
+      "definition": "Selección intencional de dos familias tipográficas que se complementan mediante contraste claro sin competir entre sí."
+    },
+    {
+      "term": "Equilibrio visual",
+      "definition": "Distribución armónica del peso visual en una composición; puede ser simétrico, asimétrico o radial."
+    },
+    {
+      "term": "Espacio negativo",
+      "definition": "Áreas despejadas alrededor y entre los elementos que reducen la saturación, agrupan contenido y dirigen la mirada."
+    },
+    {
+      "term": "Familia tipográfica y Fuente",
+      "definition": "La familia tipográfica (typeface) es el diseño global compartido (p. ej., Inter) y la fuente (font) es cada variante específica (p. ej., Inter Bold)."
+    },
+    {
+      "term": "Gráfico raster (mapa de bits)",
+      "definition": "Imagen compuesta por una cuadrícula fija de píxeles; ideal para fotografías, pero pierde nitidez al ampliarse demasiado."
+    },
+    {
+      "term": "Gráfico vectorial",
+      "definition": "Imagen construida mediante puntos, líneas y curvas matemáticas; escala infinitamente sin pixelarse, ideal para logotipos e íconos."
+    },
+    {
+      "term": "Identidad visual",
+      "definition": "Sistema coherente y documentado de signos visuales (logotipo, paleta, tipografía, recursos gráficos y criterio de imágenes) que identifica a una marca."
+    },
+    {
+      "term": "Interlineado (leading / line-height)",
+      "definition": "Espacio vertical entre renglones consecutivos de texto (aprox. 1.3–1.5 en párrafos y 1.05–1.2 en titulares grandes)."
+    },
+    {
+      "term": "Jerarquía visual",
+      "definition": "Orden deliberado de importancia que indica al espectador qué mirar primero, qué leer en segundo lugar y qué queda como detalle complementario."
+    },
+    {
+      "term": "JPG / JPEG",
+      "definition": "Formato raster con compresión con pérdida y sin transparencia, optimizado para fotografías ligeras en medios digitales."
+    },
+    {
+      "term": "Kerning y Tracking",
+      "definition": "Kerning es el ajuste fino entre un par específico de caracteres; tracking es el ajuste uniforme del espaciado en toda una palabra o bloque."
+    },
+    {
+      "term": "Legibilidad y Lecturabilidad",
+      "definition": "Legibilidad mide qué tan fácil se distingue cada letra; lecturabilidad mide la comodidad de leer un bloque completo de texto."
+    },
+    {
+      "term": "Leyes de Gestalt",
+      "definition": "Principios psicológicos de percepción visual que explican cómo el cerebro agrupa elementos (figura-fondo, proximidad, similitud, continuidad, cierre y región común)."
+    },
+    {
+      "term": "PDF (Portable Document Format)",
+      "definition": "Formato contenedor universal que combina vector y raster preservando la maquetación para lectura digital (PDF Standard) e impresión (PDF Print)."
+    },
+    {
+      "term": "PNG (Portable Network Graphics)",
+      "definition": "Formato raster con compresión sin pérdida que soporta fondo transparente; ideal para gráficos con texto nítido, UI y logotipos digitales."
+    },
+    {
+      "term": "Retícula (grid)",
+      "definition": "Estructura invisible de márgenes, columnas, filas y medianiles que guía la alineación y proporciones consistentes en una pieza gráfica."
+    },
+    {
+      "term": "RGB",
+      "definition": "Modelo de color aditivo basado en luz (Rojo, Verde, Azul) utilizado en pantallas digitales, web y redes sociales."
+    },
+    {
+      "term": "SVG (Scalable Vector Graphics)",
+      "definition": "Formato gráfico vectorial basado en XML, ligero, transparente e infinitamente escalable, estándar para logotipos web e íconos."
+    },
+    {
+      "term": "WCAG 2.2",
+      "definition": "Recomendación oficial del W3C que define estándares internacionales de accesibilidad, incluidos los contrastes mínimos 4.5:1 (texto normal) y 3:1 (texto grande y gráficos) en nivel AA."
+    }
+  ],
+  "references": [
+    {
+      "citation": "W3C. (2023). Web Content Accessibility Guidelines (WCAG) 2.2. Recomendación oficial del 5 de octubre de 2023 (actualización editorial 12 de diciembre de 2024).",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "verified_date": "2026-12-26",
+      "status": "Verificado"
+    },
+    {
+      "citation": "Google Fonts Knowledge. (2026). Introducing Type, Choosing Type, Using Type, Readability & Accessibility, Using Variable Fonts on the Web.",
+      "url": "https://fonts.google.com/knowledge",
+      "verified_date": "2026-12-26",
+      "status": "Verificado"
+    },
+    {
+      "citation": "Adobe. (2026). Color models and color spaces; Raster vs. Vector; Image file types.",
+      "url": "https://helpx.adobe.com/support/color-models-and-color-spaces.html",
+      "verified_date": "2026-12-26",
+      "status": "Verificado"
+    },
+    {
+      "citation": "Adobe Color. (2026). Interactive Color Wheel, Harmonies & Accessibility Tools.",
+      "url": "https://color.adobe.com",
+      "verified_date": "2026-12-26",
+      "status": "Verificado"
+    },
+    {
+      "citation": "Canva Design School. (2026). Graphic Design Basics, Graphic Design Essentials y Canva Essentials.",
+      "url": "https://www.canva.com/design-school/courses/graphic-design-basics-from-the-experts/",
+      "verified_date": "2026-12-26",
+      "status": "Verificado con nota de ruta (también accesible desde https://www.canva.com/designlearning/)"
+    },
+    {
+      "citation": "Canva Help Center. (2026). Download or save designs (capacidades Free vs. Pro/Teams/Education/Nonprofits).",
+      "url": "https://www.canva.com/help/download-or-save-designs/",
+      "verified_date": "2026-12-26",
+      "status": "Verificado"
+    },
+    {
+      "citation": "Interaction Design Foundation (IxDF). (2026). The Key Elements & Principles of Visual Design; Gestalt Principles of Form Perception; What is Color Harmony?; UI Color Palette Best Practices.",
+      "url": "https://www.interaction-design.org/literature/article/the-key-elements-and-design-principles-of-visual-design",
+      "verified_date": "2026-12-26",
+      "status": "Verificado"
+    },
+    {
+      "citation": "MDN Web Docs. (2026). Image file type and format guide.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+      "verified_date": "2026-12-26",
+      "status": "Verificado"
+    },
+    {
+      "citation": "WebAIM. (2026). Contrast Checker.",
+      "url": "https://webaim.org/resources/contrastchecker/",
+      "verified_date": "2026-12-26",
+      "status": "Verificado"
+    },
+    {
+      "citation": "Lupton, E., & Phillips, J. C. (2015). Graphic Design: The New Basics (2.ª ed., revisada y ampliada; 1.ª ed. 2008). Princeton Architectural Press.",
+      "url": null,
+      "verified_date": "2026-12-26",
+      "status": "Verificado bibliográficamente"
+    },
+    {
+      "citation": "Lupton, E. (2024). Thinking with Type (3.ª ed., revisada y ampliada; 1.ª ed. 2004; 2.ª ed. 2010). Princeton Architectural Press.",
+      "url": null,
+      "verified_date": "2026-12-26",
+      "status": "Verificado bibliográficamente"
+    },
+    {
+      "citation": "Williams, R. (2014). The Non-Designer's Design Book (4.ª ed.; 1.ª ed. aprox. 1994; 3.ª ed. 2008). Peachpit Press.",
+      "url": null,
+      "verified_date": "2026-12-26",
+      "status": "Verificado bibliográficamente"
+    }
+  ],
+  "completion_requirements": {
+    "minimum_passing_score": 70,
+    "max_score": 100,
+    "minimum_project_score": 60,
+    "grading_weights": {
+      "modular_activities_percent": 30,
+      "modular_and_final_assessments_percent": 30,
+      "final_project_percent": 40
+    },
+    "academic_notice": "Propuesta académica interna de NEXUS ACADEMY — Primera Colección Académica. Borrador académico pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+  }
+}

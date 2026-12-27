@@ -1,0 +1,2178 @@
+import type {
+  AdvancedPathway,
+  Course,
+  MethodologyStage,
+  ModalityInfo,
+  PublicationStatus,
+  School,
+  SchoolId,
+  WorkshopEvent,
+} from '../types/academy';
+
+export const ACADEMIC_TRANSPARENCY_NOTICE =
+  'Propuesta académica inicial de NEXUS ACADEMY (Nivel NEXUS 01 — STARTER). Contenidos estructurados con enfoque práctico para público general sin conocimientos previos. No declara acreditaciones universitarias oficiales, docentes asignados, precios ni fechas fijas de inicio.';
+
+export const SCHOOLS: School[] = [
+  {
+    id: 'ai-technology',
+    index: '01',
+    name: 'NEXUS AI & Technology',
+    shortName: 'AI & Technology',
+    tagline: 'Inteligencia artificial práctica, herramientas cotidianas, prompts y primeros pasos en programación.',
+    description:
+      'Acerca la inteligencia artificial y la tecnología digital a cualquier persona, sin requerir formación técnica previa. Enfocada en uso práctico, productividad cotidiana, automatización accesible y fundamentos guiados.',
+    editorialFocus: 'Tecnología explicada con claridad, ejercicios paso a paso y aplicación inmediata en estudio y trabajo.',
+    accentHex: '#7653D6',
+    accentLabel: 'Violeta',
+    imageUrl: '/src/assets/images/school_ai_tech_1798320293818.jpg',
+    imageAlt: 'Prisma óptico computacional en obsidiana y titanio cepillado representando NEXUS AI & Technology',
+    competencies: [
+      'Uso práctico de herramientas de IA desde cero',
+      'Comunicación efectiva mediante prompts estructurados',
+      'Automatización cotidiana e introducción a la programación asistida',
+    ],
+    layoutVariant: 'wide-left',
+  },
+  {
+    id: 'media-production',
+    index: '02',
+    name: 'NEXUS Media & Production',
+    shortName: 'Media & Production',
+    tagline: 'Creación audiovisual, imágenes con IA, video corto, fotografía digital y animación desde cero.',
+    description:
+      'Formación práctica para creadores, estudiantes y principiantes que desean producir videos, fotografías, guiones, personajes y piezas animadas con herramientas accesibles y criterio visual.',
+    editorialFocus: 'Aprender haciendo: desde la idea y el guion hasta piezas listas para compartir en plataformas digitales.',
+    accentHex: '#C83DFF',
+    accentLabel: 'Magenta neón',
+    imageUrl: '/src/assets/images/school_media_production_1798320294784.jpg',
+    imageAlt: 'Lente anamórfica de cine y rig de control de movimiento en estudio oscuro representando NEXUS Media & Production',
+    competencies: [
+      'Creación de video, imagen y personajes con herramientas IA',
+      'Edición audiovisual y guion para formatos cortos',
+      'Bases de fotografía digital y animación',
+    ],
+    layoutVariant: 'cinematic-full',
+  },
+  {
+    id: 'design-creative',
+    index: '03',
+    name: 'NEXUS Design & Creative',
+    shortName: 'Design & Creative',
+    tagline: 'Diseño gráfico inicial, Canva, redes sociales, identidad visual, UX/UI e ilustración digital.',
+    description:
+      'Desarrolla el ojo visual y la capacidad de comunicar ideas con claridad mediante herramientas accesibles, principios fundamentales de diseño, presentaciones efectivas y flujos asistidos por IA.',
+    editorialFocus: 'Principios visuales claros aplicados a piezas reales de comunicación, marca y experiencia digital.',
+    accentHex: '#00E5FF',
+    accentLabel: 'Cian eléctrico',
+    imageUrl: '/src/assets/images/school_design_creative_1798320293359.jpg',
+    imageAlt: 'Composición escultórica de aluminio anodizado, vidrio ahumado y lentes cian representando NEXUS Design & Creative',
+    competencies: [
+      'Fundamentos de diseño gráfico, identidad y presentaciones',
+      'Creación práctica en Canva, ilustración y redes sociales',
+      'Primeros pasos en UX/UI y diseño asistido por IA',
+    ],
+    layoutVariant: 'editorial-right',
+  },
+  {
+    id: 'education-human',
+    index: '04',
+    name: 'NEXUS Education & Human Development',
+    shortName: 'Education & Human Dev',
+    tagline: 'Técnicas de estudio, psicología, inteligencia emocional, comunicación asertiva y educación digital.',
+    description:
+      'Fortalece habilidades humanas, pedagógicas y de aprendizaje autónomo. Combina bases de psicología, psicopedagogía, liderazgo y herramientas digitales educativas para estudiantes, docentes y público general.',
+    editorialFocus: 'Crecimiento personal, comunicación sana y aprendizaje consciente apoyado en recursos digitales.',
+    accentHex: '#8FA7FF',
+    accentLabel: 'Índigo claro',
+    imageUrl: '/src/assets/images/school_education_human_1798320292869.jpg',
+    imageAlt: 'Pabellón arquitectónico contemporáneo en pizarra oscura al atardecer representando NEXUS Education & Human Development',
+    competencies: [
+      'Métodos de estudio, aprendizaje activo e IA educativa',
+      'Inteligencia emocional, comunicación asertiva y liderazgo',
+      'Bases introductorias de psicología y psicopedagogía',
+    ],
+    layoutVariant: 'split-balanced',
+  },
+  {
+    id: 'business-innovation',
+    index: '05',
+    name: 'NEXUS Business & Innovation',
+    shortName: 'Business & Innovation',
+    tagline: 'Emprendimiento digital, negocios con IA, marketing inicial, marca personal y productividad.',
+    description:
+      'Entrega herramientas prácticas y comprensibles para iniciar proyectos digitales, comunicar propuestas en redes sociales, organizar el trabajo diario y dar los primeros pasos en comercio electrónico.',
+    editorialFocus: 'Claridad estratégica y herramientas concretas para emprendedores, independientes y nuevos negocios.',
+    accentHex: '#A78BFA',
+    accentLabel: 'Lavanda',
+    imageUrl: '/src/assets/images/school_business_innovation_1798320294820.jpg',
+    imageAlt: 'Sede arquitectónica monolítica de vidrio oscuro y concreto al crepúsculo representando NEXUS Business & Innovation',
+    competencies: [
+      'Emprendimiento digital, comercio electrónico y marca personal',
+      'Marketing digital y redes sociales para negocios desde cero',
+      'Productividad y negocios potenciados con IA',
+    ],
+    layoutVariant: 'architectural-grid',
+  },
+];
+
+interface StarterCourseSeed {
+  id: string;
+  code: string;
+  title: string;
+  schoolId: SchoolId;
+  category: string;
+  durationWeeks: number;
+  totalHours: number;
+  modality: Course['modality'];
+  publicationStatus: PublicationStatus;
+  summary: string;
+  description: string;
+  objectives: string[];
+  prerequisites?: string[];
+  modules: [
+    { title: string; topics: string[] },
+    { title: string; topics: string[] },
+    { title: string; topics: string[] },
+  ];
+}
+
+const DEFAULT_STARTER_PREREQUISITES = [
+  'No se requieren conocimientos previos.',
+  'Computadora, tablet o smartphone con acceso a internet y disposición para realizar ejercicios prácticos.',
+];
+
+function buildStarterCourse(seed: StarterCourseSeed): Course {
+  return {
+    id: seed.id,
+    code: seed.code,
+    title: seed.title,
+    schoolId: seed.schoolId,
+    category: seed.category,
+    level: 'NEXUS 01 — STARTER',
+    durationWeeks: seed.durationWeeks,
+    durationLabel: `${seed.durationWeeks} semanas (propuesta)`,
+    totalHours: seed.totalHours,
+    modality: seed.modality,
+    publicationStatus: seed.publicationStatus,
+    summary: seed.summary,
+    description: seed.description,
+    objectives: seed.objectives,
+    prerequisites: seed.prerequisites ?? DEFAULT_STARTER_PREREQUISITES,
+    modules: seed.modules.map((mod, idx) => ({
+      code: `M${idx + 1}`,
+      title: mod.title,
+      topics: mod.topics,
+    })),
+    academicNotice: ACADEMIC_TRANSPARENCY_NOTICE,
+  };
+}
+
+const STARTER_SEEDS: StarterCourseSeed[] = [
+  // =========================================================================
+  // 01. NEXUS AI & TECHNOLOGY (8 programas)
+  // =========================================================================
+  {
+    id: 'ai-intro-ia-cero',
+    code: 'NX-AI-0101',
+    title: 'Introducción a la Inteligencia Artificial desde Cero',
+    schoolId: 'ai-technology',
+    category: 'Fundamentos de IA',
+    durationWeeks: 4,
+    totalHours: 24,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Comprende qué es la inteligencia artificial, cómo funciona en lenguaje cotidiano y cómo aprovecharla con criterio desde el primer día.',
+    description:
+      'Un recorrido accesible y libre de tecnicismos innecesarios para entender el ecosistema actual de inteligencia artificial, sus capacidades reales, sus límites y sus aplicaciones prácticas en la vida cotidiana, el estudio y el trabajo.',
+    objectives: [
+      'Entender los conceptos esenciales de la IA generativa y predictiva en lenguaje claro.',
+      'Identificar casos de uso útiles, riesgos frecuentes y buenas prácticas de privacidad.',
+      'Completar un primer kit práctico de tareas reales asistidas por IA.',
+    ],
+    modules: [
+      {
+        title: '¿Qué es y cómo funciona la IA hoy?',
+        topics: [
+          'Mapa claro de herramientas de texto, imagen, audio y video',
+          'Mitos, límites reales y verificación de información',
+        ],
+      },
+      {
+        title: 'Primeras aplicaciones prácticas sin experiencia previa',
+        topics: [
+          'Asistencia en lectura, síntesis, planeación y organización',
+          'Criterios de privacidad y uso responsable',
+        ],
+      },
+      {
+        title: 'Proyecto inicial aplicado',
+        topics: [
+          'Selección de un caso cotidiano o laboral',
+          'Diseño de flujo práctico personal con herramientas de IA',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-chatgpt-principiantes',
+    code: 'NX-AI-0102',
+    title: 'ChatGPT para Principiantes',
+    schoolId: 'ai-technology',
+    category: 'Asistentes Conversacionales',
+    durationWeeks: 4,
+    totalHours: 20,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende a conversar, redactar, resumir, investigar y organizar tareas cotidianas usando ChatGPT paso a paso.',
+    description:
+      'Programa práctico pensado para quienes abren ChatGPT por primera vez o desean pasar de preguntas sueltas a conversaciones estructuradas que ahorran tiempo y mejoran la calidad de sus textos y decisiones.',
+    objectives: [
+      'Configurar y navegar con soltura las funciones principales de ChatGPT.',
+      'Formular instrucciones claras para redactar, resumir, traducir y planificar.',
+      'Revisar y mejorar resultados iterando sobre cada respuesta.',
+    ],
+    modules: [
+      {
+        title: 'Primeros pasos y anatomía de una buena conversación',
+        topics: [
+          'Interfaz, historial, contextos y ajustes esenciales',
+          'Cómo dar contexto, tono y formato sin complicarse',
+        ],
+      },
+      {
+        title: 'Usos prácticos en escritura, estudio y organización',
+        topics: [
+          'Correos, resúmenes, listas de tareas y lluvia de ideas',
+          'Análisis de documentos y tablas sencillas',
+        ],
+      },
+      {
+        title: 'Práctica guiada con plantillas reutilizables',
+        topics: [
+          'Construcción de una biblioteca personal de instrucciones',
+          'Verificación de datos y control de estilo propio',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-ingenieria-prompts',
+    code: 'NX-AI-0103',
+    title: 'Ingeniería de Prompts',
+    schoolId: 'ai-technology',
+    category: 'Prompting Práctico',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'En vivo síncrono',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Domina estructuras claras para escribir instrucciones precisas que generen respuestas consistentes, útiles y confiables.',
+    description:
+      'Aprende a diseñar prompts como una habilidad transversal aplicable a cualquier asistente de IA. Trabajarás con patrones paso a paso, ejemplos de entrada/salida, roles y criterios de revisión.',
+    objectives: [
+      'Aplicar una estructura reproducible de rol, contexto, tarea, formato y límites.',
+      'Reducir ambigüedad y mejorar la precisión mediante iteración guiada.',
+      'Crear una colección de prompts reutilizables para proyectos propios.',
+    ],
+    modules: [
+      {
+        title: 'Estructura base de un prompt efectivo',
+        topics: [
+          'Componentes esenciales: rol, objetivo, audiencia y formato',
+          'Errores comunes que generan respuestas genéricas',
+        ],
+      },
+      {
+        title: 'Técnicas prácticas paso a paso',
+        topics: [
+          'Uso de ejemplos (few-shot), restricciones y listas de verificación',
+          'Descomposición de tareas complejas en pasos manejables',
+        ],
+      },
+      {
+        title: 'Laboratorio de prompts reutilizables',
+        topics: [
+          'Evaluación y mejora de resultados reales',
+          'Entrega de manual personal de prompts probados',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-vida-diaria',
+    code: 'NX-AI-0104',
+    title: 'Herramientas de IA para la Vida Diaria',
+    schoolId: 'ai-technology',
+    category: 'Productividad Personal',
+    durationWeeks: 4,
+    totalHours: 20,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Integra asistentes y aplicaciones de IA en tu rutina personal: finanzas básicas, viajes, lectura, organización y bienestar práctico.',
+    description:
+      'Enfocado en simplificar actividades diarias con herramientas accesibles desde computadora o teléfono. Ideal para cualquier persona curiosa que quiera beneficios tangibles sin curvas técnicas complejas.',
+    objectives: [
+      'Seleccionar herramientas seguras y sencillas para tareas cotidianas.',
+      'Organizar horarios, compras, viajes y metas personales con apoyo digital.',
+      'Mantener el control humano y proteger datos personales sensibles.',
+    ],
+    modules: [
+      {
+        title: 'Organización personal y manejo del tiempo',
+        topics: [
+          'Planificación semanal, recordatorios y listas inteligentes',
+          'Síntesis de artículos, audios y notas de voz',
+        ],
+      },
+      {
+        title: 'Vida práctica: hogar, viajes y presupuesto personal',
+        topics: [
+          'Itinerarios, menús semanales y comparativas claras',
+          'Organización básica de gastos personales',
+        ],
+      },
+      {
+        title: 'Rutina digital segura y equilibrada',
+        topics: [
+          'Qué información no compartir en herramientas públicas',
+          'Plan personal de adopción práctica',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-estudiantes-profesionales',
+    code: 'NX-AI-0105',
+    title: 'IA para Estudiantes y Profesionales',
+    schoolId: 'ai-technology',
+    category: 'Estudio y Trabajo',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Acelera tu estudio, síntesis de lecturas, preparación de informes y presentaciones manteniendo integridad y pensamiento propio.',
+    description:
+      'Diseñado para estudiantes universitarios, técnicos y profesionales de cualquier sector que buscan trabajar y estudiar con mayor claridad utilizando asistentes de IA como apoyo crítico y ético.',
+    objectives: [
+      'Usar IA para comprender textos complejos, preparar exámenes y estructurar proyectos.',
+      'Agilizar redacción de informes, minutas y comunicaciones profesionales.',
+      'Aplicar criterios de integridad académica, citas y verificación de fuentes.',
+    ],
+    modules: [
+      {
+        title: 'IA como tutor personal y apoyo al estudio',
+        topics: [
+          'Mapas conceptuales, autoevaluaciones y explicación por niveles',
+          'Uso ético y prevención de dependencia pasiva',
+        ],
+      },
+      {
+        title: 'Flujos de trabajo profesional cotidiano',
+        topics: [
+          'Síntesis de reuniones, borradores de documentos y hojas de cálculo',
+          'Preparación de entrevistas y actualización de perfil',
+        ],
+      },
+      {
+        title: 'Caso aplicado a tu área de estudio o empleo',
+        topics: [
+          'Diseño de rutina semanal asistida con verificación humana',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-automatizacion',
+    code: 'NX-AI-0106',
+    title: 'Automatización con IA',
+    schoolId: 'ai-technology',
+    category: 'Automatización No-Code',
+    durationWeeks: 6,
+    totalHours: 36,
+    modality: 'Laboratorio intensivo',
+    publicationStatus: 'Próxima apertura',
+    summary:
+      'Conecta formularios, correos, hojas de cálculo y asistentes de IA sin escribir código para eliminar tareas repetitivas.',
+    description:
+      'Introducción paso a paso a la automatización visual (no-code) combinada con IA. Aprenderás a identificar procesos repetitivos y construir flujos automáticos simples, comprensibles y fáciles de mantener.',
+    objectives: [
+      'Mapear tareas repetitivas que pueden automatizarse de forma segura.',
+      'Crear flujos visuales con disparadores, acciones y resúmenes con IA.',
+      'Probar, supervisar y corregir automatizaciones básicas sin programar.',
+    ],
+    modules: [
+      {
+        title: 'Pensamiento de procesos y lógica visual',
+        topics: [
+          'Eventos, condiciones y acciones explicados desde cero',
+          'Qué conviene automatizar y qué requiere revisión humana',
+        ],
+      },
+      {
+        title: 'Construcción de flujos no-code con IA',
+        topics: [
+          'Clasificación automática de mensajes y formularios',
+          'Conexión entre correos, notas y hojas de cálculo',
+        ],
+      },
+      {
+        title: 'Pruebas y mini-sistema operativo personal',
+        topics: [
+          'Control de errores y buenas prácticas de orden',
+          'Entrega de 2 automatizaciones funcionales de demostración',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-creacion-contenido',
+    code: 'NX-AI-0107',
+    title: 'Creación de Contenido con IA',
+    schoolId: 'ai-technology',
+    category: 'Contenido Digital',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Planifica, redacta y produce piezas digitales coherentes combinando tu voz propia con herramientas generativas.',
+    description:
+      'Aprende un método práctico para crear artículos, publicaciones, guiones, boletines y recursos visuales asistidos por IA sin perder autenticidad ni caer en textos genéricos.',
+    objectives: [
+      'Definir tu tono editorial y pilares temáticos antes de generar borradores.',
+      'Combinar herramientas de texto, imagen y audio en un flujo ordenado.',
+      'Editar y humanizar cada pieza antes de publicarla.',
+    ],
+    modules: [
+      {
+        title: 'Estrategia de contenido e identidad de voz',
+        topics: [
+          'Calendario editorial simple e investigación de temas',
+          'Cómo entrenar instrucciones con tu estilo propio',
+        ],
+      },
+      {
+        title: 'Producción multiformato asistida',
+        topics: [
+          'Posts, boletines, guiones breves y apoyos visuales',
+          'Reutilización inteligente de una idea en distintos formatos',
+        ],
+      },
+      {
+        title: 'Curaduría, edición y publicación',
+        topics: [
+          'Revisión de calidad, veracidad y coherencia visual',
+          'Portafolio inicial de piezas creadas',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-intro-programacion',
+    code: 'NX-AI-0108',
+    title: 'Introducción a la Programación con IA',
+    schoolId: 'ai-technology',
+    category: 'Programación Inicial',
+    durationWeeks: 6,
+    totalHours: 36,
+    modality: 'En vivo síncrono',
+    publicationStatus: 'Próxima apertura',
+    summary:
+      'Da tus primeros pasos en lógica de programación y crea pequeñas herramientas web guiándote con asistentes de IA.',
+    description:
+      'Pensado para personas que nunca han programado. Aprenderás los fundamentos de lógica, variables, decisiones y estructura web utilizando la IA como tutor paciente para comprender y probar cada línea de código.',
+    objectives: [
+      'Comprender los bloques fundamentales de la programación sin miedo al código.',
+      'Usar asistentes de IA para explicar errores, practicar ejercicios y prototipar.',
+      'Construir y entender una mini aplicación interactiva propia.',
+    ],
+    modules: [
+      {
+        title: 'Lógica básica y primeros pasos',
+        topics: [
+          'Cómo piensa un programa: entradas, pasos y resultados',
+          'Variables, condiciones y repeticiones con ejemplos cotidianos',
+        ],
+      },
+      {
+        title: 'La web desde cero con apoyo de IA',
+        topics: [
+          'Estructura HTML, estilos básicos e interactividad sencilla',
+          'Cómo pedir explicaciones y depurar errores paso a paso',
+        ],
+      },
+      {
+        title: 'Tu primera mini herramienta interactiva',
+        topics: [
+          'Planificación, construcción guiada y pruebas',
+          'Presentación del proyecto inicial',
+        ],
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 02. NEXUS MEDIA & PRODUCTION (8 programas)
+  // =========================================================================
+  {
+    id: 'med-videos-ia-cero',
+    code: 'NX-MD-0101',
+    title: 'Creación de Videos con IA desde Cero',
+    schoolId: 'media-production',
+    category: 'Video con IA',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende a transformar ideas y guiones breves en videos completos utilizando herramientas actuales de generación y montaje.',
+    description:
+      'Introducción práctica a la producción de video asistida por inteligencia artificial. Desde el concepto y las escenas clave hasta la narración, música de ambiente y ensamblado final.',
+    objectives: [
+      'Planificar secuencias cortas coherentes antes de generar clips.',
+      'Combinar generación de escenas, voz y subtítulos con criterio estético.',
+      'Exportar una pieza audiovisual breve lista para compartir.',
+    ],
+    modules: [
+      {
+        title: 'Del concepto al storyboard visual',
+        topics: [
+          'Estructura narrativa breve y descripción de planos',
+          'Coherencia visual entre escenas generadas',
+        ],
+      },
+      {
+        title: 'Generación de clips, voz y ritmo',
+        topics: [
+          'Prompts de cámara, luz y movimiento controlado',
+          'Narración, música de fondo y subtitulado legible',
+        ],
+      },
+      {
+        title: 'Ensamblado y pieza audiovisual inicial',
+        topics: [
+          'Edición final, formato vertical/horizontal y exportación',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'med-imagenes-ia',
+    code: 'NX-MD-0102',
+    title: 'Creación de Imágenes con IA',
+    schoolId: 'media-production',
+    category: 'Imagen Generativa',
+    durationWeeks: 4,
+    totalHours: 24,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Domina encuadre, iluminación, estilos y composición para generar imágenes expresivas y consistentes con IA.',
+    description:
+      'Aprende el vocabulario visual que marca la diferencia entre una imagen aleatoria y una pieza con dirección estética. Ideal para creadores, emprendedores y entusiastas visuales sin experiencia previa.',
+    objectives: [
+      'Describir sujeto, entorno, luz, encuadre y atmósfera con precisión.',
+      'Mantener coherencia de estilo en series de imágenes para proyectos.',
+      'Retocar, ajustar proporciones y preparar archivos para web o redes.',
+    ],
+    modules: [
+      {
+        title: 'Vocabulario visual para prompts de imagen',
+        topics: [
+          'Composición, luz natural/estudio, texturas y ángulos de cámara',
+          'Relaciones de aspecto y propósito de cada formato',
+        ],
+      },
+      {
+        title: 'Dirección de estilo y consistencia',
+        topics: [
+          'Series visuales coherentes y control de paleta cromática',
+          'Iteración, variaciones y correcciones básicas',
+        ],
+      },
+      {
+        title: 'Colección visual aplicada',
+        topics: [
+          'Creación de una serie de 6 imágenes con unidad estética',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'med-edicion-principiantes',
+    code: 'NX-MD-0103',
+    title: 'Edición de Video para Principiantes',
+    schoolId: 'media-production',
+    category: 'Edición Audiovisual',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'En vivo síncrono',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende corte, ritmo, audio limpio, títulos y exportación usando editores accesibles desde computadora o móvil.',
+    description:
+      'Curso práctico diseñado para quitar el miedo a la línea de tiempo. Dominarás los fundamentos universales del montaje para contar historias claras, dinámicas y agradables de ver.',
+    objectives: [
+      'Organizar material grabado y montar secuencias limpias en línea de tiempo.',
+      'Mejorar claridad de voz, balancear música y añadir subtítulos legibles.',
+      'Exportar videos optimizados sin pérdida innecesaria de calidad.',
+    ],
+    modules: [
+      {
+        title: 'Fundamentos del montaje y la línea de tiempo',
+        topics: [
+          'Importación, orden de clips y cortes con intención',
+          'Ritmo visual, planos de apoyo (B-roll) y transiciones sobrias',
+        ],
+      },
+      {
+        title: 'Audio, títulos y color inicial',
+        topics: [
+          'Limpieza básica de voz y niveles de música',
+          'Títulos limpios, subtítulos y corrección básica de luz',
+        ],
+      },
+      {
+        title: 'Proyecto de video editado completo',
+        topics: [
+          'Revisión de ritmo, exportación y entrega final',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'med-tiktok-reels-youtube',
+    code: 'NX-MD-0104',
+    title: 'Videos para TikTok, Reels y YouTube',
+    schoolId: 'media-production',
+    category: 'Formatos Digitales',
+    durationWeeks: 4,
+    totalHours: 24,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Planifica, graba y edita videos atractivos adaptados a las dinámicas de formato vertical y YouTube desde cero.',
+    description:
+      'Aprende a captar la atención de forma honesta, estructurar videos claros con equipo sencillo (como tu teléfono) y adaptar una misma idea a Reels, TikTok y YouTube.',
+    objectives: [
+      'Aplicar ganchos claros, desarrollo ágil y cierres con propósito.',
+      'Grabar con buena luz y sonido claro usando un smartphone.',
+      'Adaptar encuadres, portadas y ritmos a cada plataforma.',
+    ],
+    modules: [
+      {
+        title: 'Anatomía del video corto y largo actual',
+        topics: [
+          'Diferencias entre TikTok, Reels, Shorts y YouTube',
+          'Cómo estructurar ideas claras en 30–60 segundos',
+        ],
+      },
+      {
+        title: 'Grabación práctica con equipo accesible',
+        topics: [
+          'Encuadre, luz natural, estabilidad y sonido limpio',
+          'Presencia frente a cámara con naturalidad',
+        ],
+      },
+      {
+        title: 'Serie piloto multiplataforma',
+        topics: [
+          'Edición, portadas legibles y evaluación de 3 piezas',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'med-fotografia-digital',
+    code: 'NX-MD-0105',
+    title: 'Introducción a la Fotografía Digital',
+    schoolId: 'media-production',
+    category: 'Fotografía',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Desarrolla tu mirada fotográfica aprendiendo luz, composición, encuadre y revelado básico con cámara o smartphone.',
+    description:
+      'No necesitas equipo costoso para tomar fotografías memorables. Este programa te enseña a observar la luz, componer con intención y realizar ajustes básicos de color y contraste.',
+    objectives: [
+      'Comprender exposición, luz natural, enfoque y perspectiva.',
+      'Aplicar reglas de composición y narrativa visual en retrato y entorno.',
+      'Editar fotografías con naturalidad preservando detalle y atmósfera.',
+    ],
+    modules: [
+      {
+        title: 'Mirada, encuadre y composición',
+        topics: [
+          'Líneas, equilibrio, espacio negativo y punto de interés',
+          'Control práctico con smartphone o cámara inicial',
+        ],
+      },
+      {
+        title: 'La luz como herramienta narrativa',
+        topics: [
+          'Luz suave, contraluz, sombras y horarios favorables',
+          'Retrato cotidiano, objetos y espacios',
+        ],
+      },
+      {
+        title: 'Edición básica y serie fotográfica',
+        topics: [
+          'Ajustes de exposición, contraste y temperatura de color',
+          'Curaduría de una serie fotográfica coherente',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'med-guion-videos-cortos',
+    code: 'NX-MD-0106',
+    title: 'Guion para Videos Cortos',
+    schoolId: 'media-production',
+    category: 'Narrativa Audiovisual',
+    durationWeeks: 4,
+    totalHours: 20,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Escribe guiones claros, memorables y fáciles de grabar para videos educativos, creativos o de emprendimiento.',
+    description:
+      'Todo gran video comienza en una página clara. Aprenderás estructuras narrativas breves para transformar temas complejos o ideas cotidianas en guiones con ritmo visual y verbal.',
+    objectives: [
+      'Definir un mensaje central único para cada video corto.',
+      'Redactar inicios atractivos, desarrollos ordenados y cierres claros.',
+      'Construir guiones técnicos sencillos con indicaciones de imagen y voz.',
+    ],
+    modules: [
+      {
+        title: 'Idea central y estructura en 3 actos breves',
+        topics: [
+          'Claridad de mensaje, conflicto simple y promesa al espectador',
+          'Tipos de apertura según intención (educativa, historia, demostración)',
+        ],
+      },
+      {
+        title: 'Escritura para ser hablada y vista',
+        topics: [
+          'Lenguaje natural, pausas y economía de palabras',
+          'Guion a dos columnas: lo que se escucha y lo que se ve',
+        ],
+      },
+      {
+        title: 'Carpeta de guiones listos para producir',
+        topics: [
+          'Revisión en voz alta y entrega de 5 guiones breves',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'med-personajes-ia',
+    code: 'NX-MD-0107',
+    title: 'Creación de Personajes con IA',
+    schoolId: 'media-production',
+    category: 'Diseño de Personajes',
+    durationWeeks: 5,
+    totalHours: 28,
+    modality: 'Laboratorio intensivo',
+    publicationStatus: 'Próxima apertura',
+    summary:
+      'Diseña personajes originales con rasgos, vestuario, expresiones y coherencia visual para historias y proyectos digitales.',
+    description:
+      'Aprende a conceptualizar personajes memorables desde su personalidad y silueta hasta hojas de referencia consistentes generadas y refinadas con herramientas accesibles de IA.',
+    objectives: [
+      'Definir ficha de personalidad, estilo visual y paleta de un personaje.',
+      'Lograr consistencia de rostro, vestuario y poses en distintas escenas.',
+      'Integrar personajes en relatos ilustrados o videos cortos.',
+    ],
+    modules: [
+      {
+        title: 'Concepto, personalidad y silueta',
+        topics: [
+          'Creación de ficha creativa y referencias visuales',
+          'Elección de estilo (ilustrado, 3D estilizado, editorial)',
+        ],
+      },
+      {
+        title: 'Consistencia visual y expresiones',
+        topics: [
+          'Hojas de vistas, gestos y control de vestuario',
+          'Técnicas prácticas para mantener rasgos estables',
+        ],
+      },
+      {
+        title: 'Escenas narrativas con tu personaje',
+        topics: [
+          'Presentación de un universo visual breve con 4 escenas',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'med-animacion-digital',
+    code: 'NX-MD-0108',
+    title: 'Introducción a la Animación Digital',
+    schoolId: 'media-production',
+    category: 'Animación',
+    durationWeeks: 6,
+    totalHours: 36,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'En preparación académica',
+    summary:
+      'Descubre los principios esenciales del movimiento y crea tus primeras animaciones digitales cortas desde cero.',
+    description:
+      'Acercamiento práctico y disfrutable a la animación 2D y gráfica inicial. Aprenderás ritmo, fotogramas clave y fluidez con herramientas amigables para principiantes.',
+    objectives: [
+      'Aplicar principios básicos de movimiento: tiempo, anticipación y suavizado.',
+      'Animar textos, elementos gráficos y escenas simples en 2D.',
+      'Exportar micro-animaciones limpias para video o redes.',
+    ],
+    modules: [
+      {
+        title: 'Principios del movimiento comprensibles',
+        topics: [
+          'Fotogramas clave, velocidad y sensación de peso',
+          'Bucle de animación simple y ritmo visual',
+        ],
+      },
+      {
+        title: 'Animación gráfica y narrativa breve',
+        topics: [
+          'Movimiento de textos, íconos y capas ilustradas',
+          'Sincronización sencilla con sonido',
+        ],
+      },
+      {
+        title: 'Micro-pieza animada final',
+        topics: [
+          'Pulido de transiciones y exportación',
+        ],
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 03. NEXUS DESIGN & CREATIVE (8 programas)
+  // =========================================================================
+  {
+    id: 'des-intro-diseno-grafico',
+    code: 'NX-DS-0101',
+    title: 'Introducción al Diseño Gráfico',
+    schoolId: 'design-creative',
+    category: 'Fundamentos Visuales',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende composición, jerarquía, color y tipografía para crear piezas visuales claras, ordenadas y atractivas desde cero.',
+    description:
+      'La puerta de entrada al pensamiento visual. Sin exigir software complejo previo, entrenarás los principios que hacen que un afiche, una presentación o un post se vean profesionales.',
+    objectives: [
+      'Organizar información visual mediante jerarquía, alineación y contraste.',
+      'Combinar tipografías y paletas de color con legibilidad.',
+      'Diseñar un conjunto inicial de piezas gráficas coherentes.',
+    ],
+    modules: [
+      {
+        title: 'Composición, retícula y jerarquía visual',
+        topics: [
+          'Proximidad, alineación, espacio en blanco y foco',
+          'Cómo guiar la lectura sin recargar el diseño',
+        ],
+      },
+      {
+        title: 'Color y tipografía para principiantes',
+        topics: [
+          'Contraste accesible y paletas equilibradas',
+          'Combinación práctica de fuentes para títulos y lectura',
+        ],
+      },
+      {
+        title: 'Taller de piezas aplicadas',
+        topics: [
+          'Diseño de cartel digital, tarjeta y publicación editorial',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'des-canva-cero',
+    code: 'NX-DS-0102',
+    title: 'Canva desde Cero',
+    schoolId: 'design-creative',
+    category: 'Herramientas de Diseño',
+    durationWeeks: 4,
+    totalHours: 20,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Domina Canva de forma ordenada para crear gráficos, documentos, presentaciones y recursos visuales sin depender de plantillas genéricas.',
+    description:
+      'Aprende a usar Canva con criterio de diseño: desde el manejo fluido de capas, cuadrículas y kits de marca hasta la creación de plantillas propias listas para reutilizar.',
+    objectives: [
+      'Manejar herramientas de maquetación, capas, guías y estilos en Canva.',
+      'Adaptar y personalizar diseños para lograr un acabado original y limpio.',
+      'Exportar archivos correctamente para pantalla e impresión básica.',
+    ],
+    modules: [
+      {
+        title: 'Espacio de trabajo y diseño limpio',
+        topics: [
+          'Formatos, márgenes, alineación y gestión de elementos',
+          'Cómo evitar diseños saturados al usar plantillas',
+        ],
+      },
+      {
+        title: 'Sistemas reutilizables y formatos cotidianos',
+        topics: [
+          'Kits visuales, carruseles, documentos y presentaciones',
+          'Funciones asistidas y organización de carpetas',
+        ],
+      },
+      {
+        title: 'Kit visual práctico personal',
+        topics: [
+          'Entrega de 5 plantillas editables coherentes',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'des-redes-sociales',
+    code: 'NX-DS-0103',
+    title: 'Diseño para Redes Sociales',
+    schoolId: 'design-creative',
+    category: 'Comunicación Visual',
+    durationWeeks: 4,
+    totalHours: 24,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Crea carruseles, portadas, historias y sistemas gráficos coherentes pensados para leerse bien en pantalla móvil.',
+    description:
+      'Programa orientado a emprendedores, creadores y principiantes que quieren darle orden, legibilidad y personalidad a sus canales digitales mediante piezas diseñadas con intención.',
+    objectives: [
+      'Diseñar carruseles y publicaciones legibles en pantallas pequeñas.',
+      'Construir una línea visual reconocible entre distintos formatos.',
+      'Agilizar la producción semanal mediante plantillas modulares.',
+    ],
+    modules: [
+      {
+        title: 'Lectura móvil y arquitectura de carruseles',
+        topics: [
+          'Formatos actuales, márgenes seguros y tamaños de texto',
+          'Portadas claras y ritmo visual diapositiva por diapositiva',
+        ],
+      },
+      {
+        title: 'Coherencia de perfil y variedad visual',
+        topics: [
+          'Equilibrio entre fotografía, tipografía y gráficos simples',
+          'Sistema de 4 tipos de publicación reutilizables',
+        ],
+      },
+      {
+        title: 'Pack visual de muestra',
+        topics: [
+          'Creación y revisión de un set completo para una cuenta demo',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'des-identidad-visual',
+    code: 'NX-DS-0104',
+    title: 'Identidad Visual',
+    schoolId: 'design-creative',
+    category: 'Branding Inicial',
+    durationWeeks: 6,
+    totalHours: 36,
+    modality: 'En vivo síncrono',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende a construir la identidad gráfica de un proyecto: concepto, paleta, tipografía, marca básica y guía de uso.',
+    description:
+      'Introduce paso a paso el proceso creativo detrás de una identidad visual sólida. Ideal para quienes inician en branding o desean estructurar la imagen de su propio emprendimiento.',
+    objectives: [
+      'Traducir valores y personalidad de un proyecto en un tablero visual.',
+      'Definir paleta de colores, sistema tipográfico y estilo fotográfico.',
+      'Documentar una mini guía de identidad clara y aplicable.',
+    ],
+    modules: [
+      {
+        title: 'Concepto y territorio visual',
+        topics: [
+          'Brief básico, personalidad y referentes visuales (moodboard)',
+          'Diferenciación y coherencia de mensaje',
+        ],
+      },
+      {
+        title: 'Elementos de identidad gráfica',
+        topics: [
+          'Logotipo/wordmark sencillo, colores y tipografía funcional',
+          'Aplicaciones digitales cotidianas',
+        ],
+      },
+      {
+        title: 'Mini manual de identidad visual',
+        topics: [
+          'Presentación clara de usos correctos e incorrectos',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'des-intro-ux-ui',
+    code: 'NX-DS-0105',
+    title: 'Introducción al UX/UI',
+    schoolId: 'design-creative',
+    category: 'Experiencia e Interfaces',
+    durationWeeks: 6,
+    totalHours: 36,
+    modality: 'En vivo síncrono',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Da tus primeros pasos en el diseño de apps y sitios web entendiendo a las personas usuarias y creando prototipos claros.',
+    description:
+      'Explora desde cero qué hace que una aplicación o página web sea fácil, clara y agradable de usar. Aprenderás flujo de pantallas, bocetos iniciales (wireframes) y prototipado visual.',
+    objectives: [
+      'Diferenciar experiencia de usuario (UX) y diseño de interfaz (UI) en la práctica.',
+      'Mapear recorridos sencillos y diseñar bocetos de pantallas centrados en el usuario.',
+      'Construir un primer prototipo interactivo de 4 a 6 pantallas.',
+    ],
+    modules: [
+      {
+        title: 'Pensar desde la persona usuaria (UX)',
+        topics: [
+          'Empatía, arquitectura de información y flujos simples',
+          'Principios de usabilidad y accesibilidad básica',
+        ],
+      },
+      {
+        title: 'Diseño de pantallas claras (UI)',
+        topics: [
+          'Bocetos rápidos, espaciado, botones y jerarquía visual',
+          'Primer contacto con componentes y diseño responsivo',
+        ],
+      },
+      {
+        title: 'Prototipo inicial navegable',
+        topics: [
+          'Prueba sencilla con usuarios y mejoras basadas en hallazgos',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'des-presentaciones-pro',
+    code: 'NX-DS-0106',
+    title: 'Presentaciones Profesionales',
+    schoolId: 'design-creative',
+    category: 'Comunicación Ejecutiva',
+    durationWeeks: 4,
+    totalHours: 20,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Transforma diapositivas saturadas de texto en presentaciones claras, visuales y persuasivas para estudio o trabajo.',
+    description:
+      'Aprende a sintetizar ideas complejas, estructurar una narrativa clara y diseñar diapositivas limpias que acompañen tu exposición sin distraer a la audiencia.',
+    objectives: [
+      'Estructurar una presentación con hilo narrativo comprensible.',
+      'Reducir texto excesivo usando gráficos simples, jerarquía y espacio.',
+      'Crear una plantilla base profesional y una presentación final completa.',
+    ],
+    modules: [
+      {
+        title: 'Guion y síntesis antes de diseñar',
+        topics: [
+          'Una idea por diapositiva y secuencia lógica de argumentos',
+          'Selección de datos clave y titulares que resumen',
+        ],
+      },
+      {
+        title: 'Diseño visual limpio de diapositivas',
+        topics: [
+          'Retículas, contraste, gráficos claros e imágenes bien integradas',
+          'Ritmo visual y transiciones sobrias',
+        ],
+      },
+      {
+        title: 'Rediseño práctico de presentación real',
+        topics: [
+          'Antes y después de una presentación académica o laboral',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'des-ilustracion-digital',
+    code: 'NX-DS-0107',
+    title: 'Ilustración Digital',
+    schoolId: 'design-creative',
+    category: 'Ilustración',
+    durationWeeks: 6,
+    totalHours: 36,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Próxima apertura',
+    summary:
+      'Iníciate en el dibujo y la ilustración digital aprendiendo formas básicas, capas, color, luz y estilo propio.',
+    description:
+      'Un espacio práctico para empezar a ilustrar en digital sin presión académica previa. Trabajarás desde el boceto de formas simples hasta una ilustración terminada con color y textura.',
+    objectives: [
+      'Manejar pinceles, capas, trazos y paletas en entorno digital.',
+      'Construir ilustraciones a partir de formas geométricas y bocetos claros.',
+      'Aplicar luz, sombra básica y textura para dar profundidad.',
+    ],
+    modules: [
+      {
+        title: 'Primeros trazos, formas y boceto digital',
+        topics: [
+          'Configuración de lienzo, pinceles esenciales y control de capas',
+          'Síntesis de objetos y escenas con formas básicas',
+        ],
+      },
+      {
+        title: 'Color, luz y atmósfera',
+        topics: [
+          'Paletas armónicas, sombras simples y texturas sutiles',
+          'Exploración inicial de estilo personal',
+        ],
+      },
+      {
+        title: 'Ilustración editorial terminada',
+        topics: [
+          'Proceso completo del boceto al archivo final',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'des-diseno-con-ia',
+    code: 'NX-DS-0108',
+    title: 'Diseño con Herramientas de IA',
+    schoolId: 'design-creative',
+    category: 'Diseño Asistido por IA',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'Laboratorio intensivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Combina criterio de diseño con herramientas generativas para idear, crear recursos gráficos y acelerar proyectos visuales.',
+    description:
+      'Aprende a usar la IA como aliada creativa —no como sustituto de tu criterio— para explorar conceptos, generar fondos, mockups e ilustraciones y finalizar piezas con acabado profesional.',
+    objectives: [
+      'Usar herramientas de IA en la fase de ideación y exploración visual.',
+      'Integrar recursos generados dentro de composiciones limpias y tipografía real.',
+      'Mantener coherencia estética y ética creativa en tus proyectos.',
+    ],
+    modules: [
+      {
+        title: 'Ideación creativa y dirección asistida',
+        topics: [
+          'Moodboards rápidos, exploración de estilos y referencias',
+          'Criterio estético para seleccionar y descartar salidas',
+        ],
+      },
+      {
+        title: 'Producción híbrida: IA + edición manual',
+        topics: [
+          'Generación de fondos, texturas, íconos y escenas',
+          'Maquetación final con tipografía nítida y jerarquía real',
+        ],
+      },
+      {
+        title: 'Proyecto visual integrado',
+        topics: [
+          'Campaña o serie gráfica creada con flujo híbrido',
+        ],
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 04. NEXUS EDUCATION & HUMAN DEVELOPMENT (8 programas)
+  // =========================================================================
+  {
+    id: 'edu-tecnicas-estudio',
+    code: 'NX-ED-0101',
+    title: 'Técnicas de Estudio',
+    schoolId: 'education-human',
+    category: 'Aprendizaje Efectivo',
+    durationWeeks: 4,
+    totalHours: 20,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende métodos probados para comprender mejor, retener lo importante, vencer la procrastinación y organizar tus sesiones de estudio.',
+    description:
+      'Programa práctico para estudiantes, autodidactas y profesionales que desean estudiar con menos desgaste y mejores resultados utilizando recuperación activa, resúmenes efectivos y gestión de atención.',
+    objectives: [
+      'Sustituir la relectura pasiva por estrategias activas de comprensión y memoria.',
+      'Organizar bloques de estudio sostenibles sin saturación.',
+      'Tomar apuntes claros que faciliten repasar y aplicar lo aprendido.',
+    ],
+    modules: [
+      {
+        title: 'Cómo aprende la memoria y el foco',
+        topics: [
+          'Atención profunda, manejo de distracciones y bloques de estudio',
+          'Planificación realista de metas semanales',
+        ],
+      },
+      {
+        title: 'Métodos activos de estudio y síntesis',
+        topics: [
+          'Recuerdo activo, repetición espaciada y mapas conceptuales',
+          'Método Cornell y explicación con palabras propias',
+        ],
+      },
+      {
+        title: 'Tu sistema personal de aprendizaje',
+        topics: [
+          'Aplicación en una materia o tema real del participante',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'edu-intro-psicologia',
+    code: 'NX-ED-0102',
+    title: 'Introducción a la Psicología',
+    schoolId: 'education-human',
+    category: 'Ciencias Humanas',
+    durationWeeks: 6,
+    totalHours: 32,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Explora los fundamentos de la mente, la conducta, la percepción, la motivación y los vínculos humanos en lenguaje claro.',
+    description:
+      'Acercamiento riguroso y accesible a las bases de la psicología general para público curioso, estudiantes y personas interesadas en comprender mejor los procesos cognitivos, emocionales y sociales.',
+    objectives: [
+      'Conocer las principales áreas de estudio y enfoques de la psicología.',
+      'Comprender procesos básicos como atención, memoria, emoción y aprendizaje.',
+      'Reflexionar con criterio sobre conducta cotidiana y bienestar (con enfoque educativo, no clínico).',
+    ],
+    modules: [
+      {
+        title: 'Fundamentos y áreas de la psicología',
+        topics: [
+          'Qué estudia la psicología y cómo observa la conducta humana',
+          'Percepción, atención y memoria cotidiana',
+        ],
+      },
+      {
+        title: 'Emoción, motivación y hábitos',
+        topics: [
+          'Cómo se forman los hábitos y qué impulsa la motivación',
+          'Estrés cotidiano y mecanismos básicos de regulación',
+        ],
+      },
+      {
+        title: 'Psicología social y relaciones cotidianas',
+        topics: [
+          'Empatía, influencia social y toma de decisiones',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'edu-inteligencia-emocional',
+    code: 'NX-ED-0103',
+    title: 'Inteligencia Emocional',
+    schoolId: 'education-human',
+    category: 'Desarrollo Humano',
+    durationWeeks: 5,
+    totalHours: 25,
+    modality: 'En vivo síncrono',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Desarrolla autoconocimiento, regulación emocional y empatía práctica para mejorar tus decisiones y relaciones.',
+    description:
+      'Programa vivencial y claro orientado a reconocer emociones sin juzgarlas, responder con serenidad ante la presión y construir vínculos más sanos en el entorno personal y laboral.',
+    objectives: [
+      'Identificar emociones, detonantes y patrones habituales de respuesta.',
+      'Aplicar herramientas cotidianas de pausa y autorregulación.',
+      'Practicar escucha empática y límites saludables.',
+    ],
+    modules: [
+      {
+        title: 'Autoconocimiento y mapa emocional',
+        topics: [
+          'Vocabulario emocional y señalización corporal',
+          'Diferencia entre sentir, interpretar y reaccionar',
+        ],
+      },
+      {
+        title: 'Autorregulación y manejo de presión',
+        topics: [
+          'Pausas conscientes, reencuadre cognitivo y gestión de frustración',
+          'Hábitos de claridad mental',
+        ],
+      },
+      {
+        title: 'Empatía y vínculos constructivos',
+        topics: [
+          'Escucha activa y acuerdos en contextos de tensión',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'edu-comunicacion-asertiva',
+    code: 'NX-ED-0104',
+    title: 'Comunicación Asertiva',
+    schoolId: 'education-human',
+    category: 'Comunicación',
+    durationWeeks: 4,
+    totalHours: 20,
+    modality: 'En vivo síncrono',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Expresa tus ideas, necesidades y desacuerdos con claridad, firmeza y respeto en conversaciones diarias y laborales.',
+    description:
+      'Entrenamiento práctico para salir de la pasividad o la reactividad en conversaciones difíciles. Aprenderás estructuras verbales concretas para pedir, decir que no y dar retroalimentación constructiva.',
+    objectives: [
+      'Distinguir estilos de comunicación pasivo, agresivo y asertivo.',
+      'Formular mensajes claros en primera persona sin ambigüedad.',
+      'Conducir conversaciones difíciles y dar feedback respetuoso.',
+    ],
+    modules: [
+      {
+        title: 'Bases de la asertividad y escucha real',
+        topics: [
+          'Claridad de intención, tono y lenguaje no verbal',
+          'Cómo escuchar antes de responder',
+        ],
+      },
+      {
+        title: 'Herramientas para conversaciones reales',
+        topics: [
+          'Cómo decir que no, poner límites y hacer solicitudes concretas',
+          'Retroalimentación enfocada en hechos y acuerdos',
+        ],
+      },
+      {
+        title: 'Práctica de escenarios cotidianos',
+        topics: [
+          'Guiones prácticos para entorno familiar, académico y laboral',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'edu-intro-psicopedagogia',
+    code: 'NX-ED-0105',
+    title: 'Introducción a la Psicopedagogía',
+    schoolId: 'education-human',
+    category: 'Educación y Aprendizaje',
+    durationWeeks: 6,
+    totalHours: 32,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Próxima apertura',
+    summary:
+      'Comprende cómo aprenden las personas a lo largo de la vida y qué factores influyen en la motivación y el acompañamiento educativo.',
+    description:
+      'Panorama introductorio dirigido a personas interesadas en educación, acompañamiento escolar y formación. Presenta bases comprensibles sobre estilos de aprendizaje, contextos y estrategias de apoyo.',
+    objectives: [
+      'Comprender el objeto de estudio y alcance educativo de la psicopedagogía.',
+      'Reconocer factores cognitivos, emocionales y contextuales del aprendizaje.',
+      'Diseñar estrategias básicas de acompañamiento respetuoso (enfoque introductorio, no habilitante clínico).',
+    ],
+    modules: [
+      {
+        title: '¿Cómo ocurre el aprendizaje humano?',
+        topics: [
+          'Relación entre desarrollo cognitivo, emoción y entorno',
+          'Diversidad de ritmos y formas de aprender',
+        ],
+      },
+      {
+        title: 'Observación de barreras y apoyos cotidianos',
+        topics: [
+          'Atención, comprensión lectora y organización del estudio',
+          'El papel de la familia y el entorno educativo',
+        ],
+      },
+      {
+        title: 'Diseño de actividades de acompañamiento',
+        topics: [
+          'Propuesta práctica de guía didáctica accesible',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'edu-herramientas-digitales',
+    code: 'NX-ED-0106',
+    title: 'Herramientas Digitales para la Educación',
+    schoolId: 'education-human',
+    category: 'Tecnología Educativa',
+    durationWeeks: 5,
+    totalHours: 28,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Integra pizarras colaborativas, cuestionarios interactivos, recursos visuales y organización digital para clases más dinámicas.',
+    description:
+      'Pensado para docentes, tutores, talleristas y estudiantes de educación que buscan usar recursos digitales sencillos y efectivos para mejorar la participación y la claridad de sus clases.',
+    objectives: [
+      'Seleccionar herramientas digitales según el objetivo pedagógico y no por moda.',
+      'Crear actividades interactivas, materiales visuales y evaluaciones formativas.',
+      'Organizar aulas virtuales claras y accesibles para todo tipo de estudiante.',
+    ],
+    modules: [
+      {
+        title: 'Ecosistema práctico del aula digital',
+        topics: [
+          'Organización de materiales, calendarios y entregas',
+          'Accesibilidad y claridad en entornos virtuales',
+        ],
+      },
+      {
+        title: 'Dinámicas interactivas y recursos visuales',
+        topics: [
+          'Pizarras colaborativas, encuestas y actividades participativas',
+          'Creación de guías visuales y micro-cápsulas explicativas',
+        ],
+      },
+      {
+        title: 'Diseño de una sesión educativa digital',
+        topics: [
+          'Armado y prueba de una clase completa con recursos integrados',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'edu-ia-aprendizaje',
+    code: 'NX-ED-0107',
+    title: 'IA Aplicada al Aprendizaje',
+    schoolId: 'education-human',
+    category: 'Innovación Educativa',
+    durationWeeks: 5,
+    totalHours: 28,
+    modality: 'En vivo síncrono',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende a usar la inteligencia artificial para personalizar el estudio, explicar conceptos difíciles y diseñar prácticas formativas éticas.',
+    description:
+      'Dirigido tanto a personas que aprenden como a quienes enseñan. Explora cómo convertir los asistentes de IA en compañeros de práctica, generación de ejemplos y retroalimentación sin reemplazar el esfuerzo comprensivo.',
+    objectives: [
+      'Usar IA para adaptar explicaciones, ejemplos y ejercicios a distintos niveles.',
+      'Diseñar actividades que promuevan pensamiento crítico y verificación.',
+      'Establecer acuerdos transparentes sobre el uso responsable de IA al aprender.',
+    ],
+    modules: [
+      {
+        title: 'Aprendizaje activo asistido por IA',
+        topics: [
+          'Diálogo socrático, analogías y práctica guiada',
+          'Cómo evitar respuestas superficiales o memorización vacía',
+        ],
+      },
+      {
+        title: 'Creación de recursos y autoevaluaciones',
+        topics: [
+          'Guías de estudio, casos prácticos y rúbricas sencillas',
+          'Revisión crítica de información y fuentes',
+        ],
+      },
+      {
+        title: 'Experiencia de aprendizaje personalizada',
+        topics: [
+          'Diseño de una ruta práctica asistida por IA',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'edu-liderazgo',
+    code: 'NX-ED-0108',
+    title: 'Habilidades de Liderazgo',
+    schoolId: 'education-human',
+    category: 'Liderazgo y Equipos',
+    durationWeeks: 5,
+    totalHours: 25,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Desarrolla criterio, delegación clara, coordinación de equipos y liderazgo cercano basado en confianza y resultados.',
+    description:
+      'Pensado para quienes coordinan proyectos, lideran por primera vez o desean fortalecer su capacidad de influir positivamente en grupos de estudio, comunidad o trabajo.',
+    objectives: [
+      'Alinear objetivos, roles y expectativas con claridad.',
+      'Conducir reuniones útiles, delegar con confianza y dar seguimiento sano.',
+      'Resolver desacuerdos cotidianos fortaleciendo la colaboración.',
+    ],
+    modules: [
+      {
+        title: 'Liderazgo personal y credibilidad',
+        topics: [
+          'Autoliderazgo, claridad de propósito y toma de decisiones',
+          'Construcción de confianza en grupos diversos',
+        ],
+      },
+      {
+        title: 'Coordinación de personas y proyectos',
+        topics: [
+          'Delegación clara, reuniones breves y acuerdos visibles',
+          'Acompañamiento y reconocimiento efectivo',
+        ],
+      },
+      {
+        title: 'Plan personal de liderazgo práctico',
+        topics: [
+          'Aplicación a un equipo o iniciativa real',
+        ],
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 05. NEXUS BUSINESS & INNOVATION (8 programas)
+  // =========================================================================
+  {
+    id: 'biz-emprendimiento-digital',
+    code: 'NX-BI-0101',
+    title: 'Emprendimiento Digital',
+    schoolId: 'business-innovation',
+    category: 'Emprendimiento',
+    durationWeeks: 6,
+    totalHours: 36,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Convierte una idea en una oferta digital concreta: validación temprana, propuesta de valor y primeros pasos sostenibles.',
+    description:
+      'Guía paso a paso para personas que desean emprender en internet sin experiencia empresarial previa. Aprenderás a detectar problemas reales, estructurar una oferta sencilla y probarla con baja inversión.',
+    objectives: [
+      'Identificar una necesidad concreta y definir a quién ayudas.',
+      'Diseñar una propuesta de valor comprensible y un producto o servicio mínimo.',
+      'Trazar un plan inicial realista de validación y primeros clientes.',
+    ],
+    modules: [
+      {
+        title: 'De la idea al problema real',
+        topics: [
+          'Cómo elegir un nicho claro y escuchar a clientes potenciales',
+          'Propuesta de valor explicada en una frase',
+        ],
+      },
+      {
+        title: 'Diseño de oferta y validación temprana',
+        topics: [
+          'Servicios digitales, productos y pruebas rápidas de interés',
+          'Estructura básica de costos y sostenibilidad',
+        ],
+      },
+      {
+        title: 'Hoja de ruta de lanzamiento inicial',
+        topics: [
+          'Presentación del plan de proyecto digital',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'biz-negocios-con-ia',
+    code: 'NX-BI-0102',
+    title: 'Negocios con IA',
+    schoolId: 'business-innovation',
+    category: 'Innovación y Negocios',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'En vivo síncrono',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aplica herramientas de IA en pequeños negocios e iniciativas independientes para ahorrar tiempo, atender mejor y crear ofertas nuevas.',
+    description:
+      'Enfocado en casos prácticos y realistas para emprendedores, freelancers y pequeños negocios. Sin promesas exageradas, verás cómo usar la IA en atención al cliente, análisis básico, contenido y operación.',
+    objectives: [
+      'Detectar procesos concretos donde la IA aporta valor real a un negocio.',
+      'Crear materiales comerciales, respuestas frecuentes y propuestas con agilidad.',
+      'Evaluar costos, privacidad y límites antes de adoptar nuevas herramientas.',
+    ],
+    modules: [
+      {
+        title: 'Mapa práctico de IA para pequeños negocios',
+        topics: [
+          'Operación diaria, atención a clientes y comunicación comercial',
+          'Cómo separar utilidad real de ruido tecnológico',
+        ],
+      },
+      {
+        title: 'Casos aplicados en ventas, servicio y operación',
+        topics: [
+          'Catálogos, propuestas, guías de atención y análisis simple',
+          'Diseño de servicios asistidos por IA',
+        ],
+      },
+      {
+        title: 'Plan de implementación gradual',
+        topics: [
+          'Selección de 3 mejoras concretas para tu negocio o proyecto',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'biz-marketing-principiantes',
+    code: 'NX-BI-0103',
+    title: 'Marketing Digital para Principiantes',
+    schoolId: 'business-innovation',
+    category: 'Marketing Digital',
+    durationWeeks: 5,
+    totalHours: 30,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Comprende los fundamentos del marketing digital: audiencia, mensaje, canales, contenido y medición básica desde cero.',
+    description:
+      'Un recorrido claro por las bases del marketing actual para quienes desean dar a conocer un proyecto, servicio o marca sin perderse en jerga técnica ni métricas vacías.',
+    objectives: [
+      'Definir cliente ideal, mensaje claro y propuesta diferenciada.',
+      'Elegir los canales digitales adecuados según tu proyecto.',
+      'Leer indicadores básicos para saber qué acciones realmente funcionan.',
+    ],
+    modules: [
+      {
+        title: 'Fundamentos: audiencia, valor y recorrido del cliente',
+        topics: [
+          'Cómo descubren y eligen las personas en entornos digitales',
+          'Claridad de oferta y confianza antes de vender',
+        ],
+      },
+      {
+        title: 'Canales y contenidos con propósito',
+        topics: [
+          'Redes sociales, buscadores, correo y páginas de aterrizaje',
+          'Plan de contenidos simple y constante',
+        ],
+      },
+      {
+        title: 'Medición inicial y mini plan de marketing',
+        topics: [
+          'Indicadores esenciales y plan práctico de 30 días',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'biz-redes-negocios',
+    code: 'NX-BI-0104',
+    title: 'Redes Sociales para Negocios',
+    schoolId: 'business-innovation',
+    category: 'Social Media',
+    durationWeeks: 4,
+    totalHours: 24,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Convierte las redes sociales de tu negocio en un canal ordenado de visibilidad, confianza y conversación con clientes.',
+    description:
+      'Aprende a gestionar redes sociales con enfoque comercial práctico: optimización de perfil, pilares de contenido, atención de mensajes y constancia realista para equipos pequeños.',
+    objectives: [
+      'Optimizar biografía, enlaces y presentación visual de un negocio.',
+      'Planificar un calendario semanal sostenible de publicaciones.',
+      'Atender consultas y convertir conversaciones en oportunidades.',
+    ],
+    modules: [
+      {
+        title: 'Perfil profesional y posicionamiento claro',
+        topics: [
+          'Elección de plataformas prioritarias y mensaje de perfil',
+          'Catálogo visual y destacados útiles',
+        ],
+      },
+      {
+        title: 'Contenido que educa, muestra y genera confianza',
+        topics: [
+          'Pilares de publicación y formatos de mayor claridad',
+          'Rutina semanal de producción sin agotamiento',
+        ],
+      },
+      {
+        title: 'Comunidad, mensajes y revisión mensual',
+        topics: [
+          'Respuestas claras, seguimiento y lectura de resultados básicos',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'biz-marca-personal',
+    code: 'NX-BI-0105',
+    title: 'Marca Personal',
+    schoolId: 'business-innovation',
+    category: 'Posicionamiento',
+    durationWeeks: 4,
+    totalHours: 22,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Define tu propuesta profesional, comunica tu experiencia con autenticidad y construye una presencia digital coherente.',
+    description:
+      'Para profesionales, estudiantes y creadores que desean visibilizar su trabajo con honestidad y claridad, construyendo reputación alrededor de lo que saben hacer y aportar.',
+    objectives: [
+      'Articular tu historia profesional, fortalezas y temas de valor.',
+      'Alinear perfiles digitales, portafolio y estilo de comunicación.',
+      'Diseñar una rutina ligera para compartir aprendizajes y proyectos.',
+    ],
+    modules: [
+      {
+        title: 'Identidad profesional y claridad de mensaje',
+        topics: [
+          'Propuesta personal, audiencia y diferenciación auténtica',
+          'Bio profesional y presentación en 30 segundos',
+        ],
+      },
+      {
+        title: 'Presencia digital y portafolio',
+        topics: [
+          'Optimización de perfiles y muestra clara de proyectos',
+          'Consistencia visual y tono propio',
+        ],
+      },
+      {
+        title: 'Estrategia sostenible de visibilidad',
+        topics: [
+          'Plan de publicaciones y relaciones profesionales genuinas',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'biz-productividad-digital',
+    code: 'NX-BI-0106',
+    title: 'Productividad Digital',
+    schoolId: 'business-innovation',
+    category: 'Organización y Trabajo',
+    durationWeeks: 4,
+    totalHours: 20,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Ordena tareas, proyectos, archivos y calendario usando sistemas digitales simples para trabajar con foco y menos estrés.',
+    description:
+      'Más que trabajar más rápido, se trata de trabajar con claridad. Aprenderás a construir un sistema ligero de prioridades, gestión de notas, correo ordenado y bloques de enfoque.',
+    objectives: [
+      'Implementar un flujo sencillo de captura, priorización y revisión semanal.',
+      'Organizar documentos digitales, notas y calendario sin caos.',
+      'Proteger bloques de concentración frente a interrupciones constantes.',
+    ],
+    modules: [
+      {
+        title: 'Prioridades claras y gestión de atención',
+        topics: [
+          'Diferencia entre urgente e importante',
+          'Diseño de agenda realista por bloques de energía',
+        ],
+      },
+      {
+        title: 'Herramientas simples de tareas y notas',
+        topics: [
+          'Tableros sencillos, listas accionables y archivo ordenado',
+          'Control del correo y notificaciones',
+        ],
+      },
+      {
+        title: 'Revisión semanal sostenible',
+        topics: [
+          'Armado de tu sistema personal de productividad digital',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'biz-comercio-electronico',
+    code: 'NX-BI-0107',
+    title: 'Comercio Electrónico',
+    schoolId: 'business-innovation',
+    category: 'E-Commerce Inicial',
+    durationWeeks: 6,
+    totalHours: 34,
+    modality: 'Híbrido interactivo',
+    publicationStatus: 'Próxima apertura',
+    summary:
+      'Aprende los fundamentos para planificar, estructurar y operar una tienda online clara desde el catálogo hasta la entrega.',
+    description:
+      'Introducción completa y accesible al comercio electrónico para nuevos emprendedores. Cubre ficha de productos, experiencia de compra, logística básica, atención posventa y confianza digital.',
+    objectives: [
+      'Comprender los modelos y plataformas accesibles para vender en línea.',
+      'Estructurar fichas de producto claras con fotografías y descripciones honestas.',
+      'Planificar logística, políticas claras de envío y atención al cliente.',
+    ],
+    modules: [
+      {
+        title: 'Bases del comercio electrónico',
+        topics: [
+          'Modelos de venta online, tiendas propias y marketplaces',
+          'Definición de catálogo inicial y propuesta de experiencia',
+        ],
+      },
+      {
+        title: 'Experiencia de tienda y confianza',
+        topics: [
+          'Fichas claras, fotografía sencilla y navegación intuitiva',
+          'Políticas transparentes de envío, cambios y soporte',
+        ],
+      },
+      {
+        title: 'Operación y lanzamiento piloto',
+        topics: [
+          'Checklist de apertura y primeros indicadores de venta',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'biz-herramientas-emprendedores',
+    code: 'NX-BI-0108',
+    title: 'Herramientas Digitales para Emprendedores',
+    schoolId: 'business-innovation',
+    category: 'Gestión Digital',
+    durationWeeks: 4,
+    totalHours: 24,
+    modality: 'Laboratorio intensivo',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Integra un kit práctico de herramientas accesibles para organizar clientes, presupuestos, diseños, formularios y presencia web.',
+    description:
+      'Pensado para emprendedores que necesitan resolver la operación digital de su proyecto de forma simple y económica. Construirás tu caja de herramientas conectada paso a paso.',
+    objectives: [
+      'Configurar un entorno ordenado de documentos, formularios y seguimiento de clientes.',
+      'Crear páginas informativas sencillas y presupuestos profesionales.',
+      'Integrar herramientas accesibles sin sobredimensionar costos ni complejidad.',
+    ],
+    modules: [
+      {
+        title: 'Base operativa en la nube',
+        topics: [
+          'Carpetas compartidas, formularios de contacto y registro de clientes',
+          'Hojas simples de control de ingresos y gastos',
+        ],
+      },
+      {
+        title: 'Presencia digital y materiales comerciales',
+        topics: [
+          'Páginas de presentación sencillas, enlaces y propuestas visuales',
+          'Agenda digital para citas y reuniones',
+        ],
+      },
+      {
+        title: 'Tu kit emprendedor listo para usar',
+        topics: [
+          'Integración práctica de todas las herramientas en tu proyecto',
+        ],
+      },
+    ],
+  },
+];
+
+export const COURSES: Course[] = STARTER_SEEDS.map(buildStarterCourse);
+
+// Future advanced / specialized pathways — clearly separated & NOT open for enrollment
+export const ADVANCED_PATHWAYS: AdvancedPathway[] = [
+  {
+    id: 'adv-ai-systems',
+    code: 'NX-ADV-AI',
+    title: 'Ingeniería de Sistemas con IA Aplicada y Arquitecturas Agénticas',
+    schoolId: 'ai-technology',
+    targetLevel: 'NEXUS 03 — SPECIALIZATION',
+    summary:
+      'Diseño de servicios backend con modelos fundacionales, recuperación de contexto (RAG), evaluación sistemática y observabilidad en producción.',
+    focusAreas: ['APIs seguras', 'Evaluación de modelos', 'Orquestación de agentes'],
+    statusLabel: 'Ruta futura — No disponible para inscripción',
+  },
+  {
+    id: 'adv-fullstack-web',
+    code: 'NX-ADV-FS',
+    title: 'Arquitectura Web Full-Stack Moderna y Seguridad Cloud',
+    schoolId: 'ai-technology',
+    targetLevel: 'NEXUS 02 — INTERMEDIATE',
+    summary:
+      'Ingeniería de aplicaciones escalables en TypeScript, modelado de datos en la nube, reglas de seguridad y despliegue continuo.',
+    focusAreas: ['TypeScript avanzado', 'Arquitectura cloud', 'Seguridad de datos'],
+    statusLabel: 'Ruta futura — No disponible para inscripción',
+  },
+  {
+    id: 'adv-webgl-3d',
+    code: 'NX-ADV-3D',
+    title: 'Creative Coding, WebGL y Gráficos 3D Interactivos',
+    schoolId: 'ai-technology',
+    targetLevel: 'NEXUS 03 — SPECIALIZATION',
+    summary:
+      'Creación de escenas 3D procedurales, iluminación física PBR, shaders y optimización gráfica en tiempo real para la web.',
+    focusAreas: ['Three.js / WebGL', 'Materiales PBR', 'Optimización GPU'],
+    statusLabel: 'Ruta futura — No disponible para inscripción',
+  },
+  {
+    id: 'adv-realtime-vfx',
+    code: 'NX-ADV-MD',
+    title: 'Postproducción Avanzada, VFX y Entornos en Tiempo Real',
+    schoolId: 'media-production',
+    targetLevel: 'NEXUS 03 — SPECIALIZATION',
+    summary:
+      'Pipelines profesionales de composición multicapa, dirección cinematográfica digital, diseño sonoro espacial y motores en tiempo real.',
+    focusAreas: ['Composición VFX', 'Color cinematográfico', 'Motores en tiempo real'],
+    statusLabel: 'Ruta futura — No disponible para inscripción',
+  },
+  {
+    id: 'adv-design-systems',
+    code: 'NX-ADV-DS',
+    title: 'Sistemas de Diseño Digital y Motion Design Avanzado',
+    schoolId: 'design-creative',
+    targetLevel: 'NEXUS 02 — INTERMEDIATE',
+    summary:
+      'Arquitectura de design systems con tokens semánticos, accesibilidad WCAG avanzada y coreografía de interacción web.',
+    focusAreas: ['Design Systems', 'Tokens y escalas', 'Motion interactivo'],
+    statusLabel: 'Ruta futura — No disponible para inscripción',
+  },
+  {
+    id: 'adv-lxd-pedagogy',
+    code: 'NX-ADV-ED',
+    title: 'Arquitectura Curricular Digital y Diseño de Experiencias de Aprendizaje (LXD)',
+    schoolId: 'education-human',
+    targetLevel: 'NEXUS 02 — INTERMEDIATE',
+    summary:
+      'Diseño instruccional sistémico para instituciones educativas y equipos de formación que integran tecnología con criterio pedagógico.',
+    focusAreas: ['Diseño LXD', 'Evaluación auténtica', 'Estrategia educativa'],
+    statusLabel: 'Ruta futura — No disponible para inscripción',
+  },
+  {
+    id: 'adv-product-transformation',
+    code: 'NX-ADV-BI',
+    title: 'Dirección de Productos Digitales y Transformación Organizacional con IA',
+    schoolId: 'business-innovation',
+    targetLevel: 'NEXUS 03 — SPECIALIZATION',
+    summary:
+      'Estrategia avanzada de producto, gobernanza de datos, modelos operativos escalables y adopción tecnológica organizacional.',
+    focusAreas: ['Product Strategy', 'Gobernanza IA', 'Escalabilidad operativa'],
+    statusLabel: 'Ruta futura — No disponible para inscripción',
+  },
+];
+
+// Independent NEXUS WORKSHOPS section (no invented calendar dates or prices)
+export const WORKSHOPS: WorkshopEvent[] = [
+  {
+    id: 'ws-primeros-pasos-ia',
+    code: 'NX-WS-01',
+    title: 'Primeros Pasos Prácticos con IA en tu Día a Día',
+    format: 'Taller',
+    schoolId: 'ai-technology',
+    scheduleLabel: 'Fecha por definir — Próxima convocatoria',
+    durationLabel: '2 horas prácticas',
+    modality: 'Online en vivo',
+    description:
+      'Sesión guiada paso a paso para personas sin experiencia previa que quieren probar prompts útiles en tareas cotidianas y de estudio.',
+    publicationStatus: 'Pre-registro de interés',
+    audienceNote: 'Abierto al público general · Sin requisitos previos',
+  },
+  {
+    id: 'ws-prompts-claros',
+    code: 'NX-WS-02',
+    title: 'Cómo Escribir Mejores Prompts en 60 Minutos',
+    format: 'Masterclass',
+    schoolId: 'ai-technology',
+    scheduleLabel: 'Fecha por definir — Próxima convocatoria',
+    durationLabel: '90 minutos',
+    modality: 'Streaming interactivo',
+    description:
+      'Demostración en vivo comparando instrucciones genéricas frente a prompts claros y estructurados para obtener mejores resultados.',
+    publicationStatus: 'Pre-registro de interés',
+    audienceNote: 'Nivel inicial · Demostración interactiva',
+  },
+  {
+    id: 'ws-video-corto-ia',
+    code: 'NX-WS-03',
+    title: 'Del Guion al Video Corto con Herramientas Accesibles',
+    format: 'Taller',
+    schoolId: 'media-production',
+    scheduleLabel: 'Fecha por definir — Próxima convocatoria',
+    durationLabel: '2.5 horas prácticas',
+    modality: 'Online en vivo',
+    description:
+      'Taller práctico para estructurar un guion breve, generar recursos visuales y editar una pieza corta para redes sociales.',
+    publicationStatus: 'Pre-registro de interés',
+    audienceNote: 'Ideal para creadores iniciales y emprendedores',
+  },
+  {
+    id: 'ws-canva-diseno-limpio',
+    code: 'NX-WS-04',
+    title: 'Diseño Limpio para Redes y Presentaciones en Canva',
+    format: 'Taller',
+    schoolId: 'design-creative',
+    scheduleLabel: 'Fecha por definir — Próxima convocatoria',
+    durationLabel: '2 horas prácticas',
+    modality: 'Online en vivo',
+    description:
+      'Aprende a transformar una diapositiva o publicación saturada en una pieza clara, legible y visualmente ordenada en pocos minutos.',
+    publicationStatus: 'Pre-registro de interés',
+    audienceNote: 'Sin conocimientos previos de diseño',
+  },
+  {
+    id: 'ws-estudio-y-foco',
+    code: 'NX-WS-05',
+    title: 'Técnicas de Estudio y Enfoque en la Era Digital',
+    format: 'Seminario',
+    schoolId: 'education-human',
+    scheduleLabel: 'Fecha por definir — Próxima convocatoria',
+    durationLabel: '2 horas',
+    modality: 'Híbrido',
+    description:
+      'Encuentro práctico sobre atención, memoria activa, hábitos de estudio y uso equilibrado de herramientas digitales e IA para aprender mejor.',
+    publicationStatus: 'Pre-registro de interés',
+    audienceNote: 'Estudiantes, docentes y aprendices autodidactas',
+  },
+  {
+    id: 'ws-comunicacion-asertiva',
+    code: 'NX-WS-06',
+    title: 'Conversaciones Claras: Claves de Comunicación Asertiva',
+    format: 'Seminario',
+    schoolId: 'education-human',
+    scheduleLabel: 'Fecha por definir — Próxima convocatoria',
+    durationLabel: '2 horas',
+    modality: 'Online en vivo',
+    description:
+      'Espacio participativo con ejemplos cotidianos para expresar ideas con claridad, escuchar con empatía y establecer acuerdos sanos.',
+    publicationStatus: 'Convocatoria por definir',
+    audienceNote: 'Abierto a todo público',
+  },
+  {
+    id: 'ws-emprender-digital',
+    code: 'NX-WS-07',
+    title: 'Conferencia Abierta: Emprender y Organizar un Proyecto Digital',
+    format: 'Conferencia',
+    schoolId: 'business-innovation',
+    scheduleLabel: 'Fecha por definir — Próxima convocatoria',
+    durationLabel: '2 horas',
+    modality: 'Streaming interactivo',
+    description:
+      'Panorama claro sobre cómo validar una idea digital, construir marca personal y aprovechar herramientas accesibles sin sobredimensionar costos.',
+    publicationStatus: 'Pre-registro de interés',
+    audienceNote: 'Emprendedores e independientes',
+  },
+  {
+    id: 'ws-nexus-open-day',
+    code: 'NX-WS-08',
+    title: 'NEXUS Open Session: Conoce las Cinco Escuelas y el Nivel Starter',
+    format: 'Evento online',
+    schoolId: 'business-innovation',
+    scheduleLabel: 'Fecha por definir — Próxima convocatoria',
+    durationLabel: '90 minutos',
+    modality: 'Streaming interactivo',
+    description:
+      'Presentación abierta del ecosistema NEXUS ACADEMY, recorrido por los 40 programas NEXUS 01 — STARTER, muestra de NEXUS Free Lab y espacio de preguntas.',
+    publicationStatus: 'Pre-registro de interés',
+    audienceNote: 'Evento abierto de orientación académica',
+  },
+];
+
+export const MODALITIES: ModalityInfo[] = [
+  {
+    id: 'live',
+    name: 'En vivo síncrono',
+    cadence: 'Sesiones semanales en directo · grupos guiados',
+    description:
+      'Acompañamiento en tiempo real con demostraciones paso a paso, práctica asistida y resolución inmediata de dudas.',
+    idealFor: 'Quienes valoran ritmo compartido, diálogo directo y práctica acompañada.',
+    features: ['Clases prácticas en vivo', 'Resolución de dudas en directo', 'Grabaciones disponibles'],
+  },
+  {
+    id: 'hybrid',
+    name: 'Híbrido interactivo',
+    cadence: 'Lecciones claras + encuentros prácticos semanales',
+    description:
+      'Combina guías breves y claras a tu ritmo con sesiones prácticas en vivo para aplicar lo aprendido en ejercicios concretos.',
+    idealFor: 'Personas que estudian o trabajan y buscan flexibilidad sin perder acompañamiento.',
+    features: ['Material paso a paso', 'Sesiones prácticas en vivo', 'Actividades aplicadas'],
+  },
+  {
+    id: 'guided',
+    name: 'A tu ritmo guiado',
+    cadence: 'Avance flexible · ejercicios verificables',
+    description:
+      'Rutas ordenadas módulo por módulo con ejercicios guiados y listas de verificación para avanzar según tu disponibilidad.',
+    idealFor: 'Quienes prefieren aprender desde cero en sus propios horarios.',
+    features: ['Acceso flexible al temario', 'Ejercicios prácticos guiados', 'Progreso por módulos'],
+  },
+  {
+    id: 'intensive',
+    name: 'Laboratorio intensivo',
+    cadence: 'Enfoque 100% práctico · creación de proyecto',
+    description:
+      'Formato orientado a construir resultados tangibles semana a semana con herramientas accesibles y ejercicios aplicados.',
+    idealFor: 'Quienes quieren aprender directamente construyendo piezas o flujos reales.',
+    features: ['Retos prácticos guiados', 'Plantillas y ejemplos claros', 'Proyecto final aplicable'],
+  },
+];
+
+export const METHODOLOGY_STAGES: MethodologyStage[] = [
+  {
+    step: '01',
+    title: 'Claridad desde cero',
+    summary:
+      'Explicamos cada tema en lenguaje cotidiano, sin dar por sabidos conceptos previos ni saturar con jerga innecesaria.',
+    deliverable: 'Guía base comprensible',
+  },
+  {
+    step: '02',
+    title: 'Práctica guiada paso a paso',
+    summary:
+      'Cada módulo incluye ejercicios cortos y acompañados para perder el miedo a las herramientas y ganar confianza real.',
+    deliverable: 'Ejercicios prácticos resueltos',
+  },
+  {
+    step: '03',
+    title: 'Aplicación a tu vida o proyecto',
+    summary:
+      'Llevas lo aprendido a un caso concreto de estudio, trabajo, creación de contenido o emprendimiento personal.',
+    deliverable: 'Pieza o flujo aplicado',
+  },
+  {
+    step: '04',
+    title: 'Progresión continua',
+    summary:
+      'Consolidas bases sólidas en nivel NEXUS 01 — STARTER para luego avanzar hacia rutas más profundas cuando lo decidas.',
+    deliverable: 'Portafolio inicial y siguiente ruta',
+  },
+];
+
+export const INSTITUTIONAL_FAQ = [
+  {
+    question: '¿Necesito conocimientos previos para empezar en NEXUS ACADEMY?',
+    answer:
+      'No. Todo nuestro catálogo inicial pertenece al nivel NEXUS 01 — STARTER y está diseñado específicamente para público general sin experiencia previa, priorizando explicaciones claras y práctica paso a paso.',
+  },
+  {
+    question: '¿Los programas incluyen acreditación universitaria oficial, precios o fechas fijas?',
+    answer:
+      'No. Presentamos nuestra estructura académica con total transparencia: no declaramos titulaciones universitarias oficiales, docentes asignados, precios ni fechas fijas en esta etapa, y no existen cobros en línea.',
+  },
+  {
+    question: '¿Qué es NEXUS ADVANCED PATHWAYS?',
+    answer:
+      'Es la sección de rutas avanzadas y especializadas planificadas para una etapa futura de la academia. Se muestra con fines informativos de proyección académica y no está habilitada para inscripción en este momento.',
+  },
+  {
+    question: '¿Cómo funciona el registro de interés o solicitud de inscripción?',
+    answer:
+      'Puedes explorar libremente los 40 programas iniciales y las sesiones de NEXUS WORKSHOPS. Al enviar una solicitud o pre-registro, inicias sesión con tu cuenta de Google y el servidor confirma el folio real en Cloud Firestore.',
+  },
+];
+
+export function getSchoolById(schoolId: School['id']): School {
+  return SCHOOLS.find((s) => s.id === schoolId) ?? SCHOOLS[0];
+}
+
+export function getCourseById(courseId: string): Course | undefined {
+  return COURSES.find((c) => c.id === courseId);
+}

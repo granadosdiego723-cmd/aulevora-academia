@@ -1,0 +1,1255 @@
+{
+  "editorial_status": {
+    "collection": "NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA",
+    "status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.",
+    "accreditation_notice": "Propuesta formativa interna de NEXUS ACADEMY; no cuenta con RVOE, acreditación oficial ni reconocimiento externo.",
+    "consultation_date": "2026-12-26"
+  },
+  "course_id": "nx-mp-101",
+  "course_code": "NX-MP-101",
+  "title": "Creación de Videos Digitales desde Cero",
+  "school": "NEXUS MEDIA & PRODUCTION",
+  "level": "NEXUS 01 STARTER",
+  "modality": "Autogestiva y en línea",
+  "description": "Curso introductorio, autogestivo y en línea de 12 horas diseñado para aprender a planificar, grabar, organizar, editar, sonorizar, exportar y adaptar videos digitales breves desde cero mediante dispositivos cotidianos y editores de video gratuitos transferibles, bajo el método Aprender -> Aplicar -> Crear.",
+  "objectives": {
+    "general": "Planificar, grabar, organizar, editar, sonorizar, exportar y adaptar un video digital breve desde cero, aplicando principios de lenguaje audiovisual, preproducción, composición, iluminación, sonido, gestión ética de licencias y accesibilidad mediante dispositivos disponibles y software gratuito transferible.",
+    "learning_outcomes": [
+      "Analizar piezas audiovisuales digitales breves identificando propósito comunicativo, estructura narrativa, tipos de plano y función del sonido.",
+      "Elaborar una carpeta básica de preproducción que integre concepto, guion audiovisual de dos columnas, escaleta y plan de rodaje ejecutable.",
+      "Aplicar principios de encuadre, escala de planos, regla de tercios, ángulos y movimientos básicos de cámara con intención narrativa y estabilidad visual.",
+      "Capturar video y audio comprensibles mediante un teléfono inteligente o cámara básica controlando iluminación básica, cercanía del micrófono, exposición y enfoque.",
+      "Organizar archivos audiovisuales en una estructura de carpetas con nomenclatura consistente y respaldo preventivo antes de iniciar la edición.",
+      "Ensamblar una secuencia audiovisual coherente en un editor no lineal gratuito, aplicando cortes limpios, continuidad, ritmo narrativo e inserción de B-roll.",
+      "Integrar música libre de regalías, efectos de sonido y transiciones sobrias respetando licencias (Creative Commons y YouTube Audio Library) y atribución TASL.",
+      "Exportar y adaptar un video digital en formato estándar (MP4/H.264/AAC) ajustando resolución, relación de aspecto (16:9, 9:16 o 1:1) y subtítulos revisados para su publicación accesible."
+    ]
+  },
+  "duration_hours": 12,
+  "prerequisites": [
+    "Manejo básico de computadora o teléfono inteligente (carpetas, archivos, instalación de aplicaciones y navegación web).",
+    "Comprensión lectora en español para estudio autogestivo y redacción de guiones breves.",
+    "No se requieren conocimientos previos de cine, fotografía, audio ni edición de video.",
+    "Acceso a un teléfono inteligente o cámara básica, audífonos convencionales y un editor gratuito (DaVinci Resolve versión gratuita, Shotcut, Kdenlive, OpenShot o CapCut plan gratuito)."
+  ],
+  "modules": [
+    {
+      "module_id": "m1",
+      "number": 1,
+      "title": "Fundamentos de Comunicación y Lenguaje Audiovisual",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "01_MODULO_1.md",
+      "objective": "Comprender cómo la imagen en movimiento, el sonido y la estructura narrativa se integran como un lenguaje con intención comunicativa para analizar y diseñar videos digitales con claridad.",
+      "lesson_ids": [
+        "l1-1",
+        "l1-2",
+        "l1-3"
+      ],
+      "activity_id": "act-m1",
+      "assessment_id": "quiz-m1",
+      "description": "Comprender cómo la imagen en movimiento, el sonido y la estructura narrativa se integran como un lenguaje con intención comunicativa para analizar y diseñar videos digitales con claridad.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Explicar la naturaleza multisensorial de la comunicación audiovisual y los elementos que determinan su eficacia según la audiencia y el canal.",
+        "Identificar la estructura narrativa básica (inicio/gancho, desarrollo y cierre) y el papel del ritmo en videos digitales breves.",
+        "Diferenciar plano, escena y secuencia, reconociendo cómo la continuidad visual y sonora construye coherencia."
+      ],
+      "lessons": [
+        "l1-1",
+        "l1-2",
+        "l1-3"
+      ],
+      "activity": "act-m1",
+      "quiz": "quiz-m1",
+      "references": [
+        "Adobe Learn",
+        "Adobe Learn",
+        "Adobe Help",
+        "Blackmagic Design"
+      ]
+    },
+    {
+      "module_id": "m2",
+      "number": 2,
+      "title": "De la Idea al Plan de Rodaje (Preproducción)",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "02_MODULO_2.md",
+      "objective": "Transformar una idea inicial en un documento práctico de preproducción que integre concepto, guion audiovisual de dos columnas, escaleta y plan de rodaje realista antes de grabar.",
+      "lesson_ids": [
+        "l2-1",
+        "l2-2",
+        "l2-3"
+      ],
+      "activity_id": "act-m2",
+      "assessment_id": "quiz-m2",
+      "description": "Transformar una idea inicial en un documento práctico de preproducción que integre concepto, guion audiovisual de dos columnas, escaleta y plan de rodaje realista antes de grabar.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Delimitar una idea audiovisual definiendo tema acotado, objetivo comunicativo, audiencia, duración y formato.",
+        "Redactar un guion audiovisual de dos columnas (video y audio) que coordine palabras, imágenes, tiempos y recursos de apoyo.",
+        "Organizar una escaleta, lista de planos y plan de rodaje sencillo que prevenga contratiempos técnicos y logísticos durante la grabación."
+      ],
+      "lessons": [
+        "l2-1",
+        "l2-2",
+        "l2-3"
+      ],
+      "activity": "act-m2",
+      "quiz": "quiz-m2",
+      "references": [
+        "Adobe Learn",
+        "Adobe Learn",
+        "Adobe Help",
+        "Blackmagic Design"
+      ]
+    },
+    {
+      "module_id": "m3",
+      "number": 3,
+      "title": "Encuadre, Composición y Movimientos de Cámara",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "03_MODULO_3.md",
+      "objective": "Aplicar criterios fundamentales de escala de planos, composición visual, ángulos y movimientos básicos de cámara para capturar imágenes intencionales, estables y narrativamente claras.",
+      "lesson_ids": [
+        "l3-1",
+        "l3-2",
+        "l3-3"
+      ],
+      "activity_id": "act-m3",
+      "assessment_id": "quiz-m3",
+      "description": "Aplicar criterios fundamentales de escala de planos, composición visual, ángulos y movimientos básicos de cámara para capturar imágenes intencionales, estables y narrativamente claras.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Seleccionar el tipo de plano adecuado (desde gran plano general hasta plano detalle) según la función narrativa y la distancia emocional deseada.",
+        "Componer encuadres equilibrados aplicando la regla de tercios, el aire superior (*headroom*), el espacio de mirada (*look room*), las líneas guía y el control del fondo.",
+        "Emplear ángulos de cámara y movimientos básicos con justificación comunicativa, manteniendo la estabilidad de la imagen."
+      ],
+      "lessons": [
+        "l3-1",
+        "l3-2",
+        "l3-3"
+      ],
+      "activity": "act-m3",
+      "quiz": "quiz-m3",
+      "references": [
+        "Adobe Learn",
+        "Adobe Learn",
+        "Adobe Help",
+        "Blackmagic Design"
+      ]
+    },
+    {
+      "module_id": "m4",
+      "number": 4,
+      "title": "Iluminación, Sonido y Grabación con Dispositivos Disponibles",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "04_MODULO_4.md",
+      "objective": "Capturar video nítido y audio inteligible utilizando dispositivos cotidianos aplicando fundamentos de iluminación básica, control acústico y configuración técnica de grabación.",
+      "lesson_ids": [
+        "l4-1",
+        "l4-2",
+        "l4-3"
+      ],
+      "activity_id": "act-m4",
+      "assessment_id": "quiz-m4",
+      "description": "Capturar video nítido y audio inteligible utilizando dispositivos cotidianos aplicando fundamentos de iluminación básica, control acústico y configuración técnica de grabación.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Aplicar principios de dirección y calidad de la luz (luz natural y esquema de tres puntos) para obtener sujetos bien expuestos y separados del fondo sin equipo costoso.",
+        "Registrar sonido limpio y comprensible controlando la cercanía del micrófono, el ruido ambiente, el eco y los niveles de grabación para evitar distorsión (*clipping*).",
+        "Configurar adecuadamente un teléfono inteligente o cámara básica (resolución, fotogramas por segundo, orientación, bloqueo AE/AF y estabilización) para capturar tomas listas para edición."
+      ],
+      "lessons": [
+        "l4-1",
+        "l4-2",
+        "l4-3"
+      ],
+      "activity": "act-m4",
+      "quiz": "quiz-m4",
+      "references": [
+        "Adobe Learn",
+        "Adobe Learn",
+        "Adobe Help",
+        "Blackmagic Design"
+      ]
+    },
+    {
+      "module_id": "m5",
+      "number": 5,
+      "title": "Organización de Material, Edición y Montaje Narrativo",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "05_MODULO_5.md",
+      "objective": "Organizar archivos audiovisuales con criterios de respaldo y nomenclatura, comprender la arquitectura transferible de un editor no lineal y ensamblar un montaje narrativo fluido con cortes limpios y B-roll.",
+      "lesson_ids": [
+        "l5-1",
+        "l5-2",
+        "l5-3"
+      ],
+      "activity_id": "act-m5",
+      "assessment_id": "quiz-m5",
+      "description": "Organizar archivos audiovisuales con criterios de respaldo y nomenclatura, comprender la arquitectura transferible de un editor no lineal y ensamblar un montaje narrativo fluido con cortes limpios y B-roll.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Estructurar una carpeta de proyecto audiovisual con subcarpetas lógicas, nomenclatura consistente y copia de respaldo antes de importar medios al editor.",
+        "Reconocer los componentes comunes de cualquier editor de video no lineal (medios, monitores, línea de tiempo multipista y herramientas de corte) aplicando el flujo en software gratuito.",
+        "Ensamblar una secuencia narrativa coherente mediante selección de puntos In/Out, cortes limpios, eliminación de huecos (*ripple delete*), inserción de *B-roll* y control de ritmo."
+      ],
+      "lessons": [
+        "l5-1",
+        "l5-2",
+        "l5-3"
+      ],
+      "activity": "act-m5",
+      "quiz": "quiz-m5",
+      "references": [
+        "Adobe Learn",
+        "Adobe Learn",
+        "Adobe Help",
+        "Blackmagic Design"
+      ]
+    },
+    {
+      "module_id": "m6",
+      "number": 6,
+      "title": "Sonorización, Exportación y Adaptación Multiplataforma",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "06_MODULO_6.md",
+      "objective": "Finalizar un video digital integrando música, efectos y transiciones bajo criterios estéticos y legales verificados, exportarlo con estándares compatibles y adaptarlo a plataformas digitales priorizando la accesibilidad.",
+      "lesson_ids": [
+        "l6-1",
+        "l6-2",
+        "l6-3"
+      ],
+      "activity_id": "act-m6",
+      "assessment_id": "quiz-m6",
+      "description": "Finalizar un video digital integrando música, efectos y transiciones bajo criterios estéticos y legales verificados, exportarlo con estándares compatibles y adaptarlo a plataformas digitales priorizando la accesibilidad.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Incorporar música libre de regalías, efectos de sonido y transiciones sobrias equilibrando niveles de audio y cumpliendo las licencias aplicables (Creative Commons y YouTube Audio Library) con atribución TASL.",
+        "Configurar parámetros estándar de exportación (contenedor MP4, códec H.264 progresivo, audio AAC-LC, resolución, velocidad de fotogramas nativa y *bitrate* variable) comprendiendo el equilibrio entre calidad y peso del archivo.",
+        "Adaptar una pieza audiovisual a distintas relaciones de aspecto (16:9, 9:16 y 1:1) respetando zonas seguras e integrando subtítulos revisados y transcripciones conforme a principios de accesibilidad (W3C WAI)."
+      ],
+      "lessons": [
+        "l6-1",
+        "l6-2",
+        "l6-3"
+      ],
+      "activity": "act-m6",
+      "quiz": "quiz-m6",
+      "references": [
+        "Adobe Learn",
+        "Adobe Learn",
+        "Adobe Help",
+        "Blackmagic Design"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "l1-1",
+      "module_id": "m1",
+      "code": "1.1",
+      "title": "¿Qué es la comunicación audiovisual y cómo construye sentido?",
+      "duration_minutes": 20,
+      "objective": "Distinguir los componentes esenciales de la comunicación audiovisual y analizar cómo la interacción entre imagen, sonido, tiempo y contexto define el significado percibido.",
+      "topics": [
+        "Comunicación audiovisual",
+        "Propósito comunicativo",
+        "Audiencia",
+        "Complementariedad imagen-sonido",
+        "Contexto digital"
+      ],
+      "content": "La comunicación audiovisual es el proceso de transmisión de mensajes mediante la integración simultánea de estímulos visuales (imágenes en movimiento, encuadres, color, tipografía) y estímulos sonoros (voz, música, efectos y silencios) organizados en el tiempo. A diferencia de un texto impreso o una imagen fija, el audiovisual es un medio secuencial y temporal: el creador contr Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Complementariedad]: Imagina una microcápsula educativa sobre cómo germinar una semilla en casa. Si la voz dice \"la humedad constante es clave\" mientras la cámara muestra un plano cercano de las manos humedeciendo una servilleta con un at",
+        "[Ejemplo didáctico 2 — Desajuste de propósito]: Un estudiante graba un video de 60 segundos para presentar su taller de bicicletas, pero dedica 45 segundos a contar la historia de la invención de la bicicleta y solo 10 segundos a mostrar qué servicios ofrece. "
+      ],
+      "key_concepts": [
+        "La comunicación audiovisual integra imagen, sonido y tiempo en un mensaje unificado.",
+        "Antes de grabar, deben definirse con claridad el propósito, la audiencia y el canal de visualización.",
+        "Imagen y sonido alcanzan mayor fuerza cuando se complementan en lugar de repetirse mecánicamente."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "W3C Web Accessibility Initiative (2026). *Making Audio and Video Media Accessible*. https://www.w3.org/WAI/media/av/",
+        "Principios fundamentales de lenguaje audiovisual y producción en medios educativos abiertos (LibreTexts Humanities; BBC Academy — guías de formación en producción de video, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l1-2",
+      "module_id": "m1",
+      "code": "1.2",
+      "title": "Narrativa audiovisual básica: estructura, ritmo y mensaje",
+      "duration_minutes": 20,
+      "objective": "Estructurar mensajes audiovisuales breves mediante una progresión narrativa clara que capture atención inicial, desarrolle una idea central y cierre con claridad.",
+      "topics": [
+        "Inicio y gancho",
+        "Desarrollo",
+        "Cierre",
+        "Idea rectora",
+        "Ritmo narrativo"
+      ],
+      "content": "Contar una historia o explicar un tema en video requiere narrativa audiovisual: la manera en que se organizan los hechos, ideas o emociones para que el espectador avance con interés desde el primer segundo hasta el final. Aunque la palabra \"narrativa\" suele asociarse únicamente al cine de ficción, todo video digital —un tutorial, una reseña, una cápsula informativa o un testimo Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Estructura de 75 segundos]: Una cápsula titulada *\"Cómo ordenar tu escritorio para estudiar mejor\"* puede estructurarse así:",
+        "*Inicio (0:00–0:10):* Plano de un escritorio saturado de cuadernos y cables; voz: \"¿Sientes que te cuesta concentrarte apenas te sientas a estudiar? El desorden visual puede estar drenando tu atención\".",
+        "*Desarrollo (0:10–1:00):* Tres pasos mostrados en acción (despejar superficie, dejar solo lo esencial de la tarea actual, ordenar iluminación y postura).",
+        "*Cierre (1:00–1:15):* Plano limpio y sereno del escritorio terminado; voz: \"Dedica cinco minutos antes de empezar y nota la diferencia en tu próxima sesión de estudio\"."
+      ],
+      "key_concepts": [
+        "Todo video digital —informativo, educativo o creativo— necesita una estructura reconocible: inicio/gancho, desarrollo y cierre.",
+        "Una pieza breve es más efectiva cuando gira en torno a una sola idea rectora.",
+        "El ritmo debe servir a la comprensión y al tono del mensaje, no a una velocidad arbitraria."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "Guías educativas abiertas de narrativa y lenguaje audiovisual (LibreTexts Humanities; BBC Academy — principios de estructuración de piezas audiovisuales breves, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l1-3",
+      "module_id": "m1",
+      "code": "1.3",
+      "title": "El lenguaje audiovisual como sistema: plano, escena, secuencia y continuidad",
+      "duration_minutes": 20,
+      "objective": "Diferenciar las unidades estructurales del lenguaje audiovisual y comprender los principios básicos de continuidad.",
+      "topics": [
+        "Toma",
+        "Plano",
+        "Escena",
+        "Secuencia",
+        "Continuidad y jump cuts"
+      ],
+      "content": "Así como la lengua escrita se organiza en palabras, oraciones y párrafos, el lenguaje audiovisual posee unidades estructurales que permiten construir significado de manera ordenada. Conocer estas unidades te permitirá planificar qué grabar y cómo unirlo después en la edición sin perder coherencia. Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Construcción de una escena con 3 planos]: Para mostrar a una estudiante dibujando un boceto:",
+        "*Plano 1 (Plano general):* La estudiante sentada frente a su escritorio cerca de una ventana (ubica el espacio).",
+        "*Plano 2 (Plano medio):* La estudiante concentrada observando su referencia y trazando líneas (muestra su expresión y postura).",
+        "*Plano 3 (Plano detalle):* La punta del lápiz dibujando sobre el papel (revela la acción específica)."
+      ],
+      "key_concepts": [
+        "Las unidades básicas del lenguaje audiovisual son toma (intento de grabación), plano (unidad visual en edición), escena (unidad de tiempo y espacio) y secuencia (unidad narrativa completa).",
+        "Variar los planos dentro de una escena enriquece la narración y evita la monotonía.",
+        "Cuidar la continuidad de acción, luz, encuadre y sonido hace que el montaje fluya con naturalidad."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "Adobe Learn (2026). *Create and edit a sequence — Premiere Pro*. https://www.adobe.com/learn/premiere-pro/web/create-edit-sequence",
+        "Recursos educativos abiertos sobre escala de planos, continuidad y montaje básico (LibreTexts Humanities; BBC Academy — guías de lenguaje audiovisual, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l2-1",
+      "module_id": "m2",
+      "code": "2.1",
+      "title": "Idea, concepto y propuesta audiovisual",
+      "duration_minutes": 20,
+      "objective": "Convertir un tema amplio en un concepto audiovisual acotado, viable y alineado con audiencia y recursos disponibles.",
+      "topics": [
+        "Idea vs. concepto",
+        "Enfoque acotado",
+        "Tratamiento y tono",
+        "Duración y orientación"
+      ],
+      "content": "Todo proyecto audiovisual nace de una idea (una chispa inicial o tema general), pero una idea por sí sola todavía es demasiado abstracta para grabarse. El paso siguiente es formular el concepto audiovisual: una definición precisa que establece el enfoque específico del tema, a quién se dirige, qué logrará el espectador al verlo, cuál será el tratamiento visual/sonoro y qué dura Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "[Ejemplo didáctico — Ficha de concepto para una microcápsula de 75 segundos]:",
+        "Título provisional: *Tu primera pausa activa de 1 minuto frente a la computadora*",
+        "Idea inicial: Cuidar la salud al estudiar frente a pantallas.",
+        "Concepto acotado: Demostración guiada de tres estiramientos sencillos de cuello, hombros y muñecas que cualquier estudiante puede hacer en su escritorio sin equipo especial."
+      ],
+      "key_concepts": [
+        "Una idea es el punto de partida; el concepto la acota en enfoque, audiencia, objetivo, tratamiento, tono, duración y formato.",
+        "Acotar el tema es la clave para producir videos breves claros y profundos.",
+        "La viabilidad técnica (qué puedes grabar realmente con tus recursos) forma parte del diseño conceptual."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "YouTube Help (2026). *Recommended upload encoding settings* (aspect ratio nativo y planificación de orientación). https://support.google.com/youtube/answer/1722171",
+        "Principios de preproducción audiovisual verificados en guías abiertas de producción de video (LibreTexts Humanities; BBC Academy, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l2-2",
+      "module_id": "m2",
+      "code": "2.2",
+      "title": "Guion audiovisual práctico: del guion literario al guion de dos columnas",
+      "duration_minutes": 20,
+      "objective": "Elaborar un guion audiovisual de dos columnas (Video y Audio) sincronizando imagen, locución, textos y duración cronometrada.",
+      "topics": [
+        "Guion de dos columnas",
+        "Columna Video",
+        "Columna Audio",
+        "Lectura cronometrada",
+        "Planificación de B-roll"
+      ],
+      "content": "El guion audiovisual es el plano arquitectónico del video. Mientras un texto convencional solo contiene palabras para leer, un guion audiovisual piensa simultáneamente en dos canales: lo que la cámara mostrará y lo que el micrófono o la pista sonora reproducirá. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "[Ejemplo didáctico — Fragmento de guion de dos columnas para cápsula de 60–75 segundos]:"
+      ],
+      "key_concepts": [
+        "El guion de dos columnas (VIDEO / AUDIO) coordina desde el papel imagen, voz, textos y sonido.",
+        "Escribir para el oído exige frases breves, lenguaje claro y prueba real con cronómetro en voz alta.",
+        "Planificar los planos de apoyo (*B-roll*) dentro del guion garantiza dinamismo visual al editar."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "W3C Web Accessibility Initiative (2026). *Making Audio and Video Media Accessible* (relación entre guion, transcripciones y subtítulos). https://www.w3.org/WAI/media/av/",
+        "Estándares didácticos de guionización audiovisual en dos columnas verificados en recursos educativos abiertos de producción de video (LibreTexts Humanities, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l2-3",
+      "module_id": "m2",
+      "code": "2.3",
+      "title": "Planificación de la producción: escaleta, lista de planos y plan de rodaje",
+      "duration_minutes": 20,
+      "objective": "Organizar planos, locaciones, horarios y lista de chequeo previa al rodaje agrupando por configuración de cámara y luz.",
+      "topics": [
+        "Escaleta",
+        "Lista de planos (shot list)",
+        "Plan de rodaje",
+        "Agrupación por locación",
+        "Checklist previo"
+      ],
+      "content": "Incluso para un video de 90 segundos grabado en casa, pasar del guion directamente a encender la cámara suele provocar olvidos: batería baja, memoria llena, ruido de obra a cierta hora o falta de un plano clave que solo descubres al sentarte a editar. La planificación de producción traduce el guion en tres herramientas breves y prácticas: la escaleta, la lista de planos (*shot  Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "[Ejemplo didáctico — Lista de planos agrupada por configuración de cámara]:",
+        "Bloque de rodaje A (Cámara en trípode, Plano medio del presentador junto a ventana — 10:00 a 10:25 h):",
+        "P1 Gancho inicial a cámara.",
+        "P3 Explicación paso 1 a cámara."
+      ],
+      "key_concepts": [
+        "La escaleta muestra el esqueleto del video; la lista de planos enumera cada toma necesaria; y el plan de rodaje optimiza el orden por locación y luz.",
+        "Agrupar planos por posición de cámara e iluminación ahorra tiempo y fortalece la continuidad.",
+        "Una lista de chequeo previa (batería, almacenamiento, lente limpio, notificaciones silenciadas y permisos) previene los fallos más frecuentes."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "Principios de planificación y preparación previa al rodaje con dispositivos móviles verificados en guías de formación audiovisual (BBC Academy — preparación de equipo y grabación con smartphone; LibreTexts Humanities, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l3-1",
+      "module_id": "m3",
+      "code": "3.1",
+      "title": "Escala de planos y su función narrativa",
+      "duration_minutes": 20,
+      "objective": "Identificar las principales escalas de plano y seleccionar cada una con intención descriptiva, narrativa o expresiva evitando cortes en articulaciones.",
+      "topics": [
+        "Gran plano general",
+        "Plano general y entero",
+        "Plano medio",
+        "Primer plano",
+        "Plano detalle",
+        "Cortes anatómicos"
+      ],
+      "content": "La escala de planos clasifica los encuadres según la porción del entorno o del cuerpo humano que aparece dentro del cuadro. Esta escala regula la distancia informativa y psicológica entre la audiencia y lo que ocurre en pantalla (LibreTexts Humanities, 2026). Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Secuencia de planos en un tutorial de costura básica]:",
+        "*Plano general:* muestra la mesa de trabajo completa con telas, tijeras e hilo para ubicar al espectador.",
+        "*Plano medio:* muestra a la instructora presentando el proyecto con expresión cercana y gestos visibles.",
+        "*Plano detalle:* enfoca únicamente la aguja atravesando la tela para que el estudiante vea la puntada con claridad absoluta."
+      ],
+      "key_concepts": [
+        "Los planos abiertos sitúan, los planos medios narran y conversan, y los planos cerrados revelan emociones o detalles técnicos.",
+        "Combinar distintas escalas de plano dentro de una misma escena construye claridad y dinamismo.",
+        "Evitar cortes en articulaciones naturales mejora de inmediato la armonía del encuadre."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "Guías educativas abiertas sobre escala de planos y encuadre humano (LibreTexts Humanities; BBC Academy — principios de producción audiovisual, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l3-2",
+      "module_id": "m3",
+      "code": "3.2",
+      "title": "Composición visual: regla de tercios, aire y profundidad",
+      "duration_minutes": 20,
+      "objective": "Organizar los elementos del cuadro aplicando regla de tercios, aire superior, espacio de mirada, líneas guía y control del fondo.",
+      "topics": [
+        "Cuadrícula 3x3",
+        "Regla de tercios",
+        "Headroom",
+        "Look room",
+        "Líneas guía",
+        "Limpieza del fondo"
+      ],
+      "content": "La composición es la organización intencional de todos los elementos visibles dentro del marco de la cámara —sujeto, objetos, fondo, luz y líneas— para guiar la mirada del espectador hacia el centro de interés. Una buena composición hace que la imagen se lea con rapidez, orden y estética sin que el espectador tenga que \"buscar\" qué mirar. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Entrevista con regla de tercios y *look room*]: Si entrevistas a una artesana que mira hacia un entrevistador ubicado a la derecha de la cámara, colócala sobre la línea vertical del tercio izquierdo, con sus ojos a la altura del tercio s",
+        "[Ejemplo didáctico 2 — Limpieza del fondo en casa]: Antes de grabar un video educativo en tu habitación, observas en la pantalla del teléfono que detrás de tu cabeza aparece una esquina de puerta y ropa sobre una silla. Desplazas el trípode medio metro hacia u"
+      ],
+      "key_concepts": [
+        "Activar la cuadrícula 3×3 facilita aplicar la regla de tercios y mantener horizontes nivelados.",
+        "Controlar el aire superior (*headroom*) y el espacio de mirada (*look room*) evita sensaciones de encierro o desequilibrio.",
+        "Revisar el fondo y separar al sujeto de la pared aporta limpieza visual y profundidad inmediata."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "Principios de composición visual, regla de tercios, *headroom* y *look room* verificados en recursos educativos abiertos (LibreTexts Humanities; BBC Academy — guías de encuadre y composición, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l3-3",
+      "module_id": "m3",
+      "code": "3.3",
+      "title": "Ángulos y movimientos básicos de cámara con sentido narrativo",
+      "duration_minutes": 20,
+      "objective": "Elegir altura y ángulo adecuados a la intención comunicativa y ejecutar movimientos básicos estables y justificados.",
+      "topics": [
+        "Ángulo normal, picado, cenital y contrapicado",
+        "Cámara fija",
+        "Paneo y tilt",
+        "Estabilidad y técnica 3-movimiento-3"
+      ],
+      "content": "Más allá del tamaño del plano y la composición, la posición vertical de la cámara (ángulo) y la decisión de mantenerla fija o desplazarla (movimiento) comunican actitudes psicológicas y guían la atención del espectador. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Ángulo normal en escritorio]: Si grabas un video sentado en tu escritorio con el teléfono apoyado directamente sobre la mesa, el lente quedará por debajo de tu barbilla (contrapicado involuntario). Colocar el teléfono sobre una pila firm",
+        "[Ejemplo didáctico 2 — Movimiento justificado con regla 3–movimiento–3]: Quieres mostrar una mesa de trabajo con ingredientes antes de cocinar. Comienzas quieto 3 segundos en el ingrediente inicial, haces un paneo lento y continuo de izquierda a derecha durant"
+      ],
+      "key_concepts": [
+        "El ángulo normal (altura de ojos) genera cercanía y naturalidad; el picado/cenital resulta ideal para mostrar superficies y procesos; el contrapicado aporta escala o monumentalidad cuando es intencional.",
+        "El movimiento de cámara debe ser lento, estable y narrativamente justificado; ante la duda, prefiere un plano fijo bien compuesto.",
+        "La técnica 3–movimiento–3 y el apoyo físico (trípode o codos pegados al cuerpo) elevan de inmediato la calidad percibida."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "Principios de estabilidad, ángulos y movimientos básicos de cámara en producción audiovisual y grabación con smartphone (BBC Academy — buenas prácticas de estabilidad y encuadre; LibreTexts Humanities, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l4-1",
+      "module_id": "m4",
+      "code": "4.1",
+      "title": "Fundamentos de iluminación práctica: luz natural y esquema de tres puntos",
+      "duration_minutes": 20,
+      "objective": "Comprender dirección y suavidad de la luz aplicando luz natural de ventana y esquema de tres puntos con recursos cotidianos.",
+      "topics": [
+        "Key light, fill light y backlight",
+        "Luz dura vs. suave",
+        "Luz natural de ventana",
+        "Control de contraluz",
+        "Temperatura de color"
+      ],
+      "content": "La cámara no \"ve\" exactamente como el ojo humano: los sensores de teléfonos y cámaras básicas tienen menor capacidad para manejar al mismo tiempo zonas muy brillantes y zonas muy oscuras. Por ello, iluminar no significa simplemente \"encender el foco del techo\", sino dirigir y equilibrar la luz para que el sujeto se vea claro, con volumen natural y separado del fondo. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Set casero equivalente a tres puntos sin equipo profesional]: Colocas tu silla a un metro de una ventana con cortina blanca translúcida a 45° a tu izquierda (*Key Light* suave). A tu derecha apoyas una cartulina blanca sobre una silla pa",
+        "[Ejemplo didáctico 2 — Error del foco de techo]: Grabar justo debajo de un foco blanco en el techo proyecta sombras oscuras debajo de los ojos y la nariz (\"efecto ojeras\"). Apagar ese foco y girar el escritorio hacia la luz lateral de la ventana transforma com"
+      ],
+      "key_concepts": [
+        "El esquema de tres puntos (*Key*, *Fill* y *Backlight*) puede adaptarse con recursos caseros: ventana + cartulina blanca + lámpara trasera suave.",
+        "La luz frontal-lateral suave (como una ventana con cortina) ilumina con naturalidad y evita el contraluz involuntario.",
+        "Apagar focos de techo que compiten en color o generan sombras bajo los ojos mejora drásticamente la imagen."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "Fundamentos de iluminación de tres puntos, luz natural y control de contraluz verificados en recursos educativos abiertos (LibreTexts Humanities; BBC Academy — guías de iluminación y video móvil, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l4-2",
+      "module_id": "m4",
+      "code": "4.2",
+      "title": "Captura de sonido limpio en entornos cotidianos",
+      "duration_minutes": 20,
+      "objective": "Aplicar técnicas prácticas de captación sonora para obtener voz clara, libre de clipping y con mínimo ruido y eco.",
+      "topics": [
+        "Regla de cercanía del micrófono",
+        "Tipos básicos de micrófono",
+        "Control de eco y ruido",
+        "Monitoreo con audífonos",
+        "Clipping y room tone"
+      ],
+      "content": "En producción audiovisual existe una máxima respaldada por escuelas y radiodifusoras: el sonido es al menos la mitad de la experiencia audiovisual, y el público es mucho menos tolerante con un audio deficiente que con una imagen sencilla (BBC Academy; LibreTexts Humanities, consultado 2026-12-26). Si una imagen tiene resolución moderada pero la voz es clara, el espectador compr Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Técnica del segundo teléfono como grabadora cercana]: Si necesitas grabar un plano general a dos metros y no tienes micrófono *lavalier*, puedes pedir prestado un segundo teléfono, activar su grabadora de voz y colocarlo cerca de ti (por",
+        "[Ejemplo didáctico 2 — Detección temprana de zumbido]: Una estudiante hace una prueba de 10 segundos y la escucha con audífonos: descubre un zumbido grave del refrigerador que no había notado a simple oído. Cierra la puerta de la cocina y repite la prueba: el "
+      ],
+      "key_concepts": [
+        "Acercar el micrófono al hablante es la regla más efectiva para obtener voz clara.",
+        "Los materiales blandos del entorno (cortinas, libros, telas) reducen el eco, y silenciar electrodomésticos elimina ruidos constantes.",
+        "Realizar pruebas con audífonos, vigilar niveles sin llegar a 0 dB (*clipping*) y grabar 15 segundos de *room tone* son hábitos profesionales al alcance de cualquiera."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "Principios de captura de audio en campo y con smartphone: cercanía del micrófono, monitoreo con audífonos y control de niveles digitales (BBC Academy; LibreTexts Humanities, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l4-3",
+      "module_id": "m4",
+      "code": "4.3",
+      "title": "Grabación técnica con teléfono inteligente o cámara básica",
+      "duration_minutes": 20,
+      "objective": "Configurar de manera consistente resolución, fps, orientación, bloqueo AE/AF y márgenes de grabación en dispositivos cotidianos.",
+      "topics": [
+        "Lente limpio y cámara trasera",
+        "Consistencia 1080p y fps",
+        "Bloqueo AE/AF",
+        "Estabilización",
+        "A-roll y B-roll"
+      ],
+      "content": "Un teléfono inteligente moderno integra sensores y procesadores muy capaces, pero está configurado de fábrica en modo totalmente automático pensado para capturas rápidas. En video, esos ajustes automáticos pueden jugar en contra: el brillo sube y baja a mitad de una frase si mueves la mano, o el enfoque salta al fondo cuando te inclinas ligeramente. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Efecto del bloqueo AE/AF]: Grabas un tutorial mostrando un cuaderno blanco sobre un escritorio oscuro. Sin bloqueo AE/AF, cada vez que acercas la hoja blanca a cámara el resto del cuarto se oscurece bruscamente y luego vuelve a aclararse",
+        "[Ejemplo didáctico 2 — Margen de 2–3 segundos al grabar]: Un presentador empieza a hablar al mismo instante de tocar el botón rojo y baja la mano hacia el teléfono antes de terminar la última sílaba. Al editar, la primera letra queda cortada y el último fotogr"
+      ],
+      "key_concepts": [
+        "Limpiar el lente, preferir la cámara trasera y mantener consistencia de orientación, resolución (1080p) y fps (p. ej., 30 fps) garantiza material uniforme.",
+        "El bloqueo AE/AF estabiliza el enfoque y la exposición durante toda la toma.",
+        "Estabilizar físicamente el dispositivo, dejar 2–3 segundos de margen al inicio/cierre y grabar suficiente *B-roll* prepara un rodaje listo para editar."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "YouTube Help (2026). *Recommended upload encoding settings* (consistencia de velocidad de fotogramas nativa y relación de aspecto). https://support.google.com/youtube/answer/1722171",
+        "Principios de grabación profesional con smartphone (bloqueo AE/AF, almacenamiento, orientación y estabilidad) verificados en guías de formación móvil (BBC Academy, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l5-1",
+      "module_id": "m5",
+      "code": "5.1",
+      "title": "Organización de archivos, nomenclatura y respaldo de material audiovisual",
+      "duration_minutes": 20,
+      "objective": "Establecer estructura de carpetas, nomenclatura consistente y respaldo preventivo en flujos de edición no destructiva.",
+      "topics": [
+        "Edición no destructiva",
+        "Árbol de carpetas",
+        "Nomenclatura y versionado",
+        "Respaldo preventivo",
+        "Media offline"
+      ],
+      "content": "A diferencia de un documento de texto simple donde todo vive dentro de un solo archivo, un proyecto de edición de video (por ejemplo, en DaVinci Resolve, Shotcut, Kdenlive, OpenShot o Premiere Pro) suele ser un archivo liviano que referencia los clips de video, audio e imágenes guardados en tus carpetas. Esto se conoce como edición no destructiva: cuando cortas o borras un troz Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Diferencia práctica al buscar un clip]: Si necesitas cubrir un corte sobre el paso 2 del guion y tu carpeta tiene B04_EstiramientoHombros_Detalle.mp4, lo encuentras en dos segundos. Si todos los archivos se llaman IMG_4821.MOV a IMG_4859",
+        "[Ejemplo didáctico 2 — Prevención de *media offline*]: Una estudiante edita su video leyendo clips directamente desde una memoria USB; al día siguiente desconecta la USB y abre el proyecto: todos los cuadros aparecen en rojo con \"archivo no encontrado\". Copiar"
+      ],
+      "key_concepts": [
+        "La edición moderna es no destructiva: el editor referencia tus archivos originales sin modificarlos.",
+        "Organizar carpetas, renombrar clips con claridad y hacer copia de respaldo antes de abrir el editor ahorra tiempo y evita archivos perdidos (*media offline*).",
+        "Versionar las exportaciones (v01, v02) mantiene trazabilidad clara de cada revisión."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "Adobe Learn (2026). *Create and edit a sequence — Premiere Pro* (gestión de medios en el panel de proyecto y flujo no destructivo). https://www.adobe.com/learn/premiere-pro/web/create-edit-sequence",
+        "Documentación de organización de proyectos y medios en editores gratuitos (Kdenlive Official User Manual: https://docs.kdenlive.org/ ; Shotcut Tutorials: https://www.shotcut.org/tutorials/ )."
+      ]
+    },
+    {
+      "lesson_id": "l5-2",
+      "module_id": "m5",
+      "code": "5.2",
+      "title": "Anatomía de un editor no lineal (NLE) y flujo de trabajo transferible",
+      "duration_minutes": 20,
+      "objective": "Identificar las áreas funcionales universales de cualquier NLE y transferir el flujo entre editores gratuitos y profesionales.",
+      "topics": [
+        "Panel de medios",
+        "Monitor de origen y programa",
+        "Línea de tiempo multipista",
+        "Secuencia",
+        "Herramientas gratuitas vs. de pago"
+      ],
+      "content": "Un editor de video no lineal (NLE, por sus siglas en inglés *Non-Linear Editor*) es un programa que permite acceder, cortar, reordenar y combinar fragmentos de video y audio en cualquier orden sobre una línea de tiempo digital. Aunque las marcas comerciales cambian los colores de los botones o el nombre de algunos paneles, prácticamente todos los editores contemporáneos compart Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "[Ejemplo didáctico — Mismo flujo en tres editores distintos]: Supón que deseas colocar un *B-roll* de tus manos sobre tu voz principal sin perder el audio de tu voz:",
+        "En Kdenlive / Shotcut / DaVinci Resolve gratuito / Premiere Pro, el principio es idéntico: mantienes tu *A-roll* en V1 + A1, desactivas o retiras el audio innecesario del *B-roll*, y colocas el video del *B-roll* en la pista superior V2 exactamente sobre el se"
+      ],
+      "key_concepts": [
+        "Todo editor no lineal comparte cinco elementos: panel de medios, monitor de origen, línea de tiempo multipista, cabezal y monitor de programa.",
+        "Las pistas de video funcionan por superposición (V2 tapa a V1), mientras las pistas de audio se suman y mezclan (A1 + A2 + A3).",
+        "Los conceptos aprendidos en editores gratuitos (DaVinci Resolve gratuito, Shotcut, Kdenlive, OpenShot, CapCut gratuito) se transfieren directamente a estándares profesionales como Adobe Premiere Pro."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "Adobe Learn (2026). *Create and edit a sequence — Premiere Pro* y *Get Started*. https://www.adobe.com/learn/premiere-pro/web/create-edit-sequence | https://helpx.adobe.com/premiere-pro/get-started.html",
+        "Blackmagic Design (2026). *DaVinci Resolve Overview*. https://www.blackmagicdesign.com/products/davinciresolve",
+        "Shotcut (2026). *Shotcut Tutorials*. https://www.shotcut.org/tutorials/",
+        "Kdenlive (2026). *Kdenlive Official User Manual*. https://docs.kdenlive.org/",
+        "OpenShot (2026). *OpenShot Official User Guide*. https://www.openshot.org/user-guide/",
+        "CapCut (2026). *CapCut Official Platform*. https://www.capcut.com"
+      ]
+    },
+    {
+      "lesson_id": "l5-3",
+      "module_id": "m5",
+      "code": "5.3",
+      "title": "Montaje, cortes, continuidad y ritmo narrativo",
+      "duration_minutes": 20,
+      "objective": "Aplicar selección In/Out, cortes limpios, ripple delete, cobertura con B-roll y control de ritmo en línea de tiempo.",
+      "topics": [
+        "Rough cut",
+        "Puntos In y Out",
+        "Ripple delete",
+        "Inserción de B-roll en V2",
+        "Corte en acción, J-cut y L-cut"
+      ],
+      "content": "Si la grabación recolecta los ingredientes, el montaje es el arte de cocinarlos en el orden y tiempo justos. Editar no consiste únicamente en quitar errores al principio y al final de un clip; consiste en esculpir la atención del espectador eliminando pausas muertas, conectando ideas con claridad y alternando planos para mantener vivo el interés visual. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Limpieza con *Ripple Delete* + *B-roll*]: En V1/A1, tu presentador duda durante 2 segundos antes de decir el Paso 2. Cortas antes y después de la duda y aplicas *ripple delete*. Como el cuerpo del presentador se movió un poco entre ambas",
+        "[Ejemplo didáctico 2 — Corte en acción]: En el plano medio levantas una taza hacia la mesa; justo cuando la mano va bajando, cortas al plano detalle de la taza apoyándose sobre la madera. El movimiento continuo une ambos planos sin fricción."
+      ],
+      "key_concepts": [
+        "Edita en orden lógico: primero columna vertebral (*A-roll*) con cortes limpios y *ripple delete*, luego cobertura con *B-roll* en V2, y después ajuste fino de ritmo.",
+        "El corte en acción y la continuidad de voz sobre *B-roll* (lógica de *L-cut* / *J-cut*) hacen que el montaje fluya con naturalidad.",
+        "Revisar el montaje completo en pantalla como espectador externo es indispensable para afinar el ritmo."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "Adobe Learn (2026). *Create and edit a sequence — Premiere Pro* (puntos In/Out, recorte en línea de tiempo y *ripple delete*). https://www.adobe.com/learn/premiere-pro/web/create-edit-sequence",
+        "Guías de edición básica y uso de *B-roll* para evitar *jump cuts* (Kdenlive Official User Manual: https://docs.kdenlive.org/ ; BBC Academy, consultado 2026-12-26)."
+      ]
+    },
+    {
+      "lesson_id": "l6-1",
+      "module_id": "m6",
+      "code": "6.1",
+      "title": "Música, efectos de sonido, transiciones y derechos de autor",
+      "duration_minutes": 20,
+      "objective": "Integrar música, efectos y transiciones sobrias manteniendo inteligibilidad de la voz y cumpliendo licencias de audio y atribución TASL.",
+      "topics": [
+        "Mezcla voz-música",
+        "Transiciones sobrias",
+        "YouTube Audio Library",
+        "Creative Commons (CC0, CC BY, NC, ND)",
+        "Atribución TASL"
+      ],
+      "content": "La música, los efectos de sonido (*SFX*) y las transiciones visuales cumplen la función de acompañar la emoción y facilitar la lectura del relato, nunca de competir con él. Un principio ampliamente aceptado en postproducción es que el exceso de efectos llamativos delata improvisación, mientras que las decisiones sobrias y bien equilibradas transmiten profesionalismo. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Crédito correcto con fórmula TASL]:",
+        "[Ejemplo didáctico 2 — Decisión legal correcta]: Encuentras dos canciones gratuitas para un video que planeas subir a un canal educativo con monetización futura: la Pista 1 tiene licencia CC BY-ND 4.0 y la Pista 2 tiene licencia CC BY 4.0. Debes descartar la P"
+      ],
+      "key_concepts": [
+        "Mantén la voz siempre protagonista, usa música instrumental suave con *fade in/fade out* y prefiere cortes directos sobre transiciones excesivas.",
+        "Utiliza bancos confiables como YouTube Audio Library o pistas CC0 / CC BY evitando siempre licencias ND en video y respetando NC en contextos comerciales.",
+        "Aplica la fórmula TASL (Título, Autor, Fuente, Licencia) en todos los créditos que requieran atribución."
+      ],
+      "activity": "act-m6",
+      "references": [
+        "Creative Commons (2026). *About CC Licenses* y buenas prácticas de atribución TASL. https://creativecommons.org/share-your-work/cclicenses/ | https://creativecommons.org/licenses/by/4.0/",
+        "YouTube Help (2026). *Use music and sound effects from the Audio Library*. https://support.google.com/youtube/answer/3376882"
+      ]
+    },
+    {
+      "lesson_id": "l6-2",
+      "module_id": "m6",
+      "code": "6.2",
+      "title": "Formatos, códecs y parámetros de exportación de video digital",
+      "duration_minutes": 20,
+      "objective": "Configurar parámetros estándar de exportación (MP4, H.264 progresivo, AAC-LC, resolución, fps nativos y VBR) y verificar el archivo maestro.",
+      "topics": [
+        "Contenedor MP4",
+        "Códec H.264 progresivo",
+        "Audio AAC-LC 48 kHz",
+        "Resolución y fps nativos",
+        "Bitrate variable (VBR)"
+      ],
+      "content": "Al finalizar la edición en tu línea de tiempo, el proyecto todavía no es un video reproducible en WhatsApp, YouTube o un reproductor común: sigue siendo un conjunto de instrucciones que apunta a tus clips. Exportar (o renderizar) es el proceso mediante el cual el editor combina todas tus pistas de video, audio, títulos y ajustes en un único archivo multimedia final. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "[Ejemplo didáctico — Perfil seguro de exportación para una microcápsula Full HD]:",
+        "Contenedor: MP4 (.mp4)",
+        "Códec de video: H.264 (escaneo progresivo)",
+        "Resolución: 1920×1080 (para 16:9) o 1080×1920 (para 9:16)"
+      ],
+      "key_concepts": [
+        "El estándar universal más confiable para video digital es MP4 + H.264 (progresivo) + AAC (48 kHz, estéreo).",
+        "Respeta siempre la resolución real y los fps nativos con los que grabaste.",
+        "Revisa el archivo .mp4 final de principio a fin con audífonos antes de entregar o publicar."
+      ],
+      "activity": "act-m6",
+      "references": [
+        "YouTube Help (2026). *Recommended upload encoding settings*. https://support.google.com/youtube/answer/1722171",
+        "Documentación de exportación en editores gratuitos (DaVinci Resolve: https://www.blackmagicdesign.com/products/davinciresolve ; Shotcut: https://www.shotcut.org/tutorials/ ; Kdenlive: https://docs.kdenlive.org/ ; OpenShot: https://www.openshot.org/user-guide/ "
+      ]
+    },
+    {
+      "lesson_id": "l6-3",
+      "module_id": "m6",
+      "code": "6.3",
+      "title": "Adaptación a plataformas digitales y accesibilidad audiovisual",
+      "duration_minutes": 20,
+      "objective": "Adaptar videos a 16:9, 9:16 y 1:1 respetando zonas seguras y aplicar pautas W3C WAI de subtítulos revisados y transcripciones.",
+      "topics": [
+        "Relaciones de aspecto 16:9, 9:16 y 1:1",
+        "Evitar barras negras",
+        "Zonas seguras",
+        "Captions vs. subtitles",
+        "Revisión manual y transcripciones"
+      ],
+      "content": "Hoy un mismo mensaje audiovisual rara vez vive en un solo lugar: una microcápsula puede publicarse en un aula virtual o YouTube en formato horizontal, y también compartirse en versión vertical para YouTube Shorts, Instagram Reels o TikTok, o en formato cuadrado para determinados *feeds*. Adaptar no significa aplastar la imagen ni pegarle franjas negras gigantes; significa respe Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "[Ejemplo didáctico 1 — Reencuadre limpio de 16:9 a 9:16]: Grabaste tu microcápsula en horizontal 16:9 dejando a tu presentador centrado y con buen margen lateral (pensado desde el Módulo 2). Para crear la adaptación a 9:16, creas una secuencia nueva de 1080×19",
+        "[Ejemplo didáctico 2 — Corrección de subtítulo automático]: Una herramienta automática transcribe *\"En el Módulo 6 vemos códecs H.264\"* como *\"En el módulo seis vemos códigos hache dos seis cuatro\"*. Al revisarlo manualmente en 2 minutos y añadir [música instr"
+      ],
+      "key_concepts": [
+        "Exporta cada versión en su relación de aspecto nativa (16:9, 9:16 o 1:1) sin incrustar barras negras artificiales.",
+        "Respeta las zonas seguras en video vertical para evitar que los botones de la interfaz tapen textos o rostros.",
+        "Revisa siempre manualmente tus subtítulos (*captions*) incluyendo sonidos relevantes, asegura alto contraste tipográfico y aprovecha tu guion para ofrecer una transcripción accesible (W3C WAI, 2026)."
+      ],
+      "activity": "act-m6",
+      "references": [
+        "W3C Web Accessibility Initiative (2026). *Making Audio and Video Media Accessible* (captions, subtitles, closed vs. open, transcripciones y revisión de subtítulos automáticos). https://www.w3.org/WAI/media/av/",
+        "YouTube Help (2026). *Recommended upload encoding settings* (relación de aspecto nativa y evitar barras incrustadas). https://support.google.com/youtube/answer/1722171"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "act-m1",
+      "module_id": "m1",
+      "title": "Deconstrucción de una pieza audiovisual digital breve",
+      "duration_minutes": 35,
+      "weight_percent": 5,
+      "deliverable": "Ficha analítica (1-2 páginas) con propósito, audiencia, estructura con marcas de tiempo, prueba sin sonido y desglose de planos."
+    },
+    {
+      "activity_id": "act-m2",
+      "module_id": "m2",
+      "title": "Carpeta de preproducción simplificada para una microcápsula de 60 a 90 segundos",
+      "duration_minutes": 35,
+      "weight_percent": 5,
+      "deliverable": "Documento integrado con ficha de concepto, escaleta, guion de dos columnas cronometrado, lista de planos y plan de rodaje con checklist."
+    },
+    {
+      "activity_id": "act-m3",
+      "module_id": "m3",
+      "title": "Catálogo visual de 6 encuadres y composiciones con teléfono inteligente",
+      "duration_minutes": 35,
+      "weight_percent": 5,
+      "deliverable": "6 clips breves numerados (PG, PM con tercios/look room, PP/PMC, Plano detalle, cenital/picado y movimiento 3-movimiento-3) + ficha reflexiva."
+    },
+    {
+      "activity_id": "act-m4",
+      "module_id": "m4",
+      "title": "Prueba técnica comparativa Antes y Después de grabación con smartphone",
+      "duration_minutes": 35,
+      "weight_percent": 5,
+      "deliverable": "Toma A (improvisada), Toma B (controlada), registro de 15 s de room tone y tabla comparativa de hallazgos técnicos."
+    },
+    {
+      "activity_id": "act-m5",
+      "module_id": "m5",
+      "title": "Organización profesional de proyecto + Primer corte (Rough Cut) en editor gratuito",
+      "duration_minutes": 35,
+      "weight_percent": 5,
+      "deliverable": "Capturas del árbol de carpetas y línea de tiempo multipista + archivo borrador MP4 de 30-45 segundos con A-roll depurado y al menos 2 B-roll."
+    },
+    {
+      "activity_id": "act-m6",
+      "module_id": "m6",
+      "title": "Masterización sonora legal, exportación MP4 estándar y ficha de adaptación accesible",
+      "duration_minutes": 35,
+      "weight_percent": 5,
+      "deliverable": "Video masterizado en MP4 (H.264/AAC), archivo de subtítulos/transcripción revisada y ficha con parámetros de exportación, crédito TASL y adaptación."
+    }
+  ],
+  "assessments": {
+    "diagnostic": {
+      "assessment_id": "diag-nx-mp-101",
+      "title": "Examen diagnóstico inicial",
+      "question_count": 10,
+      "weight_percent": 0,
+      "format": "Opción múltiple (A-D) con retroalimentación inmediata",
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    },
+    "module_quizzes": [
+      {
+        "assessment_id": "quiz-m1",
+        "module_id": "m1",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "01_MODULO_1.md"
+      },
+      {
+        "assessment_id": "quiz-m2",
+        "module_id": "m2",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "02_MODULO_2.md"
+      },
+      {
+        "assessment_id": "quiz-m3",
+        "module_id": "m3",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "03_MODULO_3.md"
+      },
+      {
+        "assessment_id": "quiz-m4",
+        "module_id": "m4",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "04_MODULO_4.md"
+      },
+      {
+        "assessment_id": "quiz-m5",
+        "module_id": "m5",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "05_MODULO_5.md"
+      },
+      {
+        "assessment_id": "quiz-m6",
+        "module_id": "m6",
+        "question_count": 5,
+        "weight_percent": 2.5,
+        "file": "06_MODULO_6.md"
+      }
+    ],
+    "final_exam": {
+      "assessment_id": "final-nx-mp-101",
+      "title": "Examen final integrador",
+      "question_count": 20,
+      "weight_percent": 15,
+      "format": "Opción múltiple (A-D) sin repetición de reactivos previos",
+      "module_distribution": {
+        "m1": 3,
+        "m2": 3,
+        "m3": 3,
+        "m4": 4,
+        "m5": 3,
+        "m6": 4
+      },
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    }
+  },
+  "final_project": {
+    "project_id": "proj-nx-mp-101",
+    "title": "Microcápsula Audiovisual Digital desde Cero (60 a 90 segundos)",
+    "weight_percent": 40,
+    "duration_target_seconds": {
+      "min": 60,
+      "max": 90
+    },
+    "file": "07_EVALUACIONES_Y_PROYECTO.md",
+    "purpose": "Planificar, grabar, organizar, editar, sonorizar legalmente, exportar y adaptar una pieza audiovisual digital original de 60 a 90 segundos usando un smartphone o cámara básica y un editor gratuito transferible.",
+    "deliverables": [
+      "01_Carpeta_Preproduccion (concepto, escaleta, guion de dos columnas cronometrado y plan de rodaje/lista de planos).",
+      "02_Evidencia_Organizacion_y_Timeline (capturas del árbol de carpetas y la línea de tiempo multipista).",
+      "03_Microcapsula_Final.mp4 (video exportado en MP4/H.264/AAC, 1080p, fps nativos, 60-90 segundos, sin barras negras incrustadas).",
+      "04_Subtitulos_y_Ficha_Tecnica (subtítulos/transcripción revisados manualmente .srt/.txt, parámetros de exportación, crédito musical TASL o Audio Library y ficha de adaptación multiplataforma)."
+    ],
+    "allowed_free_tools": [
+      "DaVinci Resolve (versión gratuita)",
+      "Shotcut",
+      "Kdenlive",
+      "OpenShot",
+      "CapCut (plan gratuito evitando funciones Pro)",
+      "YouTube Audio Library / licencias CC0 y CC BY"
+    ]
+  },
+  "rubric": {
+    "total_points": 100,
+    "performance_levels": [
+      "Excelente",
+      "Satisfactorio",
+      "En desarrollo",
+      "Insuficiente"
+    ],
+    "criteria": [
+      {
+        "id": "r1",
+        "name": "Preproducción y estructura narrativa",
+        "max_points": 15,
+        "levels": {
+          "Excelente": 15,
+          "Satisfactorio": 12,
+          "En desarrollo": 9,
+          "Insuficiente": 4
+        }
+      },
+      {
+        "id": "r2",
+        "name": "Encuadre, composición y variedad visual",
+        "max_points": 15,
+        "levels": {
+          "Excelente": 15,
+          "Satisfactorio": 12,
+          "En desarrollo": 9,
+          "Insuficiente": 4
+        }
+      },
+      {
+        "id": "r3",
+        "name": "Iluminación y captura de sonido",
+        "max_points": 15,
+        "levels": {
+          "Excelente": 15,
+          "Satisfactorio": 12,
+          "En desarrollo": 9,
+          "Insuficiente": 4
+        }
+      },
+      {
+        "id": "r4",
+        "name": "Organización de material y montaje narrativo",
+        "max_points": 20,
+        "levels": {
+          "Excelente": 20,
+          "Satisfactorio": 16,
+          "En desarrollo": 12,
+          "Insuficiente": 6
+        }
+      },
+      {
+        "id": "r5",
+        "name": "Sonorización, sobriedad y derechos de autor",
+        "max_points": 15,
+        "levels": {
+          "Excelente": 15,
+          "Satisfactorio": 12,
+          "En desarrollo": 9,
+          "Insuficiente": 4
+        }
+      },
+      {
+        "id": "r6",
+        "name": "Exportación estándar, adaptación y accesibilidad",
+        "max_points": 20,
+        "levels": {
+          "Excelente": 20,
+          "Satisfactorio": 16,
+          "En desarrollo": 12,
+          "Insuficiente": 6
+        }
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "AAC-LC",
+      "definition": "Códec de audio de baja complejidad recomendado para videos MP4 en estéreo a 48 kHz."
+    },
+    {
+      "term": "Aire de mirada (Look Room)",
+      "definition": "Espacio libre dejado dentro del encuadre en la dirección hacia la que mira o avanza un sujeto."
+    },
+    {
+      "term": "Aire superior (Headroom)",
+      "definition": "Margen equilibrado entre la parte superior de la cabeza del sujeto y el borde superior del cuadro."
+    },
+    {
+      "term": "Ángulo de cámara",
+      "definition": "Altura e inclinación vertical desde la que se encuadra al sujeto (normal, picado, cenital, contrapicado)."
+    },
+    {
+      "term": "A-roll",
+      "definition": "Material principal de grabación que conduce el hilo narrativo o verbal del video."
+    },
+    {
+      "term": "Bitrate",
+      "definition": "Tasa de datos por segundo asignada a un archivo multimedia; regula el balance entre nitidez y peso."
+    },
+    {
+      "term": "Bloqueo AE/AF",
+      "definition": "Función que fija exposición y enfoque en un teléfono o cámara para evitar cambios bruscos al grabar."
+    },
+    {
+      "term": "B-roll",
+      "definition": "Tomas visuales complementarias que ilustran la narración y ayudan a cubrir cortes en edición."
+    },
+    {
+      "term": "Captions",
+      "definition": "Subtítulos descriptivos en el mismo idioma que incluyen diálogo y sonidos no verbales relevantes para accesibilidad."
+    },
+    {
+      "term": "Clipping",
+      "definition": "Distorsión digital irreparable del sonido al superar el límite máximo de 0 dBFS."
+    },
+    {
+      "term": "Códec",
+      "definition": "Algoritmo que comprime y descomprime video o audio dentro de un archivo (p. ej., H.264, AAC)."
+    },
+    {
+      "term": "Contenedor multimedia",
+      "definition": "Formato de archivo que empaqueta pistas de video, audio y metadatos (p. ej., MP4)."
+    },
+    {
+      "term": "Continuidad (Raccord)",
+      "definition": "Coherencia visual, espacial, lumínica, de acción y sonora entre planos consecutivos."
+    },
+    {
+      "term": "Edición no destructiva",
+      "definition": "Flujo en el que los cortes y ajustes se guardan en el proyecto sin modificar los archivos originales."
+    },
+    {
+      "term": "Escaleta",
+      "definition": "Esquema ordenado por bloques o escenas con tiempos estimados de un proyecto audiovisual."
+    },
+    {
+      "term": "Fotogramas por segundo (fps)",
+      "definition": "Cantidad de imágenes individuales capturadas o reproducidas cada segundo."
+    },
+    {
+      "term": "Guion de dos columnas",
+      "definition": "Guion técnico-literario dividido en columna de Video y columna de Audio."
+    },
+    {
+      "term": "H.264 (AVC)",
+      "definition": "Códec de video estándar de amplia compatibilidad y eficiencia para plataformas digitales."
+    },
+    {
+      "term": "Iluminación de tres puntos",
+      "definition": "Esquema clásico compuesto por luz principal (Key), luz de relleno (Fill) y contraluz (Backlight)."
+    },
+    {
+      "term": "Jump Cut",
+      "definition": "Salto visual abrupto entre dos fragmentos de un mismo plano casi idéntico tras recortar un tramo."
+    },
+    {
+      "term": "Línea de tiempo (Timeline)",
+      "definition": "Espacio de edición donde se organizan en el tiempo las pistas multipista de video y audio."
+    },
+    {
+      "term": "Media Offline",
+      "definition": "Aviso de que el editor no encuentra los archivos originales porque fueron movidos o renombrados."
+    },
+    {
+      "term": "Plano (Shot)",
+      "definition": "Unidad mínima visual entre un corte y el siguiente, clasificada por su escala."
+    },
+    {
+      "term": "Regla de tercios",
+      "definition": "Principio de composición basado en una cuadrícula 3x3 para situar puntos de interés en líneas o intersecciones."
+    },
+    {
+      "term": "Relación de aspecto",
+      "definition": "Proporción ancho-alto del cuadro de video (16:9, 9:16, 1:1)."
+    },
+    {
+      "term": "Ripple Delete",
+      "definition": "Eliminación de un segmento o vacío que desplaza automáticamente los clips posteriores para cerrar huecos."
+    },
+    {
+      "term": "Room Tone",
+      "definition": "Grabación breve del sonido ambiente natural en silencio para dar continuidad sonora en edición."
+    },
+    {
+      "term": "TASL",
+      "definition": "Fórmula de atribución de Creative Commons: Título, Autor, Fuente (Source) y Licencia."
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-01",
+      "institution": "Adobe Learn",
+      "title": "Create and edit a sequence — Premiere Pro",
+      "url": "https://www.adobe.com/learn/premiere-pro/web/create-edit-sequence",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada (referencia profesional; software de suscripción de pago)"
+    },
+    {
+      "id": "ref-02",
+      "institution": "Adobe Learn",
+      "title": "Adobe Learn Hub",
+      "url": "https://www.adobe.com/learn",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-03",
+      "institution": "Adobe Help",
+      "title": "Premiere Pro Get Started & Video Editing Learning Guide",
+      "url": "https://helpx.adobe.com/premiere-pro/get-started.html",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada (consolida/redirige la guía regional ph_fil/premiere-pro/how-to/edit-videos.html)"
+    },
+    {
+      "id": "ref-04",
+      "institution": "Blackmagic Design",
+      "title": "DaVinci Resolve — Overview & Downloads",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada (versión gratuita completa y versión Studio de pago)"
+    },
+    {
+      "id": "ref-05",
+      "institution": "Shotcut",
+      "title": "Shotcut Tutorials & Documentation",
+      "url": "https://www.shotcut.org/tutorials/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada (software libre y gratuito)"
+    },
+    {
+      "id": "ref-06",
+      "institution": "Kdenlive (KDE)",
+      "title": "Kdenlive Official User Manual",
+      "url": "https://docs.kdenlive.org/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada (software libre y gratuito)"
+    },
+    {
+      "id": "ref-07",
+      "institution": "OpenShot",
+      "title": "OpenShot Official User Guide",
+      "url": "https://www.openshot.org/user-guide/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada (software libre y gratuito)"
+    },
+    {
+      "id": "ref-08",
+      "institution": "CapCut",
+      "title": "CapCut Official Platform",
+      "url": "https://www.capcut.com",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada (modelo freemium con plan gratuito y plan Pro de pago)"
+    },
+    {
+      "id": "ref-09",
+      "institution": "YouTube Help (Google)",
+      "title": "Recommended upload encoding settings",
+      "url": "https://support.google.com/youtube/answer/1722171",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-10",
+      "institution": "YouTube Help (Google)",
+      "title": "Use music and sound effects from the Audio Library",
+      "url": "https://support.google.com/youtube/answer/3376882",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-11",
+      "institution": "Creative Commons",
+      "title": "About CC Licenses & CC BY 4.0",
+      "url": "https://creativecommons.org/share-your-work/cclicenses/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-12",
+      "institution": "W3C Web Accessibility Initiative (WAI)",
+      "title": "Making Audio and Video Media Accessible",
+      "url": "https://www.w3.org/WAI/media/av/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-13",
+      "institution": "LibreTexts Humanities & BBC Academy",
+      "title": "Principios abiertos de lenguaje audiovisual, encuadre, iluminación de tres puntos, sonido y grabación móvil",
+      "url": "https://human.libretexts.org/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada documentalmente en recursos educativos abiertos"
+    }
+  ],
+  "completion_requirements": {
+    "grading_weights_percent": {
+      "module_activities": 30,
+      "knowledge_assessments": 30,
+      "final_project": 40
+    },
+    "minimum_passing_score": 70,
+    "mandatory_final_project": true,
+    "internal_proposal_disclaimer": "Criterios de acreditación interna en estado de borrador académico para NEXUS ACADEMY; no constituyen RVOE, título oficial ni reconocimiento externo."
+  }
+}

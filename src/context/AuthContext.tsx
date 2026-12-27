@@ -1,0 +1,207 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { auth, signInWithGoogle, signOutUser, syncUserProfile } from '../services/firebase';
+import { fetchRbacSession } from '../services/rbacService';
+import type { RbacSessionInfo, UserRole } from '../types/academy';
+
+interface AuthContextValue {
+  user: User | null;
+  authReady: boolean;
+  authBusy: boolean;
+  authError: string | null;
+  rbacSession: RbacSessionInfo | null;
+  role: UserRole | null;
+  sessionLoading: boolean;
+  sessionError: string | null;
+  signIn: () => Promise<User | null>;
+  signInAndResolveSession: () => Promise<{ user: User; session: RbacSessionInfo } | null>;
+  signOut: () => Promise<void>;
+  refreshSession: () => Promise<RbacSessionInfo | null>;
+  clearAuthError: () => void;
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+
+  const [rbacSession, setRbacSession] = useState<RbacSessionInfo | null>(null);
+  const [sessionLoading, setSessionLoading] = useState(false);
+  const [sessionError, setSessionError] = useState<string | null>(null);
+  const requestSeqRef = useRef(0);
+  const inFlightSessionRef = useRef<{
+    uid: string;
+    promise: Promise<RbacSessionInfo | null>;
+  } | null>(null);
+
+  const resolveAuthoritativeSession = useCallback(
+    async (
+      targetUser: User | null,
+      options?: { bypassDedup?: boolean; reloadUser?: boolean }
+    ): Promise<RbacSessionInfo | null> => {
+      if (!targetUser) {
+        requestSeqRef.current += 1;
+        inFlightSessionRef.current = null;
+        setRbacSession(null);
+        setSessionError(null);
+        setSessionLoading(false);
+        return null;
+      }
+
+      if (
+        !options?.bypassDedup &&
+        inFlightSessionRef.current &&
+        inFlightSessionRef.current.uid === targetUser.uid
+      ) {
+        return inFlightSessionRef.current.promise;
+      }
+
+      const seq = ++requestSeqRef.current;
+      setSessionLoading(true);
+      setSessionError(null);
+
+      const promise = (async () => {
+        try {
+          if (options?.reloadUser) {
+            await targetUser.reload().catch(() => {});
+          }
+          // Authoritative server verification FIRST with forced fresh ID token
+          const session = await fetchRbacSession(true);
+          if (seq === requestSeqRef.current) {
+            setRbacSession(session);
+          }
+          // Non-blocking profile metadata alignment (displayName / photoURL / initial profile)
+          void syncUserProfile(targetUser).catch((syncErr) => {
+            console.warn('Background profile metadata sync warning:', syncErr);
+          });
+          return session;
+        } catch (err) {
+          const msg =
+            err instanceof Error
+              ? err.message
+              : 'No fue posible verificar tus permisos con el servidor.';
+          if (seq === requestSeqRef.current) {
+            setRbacSession(null);
+            setSessionError(msg);
+          }
+          return null;
+        } finally {
+          if (inFlightSessionRef.current?.uid === targetUser.uid) {
+            inFlightSessionRef.current = null;
+          }
+          if (seq === requestSeqRef.current) {
+            setSessionLoading(false);
+          }
+        }
+      })();
+
+      inFlightSessionRef.current = { uid: targetUser.uid, promise };
+      return promise;
+    },
+    []
+  );
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+      setUser(nextUser);
+      setAuthReady(true);
+      void resolveAuthoritativeSession(nextUser);
+    });
+    return unsubscribe;
+  }, [resolveAuthoritativeSession]);
+
+  const signInAndResolveSession = useCallback(async () => {
+    setAuthBusy(true);
+    setAuthError(null);
+    setSessionError(null);
+    try {
+      const signedInUser = await signInWithGoogle();
+      const session = await resolveAuthoritativeSession(signedInUser, {
+        bypassDedup: true,
+        reloadUser: true,
+      });
+      if (!session) {
+        return null;
+      }
+      return { user: signedInUser, session };
+    } catch (err) {
+      const message =
+        err instanceof Error && err.message.includes('popup-closed-by-user')
+          ? 'Cerraste la ventana de inicio de sesión antes de completar el acceso.'
+          : 'No fue posible iniciar sesión con Google. Verifica que las ventanas emergentes estén permitidas.';
+      setAuthError(message);
+      return null;
+    } finally {
+      setAuthBusy(false);
+    }
+  }, [resolveAuthoritativeSession]);
+
+  const signIn = useCallback(async (): Promise<User | null> => {
+    const result = await signInAndResolveSession();
+    return result ? result.user : null;
+  }, [signInAndResolveSession]);
+
+  const signOut = useCallback(async () => {
+    setAuthBusy(true);
+    setAuthError(null);
+    setSessionError(null);
+    requestSeqRef.current += 1;
+    inFlightSessionRef.current = null;
+    try {
+      await signOutUser();
+      setRbacSession(null);
+    } catch {
+      setAuthError('No se pudo cerrar sesión correctamente. Intenta de nuevo.');
+    } finally {
+      setAuthBusy(false);
+    }
+  }, []);
+
+  const refreshSession = useCallback(async () => {
+    return resolveAuthoritativeSession(auth.currentUser, {
+      bypassDedup: true,
+      reloadUser: true,
+    });
+  }, [resolveAuthoritativeSession]);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        authReady,
+        authBusy,
+        authError,
+        rbacSession,
+        role: rbacSession?.role ?? null,
+        sessionLoading,
+        sessionError,
+        signIn,
+        signInAndResolveSession,
+        signOut,
+        refreshSession,
+        clearAuthError: () => setAuthError(null),
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth(): AuthContextValue {
+  const ctx = useContext(AuthContext);
+  if (!ctx) {
+    throw new Error('useAuth must be used inside AuthProvider');
+  }
+  return ctx;
+}

@@ -1,0 +1,1192 @@
+{
+  "editorial_status": "NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA | Estado editorial: BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "course_id": "nx-ed-101",
+  "course_code": "NX-ED-101",
+  "title": "Técnicas de Estudio y Aprendizaje Efectivo",
+  "school": "NEXUS EDUCATION & HUMAN DEVELOPMENT",
+  "level": "NEXUS 01 STARTER",
+  "modality": "Autogestiva y en línea",
+  "description": "Curso introductorio, autogestivo y en línea de 12 horas basado en el método Aprender → Aplicar → Crear. Enseña cómo funciona el aprendizaje y la memoria, diferenciando de forma explícita entre recomendaciones respaldadas por evidencia (práctica de recuperación, aprendizaje espaciado, intercalado, autoexplicación, codificación dual y monitoreo metacognitivo), estrategias útiles según el contexto (sistema Cornell, bloques cronometrados tipo Pomodoro, mapas conceptuales y resúmenes con criterio) y consejos generales de organización, culminando en un Plan Personal de Estudio ejecutable sin herramientas de pago.",
+  "objectives": {
+    "general": "Desarrollar hábitos y estrategias de estudio efectivos, autorregulados y diferenciados según su nivel de respaldo empírico, que permitan al estudiante comprender, retener y aplicar conocimientos de forma autónoma mediante el diseño de un Plan Personal de Estudio realista y sostenible.",
+    "learning_outcomes": [
+      "Explicar el funcionamiento básico de la memoria de trabajo, la memoria a largo plazo y la carga cognitiva, diferenciando la sensación de familiaridad del aprendizaje duradero.",
+      "Clasificar técnicas y hábitos de estudio según su nivel de respaldo empírico (recomendaciones respaldadas por evidencia, estrategias útiles según el contexto y consejos generales de organización), evitando prácticas pasivas de baja utilidad y mitos sin sustento.",
+      "Aplicar la práctica de recuperación (retrieval practice), el aprendizaje espaciado (spaced practice) y el intercalado (interleaving) en la organización de repasos y sesiones de estudio autónomo.",
+      "Emplear estrategias de elaboración —como la interrogación elaborativa, la autoexplicación, los ejemplos concretos y la codificación dual— para profundizar la comprensión de contenidos nuevos.",
+      "Transformar textos y clases en insumos de estudio activo mediante técnicas de lectura comprensiva y toma de apuntes estructurada (incluyendo el sistema Cornell).",
+      "Diseñar rutinas realistas de preparación y revisión para exámenes que incorporen simulacros, análisis de errores y gestión práctica del tiempo y el descanso.",
+      "Construir un Plan Personal de Estudio basado en evidencia que integre ciclos de autorregulación y metacognición (planificación, monitoreo y evaluación) para una meta real de aprendizaje."
+    ]
+  },
+  "duration_hours": 12,
+  "prerequisites": [
+    "Comprensión lectora básica en español.",
+    "No se requieren conocimientos previos de psicología ni pedagogía.",
+    "No se requieren herramientas ni suscripciones de pago (cuaderno/papel o herramientas digitales gratuitas)."
+  ],
+  "modules": [
+    {
+      "module_id": "nx-ed-101-m1",
+      "number": 1,
+      "title": "Fundamentos del Aprendizaje, la Memoria y el Tiempo de Estudio",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "source_file": "01_MODULO_1.md",
+      "objective": "Comprender cómo operan la memoria de trabajo, la memoria a largo plazo y las ilusiones de aprendizaje, y establecer una estructura realista de tiempo, descanso y entorno que prepare el terreno para aplicar técnicas de estudio basadas en evidencia.",
+      "lesson_ids": [
+        "nx-ed-101-l1-1",
+        "nx-ed-101-l1-2",
+        "nx-ed-101-l1-3"
+      ],
+      "description": "Comprender cómo operan la memoria de trabajo, la memoria a largo plazo y las ilusiones de aprendizaje, y establecer una estructura realista de tiempo, descanso y entorno que prepare el terreno para aplicar técnicas de estudio basadas en evidencia.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Explicar la diferencia funcional entre la memoria de trabajo y la memoria a largo plazo, así como el papel de la carga cognitiva durante el estudio.",
+        "Distinguir entre desempeño inmediato y aprendizaje duradero, identificando ilusiones de competencia y mitos educativos sin respaldo empírico.",
+        "Organizar un horario realista de estudio que diferencie entre prácticas respaldadas por evidencia, estrategias útiles según el contexto y consejos generales de organización."
+      ],
+      "lessons": [
+        "nx-ed-101-l1-1",
+        "nx-ed-101-l1-2",
+        "nx-ed-101-l1-3"
+      ],
+      "activity": "nx-ed-101-act-1",
+      "quiz": "nx-ed-101-quiz-m1",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ed-101-m2",
+      "number": 2,
+      "title": "Práctica de Recuperación y Aprendizaje Espaciado",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "source_file": "02_MODULO_2.md",
+      "objective": "Aplicar de manera práctica las dos estrategias con mayor respaldo empírico en la ciencia del aprendizaje —la práctica de recuperación y el aprendizaje espaciado— junto con el intercalado para consolidar la memoria a largo plazo y mejorar la discriminación conceptual.",
+      "lesson_ids": [
+        "nx-ed-101-l2-1",
+        "nx-ed-101-l2-2",
+        "nx-ed-101-l2-3"
+      ],
+      "description": "Aplicar de manera práctica las dos estrategias con mayor respaldo empírico en la ciencia del aprendizaje —la práctica de recuperación y el aprendizaje espaciado— junto con el intercalado para consolidar la memoria a largo plazo y mejorar la discriminación conceptual.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Explicar por qué la práctica de recuperación fortalece la memoria a largo plazo más eficazmente que la relectura repetida.",
+        "Diseñar calendarios de aprendizaje espaciado ajustados al horizonte de retención, evitando el estudio masivo de última hora.",
+        "Integrar práctica espaciada de recuperación e intercalado en sesiones reales de estudio autónomo sin necesidad de herramientas de pago."
+      ],
+      "lessons": [
+        "nx-ed-101-l2-1",
+        "nx-ed-101-l2-2",
+        "nx-ed-101-l2-3"
+      ],
+      "activity": "nx-ed-101-act-2",
+      "quiz": "nx-ed-101-quiz-m2",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ed-101-m3",
+      "number": 3,
+      "title": "Elaboración, Comprensión Profunda y Conexión de Ideas",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "source_file": "03_MODULO_3.md",
+      "objective": "Aplicar estrategias de elaboración, ejemplos concretos y codificación dual para pasar de la memorización superficial a la comprensión profunda y transferible, reconociendo el alcance y los límites contextuales de herramientas como los resúmenes y los mapas conceptuales.",
+      "lesson_ids": [
+        "nx-ed-101-l3-1",
+        "nx-ed-101-l3-2",
+        "nx-ed-101-l3-3"
+      ],
+      "description": "Aplicar estrategias de elaboración, ejemplos concretos y codificación dual para pasar de la memorización superficial a la comprensión profunda y transferible, reconociendo el alcance y los límites contextuales de herramientas como los resúmenes y los mapas conceptuales.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Formular preguntas de interrogación elaborativa y autoexplicaciones que conecten información nueva con conocimientos previos.",
+        "Integrar principios abstractos con ejemplos concretos y representaciones verbales-visuales (codificación dual) para fortalecer la comprensión.",
+        "Evaluar cuándo y cómo utilizar resúmenes y mapas conceptuales con criterio, diferenciando su utilidad contextual frente a las estrategias con evidencia más amplia."
+      ],
+      "lessons": [
+        "nx-ed-101-l3-1",
+        "nx-ed-101-l3-2",
+        "nx-ed-101-l3-3"
+      ],
+      "activity": "nx-ed-101-act-3",
+      "quiz": "nx-ed-101-quiz-m3",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ed-101-m4",
+      "number": 4,
+      "title": "Lectura Comprensiva y Toma de Apuntes Activa",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "source_file": "04_MODULO_4.md",
+      "objective": "Transformar la lectura académica o técnica y la toma de apuntes en procesos activos de comprensión y organización que alimenten directamente la práctica de recuperación y el repaso espaciado.",
+      "lesson_ids": [
+        "nx-ed-101-l4-1",
+        "nx-ed-101-l4-2",
+        "nx-ed-101-l4-3"
+      ],
+      "description": "Transformar la lectura académica o técnica y la toma de apuntes en procesos activos de comprensión y organización que alimenten directamente la práctica de recuperación y el repaso espaciado.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Sustituir la lectura pasiva y el subrayado indiscriminado por un proceso de lectura comprensiva con propósito, verificación y preguntas propias.",
+        "Aplicar el sistema Cornell de toma de apuntes y evaluar con rigor la evidencia real sobre tomar notas a mano frente a computadora.",
+        "Convertir lecturas y apuntes en insumos operativos de autoevaluación y repaso espaciado."
+      ],
+      "lessons": [
+        "nx-ed-101-l4-1",
+        "nx-ed-101-l4-2",
+        "nx-ed-101-l4-3"
+      ],
+      "activity": "nx-ed-101-act-4",
+      "quiz": "nx-ed-101-quiz-m4",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ed-101-m5",
+      "number": 5,
+      "title": "Estrategias de Preparación y Desempeño en Exámenes",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "source_file": "05_MODULO_5.md",
+      "objective": "Diseñar y ejecutar rutinas estratégicas de preparación, simulacro y revisión post-evaluación para afrontar distintos tipos de exámenes con mejor calibración de dominio, menor improvisación y aprovechamiento formativo de los errores.",
+      "lesson_ids": [
+        "nx-ed-101-l5-1",
+        "nx-ed-101-l5-2",
+        "nx-ed-101-l5-3"
+      ],
+      "description": "Diseñar y ejecutar rutinas estratégicas de preparación, simulacro y revisión post-evaluación para afrontar distintos tipos de exámenes con mejor calibración de dominio, menor improvisación y aprovechamiento formativo de los errores.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Planificar la preparación de un examen de manera escalonada y calibrada, asignando el tiempo de estudio según lagunas reales detectadas mediante juicios diferidos.",
+        "Aplicar simulacros realistas, intercalado de ejemplos resueltos y estrategias adaptadas al formato de evaluación (opción múltiple, respuesta abierta, resolución de problemas).",
+        "Analizar sistemáticamente los resultados y errores tras un simulacro o examen real, integrando hábitos prácticos de descanso y manejo del estrés evaluativo."
+      ],
+      "lessons": [
+        "nx-ed-101-l5-1",
+        "nx-ed-101-l5-2",
+        "nx-ed-101-l5-3"
+      ],
+      "activity": "nx-ed-101-act-5",
+      "quiz": "nx-ed-101-quiz-m5",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "module_id": "nx-ed-101-m6",
+      "number": 6,
+      "title": "Autorregulación, Metacognición y Diseño del Plan Personal de Estudio",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "source_file": "06_MODULO_6.md",
+      "objective": "Aplicar principios de metacognición y aprendizaje autorregulado para planificar, monitorear y evaluar el propio proceso de estudio, integrando las estrategias del curso en un Plan Personal de Estudio realista, sostenible y basado en evidencia.",
+      "lesson_ids": [
+        "nx-ed-101-l6-1",
+        "nx-ed-101-l6-2",
+        "nx-ed-101-l6-3"
+      ],
+      "description": "Aplicar principios de metacognición y aprendizaje autorregulado para planificar, monitorear y evaluar el propio proceso de estudio, integrando las estrategias del curso en un Plan Personal de Estudio realista, sostenible y basado en evidencia.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Diferenciar los tres componentes del conocimiento metacognitivo y aplicar el ciclo metacognitivo de planificación, monitoreo y evaluación.",
+        "Aplicar el modelo cíclico del aprendizaje autorregulado (previsión, desempeño y autorreflexión) para sostener hábitos de estudio y corregir desviaciones.",
+        "Integrar estrategias respaldadas por evidencia, estrategias contextuales y organización realista en el diseño de un Plan Personal de Estudio ejecutable sin herramientas de pago."
+      ],
+      "lessons": [
+        "nx-ed-101-l6-1",
+        "nx-ed-101-l6-2",
+        "nx-ed-101-l6-3"
+      ],
+      "activity": "nx-ed-101-act-6",
+      "quiz": "nx-ed-101-quiz-m6",
+      "references": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "nx-ed-101-l1-1",
+      "module_id": "nx-ed-101-m1",
+      "code": "1.1",
+      "title": "Cómo funciona el aprendizaje y la memoria: memoria de trabajo, memoria a largo plazo y carga cognitiva",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Aprender no consiste simplemente en «exponerse» a la información ni en copiar datos en el cerebro como si fuera una memoria USB. Desde la psicología cognitiva y la teoría de la carga cognitiva, aprender implica procesar información nueva en la memoria de trabajo, integrarla con lo que ya sabemos y construir o modificar estructuras organizadas (esquemas) en la memoria a largo pl Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (esquemas y memoria de trabajo):* Una persona que aprende por primera vez a leer partituras musicales debe procesar cada línea, espacio, clave y duración por separado, lo que satura rápidamente su memoria de trabajo. Con la práctica, recon",
+        "*Ejemplo didáctico 2 (carga extrínseca):* Un estudiante intenta comprender un concepto de biología mientras tiene una videollamada abierta en segundo plano y notificaciones del teléfono entrando cada dos minutos. Cada interrupción obliga a vaciar y reconstruir"
+      ],
+      "key_concepts": [
+        "La memoria de trabajo es el «cuello de botella» consciente del aprendizaje: tiene capacidad limitada y se satura fácilmente con distracciones.",
+        "Aprender de forma duradera significa construir esquemas organizados en la memoria a largo plazo.",
+        "Reducir la carga extrínseca, dosificar la complejidad y respetar el descanso y el sueño son condiciones fundamentales para que el estudio rinda frutos."
+      ],
+      "activity": "nx-ed-101-act-1",
+      "references": [
+        "Pashler, H., Bain, P. M., Bottge, B. A., Graesser, A., Koedinger, K., McDaniel, M., & Metcalfe, J. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004). Institute of Education Sciences (IES) / What Works Clearinghouse (WWC).",
+        "Rasch, B., & Born, J. (2013). About sleep's role in memory. *Physiological Reviews*, 93(2), 681–766.",
+        "Sweller, J. Marco conceptual de la Teoría de la Carga Cognitiva (memoria de trabajo, memoria a largo plazo y carga intrínseca, extrínseca y germana)."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l1-2",
+      "module_id": "nx-ed-101-m1",
+      "code": "1.2",
+      "title": "Ilusiones de competencia, dificultades deseables y mitos comunes del estudio",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Uno de los hallazgos más importantes de la psicología del aprendizaje es que aquello que nos hace sentir que estamos aprendiendo rápido suele ser lo que menos perdura en el tiempo. El psicólogo cognitivo Robert A. Bjork (1994) estableció una distinción crucial entre dos conceptos que suelen confundirse: Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (ilusión de competencia):* Dos estudiantes preparan un tema de historia. El estudiante A relee sus diez páginas de apuntes cuatro veces en una tarde y se siente muy seguro porque cada frase le resulta familiar. El estudiante B lee una vez ",
+        "*Ejemplo didáctico 2 (mito de estilos de aprendizaje):* Una estudiante evita practicar ejercicios escritos de estadística porque cree ser «estrictamente auditiva» y solo escucha grabaciones de la clase. Al abandonar esa etiqueta fija y combinar explicaciones v"
+      ],
+      "key_concepts": [
+        "Sentir fluidez al releer o subrayar crea una ilusión de competencia que confunde familiaridad con aprendizaje duradero.",
+        "Las dificultades deseables (como recuperar de memoria o espaciar repasos) exigen más esfuerzo en el momento, pero fortalecen la retención a largo plazo.",
+        "La relectura y el subrayado pasivos muestran baja utilidad general, y la hipótesis de adaptar el estudio a «estilos de aprendizaje» carece de respaldo empírico sólido."
+      ],
+      "activity": "nx-ed-101-act-1",
+      "references": [
+        "AERO — Australian Education Research Organisation. (2021). *Spacing and retrieval practice: Practice guide*.",
+        "Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. En J. Metcalfe & A. Shimamura (Eds.), *Metacognition: Knowing about Knowing*.",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Pashler, H., Bain, P. M., Bottge, B. A., Graesser, A., Koedinger, K., McDaniel, M., & Metcalfe, J. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004). IES / WWC.",
+        "Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008/2009). Learning Styles: Concepts and Evidence. *Psychological Science in the Public Interest*.",
+        "Roediger, H. L., & Karpicke, J. D. (2006). Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. *Psychological Science*, 17(3), 249–255."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l1-3",
+      "module_id": "nx-ed-101-m1",
+      "code": "1.3",
+      "title": "Organización del tiempo, gestión de descansos, sueño y entorno libre de distracciones",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Incluso quien conoce las mejores estrategias cognitivas fracasa si no logra sentarse a estudiar con regularidad o si sus sesiones se diluyen entre notificaciones, fatiga y horarios irreales. La organización del tiempo de estudio cumple una función instrumental clave: crea el espacio protegido y sostenible donde pueden aplicarse estrategias basadas en evidencia como la recuperac Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (meta vaga vs. meta operativa):* En lugar de escribir en la agenda «Martes 18:00: Estudiar economía», una estudiante escribe: «Martes 18:00–18:50 (2 bloques de 20 min + 5 min pausa): leer sección de oferta y demanda, cerrar apuntes y respo",
+        "*Ejemplo didáctico 2 (ajuste de descansos según contexto):* Un estudiante utiliza bloques de 25 minutos con 5 de descanso para leer textos densos donde suele distraerse, pero cambia a bloques de 45 minutos con 10 de descanso cuando resuelve ejercicios largos d"
+      ],
+      "key_concepts": [
+        "Organizar el tiempo no sustituye a las estrategias cognitivas, pero crea las condiciones necesarias para sostenerlas.",
+        "Las pausas sistemáticas estructuradas (como bloques tipo Pomodoro) muestran beneficios prácticos para reducir fatiga y distracciones según el contexto, aunque la duración exacta debe ajustarse a la tarea.",
+        "Proteger el sueño, definir metas concretas por sesión y reducir distracciones digitales son pilares de una rutina sostenible."
+      ],
+      "activity": "nx-ed-101-act-1",
+      "references": [
+        "Biwer, F., Wiradhany, W., Oude Egbrink, M. G. A., & de Bruin, A. B. H. (2023). Understanding effort regulation: Comparing 'Pomodoro' breaks and self-regulated breaks. *British Journal of Educational Psychology*, 93(2), 353–367.",
+        "Carnegie Mellon University (CMU) — Eberly Center for Teaching Excellence & Educational Innovation. *Spaced Practice*.",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Education Endowment Foundation (EEF) — Quigley, A., Muijs, D., & Stringer, E. (2018). *Metacognition and Self-Regulated Learning: Guidance Report*.",
+        "Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004). IES / WWC.",
+        "Rasch, B., & Born, J. (2013). About sleep's role in memory. *Physiological Reviews*, 93(2), 681–766."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l2-1",
+      "module_id": "nx-ed-101-m2",
+      "code": "2.1",
+      "title": "Práctica de recuperación (retrieval practice) y efecto de prueba: recordar para aprender",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Tradicionalmente, pensamos en los exámenes y cuestionarios únicamente como herramientas para *medir* cuánto aprendimos. Sin embargo, décadas de investigación en psicología cognitiva demuestran algo mucho más poderoso: el propio acto de intentar recordar información sin mirar las fuentes modifica y fortalece la memoria (Roediger & Karpicke, 2006; Pashler et al., 2007; AERO, 2021 Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (volcado de memoria):* Al terminar una lección sobre los tres poderes del Estado, un estudiante cierra el documento, toma una hoja en blanco y escribe durante 4 minutos cuáles son, qué función cumple cada uno y un ejemplo de contrapeso ent",
+        "*Ejemplo didáctico 2 (tarjetas bien usadas vs. mal usadas):* En lugar de voltear la tarjeta tras dos segundos pensando «ah, sí, esa me la sabía», una estudiante se obliga a formular la explicación en voz alta o en una frase escrita antes de comprobar el revers"
+      ],
+      "key_concepts": [
+        "Recordar activamente información sin ver las notas (práctica de recuperación) fortalece la memoria a largo plazo mucho más que releer.",
+        "El efecto de prueba no solo mide lo que sabes: produce aprendizaje y te muestra con precisión tus lagunas reales.",
+        "Para que funcione bien, intenta recuperar primero a libro cerrado y verifica siempre después para corregir errores."
+      ],
+      "activity": "nx-ed-101-act-2",
+      "references": [
+        "Australian Education Research Organisation (AERO). (2021). *Spacing and retrieval practice: Practice guide*.",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Roediger, H. L., & Karpicke, J. D. (2006). Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. *Psychological Science*, 17(3), 249–255.",
+        "Weinstein, Y., Madan, C. R., & Sumeracki, M. A. (2018). Teaching the science of learning. *Cognitive Research: Principles and Implications*, 3(2), 1–17."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l2-2",
+      "module_id": "nx-ed-101-m2",
+      "code": "2.2",
+      "title": "Aprendizaje espaciado (spaced practice) frente al estudio masivo o atracón",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Supón que dispones exactamente de cuatro horas para estudiar un tema. Puedes invertir las cuatro horas seguidas el domingo por la tarde (práctica masiva o atracón / *cramming*), o bien distribuirlas en cuatro sesiones de una hora repartidas a lo largo de dos semanas (aprendizaje espaciado o práctica distribuida). Aunque el tiempo total invertido es idéntico, décadas de investig Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (misma inversión de tiempo, distinto resultado):* Para un examen de inglés programado en tres semanas, Lucía dedica 30 minutos los lunes, miércoles y viernes (4.5 horas en total distribuidas en 9 sesiones). Su compañero dedica 4.5 horas el",
+        "*Ejemplo didáctico 2 (calendario en papel sin apps de pago):* En una hoja dividida en columnas («Tema», «Estudio inicial», «Repaso 1 (+2 días)», «Repaso 2 (+7 días)», «Repaso 3 (+14 días)»), un estudiante marca con una «✓» cada repaso completado y anota un «!»"
+      ],
+      "key_concepts": [
+        "Distribuir las sesiones de estudio a lo largo de días y semanas (aprendizaje espaciado) supera claramente a concentrarlas en un solo bloque (atracón), incluso con el mismo tiempo total.",
+        "El intervalo entre repasos debe crecer en función del tiempo que necesitas conservar el conocimiento.",
+        "Puedes aplicar el espaciamiento con una simple tabla en papel o un calendario gratuito, reservando pocos minutos al inicio de cada sesión para temas previos."
+      ],
+      "activity": "nx-ed-101-act-2",
+      "references": [
+        "Australian Education Research Organisation (AERO). (2021). *Spacing and retrieval practice: Practice guide*.",
+        "Carnegie Mellon University — Eberly Center for Teaching Excellence & Educational Innovation. *Spaced Practice*.",
+        "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis. *Psychological Bulletin*, 132(3), 354–380.",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Rasch, B., & Born, J. (2013). About sleep's role in memory. *Physiological Reviews*, 93(2), 681–766."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l2-3",
+      "module_id": "nx-ed-101-m2",
+      "code": "2.3",
+      "title": "Práctica espaciada de recuperación e intercalado (interleaving) aplicados al estudio autónomo",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Hasta aquí analizaste la práctica de recuperación y el aprendizaje espaciado por separado. En la práctica real, su mayor potencia emerge cuando se integran en una sola rutina: la práctica espaciada de recuperación (*spaced retrieval practice*), que consiste en volver a extraer de la memoria contenidos previos después de un intervalo deliberado de tiempo (AERO, 2021). Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (intercalado en matemáticas o finanzas):* En lugar de resolver 12 problemas seguidos de interés simple y después 12 de interés compuesto, una estudiante mezcla 12 problemas donde no se indica en el título qué fórmula corresponde. En cada e",
+        "*Ejemplo didáctico 2 (práctica espaciada de recuperación + intercalado en humanidades o ciencias):* Al iniciar su sesión del jueves (45 min), un estudiante dedica los primeros 15 minutos a sacar al azar 6 preguntas mezcladas de los módulos 1, 2 y 3 (ya vistos "
+      ],
+      "key_concepts": [
+        "La práctica espaciada de recuperación une las dos herramientas más sólidas del aprendizaje: recordar activamente después de pausas temporales.",
+        "El intercalado mezcla tipos de problemas o conceptos relacionados para entrenar la habilidad de distinguir qué estrategia aplicar en cada situación.",
+        "Aunque exige mayor esfuerzo durante la práctica, mejora la retención duradera y la transferencia a evaluaciones y contextos reales."
+      ],
+      "activity": "nx-ed-101-act-2",
+      "references": [
+        "Australian Education Research Organisation (AERO). (2021). *Spacing and retrieval practice: Practice guide*.",
+        "Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. En J. Metcalfe & A. Shimamura (Eds.), *Metacognition: Knowing about Knowing*.",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Weinstein, Y., Madan, C. R., & Sumeracki, M. A. (2018). Teaching the science of learning. *Cognitive Research: Principles and Implications*, 3(2), 1–17."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l3-1",
+      "module_id": "nx-ed-101-m3",
+      "code": "3.1",
+      "title": "Interrogación elaborativa y autoexplicación para comprender por qué y cómo funcionan los conceptos",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Cuando leemos una afirmación como «los animales de clima frío suelen tener extremidades más cortas que especies emparentadas de clima cálido», un lector pasivo la memoriza tal cual. Un lector que elabora se detiene y pregunta: *«¿Por qué tiene sentido que esto ocurra?»* y busca una explicación conectada con lo que ya sabe (por ejemplo, que una menor superficie expuesta reduce l Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (interrogación elaborativa en finanzas personales):* Al leer «diversificar una cartera reduce el riesgo no sistemático», en vez de copiar la frase, la estudiante se pregunta: *«¿Por qué ocurre esto?»* y responde: *«Porque si todos mis ahor",
+        "*Ejemplo didáctico 2 (autoexplicación en matemáticas):* Al revisar un ejemplo resuelto de una ecuación lineal, el estudiante anota junto a cada línea: *«Aquí se resta 4 en ambos lados para mantener la igualdad y despejar la incógnita»*, en lugar de mirar única"
+      ],
+      "key_concepts": [
+        "La interrogación elaborativa (*¿por qué es cierto esto?*) y la autoexplicación (*¿cómo se conecta y por qué se da cada paso?*) profundizan la comprensión.",
+        "Cuentan con utilidad moderada bien respaldada, especialmente cuando el estudiante verifica la precisión de sus explicaciones.",
+        "Combinar elaboración durante la comprensión inicial con recuperación espaciada posterior produce aprendizaje sólido y transferible."
+      ],
+      "activity": "nx-ed-101-act-3",
+      "references": [
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Weinstein, Y., Madan, C. R., & Sumeracki, M. A. (2018). Teaching the science of learning. *Cognitive Research: Principles and Implications*, 3(2), 1–17."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l3-2",
+      "module_id": "nx-ed-101-m3",
+      "code": "3.2",
+      "title": "Ejemplos concretos, codificación dual y conexión entre lo abstracto y lo práctico",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Las ideas abstractas —como una ley física, un concepto económico o un principio ético— resultan difíciles de comprender y recordar cuando se estudian aisladas. Por el contrario, el cerebro procesa con mucha mayor claridad aquello que puede anclar en ejemplos concretos y representar mediante palabras e imágenes combinadas. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (múltiples ejemplos concretos para un principio abstracto):* Para comprender el concepto abstracto de «retroalimentación negativa» (un sistema detecta una desviación y activa un mecanismo que la corrige hacia el equilibrio), una estudiante",
+        "*Ejemplo didáctico 2 (codificación dual sin adornos):* Al estudiar el proceso de consolidación de la memoria visto en el Módulo 1, el estudiante dibuja tres cajas simples conectadas por flechas (Codificación → Consolidación [sueño/repaso] → Recuperación) y esc"
+      ],
+      "key_concepts": [
+        "Conectar reglas abstractas con múltiples ejemplos concretos facilita comprender la estructura profunda y transferir el conocimiento a problemas nuevos.",
+        "La codificación dual combina texto/explicación verbal con esquemas o gráficos pertinentes para reforzar la comprensión en todo tipo de estudiantes.",
+        "Un buen esquema prioriza relaciones claras e integradas, no la decoración artística."
+      ],
+      "activity": "nx-ed-101-act-3",
+      "references": [
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008/2009). Learning Styles: Concepts and Evidence. *Psychological Science in the Public Interest*.",
+        "Sweller, J. Teoría de la Carga Cognitiva (efecto de atención dividida y carga extrínseca).",
+        "Weinstein, Y., Madan, C. R., & Sumeracki, M. A. (2018). Teaching the science of learning. *Cognitive Research: Principles and Implications*, 3(2), 1–17."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l3-3",
+      "module_id": "nx-ed-101-m3",
+      "code": "3.3",
+      "title": "Resúmenes efectivos, mapas conceptuales y límites de las técnicas de elaboración según el contexto",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Los resúmenes y los mapas conceptuales figuran entre las técnicas más recomendadas en escuelas y universidades. Sin embargo, si aplicamos la regla epistemológica de este curso, debemos analizarlos con honestidad: no son automáticamente efectivos por el simple hecho de hacerlos. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (resumen ineficiente vs. síntesis operativa):* Al leer 6 páginas sobre fotosíntesis, un resumen ineficiente transcribe 2 páginas cambiando pocas palabras del libro. Una síntesis operativa se escribe tras cerrar el libro en 5 líneas: qué en",
+        "*Ejemplo didáctico 2 (mapa conceptual de recuperación):* Al finalizar el estudio de los tipos de memoria del Módulo 1, la estudiante escribe en una hoja los conceptos sueltos («memoria de trabajo», «memoria a largo plazo», «esquemas», «carga extrínseca», «sueñ"
+      ],
+      "key_concepts": [
+        "Los resúmenes tienen baja utilidad general cuando se hacen copiando texto sin criterio, pero pueden aportar valor contextual si son breves, propios y verificados.",
+        "Los mapas conceptuales son útiles para organizar sistemas de ideas con relaciones explícitas, y se potencian cuando se reconstruyen desde la memoria (recuperación).",
+        "Evalúa siempre el costo de tiempo de cualquier técnica de elaboración frente a su beneficio real en comprensión y retención."
+      ],
+      "activity": "nx-ed-101-act-3",
+      "references": [
+        "Australian Education Research Organisation (AERO). (2021). *Spacing and retrieval practice: Practice guide*.",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Roediger, H. L., & Karpicke, J. D. (2006). Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. *Psychological Science*, 17(3), 249–255.",
+        "Weinstein, Y., Madan, C. R., & Sumeracki, M. A. (2018). Teaching the science of learning. *Cognitive Research: Principles and Implications*, 3(2), 1–17."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l4-1",
+      "module_id": "nx-ed-101-m4",
+      "code": "4.1",
+      "title": "Lectura activa y comprensión profunda frente a la relectura y el subrayado pasivos",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Leer un texto de estudio no equivale a leer una novela por entretenimiento ni a deslizar la vista sobre una pantalla. La comprensión lectora profunda requiere construir una representación mental coherente de lo que el texto explica: identificar cuál es la pregunta o problema central, distinguir ideas principales de ejemplos o detalles secundarios, relacionar cada sección con co Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (subrayado pasivo vs. lectura activa):* Ante un texto de 4 páginas sobre ciberseguridad básica, un estudiante con lectura pasiva resalta el 60% de las líneas y al final no recuerda qué diferencia el *phishing* del *malware*. Una estudiante",
+        "*Ejemplo didáctico 2 (detección de pérdida de comprensión):* Al notar que llegó al final de un párrafo de economía sin recordar qué decía la primera línea, el lector detiene la lectura, identifica qué término desconocido bloqueó su comprensión, busca su signif"
+      ],
+      "key_concepts": [
+        "La relectura repetida y el subrayado pasivo muestran baja utilidad general y fomentan la ilusión de comprensión.",
+        "La lectura activa combina orientación previa breve, monitoreo real de lo entendido, preguntas explicativas y pausas de recuperación a texto cerrado.",
+        "Anotar preguntas o ideas clave al margen después de comprender un párrafo resulta más productivo que llenar la página de resaltador."
+      ],
+      "activity": "nx-ed-101-act-4",
+      "references": [
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Education Endowment Foundation (EEF) — Quigley, A., Muijs, D., & Stringer, E. (2018). *Metacognition and Self-Regulated Learning: Guidance Report*.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Roediger, H. L., & Karpicke, J. D. (2006). Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. *Psychological Science*, 17(3), 249–255.",
+        "Weinstein, Y., Madan, C. R., & Sumeracki, M. A. (2018). Teaching the science of learning. *Cognitive Research: Principles and Implications*, 3(2), 1–17."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l4-2",
+      "module_id": "nx-ed-101-m4",
+      "code": "4.2",
+      "title": "Toma de apuntes como procesamiento: el sistema Cornell y la transformación de información",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Tomar apuntes cumple tradicionalmente dos funciones: una función de codificación (el esfuerzo mental que haces al escuchar o leer, seleccionar lo esencial y reformularlo) y una función de almacenamiento externo (disponer de un registro claro para estudiar y recuperar días después). Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (hoja Cornell sobre Carga Cognitiva):*",
+        "*Columna derecha (Notas):* Memoria de trabajo = capacidad limitada (~pocos elementos nuevos), duración breve. 3 cargas: intrínseca (complejidad del tema), extrínseca (distracciones/mal diseño → reducir), germana (construir esquemas → favorecer).",
+        "*Columna izquierda (Pistas/Preguntas):* ¿En qué se diferencian la memoria de trabajo y la de largo plazo? ¿Cómo reducir la carga extrínseca al estudiar?",
+        "*Franja inferior (Resumen):* Aprender requiere proteger la limitada memoria de trabajo eliminando distracciones (carga extrínseca) para construir esquemas duraderos en la memoria a largo plazo."
+      ],
+      "key_concepts": [
+        "Tomar apuntes sirve tanto para procesar el contenido como para crear material útil de repaso posterior.",
+        "La evidencia actual (Mueller & Oppenheimer, 2014; Urry et al., 2021) indica que importa más *cómo* procesas las notas y controlas las distracciones que el soporte físico o digital elegido.",
+        "El sistema Cornell es una estrategia contextualmente muy útil porque integra las notas con preguntas de recuperación, reflexión y revisión periódica."
+      ],
+      "activity": "nx-ed-101-act-4",
+      "references": [
+        "Australian Education Research Organisation (AERO). (2021). *Spacing and retrieval practice: Practice guide*.",
+        "Cornell University — Learning Strategies Center (LSC). *The Cornell Note-Taking System*. https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Mueller, P. A., & Oppenheimer, D. M. (2014). The Pen Is Mightier Than the Keyboard: Advantages of Longhand Over Laptop Note Taking. *Psychological Science*.",
+        "Roediger, H. L., & Karpicke, J. D. (2006). Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. *Psychological Science*, 17(3), 249–255.",
+        "Sweller, J. Teoría de la Carga Cognitiva."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l4-3",
+      "module_id": "nx-ed-101-m4",
+      "code": "4.3",
+      "title": "Del apunte al estudio activo: convertir lecturas y notas en insumos de recuperación",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Existe un destino muy común para los apuntes estudiantiles: se toman con esfuerzo durante la clase o lectura, se guardan ordenadamente en una carpeta o cuaderno y solo se vuelven a abrir la noche anterior al examen para releerlos con ansiedad. Cuando eso ocurre, se desperdicia más de la mitad del valor de haber tomado notas. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (flujo de 10 minutos post-lectura):* Al terminar de leer una lección de biología celular, el estudiante no la pasa en limpio. Dedica 3 minutos a completar una duda sobre la membrana plasmática, 5 minutos a escribir 4 preguntas en la column",
+        "*Ejemplo didáctico 2 (índice maestro para intercalado):* Tras estudiar 3 temas de historia contemporánea, la estudiante copia únicamente las 12 preguntas de sus márgenes en una lista numerada del 1 al 12. Cada viernes elige 4 números al azar, responde sin abri"
+      ],
+      "key_concepts": [
+        "Un apunte solo cumple su potencial cuando se convierte en herramienta de estudio activo y recuperación posterior.",
+        "Bastan 10 minutos al cerrar una sesión para depurar dudas, formular preguntas concretas y agendar el primer repaso espaciado.",
+        "Evita reescribir apuntes completos de forma mecánica; invierte ese tiempo en tapar tus notas, responder de memoria y verificar errores."
+      ],
+      "activity": "nx-ed-101-act-4",
+      "references": [
+        "Australian Education Research Organisation (AERO). (2021). *Spacing and retrieval practice: Practice guide*.",
+        "Cornell University — Learning Strategies Center (LSC). *The Cornell Note-Taking System*.",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Weinstein, Y., Madan, C. R., & Sumeracki, M. A. (2018). Teaching the science of learning. *Cognitive Research: Principles and Implications*, 3(2), 1–17."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l5-1",
+      "module_id": "nx-ed-101-m5",
+      "code": "5.1",
+      "title": "Planificación estratégica hacia un examen: calibración del estudio y práctica de recuperación progresiva",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Preparar bien un examen no consiste en repartir el tiempo por igual entre todos los temas ni en empezar siempre por el Capítulo 1 (el que suele resultar más fácil y familiar) hasta quedarse sin tiempo para los últimos capítulos. La Recomendación 6 de la guía práctica del IES/WWC (*Organizing Instruction and Study to Improve Student Learning*) se dedica específicamente a ayudar  Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (asignación por evidencia vs. intuición):* Para un examen de 6 temas en 12 días, un estudiante hace un diagnóstico rápido de 20 minutos a cuaderno cerrado (2 preguntas por tema). Descubre que domina bien los temas 1 y 2 (Verde), duda en lo",
+        "*Ejemplo didáctico 2 (planificación hacia atrás de 10 días):* Días 10 a 5: recuperación y elaboración por temas priorizando rojos/ámbar; Días 4 a 3: práctica intercalada de todos los temas + primer simulacro; Día 2: corrección dirigida de errores del simulacro"
+      ],
+      "key_concepts": [
+        "Preparar un examen eficazmente empieza por saber qué abarca y calibrar tu dominio real con pruebas breves diferidas a libro cerrado.",
+        "Planificar hacia atrás con sesiones espaciadas permite priorizar las lagunas reales (semáforo) y llegar al examen sin atracones de madrugada.",
+        "Proteger el sueño previo al examen es parte integral de una preparación inteligente."
+      ],
+      "activity": "nx-ed-101-act-5",
+      "references": [
+        "Carnegie Mellon University — Eberly Center for Teaching Excellence & Educational Innovation. *Spaced Practice*.",
+        "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis. *Psychological Bulletin*, 132(3), 354–380.",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Rasch, B., & Born, J. (2013). About sleep's role in memory. *Physiological Reviews*, 93(2), 681–766."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l5-2",
+      "module_id": "nx-ed-101-m5",
+      "code": "5.2",
+      "title": "Simulacros, práctica con ejemplos resueltos y manejo de distintos tipos de evaluación",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Un principio básico de la preparación efectiva es que la práctica debe parecerse en sus demandas cognitivas a lo que tendrás que hacer el día del examen. Si el examen te pedirá resolver problemas nuevos con límite de tiempo o redactar respuestas argumentadas sin apuntes, estudiar únicamente leyendo definiciones deja sin entrenar la habilidad clave. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (ejemplo resuelto + ejercicio propio):* Al prepararse para un examen de hojas de cálculo y fórmulas financieras, una estudiante analiza un ejemplo resuelto de cálculo de valor presente explicando en voz alta qué representa cada argumento d",
+        "*Ejemplo didáctico 2 (opción múltiple sin trampa de distractores):* Ante la pregunta «¿Cuál estrategia recibió la calificación más alta en Dunlosky et al. (2013)?», el estudiante tapa mentalmente las opciones A–D, recuerda primero «práctica de evaluación y prá"
+      ],
+      "key_concepts": [
+        "Los simulacros cronometrados a libro cerrado entrenan la recuperación real, el manejo del tiempo y la familiaridad con el formato del examen.",
+        "Alternar ejemplos resueltos (con autoexplicación) y ejercicios propios facilita dominar procedimientos complejos sin saturar la memoria de trabajo.",
+        "Adaptar tu táctica al tipo de examen (opción múltiple, ensayo o problemas) y administrar el tiempo con orden mejora el aprovechamiento de lo que ya aprendiste."
+      ],
+      "activity": "nx-ed-101-act-5",
+      "references": [
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Roediger, H. L., & Karpicke, J. D. (2006). Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. *Psychological Science*, 17(3), 249–255.",
+        "Sweller, J. Teoría de la Carga Cognitiva (efecto del ejemplo resuelto).",
+        "Weinstein, Y., Madan, C. R., & Sumeracki, M. A. (2018). Teaching the science of learning. *Cognitive Research: Principles and Implications*, 3(2), 1–17."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l5-3",
+      "module_id": "nx-ed-101-m5",
+      "code": "5.3",
+      "title": "Revisión posterior al examen, análisis de errores y gestión práctica del estrés evaluativo",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Muchos estudiantes ven únicamente la calificación numérica de un simulacro o examen, sienten alivio o frustración y guardan la prueba para siempre. Desde el modelo del aprendizaje autorregulado (Zimmerman, 2002; EEF, 2018), esa reacción desperdicia una de las fases más valiosas del aprendizaje: la autorreflexión y evaluación posterior. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (análisis de errores productivo):* Tras un simulacro de 20 preguntas donde obtuvo 13/20, en vez de pensar «voy a reprobar», la estudiante clasifica sus 7 fallos: 3 fueron de lectura apresurada, 2 fueron olvidos de definiciones del Tema 4 y",
+        "*Ejemplo didáctico 2 (evitar sabotaje previo al examen):* Un estudiante solía pasar la última media hora antes del examen repasando frenéticamente apuntes de compañeros y escuchando dudas ajenas, lo que le disparaba los nervios. Al reemplazar esos 30 minutos p"
+      ],
+      "key_concepts": [
+        "El análisis de errores después de simulacros o exámenes transforma fallos pasados en mejoras precisas de comprensión, recuperación o táctica.",
+        "Atribuir los resultados a estrategias ajustables —y no a rasgos fijos— sostiene la motivación y la autorregulación.",
+        "La mejor prevención frente al estrés evaluativo es una preparación distribuida con simulacros de bajo riesgo y buen descanso, complementada con rutinas serenas el día de la prueba."
+      ],
+      "activity": "nx-ed-101-act-5",
+      "references": [
+        "Australian Education Research Organisation (AERO). (2021). *Spacing and retrieval practice: Practice guide*.",
+        "Carnegie Mellon University — Eberly Center for Teaching Excellence & Educational Innovation. *Spaced Practice*.",
+        "Education Endowment Foundation (EEF) — Quigley, A., Muijs, D., & Stringer, E. (2018). *Metacognition and Self-Regulated Learning: Guidance Report*.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004).",
+        "Rasch, B., & Born, J. (2013). About sleep's role in memory. *Physiological Reviews*, 93(2), 681–766.",
+        "Zimmerman, B. J. (2002). Becoming a Self-Regulated Learner: An Overview. *Theory Into Practice*, 41(2), 64–70."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l6-1",
+      "module_id": "nx-ed-101-m6",
+      "code": "6.1",
+      "title": "Metacognición: planificar, monitorear y evaluar el propio aprendizaje",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "La metacognición se describe frecuentemente como «pensar sobre el propio pensamiento» o «aprender sobre cómo aprendemos», pero en la práctica educativa es algo mucho más concreto: es la capacidad de monitorear, dirigir y revisar conscientemente tus propios procesos cognitivos al enfrentar una tarea de aprendizaje (EEF — Quigley, Muijs & Stringer, 2018). Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (los 3 saberes metacognitivos en acción):* Antes de estudiar un módulo de programación básica, una estudiante aplica el marco del EEF: *Persona:* «A veces leo tutoriales sin escribir código y creo que entendí»; *Tarea:* «Esta unidad exige ",
+        "*Ejemplo didáctico 2 (ciclo Planificar–Monitorear–Evaluar):*",
+        "*Planificar:* «En 40 minutos estudiaré los dos tipos de inflación usando notas Cornell y 4 preguntas propias».",
+        "*Monitorear (minuto 20):* «Me di cuenta de que no logro explicar la diferencia con un ejemplo real; releo solo ese párrafo y busco un caso cotidiano»."
+      ],
+      "key_concepts": [
+        "La metacognición combina conocimiento sobre ti mismo, la tarea y las estrategias con la regulación activa en tres momentos: planificar, monitorear y evaluar.",
+        "Funciona mejor cuando se integra directamente en materias reales y se apoya en comprobaciones objetivas (recuperación diferida), no en intuiciones vagas.",
+        "El andamiaje de preguntas breves te ayuda a interiorizar este hábito sin burocracia innecesaria."
+      ],
+      "activity": "nx-ed-101-act-6",
+      "references": [
+        "Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. En J. Metcalfe & A. Shimamura (Eds.), *Metacognition: Knowing about Knowing*.",
+        "Education Endowment Foundation (EEF) — Quigley, A., Muijs, D., & Stringer, E. (2018; 2.ª ed., 2025). *Metacognition and Self-Regulated Learning: Guidance Report*.",
+        "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., et al. (2007). *Organizing Instruction and Study to Improve Student Learning* (NCER 2007-2004)."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l6-2",
+      "module_id": "nx-ed-101-m6",
+      "code": "6.2",
+      "title": "Aprendizaje autorregulado: ciclo de previsión, desempeño y autorreflexión",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "Mientras la metacognición se centra principalmente en monitorear y dirigir el pensamiento, el aprendizaje autorregulado (*self-regulated learning*, SRL) abarca un panorama más amplio: la capacidad de dirigir de manera proactiva tu cognición, tu motivación y tus conductas para alcanzar metas personales de aprendizaje (Zimmerman, 2002; EEF, 2018). Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (estudiante no regulado vs. autorregulado, inspirado en el contraste descrito por Zimmerman, 2002):* Ante un examen difícil, un estudiante no regulado se fija la meta vaga «hacerlo lo mejor posible», procrastina hasta la víspera, estudia c",
+        "*Ejemplo didáctico 2 (plan Si–Entonces para un imprevisto laboral):* «Si el martes mi jornada laboral se extiende y pierdo mi bloque de las 18:30, entonces muevo ese bloque a mi franja comodín del sábado a las 10:00 y hago solo 10 minutos de recuperación de ta"
+      ],
+      "key_concepts": [
+        "El aprendizaje autorregulado integra cognición, motivación y conducta en un ciclo continuo: Previsión → Desempeño → Autorreflexión (Zimmerman, 2002).",
+        "Las metas específicas de proceso, el registro simple de avances y las atribuciones estratégicas modificables sostienen la constancia sin depender de «fuerza de voluntad mágica».",
+        "Anticipar obstáculos comunes con planes flexibles evita que un imprevisto derrumbe todo tu hábito de estudio."
+      ],
+      "activity": "nx-ed-101-act-6",
+      "references": [
+        "Education Endowment Foundation (EEF) — Quigley, A., Muijs, D., & Stringer, E. (2018; 2.ª ed., 2025). *Metacognition and Self-Regulated Learning: Guidance Report*.",
+        "Zimmerman, B. J. (2002). Becoming a Self-Regulated Learner: An Overview. *Theory Into Practice*, 41(2), 64–70."
+      ]
+    },
+    {
+      "lesson_id": "nx-ed-101-l6-3",
+      "module_id": "nx-ed-101-m6",
+      "code": "6.3",
+      "title": "Integración en un Plan Personal de Estudio sostenible y basado en evidencia",
+      "duration_minutes": 25,
+      "epistemic_levels_addressed": [
+        "Recomendaciones respaldadas por evidencia",
+        "Estrategias útiles según el contexto",
+        "Consejos generales de organización"
+      ],
+      "content": "A lo largo de NX-ED-101 has recorrido el método Aprender → Aplicar → Crear. Ahora llega el momento de Crear: sintetizar todo lo aprendido en un Plan Personal de Estudio Basado en Evidencia diseñado específicamente para una meta real de tu vida académica, técnica o profesional. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "*Ejemplo didáctico 1 (flujo semanal integrado para una persona que estudia inglés o programación mientras trabaja):*",
+        "*Lunes (45 min):* 10 min recuperación espaciada de la semana anterior + 25 min tema nuevo con ejemplos concretos y autoexplicación + 10 min cierre (3 preguntas en columna izquierda de Cornell).",
+        "*Miércoles (45 min):* 15 min práctica intercalada (ejercicios mezclados de temas previos y actual sin ver notas) + 20 min corrección de errores y segundo subtema + 10 min cierre.",
+        "*Viernes (45 min):* 20 min simulacro breve cronometrado a libro cerrado + 15 min protocolo de análisis de errores + 10 min ajuste metacognitivo semanal y actualización del semáforo de dominio."
+      ],
+      "key_concepts": [
+        "Un Plan Personal de Estudio sólido integra el núcleo de alta evidencia (recuperación, espaciamiento, elaboración, monitoreo), selecciona estrategias contextuales según la materia y respeta una organización realista y gratuita.",
+        "La simplicidad sostenible supera a los sistemas complejos que se abandonan a la segunda semana.",
+        "Con esta estructura estás listo para construir tu Proyecto Integrador final en 07_EVALUACIONES_Y_PROYECTO.md."
+      ],
+      "activity": "nx-ed-101-act-6",
+      "references": [
+        "Australian Education Research Organisation (AERO). (2021). *Spacing and retrieval practice: Practice guide*.",
+        "Biwer, F., Wiradhany, W., Oude Egbrink, M. G. A., & de Bruin, A. B. H. (2023). Understanding effort regulation: Comparing 'Pomodoro' breaks and self-regulated breaks. *British Journal of Educational Psychology*, 93(2), 353–367.",
+        "Carnegie Mellon University — Eberly Center for Teaching Excellence & Educational Innovation. *Spaced Practice*.",
+        "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis. *Psychological Bulletin*, 132(3), 354–380.",
+        "Cornell University — Learning Strategies Center (LSC). *The Cornell Note-Taking System*.",
+        "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques. *Psychological Science in the Public Interest*, 14(1), 4–58."
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "nx-ed-101-act-1",
+      "module_id": "nx-ed-101-m1",
+      "title": "Auditoría de hábitos de estudio y mapa semanal realista de bloques",
+      "duration_minutes": 25,
+      "weight_percent": 5,
+      "requires_paid_tools": false,
+      "deliverable": "Tabla de auditoría de 5 hábitos clasificados epistemológicamente, contramedidas ante 3 distractores y mapa semanal realista con bloques, pausas y franja comodín."
+    },
+    {
+      "activity_id": "nx-ed-101-act-2",
+      "module_id": "nx-ed-101-m2",
+      "title": "Banco personal de preguntas de recuperación y calendario de repasos espaciados",
+      "duration_minutes": 25,
+      "weight_percent": 5,
+      "requires_paid_tools": false,
+      "deliverable": "12 preguntas de recuperación en 3 subtemas con respuestas separadas, registro de primera ronda intercalada y calendario de 3 semanas de repasos espaciados."
+    },
+    {
+      "activity_id": "nx-ed-101-act-3",
+      "module_id": "nx-ed-101-m3",
+      "title": "Ficha de comprensión profunda: autoexplicación, ejemplos concretos y esquema dual",
+      "duration_minutes": 25,
+      "weight_percent": 5,
+      "requires_paid_tools": false,
+      "deliverable": "Ficha de 1 página con autoexplicación propia, dos ejemplos concretos de distintos contextos + contraejemplo, esquema simple de codificación dual y notas de verificación."
+    },
+    {
+      "activity_id": "nx-ed-101-act-4",
+      "module_id": "nx-ed-101-m4",
+      "title": "Transformación de un texto de estudio mediante lectura activa y plantilla Cornell",
+      "duration_minutes": 25,
+      "weight_percent": 5,
+      "requires_paid_tools": false,
+      "deliverable": "Hoja Cornell completa sobre un texto real con notas sintéticas, 4–6 preguntas en columna izquierda, resumen de 2–3 oraciones, verificación tras recitar y fecha de próximo repaso."
+    },
+    {
+      "activity_id": "nx-ed-101-act-5",
+      "module_id": "nx-ed-101-m5",
+      "title": "Ruta de preparación de 14 días y protocolo de análisis de errores post-simulacro",
+      "duration_minutes": 25,
+      "weight_percent": 5,
+      "requires_paid_tools": false,
+      "deliverable": "Semáforo de dominio real, cronograma de 14 días planificado hacia atrás con simulacros y descanso en víspera, y tabla de análisis de errores con al menos 3 casos."
+    },
+    {
+      "activity_id": "nx-ed-101-act-6",
+      "module_id": "nx-ed-101-m6",
+      "title": "Diagnóstico metacognitivo y prototipo inicial del Plan Personal de Estudio",
+      "duration_minutes": 25,
+      "weight_percent": 5,
+      "requires_paid_tools": false,
+      "deliverable": "Perfil metacognitivo (Persona–Tarea–Estrategias por nivel de respaldo), ciclo de Zimmerman con 2 planes Si–Entonces y prototipo de semana tipo."
+    }
+  ],
+  "assessments": {
+    "diagnostic_exam": {
+      "assessment_id": "nx-ed-101-diag",
+      "title": "Examen diagnóstico inicial",
+      "question_count": 10,
+      "format": "Opción múltiple (A–D)",
+      "weight_percent": 0,
+      "purpose": "Evaluación formativa inicial de creencias previas y hábitos de estudio",
+      "source_file": "07_EVALUACIONES_Y_PROYECTO.md"
+    },
+    "module_quizzes": [
+      {
+        "assessment_id": "nx-ed-101-quiz-m1",
+        "module_id": "nx-ed-101-m1",
+        "question_count": 5,
+        "format": "Opción múltiple (A–D)",
+        "weight_percent": 5,
+        "source_file": "01_MODULO_1.md"
+      },
+      {
+        "assessment_id": "nx-ed-101-quiz-m2",
+        "module_id": "nx-ed-101-m2",
+        "question_count": 5,
+        "format": "Opción múltiple (A–D)",
+        "weight_percent": 5,
+        "source_file": "02_MODULO_2.md"
+      },
+      {
+        "assessment_id": "nx-ed-101-quiz-m3",
+        "module_id": "nx-ed-101-m3",
+        "question_count": 5,
+        "format": "Opción múltiple (A–D)",
+        "weight_percent": 5,
+        "source_file": "03_MODULO_3.md"
+      },
+      {
+        "assessment_id": "nx-ed-101-quiz-m4",
+        "module_id": "nx-ed-101-m4",
+        "question_count": 5,
+        "format": "Opción múltiple (A–D)",
+        "weight_percent": 5,
+        "source_file": "04_MODULO_4.md"
+      },
+      {
+        "assessment_id": "nx-ed-101-quiz-m5",
+        "module_id": "nx-ed-101-m5",
+        "question_count": 5,
+        "format": "Opción múltiple (A–D)",
+        "weight_percent": 5,
+        "source_file": "05_MODULO_5.md"
+      },
+      {
+        "assessment_id": "nx-ed-101-quiz-m6",
+        "module_id": "nx-ed-101-m6",
+        "question_count": 5,
+        "format": "Opción múltiple (A–D)",
+        "weight_percent": 5,
+        "source_file": "06_MODULO_6.md"
+      }
+    ],
+    "final_exam": {
+      "assessment_id": "nx-ed-101-final-exam",
+      "title": "Examen final integrador",
+      "question_count": 20,
+      "format": "Opción múltiple (A–D) sin repetición de preguntas de módulo",
+      "distribution_by_module": {
+        "nx-ed-101-m1": 3,
+        "nx-ed-101-m2": 4,
+        "nx-ed-101-m3": 3,
+        "nx-ed-101-m4": 3,
+        "nx-ed-101-m5": 3,
+        "nx-ed-101-m6": 4
+      },
+      "has_separate_answer_key": true,
+      "source_file": "07_EVALUACIONES_Y_PROYECTO.md"
+    },
+    "unified_grading_weights": {
+      "activities_percent": 30,
+      "module_quizzes_percent": 30,
+      "final_project_percent": 40,
+      "total_percent": 100
+    }
+  },
+  "final_project": {
+    "project_id": "nx-ed-101-project",
+    "title": "Diseño de un Plan Personal de Estudio Basado en Evidencia (4 semanas)",
+    "weight_percent": 40,
+    "requires_paid_tools": false,
+    "source_file": "07_EVALUACIONES_Y_PROYECTO.md",
+    "required_sections": [
+      "1. Meta real de aprendizaje y diagnóstico inicial (perfil metacognitivo y semáforo a libro cerrado)",
+      "2. Selección y clasificación epistemológica de estrategias (Nivel 1, Nivel 2 y Nivel 3)",
+      "3. Mapa semanal realista y calendario de 4 semanas con franja comodín",
+      "4. Sistema de práctica de recuperación y espaciamiento (muestra real de ≥8 preguntas con respuestas separadas y calendario espaciado/intercalado)",
+      "5. Estrategia de elaboración, lectura y toma de apuntes (hoja Cornell + ficha de elaboración aplicada)",
+      "6. Plan de simulacros, calibración y protocolo de análisis de errores",
+      "7. Ciclo de autorregulación, metacognición y plan de contingencia (≥3 planes Si–Entonces y sesión mínima)",
+      "8. Recursos gratuitos y hoja de seguimiento semanal",
+      "9. Reflexión crítica y referencias verificadas aplicadas (≥4 citas del curso)"
+    ]
+  },
+  "rubric": {
+    "scale_max_points": 100,
+    "performance_levels": [
+      "Excelente (100%)",
+      "Satisfactorio (75%)",
+      "En desarrollo (50%)",
+      "Insuficiente (0–25%)"
+    ],
+    "criteria": [
+      {
+        "criterion_id": "r1",
+        "name": "Meta real, diagnóstico metacognitivo y semáforo de dominio",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "r2",
+        "name": "Rigor epistemológico y selección de estrategias",
+        "max_points": 20
+      },
+      {
+        "criterion_id": "r3",
+        "name": "Planificación temporal realista, espaciamiento y recuperación",
+        "max_points": 25
+      },
+      {
+        "criterion_id": "r4",
+        "name": "Muestra aplicada de elaboración, lectura activa y apuntes",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "r5",
+        "name": "Simulacros, análisis de errores y ciclo de autorregulación",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "r6",
+        "name": "Viabilidad gratuita, claridad documental y citas verificadas",
+        "max_points": 10
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Aprendizaje autorregulado (Self-Regulated Learning, SRL)",
+      "definition": "Proceso activo mediante el cual el estudiante dirige intencionalmente su cognición, motivación y conductas para alcanzar metas de aprendizaje a través de previsión, desempeño y autorreflexión."
+    },
+    {
+      "term": "Aprendizaje espaciado (Spaced Practice / Práctica distribuida)",
+      "definition": "Estrategia de alta evidencia que distribuye las sesiones de estudio y repaso en varios días o semanas con intervalos deliberados en lugar de concentrarlas en una sola sesión."
+    },
+    {
+      "term": "Atribución causal",
+      "definition": "Explicación sobre por qué ocurrió un resultado; las atribuciones estratégicas enfocadas en métodos modificables favorecen la mejora continua."
+    },
+    {
+      "term": "Autoeficacia",
+      "definition": "Creencia fundamentada en la propia capacidad para ejecutar acciones necesarias y avanzar en una tarea concreta mediante esfuerzo y estrategia."
+    },
+    {
+      "term": "Autoexplicación (Self-Explanation)",
+      "definition": "Estrategia de elaboración de utilidad moderada que consiste en explicar con palabras propias cómo se conecta la información nueva con conocimientos previos o qué justifica cada paso."
+    },
+    {
+      "term": "Carga cognitiva",
+      "definition": "Esfuerzo mental consumido en la limitada memoria de trabajo; se distingue en carga intrínseca, extrínseca y germana."
+    },
+    {
+      "term": "Codificación",
+      "definition": "Proceso inicial mediante el cual prestamos atención a información nueva, la interpretamos y la vinculamos con conocimientos previos."
+    },
+    {
+      "term": "Codificación dual (Dual Coding)",
+      "definition": "Principio que combina información verbal con representaciones visuales pertinentes e integradas para fortalecer la comprensión."
+    },
+    {
+      "term": "Consolidación de la memoria",
+      "definition": "Proceso neurobiológico activo mediante el cual las huellas de memoria recién adquiridas se estabilizan e integran a largo plazo, con participación clave del sueño."
+    },
+    {
+      "term": "Desempeño inmediato vs. aprendizaje duradero",
+      "definition": "Distinción de Robert Bjork (1994) entre lo observable durante la práctica inmediata y el cambio estable que persiste tras un intervalo de tiempo."
+    },
+    {
+      "term": "Dificultades deseables (Desirable Difficulties)",
+      "definition": "Condiciones de estudio que vuelven la práctica ligeramente más exigente en el corto plazo pero fortalecen la retención y transferencia a largo plazo."
+    },
+    {
+      "term": "Efecto de atención dividida (Split-Attention Effect)",
+      "definition": "Carga extrínseca que ocurre cuando el estudiante debe dividir su atención entre fuentes separadas que solo tienen sentido integradas."
+    },
+    {
+      "term": "Efecto de prueba (Testing Effect)",
+      "definition": "Fenómeno empírico por el cual intentar recordar información mediante pruebas activas produce mayor retención a largo plazo que releer el material."
+    },
+    {
+      "term": "Elaboración",
+      "definition": "Conjunto de estrategias que dan significado profundo a la información mediante preguntas de por qué y cómo, ejemplos concretos y conexiones con esquemas previos."
+    },
+    {
+      "term": "Esquema mental",
+      "definition": "Estructura organizada de conocimientos en la memoria a largo plazo que agrupa múltiples elementos en una unidad manejable."
+    },
+    {
+      "term": "Hipótesis de emparejamiento / mito de los estilos de aprendizaje",
+      "definition": "Creencia sin respaldo empírico adecuado según la cual adaptar la enseñanza a un canal sensorial preferido (visual, auditivo o kinestésico) mejora el aprendizaje."
+    },
+    {
+      "term": "Ilusión de competencia",
+      "definition": "Falsa sensación de dominio provocada por la fluidez o familiaridad inmediata al releer apuntes o ver ejemplos resueltos sin comprobar el recuerdo sin apoyo."
+    },
+    {
+      "term": "Intercalado (Interleaving)",
+      "definition": "Mezclar distintos tipos de problemas o categorías relacionadas en una misma sesión para entrenar la discriminación de estrategias."
+    },
+    {
+      "term": "Interrogación elaborativa (Elaborative Interrogation)",
+      "definition": "Generar una explicación para por qué un hecho o principio explícito es verdadero y verificar su precisión."
+    },
+    {
+      "term": "Juicios de aprendizaje diferidos (Delayed Judgments of Learning)",
+      "definition": "Evaluaciones del propio dominio realizadas tras una pausa temporal y sin mirar el material, mucho más precisas que los juicios inmediatos."
+    },
+    {
+      "term": "Memoria a largo plazo",
+      "definition": "Sistema amplio y duradero donde se almacenan conocimientos, significados y procedimientos organizados en esquemas."
+    },
+    {
+      "term": "Memoria de trabajo",
+      "definition": "Espacio consciente de procesamiento con capacidad muy limitada y duración breve donde manipulamos información nueva."
+    },
+    {
+      "term": "Metacognición",
+      "definition": "Conocimiento sobre persona, tarea y estrategias junto con la regulación consciente de planificar, monitorear y evaluar el propio aprendizaje."
+    },
+    {
+      "term": "Práctica de recuperación (Retrieval Practice)",
+      "definition": "Extraer activamente información de la memoria a libro cerrado mediante preguntas, hojas en blanco, tarjetas o simulacros, seguida de verificación correctiva."
+    },
+    {
+      "term": "Sistema Cornell de toma de apuntes",
+      "definition": "Estrategia contextualmente útil que divide la hoja en columna de notas, columna de pistas/preguntas y resumen inferior, siguiendo cinco pasos (Registrar, Reducir, Recitar, Reflexionar y Revisar)."
+    }
+  ],
+  "references": [
+    {
+      "citation": "Institute of Education Sciences (IES) / What Works Clearinghouse (WWC) — Pashler, H., Bain, P. M., Bottge, B. A., Graesser, A., Koedinger, K., McDaniel, M., & Metcalfe, J. (2007). Organizing Instruction and Study to Improve Student Learning (NCER 2007-2004).",
+      "url": "https://ies.ed.gov/ncee/wwc/practiceguide/1",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "citation": "Australian Education Research Organisation (AERO). (2021). Spacing and retrieval practice: Practice guide (14 de septiembre de 2021).",
+      "url": "https://www.edresearch.edu.au/guides-resources/practice-guides/spacing-and-retrieval-practice-guide-full-publication",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "citation": "Carnegie Mellon University (CMU) — Eberly Center for Teaching Excellence & Educational Innovation. Spaced Practice.",
+      "url": "https://www.cmu.edu/teaching/resources/instructionalstrategies/activelearningstrategies/spacedopractice/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada (nota técnica: la URL activa oficial del Eberly Center utiliza literalmente el segmento 'spacedopractice')"
+    },
+    {
+      "citation": "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology. Psychological Science in the Public Interest, 14(1), 4–58.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Roediger, H. L., & Karpicke, J. D. (2006). Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. Psychological Science, 17(3), 249–255.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Education Endowment Foundation (EEF) — Quigley, A., Muijs, D., & Stringer, E. (2018; 2.ª ed., noviembre de 2025). Metacognition and Self-Regulated Learning: Guidance Report.",
+      "url": "https://educationendowmentfoundation.org.uk/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "citation": "Cornell University — Learning Strategies Center (LSC). The Cornell Note-Taking System.",
+      "url": "https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "citation": "Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. En J. Metcalfe & A. Shimamura (Eds.), Metacognition: Knowing about Knowing.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis. Psychological Bulletin, 132(3), 354–380.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008/2009). Learning Styles: Concepts and Evidence. Psychological Science in the Public Interest.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Weinstein, Y., Madan, C. R., & Sumeracki, M. A. (2018). Teaching the science of learning. Cognitive Research: Principles and Implications, 3(2), 1–17.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Sweller, J. Marco teórico de la Teoría de la Carga Cognitiva (Cognitive Load Theory).",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Biwer, F., Wiradhany, W., Oude Egbrink, M. G. A., & de Bruin, A. B. H. (2023). Understanding effort regulation: Comparing 'Pomodoro' breaks and self-regulated breaks. British Journal of Educational Psychology, 93(2), 353–367.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Mueller, P. A., & Oppenheimer, D. M. (2014). The Pen Is Mightier Than the Keyboard: Advantages of Longhand Over Laptop Note Taking. Psychological Science.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada en conjunto con su replicación Urry et al. (2021)"
+    },
+    {
+      "citation": "Urry, H. L., et al. (2021). Don't Ditch the Laptop Just Yet: A Direct Replication of Mueller and Oppenheimer's (2014) Study 1 Plus Mini Meta-Analyses Across Similar Studies. Psychological Science.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Zimmerman, B. J. (2002). Becoming a Self-Regulated Learner: An Overview. Theory Into Practice, 41(2), 64–70.",
+      "url": null,
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada vía búsqueda académica"
+    },
+    {
+      "citation": "Rasch, B., & Born, J. (2013). About sleep's role in memory. Physiological Reviews, 93(2), 681–766.",
+      "url": "https://doi.org/10.1152/physrev.00032.2012",
+      "consultation_date": "2026-12-26",
+      "verification_status": "Verificada"
+    }
+  ],
+  "completion_requirements": {
+    "minimum_passing_score_proposed": 70,
+    "score_scale_max": 100,
+    "weighting": {
+      "activities_percent": 30,
+      "module_quizzes_percent": 30,
+      "final_project_percent": 40
+    },
+    "recommended_completion": "Completar el Proyecto Integrador y al menos el 80% de las actividades prácticas y evaluaciones de módulo, además de utilizar el examen diagnóstico (0%) y el examen final integrador (20 preguntas) como comprobación global.",
+    "institutional_disclaimer": "Propuesta académica interna de NEXUS ACADEMY (BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL). Este curso no cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+  }
+}

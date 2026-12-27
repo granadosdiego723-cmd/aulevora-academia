@@ -1,0 +1,1117 @@
+{
+  "editorial_status": "NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA | Estado editorial: BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta formativa interna sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "course_id": "nx-ai-101",
+  "course_code": "NX-AI-101",
+  "title": "Introducción a la Inteligencia Artificial desde Cero",
+  "school": "NEXUS AI & TECHNOLOGY",
+  "level": "NEXUS 01 STARTER",
+  "modality": "Autogestiva y en línea",
+  "description": "Curso introductorio autogestivo de 12 horas diseñado para principiantes absolutos sin requisitos de programación ni matemáticas avanzadas. Recorre los fundamentos de la inteligencia artificial, diferencias con la automatización y la programación tradicional, datos, algoritmos, modelos, aprendizaje automático, aprendizaje profundo, IA generativa, modelos grandes de lenguaje, ingeniería de instrucciones (prompts), aplicaciones prácticas, limitaciones y alucinaciones, privacidad, ética y uso responsable, culminando en un proyecto práctico realizable sin herramientas de pago obligatorias.",
+  "objectives": [
+    "Explicar qué es la inteligencia artificial utilizando lenguaje técnico accesible y no antropomórfico, diferenciándola de la programación tradicional y la automatización basada en reglas fijas.",
+    "Describir la relación entre datos, algoritmos y modelos, reconociendo cómo la calidad de datos, la generalización, el sobreajuste y los sesgos determinan el desempeño de un sistema de IA.",
+    "Distinguir aprendizaje automático (Machine Learning), aprendizaje profundo (Deep Learning) e inteligencia artificial generativa junto con casos de uso pertinentes.",
+    "Explicar el funcionamiento operativo básico de los Modelos Grandes de Lenguaje (LLM) mediante tokens, ventana de contexto y generación probabilística.",
+    "Diseñar e iterar prompts claros y estructurados con técnicas verificadas (rol, contexto, tarea, restricciones, formato, few-shot, delimitadores y texto de referencia).",
+    "Detectar y mitigar limitaciones como alucinaciones (confabulaciones), desactualización y errores de razonamiento mediante verificación en fuentes primarias.",
+    "Aplicar principios internacionales de privacidad, protección de datos, ética, sostenibilidad y supervisión humana (UNESCO, OECD, NIST).",
+    "Construir, verificar y documentar un flujo de trabajo práctico asistido por IA mediante herramientas gratuitas."
+  ],
+  "duration_hours": 12,
+  "prerequisites": [
+    "Lectura comprensiva en español.",
+    "Manejo básico de navegador web y procesador de textos gratuito o cuaderno.",
+    "No requiere experiencia previa en programación, matemáticas avanzadas ni herramientas de pago."
+  ],
+  "modules": [
+    {
+      "module_id": "nx-ai-101-m1",
+      "title": "Módulo 1: Fundamentos de la Inteligencia Artificial y su Entorno",
+      "description": "Construye un modelo mental preciso y no antropomórfico de la inteligencia artificial, diferenciándola de la programación tradicional y la automatización simple, e identifica su presencia cotidiana y las dimensiones de la alfabetización en IA.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Definir la inteligencia artificial sin atribuirle conciencia, emociones ni intenciones humanas.",
+        "Diferenciar programación tradicional, automatización basada en reglas e inteligencia artificial ante problemas concretos.",
+        "Reconocer aplicaciones cotidianas de la IA y explicar por qué la alfabetización en IA es una competencia clave del siglo XXI."
+      ],
+      "lessons": [
+        "nx-ai-101-m1-l1",
+        "nx-ai-101-m1-l2",
+        "nx-ai-101-m1-l3"
+      ],
+      "activity": "nx-ai-101-act-m1",
+      "quiz": "nx-ai-101-quiz-m1",
+      "references": [
+        "OECD (2019; actualizada en 2024)",
+        "UNESCO (2024)",
+        "UNESCO (2021)",
+        "Microsoft Learn (s.f.)",
+        "Google AI (s.f.)",
+        "Google for Developers (s.f.)",
+        "University of Helsinki & MinnaLearn (s.f.)"
+      ]
+    },
+    {
+      "module_id": "nx-ai-101-m2",
+      "title": "Módulo 2: Datos, Algoritmos y Modelos: El Motor Técnico de la IA",
+      "description": "Explica cómo se articulan los datos, los algoritmos y los modelos entrenados, y cómo la calidad de datos, la generalización, el sobreajuste y los sesgos condicionan la confiabilidad de cualquier sistema de IA.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Diferenciar datos estructurados y no estructurados, reconociendo dimensiones clave de calidad de datos.",
+        "Explicar la diferencia funcional entre algoritmo de aprendizaje y modelo entrenado.",
+        "Identificar entrenamiento, inferencia, generalización, sobreajuste, subajuste y sesgo en situaciones prácticas."
+      ],
+      "lessons": [
+        "nx-ai-101-m2-l1",
+        "nx-ai-101-m2-l2",
+        "nx-ai-101-m2-l3"
+      ],
+      "activity": "nx-ai-101-act-m2",
+      "quiz": "nx-ai-101-quiz-m2",
+      "references": [
+        "Google for Developers (s.f.)",
+        "NIST (2023)",
+        "UNESCO (2021)",
+        "University of Helsinki & MinnaLearn (s.f.)"
+      ]
+    },
+    {
+      "module_id": "nx-ai-101-m3",
+      "title": "Módulo 3: Aprendizaje Automático y Aprendizaje Profundo",
+      "description": "Distingue los paradigmas del aprendizaje automático (supervisado, no supervisado y por refuerzo), explica el funcionamiento intuitivo de las redes neuronales profundas y presenta las representaciones vectoriales (embeddings).",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Distinguir aprendizaje supervisado (clasificación y regresión), no supervisado y por refuerzo.",
+        "Explicar en términos accesibles qué es una red neuronal artificial y qué significa 'profundo' en Deep Learning.",
+        "Describir cómo los embeddings habilitan la similitud y búsqueda semántica."
+      ],
+      "lessons": [
+        "nx-ai-101-m3-l1",
+        "nx-ai-101-m3-l2",
+        "nx-ai-101-m3-l3"
+      ],
+      "activity": "nx-ai-101-act-m3",
+      "quiz": "nx-ai-101-quiz-m3",
+      "references": [
+        "Google for Developers (s.f.)",
+        "University of Helsinki & MinnaLearn (s.f.)",
+        "NIST (2023)",
+        "OpenAI (s.f.)",
+        "UNESCO (2021)"
+      ]
+    },
+    {
+      "module_id": "nx-ai-101-m4",
+      "title": "Módulo 4: Inteligencia Artificial Generativa y Modelos de Lenguaje",
+      "description": "Introduce la inteligencia artificial generativa frente a la discriminativa tradicional, explica el funcionamiento de los Modelos Grandes de Lenguaje (tokens, ventana de contexto y probabilidad) y presenta el panorama de herramientas gratuitas multimodales.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Diferenciar la IA discriminativa tradicional de la IA generativa y los modelos fundacionales.",
+        "Explicar qué son los tokens, la ventana de contexto y la generación probabilística en un LLM.",
+        "Aplicar criterios prudentes y seguros para aprovechar herramientas gratuitas y multimodales de IA generativa."
+      ],
+      "lessons": [
+        "nx-ai-101-m4-l1",
+        "nx-ai-101-m4-l2",
+        "nx-ai-101-m4-l3"
+      ],
+      "activity": "nx-ai-101-act-m4",
+      "quiz": "nx-ai-101-quiz-m4",
+      "references": [
+        "Google AI (s.f.)",
+        "Google AI for Developers (s.f.)",
+        "Google for Developers (s.f.)",
+        "Microsoft Learn (s.f.)",
+        "NIST (2024)",
+        "OpenAI (s.f.)",
+        "UNESCO (2021)"
+      ]
+    },
+    {
+      "module_id": "nx-ai-101-m5",
+      "title": "Módulo 5: Ingeniería de Instrucciones (Prompts) y Aplicaciones Prácticas",
+      "description": "Entrena el diseño e iteración de prompts estructurados (rol, contexto, tarea, restricciones, formato) y técnicas oficiales (zero-shot, few-shot, delimitadores, subtareas y texto de referencia) aplicadas al estudio y la productividad cotidiana.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Redactar prompts estructurados integrando rol, contexto, tarea, restricciones y formato.",
+        "Aplicar zero-shot, few-shot, delimitadores, descomposición en subtareas y texto de referencia.",
+        "Diseñar flujos prácticos responsables para estudio activo, redacción y organización personal."
+      ],
+      "lessons": [
+        "nx-ai-101-m5-l1",
+        "nx-ai-101-m5-l2",
+        "nx-ai-101-m5-l3"
+      ],
+      "activity": "nx-ai-101-act-m5",
+      "quiz": "nx-ai-101-quiz-m5",
+      "references": [
+        "Anthropic (s.f.)",
+        "Google AI (s.f.)",
+        "Google AI for Developers (s.f.)",
+        "Microsoft Learn (s.f.)",
+        "OpenAI (s.f.)",
+        "UNESCO (2024)"
+      ]
+    },
+    {
+      "module_id": "nx-ai-101-m6",
+      "title": "Módulo 6: Limitaciones, Ética, Privacidad y Uso Responsable",
+      "description": "Aborda confabulaciones (alucinaciones), errores de razonamiento, privacidad y protección de datos (Semáforo de Datos), propiedad intelectual, sesgos, impacto ambiental y supervisión humana responsable.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Explicar por qué ocurren las alucinaciones (confabulaciones) y aplicar el protocolo V-E-R de verificación externa.",
+        "Aplicar prácticas concretas de privacidad, anonimización, transparencia y cautela frente a contenido sintético.",
+        "Integrar principios internacionales de ética, proporcionalidad ambiental y supervisión humana (UNESCO, OECD, NIST)."
+      ],
+      "lessons": [
+        "nx-ai-101-m6-l1",
+        "nx-ai-101-m6-l2",
+        "nx-ai-101-m6-l3"
+      ],
+      "activity": "nx-ai-101-act-m6",
+      "quiz": "nx-ai-101-quiz-m6",
+      "references": [
+        "Microsoft Learn (s.f.)",
+        "NIST (2023)",
+        "NIST (2024)",
+        "OECD (2019; actualizada en 2024)",
+        "OpenAI (s.f.)",
+        "UNESCO (2021)",
+        "UNESCO (2024)"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "nx-ai-101-m1-l1",
+      "module_id": "nx-ai-101-m1",
+      "title": "1.1 ¿Qué es la Inteligencia Artificial? Concepto, alcances y lenguaje no antropomórfico",
+      "content": "Define la inteligencia artificial como sistemas computacionales que infieren a partir de entradas cómo generar predicciones, contenido, recomendaciones o decisiones, adoptando lenguaje técnico no antropomórfico y enfatizando la agencia humana. Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "Metáfora del traductor estadístico vs. hablante nativo frente al sabor de una manzana (ejemplo didáctico).",
+        "Filtro de correo no deseado que estima probabilidad de spam combinando señales estadísticas (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Inteligencia artificial (IA)",
+        "Inferencia estadística",
+        "Lenguaje no antropomórfico",
+        "IA estrecha",
+        "Agencia humana"
+      ],
+      "activity": "nx-ai-101-act-m1",
+      "references": [
+        "OECD (2019; actualizada en 2024)",
+        "Microsoft Learn (s.f.)",
+        "UNESCO (2024)",
+        "University of Helsinki & MinnaLearn (s.f.)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m1-l2",
+      "module_id": "nx-ai-101-m1",
+      "title": "1.2 IA, automatización y programación tradicional: diferencias esenciales",
+      "content": "Compara reglas deterministas escritas por humanos (programación tradicional), ejecución repetitiva con mínima intervención (automatización) e inferencia de patrones a partir de datos (IA), estableciendo cuándo conviene cada enfoque. Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "Cálculo exacto de promedio escolar mediante fórmula de hoja de cálculo (programación tradicional).",
+        "Recordatorio semanal configurado en calendario (automatización basada en reglas).",
+        "Clasificación de reseñas con ironía o modismos mediante lenguaje natural (inteligencia artificial)."
+      ],
+      "key_concepts": [
+        "Programación tradicional",
+        "Comportamiento determinista",
+        "Automatización basada en reglas",
+        "Inferencia probabilística"
+      ],
+      "activity": "nx-ai-101-act-m1",
+      "references": [
+        "University of Helsinki & MinnaLearn (s.f.)",
+        "Google for Developers (s.f.)",
+        "Microsoft Learn (s.f.)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m1-l3",
+      "module_id": "nx-ai-101-m1",
+      "title": "1.3 La IA en la vida cotidiana y la evolución hacia la alfabetización en IA",
+      "content": "Distingue entre IA visible e IA invisible integrada en servicios diarios y presenta las cuatro dimensiones y tres niveles de progresión del AI Competency Framework for Students de la UNESCO (2024). Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "Recorrido de una mañana cotidiana con IA invisible: desbloqueo facial, filtro de spam y corrección en buscadores (ejemplo didáctico).",
+        "Contraste entre uso acrítico y uso alfabetizado de la IA para estudiar (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "IA visible e IA invisible",
+        "Alfabetización en IA",
+        "Cuatro dimensiones UNESCO",
+        "Evaluación de pertinencia"
+      ],
+      "activity": "nx-ai-101-act-m1",
+      "references": [
+        "UNESCO (2024)",
+        "Microsoft Learn (s.f.)",
+        "Google AI (s.f.)",
+        "University of Helsinki & MinnaLearn (s.f.)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m2-l1",
+      "module_id": "nx-ai-101-m2",
+      "title": "2.1 Datos como materia prima: tipos, calidad y preparación básica",
+      "content": "Explica qué son los conjuntos de datos, diferencia datos estructurados (numéricos y categóricos) de no estructurados (texto, imagen, audio, video), define características y etiquetas, y analiza cuatro dimensiones de calidad de datos. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "Registro tabular escolar frente a ensayos escaneados y notas de voz (ejemplo didáctico).",
+        "Mezcla sin normalizar de grados Celsius y Fahrenheit distorsionando un modelo de clima (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Conjunto de datos (dataset)",
+        "Datos estructurados y no estructurados",
+        "Características (features) y etiquetas (labels)",
+        "Calidad y representatividad de datos"
+      ],
+      "activity": "nx-ai-101-act-m2",
+      "references": [
+        "Google for Developers (s.f.)",
+        "NIST (2023)",
+        "UNESCO (2021)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m2-l2",
+      "module_id": "nx-ai-101-m2",
+      "title": "2.2 Algoritmos y modelos: de las reglas explícitas al aprendizaje a partir de patrones",
+      "content": "Diferencia algoritmo (procedimiento de aprendizaje) de modelo entrenado (parámetros numéricos ajustados), explicando función de pérdida (loss), entrenamiento e inferencia. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "Analogía del cuaderno de ejercicios (datos), método de estudio (algoritmo) y habilidad adquirida para el examen (modelo) (ejemplo didáctico).",
+        "Modelo de estimación de tiempos de entrega ajustado por distancia, hora y lluvia (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Algoritmo de aprendizaje",
+        "Modelo entrenado",
+        "Parámetros (pesos)",
+        "Función de pérdida (loss)",
+        "Entrenamiento e inferencia"
+      ],
+      "activity": "nx-ai-101-act-m2",
+      "references": [
+        "Google for Developers (s.f.)",
+        "University of Helsinki & MinnaLearn (s.f.)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m2-l3",
+      "module_id": "nx-ai-101-m2",
+      "title": "2.3 Entrenamiento, generalización, sobreajuste y sesgo en los datos",
+      "content": "Presenta la separación entre datos de entrenamiento y prueba para verificar generalización, explica sobreajuste (overfitting) y subajuste (underfitting), y analiza cómo surge el sesgo a partir de datos poco representativos. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "Clasificador de manzanas y naranjas que memoriza el color del mantel en lugar de la fruta (ejemplo didáctico de sobreajuste).",
+        "Dictado por voz entrenado con un solo acento regional que falla con otros hablantes (ejemplo didáctico de sesgo)."
+      ],
+      "key_concepts": [
+        "Generalización",
+        "Conjunto de prueba",
+        "Sobreajuste (overfitting)",
+        "Subajuste (underfitting)",
+        "Sesgo de datos"
+      ],
+      "activity": "nx-ai-101-act-m2",
+      "references": [
+        "Google for Developers (s.f.)",
+        "NIST (2023)",
+        "UNESCO (2021)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m3-l1",
+      "module_id": "nx-ai-101-m3",
+      "title": "3.1 Aprendizaje automático (Machine Learning): supervisado, no supervisado y por refuerzo",
+      "content": "Explora la jerarquía IA-ML-DL y desarrolla los tres paradigmas principales del aprendizaje automático —supervisado (regresión y clasificación), no supervisado (clustering y anomalías) y por refuerzo— más la noción de aprendizaje autosupervisado. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "Vivero clasificando fotos de hojas sanas o con plaga (supervisado: clasificación).",
+        "Panadería estimando kilogramos de pan por vender según clima y día (supervisado: regresión).",
+        "Biblioteca agrupando artículos sin etiquetas previas (no supervisado) y programa de ajedrez aprendiendo por recompensas (por refuerzo)."
+      ],
+      "key_concepts": [
+        "Aprendizaje automático",
+        "Aprendizaje supervisado",
+        "Clasificación y regresión",
+        "Aprendizaje no supervisado",
+        "Aprendizaje por refuerzo"
+      ],
+      "activity": "nx-ai-101-act-m3",
+      "references": [
+        "Google for Developers (s.f.)",
+        "University of Helsinki & MinnaLearn (s.f.)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m3-l2",
+      "module_id": "nx-ai-101-m3",
+      "title": "3.2 Aprendizaje profundo (Deep Learning) y redes neuronales artificiales explicadas sin matemáticas complejas",
+      "content": "Describe la estructura de capas de una red neuronal artificial, aclara el significado arquitectónico de 'profundo', explica el aprendizaje jerárquico de rasgos y analiza sus compromisos de cómputo, energía e interpretabilidad. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "Analogía de la cadena editorial por niveles de revisión (ejemplo didáctico).",
+        "Reconocimiento de dígitos manuscritos con trazos variables mediante capas sucesivas (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Aprendizaje profundo (Deep Learning)",
+        "Red neuronal artificial",
+        "Capas ocultas",
+        "Jerarquía de representaciones",
+        "Efecto caja negra e interpretabilidad"
+      ],
+      "activity": "nx-ai-101-act-m3",
+      "references": [
+        "Google for Developers (s.f.)",
+        "University of Helsinki & MinnaLearn (s.f.)",
+        "NIST (2023)",
+        "UNESCO (2021)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m3-l3",
+      "module_id": "nx-ai-101-m3",
+      "title": "3.3 De la clasificación y predicción a la representación semántica (embeddings)",
+      "content": "Explica cómo los embeddings convierten palabras, frases o medios en vectores numéricos dentro de un espacio semántico donde la cercanía captura afinidad de significado, habilitando la búsqueda semántica y los LLM modernos. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "Estantería de librería ordenada en ejes temáticos y de nivel educativo (ejemplo didáctico).",
+        "Recomendación de películas afines en distintos idiomas mediante cercanía vectorial (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Embeddings",
+        "Espacio semántico",
+        "Búsqueda semántica",
+        "Similitud vectorial"
+      ],
+      "activity": "nx-ai-101-act-m3",
+      "references": [
+        "Google for Developers (s.f.)",
+        "NIST (2023)",
+        "OpenAI (s.f.)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m4-l1",
+      "module_id": "nx-ai-101-m4",
+      "title": "4.1 ¿Qué es la IA generativa y en qué se diferencia de la IA discriminativa tradicional?",
+      "content": "Contrasta sistemas discriminativos centrados en clasificar o predecir valores con la IA generativa y los modelos fundacionales capaces de crear contenido nuevo en texto, código, imágenes, audio o combinaciones multimodales. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "Identificar una sopa en una foto (discriminativa) frente a redactar una receta nueva a partir de ingredientes disponibles (generativa) (ejemplo didáctico).",
+        "Convertir apuntes propios de historia en tablas comparativas y tarjetas de repaso (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "IA generativa",
+        "IA discriminativa",
+        "Modelo fundacional",
+        "Modalidades generativas"
+      ],
+      "activity": "nx-ai-101-act-m4",
+      "references": [
+        "Google AI (s.f.)",
+        "Google AI for Developers (s.f.)",
+        "NIST (2024)",
+        "UNESCO (2021)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m4-l2",
+      "module_id": "nx-ai-101-m4",
+      "title": "4.2 Modelos Grandes de Lenguaje (LLM): tokens, ventana de contexto y generación probabilística",
+      "content": "Explica preentrenamiento y alineación, segmentación en tokens, predicción probabilística paso a paso, ventana de contexto, noción intuitiva del mecanismo de atención (Transformer) y diferencia entre conocimiento paramétrico y contexto proporcionado. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "Continuación probable de hechos científicos comunes frente a riesgo de invención ante datos oscuros (ejemplo didáctico).",
+        "Analogía del escritorio despejado frente a la mesa saturada para explicar la ventana de contexto (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Modelo Grande de Lenguaje (LLM)",
+        "Tokens",
+        "Generación probabilística",
+        "Ventana de contexto",
+        "Mecanismo de atención",
+        "Conocimiento paramétrico"
+      ],
+      "activity": "nx-ai-101-act-m4",
+      "references": [
+        "Google for Developers (s.f.)",
+        "OpenAI (s.f.)",
+        "NIST (2024)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m4-l3",
+      "module_id": "nx-ai-101-m4",
+      "title": "4.3 Panorama actual de herramientas gratuitas de IA generativa y multimodalidad",
+      "content": "Clasifica categorías de herramientas accesibles sin costo obligatorio, presenta la multimodalidad y establece criterios de privacidad, adecuación e independencia tecnológica recordando que planes y límites cambian según proveedor. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "Fotografiar un diagrama propio dibujado a mano para transcribir etapas y generar preguntas de repaso (ejemplo didáctico multimodal).",
+        "Comparar respuestas de dos asistentes gratuitos contrastándolas contra un libro oficial (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Herramientas gratuitas de IA",
+        "Multimodalidad",
+        "Independencia tecnológica",
+        "Criterios de privacidad en planes gratuitos"
+      ],
+      "activity": "nx-ai-101-act-m4",
+      "references": [
+        "Google AI (s.f.)",
+        "Google AI for Developers (s.f.)",
+        "Microsoft Learn (s.f.)",
+        "NIST (2024)",
+        "UNESCO (2021)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m5-l1",
+      "module_id": "nx-ai-101-m5",
+      "title": "5.1 Anatomía de un prompt efectivo: rol, contexto, tarea, restricciones y formato",
+      "content": "Enseña los cinco componentes modulares de un prompt sólido, el principio de claridad directa, el uso de delimitadores estructurales y la iteración deliberada con base en guías oficiales. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "Transformación de un prompt vago sobre fotosíntesis en un prompt estructurado de cinco partes (ejemplo didáctico).",
+        "Uso de etiquetas <borrador>...</borrador> para solicitar revisión ortográfica preservando el tono (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Ingeniería de prompts",
+        "Rol, contexto, tarea, restricciones y formato",
+        "Delimitadores",
+        "Iteración deliberada"
+      ],
+      "activity": "nx-ai-101-act-m5",
+      "references": [
+        "Anthropic (s.f.)",
+        "Google AI for Developers (s.f.)",
+        "OpenAI (s.f.)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m5-l2",
+      "module_id": "nx-ai-101-m5",
+      "title": "5.2 Técnicas esenciales de prompting: zero-shot, few-shot, división en subtareas y texto de referencia",
+      "content": "Desarrolla cuándo y cómo aplicar zero-shot, few-shot, descomposición de tareas complejas con razonamiento paso a paso y anclaje con texto de referencia (grounding) para minimizar invenciones. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "Prompt few-shot con dos tarjetas modelo para generar nuevas tarjetas de estudio uniformes (ejemplo didáctico).",
+        "Consulta sobre un reglamento delimitado por comillas triples con regla anti-invención explícita (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Zero-shot prompting",
+        "Few-shot prompting",
+        "División en subtareas",
+        "Texto de referencia (grounding)"
+      ],
+      "activity": "nx-ai-101-act-m5",
+      "references": [
+        "Anthropic (s.f.)",
+        "Google AI for Developers (s.f.)",
+        "OpenAI (s.f.)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m5-l3",
+      "module_id": "nx-ai-101-m5",
+      "title": "5.3 Aplicaciones prácticas de la IA en el estudio, la productividad personal y el trabajo cotidiano",
+      "content": "Presenta flujos de trabajo de aumento de capacidades (enfoque copiloto) para estudio activo, revisión editorial, organización del tiempo y apoyo con hojas de cálculo deterministas, resguardando la autoría humana. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "Estudio activo socrático con apuntes propios sin datos personales (ejemplo didáctico).",
+        "Simulación de entrevista laboral a partir de una vacante pública con retroalimentación paso a paso (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Enfoque copiloto",
+        "Estudio activo",
+        "Flujo de trabajo asistido por IA",
+        "Integridad académica"
+      ],
+      "activity": "nx-ai-101-act-m5",
+      "references": [
+        "Google AI (s.f.)",
+        "Microsoft Learn (s.f.)",
+        "UNESCO (2024)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m6-l1",
+      "module_id": "nx-ai-101-m6",
+      "title": "6.1 Limitaciones técnicas de la IA: alucinaciones (confabulaciones), errores de razonamiento y desactualización",
+      "content": "Explica el origen probabilístico de las confabulaciones (alucinaciones), fecha de corte, errores aritméticos, complacencia excesiva (sycophancy) y sobredependencia humana, introduciendo el Protocolo V-E-R de verificación externa. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Cita bibliográfica ficticia con ISBN plausible que no existe en catálogos reales (ejemplo didáctico).",
+        "Pregunta tendenciosa sobre vacunas que induce complacencia errónea en un asistente (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Alucinación / confabulación",
+        "Desactualización",
+        "Complacencia (sycophancy)",
+        "Sobredependencia humana",
+        "Protocolo V-E-R"
+      ],
+      "activity": "nx-ai-101-act-m6",
+      "references": [
+        "NIST (2024)",
+        "Microsoft Learn (s.f.)",
+        "OpenAI (s.f.)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m6-l2",
+      "module_id": "nx-ai-101-m6",
+      "title": "6.2 Privacidad, protección de datos, propiedad intelectual y seguridad en el uso cotidiano",
+      "content": "Introduce el Semáforo de Datos (Rojo, Amarillo, Verde) para prevenir fugas de información personal y confidencial, aborda propiedad intelectual y transparencia autoral, y explica medidas ante desinformación sintética y estafas. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Anonimización de un recordatorio profesional reemplazando nombre, teléfono y datos médicos por marcadores [Nombre] y [Monto] (ejemplo didáctico).",
+        "Nota de transparencia ética al final de un ensayo revisado ortográficamente con apoyo de IA (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Privacidad y protección de datos",
+        "Semáforo de Datos",
+        "Anonimización",
+        "Propiedad intelectual y transparencia",
+        "Contenido sintético y seguridad digital"
+      ],
+      "activity": "nx-ai-101-act-m6",
+      "references": [
+        "Microsoft Learn (s.f.)",
+        "NIST (2023)",
+        "NIST (2024)",
+        "OECD (2019; actualizada en 2024)",
+        "UNESCO (2021)",
+        "UNESCO (2024)"
+      ]
+    },
+    {
+      "lesson_id": "nx-ai-101-m6-l3",
+      "module_id": "nx-ai-101-m6",
+      "title": "6.3 Ética, sesgos, impacto ambiental y supervisión humana responsable",
+      "content": "Integra los principios de UNESCO (2021/2024), OECD (2019/2024) y NIST AI RMF 1.0 (2023), profundiza en sesgos culturales, huella energética e hídrica de centros de datos, uso proporcional y supervisión humana final. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Corrección activa de sesgo de representación en una lista de inventores e inventoras verificada en fuentes confiables (ejemplo didáctico).",
+        "Uso proporcional de hoja de cálculo frente a un modelo generativo para reformatear 15 fechas (ejemplo didáctico)."
+      ],
+      "key_concepts": [
+        "Ética de la IA",
+        "Supervisión y determinación humanas",
+        "Proporcionalidad y sostenibilidad ambiental",
+        "Funciones NIST (Govern, Map, Measure, Manage)",
+        "Lista ética de 5 preguntas"
+      ],
+      "activity": "nx-ai-101-act-m6",
+      "references": [
+        "NIST (2023)",
+        "NIST (2024)",
+        "OECD (2019; actualizada en 2024)",
+        "UNESCO (2021)",
+        "UNESCO (2024)"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "nx-ai-101-act-m1",
+      "module_id": "nx-ai-101-m1",
+      "title": "Mapa de mi ecosistema digital: ¿Programación tradicional, automatización o IA?",
+      "points": 5,
+      "materials": [
+        "Cuaderno o procesador de textos gratuito (sin herramientas de pago)."
+      ],
+      "deliverable": "Tabla comparativa de 6 herramientas cotidianas clasificadas sin lenguaje antropomórfico más conclusión personal de 4 a 6 líneas."
+    },
+    {
+      "activity_id": "nx-ai-101-act-m2",
+      "module_id": "nx-ai-101-m2",
+      "title": "Auditoría básica de un conjunto de datos escolar (sin programar)",
+      "points": 5,
+      "materials": [
+        "Cuaderno o procesador de textos gratuito."
+      ],
+      "deliverable": "Reporte breve identificando problemas de calidad de datos, riesgo de privacidad, riesgos de sesgo/sobreajuste y propuesta mejorada de 4 características."
+    },
+    {
+      "activity_id": "nx-ai-101-act-m3",
+      "module_id": "nx-ai-101-m3",
+      "title": "Elige el enfoque adecuado: Clasificador de casos de Machine Learning y Deep Learning",
+      "points": 5,
+      "materials": [
+        "Cuaderno o editor de texto gratuito."
+      ],
+      "deliverable": "Análisis de 5 casos prácticos especificando paradigma de aprendizaje, datos requeridos y precaución de supervisión humana."
+    },
+    {
+      "activity_id": "nx-ai-101-act-m4",
+      "module_id": "nx-ai-101-m4",
+      "title": "Exploración controlada de un LLM: Contexto, variabilidad y comparación crítica",
+      "points": 5,
+      "materials": [
+        "Navegador web con acceso a cualquier asistente gratuito de IA generativa (o análisis guiado offline) y editor de texto."
+      ],
+      "deliverable": "Comparativa de tres pruebas controladas sobre contexto y variabilidad, verificadas contra la Lección 2.2."
+    },
+    {
+      "activity_id": "nx-ai-101-act-m5",
+      "module_id": "nx-ai-101-m5",
+      "title": "Laboratorio de Prompts: Del pedido vago al flujo de estudio estructurado",
+      "points": 5,
+      "materials": [
+        "Nota propia de 100 a 250 palabras sin datos personales, procesador de textos y opcionalmente un asistente gratuito de IA."
+      ],
+      "deliverable": "Tres versiones iterativas de prompt (vago, anatomía completa y técnica few-shot con texto de referencia delimitado) más comentario de mejora."
+    },
+    {
+      "activity_id": "nx-ai-101-act-m6",
+      "module_id": "nx-ai-101-m6",
+      "title": "Auditoría ética y de verificación: Rescate de un caso riesgoso con IA",
+      "points": 5,
+      "materials": [
+        "Cuaderno o editor de texto gratuito."
+      ],
+      "deliverable": "Diagnóstico de 4 bloques de riesgo (privacidad, confabulación, daño potencial y responsabilidad) más rediseño seguro en 5 pasos."
+    }
+  ],
+  "assessments": {
+    "diagnostic": {
+      "assessment_id": "nx-ai-101-diag",
+      "title": "Examen diagnóstico previo al Módulo 1",
+      "weight_percent": 0,
+      "question_count": 10,
+      "answer_key": {
+        "D1": "B",
+        "D2": "C",
+        "D3": "A",
+        "D4": "A",
+        "D5": "A",
+        "D6": "B",
+        "D7": "C",
+        "D8": "B",
+        "D9": "C",
+        "D10": "B"
+      }
+    },
+    "module_quizzes": [
+      {
+        "quiz_id": "nx-ai-101-quiz-m1",
+        "module_id": "nx-ai-101-m1",
+        "question_count": 5,
+        "answer_key": {
+          "P1": "B",
+          "P2": "C",
+          "P3": "C",
+          "P4": "A",
+          "P5": "B"
+        }
+      },
+      {
+        "quiz_id": "nx-ai-101-quiz-m2",
+        "module_id": "nx-ai-101-m2",
+        "question_count": 5,
+        "answer_key": {
+          "P1": "B",
+          "P2": "B",
+          "P3": "C",
+          "P4": "A",
+          "P5": "B"
+        }
+      },
+      {
+        "quiz_id": "nx-ai-101-quiz-m3",
+        "module_id": "nx-ai-101-m3",
+        "question_count": 5,
+        "answer_key": {
+          "P1": "C",
+          "P2": "A",
+          "P3": "B",
+          "P4": "A",
+          "P5": "B"
+        }
+      },
+      {
+        "quiz_id": "nx-ai-101-quiz-m4",
+        "module_id": "nx-ai-101-m4",
+        "question_count": 5,
+        "answer_key": {
+          "P1": "B",
+          "P2": "B",
+          "P3": "A",
+          "P4": "B",
+          "P5": "C"
+        }
+      },
+      {
+        "quiz_id": "nx-ai-101-quiz-m5",
+        "module_id": "nx-ai-101-m5",
+        "question_count": 5,
+        "answer_key": {
+          "P1": "B",
+          "P2": "B",
+          "P3": "B",
+          "P4": "B",
+          "P5": "B"
+        }
+      },
+      {
+        "quiz_id": "nx-ai-101-quiz-m6",
+        "module_id": "nx-ai-101-m6",
+        "question_count": 5,
+        "answer_key": {
+          "P1": "C",
+          "P2": "A",
+          "P3": "D",
+          "P4": "B",
+          "P5": "C"
+        }
+      }
+    ],
+    "final_exam": {
+      "assessment_id": "nx-ai-101-final-exam",
+      "title": "Examen final integrador (20 reactivos inéditos)",
+      "weight_percent": 15,
+      "question_count": 20,
+      "module_distribution": {
+        "nx-ai-101-m1": 3,
+        "nx-ai-101-m2": 3,
+        "nx-ai-101-m3": 3,
+        "nx-ai-101-m4": 4,
+        "nx-ai-101-m5": 4,
+        "nx-ai-101-m6": 3
+      },
+      "answer_key": {
+        "F1": "B",
+        "F2": "B",
+        "F3": "B",
+        "F4": "B",
+        "F5": "B",
+        "F6": "B",
+        "F7": "B",
+        "F8": "B",
+        "F9": "A",
+        "F10": "B",
+        "F11": "A",
+        "F12": "B",
+        "F13": "A",
+        "F14": "B",
+        "F15": "B",
+        "F16": "B",
+        "F17": "B",
+        "F18": "A",
+        "F19": "B",
+        "F20": "B"
+      }
+    },
+    "grading_weights": {
+      "activities_percent": 30,
+      "module_quizzes_and_final_exam_percent": 30,
+      "module_quizzes_subweight_percent": 15,
+      "final_exam_subweight_percent": 15,
+      "final_project_percent": 40
+    }
+  },
+  "final_project": {
+    "project_id": "nx-ai-101-final-project",
+    "name": "Mi Copiloto Responsable: Diseño, Prueba y Verificación de un Flujo de Trabajo Práctico con IA (sin herramientas de pago)",
+    "weight_percent": 40,
+    "paid_tools_required": false,
+    "objective": "Integrar los aprendizajes de los seis módulos creando, verificando y documentando un flujo de trabajo replicable y ético asistido por herramientas gratuitas de IA para una necesidad real de estudio, productividad o comunicación.",
+    "options": [
+      "Opción A: Guía de estudio activo con resumen, 5 tarjetas y mini-cuestionario verificado a partir de apuntes propios.",
+      "Opción B: Kit de comunicación y organización para una actividad comunitaria o emprendimiento local.",
+      "Opción C: Plan de aprendizaje autogestivo de 4 semanas con recursos abiertos verificados y lista de seguimiento."
+    ],
+    "required_resources": [
+      "Procesador de textos gratuito (Google Docs, LibreOffice Writer, Word Online gratuito o Markdown) o cuaderno.",
+      "Navegador web con acceso gratuito a un asistente de IA generativa (o modalidad offline documentada) y fuentes primarias abiertas para verificación."
+    ],
+    "deliverables": [
+      "1. Ficha del problema, criterio tecnológico y medidas del Semáforo de Datos.",
+      "2. Cadena iterativa de 3 prompts estructurados (anatomía completa, técnica oficial y refinamiento).",
+      "3. Bitácora de verificación V-E-R con al menos 3 puntos comprobados en fuentes confiables.",
+      "4. Producto final editado y pulido con criterio humano.",
+      "5. Declaración de transparencia ética y reflexión final (3 preguntas)."
+    ]
+  },
+  "rubric": {
+    "total_points": 100,
+    "levels": [
+      "Excelente (100%)",
+      "Satisfactorio (80%)",
+      "En desarrollo (55%)",
+      "Inicial / Insuficiente (<=25%)"
+    ],
+    "criteria": [
+      {
+        "criterion": "Definición del problema y criterio tecnológico",
+        "max_points": 15,
+        "level_points": {
+          "excelente": 15,
+          "satisfactorio": 12,
+          "en_desarrollo": 8,
+          "inicial": 4
+        }
+      },
+      {
+        "criterion": "Diseño e iteración de prompts",
+        "max_points": 25,
+        "level_points": {
+          "excelente": 25,
+          "satisfactorio": 20,
+          "en_desarrollo": 14,
+          "inicial": 6
+        }
+      },
+      {
+        "criterion": "Verificación V-E-R y calidad del producto final",
+        "max_points": 25,
+        "level_points": {
+          "excelente": 25,
+          "satisfactorio": 20,
+          "en_desarrollo": 14,
+          "inicial": 6
+        }
+      },
+      {
+        "criterion": "Privacidad, ética y transparencia",
+        "max_points": 20,
+        "level_points": {
+          "excelente": 20,
+          "satisfactorio": 16,
+          "en_desarrollo": 11,
+          "inicial": 5
+        }
+      },
+      {
+        "criterion": "Organización, claridad y accesibilidad",
+        "max_points": 15,
+        "level_points": {
+          "excelente": 15,
+          "satisfactorio": 12,
+          "en_desarrollo": 8,
+          "inicial": 4
+        }
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Alfabetización en IA (AI Literacy)",
+      "definition": "Conjunto de conocimientos, habilidades críticas y actitudes éticas para comprender cómo funciona la IA, usarla de forma segura y responsable, evaluar sus salidas y conservar la agencia humana."
+    },
+    {
+      "term": "Algoritmo",
+      "definition": "Conjunto finito y ordenado de pasos lógicos o matemáticos diseñado para resolver un problema o guiar cómo aprende un modelo a partir de datos."
+    },
+    {
+      "term": "Alucinación (o confabulación)",
+      "definition": "Generación de información falsa, inventada o infundada por un modelo de IA generativa presentada con tono fluido y convincente."
+    },
+    {
+      "term": "Antropomorfización",
+      "definition": "Atribución errónea de cualidades humanas —como conciencia, emociones o intención moral— a sistemas de software de IA."
+    },
+    {
+      "term": "Aprendizaje automático (Machine Learning, ML)",
+      "definition": "Rama de la IA en la que los sistemas aprenden patrones a partir de datos sin recibir reglas codificadas a mano para cada caso."
+    },
+    {
+      "term": "Aprendizaje no supervisado",
+      "definition": "Paradigma de ML que trabaja con datos sin etiquetas previas para descubrir agrupaciones naturales (clustering) o anomalías."
+    },
+    {
+      "term": "Aprendizaje por refuerzo (Reinforcement Learning)",
+      "definition": "Paradigma en el que un agente aprende interactuando con un entorno mediante recompensas y penalizaciones."
+    },
+    {
+      "term": "Aprendizaje profundo (Deep Learning)",
+      "definition": "Subconjunto del ML que emplea redes neuronales artificiales con múltiples capas ocultas para aprender representaciones jerárquicas complejas."
+    },
+    {
+      "term": "Aprendizaje supervisado",
+      "definition": "Paradigma de ML que entrena con datos etiquetados para predecir categorías (clasificación) o valores numéricos (regresión)."
+    },
+    {
+      "term": "Automatización",
+      "definition": "Ejecución de tareas con mínima intervención manual humana, con frecuencia mediante reglas fijas sin necesidad de IA."
+    },
+    {
+      "term": "Clasificación",
+      "definition": "Tarea de aprendizaje supervisado consistente en asignar entradas a categorías discretas."
+    },
+    {
+      "term": "Conjunto de datos (Dataset)",
+      "definition": "Colección organizada de ejemplos digitales utilizada para entrenar, validar o probar un modelo de IA."
+    },
+    {
+      "term": "Datos estructurados y no estructurados",
+      "definition": "Los estructurados se almacenan en tablas fijas de filas y columnas; los no estructurados comprenden texto libre, imágenes, audio y video."
+    },
+    {
+      "term": "Delimitadores (en prompts)",
+      "definition": "Marcas claras como comillas triples o etiquetas que separan instrucciones del material de referencia dentro de un prompt."
+    },
+    {
+      "term": "Embedding (representación vectorial)",
+      "definition": "Vector numérico que ubica palabras, frases o archivos en un espacio matemático donde la cercanía refleja similitud de significado."
+    },
+    {
+      "term": "Entrenamiento e inferencia",
+      "definition": "El entrenamiento ajusta parámetros del modelo a partir de datos; la inferencia utiliza el modelo entrenado para responder ante casos nuevos."
+    },
+    {
+      "term": "Few-shot prompting",
+      "definition": "Técnica que incluye uno o pocos ejemplos de entrada y salida en el prompt para alinear formato y criterio."
+    },
+    {
+      "term": "Generalización",
+      "definition": "Capacidad de un modelo para responder correctamente ante datos nuevos no vistos durante su entrenamiento."
+    },
+    {
+      "term": "Inteligencia Artificial (IA)",
+      "definition": "Sistema basado en máquinas que infiere a partir de entradas cómo generar predicciones, contenido, recomendaciones o decisiones."
+    },
+    {
+      "term": "Inteligencia Artificial Generativa (IAG / GenAI)",
+      "definition": "Rama del aprendizaje profundo capaz de generar contenido nuevo (texto, código, imágenes, audio o video) a partir de patrones aprendidos."
+    },
+    {
+      "term": "Modelo (de IA)",
+      "definition": "Resultado matemático entrenado con parámetros ajustados que almacena patrones aprendidos para realizar inferencias."
+    },
+    {
+      "term": "Modelo Grande de Lenguaje (LLM)",
+      "definition": "Modelo profundo entrenado con grandes volúmenes de texto para procesar y generar lenguaje natural token por token."
+    },
+    {
+      "term": "Multimodalidad",
+      "definition": "Capacidad de un sistema de IA para combinar y procesar simultáneamente varios formatos como texto, imagen, audio o video."
+    },
+    {
+      "term": "Prompt (instrucción)",
+      "definition": "Entrada textual o multimodal que el usuario proporciona a un sistema generativo para dirigir su respuesta."
+    },
+    {
+      "term": "Sesgo (en IA)",
+      "definition": "Distorsión sistemática en datos, algoritmos o salidas que genera errores desiguales, estereotipos o trato injusto."
+    },
+    {
+      "term": "Sobreajuste (Overfitting), Token y Ventana de contexto",
+      "definition": "Sobreajuste: memorizar detalles irrelevantes del entrenamiento perdiendo generalización; Token: fragmento mínimo de texto procesado por un LLM; Ventana de contexto: límite de tokens activos simultáneamente en una sesión."
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-01",
+      "institution_or_author": "UNESCO (Miao, F., Shiohira, K., & Lao, N.)",
+      "title": "AI Competency Framework for Students",
+      "year": "2024",
+      "url": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+      "secondary_url": "https://unesdoc.unesco.org/ark:/48223/pf0000391105",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-02",
+      "institution_or_author": "UNESCO",
+      "title": "Recommendation on the Ethics of Artificial Intelligence",
+      "year": "2021",
+      "url": "https://digitallibrary.un.org/record/4062376",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-03",
+      "institution_or_author": "OECD",
+      "title": "OECD AI Principles / Recommendation of the Council on Artificial Intelligence",
+      "year": "2019 (actualizada en 2024)",
+      "url": "https://www.oecd.org/en/topics/ai-principles.html",
+      "secondary_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada con nota de actualización de URL desde https://www.oecd.org/en/topics/sub-issues/ai-principles.html hacia https://www.oecd.org/en/topics/ai-principles.html y https://oecd.ai/"
+    },
+    {
+      "id": "ref-04",
+      "institution_or_author": "NIST",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0) — NIST AI 100-1",
+      "year": "2023",
+      "url": "https://doi.org/10.6028/NIST.AI.100-1",
+      "secondary_url": "https://airc.nist.gov/",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-05",
+      "institution_or_author": "NIST",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile — NIST AI 600-1",
+      "year": "2024",
+      "url": "https://airc.nist.gov/",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-06",
+      "institution_or_author": "Google AI",
+      "title": "Learn AI Skills",
+      "year": "s.f.",
+      "url": "https://ai.google/learn-ai-skills/",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-07",
+      "institution_or_author": "Google for Developers",
+      "title": "Machine Learning Crash Course",
+      "year": "s.f.",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-08",
+      "institution_or_author": "Microsoft Learn",
+      "title": "Introduction to AI Literacy",
+      "year": "s.f.",
+      "url": "https://learn.microsoft.com/en-us/training/paths/introduction-ai-literacy/",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-09",
+      "institution_or_author": "Google AI for Developers",
+      "title": "Prompt Design Strategies (Gemini API Documentation)",
+      "year": "s.f.",
+      "url": "https://ai.google.dev/docs/prompt_best_practices",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-10",
+      "institution_or_author": "OpenAI",
+      "title": "Prompt Engineering Guide (OpenAI API Documentation)",
+      "year": "s.f.",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-11",
+      "institution_or_author": "Anthropic",
+      "title": "Claude Platform Documentation & Prompt Engineering Interactive Tutorial",
+      "year": "s.f.",
+      "url": "https://docs.anthropic.com/",
+      "secondary_url": "https://github.com/anthropics/courses/tree/master/prompt_engineering_interactive_tutorial",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    },
+    {
+      "id": "ref-12",
+      "institution_or_author": "University of Helsinki & MinnaLearn",
+      "title": "Elements of AI (Part 1: Introduction to AI)",
+      "year": "s.f.",
+      "url": "https://www.elementsofai.com/",
+      "accessed_date": "2026-12-26",
+      "verification_status": "Verificada"
+    }
+  ],
+  "completion_requirements": {
+    "minimum_passing_score_proposed": 70,
+    "scale_max": 100,
+    "required_components": [
+      "Completar las 6 actividades prácticas (30%).",
+      "Responder las 6 evaluaciones de módulo (15%) y el Examen Final integrador de 20 preguntas (15%).",
+      "Entregar el Proyecto Integrador evaluado con la rúbrica de 100 puntos (40%)."
+    ],
+    "diagnostic_exam_required_for_score": false,
+    "accreditation_disclaimer": "Propuesta académica interna de educación continua en estado de borrador. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+  }
+}

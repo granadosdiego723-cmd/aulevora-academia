@@ -1,0 +1,617 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado de usuario autenticado con Google y rol RBAC en NEXUS ACADEMY.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "INSTRUCTOR", "STUDENT"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "acceptedInviteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "EnrollmentApplication": {
+      "title": "EnrollmentApplication",
+      "description": "Solicitud de inscripción académica revisada por SUPER_ADMIN en NEXUS ADMIN.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "programId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "programTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "schoolId": { "type": "string", "enum": ["ai-technology", "education-human", "design-creative", "media-production", "business-innovation"] },
+        "modality": { "type": "string", "enum": ["En vivo síncrono", "Híbrido interactivo", "A tu ritmo guiado", "Laboratorio intensivo"] },
+        "motivation": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "status": { "type": "string", "enum": ["recibida", "aprobada", "rechazada", "cancelada"] },
+        "reviewedBy": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "reviewNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "phone", "country", "programId", "programTitle", "schoolId", "modality", "motivation", "status", "createdAt", "updatedAt"]
+    },
+    "WorkshopRegistration": {
+      "title": "WorkshopRegistration",
+      "description": "Pre-registro de interés en NEXUS WORKSHOPS vinculado al UID del participante.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workshopId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workshopTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["registrada", "cancelada"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "workshopId", "workshopTitle", "fullName", "email", "status", "createdAt", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Consulta institucional enviada desde la página de contacto por usuario autenticado.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "topic": { "type": "string", "enum": ["Admisiones y programas", "Alianzas institucionales", "Talleres y eventos", "NEXUS Free Lab", "Soporte general"] },
+        "message": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "topic", "message", "createdAt"]
+    },
+    "InstructorAssignment": {
+      "title": "InstructorAssignment",
+      "description": "Asignación de un programa a un docente (INSTRUCTOR) gestionada por SUPER_ADMIN.",
+      "type": "object",
+      "properties": {
+        "instructorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "instructorEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "courseTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "schoolId": { "type": "string", "enum": ["ai-technology", "education-human", "design-creative", "media-production", "business-innovation"] },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "assignedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["instructorUid", "instructorName", "instructorEmail", "courseId", "courseCode", "courseTitle", "schoolId", "status", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "InstructorInvitation": {
+      "title": "InstructorInvitation",
+      "description": "Invitación oficial emitida por SUPER_ADMIN para incorporar un docente autorizado por correo verificado.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "specialty": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "revoked"] },
+        "invitedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "acceptedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "fullName", "specialty", "status", "invitedBy", "createdAt", "updatedAt"]
+    },
+    "CourseAuthorization": {
+      "title": "CourseAuthorization",
+      "description": "Autorización de acceso de un estudiante a un programa (sin PII sensible para preservar aislamiento).",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "courseTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "schoolId": { "type": "string", "enum": ["ai-technology", "education-human", "design-creative", "media-production", "business-innovation"] },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "source": { "type": "string", "enum": ["enrollment", "direct"] },
+        "grantedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "enrollmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "courseId", "courseCode", "courseTitle", "schoolId", "status", "source", "grantedBy", "createdAt", "updatedAt"]
+    },
+    "FacultyResource": {
+      "title": "FacultyResource",
+      "description": "Guía de sesión, ejercicio práctico o aviso publicado por un docente asignado o SUPER_ADMIN.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "instructorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "resourceType": { "type": "string", "enum": ["Guía de sesión", "Ejercicio práctico", "Aviso académico"] },
+        "resourceUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "instructorUid", "instructorName", "title", "summary", "resourceType", "createdAt", "updatedAt"]
+    },
+    "CourseLesson": {
+      "title": "CourseLesson",
+      "description": "Módulo y lección estructurada gestionada por docente asignado o SUPER_ADMIN.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "moduleCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "moduleTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "orderIndex": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "instructorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "moduleCode", "moduleTitle", "title", "content", "orderIndex", "durationMinutes", "status", "instructorUid", "instructorName", "createdAt", "updatedAt"]
+    },
+    "CourseAssessment": {
+      "title": "CourseAssessment",
+      "description": "Evaluación académica creada para un curso asignado.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "assessmentType": { "type": "string", "enum": ["Quiz", "Proyecto práctico", "Entrega final", "Rúbrica"] },
+        "instructions": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "maxScore": { "type": "number" },
+        "dueDateLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "instructorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "title", "assessmentType", "instructions", "maxScore", "dueDateLabel", "status", "instructorUid", "instructorName", "createdAt", "updatedAt"]
+    },
+    "CourseGrade": {
+      "title": "CourseGrade",
+      "description": "Calificación y seguimiento académico de un estudiante en un curso asignado (aislado por estudiante).",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assessmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assessmentTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "progressPercent": { "type": "number" },
+        "attendanceStatus": { "type": "string", "enum": ["asistio", "pendiente", "ausente"] },
+        "feedback": { "type": "string", "maxLength": 800 },
+        "gradedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gradedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "assessmentId", "assessmentTitle", "studentUid", "studentName", "score", "maxScore", "progressPercent", "attendanceStatus", "feedback", "gradedByUid", "gradedByName", "createdAt", "updatedAt"]
+    },
+    "CourseLiveSession": {
+      "title": "CourseLiveSession",
+      "description": "Sesión programada en calendario o clase LIVE de un curso.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "sessionType": { "type": "string", "enum": ["Clase regular", "Sesión LIVE", "Tutoría"] },
+        "scheduledDate": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "startTime": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "durationMinutes": { "type": "number" },
+        "meetingUrl": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["scheduled", "live", "completed", "cancelled"] },
+        "instructorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "title", "sessionType", "scheduledDate", "startTime", "durationMinutes", "status", "instructorUid", "instructorName", "createdAt", "updatedAt"]
+    },
+    "ManagedCourse": {
+      "title": "ManagedCourse",
+      "description": "Curso administrado y publicado desde NEXUS ADMIN.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "schoolId": { "type": "string", "enum": ["ai-technology", "education-human", "design-creative", "media-production", "business-innovation"] },
+        "level": { "type": "string", "minLength": 3, "maxLength": 48 },
+        "durationLabel": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "totalHours": { "type": "number" },
+        "modality": { "type": "string", "enum": ["En vivo síncrono", "Híbrido interactivo", "A tu ritmo guiado", "Laboratorio intensivo"] },
+        "publicationStatus": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "createdBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "schoolId", "level", "durationLabel", "totalHours", "modality", "publicationStatus", "summary", "description", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ManagedWorkshop": {
+      "title": "ManagedWorkshop",
+      "description": "Taller o evento gestionado y publicado desde NEXUS ADMIN.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "format": { "type": "string", "enum": ["Taller", "Seminario", "Masterclass", "Conferencia", "Evento online"] },
+        "schoolId": { "type": "string", "enum": ["ai-technology", "education-human", "design-creative", "media-production", "business-innovation"] },
+        "scheduleLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "durationLabel": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "modality": { "type": "string", "enum": ["Online en vivo", "Híbrido", "Streaming interactivo"] },
+        "publicationStatus": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "createdBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "format", "schoolId", "scheduleLabel", "durationLabel", "modality", "publicationStatus", "description", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Membership": {
+      "title": "Membership",
+      "description": "Membresía académica asignada a un estudiante; datos financieros aislados a titular y SUPER_ADMIN.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "planName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "billingCycle": { "type": "string", "enum": ["mensual", "trimestral", "anual"] },
+        "amountUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "paused", "cancelled"] },
+        "managedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "planName", "billingCycle", "amountUsd", "status", "managedBy", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Registro financiero de pago real; estrictamente protegido para SUPER_ADMIN y titular del pago.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "concept": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "courseId": { "type": "string", "maxLength": 80 },
+        "amountUsd": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD"] },
+        "paymentMethod": { "type": "string", "enum": ["Transferencia", "Tarjeta", "Beca / Exención", "Otro"] },
+        "referenceCode": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "refunded", "void"] },
+        "recordedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "concept", "amountUsd", "currency", "paymentMethod", "referenceCode", "status", "recordedBy", "createdAt", "updatedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Certificado de finalización emitido por SUPER_ADMIN para un estudiante y curso.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "courseId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "courseTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "schoolId": { "type": "string", "enum": ["ai-technology", "education-human", "design-creative", "media-production", "business-innovation"] },
+        "verificationCode": { "type": "string", "minLength": 6, "maxLength": 48, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["issued", "revoked"] },
+        "issuedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "courseId", "courseCode", "courseTitle", "schoolId", "verificationCode", "status", "issuedBy", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Registro inmutable de auditoría para operaciones administrativas ejecutadas por SUPER_ADMIN.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "actorRole": { "type": "string", "enum": ["SUPER_ADMIN"] },
+        "action": {
+          "type": "string",
+          "enum": [
+            "ROLE_UPDATED",
+            "INSTRUCTOR_INVITED",
+            "INSTRUCTOR_INVITE_REVOKED",
+            "ENROLLMENT_APPROVED",
+            "ENROLLMENT_REJECTED",
+            "INSTRUCTOR_ASSIGNED",
+            "INSTRUCTOR_REVOKED",
+            "COURSE_AUTHORIZED",
+            "COURSE_REVOKED",
+            "COURSE_MANAGED",
+            "WORKSHOP_MANAGED",
+            "MEMBERSHIP_MANAGED",
+            "PAYMENT_RECORDED",
+            "CERTIFICATE_ISSUED",
+            "SETTINGS_UPDATED",
+            "LEGAL_DRAFT_SAVED",
+            "LEGAL_PUBLISHED",
+            "LEGAL_ENTITY_UPDATED",
+            "PRIVACY_REQUEST_UPDATED"
+          ]
+        },
+        "targetCollection": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Configuración privada de gobernanza y controles operativos de NEXUS CONTROL.",
+      "type": "object",
+      "properties": {
+        "admissionsOpen": { "type": "boolean" },
+        "facultyPublishingEnabled": { "type": "boolean" },
+        "governanceNotice": { "type": "string", "maxLength": 400 },
+        "updatedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["admissionsOpen", "facultyPublishingEnabled", "governanceNotice", "updatedBy", "updatedAt"]
+    },
+    "LegalDocument": {
+      "title": "LegalDocument",
+      "description": "Documento legal o política institucional de NEXUS ACADEMY (borrador o publicado con control de versión).",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "enum": [
+            "aviso-privacidad-integral",
+            "aviso-privacidad-simplificado",
+            "terminos-condiciones",
+            "contratacion-educativa",
+            "pagos-cancelaciones-reembolsos",
+            "politica-cookies",
+            "propiedad-intelectual",
+            "uso-aceptable",
+            "aviso-inteligencia-artificial",
+            "certificados-constancias",
+            "contacto-privacidad"
+          ]
+        },
+        "orderIndex": { "type": "number" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "shortTitle": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "category": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["draft", "in_review", "published"] },
+        "currentVersion": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "content": { "type": "string", "minLength": 20, "maxLength": 24000 },
+        "changeSummary": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "requiresLegalReview": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "publishedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "orderIndex", "title", "shortTitle", "category", "status", "currentVersion", "summary", "content", "changeSummary", "requiresLegalReview", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "LegalDocumentVersion": {
+      "title": "LegalDocumentVersion",
+      "description": "Instantánea inmutable del historial de versiones de un documento legal.",
+      "type": "object",
+      "properties": {
+        "docSlug": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "status": { "type": "string", "enum": ["draft", "in_review", "published"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 20, "maxLength": 24000 },
+        "changeSummary": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docSlug", "version", "status", "title", "content", "changeSummary", "authorUid", "authorEmail", "createdAt"]
+    },
+    "LegalEntityConfig": {
+      "title": "LegalEntityConfig",
+      "description": "Inventario editable de datos legales del responsable y proveedores tecnológicos conectados.",
+      "type": "object",
+      "properties": {
+        "entityName": { "type": "string", "maxLength": 200 },
+        "commercialName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "rfc": { "type": "string", "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 320 },
+        "privacyEmail": { "type": "string", "maxLength": 160 },
+        "supportEmail": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "websiteUrl": { "type": "string", "maxLength": 240 },
+        "dataOfficerName": { "type": "string", "maxLength": 160 },
+        "jurisdiction": { "type": "string", "maxLength": 160 },
+        "emailProviderStatus": { "type": "string", "enum": ["connected", "not_connected"] },
+        "emailProviderName": { "type": "string", "maxLength": 120 },
+        "paymentGatewayStatus": { "type": "string", "enum": ["connected", "not_connected"] },
+        "paymentGatewayName": { "type": "string", "maxLength": 120 },
+        "analyticsStatus": { "type": "string", "enum": ["connected", "not_connected"] },
+        "analyticsName": { "type": "string", "maxLength": 120 },
+        "hostingNotes": { "type": "string", "maxLength": 320 },
+        "updatedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entityName", "commercialName", "rfc", "address", "privacyEmail", "supportEmail", "phone", "websiteUrl", "dataOfficerName", "jurisdiction", "emailProviderStatus", "emailProviderName", "paymentGatewayStatus", "paymentGatewayName", "analyticsStatus", "analyticsName", "hostingNotes", "updatedBy", "updatedAt"]
+    },
+    "LegalConsent": {
+      "title": "LegalConsent",
+      "description": "Evidencia inmutable de aceptación de términos, puesta a disposición del aviso de privacidad, autorización parental si aplica y consentimiento opcional.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "context": { "type": "string", "enum": ["access", "enrollment", "workshop", "contact", "checkout_preview"] },
+        "termsAccepted": { "type": "boolean" },
+        "termsVersion": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "privacyNoticeAcknowledged": { "type": "boolean" },
+        "privacyVersion": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "educationContractAccepted": { "type": "boolean" },
+        "educationContractVersion": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "marketingOptIn": { "type": "boolean" },
+        "ageDeclaration": { "type": "string", "enum": ["adult_18_plus", "minor_with_guardian"] },
+        "guardianName": { "type": "string", "maxLength": 120 },
+        "guardianEmail": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "context", "termsAccepted", "termsVersion", "privacyNoticeAcknowledged", "privacyVersion", "educationContractAccepted", "educationContractVersion", "marketingOptIn", "ageDeclaration", "createdAt"]
+    },
+    "PrivacyRequest": {
+      "title": "PrivacyRequest",
+      "description": "Solicitud de Derechos ARCO, revocación o privacidad aislada por titular y gestionada por SUPER_ADMIN.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "requestType": {
+          "type": "string",
+          "enum": [
+            "Acceso (ARCO)",
+            "Rectificación (ARCO)",
+            "Cancelación (ARCO)",
+            "Oposición (ARCO)",
+            "Revocación de consentimiento",
+            "Limitación de uso o divulgación",
+            "Consulta general de privacidad"
+          ]
+        },
+        "details": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["recibida", "en_revision", "atendida", "rechazada"] },
+        "responseNote": { "type": "string", "maxLength": 800 },
+        "handledBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "requestType", "details", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado y rol RBAC; PII aislada al propietario y SUPER_ADMIN; promoción a docente solo por SUPER_ADMIN o invitación atómica."
+    },
+    "/users/{userId}/authorizedCourses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseAuthorization" },
+      "description": "Cursos autorizados del estudiante visibles en NEXUS CAMPUS; escritura exclusiva de SUPER_ADMIN."
+    },
+    "/courses/{courseId}/authorizations/{studentUid}": {
+      "schema": { "$ref": "#/entities/CourseAuthorization" },
+      "description": "Proyección por curso de estudiantes autorizados (sin PII sensible) visible a SUPER_ADMIN y al docente activamente asignado a {courseId}."
+    },
+    "/courses/{courseId}/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/FacultyResource" },
+      "description": "Guías y materiales publicados por docentes asignados a {courseId} o SUPER_ADMIN."
+    },
+    "/courses/{courseId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/CourseLesson" },
+      "description": "Módulos y lecciones estructuradas de {courseId} gestionadas por docentes asignados o SUPER_ADMIN."
+    },
+    "/courses/{courseId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/CourseAssessment" },
+      "description": "Evaluaciones académicas de {courseId} gestionadas por docentes asignados o SUPER_ADMIN."
+    },
+    "/courses/{courseId}/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/CourseGrade" },
+      "description": "Calificaciones y seguimiento académico por estudiante en {courseId}; aisladas al titular, docente asignado y SUPER_ADMIN."
+    },
+    "/courses/{courseId}/liveSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/CourseLiveSession" },
+      "description": "Calendario de clases y sesiones LIVE de {courseId}."
+    },
+    "/instructorAssignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/InstructorAssignment" },
+      "description": "Asignación determinista {instructorUid}_{courseId} entre docentes y cursos; escritura exclusiva de SUPER_ADMIN."
+    },
+    "/instructorInvitations/{inviteId}": {
+      "schema": { "$ref": "#/entities/InstructorInvitation" },
+      "description": "Invitaciones oficiales a docentes emitidas por SUPER_ADMIN; aceptación atómica de un solo uso por el correo invitado."
+    },
+    "/managedCourses/{courseId}": {
+      "schema": { "$ref": "#/entities/ManagedCourse" },
+      "description": "Cursos creados y publicados por SUPER_ADMIN en NEXUS ADMIN."
+    },
+    "/managedWorkshops/{workshopId}": {
+      "schema": { "$ref": "#/entities/ManagedWorkshop" },
+      "description": "Talleres creados y publicados por SUPER_ADMIN en NEXUS ADMIN."
+    },
+    "/memberships/{membershipId}": {
+      "schema": { "$ref": "#/entities/Membership" },
+      "description": "Membresías académicas aisladas por usuario y gestionadas exclusivamente por SUPER_ADMIN."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Pagos reales protegidos estrictamente para SUPER_ADMIN y titular; sin acceso a docentes."
+    },
+    "/certificates/{certificateId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Certificados emitidos por SUPER_ADMIN visibles al titular y SUPER_ADMIN."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/EnrollmentApplication" },
+      "description": "Solicitudes de inscripción académica aisladas por usuario y revisables por SUPER_ADMIN."
+    },
+    "/workshopRegistrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/WorkshopRegistration" },
+      "description": "Pre-registros en NEXUS WORKSHOPS aislados por usuario y consultables por SUPER_ADMIN."
+    },
+    "/contactInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Consultas institucionales aisladas por usuario y consultables por SUPER_ADMIN."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Bitácora inmutable de auditoría administrativa (exclusiva de SUPER_ADMIN)."
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Controles de gobernanza privados exclusivos de SUPER_ADMIN en NEXUS CONTROL."
+    },
+    "/legalDocuments/{docSlug}": {
+      "schema": { "$ref": "#/entities/LegalDocument" },
+      "description": "Documentos legales y políticas públicas de NEXUS ACADEMY (lectura pública sin PII; edición y publicación exclusiva de SUPER_ADMIN)."
+    },
+    "/legalDocuments/{docSlug}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/LegalDocumentVersion" },
+      "description": "Historial inmutable de versiones legales (exclusivo de SUPER_ADMIN)."
+    },
+    "/legalSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/LegalEntityConfig" },
+      "description": "Datos legales editables del responsable e inventario de proveedores tecnológicos (entityConfig legible para renderizar avisos; escritura exclusiva de SUPER_ADMIN)."
+    },
+    "/legalConsents/{consentId}": {
+      "schema": { "$ref": "#/entities/LegalConsent" },
+      "description": "Evidencias inmutables de aceptación de términos y privacidad aisladas por usuario y consultables por SUPER_ADMIN."
+    },
+    "/privacyRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/PrivacyRequest" },
+      "description": "Solicitudes de Derechos ARCO y privacidad aisladas por titular y gestionadas por SUPER_ADMIN."
+    }
+  }
+}
