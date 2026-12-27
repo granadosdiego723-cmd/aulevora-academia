@@ -723,12 +723,11 @@ service cloud.firestore {
     //   - catalogCourseId: string (required, immutable, 1..64 chars)
     //   - completedUnits: list (required, max 80 strings)
     //   - completedModules: list (required, max 6 strings)
-    //   - quizScores: map (optional, server-owned, max 7 entries)
+    //   - quizScores: map (optional, student-editable practice scores; never official grades)
     //   - lastArea: string (required, 1..40 chars)
     //   - lastSubtopicIndex: int (required, 0..20)
     //   - projectNotes: string (required, 0..4000 chars)
     //   - projectSubmissionUrl: string (optional, 0..500 chars, empty or https://)
-    //   - progressPercent: int (optional, server-owned, 0..100)
     //   - createdAt: timestamp (required, immutable)
     //   - updatedAt: timestamp (required, == request.time)
     function isValidCollectionCode(val) {
@@ -823,9 +822,6 @@ service cloud.firestore {
           'lastSubtopicIndex',
           'projectNotes',
           'projectSubmissionUrl',
-          'progressPercent',
-          'quizAttemptCount',
-          'serverScoreVersion',
           'createdAt',
           'updatedAt'
         ])
@@ -864,17 +860,6 @@ service cloud.firestore {
         && data.projectNotes is string
         && data.projectNotes.size() <= 4000
         && isSafeOptionalHttpsUrl(data, 'projectSubmissionUrl')
-        && (!('progressPercent' in data) || (
-          data.progressPercent is int
-          && data.progressPercent >= 0
-          && data.progressPercent <= 100
-        ))
-        && (!('quizAttemptCount' in data) || (
-          data.quizAttemptCount is int
-          && data.quizAttemptCount >= 0
-          && data.quizAttemptCount <= 100
-        ))
-        && (!('serverScoreVersion' in data) || data.serverScoreVersion == 1)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -1042,11 +1027,7 @@ service cloud.firestore {
           && isValidCollectionCode(courseCode)
           && exists(/databases/$(database)/documents/users/$(userId))
           && isValidStudentCourseProgress(incoming())
-          // Client-created progress records contain study activity only.
-          && !('quizScores' in incoming())
-          && !('progressPercent' in incoming())
-          && !('quizAttemptCount' in incoming())
-          && !('serverScoreVersion' in incoming())
+          // Practice scores are student-owned and editable; never use them as official grades.
           && incoming().userId == request.auth.uid
           && incoming().courseCode == courseCode
           && incoming().createdAt == request.time
@@ -1064,6 +1045,7 @@ service cloud.firestore {
           && incoming().diff(existing()).affectedKeys().hasOnly([
             'completedUnits',
             'completedModules',
+            'quizScores',
             'lastArea',
             'lastSubtopicIndex',
             'projectNotes',
