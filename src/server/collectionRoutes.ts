@@ -13,7 +13,6 @@ import {
   isAllowedDocKey,
   isAllowedQuizId,
   sanitizePublicCourseMarkdown,
-  signQuizAttemptRecord,
   type CollectionCourseCode,
   type CollectionDocKey,
 } from './collectionQuizEngine.ts';
@@ -32,6 +31,7 @@ import {
   type FirestoreRestDocument,
   type FirestoreRestValue,
 } from './firebaseAuthVerify.ts';
+import { getFirebaseAdminAccessToken } from './firebaseAdminRest.ts';
 
 const SCHOOL_ACCENTS: Record<CollectionCourseCode, { accentHex: string; schoolId: string }> = {
   'NX-AI-101': { accentHex: '#00E5FF', schoolId: 'ai-technology' },
@@ -63,7 +63,6 @@ export interface CollectionRouteDeps {
   ) => Promise<boolean>;
   persistQuizAttempt?: (params: {
     uid: string;
-    bearerToken: string;
     courseCode: CollectionCourseCode;
     catalogCourseId: string;
     quizId: string;
@@ -72,9 +71,7 @@ export interface CollectionRouteDeps {
     totalQuestions: number;
     passed: boolean;
     gradedAtIso: string;
-    serverSignature: string;
-  }) => Promise<{ persisted: boolean; attemptNumber: number; notice?: string }>;
-}
+  }) => Promise<{ persisted: boolean; attemptNumber: number; notice?: string }>;}
 
 function readCourseSchema(code: CollectionCourseCode): Record<string, unknown> | null {
   const schemaPath = path.join(COLLECTION_ROOT, code, 'nexus-campus-schema.json');
@@ -153,7 +150,6 @@ async function defaultCheckInstructorCourseAssignment(
 
 async function defaultPersistQuizAttempt(params: {
   uid: string;
-  bearerToken: string;
   courseCode: CollectionCourseCode;
   catalogCourseId: string;
   quizId: string;
@@ -162,93 +158,61 @@ async function defaultPersistQuizAttempt(params: {
   totalQuestions: number;
   passed: boolean;
   gradedAtIso: string;
-  serverSignature: string;
 }): Promise<{ persisted: boolean; attemptNumber: number; notice?: string }> {
   try {
+    const adminAccessToken = await getFirebaseAdminAccessToken();
     const progressPath = `users/${params.uid}/courseProgress/${params.courseCode}`;
-    const existingProgress = await firestoreRestGet(progressPath, params.bearerToken);
-
+    const existingProgress = await firestoreRestGet(progressPath, adminAccessToken);
     const existingUnits = readFsStringArray(existingProgress, 'completedUnits');
     const existingModules = readFsStringArray(existingProgress, 'completedModules');
-    const existingScores = readFsNumberMap(existingProgress, 'quizScores');
+    const hasServerVerifiedScores = readFsInt(existingProgress, 'serverScoreVersion', 0) === 1;
+    const existingScores = hasServerVerifiedScores ? readFsNumberMap(existingProgress, 'quizScores') : {};
     const existingProjectNotes = readFsString(existingProgress, 'projectNotes') ?? '';
     const existingProjectUrl = readFsString(existingProgress, 'projectSubmissionUrl') ?? '';
     const existingLastIdx = readFsInt(existingProgress, 'lastSubtopicIndex', 0);
-
-    const prevAttemptsRaw = readFsInt(existingProgress, 'quizAttemptCount', 0);
+    const prevAttemptsRaw = hasServerVerifiedScores ? readFsInt(existingProgress, 'quizAttemptCount', 0) : 0;
     const attemptNumber = Math.max(1, Math.min(100, prevAttemptsRaw + 1));
-
-    const nextScores: Record<string, number> = {
-      ...existingScores,
-      [params.quizId]: params.scorePercent,
-    };
+    const nextScores: Record<string, number> = { ...existingScores, [params.quizId]: params.scorePercent };
     const nextProgressPercent = calculateCanonicalProgressPercent(
-      existingModules,
-      nextScores,
-      existingProjectNotes,
-      existingProjectUrl
+      existingModules, nextScores, existingProjectNotes, existingProjectUrl
     );
-
-    const attemptId = `qa_${params.courseCode.replace(/-/g, '')}_${params.quizId}_${Date.now()}_${crypto
-      .randomBytes(3)
-      .toString('hex')}`;
-
+    const attemptId = `qa_${params.courseCode.replace(/-/g, '')}_${params.quizId}_${Date.now()}_${crypto.randomBytes(5).toString('hex')}`;
     const attemptWrite: FirestoreCommitWrite = {
       update: {
         name: firestoreDocName(`users/${params.uid}/quizAttempts/${attemptId}`),
         fields: {
-          userId: toFsString(params.uid),
-          courseCode: toFsString(params.courseCode),
-          catalogCourseId: toFsString(params.catalogCourseId),
-          quizId: toFsString(params.quizId),
-          scorePercent: toFsNumber(params.scorePercent),
-          correctCount: toFsNumber(params.correctCount),
-          totalQuestions: toFsNumber(params.totalQuestions),
-          attemptNumber: toFsNumber(attemptNumber),
-          passed: toFsBool(params.passed),
-          verifiedByServer: toFsString(params.serverSignature),
+          userId: toFsString(params.uid), courseCode: toFsString(params.courseCode),
+          catalogCourseId: toFsString(params.catalogCourseId), quizId: toFsString(params.quizId),
+          scorePercent: toFsNumber(params.scorePercent), correctCount: toFsNumber(params.correctCount),
+          totalQuestions: toFsNumber(params.totalQuestions), attemptNumber: toFsNumber(attemptNumber),
+          passed: toFsBool(params.passed), verifiedByServer: toFsString('nexus-server-admin-v1'),
         },
       },
       updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
       currentDocument: { exists: false },
     };
-
+    const progressFields: Record<string, FirestoreRestValue> = {
+      quizScores: toFsIntMap(nextScores), progressPercent: toFsNumber(nextProgressPercent),
+      quizAttemptCount: toFsNumber(attemptNumber), serverScoreVersion: toFsNumber(1),
+      lastArea: toFsString(params.quizId === 'EXAMEN_FINAL' ? 'PROJECT_EVAL' : params.quizId),
+      lastSubtopicIndex: toFsNumber(Math.max(0, Math.min(20, existingLastIdx))),
+    };
     const progressWrite: FirestoreCommitWrite = existingProgress
       ? {
-          update: {
-            name: firestoreDocName(progressPath),
-            fields: {
-              quizScores: toFsIntMap(nextScores),
-              progressPercent: toFsNumber(nextProgressPercent),
-              lastArea: toFsString(
-                params.quizId === 'EXAMEN_FINAL' ? 'PROJECT_EVAL' : params.quizId
-              ),
-              lastSubtopicIndex: toFsNumber(Math.max(0, Math.min(20, existingLastIdx))),
-            },
-          },
-          updateMask: {
-            fieldPaths: ['quizScores', 'progressPercent', 'lastArea', 'lastSubtopicIndex'],
-          },
+          update: { name: firestoreDocName(progressPath), fields: progressFields },
+          updateMask: { fieldPaths: Object.keys(progressFields) },
           updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
-          currentDocument: { exists: true },
+          currentDocument: existingProgress.updateTime ? { updateTime: existingProgress.updateTime } : { exists: true },
         }
       : {
           update: {
             name: firestoreDocName(progressPath),
             fields: {
-              userId: toFsString(params.uid),
-              courseCode: toFsString(params.courseCode),
+              userId: toFsString(params.uid), courseCode: toFsString(params.courseCode),
               catalogCourseId: toFsString(params.catalogCourseId),
-              completedUnits: toFsStringArray(existingUnits),
-              completedModules: toFsStringArray(existingModules),
-              quizScores: toFsIntMap(nextScores),
-              lastArea: toFsString(
-                params.quizId === 'EXAMEN_FINAL' ? 'PROJECT_EVAL' : params.quizId
-              ),
-              lastSubtopicIndex: toFsNumber(0),
-              projectNotes: toFsString(existingProjectNotes),
+              completedUnits: toFsStringArray(existingUnits), completedModules: toFsStringArray(existingModules),
+              ...progressFields, projectNotes: toFsString(existingProjectNotes),
               projectSubmissionUrl: toFsString(existingProjectUrl),
-              progressPercent: toFsNumber(nextProgressPercent),
             },
           },
           updateTransforms: [
@@ -257,16 +221,14 @@ async function defaultPersistQuizAttempt(params: {
           ],
           currentDocument: { exists: false },
         };
-
-    await firestoreRestCommit([attemptWrite, progressWrite], params.bearerToken);
+    await firestoreRestCommit([attemptWrite, progressWrite], adminAccessToken);
     return { persisted: true, attemptNumber };
-  } catch {
-    return {
-      persisted: false,
-      attemptNumber: 1,
-      notice:
-        'Resultado evaluado en el servidor. Para guardarlo en Firestore, despliega las reglas actualizadas de courseProgress y quizAttempts en Firebase Console.',
-    };
+  } catch (error) {
+    const code = error instanceof Error ? error.message : '';
+    const notice = code.startsWith('FIREBASE_ADMIN_')
+      ? 'La evaluación fue calificada, pero falta configurar el acceso seguro del servidor a Firestore en Render.'
+      : 'La evaluación fue calificada, pero no se pudo guardar de forma segura. Intenta nuevamente más tarde.';
+    return { persisted: false, attemptNumber: 1, notice };
   }
 }
 
@@ -479,20 +441,8 @@ export function registerCollectionRoutes(
 
         const gradedAtIso = new Date().toISOString();
         const catalogCourseId = COLLECTION_TO_CATALOG_ID[courseCode];
-        const provisionalSig = signQuizAttemptRecord({
-          uid: rbac.uid,
-          courseCode,
-          quizId,
-          scorePercent: grading.result.scorePercent,
-          correctCount: grading.result.correctCount,
-          totalQuestions: grading.result.totalQuestions,
-          attemptNumber: 1,
-          gradedAtIso,
-        });
-
         const persistence = await persistQuizAttempt({
           uid: rbac.uid,
-          bearerToken: rbac.bearerToken,
           courseCode,
           catalogCourseId,
           quizId,
@@ -501,7 +451,6 @@ export function registerCollectionRoutes(
           totalQuestions: grading.result.totalQuestions,
           passed: grading.result.passed,
           gradedAtIso,
-          serverSignature: provisionalSig,
         });
 
         // Return ONLY student-permitted result (NEVER answer keys)
