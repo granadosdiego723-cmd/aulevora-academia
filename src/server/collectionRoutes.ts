@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import type { Express, RequestHandler } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +6,6 @@ import {
   COLLECTION_ROOT,
   COLLECTION_TO_CATALOG_ID,
   ORDERED_COURSE_CODES,
-  calculateCanonicalProgressPercent,
   gradeQuizSubmission,
   isAllowedCourseCode,
   isAllowedDocKey,
@@ -17,21 +15,12 @@ import {
   type CollectionDocKey,
 } from './collectionQuizEngine.ts';
 import {
-  firestoreDocName,
-  firestoreRestCommit,
   firestoreRestGet,
   readFsString,
   requireAuth as defaultRequireAuth,
   requireRoles as defaultRequireRoles,
-  toFsBool,
-  toFsNumber,
-  toFsString,
   type AuthenticatedRequest,
-  type FirestoreCommitWrite,
-  type FirestoreRestDocument,
-  type FirestoreRestValue,
 } from './firebaseAuthVerify.ts';
-import { getFirebaseAdminAccessToken } from './firebaseAdminRest.ts';
 
 const SCHOOL_ACCENTS: Record<CollectionCourseCode, { accentHex: string; schoolId: string }> = {
   'NX-AI-101': { accentHex: '#00E5FF', schoolId: 'ai-technology' },
@@ -71,7 +60,7 @@ export interface CollectionRouteDeps {
     totalQuestions: number;
     passed: boolean;
     gradedAtIso: string;
-  }) => Promise<{ persisted: boolean; attemptNumber: number; notice?: string }>;
+  }) => Promise<{ persisted: boolean; attemptNumber: number | null; notice?: string }>;
 }
 
 function readCourseSchema(code: CollectionCourseCode): Record<string, unknown> | null {
@@ -79,58 +68,6 @@ function readCourseSchema(code: CollectionCourseCode): Record<string, unknown> |
   if (!fs.existsSync(schemaPath)) return null;
   const raw = fs.readFileSync(schemaPath, 'utf8');
   return JSON.parse(raw) as Record<string, unknown>;
-}
-
-function readFsStringArray(doc: FirestoreRestDocument | null, field: string): string[] {
-  const entry = doc?.fields?.[field];
-  if (!entry || !('arrayValue' in entry) || !Array.isArray(entry.arrayValue.values)) return [];
-  return entry.arrayValue.values
-    .map((v) => ('stringValue' in v ? v.stringValue : ''))
-    .filter(Boolean);
-}
-
-function readFsNumberMap(doc: FirestoreRestDocument | null, field: string): Record<string, number> {
-  const entry = doc?.fields?.[field];
-  if (!entry || !('mapValue' in entry) || !entry.mapValue.fields) return {};
-  const result: Record<string, number> = {};
-  for (const [k, v] of Object.entries(entry.mapValue.fields)) {
-    const raw =
-      'integerValue' in v ? v.integerValue : 'doubleValue' in v ? v.doubleValue : undefined;
-    const n = Number(raw);
-    if (Number.isFinite(n) && n >= 0 && n <= 100) {
-      result[k] = Math.round(n);
-    }
-  }
-  return result;
-}
-
-function readFsInt(doc: FirestoreRestDocument | null, field: string, fallback = 0): number {
-  const entry = doc?.fields?.[field];
-  if (!entry) return fallback;
-  const raw =
-    'integerValue' in entry
-      ? entry.integerValue
-      : 'doubleValue' in entry
-      ? entry.doubleValue
-      : undefined;
-  const n = Number(raw);
-  return Number.isFinite(n) ? Math.floor(n) : fallback;
-}
-
-function toFsStringArray(items: string[]): FirestoreRestValue {
-  return {
-    arrayValue: {
-      values: items.map((s) => ({ stringValue: s })),
-    },
-  };
-}
-
-function toFsIntMap(record: Record<string, number>): FirestoreRestValue {
-  const fields: Record<string, FirestoreRestValue> = {};
-  for (const [k, v] of Object.entries(record)) {
-    fields[k] = toFsNumber(Math.round(v));
-  }
-  return { mapValue: { fields } };
 }
 
 async function defaultCheckInstructorCourseAssignment(
@@ -149,90 +86,6 @@ async function defaultCheckInstructorCourseAssignment(
   }
 }
 
-async function defaultPersistQuizAttempt(params: {
-  uid: string;
-  courseCode: CollectionCourseCode;
-  catalogCourseId: string;
-  quizId: string;
-  scorePercent: number;
-  correctCount: number;
-  totalQuestions: number;
-  passed: boolean;
-  gradedAtIso: string;
-}): Promise<{ persisted: boolean; attemptNumber: number; notice?: string }> {
-  try {
-    const adminAccessToken = await getFirebaseAdminAccessToken();
-    const progressPath = `users/${params.uid}/courseProgress/${params.courseCode}`;
-    const existingProgress = await firestoreRestGet(progressPath, adminAccessToken);
-    const existingUnits = readFsStringArray(existingProgress, 'completedUnits');
-    const existingModules = readFsStringArray(existingProgress, 'completedModules');
-    const hasServerVerifiedScores = readFsInt(existingProgress, 'serverScoreVersion', 0) === 1;
-    const existingScores = hasServerVerifiedScores ? readFsNumberMap(existingProgress, 'quizScores') : {};
-    const existingProjectNotes = readFsString(existingProgress, 'projectNotes') ?? '';
-    const existingProjectUrl = readFsString(existingProgress, 'projectSubmissionUrl') ?? '';
-    const existingLastIdx = readFsInt(existingProgress, 'lastSubtopicIndex', 0);
-    const prevAttemptsRaw = hasServerVerifiedScores ? readFsInt(existingProgress, 'quizAttemptCount', 0) : 0;
-    const attemptNumber = Math.max(1, Math.min(100, prevAttemptsRaw + 1));
-    const nextScores: Record<string, number> = { ...existingScores, [params.quizId]: params.scorePercent };
-    const nextProgressPercent = calculateCanonicalProgressPercent(
-      existingModules, nextScores, existingProjectNotes, existingProjectUrl
-    );
-    const attemptId = `qa_${params.courseCode.replace(/-/g, '')}_${params.quizId}_${Date.now()}_${crypto.randomBytes(5).toString('hex')}`;
-    const attemptWrite: FirestoreCommitWrite = {
-      update: {
-        name: firestoreDocName(`users/${params.uid}/quizAttempts/${attemptId}`),
-        fields: {
-          userId: toFsString(params.uid), courseCode: toFsString(params.courseCode),
-          catalogCourseId: toFsString(params.catalogCourseId), quizId: toFsString(params.quizId),
-          scorePercent: toFsNumber(params.scorePercent), correctCount: toFsNumber(params.correctCount),
-          totalQuestions: toFsNumber(params.totalQuestions), attemptNumber: toFsNumber(attemptNumber),
-          passed: toFsBool(params.passed), verifiedByServer: toFsString('nexus-server-admin-v1'),
-        },
-      },
-      updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
-      currentDocument: { exists: false },
-    };
-    const progressFields: Record<string, FirestoreRestValue> = {
-      quizScores: toFsIntMap(nextScores), progressPercent: toFsNumber(nextProgressPercent),
-      quizAttemptCount: toFsNumber(attemptNumber), serverScoreVersion: toFsNumber(1),
-      lastArea: toFsString(params.quizId === 'EXAMEN_FINAL' ? 'PROJECT_EVAL' : params.quizId),
-      lastSubtopicIndex: toFsNumber(Math.max(0, Math.min(20, existingLastIdx))),
-    };
-    const progressWrite: FirestoreCommitWrite = existingProgress
-      ? {
-          update: { name: firestoreDocName(progressPath), fields: progressFields },
-          updateMask: { fieldPaths: Object.keys(progressFields) },
-          updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
-          currentDocument: existingProgress.updateTime ? { updateTime: existingProgress.updateTime } : { exists: true },
-        }
-      : {
-          update: {
-            name: firestoreDocName(progressPath),
-            fields: {
-              userId: toFsString(params.uid), courseCode: toFsString(params.courseCode),
-              catalogCourseId: toFsString(params.catalogCourseId),
-              completedUnits: toFsStringArray(existingUnits), completedModules: toFsStringArray(existingModules),
-              ...progressFields, projectNotes: toFsString(existingProjectNotes),
-              projectSubmissionUrl: toFsString(existingProjectUrl),
-            },
-          },
-          updateTransforms: [
-            { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
-            { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
-          ],
-          currentDocument: { exists: false },
-        };
-    await firestoreRestCommit([attemptWrite, progressWrite], adminAccessToken);
-    return { persisted: true, attemptNumber };
-  } catch (error) {
-    const code = error instanceof Error ? error.message : '';
-    const notice = code.startsWith('FIREBASE_ADMIN_')
-      ? 'La evaluación fue calificada, pero falta configurar el acceso seguro del servidor a Firestore en Render.'
-      : 'La evaluación fue calificada, pero no se pudo guardar de forma segura. Intenta nuevamente más tarde.';
-    return { persisted: false, attemptNumber: 1, notice };
-  }
-}
-
 export function registerCollectionRoutes(
   app: Express,
   deps: CollectionRouteDeps = {}
@@ -242,7 +95,11 @@ export function registerCollectionRoutes(
     deps.requireFacultyOrAdmin ?? defaultRequireRoles('INSTRUCTOR', 'SUPER_ADMIN');
   const checkInstructorAssignment =
     deps.checkInstructorCourseAssignment ?? defaultCheckInstructorCourseAssignment;
-  const persistQuizAttempt = deps.persistQuizAttempt ?? defaultPersistQuizAttempt;
+  const persistQuizAttempt = deps.persistQuizAttempt ?? (async () => ({
+    persisted: false,
+    attemptNumber: null,
+    notice: 'El resultado se calcula en el servidor, pero en el plan gratuito se guarda en tu perfil como autoevaluación editable; no es una calificación oficial.',
+  }));
 
   // =========================================================================
   // 1. PUBLIC STUDENT-SAFE ENDPOINTS (Zero teacher keys, zero internal docs)
