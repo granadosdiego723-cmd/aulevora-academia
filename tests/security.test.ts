@@ -588,6 +588,14 @@ test('Phase 2: server-owned quiz results cannot be written by browser clients', 
     path.resolve(process.cwd(), 'src/services/studentProgressService.ts'),
     'utf8'
   );
-  assert.equal(progressService.includes('quizScores: preservedQuizScores'), false);
-  assert.equal(progressService.includes('progressPercent: safeProgressPercent'), false);
+  const createWriteStart = progressService.indexOf('await setDoc(ref, {');
+  const createWriteEnd = progressService.indexOf('\n      });', createWriteStart);
+  const updateWriteStart = progressService.indexOf('await updateDoc(ref, {', createWriteEnd);
+  const updateWriteEnd = progressService.indexOf('\n      });', updateWriteStart);
+  assert.ok(createWriteStart >= 0 && createWriteEnd > createWriteStart);
+  assert.ok(updateWriteStart > createWriteEnd && updateWriteEnd > updateWriteStart);
+  const clientCreatePayload = progressService.slice(createWriteStart, createWriteEnd);
+  const clientUpdatePayload = progressService.slice(updateWriteStart, updateWriteEnd);
+  assert.doesNotMatch(clientCreatePayload, /quizScores|progressPercent|quizAttemptCount|serverScoreVersion/);
+  assert.doesNotMatch(clientUpdatePayload, /quizScores|progressPercent|quizAttemptCount|serverScoreVersion/);
 });
