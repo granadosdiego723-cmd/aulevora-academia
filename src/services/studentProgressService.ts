@@ -198,7 +198,7 @@ function normalizeRecord(
         .filter((m): m is string => typeof m === 'string' && VALID_MODULE_KEYS.has(m))
         .slice(0, 6)
     : [];
-  const quizScores = sanitizeQuizScoresMap(raw.quizScores);
+  const quizScores = raw.serverScoreVersion === 1 ? sanitizeQuizScoresMap(raw.quizScores) : {};
 
   const projectNotes =
     typeof raw.projectNotes === 'string' ? raw.projectNotes.slice(0, 4000) : '';
@@ -213,15 +213,12 @@ function normalizeRecord(
     0,
     Math.min(20, Math.floor(Number(raw.lastSubtopicIndex) || 0))
   );
-  const progressPercent =
-    typeof raw.progressPercent === 'number' && Number.isFinite(raw.progressPercent)
-      ? Math.max(0, Math.min(100, Math.round(raw.progressPercent)))
-      : calculateStudentProgressPercent(
-          completedModules,
-          quizScores,
-          projectNotes,
-          projectSubmissionUrl
-        );
+  const progressPercent = calculateStudentProgressPercent(
+    completedModules,
+    quizScores,
+    projectNotes,
+    projectSubmissionUrl
+  );
 
   return {
     userId,
@@ -368,26 +365,30 @@ export async function saveStudentCourseProgress(
     const existing = await getDoc(ref);
 
     if (!existing.exists()) {
+      // The client creates only self-study data. Quiz scores and aggregate progress are server-owned.
+      localRecord.quizScores = {};
+      localRecord.progressPercent = calculateStudentProgressPercent(
+        completedModules, {}, projectNotes, projectSubmissionUrl
+      );
       await setDoc(ref, {
         userId: user.uid,
         courseCode,
         catalogCourseId,
         completedUnits,
         completedModules,
-        quizScores: preservedQuizScores,
         lastArea,
         lastSubtopicIndex,
         projectNotes,
         projectSubmissionUrl,
-        progressPercent,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
     } else {
-      // Always preserve authoritative quizScores already stored in Firestore
-      const storedScores = sanitizeQuizScoresMap(
-        (existing.data() as Record<string, unknown>).quizScores
-      );
+      // Preserve only scores marked as server-verified.
+      const existingData = existing.data() as Record<string, unknown>;
+      const storedScores = existingData.serverScoreVersion === 1
+        ? sanitizeQuizScoresMap(existingData.quizScores)
+        : {};
       const safeProgressPercent = calculateStudentProgressPercent(
         completedModules,
         storedScores,
@@ -401,7 +402,6 @@ export async function saveStudentCourseProgress(
         lastSubtopicIndex,
         projectNotes,
         projectSubmissionUrl,
-        progressPercent: safeProgressPercent,
         updatedAt: serverTimestamp(),
       });
       localRecord.quizScores = storedScores;
