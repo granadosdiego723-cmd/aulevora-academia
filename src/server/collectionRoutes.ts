@@ -71,7 +71,8 @@ export interface CollectionRouteDeps {
     totalQuestions: number;
     passed: boolean;
     gradedAtIso: string;
-  }) => Promise<{ persisted: boolean; attemptNumber: number; notice?: string }>;}
+  }) => Promise<{ persisted: boolean; attemptNumber: number; notice?: string }>;
+}
 
 function readCourseSchema(code: CollectionCourseCode): Record<string, unknown> | null {
   const schemaPath = path.join(COLLECTION_ROOT, code, 'nexus-campus-schema.json');
