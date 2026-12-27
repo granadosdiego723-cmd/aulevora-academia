@@ -7,8 +7,8 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install --legacy-peer-deps && npm install --no-save --legacy-peer-deps react-is@19.3.1
+COPY package.json package-lock.json ./
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 
 COPY tsconfig.json vite.config.ts index.html firebase-applet-config.json ./
 COPY src ./src
