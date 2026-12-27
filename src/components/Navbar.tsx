@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import type { PageRoute, PortalRoute } from '../types/academy';
 import { useAuth } from '../context/AuthContext';
 import { NEXUS_EASE } from './MotionPrimitives';
+import nexusLogoMark from '../assets/images/nexus-logo-mark.png';
 
 interface NavbarProps {
   currentRoute: PageRoute;
@@ -44,19 +45,34 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
     <header className="sticky top-0 z-40 bg-[#090B14]/92 border-b border-[rgba(244,245,250,0.09)]">
       {/* Strict 3-zone Top Bar Contract */}
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Corner Emblem Logo + Neon Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleNav('inicio')}
-          className="font-display text-base sm:text-lg font-semibold tracking-tight text-[#F4F5FA] hover:text-[#00E5FF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="group inline-flex items-center gap-3 whitespace-nowrap shrink-0 cursor-pointer text-left"
+          aria-label="NEXUS ACADEMY — Ir al inicio"
         >
-          NEXUS ACADEMY
+          <img
+            src={nexusLogoMark}
+            alt="Logo de NEXUS ACADEMY"
+            width={42}
+            height={42}
+            className="w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full object-cover shrink-0 nexus-logo-glow"
+          />
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-base sm:text-lg font-bold tracking-tight nexus-neon-brand">
+              NEXUS ACADEMY
+            </span>
+            <span className="hidden xl:block font-mono-tabular text-[9px] tracking-[0.22em] text-[#B8C4E0]/80 mt-1">
+              APRENDE · DESARROLLA · TRANSFORMA
+            </span>
+          </span>
         </button>
 
         {/* Zone 2: 5 clean single-line navigation links */}
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-[#9BA3BE]"
+          className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-[#9BA3BE]"
         >
           {PRIMARY_LINKS.map((item) => {
             const isActive =
@@ -69,8 +85,8 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 onClick={() => handleNav(item.route)}
                 className={`relative py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
-                    ? 'text-[#F4F5FA]'
-                    : 'text-[#9BA3BE] hover:text-[#F4F5FA]'
+                    ? 'nexus-neon-cyan font-semibold'
+                    : 'text-[#B2BBD6] hover:text-[#22F3FF]'
                 }`}
               >
                 {item.label}
@@ -81,7 +97,8 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                     transition={{ duration: 0.25, ease: NEXUS_EASE }}
                     className="absolute left-0 right-0 -bottom-[21px] h-[2px]"
                     style={{
-                      background: 'linear-gradient(90deg, #7653D6 0%, #00E5FF 100%)',
+                      background: 'linear-gradient(90deg, #A855F7 0%, #22F3FF 55%, #FF3B7F 100%)',
+                      boxShadow: '0 0 10px rgba(0, 240, 255, 0.65)',
                     }}
                   />
                 )}

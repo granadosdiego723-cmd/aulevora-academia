@@ -16,6 +16,9 @@
   --color-violet-nexus: #7653D6;
   --color-cyan-nexus: #00E5FF;
   --color-magenta-nexus: #C83DFF;
+  --color-neon-violet: #A855F7;
+  --color-neon-crimson: #FF3B7F;
+  --color-neon-cyan: #00F0FF;
   --color-snow: #F4F5FA;
   --color-muted: #9BA3BE;
 }
@@ -206,12 +209,57 @@
   background-size: 72px 72px;
 }
 
-/* Luminous editorial accent gradient text */
+/* Luminous neon editorial typography system (aligned with NEXUS emblem) */
 .nexus-text-gradient {
-  background: linear-gradient(120deg, #F4F5FA 12%, #00E5FF 64%, #C83DFF 100%);
+  background: linear-gradient(105deg, #22F3FF 0%, #B86BFF 48%, #FF3B7F 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 16px rgba(184, 107, 255, 0.42))
+    drop-shadow(0 0 28px rgba(0, 240, 255, 0.22));
+}
+
+.nexus-neon-brand {
+  background: linear-gradient(95deg, #FFFFFF 0%, #DFC4FF 42%, #22F3FF 76%, #FF4D8D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.45))
+    drop-shadow(0 0 18px rgba(0, 240, 255, 0.2));
+}
+
+.nexus-neon-heading {
+  color: #F7F8FF;
+  text-shadow:
+    0 0 16px rgba(168, 85, 247, 0.34),
+    0 0 34px rgba(0, 240, 255, 0.14);
+}
+
+.nexus-neon-cyan {
+  color: #22F3FF;
+  text-shadow:
+    0 0 12px rgba(0, 240, 255, 0.52),
+    0 0 24px rgba(0, 240, 255, 0.22);
+}
+
+.nexus-neon-magenta {
+  color: #FF5CA8;
+  text-shadow:
+    0 0 12px rgba(255, 59, 127, 0.52),
+    0 0 24px rgba(168, 85, 247, 0.26);
+}
+
+.nexus-logo-glow {
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.55))
+    drop-shadow(0 0 14px rgba(255, 59, 127, 0.3));
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+}
+
+.group:hover .nexus-logo-glow,
+.nexus-logo-glow:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.6))
+    drop-shadow(0 0 20px rgba(255, 59, 127, 0.45));
 }
 
 /* Refined orbital loader keyframes */

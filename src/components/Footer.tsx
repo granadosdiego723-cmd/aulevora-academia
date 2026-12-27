@@ -1,5 +1,6 @@
 import type { LegalDocSlug, PageRoute, SchoolId } from '../types/academy';
 import { SCHOOLS } from '../data/academyData';
+import nexusLogoMark from '../assets/images/nexus-logo-mark.png';
 
 interface FooterProps {
   onNavigate: (route: PageRoute) => void;
@@ -38,12 +39,23 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[rgba(244,245,250,0.08)]">
           <div className="md:col-span-4 space-y-4">
-            <p className="font-display text-xl font-semibold tracking-tight text-[#F4F5FA]">
-              NEXUS ACADEMY
-            </p>
-            <p className="font-accent text-sm text-[#00E5FF] tracking-wide">
-              Aprende. Desarrolla. Transforma.
-            </p>
+            <div className="flex items-center gap-3">
+              <img
+                src={nexusLogoMark}
+                alt="Logo de NEXUS ACADEMY"
+                width={44}
+                height={44}
+                className="w-11 h-11 rounded-full object-cover shrink-0 nexus-logo-glow"
+              />
+              <div>
+                <p className="font-display text-xl font-bold tracking-tight nexus-neon-brand">
+                  NEXUS ACADEMY
+                </p>
+                <p className="font-accent text-xs sm:text-sm nexus-neon-cyan tracking-wide">
+                  Aprende. Desarrolla. Transforma.
+                </p>
+              </div>
+            </div>
             <p className="text-sm text-[#9BA3BE] leading-relaxed max-w-md">
               Academia digital multidisciplinaria enfocada en nuevas tecnologías, educación, creatividad, desarrollo humano e innovación.
             </p>

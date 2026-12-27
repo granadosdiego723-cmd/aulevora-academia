@@ -86,7 +86,7 @@ export function HomePage({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: NEXUS_EASE }}
-                className="font-mono-tabular text-xs sm:text-sm text-[#00E5FF] tracking-wide"
+                className="font-mono-tabular text-xs sm:text-sm nexus-neon-cyan tracking-wide"
               >
                 NEXUS ACADEMY · Catálogo Inicial NEXUS 01 — STARTER
               </motion.p>
@@ -95,7 +95,7 @@ export function HomePage({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.08, ease: NEXUS_EASE }}
-                className="font-display font-bold tracking-tight text-[#F4F5FA] leading-[1.02]"
+                className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.02]"
                 style={{ fontSize: 'clamp(2.85rem, 5.8vw, 5.15rem)' }}
               >
                 Aprende.
@@ -151,19 +151,19 @@ export function HomePage({
                 className="pt-7 border-t border-[rgba(244,245,250,0.09)] grid grid-cols-3 gap-4 max-w-lg"
               >
                 <div>
-                  <p className="font-accent font-semibold text-2xl sm:text-3xl text-[#F4F5FA] font-mono-tabular">
+                  <p className="font-accent font-semibold text-2xl sm:text-3xl nexus-neon-heading font-mono-tabular">
                     05
                   </p>
                   <p className="text-xs text-[#9BA3BE] mt-1">Escuelas multidisciplinarias</p>
                 </div>
                 <div>
-                  <p className="font-accent font-semibold text-2xl sm:text-3xl text-[#00E5FF] font-mono-tabular">
+                  <p className="font-accent font-semibold text-2xl sm:text-3xl nexus-neon-cyan font-mono-tabular">
                     {COURSES.length}
                   </p>
                   <p className="text-xs text-[#9BA3BE] mt-1">Programas NEXUS 01 — STARTER</p>
                 </div>
                 <div>
-                  <p className="font-accent font-semibold text-2xl sm:text-3xl text-[#C83DFF] font-mono-tabular">
+                  <p className="font-accent font-semibold text-2xl sm:text-3xl nexus-neon-magenta font-mono-tabular">
                     03
                   </p>
                   <p className="text-xs text-[#9BA3BE] mt-1">Laboratorios en Free Lab</p>

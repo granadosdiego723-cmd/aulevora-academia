@@ -374,14 +374,15 @@ export function CollectionPage({
         <>
           <section className="space-y-6 pb-8 border-b border-[rgba(244,245,250,0.09)]">
             <div className="space-y-4 max-w-4xl">
-              <p className="font-mono-tabular text-xs sm:text-sm text-[#00E5FF] tracking-wide">
+              <p className="font-mono-tabular text-xs sm:text-sm nexus-neon-cyan tracking-wide">
                 NEXUS ACADEMY · PRIMERA COLECCIÓN ACADÉMICA · NIVEL NEXUS 01 STARTER
               </p>
               <h1
-                className="font-display font-bold tracking-tight text-[#F4F5FA] leading-[1.06]"
+                className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06]"
                 style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)' }}
               >
-                Cinco cursos completos abiertos para aprender desde cero
+                Cinco cursos completos abiertos para{' '}
+                <span className="nexus-text-gradient">aprender desde cero</span>
               </h1>
               <p className="text-base sm:text-lg text-[#9BA3BE] leading-relaxed max-w-3xl">
                 Explora y lee gratuitamente el desarrollo educativo íntegro de la Primera Colección de NEXUS ACADEMY siguiendo el método{' '}
