@@ -228,6 +228,7 @@ export function CollectionPage({
         lastSubtopicIndex: number;
         projectNotes: string;
         projectSubmissionUrl: string;
+        quizScores: Record<string, number>;
       }>,
       successLabel?: string
     ) => {
