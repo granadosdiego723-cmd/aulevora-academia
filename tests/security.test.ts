@@ -565,7 +565,7 @@ test('Phase 1 unit check: sanitizePublicCourseMarkdown strips inline answers & t
 });
 
 
-test('Phase 2: server-owned quiz results cannot be written by browser clients', () => {
+test('Phase 2: Firebase Starter Tier stores only owner-scoped, editable practice scores (never official grades)', () => {
   const rules = fs.readFileSync(path.resolve(process.cwd(), 'firestore.rules'), 'utf8');
   const progressStart = rules.indexOf('match /courseProgress/{courseCode}');
   const attemptsStart = rules.indexOf('match /quizAttempts/{attemptId}', progressStart);
@@ -574,14 +574,12 @@ test('Phase 2: server-owned quiz results cannot be written by browser clients', 
 
   const progressRules = rules.slice(progressStart, attemptsStart);
   const attemptRules = rules.slice(attemptsStart, nextSection);
-  assert.match(progressRules, /!\('quizScores' in incoming\(\)\)/);
-  assert.match(progressRules, /!\('progressPercent' in incoming\(\)\)/);
-  assert.match(progressRules, /!\('quizAttemptCount' in incoming\(\)\)/);
-  assert.match(progressRules, /!\('serverScoreVersion' in incoming\(\)\)/);
-  assert.doesNotMatch(progressRules, /'quizScores',\s*'lastArea'/);
-  assert.doesNotMatch(progressRules, /'progressPercent',\s*'updatedAt'/);
+  assert.doesNotMatch(progressRules, /!\('quizScores' in incoming\(\)\)/);
+  assert.match(progressRules, /'quizScores',\s*'lastArea'/);
+  assert.match(progressRules, /isValidStudentCourseProgress\(incoming\(\)\)/);
   assert.match(attemptRules, /allow create: if false;/);
   assert.match(attemptRules, /allow update, delete: if false;/);
+  assert.match(rules, /quizScores: map \(optional, student-editable practice scores/);
 
   const progressService = fs.readFileSync(
     path.resolve(process.cwd(), 'src/services/studentProgressService.ts'),
@@ -595,6 +593,7 @@ test('Phase 2: server-owned quiz results cannot be written by browser clients', 
   assert.ok(updateWriteStart > createWriteEnd && updateWriteEnd > updateWriteStart);
   const clientCreatePayload = progressService.slice(createWriteStart, createWriteEnd);
   const clientUpdatePayload = progressService.slice(updateWriteStart, updateWriteEnd);
-  assert.doesNotMatch(clientCreatePayload, /quizScores|progressPercent|quizAttemptCount|serverScoreVersion/);
-  assert.doesNotMatch(clientUpdatePayload, /quizScores|progressPercent|quizAttemptCount|serverScoreVersion/);
+  assert.match(clientCreatePayload, /quizScores/);
+  assert.match(clientUpdatePayload, /quizScores/);
+  assert.doesNotMatch(clientCreatePayload + clientUpdatePayload, /quizAttemptCount|serverScoreVersion|progressPercent/);
 });
