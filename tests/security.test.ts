@@ -1,0 +1,566 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import test from 'node:test';
+import express, { type NextFunction, type Request, type Response } from 'express';
+import {
+  COLLECTION_TO_CATALOG_ID,
+  ORDERED_COURSE_CODES,
+  extractQuizAnswerKey,
+  sanitizePublicCourseMarkdown,
+  type CollectionQuizId,
+} from '../src/server/collectionQuizEngine.ts';
+import { registerCollectionRoutes } from '../src/server/collectionRoutes.ts';
+import type { AuthenticatedRequest, ResolvedAuthContext } from '../src/server/firebaseAuthVerify.ts';
+import { MemoryRateLimitStore, createRateLimitMiddleware } from '../src/server/rateLimiter.ts';
+
+// Synthetic test personas (zero real student accounts or production data)
+const TEST_USERS: Record<string, ResolvedAuthContext> = {
+  student_a: {
+    uid: 'uid_test_student_a',
+    email: 'student.a@test.invalid',
+    emailVerified: true,
+    displayName: 'Estudiante A (Test)',
+    role: 'STUDENT',
+    roleSource: 'default_student',
+    firestoreProfileRole: 'STUDENT',
+    customClaimsDetected: false,
+    tokenIssuedAt: new Date().toISOString(),
+    status: 'active',
+    defaultPortal: 'campus',
+    allowedPortals: ['campus'],
+    bearerToken: 'token_student_a',
+  },
+  student_b: {
+    uid: 'uid_test_student_b',
+    email: 'student.b@test.invalid',
+    emailVerified: true,
+    displayName: 'Estudiante B (Test)',
+    role: 'STUDENT',
+    roleSource: 'default_student',
+    firestoreProfileRole: 'STUDENT',
+    customClaimsDetected: false,
+    tokenIssuedAt: new Date().toISOString(),
+    status: 'active',
+    defaultPortal: 'campus',
+    allowedPortals: ['campus'],
+    bearerToken: 'token_student_b',
+  },
+  instructor_ai_only: {
+    uid: 'uid_test_instructor_1',
+    email: 'instructor.ai@test.invalid',
+    emailVerified: true,
+    displayName: 'Docente AI (Test)',
+    role: 'INSTRUCTOR',
+    roleSource: 'firestore_profile',
+    firestoreProfileRole: 'INSTRUCTOR',
+    customClaimsDetected: false,
+    tokenIssuedAt: new Date().toISOString(),
+    status: 'active',
+    defaultPortal: 'faculty',
+    allowedPortals: ['faculty'],
+    bearerToken: 'token_instructor_ai',
+  },
+  super_admin: {
+    uid: 'uid_test_super_admin',
+    email: 'owner.test@test.invalid',
+    emailVerified: true,
+    displayName: 'Super Admin (Test)',
+    role: 'SUPER_ADMIN',
+    roleSource: 'server_owner_policy',
+    firestoreProfileRole: 'SUPER_ADMIN',
+    customClaimsDetected: false,
+    tokenIssuedAt: new Date().toISOString(),
+    status: 'active',
+    defaultPortal: 'control',
+    allowedPortals: ['control', 'admin'],
+    bearerToken: 'token_super_admin',
+  },
+};
+
+function createTestCollectionServer() {
+  const app = express();
+  app.use(express.json());
+
+  const persistedAttempts: Array<{
+    uid: string;
+    courseCode: string;
+    quizId: string;
+    scorePercent: number;
+  }> = [];
+
+  const mockRequireAuth = (req: Request, res: Response, next: NextFunction) => {
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    const user = Object.values(TEST_USERS).find((u) => u.bearerToken === token);
+    if (!user) {
+      res.status(401).json({ error: 'Token de sesión inválido o ausente.' });
+      return;
+    }
+    (req as AuthenticatedRequest).rbac = user;
+    next();
+  };
+
+  const mockRequireFacultyOrAdmin = (req: Request, res: Response, next: NextFunction) => {
+    const rbac = (req as AuthenticatedRequest).rbac;
+    if (!rbac) {
+      res.status(401).json({ error: 'Autenticación requerida.' });
+      return;
+    }
+    if (rbac.role !== 'INSTRUCTOR' && rbac.role !== 'SUPER_ADMIN') {
+      res.status(403).json({ error: 'Acceso denegado: requiere rol docente o administrativo.' });
+      return;
+    }
+    next();
+  };
+
+  registerCollectionRoutes(app, {
+    requireAuth: mockRequireAuth,
+    requireFacultyOrAdmin: mockRequireFacultyOrAdmin,
+    // Instructor is assigned ONLY to NX-AI-101 ('ai-intro-ia-cero')
+    checkInstructorCourseAssignment: async (instructorUid, catalogCourseId) => {
+      return (
+        instructorUid === TEST_USERS.instructor_ai_only.uid &&
+        catalogCourseId === COLLECTION_TO_CATALOG_ID['NX-AI-101']
+      );
+    },
+    persistQuizAttempt: async (params) => {
+      persistedAttempts.push({
+        uid: params.uid,
+        courseCode: params.courseCode,
+        quizId: params.quizId,
+        scorePercent: params.scorePercent,
+      });
+      return { persisted: true, attemptNumber: persistedAttempts.length };
+    },
+  });
+
+  app.all('/api/*', (_req, res) => {
+    res.status(404).json({ error: 'Endpoint de API no encontrado.', code: 'NOT_FOUND' });
+  });
+
+  return { app, persistedAttempts };
+}
+
+test('Phase 1 & 3: All 5 courses have 100% extractable server quiz keys (30 module quizzes + 5 final exams = 250 questions)', () => {
+  const moduleQuizIds: CollectionQuizId[] = [
+    '01_MODULO_1',
+    '02_MODULO_2',
+    '03_MODULO_3',
+    '04_MODULO_4',
+    '05_MODULO_5',
+    '06_MODULO_6',
+  ];
+
+  for (const code of ORDERED_COURSE_CODES) {
+    for (const qid of moduleQuizIds) {
+      const keys = extractQuizAnswerKey(code, qid);
+      assert.equal(keys.length, 5, `${code} ${qid} must have 5 answers`);
+    }
+    const finalKeys = extractQuizAnswerKey(code, 'EXAMEN_FINAL');
+    assert.equal(finalKeys.length, 20, `${code} EXAMEN_FINAL must have 20 answers`);
+  }
+});
+
+test('Phase 1: Public endpoints NEVER expose teacher answer keys, inline answers, or internal docs', async () => {
+  const { app } = createTestCollectionServer();
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    for (const code of ORDERED_COURSE_CODES) {
+      // 1. Public evaluation doc must NEVER leak teacher answer key or inline answers
+      const evalRes = await fetch(`${baseUrl}/api/collection/${code}/doc/07_EVALUACIONES_Y_PROYECTO`);
+      assert.equal(evalRes.status, 200);
+      const evalJson = (await evalRes.json()) as { markdown: string; audience: string };
+      assert.equal(evalJson.audience, 'student_public');
+      assert.equal(
+        /^#{2,3}\s+.*clave/im.test(evalJson.markdown),
+        false,
+        `${code} public eval doc must not contain Section 5 / Clave heading`
+      );
+      assert.equal(
+        /\|\s*\*{0,2}1\*{0,2}\s*\|\s*(?:M1|Módulo 1|\*{0,2}[A-D]\*{0,2})\s*\|/i.test(
+          evalJson.markdown
+        ),
+        false,
+        `${code} public eval doc must not contain answer-key table rows`
+      );
+      assert.equal(
+        /respuesta correcta\s*:/i.test(evalJson.markdown),
+        false,
+        `${code} public eval doc must not contain inline Respuesta correcta`
+      );
+
+      // 2. Public module docs must strip inline answers inside Parte E
+      for (let m = 1; m <= 6; m++) {
+        const modRes = await fetch(`${baseUrl}/api/collection/${code}/doc/0${m}_MODULO_${m}`);
+        assert.equal(modRes.status, 200);
+        const modJson = (await modRes.json()) as { markdown: string };
+        const partEStart = modJson.markdown.search(/^##\s+E\./im);
+        const partE = partEStart >= 0 ? modJson.markdown.slice(partEStart) : '';
+        assert.equal(
+          /respuesta correcta\s*:/i.test(partE),
+          false,
+          `${code} M${m} Parte E must not leak Respuesta correcta`
+        );
+      }
+
+      // 3. Public manual strips internal administrative sections
+      const manRes = await fetch(`${baseUrl}/api/collection/${code}/doc/00_MANUAL_GENERAL`);
+      assert.equal(manRes.status, 200);
+      const manJson = (await manRes.json()) as { markdown: string };
+      assert.equal(/^##\s+4\.\s*justificaci/im.test(manJson.markdown), false);
+      assert.equal(/^##\s+14\.\s*resumen acad/im.test(manJson.markdown), false);
+    }
+
+    // 4. Old public matrix/schema URLs must return 404 (moved behind faculty/admin auth)
+    const oldMatrix = await fetch(`${baseUrl}/api/collection/matrix`);
+    assert.equal(oldMatrix.status, 404);
+    const oldSchema = await fetch(`${baseUrl}/api/collection/NX-AI-101/schema`);
+    assert.equal(oldSchema.status, 404);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('Phase 1 & 8: RBAC Matrix on protected faculty doc endpoint (Unauth, Student A/B, Assigned vs Unassigned Instructor, Super Admin)', async () => {
+  const { app } = createTestCollectionServer();
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    const aiEvalUrl = `${baseUrl}/api/faculty/collection/NX-AI-101/doc/07_EVALUACIONES_Y_PROYECTO`;
+    const biEvalUrl = `${baseUrl}/api/faculty/collection/NX-BI-103/doc/07_EVALUACIONES_Y_PROYECTO`;
+
+    // 1. Unauthenticated -> 401
+    assert.equal((await fetch(aiEvalUrl)).status, 401);
+
+    // 2. Student A -> 403
+    assert.equal(
+      (
+        await fetch(aiEvalUrl, {
+          headers: { Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}` },
+        })
+      ).status,
+      403
+    );
+
+    // 3. Student B -> 403
+    assert.equal(
+      (
+        await fetch(aiEvalUrl, {
+          headers: { Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}` },
+        })
+      ).status,
+      403
+    );
+
+    // 4. Instructor assigned to NX-AI-101 -> 200 on NX-AI-101 (with teacher key), 403 on NX-BI-103
+    const instAiRes = await fetch(aiEvalUrl, {
+      headers: { Authorization: `Bearer ${TEST_USERS.instructor_ai_only.bearerToken}` },
+    });
+    assert.equal(instAiRes.status, 200);
+    const instAiJson = (await instAiRes.json()) as { markdown: string; audience: string };
+    assert.equal(instAiJson.audience, 'faculty_admin_internal');
+    assert.equal(/clave de respuestas/i.test(instAiJson.markdown), true);
+
+    const instBiRes = await fetch(biEvalUrl, {
+      headers: { Authorization: `Bearer ${TEST_USERS.instructor_ai_only.bearerToken}` },
+    });
+    assert.equal(instBiRes.status, 403);
+
+    // 5. SUPER_ADMIN -> 200 on all courses + matrix + schema
+    const adminBiRes = await fetch(biEvalUrl, {
+      headers: { Authorization: `Bearer ${TEST_USERS.super_admin.bearerToken}` },
+    });
+    assert.equal(adminBiRes.status, 200);
+
+    const adminMatrixRes = await fetch(`${baseUrl}/api/faculty/collection/matrix`, {
+      headers: { Authorization: `Bearer ${TEST_USERS.super_admin.bearerToken}` },
+    });
+    assert.equal(adminMatrixRes.status, 200);
+
+    const adminSchemaRes = await fetch(`${baseUrl}/api/faculty/collection/NX-BI-103/schema`, {
+      headers: { Authorization: `Bearer ${TEST_USERS.super_admin.bearerToken}` },
+    });
+    assert.equal(adminSchemaRes.status, 200);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('Phase 3 & 8: POST /api/collection/:code/submit-quiz enforces auth, validates answers, ignores forged scores, and never leaks correct letters', async () => {
+  const { app, persistedAttempts } = createTestCollectionServer();
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    const submitUrl = `${baseUrl}/api/collection/NX-AI-101/submit-quiz`;
+
+    // 1. Unauthenticated rejected -> 401
+    const unauth = await fetch(submitUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ quizId: '01_MODULO_1', answers: ['A', 'A', 'A', 'A', 'A'] }),
+    });
+    assert.equal(unauth.status, 401);
+
+    // 2. Invalid quizId / invalid length / invalid option rejected -> 400
+    const badQuiz = await fetch(submitUrl, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ quizId: 'FAKE_QUIZ', answers: ['A', 'B', 'C', 'D', 'A'] }),
+    });
+    assert.equal(badQuiz.status, 400);
+
+    const badLen = await fetch(submitUrl, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ quizId: '01_MODULO_1', answers: ['A', 'B'] }),
+    });
+    assert.equal(badLen.status, 400);
+
+    const badLetter = await fetch(submitUrl, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ quizId: '01_MODULO_1', answers: ['A', 'Z', 'B', 'C', 'D'] }),
+    });
+    assert.equal(badLetter.status, 400);
+
+    // 3. Student A sends wrong answers AND attempts to forge scorePercent: 100 & userId: student_b
+    const realKey = extractQuizAnswerKey('NX-AI-101', '01_MODULO_1');
+    const allWrong = realKey.map((k) => (k === 'A' ? 'D' : 'A'));
+    const forgedAttempt = await fetch(submitUrl, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        quizId: '01_MODULO_1',
+        answers: allWrong,
+        scorePercent: 100,
+        passed: true,
+        userId: TEST_USERS.student_b.uid,
+      }),
+    });
+    assert.equal(forgedAttempt.status, 200);
+    const forgedBody = (await forgedAttempt.json()) as Record<string, unknown>;
+    assert.equal(forgedBody.scorePercent, 0);
+    assert.equal(forgedBody.correctCount, 0);
+    assert.equal(forgedBody.passed, false);
+    assert.equal(forgedBody.officialGradeAffected, false);
+    assert.equal(forgedBody.evaluationType, 'formative_self_assessment');
+    // Must never return correct answer letters
+    assert.equal(JSON.stringify(forgedBody).includes('correctAnswer'), false);
+    // Persisted strictly under Student A's verified UID, ignoring body.userId
+    assert.equal(persistedAttempts[0].uid, TEST_USERS.student_a.uid);
+    assert.equal(persistedAttempts[0].scorePercent, 0);
+
+    // 4. Student B submits all correct answers for EXAMEN_FINAL (20 Qs)
+    const finalKey = extractQuizAnswerKey('NX-AI-101', 'EXAMEN_FINAL');
+    const finalAttempt = await fetch(submitUrl, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ quizId: 'EXAMEN_FINAL', answers: finalKey }),
+    });
+    assert.equal(finalAttempt.status, 200);
+    const finalBody = (await finalAttempt.json()) as Record<string, unknown>;
+    assert.equal(finalBody.scorePercent, 100);
+    assert.equal(finalBody.correctCount, 20);
+    assert.equal(finalBody.passed, true);
+    assert.equal(persistedAttempts[1].uid, TEST_USERS.student_b.uid);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('Phase 2, 4 & 5: Firestore Rules, Storage Rules, and Firebase Client Privacy Guards', () => {
+  const rulesPath = path.resolve(process.cwd(), 'firestore.rules');
+  const rules = fs.readFileSync(rulesPath, 'utf8');
+
+  // Verify strict owner isolation & immutability in courseProgress
+  assert.match(rules, /match \/courseProgress\/\{courseCode\}/);
+  assert.match(rules, /incoming\(\)\.userId == existing\(\)\.userId/);
+  assert.match(rules, /incoming\(\)\.courseCode == existing\(\)\.courseCode/);
+  assert.match(rules, /incoming\(\)\.createdAt == existing\(\)\.createdAt/);
+  assert.match(rules, /function isValidQuizScoresMap\(scores\)/);
+  assert.match(rules, /function isValidCompletedUnitsList\(units\)/);
+  assert.match(rules, /match \/quizAttempts\/\{attemptId\}/);
+  assert.match(rules, /allow update, delete: if false;/);
+
+  // Verify users/{userId} update blocks email spoofing and role self-escalation
+  assert.match(rules, /incoming\(\)\.email\.lower\(\) == request\.auth\.token\.email\.lower\(\)/);
+
+  // Verify legalDocuments public reads filter drafts
+  assert.match(
+    rules,
+    /allow get: if isValidLegalSlug\(docSlug\) && \(isSuperAdmin\(\) \|\| existing\(\)\.status == 'published'\);/
+  );
+  assert.match(
+    rules,
+    /allow list: if isSuperAdmin\(\) \|\| existing\(\)\.status == 'published';/
+  );
+
+  // Verify storage.rules enforces global default-deny
+  const storageRules = fs.readFileSync(path.resolve(process.cwd(), 'storage.rules'), 'utf8');
+  assert.match(storageRules, /allow read, write: if false;/);
+
+  // Verify firebase.ts handleFirestoreError does NOT log email or providerInfo
+  const firebaseClient = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/services/firebase.ts'),
+    'utf8'
+  );
+  assert.equal(firebaseClient.includes('providerData'), false);
+  assert.equal(firebaseClient.includes('providerInfo'), false);
+  assert.match(firebaseClient, /correlationId/);
+});
+
+test('Phase 6 & 7: Production Server Security Headers, Structured JSON Errors, HTTP 404, and Separated Rate Limiting', async () => {
+  const srv = spawn('npx.cmd', ['tsx', 'server.ts'], {
+    env: { ...process.env, NODE_ENV: 'production', PORT: '3458' },
+    stdio: 'ignore',
+    shell: true,
+  });
+
+  const base = 'http://127.0.0.1:3458';
+  try {
+    let healthy = false;
+    for (let i = 0; i < 25; i++) {
+      try {
+        const r = await fetch(`${base}/api/health`);
+        if (r.ok) {
+          healthy = true;
+          break;
+        }
+      } catch {
+        // retry while server boots
+      }
+      await new Promise((r) => setTimeout(r, 350));
+    }
+    assert.equal(healthy, true, 'Production server should boot cleanly');
+
+    // 1. Security headers + HSTS over reverse proxy
+    const homeRes = await fetch(`${base}/`, { headers: { 'X-Forwarded-Proto': 'https' } });
+    assert.equal(homeRes.status, 200);
+    assert.equal(homeRes.headers.get('x-powered-by'), null);
+    assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(homeRes.headers.get('x-frame-options'), 'DENY');
+    assert.equal(homeRes.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+    assert.equal(homeRes.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups');
+    assert.equal(
+      homeRes.headers.get('strict-transport-security'),
+      'max-age=31536000; includeSubDomains'
+    );
+    assert.ok(homeRes.headers.get('content-security-policy')?.includes("frame-ancestors 'none'"));
+    assert.ok(homeRes.headers.get('permissions-policy')?.includes('camera=()'));
+
+    // 2. Real HTTP 404 on unknown web path and JSON 404 on unknown API path
+    const web404 = await fetch(`${base}/ruta-que-no-existe-404`);
+    assert.equal(web404.status, 404);
+    const api404 = await fetch(`${base}/api/endpoint-inexistente`);
+    assert.equal(api404.status, 404);
+    const api404Json = (await api404.json()) as { code?: string };
+    assert.equal(api404Json.code, 'NOT_FOUND');
+
+    // 3. Structured JSON 400 on malformed JSON (NO HTML, NO stack trace)
+    const badJson = await fetch(`${base}/api/assistant`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{invalid json',
+    });
+    assert.equal(badJson.status, 400);
+    assert.ok(badJson.headers.get('content-type')?.includes('application/json'));
+    const badJsonBody = (await badJson.json()) as { code?: string; requestId?: string };
+    assert.equal(badJsonBody.code, 'INVALID_JSON');
+    assert.ok(badJsonBody.requestId);
+
+    // 4. Legitimate GET status checks are NOT throttled (30 consecutive GETs -> all 200)
+    for (let i = 0; i < 30; i++) {
+      const r = await fetch(`${base}/api/assistant/status`);
+      assert.equal(r.status, 200, `GET status #${i + 1} should never be rate-limited`);
+    }
+
+    // 5. POST /api/assistant AI generation IS rate-limited (limit 20/min; bad JSON above already used 1 slot)
+    let hit429 = false;
+    let retryAfter = '';
+    for (let i = 0; i < 22; i++) {
+      const r = await fetch(`${base}/api/assistant`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Hola' }),
+      });
+      if (r.status === 429) {
+        hit429 = true;
+        retryAfter = r.headers.get('retry-after') || '';
+        const body = (await r.json()) as { code?: string };
+        assert.equal(body.code, 'RATE_LIMITED');
+        break;
+      }
+    }
+    assert.equal(hit429, true, 'POST /api/assistant must return 429 when AI quota exceeded');
+    assert.ok(Number(retryAfter) >= 1, '429 response must include Retry-After header');
+  } finally {
+    srv.kill();
+  }
+});
+
+test('Phase 7: Rate limiter unit check for separated buckets', async () => {
+  const store = new MemoryRateLimitStore();
+  const mw = createRateLimitMiddleware({
+    store,
+    bucket: 'test_bucket',
+    maxRequests: 2,
+    windowMs: 60_000,
+    methods: ['POST'],
+  });
+  assert.equal(typeof mw, 'function');
+  const d1 = await store.increment('k1', 2, 60_000);
+  const d2 = await store.increment('k1', 2, 60_000);
+  const d3 = await store.increment('k1', 2, 60_000);
+  assert.equal(d1.allowed, true);
+  assert.equal(d2.allowed, true);
+  assert.equal(d3.allowed, false);
+});
+
+test('Phase 1 unit check: sanitizePublicCourseMarkdown strips inline answers & teacher key', () => {
+  const sample = [
+    '## 4. Examen final integrador (20 preguntas)',
+    '### Pregunta 1',
+    'Enunciado...',
+    '- A) Uno',
+    '- B) Dos',
+    '- **Respuesta correcta:** **B**',
+    '- **Explicación de por qué es correcta:** Porque sí.',
+    '## 5. Clave de respuestas separada para el equipo docente',
+    '| 1 | B |',
+  ].join('\n');
+  const cleaned = sanitizePublicCourseMarkdown('07_EVALUACIONES_Y_PROYECTO', sample);
+  assert.equal(cleaned.includes('Clave de respuestas'), false);
+  assert.equal(cleaned.includes('Respuesta correcta'), false);
+  assert.equal(cleaned.includes('Enunciado...'), true);
+});

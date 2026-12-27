@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { MarkdownArticle } from './MarkdownArticle';
 import { NexusLoader } from './MotionPrimitives';
+import { auth } from '../services/firebase';
 
 interface AdminCourseMeta {
   code: string;
@@ -123,17 +124,30 @@ export function AdminAcademicDocsTab() {
 
     const endpoint =
       activeDoc === 'MATRIX'
-        ? '/api/collection/matrix'
+        ? '/api/faculty/collection/matrix'
         : activeDoc === 'SCHEMA_JSON'
-        ? `/api/collection/${selectedCode}/schema`
-        : `/api/collection/${selectedCode}/doc/${activeDoc}`;
+        ? `/api/faculty/collection/${selectedCode}/schema`
+        : `/api/faculty/collection/${selectedCode}/doc/${activeDoc}`;
 
-    fetch(endpoint)
-      .then(async (res) => {
-        if (!res.ok) throw new Error('No se pudo cargar el documento académico seleccionado.');
-        return (await res.json()) as { markdown?: string; schema?: Record<string, unknown> };
-      })
-      .then((data) => {
+    (async () => {
+      try {
+        const token = await auth.currentUser?.getIdToken();
+        if (!token) {
+          throw new Error('Se requiere sesión autorizada para consultar documentación académica interna.');
+        }
+        const res = await fetch(endpoint, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) {
+          const payload = (await res.json().catch(() => ({}))) as { error?: string };
+          throw new Error(
+            payload.error || 'No se pudo cargar el documento académico interno seleccionado.'
+          );
+        }
+        const data = (await res.json()) as {
+          markdown?: string;
+          schema?: Record<string, unknown>;
+        };
         if (!cancelled) {
           if (activeDoc === 'SCHEMA_JSON') {
             setSchemaText(JSON.stringify(data.schema ?? {}, null, 2));
@@ -142,13 +156,13 @@ export function AdminAcademicDocsTab() {
           }
           setLoadingDoc(false);
         }
-      })
-      .catch((err: unknown) => {
+      } catch (err: unknown) {
         if (!cancelled) {
-          setDocError(err instanceof Error ? err.message : 'Error cargando documento.');
+          setDocError(err instanceof Error ? err.message : 'Error cargando documento interno.');
           setLoadingDoc(false);
         }
-      });
+      }
+    })();
 
     return () => {
       cancelled = true;

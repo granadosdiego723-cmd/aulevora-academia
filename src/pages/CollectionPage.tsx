@@ -7,13 +7,17 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock,
+  Cloud,
+  CloudOff,
   Compass,
   FileText,
   GraduationCap,
   Layers,
   LayoutGrid,
   List,
+  Loader2,
   Play,
+  Save,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -24,6 +28,21 @@ import {
 import { RevealBlock } from '../components/MotionPrimitives';
 import { SpotlightTiltCard } from '../components/CinematicPrimitives';
 import { useAuth } from '../context/AuthContext';
+import {
+  isValidCollectionCourseCode,
+  type CollectionCourseCode,
+} from '../data/collectionBridge';
+import {
+  calculateStudentProgressPercent,
+  createEmptyCourseProgress,
+  getStudentCourseProgress,
+  makeCanonicalUnitKey,
+  saveStudentCourseProgress,
+  type CollectionQuizId,
+  type ServerQuizSubmissionResponse,
+  type StudentCourseProgressRecord,
+} from '../services/studentProgressService';
+import { ServerGradedQuizWidget } from '../components/ServerGradedQuizWidget';
 import {
   extractStudentEvaluationSections,
   extractStudentManualSections,
@@ -148,6 +167,17 @@ export function CollectionPage({
   const [readingMode, setReadingMode] = useState<'subtopics' | 'full'>('subtopics');
   const [activeSubtopicIdx, setActiveSubtopicIdx] = useState(0);
 
+  // Real Firestore student progress state (owner-scoped under users/{uid}/courseProgress/{code})
+  const [progress, setProgress] = useState<StudentCourseProgressRecord | null>(null);
+  const [progressLoading, setProgressLoading] = useState(false);
+  const [progressSaving, setProgressSaving] = useState(false);
+  const [progressNotice, setProgressNotice] = useState<{
+    type: 'ok' | 'warn';
+    text: string;
+  } | null>(null);
+  const [projectUrlDraft, setProjectUrlDraft] = useState('');
+  const [projectNotesDraft, setProjectNotesDraft] = useState('');
+
   useEffect(() => {
     const normalized = initialCourseCode ? initialCourseCode.toUpperCase() : null;
     setSelectedCode(normalized);
@@ -157,6 +187,174 @@ export function CollectionPage({
       setActiveSubtopicIdx(0);
     }
   }, [initialCourseCode]);
+
+  // Load persisted progress from Firestore whenever signed-in student opens one of the 5 courses
+  useEffect(() => {
+    if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) {
+      setProgress(null);
+      setProjectUrlDraft('');
+      setProjectNotesDraft('');
+      setProgressNotice(null);
+      return;
+    }
+    let cancelled = false;
+    setProgressLoading(true);
+    setProgressNotice(null);
+    getStudentCourseProgress(user.uid, selectedCode)
+      .then((loaded) => {
+        if (cancelled) return;
+        const record = loaded ?? createEmptyCourseProgress(user.uid, selectedCode);
+        setProgress(record);
+        setProjectUrlDraft(record.projectSubmissionUrl);
+        setProjectNotesDraft(record.projectNotes);
+        if (isModuleArea(record.lastArea as StudentViewArea)) {
+          setLastModuleVisited(record.lastArea as StudentViewArea);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setProgressLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user, selectedCode]);
+
+  const persistProgressUpdate = useCallback(
+    async (
+      nextValues: Partial<{
+        completedUnits: string[];
+        completedModules: string[];
+        lastArea: string;
+        lastSubtopicIndex: number;
+        projectNotes: string;
+        projectSubmissionUrl: string;
+      }>,
+      successLabel?: string
+    ) => {
+      if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) return;
+      const base = progress ?? createEmptyCourseProgress(user.uid, selectedCode);
+      const merged = {
+        completedUnits: nextValues.completedUnits ?? base.completedUnits,
+        completedModules: nextValues.completedModules ?? base.completedModules,
+        lastArea: nextValues.lastArea ?? activeArea,
+        lastSubtopicIndex: nextValues.lastSubtopicIndex ?? activeSubtopicIdx,
+        projectNotes: nextValues.projectNotes ?? base.projectNotes,
+        projectSubmissionUrl: nextValues.projectSubmissionUrl ?? base.projectSubmissionUrl,
+      };
+      const optimisticPercent = calculateStudentProgressPercent(
+        merged.completedModules,
+        base.quizScores,
+        merged.projectNotes,
+        merged.projectSubmissionUrl
+      );
+      setProgress({
+        ...base,
+        ...merged,
+        progressPercent: optimisticPercent,
+        updatedAt: new Date(),
+      });
+      setProgressSaving(true);
+      const result = await saveStudentCourseProgress(
+        user,
+        selectedCode as CollectionCourseCode,
+        merged,
+        base.quizScores
+      );
+      setProgressSaving(false);
+      if (result.syncedToCloud) {
+        setProgress(result.record);
+        if (successLabel) {
+          setProgressNotice({ type: 'ok', text: successLabel });
+        }
+      } else {
+        setProgressNotice({
+          type: 'warn',
+          text:
+            result.errorMessage ||
+            'Avance actualizado en esta sesión; sincronización en la nube pendiente.',
+        });
+      }
+    },
+    [user, selectedCode, progress, activeArea, activeSubtopicIdx]
+  );
+
+  const handleToggleSubtopicComplete = useCallback(
+    (area: StudentViewArea, subtopicIndex: number) => {
+      if (!progress) return;
+      const unitKey = makeCanonicalUnitKey(area, subtopicIndex);
+      if (!unitKey) return;
+      const exists = progress.completedUnits.includes(unitKey);
+      const nextUnits = exists
+        ? progress.completedUnits.filter((u) => u !== unitKey)
+        : [...progress.completedUnits, unitKey];
+      void persistProgressUpdate(
+        { completedUnits: nextUnits, lastArea: area, lastSubtopicIndex: subtopicIndex },
+        exists ? 'Subtema desmarcado.' : 'Subtema guardado como completado en tu cuenta.'
+      );
+    },
+    [progress, persistProgressUpdate]
+  );
+
+  const handleToggleModuleComplete = useCallback(
+    (moduleArea: StudentViewArea) => {
+      if (!progress || !isModuleArea(moduleArea)) return;
+      const exists = progress.completedModules.includes(moduleArea);
+      const nextMods = exists
+        ? progress.completedModules.filter((m) => m !== moduleArea)
+        : [...progress.completedModules, moduleArea];
+      void persistProgressUpdate(
+        { completedModules: nextMods, lastArea: moduleArea, lastSubtopicIndex: activeSubtopicIdx },
+        exists
+          ? 'Módulo marcado como pendiente.'
+          : 'Módulo guardado como completado en tu progreso.'
+      );
+    },
+    [progress, persistProgressUpdate, activeSubtopicIdx]
+  );
+
+  const handleServerQuizGraded = useCallback(
+    (graded: ServerQuizSubmissionResponse) => {
+      setProgress((prev) => {
+        if (!prev) return prev;
+        const nextScores = { ...prev.quizScores, [graded.quizId]: graded.scorePercent };
+        return {
+          ...prev,
+          quizScores: nextScores,
+          progressPercent: calculateStudentProgressPercent(
+            prev.completedModules,
+            nextScores,
+            prev.projectNotes,
+            prev.projectSubmissionUrl
+          ),
+          updatedAt: new Date(),
+        };
+      });
+      setProgressNotice({
+        type: graded.persistedToFirestore ? 'ok' : 'warn',
+        text: graded.persistedToFirestore
+          ? `Evaluación calificada por el servidor (${graded.scorePercent}%) y guardada en tu cuenta.`
+          : graded.storageNotice || `Evaluación calificada por el servidor (${graded.scorePercent}%).`,
+      });
+    },
+    []
+  );
+
+  const handleSaveProjectSubmission = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!progress) return;
+      void persistProgressUpdate(
+        {
+          projectSubmissionUrl: projectUrlDraft,
+          projectNotes: projectNotesDraft,
+          lastArea: 'PROJECT_EVAL',
+          lastSubtopicIndex: 0,
+        },
+        'Bitácora y entrega del Proyecto Integrador guardadas en tu cuenta.'
+      );
+    },
+    [progress, persistProgressUpdate, projectUrlDraft, projectNotesDraft]
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -621,6 +819,78 @@ export function CollectionPage({
               </div>
             </div>
 
+            {/* Real Student Progress Bar (Firestore-Synced when Signed In) */}
+            <div className="rounded-xl bg-[#0A0E1C]/95 border border-[rgba(244,245,250,0.1)] p-4 space-y-3">
+              {user ? (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2">
+                      {progressSaving ? (
+                        <Loader2 className="w-3.5 h-3.5 text-[#22F3FF] animate-spin" />
+                      ) : progressNotice?.type === 'warn' ? (
+                        <CloudOff className="w-3.5 h-3.5 text-amber-300" />
+                      ) : (
+                        <Cloud className="w-3.5 h-3.5 text-[#22F3FF]" />
+                      )}
+                      <span className="font-mono-tabular text-[#22F3FF] uppercase">
+                        Tu avance guardado en este curso
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3 font-mono-tabular text-[#D2D7EA]">
+                      <span>
+                        Módulos: {progress?.completedModules.length ?? 0}/6
+                      </span>
+                      <span>·</span>
+                      <span>
+                        Autoevaluaciones: {progress ? Object.keys(progress.quizScores).length : 0}
+                      </span>
+                      <span>·</span>
+                      <span className="font-semibold text-[#22F3FF]">
+                        {progressLoading ? '...' : `${progress?.progressPercent ?? 0}%`}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-[#090B14] overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${progress?.progressPercent ?? 0}%`,
+                        background: `linear-gradient(90deg, ${selectedCourse.accentHex} 0%, #A855F7 65%, #FF3B7F 100%)`,
+                      }}
+                    />
+                  </div>
+                  {progressNotice && (
+                    <p
+                      role="status"
+                      className={`text-xs ${
+                        progressNotice.type === 'ok' ? 'text-emerald-300' : 'text-amber-300'
+                      }`}
+                    >
+                      {progressNotice.text}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-0.5">
+                    <p className="font-mono-tabular text-[11px] text-[#22F3FF] uppercase">
+                      Lectura abierta · Guardado de avance disponible
+                    </p>
+                    <p className="text-xs text-[#B8C0DA]">
+                      Inicia sesión con tu cuenta para guardar módulos completados, resultados de autoevaluaciones y tu proyecto integrador en NEXUS CAMPUS.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('acceso')}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg nexus-btn-primary text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Iniciar sesión para guardar avance
+                  </button>
+                </div>
+              )}
+            </div>
+
             {indexData && (
               <div className="flex flex-wrap items-center gap-2 pt-2">
                 <span className="text-xs font-mono-tabular text-[#9BA3BE] mr-1">
@@ -688,6 +958,7 @@ export function CollectionPage({
                   {selectedCourse.modules.map((mod) => {
                     const areaKey = mod.docKey as StudentViewArea;
                     const isActive = activeArea === areaKey;
+                    const isModCompleted = Boolean(progress?.completedModules.includes(areaKey));
                     return (
                       <button
                         key={mod.moduleId}
@@ -699,13 +970,18 @@ export function CollectionPage({
                             : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
                         }`}
                       >
-                        <BookOpen
-                          className="w-4 h-4 shrink-0 mt-0.5"
-                          style={{ color: isActive ? selectedCourse.accentHex : '#7653D6' }}
-                        />
+                        {isModCompleted ? (
+                          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+                        ) : (
+                          <BookOpen
+                            className="w-4 h-4 shrink-0 mt-0.5"
+                            style={{ color: isActive ? selectedCourse.accentHex : '#7653D6' }}
+                          />
+                        )}
                         <span className="leading-snug">
                           <span className="font-mono-tabular text-[10px] text-[#9BA3BE] block">
                             Módulo {mod.number} · {mod.duration}
+                            {isModCompleted ? ' · Completado' : ''}
                           </span>
                           {mod.title.replace(/^Módulo\s+\d+\s*[:—-]\s*/i, '')}
                         </span>
@@ -971,6 +1247,76 @@ export function CollectionPage({
                         accentHex={selectedCourse.accentHex}
                         chunkSubcards
                       />
+
+                      {/* Student Server-Graded Final Exam or Project Submission Card */}
+                      {/examen\s+final/i.test(activeEvalSection.label) &&
+                      isValidCollectionCourseCode(selectedCourse.code) ? (
+                        <ServerGradedQuizWidget
+                          courseCode={selectedCourse.code}
+                          quizId="EXAMEN_FINAL"
+                          title="Examen Final Integrador (20 reactivos)"
+                          questionCount={20}
+                          isSignedIn={Boolean(user)}
+                          savedScore={progress?.quizScores.EXAMEN_FINAL}
+                          onGoToSignIn={() => onNavigate('acceso')}
+                          onGraded={handleServerQuizGraded}
+                        />
+                      ) : user ? (
+                        <div className="rounded-xl border border-[#22F3FF]/25 bg-[#0A0F20]/90 p-5 space-y-4">
+                            <form onSubmit={handleSaveProjectSubmission} className="space-y-4">
+                              <div className="space-y-1">
+                                <p className="font-mono-tabular text-xs text-[#22F3FF] uppercase">
+                                  Mi bitácora y entrega del Proyecto Integrador
+                                </p>
+                                <p className="text-xs text-[#9BA3BE]">
+                                  Guarda de forma privada en tu cuenta el enlace de tu entregable (Google Drive, Canva, GitHub, YouTube, etc.) y tus notas de reflexión para no perder tu trabajo al cerrar sesión.
+                                </p>
+                              </div>
+                              <div className="space-y-1.5">
+                                <label
+                                  htmlFor="project-url-input"
+                                  className="block text-xs font-medium text-[#D2D7EA]"
+                                >
+                                  Enlace de tu proyecto (opcional, debe iniciar con https://)
+                                </label>
+                                <input
+                                  id="project-url-input"
+                                  type="url"
+                                  value={projectUrlDraft}
+                                  onChange={(e) => setProjectUrlDraft(e.target.value)}
+                                  placeholder="https://drive.google.com/..."
+                                  maxLength={500}
+                                  className="w-full rounded-lg bg-[#090B14] border border-[rgba(244,245,250,0.14)] px-3.5 py-2 text-xs sm:text-sm text-[#F4F5FA] placeholder:text-[#9BA3BE]/50 focus:outline-none focus:border-[#22F3FF]/60"
+                                />
+                              </div>
+                              <div className="space-y-1.5">
+                                <label
+                                  htmlFor="project-notes-input"
+                                  className="block text-xs font-medium text-[#D2D7EA]"
+                                >
+                                  Avance, entregables y reflexión final ({projectNotesDraft.length}/4000)
+                                </label>
+                                <textarea
+                                  id="project-notes-input"
+                                  rows={4}
+                                  value={projectNotesDraft}
+                                  onChange={(e) => setProjectNotesDraft(e.target.value)}
+                                  placeholder="Describe el problema que resolviste, las herramientas usadas y tus aprendizajes principales..."
+                                  maxLength={4000}
+                                  className="w-full rounded-lg bg-[#090B14] border border-[rgba(244,245,250,0.14)] px-3.5 py-2.5 text-xs sm:text-sm text-[#F4F5FA] placeholder:text-[#9BA3BE]/50 focus:outline-none focus:border-[#22F3FF]/60"
+                                />
+                              </div>
+                              <button
+                                type="submit"
+                                disabled={progressSaving}
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg nexus-btn-primary text-xs font-medium cursor-pointer disabled:opacity-50"
+                              >
+                                <Save className="w-3.5 h-3.5" />
+                                {progressSaving ? 'Guardando...' : 'Guardar entrega del proyecto'}
+                              </button>
+                            </form>
+                        </div>
+                      ) : null}
                     </div>
                   )}
                 </div>
@@ -1086,6 +1432,76 @@ export function CollectionPage({
                         accentHex={selectedCourse.accentHex}
                         chunkSubcards
                       />
+
+                      {/* Server-Graded Module Quiz Form (Parte E) */}
+                      {isModuleArea(activeArea) &&
+                        isValidCollectionCourseCode(selectedCourse.code) &&
+                        /parte\s*e|evaluaci/i.test(
+                          `${activeSubtopic.badge} ${activeSubtopic.fullTitle}`
+                        ) && (
+                          <ServerGradedQuizWidget
+                            courseCode={selectedCourse.code}
+                            quizId={activeArea as CollectionQuizId}
+                            title={`Evaluación ${getAreaShortLabel(activeArea)} (5 preguntas)`}
+                            questionCount={5}
+                            isSignedIn={Boolean(user)}
+                            savedScore={progress?.quizScores[activeArea]}
+                            onGoToSignIn={() => onNavigate('acceso')}
+                            onGraded={handleServerQuizGraded}
+                          />
+                        )}
+
+                      {/* Student Progress Actions for Current Module / Subtopic */}
+                      {user && isModuleArea(activeArea) && (
+                        <div className="rounded-xl border border-[rgba(244,245,250,0.1)] bg-[#0A0F20]/85 p-4">
+                          <div className="flex flex-wrap items-center justify-between gap-3">
+                            {(() => {
+                              const canonicalKey = makeCanonicalUnitKey(
+                                activeArea,
+                                safeSubtopicIdx
+                              );
+                              const isUnitDone = Boolean(
+                                canonicalKey && progress?.completedUnits.includes(canonicalKey)
+                              );
+                              return (
+                                <button
+                                  type="button"
+                                  disabled={progressSaving || !canonicalKey}
+                                  onClick={() =>
+                                    handleToggleSubtopicComplete(activeArea, safeSubtopicIdx)
+                                  }
+                                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                                    isUnitDone
+                                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/40'
+                                      : 'bg-[#101426] text-[#D2D7EA] border border-[rgba(244,245,250,0.12)] hover:border-[#22F3FF]/45'
+                                  }`}
+                                >
+                                  <CheckCircle2 className="w-3.5 h-3.5" />
+                                  {isUnitDone
+                                    ? 'Subtema completado'
+                                    : 'Marcar subtema completado'}
+                                </button>
+                              );
+                            })()}
+
+                            <button
+                              type="button"
+                              disabled={progressSaving}
+                              onClick={() => handleToggleModuleComplete(activeArea)}
+                              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                                progress?.completedModules.includes(activeArea)
+                                  ? 'bg-[#22F3FF]/15 text-[#22F3FF] border border-[#22F3FF]/45'
+                                  : 'nexus-btn-secondary'
+                              }`}
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              {progress?.completedModules.includes(activeArea)
+                                ? `${getAreaShortLabel(activeArea)} completado`
+                                : `Marcar ${getAreaShortLabel(activeArea)} como completado`}
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <MarkdownArticle

@@ -716,6 +716,213 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    // Assumed Data Model — Collection: users/{userId}/courseProgress/{courseCode}
+    // Owner-scoped self-study progress for Primera Colección courses (never official instructor grades/certificates):
+    //   - userId: string (required, immutable, must equal request.auth.uid)
+    //   - courseCode: string (required, immutable, enum of 5 authorized collection codes)
+    //   - catalogCourseId: string (required, immutable, 1..64 chars)
+    //   - completedUnits: list (required, max 80 strings)
+    //   - completedModules: list (required, max 6 strings)
+    //   - quizScores: map (required, max 10 entries)
+    //   - lastArea: string (required, 1..40 chars)
+    //   - lastSubtopicIndex: int (required, 0..20)
+    //   - projectNotes: string (required, 0..4000 chars)
+    //   - projectSubmissionUrl: string (optional, 0..500 chars, empty or https://)
+    //   - progressPercent: int (required, 0..100)
+    //   - createdAt: timestamp (required, immutable)
+    //   - updatedAt: timestamp (required, == request.time)
+    function isValidCollectionCode(val) {
+      return val is string && val in [
+        'NX-AI-101',
+        'NX-ED-101',
+        'NX-DS-101',
+        'NX-MP-101',
+        'NX-BI-103'
+      ];
+    }
+
+    function isValidCollectionArea(val) {
+      return val is string && val in [
+        'OVERVIEW',
+        '01_MODULO_1',
+        '02_MODULO_2',
+        '03_MODULO_3',
+        '04_MODULO_4',
+        '05_MODULO_5',
+        '06_MODULO_6',
+        'PROJECT_EVAL',
+        'RESOURCES'
+      ];
+    }
+
+    function isValidCollectionQuizId(val) {
+      return val is string && val in [
+        '01_MODULO_1',
+        '02_MODULO_2',
+        '03_MODULO_3',
+        '04_MODULO_4',
+        '05_MODULO_5',
+        '06_MODULO_6',
+        'EXAMEN_FINAL'
+      ];
+    }
+
+    function isValidQuizScoreEntry(scores, key) {
+      return !(key in scores)
+        || (scores[key] is int && scores[key] >= 0 && scores[key] <= 100);
+    }
+
+    function isValidQuizScoresMap(scores) {
+      return scores is map
+        && scores.keys().hasOnly([
+          '01_MODULO_1',
+          '02_MODULO_2',
+          '03_MODULO_3',
+          '04_MODULO_4',
+          '05_MODULO_5',
+          '06_MODULO_6',
+          'EXAMEN_FINAL'
+        ])
+        && isValidQuizScoreEntry(scores, '01_MODULO_1')
+        && isValidQuizScoreEntry(scores, '02_MODULO_2')
+        && isValidQuizScoreEntry(scores, '03_MODULO_3')
+        && isValidQuizScoreEntry(scores, '04_MODULO_4')
+        && isValidQuizScoreEntry(scores, '05_MODULO_5')
+        && isValidQuizScoreEntry(scores, '06_MODULO_6')
+        && isValidQuizScoreEntry(scores, 'EXAMEN_FINAL');
+    }
+
+    function isValidCompletedUnitsList(units) {
+      return units is list
+        && units.size() <= 60
+        && units.hasOnly([
+          '01_MODULO_1::u0', '01_MODULO_1::u1', '01_MODULO_1::u2', '01_MODULO_1::u3', '01_MODULO_1::u4',
+          '01_MODULO_1::u5', '01_MODULO_1::u6', '01_MODULO_1::u7', '01_MODULO_1::u8', '01_MODULO_1::u9',
+          '02_MODULO_2::u0', '02_MODULO_2::u1', '02_MODULO_2::u2', '02_MODULO_2::u3', '02_MODULO_2::u4',
+          '02_MODULO_2::u5', '02_MODULO_2::u6', '02_MODULO_2::u7', '02_MODULO_2::u8', '02_MODULO_2::u9',
+          '03_MODULO_3::u0', '03_MODULO_3::u1', '03_MODULO_3::u2', '03_MODULO_3::u3', '03_MODULO_3::u4',
+          '03_MODULO_3::u5', '03_MODULO_3::u6', '03_MODULO_3::u7', '03_MODULO_3::u8', '03_MODULO_3::u9',
+          '04_MODULO_4::u0', '04_MODULO_4::u1', '04_MODULO_4::u2', '04_MODULO_4::u3', '04_MODULO_4::u4',
+          '04_MODULO_4::u5', '04_MODULO_4::u6', '04_MODULO_4::u7', '04_MODULO_4::u8', '04_MODULO_4::u9',
+          '05_MODULO_5::u0', '05_MODULO_5::u1', '05_MODULO_5::u2', '05_MODULO_5::u3', '05_MODULO_5::u4',
+          '05_MODULO_5::u5', '05_MODULO_5::u6', '05_MODULO_5::u7', '05_MODULO_5::u8', '05_MODULO_5::u9',
+          '06_MODULO_6::u0', '06_MODULO_6::u1', '06_MODULO_6::u2', '06_MODULO_6::u3', '06_MODULO_6::u4',
+          '06_MODULO_6::u5', '06_MODULO_6::u6', '06_MODULO_6::u7', '06_MODULO_6::u8', '06_MODULO_6::u9'
+        ]);
+    }
+
+    function isValidStudentCourseProgress(data) {
+      return data.keys().hasOnly([
+          'userId',
+          'courseCode',
+          'catalogCourseId',
+          'completedUnits',
+          'completedModules',
+          'quizScores',
+          'lastArea',
+          'lastSubtopicIndex',
+          'projectNotes',
+          'projectSubmissionUrl',
+          'progressPercent',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'userId',
+          'courseCode',
+          'catalogCourseId',
+          'completedUnits',
+          'completedModules',
+          'quizScores',
+          'lastArea',
+          'lastSubtopicIndex',
+          'projectNotes',
+          'progressPercent',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && isValidCollectionCode(data.courseCode)
+        && isValidId(data.catalogCourseId)
+        && data.catalogCourseId.size() <= 64
+        && isValidCompletedUnitsList(data.completedUnits)
+        && data.completedModules is list
+        && data.completedModules.size() <= 6
+        && data.completedModules.hasOnly([
+          '01_MODULO_1',
+          '02_MODULO_2',
+          '03_MODULO_3',
+          '04_MODULO_4',
+          '05_MODULO_5',
+          '06_MODULO_6'
+        ])
+        && isValidQuizScoresMap(data.quizScores)
+        && isValidCollectionArea(data.lastArea)
+        && data.lastSubtopicIndex is int
+        && data.lastSubtopicIndex >= 0
+        && data.lastSubtopicIndex <= 20
+        && data.projectNotes is string
+        && data.projectNotes.size() <= 4000
+        && isSafeOptionalHttpsUrl(data, 'projectSubmissionUrl')
+        && data.progressPercent is int
+        && data.progressPercent >= 0
+        && data.progressPercent <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Assumed Data Model — Collection: users/{userId}/quizAttempts/{attemptId}
+    // Immutable formative self-assessment attempt history (separate from official grades/certificates)
+    function isValidStudentQuizAttempt(data) {
+      return data.keys().hasOnly([
+          'userId',
+          'courseCode',
+          'catalogCourseId',
+          'quizId',
+          'scorePercent',
+          'correctCount',
+          'totalQuestions',
+          'attemptNumber',
+          'passed',
+          'verifiedByServer',
+          'createdAt'
+        ])
+        && data.keys().hasAll([
+          'userId',
+          'courseCode',
+          'catalogCourseId',
+          'quizId',
+          'scorePercent',
+          'correctCount',
+          'totalQuestions',
+          'attemptNumber',
+          'passed',
+          'verifiedByServer',
+          'createdAt'
+        ])
+        && isValidId(data.userId)
+        && isValidCollectionCode(data.courseCode)
+        && isValidId(data.catalogCourseId)
+        && data.catalogCourseId.size() <= 64
+        && isValidCollectionQuizId(data.quizId)
+        && data.scorePercent is int
+        && data.scorePercent >= 0
+        && data.scorePercent <= 100
+        && data.totalQuestions in [5, 20]
+        && data.correctCount is int
+        && data.correctCount >= 0
+        && data.correctCount <= data.totalQuestions
+        && data.attemptNumber is int
+        && data.attemptNumber >= 1
+        && data.attemptNumber <= 100
+        && data.passed is bool
+        && data.passed == (data.scorePercent >= 70)
+        && data.verifiedByServer is string
+        && data.verifiedByServer.size() >= 16
+        && data.verifiedByServer.size() <= 64
+        && data.createdAt is timestamp;
+    }
+
     // =========================================================================
     // 1. User Profiles & RBAC Role Governance
     // =========================================================================
@@ -743,8 +950,9 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (
-          // Action 1: Owner updates own metadata (cannot self-escalate role or status; verified SUPER_ADMIN owner may self-heal stale role)
+          // Action 1: Owner updates own metadata (cannot self-escalate role/status or spoof email; verified SUPER_ADMIN owner may self-heal stale role)
           (userId == request.auth.uid
+            && incoming().email.lower() == request.auth.token.email.lower()
             && (
               ('role' in existing()
                 && 'status' in existing()
@@ -809,6 +1017,69 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'source', 'grantedBy', 'enrollmentId', 'studentName', 'updatedAt']);
         allow delete: if false;
+      }
+
+      // 1c. Student self-study progress for Primera Colección courses (strictly owner-scoped, separate from official grades)
+      match /courseProgress/{courseCode} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidCollectionCode(courseCode)
+          && (userId == request.auth.uid || isSuperAdmin());
+        allow list: if isSignedIn()
+          && isValidId(userId)
+          && (userId == request.auth.uid || isSuperAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && userId == request.auth.uid
+          && isValidCollectionCode(courseCode)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidStudentCourseProgress(incoming())
+          && incoming().userId == request.auth.uid
+          && incoming().courseCode == courseCode
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && userId == request.auth.uid
+          && isValidCollectionCode(courseCode)
+          && isValidStudentCourseProgress(incoming())
+          && incoming().userId == existing().userId
+          && incoming().courseCode == existing().courseCode
+          && incoming().catalogCourseId == existing().catalogCourseId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'completedUnits',
+            'completedModules',
+            'quizScores',
+            'lastArea',
+            'lastSubtopicIndex',
+            'projectNotes',
+            'projectSubmissionUrl',
+            'progressPercent',
+            'updatedAt'
+          ]);
+        allow delete: if isSuperAdmin();
+      }
+
+      // 1d. Immutable formative self-assessment attempts (separate from official grades/certificates)
+      match /quizAttempts/{attemptId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(attemptId)
+          && (userId == request.auth.uid || isSuperAdmin());
+        allow list: if isSignedIn()
+          && isValidId(userId)
+          && (userId == request.auth.uid || isSuperAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(attemptId)
+          && userId == request.auth.uid
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidStudentQuizAttempt(incoming())
+          && incoming().userId == request.auth.uid
+          && incoming().createdAt == request.time;
+        allow update, delete: if false;
       }
     }
 
@@ -1322,8 +1593,8 @@ service cloud.firestore {
     // 9. LEGAL & COMPLIANCE CENTER (Public Legal Texts + Isolated PII Records)
     // =========================================================================
     match /legalDocuments/{docSlug} {
-      allow get: if isValidLegalSlug(docSlug);
-      allow list: if isSuperAdmin() || existing().slug is string;
+      allow get: if isValidLegalSlug(docSlug) && (isSuperAdmin() || existing().status == 'published');
+      allow list: if isSuperAdmin() || existing().status == 'published';
       allow create: if isSuperAdmin()
         && isValidLegalSlug(docSlug)
         && isValidLegalDocument(incoming())

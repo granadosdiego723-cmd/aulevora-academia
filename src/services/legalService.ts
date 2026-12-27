@@ -62,10 +62,15 @@ async function parseJsonResponse<T>(res: Response): Promise<T> {
 // PUBLIC / SHARED FIRESTORE QUERIES (Non-PII Legal Docs & Entity Config)
 // =========================================================================
 
-export async function listMergedLegalDocuments(): Promise<LegalDocumentRecord[]> {
+export async function listMergedLegalDocuments(
+  includeDrafts = false
+): Promise<LegalDocumentRecord[]> {
   const path = 'legalDocuments';
   try {
-    const snap = await getDocs(query(collection(db, path), limit(30)));
+    const q = includeDrafts
+      ? query(collection(db, path), limit(30))
+      : query(collection(db, path), where('status', '==', 'published'), limit(30));
+    const snap = await getDocs(q);
     const storedMap = new Map<string, LegalDocumentRecord>();
 
     for (const d of snap.docs) {

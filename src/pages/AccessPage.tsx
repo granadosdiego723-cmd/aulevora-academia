@@ -288,6 +288,19 @@ export function AccessPage({ onNavigate, onOpenLegalDoc }: AccessPageProps) {
 
                   <div className="p-4 rounded-xl bg-[#090B14] hairline-border space-y-2 text-xs text-[#9BA3BE] leading-relaxed">
                     <p>
+                      <span className="text-[#F4F5FA] font-medium">Acceso exclusivo con cuenta Google:</span>{' '}
+                      NEXUS ACADEMY no almacena contraseñas locales. Si olvidaste la contraseña de tu cuenta Google, puedes recuperarla directamente en{' '}
+                      <a
+                        href="https://accounts.google.com/signin/recovery"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#00E5FF] hover:underline"
+                      >
+                        Recuperación de cuenta de Google
+                      </a>
+                      .
+                    </p>
+                    <p>
                       Antes de iniciar sesión, ponemos a tu disposición el{' '}
                       <button
                         type="button"

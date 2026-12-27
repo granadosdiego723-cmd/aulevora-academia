@@ -1,36 +1,74 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import type { LegalDocSlug, PageRoute, SchoolId } from './types/academy';
+import type { CollectionCourseCode } from './data/collectionBridge';
 import { LEGAL_DOC_SLUGS } from './data/legalCatalog';
 import { AuthProvider } from './context/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { AssistantPanel } from './components/AssistantPanel';
 import { PortalGuard } from './components/PortalGuard';
-import { NEXUS_EASE, PageTransition, ScrollProgressBar } from './components/MotionPrimitives';
+import { NEXUS_EASE, NexusLoader, PageTransition, ScrollProgressBar } from './components/MotionPrimitives';
 import {
   AmbientNeuralBackdrop,
   CinematicCursor,
   MagneticButton,
 } from './components/CinematicPrimitives';
 import { HomePage } from './pages/HomePage';
-import { AcademyPage } from './pages/AcademyPage';
-import { SchoolsPage } from './pages/SchoolsPage';
-import { CatalogPage } from './pages/CatalogPage';
-import { CollectionPage } from './pages/CollectionPage';
-import { CourseDetailPage } from './pages/CourseDetailPage';
-import { WorkshopsPage } from './pages/WorkshopsPage';
-import { FreeLabPage } from './pages/FreeLabPage';
-import { AdmissionsPage } from './pages/AdmissionsPage';
-import { ContactPage } from './pages/ContactPage';
-import { AccessPage } from './pages/AccessPage';
-import { LegalCenterPage } from './pages/LegalCenterPage';
-import { ControlPage } from './pages/ControlPage';
-import { AdminPage } from './pages/AdminPage';
-import { FacultyPage } from './pages/FacultyPage';
-import { CampusPage } from './pages/CampusPage';
+
+// Route-level code splitting for faster initial page load
+const AssistantPanel = lazy(() =>
+  import('./components/AssistantPanel').then((m) => ({ default: m.AssistantPanel }))
+);
+const AcademyPage = lazy(() =>
+  import('./pages/AcademyPage').then((m) => ({ default: m.AcademyPage }))
+);
+const SchoolsPage = lazy(() =>
+  import('./pages/SchoolsPage').then((m) => ({ default: m.SchoolsPage }))
+);
+const CatalogPage = lazy(() =>
+  import('./pages/CatalogPage').then((m) => ({ default: m.CatalogPage }))
+);
+const CollectionPage = lazy(() =>
+  import('./pages/CollectionPage').then((m) => ({ default: m.CollectionPage }))
+);
+const CourseDetailPage = lazy(() =>
+  import('./pages/CourseDetailPage').then((m) => ({ default: m.CourseDetailPage }))
+);
+const WorkshopsPage = lazy(() =>
+  import('./pages/WorkshopsPage').then((m) => ({ default: m.WorkshopsPage }))
+);
+const FreeLabPage = lazy(() =>
+  import('./pages/FreeLabPage').then((m) => ({ default: m.FreeLabPage }))
+);
+const AdmissionsPage = lazy(() =>
+  import('./pages/AdmissionsPage').then((m) => ({ default: m.AdmissionsPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const AccessPage = lazy(() =>
+  import('./pages/AccessPage').then((m) => ({ default: m.AccessPage }))
+);
+const LegalCenterPage = lazy(() =>
+  import('./pages/LegalCenterPage').then((m) => ({ default: m.LegalCenterPage }))
+);
+const ControlPage = lazy(() =>
+  import('./pages/ControlPage').then((m) => ({ default: m.ControlPage }))
+);
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
+const FacultyPage = lazy(() =>
+  import('./pages/FacultyPage').then((m) => ({ default: m.FacultyPage }))
+);
+const CampusPage = lazy(() =>
+  import('./pages/CampusPage').then((m) => ({ default: m.CampusPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 const VALID_ROUTES: PageRoute[] = [
   'inicio',
@@ -54,19 +92,33 @@ const VALID_ROUTES: PageRoute[] = [
 
 const PORTAL_ROUTES: PageRoute[] = ['control', 'admin', 'faculty', 'campus'];
 
-function parseHashRoute(): { route: PageRoute; param: string | null } {
+function parseHashRoute(): { route: PageRoute; param: string | null; invalidPath?: string } {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
+
+  if (pathname !== '/' && pathname !== '/index.html' && !raw) {
+    return { route: 'not-found', param: null, invalidPath: pathname };
+  }
   if (!raw) return { route: 'inicio', param: null };
   const [segment, param] = raw.split('/');
   if (VALID_ROUTES.includes(segment as PageRoute)) {
     return { route: segment as PageRoute, param: param || null };
   }
-  return { route: 'inicio', param: null };
+  return { route: 'not-found', param: null, invalidPath: `#/${raw}` };
+}
+
+function RouteSuspenseFallback() {
+  return (
+    <div className="min-h-[50vh] flex items-center justify-center px-5">
+      <NexusLoader label="Cargando vista de NEXUS ACADEMY..." />
+    </div>
+  );
 }
 
 function NexusAppShell() {
   const initial = parseHashRoute();
   const [route, setRoute] = useState<PageRoute>(initial.route);
+  const [invalidPath, setInvalidPath] = useState<string>(initial.invalidPath ?? '');
   const [selectedCourseId, setSelectedCourseId] = useState<string>(
     initial.route === 'curso' && initial.param ? initial.param : 'ai-intro-ia-cero'
   );
@@ -89,8 +141,13 @@ function NexusAppShell() {
 
   const navigate = useCallback((nextRoute: PageRoute, param?: string | null) => {
     setRoute(nextRoute);
+    setInvalidPath('');
     const nextHash = param ? `#/${nextRoute}/${param}` : `#/${nextRoute}`;
-    if (window.location.hash !== nextHash) {
+    const isNonRootPath =
+      window.location.pathname !== '/' && window.location.pathname !== '/index.html';
+    if (isNonRootPath) {
+      window.history.pushState(null, '', `/${nextHash}`);
+    } else if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -100,6 +157,7 @@ function NexusAppShell() {
     const onHashChange = () => {
       const parsed = parseHashRoute();
       setRoute(parsed.route);
+      setInvalidPath(parsed.invalidPath ?? '');
       if (parsed.route === 'curso' && parsed.param) {
         setSelectedCourseId(parsed.param);
       }
@@ -141,6 +199,11 @@ function NexusAppShell() {
   const handleSelectCourse = (courseId: string) => {
     setSelectedCourseId(courseId);
     navigate('curso', courseId);
+  };
+
+  const handleOpenCollectionCourse = (code: CollectionCourseCode) => {
+    setSelectedCollectionCode(code);
+    navigate('coleccion', code);
   };
 
   const handleStartEnrollment = (courseId: string) => {
@@ -188,6 +251,7 @@ function NexusAppShell() {
       />
 
       <main className="relative z-10 flex-1">
+        <Suspense fallback={<RouteSuspenseFallback />}>
         <AnimatePresence mode="wait">
           <PageTransition routeKey={routeKey}>
             {route === 'inicio' && (
@@ -235,6 +299,7 @@ function NexusAppShell() {
                 onBack={() => navigate('catalogo')}
                 onStartEnrollment={handleStartEnrollment}
                 onAskAssistant={handleOpenAssistant}
+                onOpenCollectionCourse={handleOpenCollectionCourse}
               />
             )}
 
@@ -334,11 +399,17 @@ function NexusAppShell() {
                 <CampusPage
                   onNavigate={navigate}
                   onSelectCourse={handleSelectCourse}
+                  onOpenCollectionCourse={handleOpenCollectionCourse}
                 />
               </PortalGuard>
             )}
+
+            {route === 'not-found' && (
+              <NotFoundPage invalidPath={invalidPath} onNavigate={navigate} />
+            )}
           </PageTransition>
         </AnimatePresence>
+        </Suspense>
       </main>
 
       <Footer
@@ -349,7 +420,7 @@ function NexusAppShell() {
 
       {/* Persistent NEXUS AI Assistant Launcher (hidden in private RBAC portals & dedicated page) */}
       {!isPortalRoute && route !== 'asistente' && !assistantOpen && (
-        <div className="fixed bottom-5 right-5 z-40">
+        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
           <MagneticButton>
             <motion.button
               type="button"
@@ -358,11 +429,12 @@ function NexusAppShell() {
               transition={{ duration: 0.25, ease: NEXUS_EASE }}
               onClick={() => setAssistantOpen(true)}
               aria-label="Abrir NEXUS AI Assistant"
-              className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl nexus-surface-interactive border border-[#00E5FF]/30 text-[#F4F5FA] shadow-[0_0_28px_-8px_rgba(0,229,255,0.45)] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl nexus-surface-interactive border border-[#00E5FF]/30 text-[#F4F5FA] shadow-[0_0_28px_-8px_rgba(0,229,255,0.45)] cursor-pointer whitespace-nowrap"
             >
               <Sparkles className="w-4 h-4 text-[#22F3FF]" />
               <span className="font-accent text-xs sm:text-sm font-medium tracking-wide nexus-neon-cyan">
-                NEXUS AI
+                <span className="sm:hidden">AI</span>
+                <span className="hidden sm:inline">NEXUS AI</span>
               </span>
             </motion.button>
           </MagneticButton>
@@ -394,22 +466,24 @@ function NexusAppShell() {
               transition={{ duration: 0.28, ease: NEXUS_EASE }}
               className="w-full max-w-[440px] h-full"
             >
-              <AssistantPanel
-                mode="drawer"
-                initialPrompt={assistantPresetPrompt}
-                onClearInitialPrompt={() => setAssistantPresetPrompt(null)}
-                onClose={() => setAssistantOpen(false)}
-                onSelectCourse={handleSelectCourse}
-                onGoToAdmissions={() => {
-                  setAssistantOpen(false);
-                  navigate('inscripciones');
-                }}
-                onOpenLegalDoc={handleOpenLegalDoc}
-                onGoToContact={() => {
-                  setAssistantOpen(false);
-                  navigate('contacto');
-                }}
-              />
+              <Suspense fallback={<RouteSuspenseFallback />}>
+                <AssistantPanel
+                  mode="drawer"
+                  initialPrompt={assistantPresetPrompt}
+                  onClearInitialPrompt={() => setAssistantPresetPrompt(null)}
+                  onClose={() => setAssistantOpen(false)}
+                  onSelectCourse={handleSelectCourse}
+                  onGoToAdmissions={() => {
+                    setAssistantOpen(false);
+                    navigate('inscripciones');
+                  }}
+                  onOpenLegalDoc={handleOpenLegalDoc}
+                  onGoToContact={() => {
+                    setAssistantOpen(false);
+                    navigate('contacto');
+                  }}
+                />
+              </Suspense>
             </motion.div>
           </motion.div>
         )}

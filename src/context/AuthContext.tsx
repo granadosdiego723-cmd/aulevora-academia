@@ -8,7 +8,13 @@ import {
   type ReactNode,
 } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { auth, signInWithGoogle, signOutUser, syncUserProfile } from '../services/firebase';
+import {
+  auth,
+  completeGoogleRedirectSignIn,
+  signInWithGoogle,
+  signOutUser,
+  syncUserProfile,
+} from '../services/firebase';
 import { fetchRbacSession } from '../services/rbacService';
 import type { RbacSessionInfo, UserRole } from '../types/academy';
 
@@ -113,6 +119,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    void completeGoogleRedirectSignIn();
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
       setAuthReady(true);
@@ -127,6 +134,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSessionError(null);
     try {
       const signedInUser = await signInWithGoogle();
+      if (!signedInUser) {
+        // Redirect flow initiated (mobile/popup-blocked fallback)
+        return null;
+      }
       const session = await resolveAuthoritativeSession(signedInUser, {
         bypassDedup: true,
         reloadUser: true,
@@ -136,10 +147,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       return { user: signedInUser, session };
     } catch (err) {
-      const message =
-        err instanceof Error && err.message.includes('popup-closed-by-user')
-          ? 'Cerraste la ventana de inicio de sesión antes de completar el acceso.'
-          : 'No fue posible iniciar sesión con Google. Verifica que las ventanas emergentes estén permitidas.';
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : err instanceof Error
+          ? err.message
+          : '';
+      let message =
+        'No fue posible iniciar sesión con Google. Verifica tu conexión y que las ventanas emergentes estén permitidas.';
+      if (code.includes('popup-closed-by-user') || code.includes('cancelled-popup-request')) {
+        message = 'Cerraste la ventana de inicio de sesión antes de completar el acceso.';
+      } else if (code.includes('unauthorized-domain')) {
+        message =
+          'Este dominio aún no está autorizado en Firebase Authentication. El administrador debe añadirlo en Firebase Console → Authentication → Settings → Authorized domains.';
+      } else if (code.includes('network-request-failed')) {
+        message = 'Error de red al conectar con Google Authentication. Revisa tu conexión e intenta nuevamente.';
+      }
       setAuthError(message);
       return null;
     } finally {

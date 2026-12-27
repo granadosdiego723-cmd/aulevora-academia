@@ -182,6 +182,8 @@ export type FirestoreRestValue =
   | { integerValue: string }
   | { doubleValue: number }
   | { timestampValue: string }
+  | { arrayValue: { values?: FirestoreRestValue[] } }
+  | { mapValue: { fields?: Record<string, FirestoreRestValue> } }
   | { nullValue: null };
 
 export interface FirestoreRestDocument {

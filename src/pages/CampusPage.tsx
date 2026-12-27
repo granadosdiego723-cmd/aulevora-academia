@@ -19,6 +19,15 @@ import {
 } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
 import {
+  COLLECTION_COURSE_BRIDGES,
+  getBridgeByCatalogCourseId,
+  type CollectionCourseCode,
+} from '../data/collectionBridge';
+import {
+  listAllStudentCourseProgress,
+  type StudentCourseProgressRecord,
+} from '../services/studentProgressService';
+import {
   CourseVisualBanner,
   EDITORIAL_IMAGES,
   NexusLoader,
@@ -63,6 +72,7 @@ import type {
 interface CampusPageProps {
   onNavigate: (route: PageRoute) => void;
   onSelectCourse: (courseId: string) => void;
+  onOpenCollectionCourse?: (code: CollectionCourseCode) => void;
 }
 
 type CampusTab = 'courses' | 'applications' | 'activity' | 'credentials' | 'profile';
@@ -73,12 +83,17 @@ function formatDate(date: Date | null | undefined): string {
   return new Intl.DateTimeFormat('es-ES', { dateStyle: 'short' }).format(date);
 }
 
-export function CampusPage({ onNavigate, onSelectCourse }: CampusPageProps) {
+export function CampusPage({
+  onNavigate,
+  onSelectCourse,
+  onOpenCollectionCourse,
+}: CampusPageProps) {
   const { user, rbacSession, signOut, refreshSession } = useAuth();
   const [activeTab, setActiveTab] = useState<CampusTab>('courses');
   const [courseViewTab, setCourseViewTab] = useState<CourseViewTab>('lessons');
 
   const [authorizedCourses, setAuthorizedCourses] = useState<CourseAuthorizationRecord[]>([]);
+  const [collectionProgress, setCollectionProgress] = useState<StudentCourseProgressRecord[]>([]);
   const [enrollments, setEnrollments] = useState<EnrollmentRecord[]>([]);
   const [workshops, setWorkshops] = useState<WorkshopRegistrationRecord[]>([]);
   const [inquiries, setInquiries] = useState<ContactInquiryRecord[]>([]);
@@ -107,7 +122,7 @@ export function CampusPage({ onNavigate, onSelectCourse }: CampusPageProps) {
     setLoading(true);
     setErrorMsg(null);
     try {
-      const [authList, enrList, wsList, inqList, certList, memList, payList, invList] =
+      const [authList, enrList, wsList, inqList, certList, memList, payList, invList, progList] =
         await Promise.all([
           listStudentAuthorizedCourses(user.uid),
           listUserEnrollments(user.uid),
@@ -117,9 +132,11 @@ export function CampusPage({ onNavigate, onSelectCourse }: CampusPageProps) {
           listUserMemberships(user.uid),
           listUserPayments(user.uid),
           user.email ? listPendingInvitationsForEmail(user.email) : Promise.resolve([]),
+          listAllStudentCourseProgress(user.uid),
         ]);
       const activeAuth = authList.filter((item) => item.status === 'active');
       setAuthorizedCourses(activeAuth);
+      setCollectionProgress(progList);
       setEnrollments(enrList);
       setWorkshops(wsList);
       setInquiries(inqList);
@@ -377,7 +394,111 @@ export function CampusPage({ onNavigate, onSelectCourse }: CampusPageProps) {
                 <NexusLoader label="Cargando tu NEXUS CAMPUS..." />
               </div>
             ) : activeTab === 'courses' ? (
-              authorizedCourses.length === 0 ? (
+              <div className="space-y-6">
+                {/* Primera Colección — Real Self-Study Progress Panel (Synced from Firestore) */}
+                <section
+                  aria-label="Mi avance en la Primera Colección Académica"
+                  className="nexus-surface rounded-2xl p-6 space-y-5"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[rgba(244,245,250,0.09)]">
+                    <div className="space-y-1">
+                      <p className="font-mono-tabular text-[11px] text-[#22F3FF] uppercase">
+                        Primera Colección Académica · Progreso guardado en tu cuenta
+                      </p>
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F5FA]">
+                        Tus 5 cursos autogestivos disponibles
+                      </h3>
+                      <p className="text-xs text-[#9BA3BE]">
+                        Cada módulo completado, autoevaluación registrada y nota de proyecto integrador se sincroniza automáticamente en tu perfil.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('coleccion')}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs shrink-0 cursor-pointer self-start sm:self-auto"
+                    >
+                      Ver colección completa
+                      <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    {COLLECTION_COURSE_BRIDGES.map((bridge) => {
+                      const saved = collectionProgress.find(
+                        (p) => p.courseCode === bridge.collectionCode
+                      );
+                      const percent = saved?.progressPercent ?? 0;
+                      const modsDone = saved?.completedModules.length ?? 0;
+                      const quizzesDone = saved ? Object.keys(saved.quizScores).length : 0;
+                      const hasProject = Boolean(
+                        saved &&
+                          (saved.projectNotes.trim().length >= 20 ||
+                            saved.projectSubmissionUrl.trim().length > 0)
+                      );
+
+                      return (
+                        <div
+                          key={bridge.collectionCode}
+                          className="rounded-xl bg-[#090B14] hairline-border p-4 flex flex-col justify-between gap-4"
+                        >
+                          <div className="space-y-2.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span
+                                className="font-mono-tabular text-[11px] font-semibold px-2 py-0.5 rounded bg-[#101426] border"
+                                style={{
+                                  color: bridge.accentHex,
+                                  borderColor: `${bridge.accentHex}44`,
+                                }}
+                              >
+                                {bridge.collectionCode}
+                              </span>
+                              <span className="font-mono-tabular text-xs font-semibold text-[#F4F5FA]">
+                                {percent}%
+                              </span>
+                            </div>
+
+                            <h4 className="font-display text-sm font-semibold text-[#F4F5FA] leading-snug">
+                              {bridge.title}
+                            </h4>
+
+                            <div className="h-1.5 w-full rounded-full bg-[#101426] overflow-hidden">
+                              <div
+                                className="h-full rounded-full transition-all duration-300"
+                                style={{
+                                  width: `${percent}%`,
+                                  background: `linear-gradient(90deg, ${bridge.accentHex} 0%, #A855F7 70%, #FF3B7F 100%)`,
+                                }}
+                              />
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#9BA3BE]">
+                              <span>Módulos: {modsDone}/6</span>
+                              <span>·</span>
+                              <span>Autoeval.: {quizzesDone}</span>
+                              <span>·</span>
+                              <span>Proyecto: {hasProject ? 'Guardado' : 'Pendiente'}</span>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onOpenCollectionCourse
+                                ? onOpenCollectionCourse(bridge.collectionCode)
+                                : onNavigate('coleccion')
+                            }
+                            className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg nexus-btn-secondary text-xs font-medium cursor-pointer"
+                          >
+                            {percent > 0 ? 'Continuar curso' : 'Comenzar curso'}
+                            <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                {authorizedCourses.length === 0 ? (
                 <div className="nexus-surface rounded-2xl overflow-hidden">
                   <div className="relative h-44 sm:h-52 overflow-hidden border-b border-[rgba(244,245,250,0.08)]">
                     <img
@@ -474,13 +595,31 @@ export function CampusPage({ onNavigate, onSelectCourse }: CampusPageProps) {
                                   {selectedCourse.title}
                                 </h3>
                               </div>
-                              <button
-                                type="button"
-                                onClick={() => onSelectCourse(selectedCourse.id)}
-                                className="text-xs text-[#00E5FF] hover:underline shrink-0 cursor-pointer"
-                              >
-                                Ver ficha académica completa
-                              </button>
+                              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                                {(() => {
+                                  const bridge = getBridgeByCatalogCourseId(selectedCourse.id);
+                                  if (!bridge || !onOpenCollectionCourse) return null;
+                                  return (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        onOpenCollectionCourse(bridge.collectionCode)
+                                      }
+                                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg nexus-btn-primary text-xs font-medium cursor-pointer"
+                                    >
+                                      <BookOpen className="w-3.5 h-3.5" />
+                                      Abrir 6 módulos ({bridge.collectionCode})
+                                    </button>
+                                  );
+                                })()}
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectCourse(selectedCourse.id)}
+                                  className="text-xs text-[#00E5FF] hover:underline shrink-0 cursor-pointer"
+                                >
+                                  Ver ficha académica completa
+                                </button>
+                              </div>
                             </div>
                             <p className="text-xs text-[#9BA3BE] leading-relaxed">
                               {selectedCourse.description}
@@ -793,7 +932,8 @@ export function CampusPage({ onNavigate, onSelectCourse }: CampusPageProps) {
                   )}
                 </div>
               </div>
-            )
+            )}
+            </div>
           ) : activeTab === 'applications' ? (
             <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
               {enrollments.length === 0 ? (

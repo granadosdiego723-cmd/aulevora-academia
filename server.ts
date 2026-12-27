@@ -36,6 +36,10 @@ import {
 import { registerSprint4Routes } from './src/server/sprint4Routes.ts';
 import { registerLegalRoutes } from './src/server/legalRoutes.ts';
 import { registerCollectionRoutes } from './src/server/collectionRoutes.ts';
+import {
+  createDefaultRateLimitStore,
+  createRateLimitMiddleware,
+} from './src/server/rateLimiter.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -225,7 +229,85 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
 
 async function startServer() {
   const app = express();
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
+
+  const isProd = process.env.NODE_ENV === 'production';
+
+  // Production-grade HTTP security headers (preserves Firebase Google OAuth popup & Firestore/Fonts)
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+
+    const forwardedProto = String(req.headers['x-forwarded-proto'] || '').toLowerCase();
+    if (req.secure || forwardedProto === 'https') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+
+    if (isProd) {
+      res.setHeader(
+        'Content-Security-Policy',
+        [
+          "default-src 'self'",
+          "base-uri 'self'",
+          "object-src 'none'",
+          "frame-ancestors 'none'",
+          "script-src 'self' https://apis.google.com https://accounts.google.com",
+          "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+          "font-src 'self' data: https://fonts.gstatic.com",
+          "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com",
+          "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com wss://*.firebaseio.com",
+          "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com",
+          "form-action 'self'",
+          'upgrade-insecure-requests',
+        ].join('; ')
+      );
+    } else {
+      res.setHeader(
+        'Content-Security-Policy',
+        "base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+      );
+    }
+    next();
+  });
+
+  // Pluggable rate limiter (shared Redis REST when configured, bounded memory fallback otherwise)
+  // Cleanly separates GET status checks (exempt), AI POST generation, quiz grading, and general writes.
+  const rateLimitStore = createDefaultRateLimitStore();
+  app.use(
+    '/api/assistant',
+    createRateLimitMiddleware({
+      store: rateLimitStore,
+      bucket: 'ai_generation',
+      maxRequests: 20,
+      windowMs: 60_000,
+      methods: ['POST'],
+    })
+  );
+  app.use(
+    '/api/collection/:courseCode/submit-quiz',
+    createRateLimitMiddleware({
+      store: rateLimitStore,
+      bucket: 'quiz_submit',
+      maxRequests: 30,
+      windowMs: 60_000,
+      methods: ['POST'],
+    })
+  );
+  app.use(
+    '/api',
+    createRateLimitMiddleware({
+      store: rateLimitStore,
+      bucket: 'api_write',
+      maxRequests: 60,
+      windowMs: 60_000,
+      methods: ['POST', 'PUT', 'PATCH', 'DELETE'],
+    })
+  );
 
   const systemInstruction = buildSystemInstruction();
 
@@ -1079,7 +1161,70 @@ async function startServer() {
     }
   });
 
-  const isProd = process.env.NODE_ENV === 'production';
+  // Explicit 404 JSON for unknown /api/* paths so API requests never fall through to HTML
+  app.all('/api/*', (_req, res) => {
+    res.status(404).json({ error: 'Endpoint de API no encontrado.', code: 'NOT_FOUND' });
+  });
+
+  // Global error handler: guarantees structured JSON for API errors (4xx/5xx) with zero stack leaks
+  app.use(
+    (
+      err: unknown,
+      req: express.Request,
+      res: express.Response,
+      next: express.NextFunction
+    ) => {
+      if (res.headersSent) {
+        next(err);
+        return;
+      }
+      const requestId = `req_${Date.now().toString(36)}_${crypto.randomBytes(3).toString('hex')}`;
+      const isJsonSyntaxError =
+        err instanceof SyntaxError &&
+        typeof err === 'object' &&
+        err !== null &&
+        'status' in err &&
+        (err as { status?: number }).status === 400;
+
+      if (isJsonSyntaxError) {
+        res.status(400).json({
+          error: 'El cuerpo JSON de la solicitud es inválido.',
+          code: 'INVALID_JSON',
+          requestId,
+        });
+        return;
+      }
+
+      const status =
+        typeof err === 'object' &&
+        err !== null &&
+        'status' in err &&
+        typeof (err as { status?: unknown }).status === 'number' &&
+        (err as { status: number }).status >= 400 &&
+        (err as { status: number }).status < 500
+          ? (err as { status: number }).status
+          : 500;
+
+      console.error(
+        `[NEXUS Server Error] requestId=${requestId} method=${req.method} path=${req.path} status=${status}`
+      );
+
+      if (req.path.startsWith('/api/')) {
+        res.status(status).json({
+          error:
+            status >= 500
+              ? 'Error interno del servidor. Intenta nuevamente.'
+              : 'La solicitud no pudo procesarse.',
+          code: status >= 500 ? 'INTERNAL_ERROR' : 'BAD_REQUEST',
+          requestId,
+        });
+        return;
+      }
+
+      res.status(status).type('text/plain; charset=utf-8').send('Error en la solicitud.');
+    }
+  );
+
   const distPath = path.resolve(__dirname, 'dist');
 
   if (!isProd) {
@@ -1096,8 +1241,10 @@ async function startServer() {
     app.use(vite.middlewares);
   } else if (fs.existsSync(distPath)) {
     app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    app.get('*', (req, res) => {
+      const normalizedPath = req.path.replace(/\/+$/, '') || '/';
+      const isRootEntry = normalizedPath === '/' || normalizedPath === '/index.html';
+      res.status(isRootEntry ? 200 : 404).sendFile(path.join(distPath, 'index.html'));
     });
   }
 

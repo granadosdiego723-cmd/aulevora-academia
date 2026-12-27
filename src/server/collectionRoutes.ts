@@ -1,35 +1,37 @@
-import type { Express } from 'express';
+import crypto from 'node:crypto';
+import type { Express, RequestHandler } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const COLLECTION_ROOT = path.resolve(__dirname, '../../docs/primera-coleccion');
-
-const ORDERED_COURSE_CODES = [
-  'NX-AI-101',
-  'NX-ED-101',
-  'NX-DS-101',
-  'NX-MP-101',
-  'NX-BI-103',
-] as const;
-
-type CollectionCourseCode = (typeof ORDERED_COURSE_CODES)[number];
-
-const ALLOWED_DOC_KEYS = [
-  '00_MANUAL_GENERAL',
-  '01_MODULO_1',
-  '02_MODULO_2',
-  '03_MODULO_3',
-  '04_MODULO_4',
-  '05_MODULO_5',
-  '06_MODULO_6',
-  '07_EVALUACIONES_Y_PROYECTO',
-  '08_GLOSARIO_Y_BIBLIOGRAFIA',
-] as const;
-
-type CollectionDocKey = (typeof ALLOWED_DOC_KEYS)[number];
+import {
+  ALLOWED_DOC_KEYS,
+  COLLECTION_ROOT,
+  COLLECTION_TO_CATALOG_ID,
+  ORDERED_COURSE_CODES,
+  calculateCanonicalProgressPercent,
+  gradeQuizSubmission,
+  isAllowedCourseCode,
+  isAllowedDocKey,
+  isAllowedQuizId,
+  sanitizePublicCourseMarkdown,
+  signQuizAttemptRecord,
+  type CollectionCourseCode,
+  type CollectionDocKey,
+} from './collectionQuizEngine.ts';
+import {
+  firestoreDocName,
+  firestoreRestCommit,
+  firestoreRestGet,
+  readFsString,
+  requireAuth as defaultRequireAuth,
+  requireRoles as defaultRequireRoles,
+  toFsBool,
+  toFsNumber,
+  toFsString,
+  type AuthenticatedRequest,
+  type FirestoreCommitWrite,
+  type FirestoreRestDocument,
+  type FirestoreRestValue,
+} from './firebaseAuthVerify.ts';
 
 const SCHOOL_ACCENTS: Record<CollectionCourseCode, { accentHex: string; schoolId: string }> = {
   'NX-AI-101': { accentHex: '#00E5FF', schoolId: 'ai-technology' },
@@ -51,12 +53,27 @@ const DOC_LABELS: Record<CollectionDocKey, string> = {
   '08_GLOSARIO_Y_BIBLIOGRAFIA': 'Glosario y bibliografía verificada',
 };
 
-function isAllowedCourseCode(value: string): value is CollectionCourseCode {
-  return (ORDERED_COURSE_CODES as readonly string[]).includes(value);
-}
-
-function isAllowedDocKey(value: string): value is CollectionDocKey {
-  return (ALLOWED_DOC_KEYS as readonly string[]).includes(value);
+export interface CollectionRouteDeps {
+  requireAuth?: RequestHandler;
+  requireFacultyOrAdmin?: RequestHandler;
+  checkInstructorCourseAssignment?: (
+    instructorUid: string,
+    catalogCourseId: string,
+    bearerToken: string
+  ) => Promise<boolean>;
+  persistQuizAttempt?: (params: {
+    uid: string;
+    bearerToken: string;
+    courseCode: CollectionCourseCode;
+    catalogCourseId: string;
+    quizId: string;
+    scorePercent: number;
+    correctCount: number;
+    totalQuestions: number;
+    passed: boolean;
+    gradedAtIso: string;
+    serverSignature: string;
+  }) => Promise<{ persisted: boolean; attemptNumber: number; notice?: string }>;
 }
 
 function readCourseSchema(code: CollectionCourseCode): Record<string, unknown> | null {
@@ -66,8 +83,208 @@ function readCourseSchema(code: CollectionCourseCode): Record<string, unknown> |
   return JSON.parse(raw) as Record<string, unknown>;
 }
 
-export function registerCollectionRoutes(app: Express): void {
-  // Public read-only index of the First Academic Collection (5 complete courses)
+function readFsStringArray(doc: FirestoreRestDocument | null, field: string): string[] {
+  const entry = doc?.fields?.[field];
+  if (!entry || !('arrayValue' in entry) || !Array.isArray(entry.arrayValue.values)) return [];
+  return entry.arrayValue.values
+    .map((v) => ('stringValue' in v ? v.stringValue : ''))
+    .filter(Boolean);
+}
+
+function readFsNumberMap(doc: FirestoreRestDocument | null, field: string): Record<string, number> {
+  const entry = doc?.fields?.[field];
+  if (!entry || !('mapValue' in entry) || !entry.mapValue.fields) return {};
+  const result: Record<string, number> = {};
+  for (const [k, v] of Object.entries(entry.mapValue.fields)) {
+    const raw =
+      'integerValue' in v ? v.integerValue : 'doubleValue' in v ? v.doubleValue : undefined;
+    const n = Number(raw);
+    if (Number.isFinite(n) && n >= 0 && n <= 100) {
+      result[k] = Math.round(n);
+    }
+  }
+  return result;
+}
+
+function readFsInt(doc: FirestoreRestDocument | null, field: string, fallback = 0): number {
+  const entry = doc?.fields?.[field];
+  if (!entry) return fallback;
+  const raw =
+    'integerValue' in entry
+      ? entry.integerValue
+      : 'doubleValue' in entry
+      ? entry.doubleValue
+      : undefined;
+  const n = Number(raw);
+  return Number.isFinite(n) ? Math.floor(n) : fallback;
+}
+
+function toFsStringArray(items: string[]): FirestoreRestValue {
+  return {
+    arrayValue: {
+      values: items.map((s) => ({ stringValue: s })),
+    },
+  };
+}
+
+function toFsIntMap(record: Record<string, number>): FirestoreRestValue {
+  const fields: Record<string, FirestoreRestValue> = {};
+  for (const [k, v] of Object.entries(record)) {
+    fields[k] = toFsNumber(Math.round(v));
+  }
+  return { mapValue: { fields } };
+}
+
+async function defaultCheckInstructorCourseAssignment(
+  instructorUid: string,
+  catalogCourseId: string,
+  bearerToken: string
+): Promise<boolean> {
+  try {
+    const assignmentDoc = await firestoreRestGet(
+      `instructorAssignments/${instructorUid}_${catalogCourseId}`,
+      bearerToken
+    );
+    return Boolean(assignmentDoc && readFsString(assignmentDoc, 'status') === 'active');
+  } catch {
+    return false;
+  }
+}
+
+async function defaultPersistQuizAttempt(params: {
+  uid: string;
+  bearerToken: string;
+  courseCode: CollectionCourseCode;
+  catalogCourseId: string;
+  quizId: string;
+  scorePercent: number;
+  correctCount: number;
+  totalQuestions: number;
+  passed: boolean;
+  gradedAtIso: string;
+  serverSignature: string;
+}): Promise<{ persisted: boolean; attemptNumber: number; notice?: string }> {
+  try {
+    const progressPath = `users/${params.uid}/courseProgress/${params.courseCode}`;
+    const existingProgress = await firestoreRestGet(progressPath, params.bearerToken);
+
+    const existingUnits = readFsStringArray(existingProgress, 'completedUnits');
+    const existingModules = readFsStringArray(existingProgress, 'completedModules');
+    const existingScores = readFsNumberMap(existingProgress, 'quizScores');
+    const existingProjectNotes = readFsString(existingProgress, 'projectNotes') ?? '';
+    const existingProjectUrl = readFsString(existingProgress, 'projectSubmissionUrl') ?? '';
+    const existingLastIdx = readFsInt(existingProgress, 'lastSubtopicIndex', 0);
+
+    const prevAttemptsRaw = readFsInt(existingProgress, 'quizAttemptCount', 0);
+    const attemptNumber = Math.max(1, Math.min(100, prevAttemptsRaw + 1));
+
+    const nextScores: Record<string, number> = {
+      ...existingScores,
+      [params.quizId]: params.scorePercent,
+    };
+    const nextProgressPercent = calculateCanonicalProgressPercent(
+      existingModules,
+      nextScores,
+      existingProjectNotes,
+      existingProjectUrl
+    );
+
+    const attemptId = `qa_${params.courseCode.replace(/-/g, '')}_${params.quizId}_${Date.now()}_${crypto
+      .randomBytes(3)
+      .toString('hex')}`;
+
+    const attemptWrite: FirestoreCommitWrite = {
+      update: {
+        name: firestoreDocName(`users/${params.uid}/quizAttempts/${attemptId}`),
+        fields: {
+          userId: toFsString(params.uid),
+          courseCode: toFsString(params.courseCode),
+          catalogCourseId: toFsString(params.catalogCourseId),
+          quizId: toFsString(params.quizId),
+          scorePercent: toFsNumber(params.scorePercent),
+          correctCount: toFsNumber(params.correctCount),
+          totalQuestions: toFsNumber(params.totalQuestions),
+          attemptNumber: toFsNumber(attemptNumber),
+          passed: toFsBool(params.passed),
+          verifiedByServer: toFsString(params.serverSignature),
+        },
+      },
+      updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
+      currentDocument: { exists: false },
+    };
+
+    const progressWrite: FirestoreCommitWrite = existingProgress
+      ? {
+          update: {
+            name: firestoreDocName(progressPath),
+            fields: {
+              quizScores: toFsIntMap(nextScores),
+              progressPercent: toFsNumber(nextProgressPercent),
+              lastArea: toFsString(
+                params.quizId === 'EXAMEN_FINAL' ? 'PROJECT_EVAL' : params.quizId
+              ),
+              lastSubtopicIndex: toFsNumber(Math.max(0, Math.min(20, existingLastIdx))),
+            },
+          },
+          updateMask: {
+            fieldPaths: ['quizScores', 'progressPercent', 'lastArea', 'lastSubtopicIndex'],
+          },
+          updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+          currentDocument: { exists: true },
+        }
+      : {
+          update: {
+            name: firestoreDocName(progressPath),
+            fields: {
+              userId: toFsString(params.uid),
+              courseCode: toFsString(params.courseCode),
+              catalogCourseId: toFsString(params.catalogCourseId),
+              completedUnits: toFsStringArray(existingUnits),
+              completedModules: toFsStringArray(existingModules),
+              quizScores: toFsIntMap(nextScores),
+              lastArea: toFsString(
+                params.quizId === 'EXAMEN_FINAL' ? 'PROJECT_EVAL' : params.quizId
+              ),
+              lastSubtopicIndex: toFsNumber(0),
+              projectNotes: toFsString(existingProjectNotes),
+              projectSubmissionUrl: toFsString(existingProjectUrl),
+              progressPercent: toFsNumber(nextProgressPercent),
+            },
+          },
+          updateTransforms: [
+            { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+            { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+          ],
+          currentDocument: { exists: false },
+        };
+
+    await firestoreRestCommit([attemptWrite, progressWrite], params.bearerToken);
+    return { persisted: true, attemptNumber };
+  } catch {
+    return {
+      persisted: false,
+      attemptNumber: 1,
+      notice:
+        'Resultado evaluado en el servidor. Para guardarlo en Firestore, despliega las reglas actualizadas de courseProgress y quizAttempts en Firebase Console.',
+    };
+  }
+}
+
+export function registerCollectionRoutes(
+  app: Express,
+  deps: CollectionRouteDeps = {}
+): void {
+  const requireAuth = deps.requireAuth ?? defaultRequireAuth;
+  const requireFacultyOrAdmin =
+    deps.requireFacultyOrAdmin ?? defaultRequireRoles('INSTRUCTOR', 'SUPER_ADMIN');
+  const checkInstructorAssignment =
+    deps.checkInstructorCourseAssignment ?? defaultCheckInstructorCourseAssignment;
+  const persistQuizAttempt = deps.persistQuizAttempt ?? defaultPersistQuizAttempt;
+
+  // =========================================================================
+  // 1. PUBLIC STUDENT-SAFE ENDPOINTS (Zero teacher keys, zero internal docs)
+  // =========================================================================
+
   app.get('/api/collection', (_req, res) => {
     try {
       const courses = ORDERED_COURSE_CODES.map((code) => {
@@ -122,6 +339,7 @@ export function registerCollectionRoutes(app: Express): void {
         return {
           code,
           courseId: String(schema.course_id || code.toLowerCase()),
+          catalogCourseId: COLLECTION_TO_CATALOG_ID[code],
           title: String(schema.title || code),
           school: String(schema.school || ''),
           schoolId: meta.schoolId,
@@ -174,32 +392,12 @@ export function registerCollectionRoutes(app: Express): void {
         },
         courses,
       });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Error leyendo la Primera Colección.';
-      res.status(500).json({ error: message });
+    } catch {
+      res.status(500).json({ error: 'No se pudo cargar el índice de cursos en este momento.' });
     }
   });
 
-  // Public read-only comparative matrix markdown
-  app.get('/api/collection/matrix', (_req, res) => {
-    try {
-      const matrixPath = path.join(COLLECTION_ROOT, '00_INDICE_Y_MATRIZ_COMPARATIVA.md');
-      if (!fs.existsSync(matrixPath)) {
-        res.status(404).json({ error: 'Matriz comparativa no encontrada.' });
-        return;
-      }
-      const markdown = fs.readFileSync(matrixPath, 'utf8');
-      res.json({
-        filename: '00_INDICE_Y_MATRIZ_COMPARATIVA.md',
-        markdown,
-      });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Error leyendo la matriz comparativa.';
-      res.status(500).json({ error: message });
-    }
-  });
-
-  // Public read-only course document markdown (strict allowlist)
+  // Public student document endpoint — strictly sanitized server-side
   app.get('/api/collection/:code/doc/:docKey', (req, res) => {
     try {
       const code = String(req.params.code || '').trim().toUpperCase();
@@ -220,40 +418,245 @@ export function registerCollectionRoutes(app: Express): void {
         return;
       }
 
-      const markdown = fs.readFileSync(filePath, 'utf8');
+      const rawMarkdown = fs.readFileSync(filePath, 'utf8');
+      const sanitizedMarkdown = sanitizePublicCourseMarkdown(docKey, rawMarkdown);
+
       res.json({
         code,
         docKey,
+        audience: 'student_public',
         filename: `${docKey}.md`,
-        markdown,
+        markdown: sanitizedMarkdown,
       });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Error cargando documento del curso.';
-      res.status(500).json({ error: message });
+    } catch {
+      res.status(500).json({ error: 'No se pudo cargar el documento del curso en este momento.' });
     }
   });
 
-  // Public read-only NEXUS CAMPUS conceptual JSON schema
-  app.get('/api/collection/:code/schema', (req, res) => {
-    try {
-      const code = String(req.params.code || '').trim().toUpperCase();
-      if (!isAllowedCourseCode(code)) {
-        res.status(404).json({ error: 'Curso no encontrado en la Primera Colección.' });
-        return;
+  // =========================================================================
+  // 2. SERVER-SIDE QUIZ GRADING ENDPOINT (Authenticated students / users)
+  //    Never trusts client-supplied scores, percentages, or answer keys.
+  // =========================================================================
+  app.post(
+    '/api/collection/:courseCode/submit-quiz',
+    requireAuth,
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac;
+        if (!rbac || !rbac.uid) {
+          res.status(401).json({ error: 'Debes iniciar sesión para evaluar y registrar tu intento.' });
+          return;
+        }
+        if (rbac.status === 'suspended') {
+          res.status(403).json({ error: 'Tu cuenta se encuentra suspendida.' });
+          return;
+        }
+        if (!rbac.emailVerified) {
+          res.status(403).json({ error: 'Debes verificar tu cuenta antes de registrar evaluaciones.' });
+          return;
+        }
+
+        const courseCode = String(req.params.courseCode || '').trim().toUpperCase();
+        if (!isAllowedCourseCode(courseCode)) {
+          res.status(404).json({ error: 'El curso indicado no existe en la Primera Colección.' });
+          return;
+        }
+
+        const quizId = String(req.body?.quizId || '').trim().toUpperCase();
+        if (!isAllowedQuizId(quizId)) {
+          res.status(400).json({
+            error:
+              'El cuestionario indicado no pertenece a este curso (usa 01_MODULO_1..06_MODULO_6 o EXAMEN_FINAL).',
+          });
+          return;
+        }
+
+        const grading = gradeQuizSubmission(courseCode, quizId, req.body?.answers);
+        if (!grading.ok) {
+          res.status(400).json({ error: grading.error });
+          return;
+        }
+
+        const gradedAtIso = new Date().toISOString();
+        const catalogCourseId = COLLECTION_TO_CATALOG_ID[courseCode];
+        const provisionalSig = signQuizAttemptRecord({
+          uid: rbac.uid,
+          courseCode,
+          quizId,
+          scorePercent: grading.result.scorePercent,
+          correctCount: grading.result.correctCount,
+          totalQuestions: grading.result.totalQuestions,
+          attemptNumber: 1,
+          gradedAtIso,
+        });
+
+        const persistence = await persistQuizAttempt({
+          uid: rbac.uid,
+          bearerToken: rbac.bearerToken,
+          courseCode,
+          catalogCourseId,
+          quizId,
+          scorePercent: grading.result.scorePercent,
+          correctCount: grading.result.correctCount,
+          totalQuestions: grading.result.totalQuestions,
+          passed: grading.result.passed,
+          gradedAtIso,
+          serverSignature: provisionalSig,
+        });
+
+        // Return ONLY student-permitted result (NEVER answer keys)
+        res.json({
+          courseCode: grading.result.courseCode,
+          quizId: grading.result.quizId,
+          evaluationType: 'formative_self_assessment',
+          officialGradeAffected: false,
+          totalQuestions: grading.result.totalQuestions,
+          correctCount: grading.result.correctCount,
+          scorePercent: grading.result.scorePercent,
+          passingScore: grading.result.passingScore,
+          passed: grading.result.passed,
+          attemptNumber: persistence.attemptNumber,
+          gradedAt: gradedAtIso,
+          persistedToFirestore: persistence.persisted,
+          storageNotice: persistence.notice ?? null,
+          itemResults: grading.result.itemResults,
+        });
+      } catch {
+        res.status(500).json({
+          error: 'No se pudo procesar tu evaluación en el servidor. Intenta nuevamente.',
+        });
       }
-      const schema = readCourseSchema(code);
-      if (!schema) {
-        res.status(404).json({ error: 'Esquema JSON no encontrado.' });
-        return;
-      }
-      res.json({
-        code,
-        filename: 'nexus-campus-schema.json',
-        schema,
-      });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Error cargando esquema JSON.';
-      res.status(500).json({ error: message });
     }
-  });
+  );
+
+  // =========================================================================
+  // 3. PROTECTED INTERNAL FACULTY & ADMIN ENDPOINTS (INSTRUCTOR / SUPER_ADMIN)
+  //    Full unsanitized docs, teacher answer keys, comparative matrix & JSON schema.
+  // =========================================================================
+
+  app.get(
+    '/api/faculty/collection/matrix',
+    requireAuth,
+    requireFacultyOrAdmin,
+    (_req, res) => {
+      try {
+        const matrixPath = path.join(COLLECTION_ROOT, '00_INDICE_Y_MATRIZ_COMPARATIVA.md');
+        if (!fs.existsSync(matrixPath)) {
+          res.status(404).json({ error: 'Matriz comparativa no encontrada.' });
+          return;
+        }
+        const markdown = fs.readFileSync(matrixPath, 'utf8');
+        res.json({
+          audience: 'faculty_admin_internal',
+          filename: '00_INDICE_Y_MATRIZ_COMPARATIVA.md',
+          markdown,
+        });
+      } catch {
+        res.status(500).json({ error: 'No se pudo cargar la matriz comparativa.' });
+      }
+    }
+  );
+
+  app.get(
+    '/api/faculty/collection/:code/doc/:docKey',
+    requireAuth,
+    requireFacultyOrAdmin,
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const code = String(req.params.code || '').trim().toUpperCase();
+        const docKey = String(req.params.docKey || '').trim().toUpperCase();
+
+        if (!isAllowedCourseCode(code)) {
+          res.status(404).json({ error: 'Curso no encontrado en la Primera Colección.' });
+          return;
+        }
+        if (!isAllowedDocKey(docKey)) {
+          res.status(404).json({ error: 'Documento no válido para este curso.' });
+          return;
+        }
+
+        // Enforce course-scoped isolation for INSTRUCTOR (SUPER_ADMIN has access to all 5 courses)
+        if (rbac.role === 'INSTRUCTOR') {
+          const catalogCourseId = COLLECTION_TO_CATALOG_ID[code];
+          const assigned = await checkInstructorAssignment(
+            rbac.uid,
+            catalogCourseId,
+            rbac.bearerToken
+          );
+          if (!assigned) {
+            res.status(403).json({
+              error:
+                'Acceso denegado: solo puedes consultar documentación docente de los cursos asignados a tu cuenta.',
+            });
+            return;
+          }
+        }
+
+        const filePath = path.join(COLLECTION_ROOT, code, `${docKey}.md`);
+        if (!fs.existsSync(filePath)) {
+          res.status(404).json({ error: 'Archivo de contenido no encontrado.' });
+          return;
+        }
+
+        const markdown = fs.readFileSync(filePath, 'utf8');
+        res.json({
+          code,
+          docKey,
+          audience: 'faculty_admin_internal',
+          filename: `${docKey}.md`,
+          markdown,
+        });
+      } catch {
+        res.status(500).json({ error: 'No se pudo cargar el documento docente solicitado.' });
+      }
+    }
+  );
+
+  app.get(
+    '/api/faculty/collection/:code/schema',
+    requireAuth,
+    requireFacultyOrAdmin,
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const code = String(req.params.code || '').trim().toUpperCase();
+        if (!isAllowedCourseCode(code)) {
+          res.status(404).json({ error: 'Curso no encontrado en la Primera Colección.' });
+          return;
+        }
+
+        if (rbac.role === 'INSTRUCTOR') {
+          const catalogCourseId = COLLECTION_TO_CATALOG_ID[code];
+          const assigned = await checkInstructorAssignment(
+            rbac.uid,
+            catalogCourseId,
+            rbac.bearerToken
+          );
+          if (!assigned) {
+            res.status(403).json({
+              error:
+                'Acceso denegado: solo puedes consultar esquemas de los cursos asignados a tu cuenta.',
+            });
+            return;
+          }
+        }
+
+        const schema = readCourseSchema(code);
+        if (!schema) {
+          res.status(404).json({ error: 'Esquema JSON no encontrado.' });
+          return;
+        }
+
+        res.json({
+          code,
+          audience: 'faculty_admin_internal',
+          filename: 'nexus-campus-schema.json',
+          schema,
+        });
+      } catch {
+        res.status(500).json({ error: 'No se pudo cargar el esquema del curso.' });
+      }
+    }
+  );
 }

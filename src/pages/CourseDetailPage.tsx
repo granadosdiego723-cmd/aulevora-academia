@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ChevronDown, MessageSquare } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, MessageSquare } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
+import { getBridgeByCatalogCourseId, type CollectionCourseCode } from '../data/collectionBridge';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { NEXUS_EASE } from '../components/MotionPrimitives';
 
@@ -10,6 +11,7 @@ interface CourseDetailPageProps {
   onBack: () => void;
   onStartEnrollment: (courseId: string) => void;
   onAskAssistant: (prompt: string) => void;
+  onOpenCollectionCourse?: (code: CollectionCourseCode) => void;
 }
 
 export function CourseDetailPage({
@@ -17,6 +19,7 @@ export function CourseDetailPage({
   onBack,
   onStartEnrollment,
   onAskAssistant,
+  onOpenCollectionCourse,
 }: CourseDetailPageProps) {
   const course = getCourseById(courseId);
   const [openModule, setOpenModule] = useState<number | null>(0);
@@ -42,6 +45,7 @@ export function CourseDetailPage({
   }
 
   const school = getSchoolById(course.schoolId);
+  const collectionBridge = getBridgeByCatalogCourseId(course.id);
 
   return (
     <div className="relative overflow-x-clip">
@@ -85,10 +89,24 @@ export function CourseDetailPage({
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
+              {collectionBridge && onOpenCollectionCourse && (
+                <button
+                  type="button"
+                  onClick={() => onOpenCollectionCourse(collectionBridge.collectionCode)}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium rounded-lg nexus-btn-primary cursor-pointer whitespace-nowrap"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  Abrir curso completo ({collectionBridge.collectionCode})
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => onStartEnrollment(course.id)}
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium rounded-lg nexus-btn-primary cursor-pointer whitespace-nowrap"
+                className={`inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium rounded-lg cursor-pointer whitespace-nowrap ${
+                  collectionBridge && onOpenCollectionCourse
+                    ? 'nexus-btn-secondary'
+                    : 'nexus-btn-primary'
+                }`}
               >
                 Solicitar inscripción
                 <ArrowRight className="w-4 h-4" />

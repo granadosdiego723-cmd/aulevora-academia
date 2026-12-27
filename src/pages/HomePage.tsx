@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { Suspense, lazy, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Compass, Cpu, Sparkles } from 'lucide-react';
 import {
@@ -11,8 +11,11 @@ import {
   getCourseById,
 } from '../data/academyData';
 import type { PageRoute, SchoolId } from '../types/academy';
-import { HeroScene3D } from '../components/HeroScene3D';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
+
+const HeroScene3D = lazy(() =>
+  import('../components/HeroScene3D').then((m) => ({ default: m.HeroScene3D }))
+);
 import {
   CourseVisualBanner,
   EDITORIAL_IMAGES,
@@ -175,7 +178,9 @@ export function HomePage({
             {/* Right Immersive Minimalist 3D Neon Ribbon (borderless, fused into hero background) */}
             <motion.div style={{ y: heroVisualY }} className="lg:col-span-6 relative">
               <div className="relative h-[320px] sm:h-[380px] lg:h-[460px] w-full">
-                <HeroScene3D forceLite={forceLite3D} />
+                <Suspense fallback={null}>
+                  <HeroScene3D forceLite={forceLite3D} />
+                </Suspense>
               </div>
 
               <div className="mt-1 flex items-center justify-center gap-5 text-[11px] text-[#9BA3BE]/75 px-2">

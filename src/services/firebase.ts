@@ -1,8 +1,10 @@
 import { initializeApp } from 'firebase/app';
 import {
   getAuth,
+  getRedirectResult,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   type User,
 } from 'firebase/auth';
@@ -63,20 +65,23 @@ export enum OperationType {
 }
 
 export interface FirestoreErrorInfo {
-  error: string;
+  correlationId: string;
   operationType: OperationType;
-  path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-    tenantId?: string | null;
-    providerInfo?: {
-      providerId?: string | null;
-      email?: string | null;
-    }[];
-  };
+  collectionScope: string;
+  errorCode: string;
+}
+
+function buildCorrelationId(): string {
+  return `nx_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function sanitizePathForLog(path: string | null): string {
+  if (!path) return 'unknown';
+  // Keep collection names while redacting document IDs (which may include UIDs or compound IDs)
+  return path
+    .split('/')
+    .map((segment, index) => (index % 2 === 1 ? ':id' : segment))
+    .join('/');
 }
 
 export function handleFirestoreError(
@@ -84,38 +89,32 @@ export function handleFirestoreError(
   operationType: OperationType,
   path: string | null
 ): never {
-  const errInfo: FirestoreErrorInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
-      providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
-          providerId: provider.providerId,
-          email: provider.email,
-        })) || [],
-    },
+  const correlationId = buildCorrelationId();
+  const errorCode =
+    typeof error === 'object' && error !== null && 'code' in error
+      ? String((error as { code?: unknown }).code)
+      : 'firestore_operation_failed';
+
+  const minimizedLog: FirestoreErrorInfo = {
+    correlationId,
     operationType,
-    path,
+    collectionScope: sanitizePathForLog(path),
+    errorCode,
   };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
+
+  // Minimized diagnostic log: strictly zero emails, zero UIDs, zero tokens, zero identity metadata
+  console.error('[NEXUS Data Error]', JSON.stringify(minimizedLog));
+
+  const friendlyMessage =
+    errorCode === 'permission-denied'
+      ? `No cuentas con permisos para realizar esta operación (ref: ${correlationId}).`
+      : `No fue posible completar la operación de datos en este momento (ref: ${correlationId}).`;
+
+  throw new Error(friendlyMessage);
 }
 
-// Startup connectivity verification per Firebase skill guidelines
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-  }
-}
-void testConnection();
+// Connectivity is verified naturally through legitimate authorized queries.
+// Removed unconditional denied probe against /test/connection to avoid unnecessary rule rejections on boot.
 
 function sanitizeText(val: string, maxLength: number): string {
   return val.trim().slice(0, maxLength);
@@ -142,9 +141,31 @@ function normalizeUserRole(val: unknown): UserRole {
   return 'STUDENT';
 }
 
-export async function signInWithGoogle(): Promise<User> {
-  const credential = await signInWithPopup(auth, googleProvider);
-  return credential.user;
+export async function signInWithGoogle(): Promise<User | null> {
+  try {
+    const credential = await signInWithPopup(auth, googleProvider);
+    return credential.user;
+  } catch (err) {
+    const code =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : '';
+    // Automatic graceful fallback to redirect when popups are blocked (common on mobile browsers)
+    if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+      await signInWithRedirect(auth, googleProvider);
+      return null;
+    }
+    throw err;
+  }
+}
+
+export async function completeGoogleRedirectSignIn(): Promise<User | null> {
+  try {
+    const result = await getRedirectResult(auth);
+    return result?.user ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function signOutUser(): Promise<void> {

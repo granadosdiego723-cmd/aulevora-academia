@@ -43,6 +43,7 @@ export type PageRoute =
   | 'contacto'
   | 'acceso'
   | 'legal'
+  | 'not-found'
   | PortalRoute;
 
 export interface School {

@@ -100,7 +100,7 @@ export function ControlLegalModule({ onAuditUpdated }: ControlLegalModuleProps) 
     setErrorMsg(null);
     try {
       const [docs, cfg, reqs, cons] = await Promise.all([
-        listMergedLegalDocuments(),
+        listMergedLegalDocuments(true),
         getLegalEntityConfig(),
         listAllPrivacyRequests().catch(() => []),
         listAllLegalConsents().catch(() => []),
