@@ -12,6 +12,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import type { LegalDocSlug, PageRoute, PortalRoute } from '../types/academy';
 import { EDITORIAL_IMAGES, EditorialImageFrame, NexusLoader } from '../components/MotionPrimitives';
+import { KineticWordReveal } from '../components/CinematicPrimitives';
 
 interface AccessPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -91,15 +92,15 @@ export function AccessPage({ onNavigate, onOpenLegalDoc }: AccessPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left editorial identity & portal overview */}
           <section className="lg:col-span-6 space-y-6">
-            <p className="font-mono-tabular text-xs text-[#00E5FF]">
+            <p className="font-mono-tabular text-xs nexus-neon-cyan">
               Acceso unificado · Control de acceso basado en roles
             </p>
-            <h1
-              className="font-display font-bold tracking-tight text-[#F4F5FA] leading-[1.06]"
-              style={{ fontSize: 'clamp(2.25rem, 4.2vw, 3.6rem)' }}
-            >
-              Un solo acceso para toda la plataforma NEXUS
-            </h1>
+            <KineticWordReveal
+              as="h1"
+              text="Un solo acceso para toda la plataforma NEXUS"
+              highlightWords={['NEXUS']}
+              className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06] text-[clamp(2.25rem,4.2vw,3.6rem)]"
+            />
             <p className="text-sm sm:text-base text-[#9BA3BE] leading-relaxed max-w-xl">
               Inicia sesión una sola vez con tu cuenta de Google. El servidor valida tu identidad y tu rol asignado de forma automática, redirigiéndote directamente al portal autorizado para tu perfil.
             </p>

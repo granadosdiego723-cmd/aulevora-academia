@@ -488,6 +488,126 @@ export function CampusPage({ onNavigate, onSelectCourse }: CampusPageProps) {
                           </div>
                         </section>
 
+                        {/* Real-Data Student Course Progress Summary (Zero Fabricated Metrics) */}
+                        {(() => {
+                          const publishedLessonsCount = courseLessons.length;
+                          const publishedAssessmentsCount = courseAssessments.length;
+                          const gradedCount = courseGrades.length;
+                          const avgScorePercent =
+                            gradedCount > 0
+                              ? Math.round(
+                                  courseGrades.reduce(
+                                    (acc, g) => acc + (g.maxScore > 0 ? (g.score / g.maxScore) * 100 : 0),
+                                    0
+                                  ) / gradedCount
+                                )
+                              : null;
+                          const avgProgressPercent =
+                            gradedCount > 0
+                              ? Math.round(
+                                  courseGrades.reduce((acc, g) => acc + (g.progressPercent || 0), 0) /
+                                    gradedCount
+                                )
+                              : 0;
+                          const projectAssessments = courseAssessments.filter(
+                            (a) =>
+                              a.assessmentType === 'Proyecto práctico' ||
+                              a.assessmentType === 'Entrega final'
+                          );
+                          const projectGrades = courseGrades.filter((g) =>
+                            projectAssessments.some((p) => p.id === g.assessmentId)
+                          );
+                          const activityAssessments = courseAssessments.filter(
+                            (a) => a.assessmentType === 'Quiz' || a.assessmentType === 'Rúbrica'
+                          );
+                          const activityGrades = courseGrades.filter((g) =>
+                            activityAssessments.some((a) => a.id === g.assessmentId)
+                          );
+                          const completedModulesSet = new Set(
+                            courseLessons.map((l) => l.moduleCode).filter(Boolean)
+                          );
+
+                          return (
+                            <section
+                              aria-label="Seguimiento real del estudiante en este curso"
+                              className="nexus-surface rounded-2xl p-5 space-y-4"
+                            >
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                  <p className="font-mono-tabular text-[11px] text-[#22F3FF]">
+                                    SEGUIMIENTO REAL EN NEXUS CAMPUS
+                                  </p>
+                                  <p className="text-xs text-[#9BA3BE]">
+                                    Datos calculados exclusivamente a partir de los registros reales de tu curso.
+                                  </p>
+                                </div>
+                                <span className="font-mono-tabular text-xs font-semibold text-[#F4F5FA]">
+                                  Progreso reportado: {avgProgressPercent}%
+                                </span>
+                              </div>
+
+                              <div className="h-1.5 w-full rounded-full bg-[#090B14] overflow-hidden">
+                                <div
+                                  className="h-full rounded-full transition-all duration-300"
+                                  style={{
+                                    width: `${Math.min(100, Math.max(0, avgProgressPercent))}%`,
+                                    background: 'linear-gradient(90deg, #22F3FF 0%, #A855F7 65%, #FF3B7F 100%)',
+                                  }}
+                                />
+                              </div>
+
+                              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+                                <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                                  <p className="text-[#9BA3BE]">Módulos</p>
+                                  <p className="font-mono-tabular font-semibold text-[#F4F5FA] mt-1">
+                                    {completedModulesSet.size} / {selectedCourse.modules.length}
+                                  </p>
+                                  <p className="text-[10px] text-[#9BA3BE]/75">con lecciones activas</p>
+                                </div>
+                                <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                                  <p className="text-[#9BA3BE]">Lecciones</p>
+                                  <p className="font-mono-tabular font-semibold text-[#F4F5FA] mt-1">
+                                    {publishedLessonsCount}
+                                  </p>
+                                  <p className="text-[10px] text-[#9BA3BE]/75">disponibles</p>
+                                </div>
+                                <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                                  <p className="text-[#9BA3BE]">Actividades / Quiz</p>
+                                  <p className="font-mono-tabular font-semibold text-[#F4F5FA] mt-1">
+                                    {activityGrades.length} / {activityAssessments.length}
+                                  </p>
+                                  <p className="text-[10px] text-[#9BA3BE]/75">calificadas</p>
+                                </div>
+                                <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                                  <p className="text-[#9BA3BE]">Evaluaciones</p>
+                                  <p className="font-mono-tabular font-semibold text-[#F4F5FA] mt-1">
+                                    {gradedCount} / {publishedAssessmentsCount}
+                                  </p>
+                                  <p className="text-[10px] text-[#9BA3BE]/75">registradas</p>
+                                </div>
+                                <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                                  <p className="text-[#9BA3BE]">Calificación</p>
+                                  <p className="font-mono-tabular font-semibold text-[#22F3FF] mt-1">
+                                    {avgScorePercent !== null ? `${avgScorePercent}/100` : 'Sin notas'}
+                                  </p>
+                                  <p className="text-[10px] text-[#9BA3BE]/75">promedio real</p>
+                                </div>
+                                <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                                  <p className="text-[#9BA3BE]">Proyecto final</p>
+                                  <p className="font-mono-tabular font-semibold text-[#F4F5FA] mt-1">
+                                    {projectGrades.length > 0
+                                      ? `${projectGrades[0].score}/${projectGrades[0].maxScore}`
+                                      : projectAssessments.length > 0
+                                      ? 'Pendiente'
+                                      : 'Sin publicar'}
+                                  </p>
+                                  <p className="text-[10px] text-[#9BA3BE]/75">estado real</p>
+                                </div>
+                              </div>
+                            </section>
+                          );
+                        })()}
+
                         {/* Course Inner Tabs */}
                         <div className="flex flex-wrap gap-1.5 nexus-surface rounded-2xl p-1.5">
                           {[

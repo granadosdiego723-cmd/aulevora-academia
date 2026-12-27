@@ -10,6 +10,11 @@ import { Footer } from './components/Footer';
 import { AssistantPanel } from './components/AssistantPanel';
 import { PortalGuard } from './components/PortalGuard';
 import { NEXUS_EASE, PageTransition, ScrollProgressBar } from './components/MotionPrimitives';
+import {
+  AmbientNeuralBackdrop,
+  CinematicCursor,
+  MagneticButton,
+} from './components/CinematicPrimitives';
 import { HomePage } from './pages/HomePage';
 import { AcademyPage } from './pages/AcademyPage';
 import { SchoolsPage } from './pages/SchoolsPage';
@@ -161,7 +166,9 @@ function NexusAppShell() {
       : route;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090B14] text-[#F4F5FA]">
+    <div className="relative min-h-screen flex flex-col bg-[#090B14] text-[#F4F5FA]">
+      <AmbientNeuralBackdrop subtle={isPortalRoute} />
+      <CinematicCursor />
       {!isPortalRoute && <ScrollProgressBar />}
 
       <Navbar
@@ -180,7 +187,7 @@ function NexusAppShell() {
         }}
       />
 
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <AnimatePresence mode="wait">
           <PageTransition routeKey={routeKey}>
             {route === 'inicio' && (
@@ -342,20 +349,24 @@ function NexusAppShell() {
 
       {/* Persistent NEXUS AI Assistant Launcher (hidden in private RBAC portals & dedicated page) */}
       {!isPortalRoute && route !== 'asistente' && !assistantOpen && (
-        <motion.button
-          type="button"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25, ease: NEXUS_EASE }}
-          onClick={() => setAssistantOpen(true)}
-          aria-label="Abrir NEXUS AI Assistant"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-xl nexus-surface-interactive text-[#F4F5FA] shadow-xl cursor-pointer whitespace-nowrap"
-        >
-          <Sparkles className="w-4 h-4 text-[#00E5FF]" />
-          <span className="font-accent text-xs sm:text-sm font-medium tracking-wide">
-            NEXUS AI
-          </span>
-        </motion.button>
+        <div className="fixed bottom-5 right-5 z-40">
+          <MagneticButton>
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, ease: NEXUS_EASE }}
+              onClick={() => setAssistantOpen(true)}
+              aria-label="Abrir NEXUS AI Assistant"
+              className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl nexus-surface-interactive border border-[#00E5FF]/30 text-[#F4F5FA] shadow-[0_0_28px_-8px_rgba(0,229,255,0.45)] cursor-pointer whitespace-nowrap"
+            >
+              <Sparkles className="w-4 h-4 text-[#22F3FF]" />
+              <span className="font-accent text-xs sm:text-sm font-medium tracking-wide nexus-neon-cyan">
+                NEXUS AI
+              </span>
+            </motion.button>
+          </MagneticButton>
+        </div>
       )}
 
       {/* Slide-Over NEXUS AI Assistant Drawer */}

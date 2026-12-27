@@ -4,6 +4,7 @@ import { ADVANCED_PATHWAYS, COURSES, SCHOOLS } from '../data/academyData';
 import type { SchoolId } from '../types/academy';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { RevealBlock } from '../components/MotionPrimitives';
+import { KineticWordReveal } from '../components/CinematicPrimitives';
 
 interface SchoolsPageProps {
   focusedSchoolId?: SchoolId | null;
@@ -41,15 +42,15 @@ export function SchoolsPage({
       <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8 py-16 space-y-20">
         {/* Editorial Header */}
         <section className="space-y-6 pb-12 border-b border-[rgba(244,245,250,0.09)]">
-          <p className="font-mono-tabular text-xs text-[#00E5FF]">
+          <p className="font-mono-tabular text-xs nexus-neon-cyan">
             Arquitectura académica · Cinco escuelas · 40 programas iniciales
           </p>
-          <h1
-            className="font-display font-bold tracking-tight text-[#F4F5FA] max-w-4xl leading-[1.06]"
-            style={{ fontSize: 'clamp(2.35rem, 4.4vw, 3.85rem)' }}
-          >
-            Cinco escuelas accesibles desde cero con lenguaje propio y enfoque práctico
-          </h1>
+          <KineticWordReveal
+            as="h1"
+            text="Cinco escuelas accesibles desde cero con lenguaje propio y enfoque práctico"
+            highlightWords={['Cinco', 'práctico']}
+            className="font-display font-bold tracking-tight nexus-neon-heading max-w-4xl leading-[1.06] text-[clamp(2.35rem,4.4vw,3.85rem)]"
+          />
           <p className="text-sm sm:text-base text-[#9BA3BE] max-w-3xl leading-relaxed">
             Cada escuela reúne 8 programas iniciales de nivel NEXUS 01 — STARTER diseñados para el público general sin conocimientos previos. Las especializaciones futuras se reservan en NEXUS ADVANCED PATHWAYS.
           </p>

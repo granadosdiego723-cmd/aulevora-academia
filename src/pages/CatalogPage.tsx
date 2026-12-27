@@ -12,6 +12,7 @@ import type {
   SchoolId,
 } from '../types/academy';
 import { CourseVisualBanner, RevealBlock } from '../components/MotionPrimitives';
+import { KineticWordReveal, SpotlightTiltCard } from '../components/CinematicPrimitives';
 
 interface CatalogPageProps {
   initialSchoolFilter?: SchoolId | 'all';
@@ -147,7 +148,7 @@ export function CatalogPage({
         {/* Editorial Catalog Header */}
         <section className="space-y-6 pb-10 border-b border-[rgba(244,245,250,0.09)]">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="font-mono-tabular text-xs text-[#00E5FF]">
+            <p className="font-mono-tabular text-xs nexus-neon-cyan">
               Catálogo inicial · Nivel NEXUS 01 — STARTER
             </p>
             <button
@@ -162,12 +163,12 @@ export function CatalogPage({
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-4 max-w-3xl">
-              <h1
-                className="font-display font-bold tracking-tight text-[#F4F5FA] leading-[1.06]"
-                style={{ fontSize: 'clamp(2.35rem, 4.4vw, 3.85rem)' }}
-              >
-                Programas iniciales desde cero en cinco escuelas
-              </h1>
+              <KineticWordReveal
+                as="h1"
+                text="Programas iniciales desde cero en cinco escuelas"
+                highlightWords={['cero', 'escuelas']}
+                className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06] text-[clamp(2.35rem,4.4vw,3.85rem)]"
+              />
               <p className="text-sm sm:text-base text-[#9BA3BE] leading-relaxed">
                 40 programas accesibles pensados para público general sin conocimientos previos. Formación práctica, clara y progresiva para aplicar tecnología, creatividad y habilidades humanas en la vida real.
               </p>
@@ -348,11 +349,12 @@ export function CatalogPage({
             {filteredCourses.map((course) => {
               const school = SCHOOLS.find((s) => s.id === course.schoolId);
               return (
-                <article
+                <SpotlightTiltCard
                   key={course.id}
+                  accentHex={school?.accentHex ?? '#00E5FF'}
                   className="group nexus-surface-interactive rounded-2xl overflow-hidden flex flex-col justify-between"
                 >
-                  <div>
+                  <div className="relative z-10">
                     <div
                       onClick={() => onSelectCourse(course.id)}
                       className="cursor-pointer"
@@ -376,7 +378,7 @@ export function CatalogPage({
 
                       <h2
                         onClick={() => onSelectCourse(course.id)}
-                        className="font-display text-xl font-semibold text-[#F4F5FA] group-hover:text-[#00E5FF] transition-colors cursor-pointer leading-snug"
+                        className="font-display text-xl font-semibold text-[#F4F5FA] group-hover:text-[#22F3FF] transition-colors cursor-pointer leading-snug"
                       >
                         {course.title}
                       </h2>
@@ -387,7 +389,7 @@ export function CatalogPage({
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 space-y-4">
+                  <div className="relative z-10 px-6 pb-6 space-y-4">
                     <div className="pt-4 border-t border-[rgba(244,245,250,0.08)] space-y-2 text-xs">
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-[#9BA3BE]">{course.modality}</span>
@@ -399,7 +401,7 @@ export function CatalogPage({
                         <span
                           className={
                             course.publicationStatus === 'Publicado — Catálogo Inicial'
-                              ? 'text-[#00E5FF]'
+                              ? 'text-[#22F3FF]'
                               : 'text-[#C83DFF]'
                           }
                         >
@@ -429,7 +431,7 @@ export function CatalogPage({
                       </button>
                     </div>
                   </div>
-                </article>
+                </SpotlightTiltCard>
               );
             })}
           </div>

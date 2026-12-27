@@ -2,23 +2,32 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Award,
   BookOpen,
-  Check,
   CheckCircle2,
   ClipboardList,
-  Code2,
-  Copy,
-  Download,
+  Clock,
+  Compass,
   FileText,
   GraduationCap,
   Layers,
+  LayoutGrid,
+  List,
+  Play,
   ShieldCheck,
-  Table2,
+  Sparkles,
 } from 'lucide-react';
 import {
   MarkdownArticle,
-  extractMarkdownHeadings,
+  splitMarkdownIntoSubtopics,
 } from '../components/MarkdownArticle';
+import { RevealBlock } from '../components/MotionPrimitives';
+import { SpotlightTiltCard } from '../components/CinematicPrimitives';
+import { useAuth } from '../context/AuthContext';
+import {
+  extractStudentEvaluationSections,
+  extractStudentManualSections,
+} from '../utils/courseDocParser';
 import type { PageRoute } from '../types/academy';
 
 interface CollectionDocMeta {
@@ -85,49 +94,77 @@ interface CollectionPageProps {
   onNavigate: (route: PageRoute) => void;
 }
 
-type OverviewTab = 'cursos' | 'matriz';
-type ActiveDocSelection = string | 'SCHEMA_JSON';
+type StudentViewArea =
+  | 'OVERVIEW'
+  | '01_MODULO_1'
+  | '02_MODULO_2'
+  | '03_MODULO_3'
+  | '04_MODULO_4'
+  | '05_MODULO_5'
+  | '06_MODULO_6'
+  | 'PROJECT_EVAL'
+  | 'RESOURCES';
+
+const MODULE_AREA_ORDER: StudentViewArea[] = [
+  'OVERVIEW',
+  '01_MODULO_1',
+  '02_MODULO_2',
+  '03_MODULO_3',
+  '04_MODULO_4',
+  '05_MODULO_5',
+  '06_MODULO_6',
+  'PROJECT_EVAL',
+  'RESOURCES',
+];
+
+function isModuleArea(area: StudentViewArea): boolean {
+  return /^0[1-6]_MODULO_\d$/.test(area);
+}
 
 export function CollectionPage({
   initialCourseCode = null,
   onSelectCourseCode,
   onNavigate,
 }: CollectionPageProps) {
+  const { user, rbacSession } = useAuth();
   const [indexData, setIndexData] = useState<CollectionIndexPayload | null>(null);
   const [indexLoading, setIndexLoading] = useState(true);
   const [indexError, setIndexError] = useState<string | null>(null);
 
-  const [overviewTab, setOverviewTab] = useState<OverviewTab>('cursos');
-  const [matrixMarkdown, setMatrixMarkdown] = useState<string>('');
-  const [matrixLoading, setMatrixLoading] = useState(false);
-
   const [selectedCode, setSelectedCode] = useState<string | null>(
     initialCourseCode ? initialCourseCode.toUpperCase() : null
   );
-  const [activeDoc, setActiveDoc] = useState<ActiveDocSelection>('00_MANUAL_GENERAL');
+  const [activeArea, setActiveArea] = useState<StudentViewArea>('OVERVIEW');
+  const [lastModuleVisited, setLastModuleVisited] = useState<StudentViewArea>('01_MODULO_1');
+
+  // Loaded raw markdown per active area
   const [docMarkdown, setDocMarkdown] = useState<string>('');
-  const [schemaJsonText, setSchemaJsonText] = useState<string>('');
   const [docLoading, setDocLoading] = useState(false);
   const [docError, setDocError] = useState<string | null>(null);
-  const [copiedJson, setCopiedJson] = useState(false);
 
-  // Keep local state in sync when hash param changes
+  // Student section selectors inside Overview, Modules, and Project/Eval
+  const [activeOverviewIdx, setActiveOverviewIdx] = useState(0);
+  const [activeEvalIdx, setActiveEvalIdx] = useState(0);
+  const [readingMode, setReadingMode] = useState<'subtopics' | 'full'>('subtopics');
+  const [activeSubtopicIdx, setActiveSubtopicIdx] = useState(0);
+
   useEffect(() => {
     const normalized = initialCourseCode ? initialCourseCode.toUpperCase() : null;
     setSelectedCode(normalized);
     if (normalized) {
-      setActiveDoc('00_MANUAL_GENERAL');
+      setActiveArea('OVERVIEW');
+      setActiveOverviewIdx(0);
+      setActiveSubtopicIdx(0);
     }
   }, [initialCourseCode]);
 
-  // Fetch collection index
   useEffect(() => {
     let cancelled = false;
     setIndexLoading(true);
     setIndexError(null);
     fetch('/api/collection')
       .then(async (res) => {
-        if (!res.ok) throw new Error('No se pudo cargar el índice de la Primera Colección.');
+        if (!res.ok) throw new Error('No se pudo cargar el índice de cursos.');
         return (await res.json()) as CollectionIndexPayload;
       })
       .then((data) => {
@@ -147,94 +184,85 @@ export function CollectionPage({
     };
   }, []);
 
-  // Fetch comparative matrix markdown when matrix tab is selected
-  useEffect(() => {
-    if (overviewTab !== 'matriz' || matrixMarkdown) return;
-    let cancelled = false;
-    setMatrixLoading(true);
-    fetch('/api/collection/matrix')
-      .then(async (res) => {
-        if (!res.ok) throw new Error('No se pudo cargar la matriz comparativa.');
-        return (await res.json()) as { markdown: string };
-      })
-      .then((data) => {
-        if (!cancelled) {
-          setMatrixMarkdown(data.markdown);
-          setMatrixLoading(false);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setMatrixLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [overviewTab, matrixMarkdown]);
-
   const selectedCourse = useMemo(() => {
     if (!indexData || !selectedCode) return null;
     return indexData.courses.find((c) => c.code === selectedCode) || null;
   }, [indexData, selectedCode]);
 
-  // Fetch active course document or schema
+  const backendDocKey = useMemo(() => {
+    if (activeArea === 'OVERVIEW') return '00_MANUAL_GENERAL';
+    if (activeArea === 'PROJECT_EVAL') return '07_EVALUACIONES_Y_PROYECTO';
+    if (activeArea === 'RESOURCES') return '08_GLOSARIO_Y_BIBLIOGRAFIA';
+    return activeArea;
+  }, [activeArea]);
+
   useEffect(() => {
     if (!selectedCourse) return;
     let cancelled = false;
     setDocLoading(true);
     setDocError(null);
 
-    if (activeDoc === 'SCHEMA_JSON') {
-      fetch(`/api/collection/${selectedCourse.code}/schema`)
-        .then(async (res) => {
-          if (!res.ok) throw new Error('No se pudo cargar el esquema JSON de NEXUS CAMPUS.');
-          return (await res.json()) as { schema: Record<string, unknown> };
-        })
-        .then((data) => {
-          if (!cancelled) {
-            setSchemaJsonText(JSON.stringify(data.schema, null, 2));
-            setDocLoading(false);
-          }
-        })
-        .catch((err: unknown) => {
-          if (!cancelled) {
-            setDocError(err instanceof Error ? err.message : 'Error cargando esquema.');
-            setDocLoading(false);
-          }
-        });
-    } else {
-      fetch(`/api/collection/${selectedCourse.code}/doc/${activeDoc}`)
-        .then(async (res) => {
-          if (!res.ok) throw new Error('No se pudo cargar el contenido del documento.');
-          return (await res.json()) as { markdown: string };
-        })
-        .then((data) => {
-          if (!cancelled) {
-            setDocMarkdown(data.markdown);
-            setDocLoading(false);
-          }
-        })
-        .catch((err: unknown) => {
-          if (!cancelled) {
-            setDocError(err instanceof Error ? err.message : 'Error cargando contenido.');
-            setDocLoading(false);
-          }
-        });
-    }
+    fetch(`/api/collection/${selectedCourse.code}/doc/${backendDocKey}`)
+      .then(async (res) => {
+        if (!res.ok) throw new Error('No se pudo cargar el contenido del curso.');
+        return (await res.json()) as { markdown: string };
+      })
+      .then((data) => {
+        if (!cancelled) {
+          setDocMarkdown(data.markdown);
+          setActiveSubtopicIdx(0);
+          setActiveOverviewIdx(0);
+          setActiveEvalIdx(0);
+          setDocLoading(false);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setDocError(err instanceof Error ? err.message : 'Error cargando contenido.');
+          setDocLoading(false);
+        }
+      });
 
     return () => {
       cancelled = true;
     };
-  }, [selectedCourse, activeDoc]);
+  }, [selectedCourse, backendDocKey]);
 
-  const headings = useMemo(() => {
-    if (activeDoc === 'SCHEMA_JSON' || !docMarkdown) return [];
-    return extractMarkdownHeadings(docMarkdown).filter((h) => h.level === 2);
-  }, [activeDoc, docMarkdown]);
+  // Student-filtered sections (omitting internal ficha técnica, justificación, resumen interno, manual tracking & teacher key)
+  const studentOverviewSections = useMemo(() => {
+    if (activeArea !== 'OVERVIEW' || !docMarkdown) return [];
+    return extractStudentManualSections(docMarkdown);
+  }, [activeArea, docMarkdown]);
+
+  const studentEvalSections = useMemo(() => {
+    if (activeArea !== 'PROJECT_EVAL' || !docMarkdown) return [];
+    return extractStudentEvaluationSections(docMarkdown);
+  }, [activeArea, docMarkdown]);
+
+  const moduleSubtopics = useMemo(() => {
+    if (!docMarkdown || activeArea === 'OVERVIEW' || activeArea === 'PROJECT_EVAL') return [];
+    return splitMarkdownIntoSubtopics(docMarkdown);
+  }, [activeArea, docMarkdown]);
+
+  const safeOverviewIdx =
+    studentOverviewSections.length > 0
+      ? Math.min(activeOverviewIdx, studentOverviewSections.length - 1)
+      : 0;
+  const activeOverviewSection = studentOverviewSections[safeOverviewIdx] ?? null;
+
+  const safeEvalIdx =
+    studentEvalSections.length > 0 ? Math.min(activeEvalIdx, studentEvalSections.length - 1) : 0;
+  const activeEvalSection = studentEvalSections[safeEvalIdx] ?? null;
+
+  const safeSubtopicIdx =
+    moduleSubtopics.length > 0 ? Math.min(activeSubtopicIdx, moduleSubtopics.length - 1) : 0;
+  const activeSubtopic = moduleSubtopics[safeSubtopicIdx] ?? null;
 
   const handleOpenCourse = useCallback(
-    (code: string, docKey: ActiveDocSelection = '00_MANUAL_GENERAL') => {
+    (code: string, area: StudentViewArea = 'OVERVIEW') => {
       setSelectedCode(code);
-      setActiveDoc(docKey);
+      setActiveArea(area);
+      if (isModuleArea(area)) setLastModuleVisited(area);
       onSelectCourseCode(code);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -247,109 +275,70 @@ export function CollectionPage({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [onSelectCourseCode]);
 
-  const handleSelectDoc = useCallback((docKey: ActiveDocSelection) => {
-    setActiveDoc(docKey);
+  const handleSelectArea = useCallback((area: StudentViewArea) => {
+    setActiveArea(area);
+    if (isModuleArea(area)) setLastModuleVisited(area);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleDownloadActive = useCallback(() => {
-    if (!selectedCourse) return;
-    const isJson = activeDoc === 'SCHEMA_JSON';
-    const content = isJson ? schemaJsonText : docMarkdown;
-    if (!content) return;
-    const filename = isJson
-      ? `${selectedCourse.code}_nexus-campus-schema.json`
-      : `${selectedCourse.code}_${activeDoc}.md`;
-    const blob = new Blob([content], {
-      type: isJson ? 'application/json;charset=utf-8' : 'text/markdown;charset=utf-8',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  }, [selectedCourse, activeDoc, schemaJsonText, docMarkdown]);
-
-  const handleCopyJson = useCallback(async () => {
-    if (!schemaJsonText) return;
-    try {
-      await navigator.clipboard.writeText(schemaJsonText);
-      setCopiedJson(true);
-      window.setTimeout(() => setCopiedJson(false), 1800);
-    } catch {
-      setCopiedJson(false);
-    }
-  }, [schemaJsonText]);
-
-  // Previous / Next doc navigation inside course reader
-  const docSequence: ActiveDocSelection[] = useMemo(() => {
-    if (!selectedCourse) return [];
-    return [...selectedCourse.docs.map((d) => d.key), 'SCHEMA_JSON'];
-  }, [selectedCourse]);
-
-  const activeDocIdx = docSequence.indexOf(activeDoc);
-  const prevDocKey = activeDocIdx > 0 ? docSequence[activeDocIdx - 1] : null;
-  const nextDocKey =
-    activeDocIdx >= 0 && activeDocIdx < docSequence.length - 1
-      ? docSequence[activeDocIdx + 1]
+  const activeAreaIdx = MODULE_AREA_ORDER.indexOf(activeArea);
+  const prevArea = activeAreaIdx > 0 ? MODULE_AREA_ORDER[activeAreaIdx - 1] : null;
+  const nextArea =
+    activeAreaIdx >= 0 && activeAreaIdx < MODULE_AREA_ORDER.length - 1
+      ? MODULE_AREA_ORDER[activeAreaIdx + 1]
       : null;
 
-  const getDocShortLabel = (key: ActiveDocSelection): string => {
-    if (key === 'SCHEMA_JSON') return 'Esquema JSON';
-    if (key === '00_MANUAL_GENERAL') return 'Manual General';
-    if (key === '07_EVALUACIONES_Y_PROYECTO') return 'Evaluaciones y Proyecto';
-    if (key === '08_GLOSARIO_Y_BIBLIOGRAFIA') return 'Glosario y Bibliografía';
-    const m = key.match(/^0([1-6])_MODULO_\d$/);
-    if (m) return `Módulo ${m[1]}`;
-    return key;
+  const getAreaShortLabel = (area: StudentViewArea): string => {
+    if (area === 'OVERVIEW') return 'Ficha del curso';
+    if (area === 'PROJECT_EVAL') return 'Proyecto y evaluaciones';
+    if (area === 'RESOURCES') return 'Bibliografía y recursos';
+    const m = area.match(/^0([1-6])_MODULO_\d$/);
+    return m ? `Módulo ${m[1]}` : area;
   };
 
   return (
     <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-10 sm:py-14 space-y-10">
-      {/* Persistent Editorial Status Banner */}
-      <div className="rounded-xl border border-[#00E5FF]/25 bg-[#0E152B]/90 px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono-tabular bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              ACCESO PÚBLICO ABIERTO
-            </span>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono-tabular bg-[#7653D6]/20 text-[#D4C5FF] border border-[#7653D6]/35">
-              BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm text-[#B8C0DA] leading-relaxed">
-            Propuesta formativa interna de <strong>NEXUS ACADEMY</strong> (evaluación propuesta: 30 % actividades, 30 % cuestionarios, 40 % proyecto integrador; mínimo sugerido 70/100). Sin RVOE, acreditación oficial ni reconocimiento externo. Fuentes verificadas el{' '}
-            <span className="font-mono-tabular text-[#F4F5FA]">
-              {indexData?.verificationDate || '2026-12-26'}
-            </span>
-            .
-          </p>
+      {/* Compact Institutional Transparency Bar */}
+      <div className="rounded-xl border border-[#22F3FF]/20 bg-[#0E152B]/85 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#B8C0DA]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-tabular bg-[#00E5FF]/15 text-[#22F3FF] border border-[#00E5FF]/30">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            VISTA DEL ESTUDIANTE · ACCESO ABIERTO
+          </span>
+          <span>
+            Primera Colección <strong className="text-[#F4F5FA]">NEXUS 01 STARTER</strong> · Borrador académico en revisión institucional (sin RVOE ni acreditación externa).
+          </span>
         </div>
 
-        {selectedCourse && (
-          <button
-            type="button"
-            onClick={handleBackToOverview}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary whitespace-nowrap self-start lg:self-center cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Ver los 5 cursos
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {rbacSession?.role === 'SUPER_ADMIN' && (
+            <button
+              type="button"
+              onClick={() => onNavigate('admin')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono-tabular text-[#D8B4FE] bg-[#7653D6]/15 border border-[#7653D6]/35 hover:bg-[#7653D6]/25 transition-colors cursor-pointer"
+            >
+              Documentación interna (ADMIN)
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
+          {selectedCourse && (
+            <button
+              type="button"
+              onClick={handleBackToOverview}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Ver los 5 cursos
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Loading / Error State */}
       {indexLoading && (
         <div className="rounded-2xl border border-[rgba(244,245,250,0.09)] bg-[#101426]/80 p-10 text-center space-y-3">
-          <p className="font-display text-lg text-[#F4F5FA]">
-            Cargando Primera Colección Académica…
-          </p>
+          <p className="font-display text-lg text-[#F4F5FA]">Cargando cursos…</p>
           <p className="text-sm text-[#9BA3BE]">
-            Obteniendo los 5 cursos completos, 30 módulos y 90 lecciones desarrolladas.
+            Preparando la Primera Colección Académica de NEXUS ACADEMY.
           </p>
         </div>
       )}
@@ -368,14 +357,14 @@ export function CollectionPage({
       )}
 
       {/* ================================================================= */}
-      {/* VIEW 1: COLLECTION OVERVIEW (5 COURSES + COMPARATIVE MATRIX)       */}
+      {/* VIEW 1: STUDENT COLLECTION OVERVIEW (5 CLEAN COURSE CARDS)        */}
       {/* ================================================================= */}
       {indexData && !selectedCourse && (
         <>
           <section className="space-y-6 pb-8 border-b border-[rgba(244,245,250,0.09)]">
             <div className="space-y-4 max-w-4xl">
               <p className="font-mono-tabular text-xs sm:text-sm nexus-neon-cyan tracking-wide">
-                NEXUS ACADEMY · PRIMERA COLECCIÓN ACADÉMICA · NIVEL NEXUS 01 STARTER
+                NEXUS ACADEMY · PRIMERA COLECCIÓN · NIVEL NEXUS 01 STARTER
               </p>
               <h1
                 className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06]"
@@ -385,20 +374,17 @@ export function CollectionPage({
                 <span className="nexus-text-gradient">aprender desde cero</span>
               </h1>
               <p className="text-base sm:text-lg text-[#9BA3BE] leading-relaxed max-w-3xl">
-                Explora y lee gratuitamente el desarrollo educativo íntegro de la Primera Colección de NEXUS ACADEMY siguiendo el método{' '}
-                <span className="text-[#F4F5FA] font-medium">Aprender → Aplicar → Crear</span>: manuales generales, 30 módulos, 90 lecciones autosuficientes, actividades prácticas sin costo, evaluaciones con retroalimentación, proyectos integradores, rúbricas de 100 puntos, glosarios y bibliografía verificada.
+                Elige tu curso y avanza a tu ritmo con nuestro método{' '}
+                <span className="text-[#F4F5FA] font-medium">Aprender → Aplicar → Crear</span>. Cada curso incluye 6 módulos prácticos, 18 lecciones divididas en subtemas, actividades sin herramientas de pago, evaluaciones interactivas y un proyecto integrador.
               </p>
             </div>
 
-            {/* Collection Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 max-w-3xl">
               {[
-                { label: 'Cursos completos', value: String(indexData.totals.courses), accent: '#00E5FF' },
-                { label: 'Horas totales', value: `${indexData.totals.hours} h`, accent: '#F4F5FA' },
-                { label: 'Módulos (2 h c/u)', value: String(indexData.totals.modules), accent: '#A78BFA' },
-                { label: 'Lecciones completas', value: String(indexData.totals.lessons), accent: '#C83DFF' },
-                { label: 'Reactivos evaluativos', value: String(indexData.totals.questions), accent: '#38BDF8' },
-                { label: 'Fuentes verificadas', value: String(indexData.totals.references), accent: '#34D399' },
+                { label: 'Cursos iniciales', value: String(indexData.totals.courses), accent: '#22F3FF' },
+                { label: 'Duración por curso', value: '12 h', accent: '#F4F5FA' },
+                { label: 'Módulos prácticos', value: String(indexData.totals.modules), accent: '#A855F7' },
+                { label: 'Lecciones paso a paso', value: String(indexData.totals.lessons), accent: '#FF5CA8' },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -414,43 +400,15 @@ export function CollectionPage({
                 </div>
               ))}
             </div>
-
-            {/* View Tabs: 5 Courses vs Comparative Matrix */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setOverviewTab('cursos')}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                  overviewTab === 'cursos'
-                    ? 'nexus-btn-primary'
-                    : 'nexus-btn-secondary text-[#9BA3BE] hover:text-[#F4F5FA]'
-                }`}
-              >
-                <BookOpen className="w-4 h-4" />
-                Los 5 Cursos Completos
-              </button>
-              <button
-                type="button"
-                onClick={() => setOverviewTab('matriz')}
-                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                  overviewTab === 'matriz'
-                    ? 'nexus-btn-primary'
-                    : 'nexus-btn-secondary text-[#9BA3BE] hover:text-[#F4F5FA]'
-                }`}
-              >
-                <Table2 className="w-4 h-4" />
-                Matriz Comparativa e Informe de Calidad
-              </button>
-            </div>
           </section>
 
-          {overviewTab === 'cursos' ? (
-            <section className="space-y-6">
-              <div className="grid grid-cols-1 gap-6">
-                {indexData.courses.map((course, idx) => (
-                  <article
-                    key={course.code}
-                    className="rounded-2xl border border-[rgba(244,245,250,0.1)] bg-[#101426]/85 hover:border-[rgba(244,245,250,0.22)] transition-all overflow-hidden"
+          <section className="space-y-6">
+            <div className="grid grid-cols-1 gap-6">
+              {indexData.courses.map((course, idx) => (
+                <RevealBlock key={course.code} delay={idx * 0.05}>
+                  <SpotlightTiltCard
+                    accentHex={course.accentHex}
+                    className="rounded-2xl nexus-surface-interactive overflow-hidden"
                   >
                     <div
                       className="h-1 w-full"
@@ -458,7 +416,7 @@ export function CollectionPage({
                         background: `linear-gradient(90deg, ${course.accentHex} 0%, rgba(118,83,214,0.35) 100%)`,
                       }}
                     />
-                    <div className="p-6 sm:p-8 space-y-6">
+                    <div className="relative z-10 p-6 sm:p-8 space-y-6">
                       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
                         <div className="space-y-3 max-w-3xl">
                           <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono-tabular">
@@ -469,12 +427,12 @@ export function CollectionPage({
                                 borderColor: `${course.accentHex}44`,
                               }}
                             >
-                              CURSO {idx + 1} · {course.code}
+                              {course.code}
                             </span>
                             <span className="text-[#9BA3BE]">{course.school}</span>
                             <span className="text-[#9BA3BE]">·</span>
                             <span className="text-[#D2D7EA]">
-                              {course.durationHours} horas · {course.modality}
+                              {course.level} · {course.durationHours} h · {course.modality}
                             </span>
                           </div>
 
@@ -490,77 +448,37 @@ export function CollectionPage({
                         <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
                           <button
                             type="button"
-                            onClick={() => handleOpenCourse(course.code, '00_MANUAL_GENERAL')}
+                            onClick={() => handleOpenCourse(course.code, '01_MODULO_1')}
                             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium nexus-btn-primary whitespace-nowrap cursor-pointer"
                           >
-                            Leer curso completo
-                            <ArrowRight className="w-4 h-4" />
+                            <Play className="w-4 h-4" />
+                            Continuar aprendiendo
                           </button>
                           <button
                             type="button"
-                            onClick={() =>
-                              handleOpenCourse(course.code, '07_EVALUACIONES_Y_PROYECTO')
-                            }
+                            onClick={() => handleOpenCourse(course.code, 'OVERVIEW')}
                             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium nexus-btn-secondary whitespace-nowrap cursor-pointer"
                           >
-                            <ClipboardList className="w-3.5 h-3.5" />
-                            Evaluaciones y Proyecto
+                            Ver ficha del curso
+                            <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </div>
 
-                      {/* Quick metrics strip */}
-                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
-                        <div className="rounded-lg bg-[#0A0E1C] border border-[rgba(244,245,250,0.07)] px-3 py-2">
-                          <span className="text-[#9BA3BE] block">Módulos</span>
-                          <span className="font-mono-tabular font-semibold text-[#F4F5FA]">
-                            {course.modulesCount} módulos (2 h c/u)
-                          </span>
-                        </div>
-                        <div className="rounded-lg bg-[#0A0E1C] border border-[rgba(244,245,250,0.07)] px-3 py-2">
-                          <span className="text-[#9BA3BE] block">Lecciones</span>
-                          <span className="font-mono-tabular font-semibold text-[#F4F5FA]">
-                            {course.lessonsCount} desarrolladas
-                          </span>
-                        </div>
-                        <div className="rounded-lg bg-[#0A0E1C] border border-[rgba(244,245,250,0.07)] px-3 py-2">
-                          <span className="text-[#9BA3BE] block">Actividades</span>
-                          <span className="font-mono-tabular font-semibold text-[#F4F5FA]">
-                            {course.activitiesCount} prácticas + 1 proyecto
-                          </span>
-                        </div>
-                        <div className="rounded-lg bg-[#0A0E1C] border border-[rgba(244,245,250,0.07)] px-3 py-2">
-                          <span className="text-[#9BA3BE] block">Evaluaciones</span>
-                          <span className="font-mono-tabular font-semibold text-[#F4F5FA]">
-                            {course.questionsCount} reactivos A–D
-                          </span>
-                        </div>
-                        <div className="rounded-lg bg-[#0A0E1C] border border-[rgba(244,245,250,0.07)] px-3 py-2">
-                          <span className="text-[#9BA3BE] block">Glosario</span>
-                          <span className="font-mono-tabular font-semibold text-[#F4F5FA]">
-                            {course.glossaryCount} términos
-                          </span>
-                        </div>
-                        <div className="rounded-lg bg-[#0A0E1C] border border-[rgba(244,245,250,0.07)] px-3 py-2">
-                          <span className="text-[#9BA3BE] block">Bibliografía</span>
-                          <span className="font-mono-tabular font-semibold text-[#34D399]">
-                            {course.referencesCount} fuentes verificadas
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Module Quick-Jump Pills */}
-                      <div className="space-y-2.5 pt-1 border-t border-[rgba(244,245,250,0.07)]">
+                      {/* Clean 6-Module Program Strip */}
+                      <div className="space-y-2.5 pt-3 border-t border-[rgba(244,245,250,0.08)]">
                         <p className="text-xs font-mono-tabular text-[#9BA3BE]">
-                          Acceso directo a los 6 módulos:
+                          Programa de {course.modulesCount} módulos ({course.lessonsCount} lecciones):
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                           {course.modules.map((mod) => (
                             <button
                               key={mod.moduleId}
                               type="button"
-                              onClick={() => handleOpenCourse(course.code, mod.docKey)}
-                              className="text-left rounded-lg px-3.5 py-2.5 bg-[#0A0E1C] hover:bg-[#161D38] border border-[rgba(244,245,250,0.07)] hover:border-[rgba(244,245,250,0.2)] transition-colors cursor-pointer group"
+                              onClick={() =>
+                                handleOpenCourse(course.code, mod.docKey as StudentViewArea)
+                              }
+                              className="text-left rounded-lg px-3.5 py-2.5 bg-[#0A0E1C] hover:bg-[#161D38] border border-[rgba(244,245,250,0.07)] hover:border-[rgba(244,245,250,0.22)] transition-colors cursor-pointer group"
                             >
                               <span
                                 className="text-[11px] font-mono-tabular block"
@@ -576,7 +494,7 @@ export function CollectionPage({
                         </div>
                       </div>
 
-                      {/* Final Project Highlight */}
+                      {/* Clean Project & Evaluation Summary */}
                       <div className="rounded-xl bg-[#0B1020] border border-[rgba(244,245,250,0.07)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
                         <div className="flex items-start sm:items-center gap-2.5">
                           <GraduationCap
@@ -584,45 +502,39 @@ export function CollectionPage({
                             style={{ color: course.accentHex }}
                           />
                           <span className="text-[#9BA3BE]">
-                            <strong className="text-[#F4F5FA]">Proyecto integrador (40 % · rúbrica 100 pts):</strong>{' '}
+                            <strong className="text-[#F4F5FA]">Proyecto integrador (40 %):</strong>{' '}
                             {course.finalProjectName}
                           </span>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => handleOpenCourse(course.code, 'SCHEMA_JSON')}
-                          className="inline-flex items-center gap-1.5 text-xs font-mono-tabular text-[#00E5FF] hover:underline whitespace-nowrap cursor-pointer"
-                        >
-                          <Code2 className="w-3.5 h-3.5" />
-                          Ver JSON NEXUS CAMPUS
-                        </button>
+                        <span className="font-mono-tabular text-xs text-[#9BA3BE] whitespace-nowrap shrink-0">
+                          30 % prácticas · 30 % cuestionarios · 40 % proyecto
+                        </span>
                       </div>
                     </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ) : (
-            <section className="rounded-2xl border border-[rgba(244,245,250,0.1)] bg-[#101426]/85 p-6 sm:p-10 space-y-6">
-              {matrixLoading ? (
-                <p className="text-sm text-[#9BA3BE]">Cargando matriz comparativa…</p>
-              ) : (
-                <MarkdownArticle markdown={matrixMarkdown} accentHex="#00E5FF" />
-              )}
-            </section>
-          )}
+                  </SpotlightTiltCard>
+                </RevealBlock>
+              ))}
+            </div>
+          </section>
         </>
       )}
 
       {/* ================================================================= */}
-      {/* VIEW 2: FULL INTERACTIVE COURSE READER (ALL 10 FILES PER COURSE)   */}
+      {/* VIEW 2: STUDENT COURSE SHEET & LEARNING WORKSPACE                 */}
       {/* ================================================================= */}
       {selectedCourse && (
         <div className="space-y-6">
-          {/* Course Header Bar */}
-          <div className="rounded-2xl border border-[rgba(244,245,250,0.1)] bg-[#101426]/90 p-6 sm:p-7 space-y-4">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div className="space-y-2">
+          {/* Modern Course Sheet Hero Header (Section 4 — Experiencia Visual) */}
+          <section className="nexus-surface rounded-2xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-1"
+              style={{
+                background: `linear-gradient(90deg, ${selectedCourse.accentHex} 0%, #7653D6 55%, #C83DFF 100%)`,
+              }}
+            />
+            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+              <div className="space-y-3 max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular">
                   <span
                     className="px-2.5 py-1 rounded-md font-semibold bg-[#090B14] border"
@@ -635,41 +547,84 @@ export function CollectionPage({
                   </span>
                   <span className="text-[#9BA3BE]">{selectedCourse.school}</span>
                   <span className="text-[#9BA3BE]">·</span>
+                  <span className="text-[#D2D7EA]">{selectedCourse.level}</span>
+                  <span className="text-[#9BA3BE]">·</span>
                   <span className="text-[#D2D7EA]">
-                    {selectedCourse.level} · {selectedCourse.durationHours} h ·{' '}
-                    {selectedCourse.modality}
+                    {selectedCourse.durationHours} horas ({selectedCourse.modulesCount} módulos)
                   </span>
                 </div>
-                <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#F4F5FA] tracking-tight">
+
+                <h1 className="font-display font-bold text-2xl sm:text-4xl text-[#F4F5FA] tracking-tight leading-tight">
                   {selectedCourse.title}
                 </h1>
+
+                <p className="text-sm sm:text-base text-[#B8C0DA] leading-relaxed">
+                  {selectedCourse.description}
+                </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
                 <button
                   type="button"
-                  onClick={handleDownloadActive}
-                  disabled={docLoading}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer disabled:opacity-50"
+                  onClick={() =>
+                    handleSelectArea(activeArea === 'OVERVIEW' ? lastModuleVisited : '01_MODULO_1')
+                  }
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium nexus-btn-primary whitespace-nowrap cursor-pointer"
                 >
-                  <Download className="w-4 h-4" />
-                  Descargar {activeDoc === 'SCHEMA_JSON' ? 'JSON' : 'Markdown'}
+                  <Play className="w-4 h-4" />
+                  {activeArea === 'OVERVIEW' ? 'Continuar aprendiendo' : 'Ir al Módulo 1'}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('inscripciones')}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
-                >
-                  Solicitar inscripción
-                </button>
+                {user && rbacSession ? (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('campus')}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium nexus-btn-secondary whitespace-nowrap cursor-pointer"
+                  >
+                    <Award className="w-3.5 h-3.5 text-[#22F3FF]" />
+                    Ver mi seguimiento en CAMPUS
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('inscripciones')}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium nexus-btn-secondary whitespace-nowrap cursor-pointer"
+                  >
+                    Solicitar inscripción
+                  </button>
+                )}
               </div>
             </div>
 
-            {/* Quick Course Switcher */}
+            {/* Clean Visual Metrics + Course Switcher */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[rgba(244,245,250,0.08)] text-xs">
+              <div className="rounded-xl bg-[#0A0E1C]/90 border border-[rgba(244,245,250,0.07)] px-3.5 py-2.5">
+                <span className="text-[#9BA3BE] block">Duración y modalidad</span>
+                <span className="font-medium text-[#F4F5FA]">
+                  {selectedCourse.durationHours} h · {selectedCourse.modality}
+                </span>
+              </div>
+              <div className="rounded-xl bg-[#0A0E1C]/90 border border-[rgba(244,245,250,0.07)] px-3.5 py-2.5">
+                <span className="text-[#9BA3BE] block">Programa modular</span>
+                <span className="font-medium text-[#F4F5FA]">
+                  {selectedCourse.modulesCount} módulos · {selectedCourse.lessonsCount} lecciones
+                </span>
+              </div>
+              <div className="rounded-xl bg-[#0A0E1C]/90 border border-[rgba(244,245,250,0.07)] px-3.5 py-2.5">
+                <span className="text-[#9BA3BE] block">Evaluación sugerida</span>
+                <span className="font-medium text-[#F4F5FA]">
+                  30 % prácticas · 30 % quiz · 40 % proyecto
+                </span>
+              </div>
+              <div className="rounded-xl bg-[#0A0E1C]/90 border border-[rgba(244,245,250,0.07)] px-3.5 py-2.5">
+                <span className="text-[#9BA3BE] block">Acreditación interna</span>
+                <span className="font-medium text-[#22F3FF]">Mínimo sugerido 70 / 100</span>
+              </div>
+            </div>
+
             {indexData && (
-              <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[rgba(244,245,250,0.08)]">
+              <div className="flex flex-wrap items-center gap-2 pt-2">
                 <span className="text-xs font-mono-tabular text-[#9BA3BE] mr-1">
-                  Cambiar de curso:
+                  Otros cursos:
                 </span>
                 {indexData.courses.map((c) => {
                   const isCurrent = c.code === selectedCourse.code;
@@ -677,10 +632,10 @@ export function CollectionPage({
                     <button
                       key={c.code}
                       type="button"
-                      onClick={() => handleOpenCourse(c.code, '00_MANUAL_GENERAL')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-mono-tabular transition-colors cursor-pointer ${
+                      onClick={() => handleOpenCourse(c.code, 'OVERVIEW')}
+                      className={`px-3 py-1 rounded-lg text-xs font-mono-tabular transition-colors cursor-pointer ${
                         isCurrent
-                          ? 'bg-[#1A2242] text-[#F4F5FA] border border-[#00E5FF]/45'
+                          ? 'bg-[#1A2242] text-[#22F3FF] border border-[#22F3FF]/45'
                           : 'bg-[#090B14] text-[#9BA3BE] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.08)]'
                       }`}
                     >
@@ -690,175 +645,539 @@ export function CollectionPage({
                 })}
               </div>
             )}
-          </div>
+          </section>
 
-          {/* 2-Column Reader Layout */}
+          {/* 2-Column Student Workspace */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left Sidebar: Full 10-Document Course Navigator */}
+            {/* Left Clean Student Course Navigator (ONLY student-facing sections) */}
             <aside className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20 space-y-4">
-              <div className="rounded-2xl border border-[rgba(244,245,250,0.1)] bg-[#101426]/90 p-4 space-y-2">
+              <div className="rounded-2xl border border-[rgba(244,245,250,0.1)] bg-[#101426]/90 p-4 space-y-3">
                 <div className="flex items-center gap-2 px-2 pb-2 border-b border-[rgba(244,245,250,0.08)]">
-                  <Layers className="w-4 h-4 text-[#00E5FF]" />
+                  <Layers className="w-4 h-4 text-[#22F3FF]" />
                   <h2 className="text-xs font-mono-tabular uppercase tracking-wider text-[#F4F5FA]">
-                    Contenido del curso (10 archivos)
+                    Ruta del estudiante
                   </h2>
                 </div>
 
-                <nav aria-label="Documentos del curso" className="space-y-1">
-                  {selectedCourse.docs.map((doc) => {
-                    const isActive = activeDoc === doc.key;
-                    const isMod = /^0[1-6]_MODULO_/.test(doc.key);
+                <nav aria-label="Navegación del curso" className="space-y-1">
+                  {/* 1-8 & 11: Student Course Information */}
+                  <button
+                    type="button"
+                    onClick={() => handleSelectArea('OVERVIEW')}
+                    className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                      activeArea === 'OVERVIEW'
+                        ? 'bg-[#192142] text-[#F4F5FA] border border-[#22F3FF]/40 font-medium'
+                        : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
+                    }`}
+                  >
+                    <Compass
+                      className="w-4 h-4 shrink-0 mt-0.5"
+                      style={{ color: activeArea === 'OVERVIEW' ? selectedCourse.accentHex : '#9BA3BE' }}
+                    />
+                    <span className="leading-snug">
+                      Información y programa del curso
+                    </span>
+                  </button>
+
+                  {/* 9: 6 Modules */}
+                  <div className="pt-2 pb-1 px-2">
+                    <p className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE]/80">
+                      9. Módulos y lecciones
+                    </p>
+                  </div>
+                  {selectedCourse.modules.map((mod) => {
+                    const areaKey = mod.docKey as StudentViewArea;
+                    const isActive = activeArea === areaKey;
                     return (
                       <button
-                        key={doc.key}
+                        key={mod.moduleId}
                         type="button"
-                        onClick={() => handleSelectDoc(doc.key)}
+                        onClick={() => handleSelectArea(areaKey)}
                         className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
                           isActive
-                            ? 'bg-[#192142] text-[#F4F5FA] border border-[#00E5FF]/40 font-medium'
+                            ? 'bg-[#192142] text-[#F4F5FA] border border-[#22F3FF]/40 font-medium'
                             : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
                         }`}
                       >
-                        {isMod ? (
-                          <BookOpen
-                            className="w-4 h-4 shrink-0 mt-0.5"
-                            style={{ color: isActive ? selectedCourse.accentHex : '#7653D6' }}
-                          />
-                        ) : (
-                          <FileText
-                            className="w-4 h-4 shrink-0 mt-0.5"
-                            style={{ color: isActive ? selectedCourse.accentHex : '#9BA3BE' }}
-                          />
-                        )}
-                        <span className="leading-snug">{doc.label}</span>
+                        <BookOpen
+                          className="w-4 h-4 shrink-0 mt-0.5"
+                          style={{ color: isActive ? selectedCourse.accentHex : '#7653D6' }}
+                        />
+                        <span className="leading-snug">
+                          <span className="font-mono-tabular text-[10px] text-[#9BA3BE] block">
+                            Módulo {mod.number} · {mod.duration}
+                          </span>
+                          {mod.title.replace(/^Módulo\s+\d+\s*[:—-]\s*/i, '')}
+                        </span>
                       </button>
                     );
                   })}
 
+                  {/* 10: Project & Assessments (without teacher answer key) */}
+                  <div className="pt-2 pb-1 px-2">
+                    <p className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE]/80">
+                      Cierre y recursos
+                    </p>
+                  </div>
                   <button
                     type="button"
-                    onClick={() => handleSelectDoc('SCHEMA_JSON')}
+                    onClick={() => handleSelectArea('PROJECT_EVAL')}
                     className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
-                      activeDoc === 'SCHEMA_JSON'
-                        ? 'bg-[#192142] text-[#F4F5FA] border border-[#00E5FF]/40 font-medium'
+                      activeArea === 'PROJECT_EVAL'
+                        ? 'bg-[#192142] text-[#F4F5FA] border border-[#22F3FF]/40 font-medium'
                         : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
                     }`}
                   >
-                    <Code2 className="w-4 h-4 shrink-0 mt-0.5 text-[#00E5FF]" />
-                    <span className="leading-snug">Esquema NEXUS CAMPUS (JSON)</span>
+                    <ClipboardList
+                      className="w-4 h-4 shrink-0 mt-0.5"
+                      style={{ color: activeArea === 'PROJECT_EVAL' ? selectedCourse.accentHex : '#9BA3BE' }}
+                    />
+                    <span className="leading-snug">10. Proyecto integrador y evaluaciones</span>
+                  </button>
+
+                  {/* 12: Bibliography & Resources */}
+                  <button
+                    type="button"
+                    onClick={() => handleSelectArea('RESOURCES')}
+                    className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                      activeArea === 'RESOURCES'
+                        ? 'bg-[#192142] text-[#F4F5FA] border border-[#22F3FF]/40 font-medium'
+                        : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
+                    }`}
+                  >
+                    <FileText
+                      className="w-4 h-4 shrink-0 mt-0.5"
+                      style={{ color: activeArea === 'RESOURCES' ? selectedCourse.accentHex : '#9BA3BE' }}
+                    />
+                    <span className="leading-snug">12. Bibliografía y recursos</span>
                   </button>
                 </nav>
               </div>
 
-              {/* Section Jump Index (H2 headings in current document) */}
-              {headings.length > 0 && !docLoading && (
+              {/* Subtopic Quick Index when inside a Module or Resources */}
+              {moduleSubtopics.length > 1 && !docLoading && (
                 <div className="rounded-2xl border border-[rgba(244,245,250,0.09)] bg-[#0C1020]/90 p-4 space-y-2 hidden lg:block">
-                  <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE] px-2">
-                    En este documento
-                  </p>
-                  <ul className="space-y-1 max-h-[300px] overflow-y-auto pr-1">
-                    {headings.map((h) => (
-                      <li key={h.id}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const el = document.getElementById(h.id);
-                            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                          }}
-                          className="w-full text-left px-2 py-1.5 rounded text-xs text-[#9BA3BE] hover:text-[#00E5FF] hover:bg-[#141A33] transition-colors cursor-pointer leading-snug"
-                        >
-                          {h.text}
-                        </button>
-                      </li>
-                    ))}
+                  <div className="flex items-center justify-between px-2">
+                    <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE]">
+                      Subtemas ({moduleSubtopics.length})
+                    </p>
+                    {readingMode === 'subtopics' && (
+                      <span className="font-mono-tabular text-[11px] text-[#22F3FF]">
+                        {safeSubtopicIdx + 1}/{moduleSubtopics.length}
+                      </span>
+                    )}
+                  </div>
+                  <ul className="space-y-1 max-h-[320px] overflow-y-auto pr-1">
+                    {moduleSubtopics.map((sub, idx) => {
+                      const isCurrentSub = readingMode === 'subtopics' && idx === safeSubtopicIdx;
+                      return (
+                        <li key={sub.id}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (readingMode === 'subtopics') {
+                                setActiveSubtopicIdx(idx);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                              } else {
+                                const el = document.getElementById(sub.id);
+                                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                              }
+                            }}
+                            className={`w-full text-left px-2.5 py-2 rounded-lg text-xs transition-colors cursor-pointer leading-snug ${
+                              isCurrentSub
+                                ? 'bg-[#192142] text-[#22F3FF] font-medium border border-[#22F3FF]/35'
+                                : 'text-[#9BA3BE] hover:text-[#F4F5FA] hover:bg-[#141A33] border border-transparent'
+                            }`}
+                          >
+                            <span className="font-mono-tabular text-[10px] opacity-75 block">
+                              {sub.badge} · ~{sub.estimatedMinutes} min
+                            </span>
+                            <span className="line-clamp-1">{sub.shortTitle}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               )}
             </aside>
 
-            {/* Right Main Reading Pane */}
+            {/* Right Main Student Content Pane */}
             <section className="lg:col-span-8 xl:col-span-9 rounded-2xl border border-[rgba(244,245,250,0.1)] bg-[#101426]/85 p-6 sm:p-10 space-y-8 min-w-0">
               {docLoading ? (
                 <div className="py-16 text-center space-y-2">
-                  <p className="font-display text-lg text-[#F4F5FA]">Cargando material…</p>
+                  <p className="font-display text-lg text-[#F4F5FA]">Cargando contenido…</p>
                   <p className="text-xs text-[#9BA3BE]">
-                    Preparando el documento completo para lectura en pantalla.
+                    Organizando las secciones del curso para una lectura clara.
                   </p>
                 </div>
               ) : docError ? (
                 <div className="rounded-xl border border-red-400/30 bg-red-950/30 p-6 text-sm text-red-200">
                   {docError}
                 </div>
-              ) : activeDoc === 'SCHEMA_JSON' ? (
-                <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[rgba(244,245,250,0.09)]">
-                    <div>
-                      <h2 className="font-display font-bold text-xl text-[#F4F5FA]">
-                        Esquema conceptual para NEXUS CAMPUS
+              ) : activeArea === 'OVERVIEW' ? (
+                /* CLEAN STUDENT OVERVIEW: ONLY SECTIONS 1–8 & 11 (ZERO INTERNAL ADMIN BLOAT) */
+                <div className="space-y-7">
+                  <div className="space-y-3 pb-5 border-b border-[rgba(244,245,250,0.09)]">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-mono-tabular text-xs text-[#22F3FF]">
+                        INFORMACIÓN DEL CURSO · VISTA DEL ESTUDIANTE
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectArea('01_MODULO_1')}
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#22F3FF] hover:underline cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        Ir directo al Módulo 1
+                      </button>
+                    </div>
+
+                    {/* Clean Student Section Pills (1-8 & 11) */}
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {studentOverviewSections.map((sec, idx) => {
+                        const isCurrent = idx === safeOverviewIdx;
+                        return (
+                          <button
+                            key={sec.key}
+                            type="button"
+                            onClick={() => setActiveOverviewIdx(idx)}
+                            className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
+                              isCurrent
+                                ? 'bg-[#1B2348] text-[#F4F5FA] border border-[#22F3FF]/50 shadow-[0_0_16px_-6px_rgba(34,243,255,0.45)] font-medium'
+                                : 'bg-[#0A0E1E] text-[#9BA3BE] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.08)]'
+                            }`}
+                          >
+                            <span
+                              className="font-mono-tabular mr-1.5 font-semibold"
+                              style={{ color: isCurrent ? selectedCourse.accentHex : '#7653D6' }}
+                            >
+                              {sec.studentOrder}.
+                            </span>
+                            {sec.shortLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {activeOverviewSection && (
+                    <div className="space-y-6">
+                      <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#F4F5FA] tracking-tight">
+                        {activeOverviewSection.label}
                       </h2>
-                      <p className="text-xs text-[#9BA3BE] mt-1">
-                        Archivo validado <code className="text-[#00E5FF]">nexus-campus-schema.json</code> — listo para revisión académica antes de publicación.
+
+                      {/* Interactive 6-Module visual grid when viewing Section 7 (Programa) */}
+                      {activeOverviewSection.key === 'programa' && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-2">
+                          {selectedCourse.modules.map((mod) => (
+                            <button
+                              key={mod.moduleId}
+                              type="button"
+                              onClick={() => handleSelectArea(mod.docKey as StudentViewArea)}
+                              className="text-left rounded-xl p-4 bg-[#0B1020] hover:bg-[#151D3A] border border-[rgba(244,245,250,0.09)] hover:border-[#22F3FF]/40 transition-all cursor-pointer group space-y-1.5"
+                            >
+                              <div className="flex items-center justify-between text-xs font-mono-tabular">
+                                <span style={{ color: selectedCourse.accentHex }}>
+                                  Módulo {mod.number}
+                                </span>
+                                <span className="text-[#9BA3BE]">{mod.duration}</span>
+                              </div>
+                              <p className="font-display text-sm font-semibold text-[#F4F5FA] group-hover:text-[#22F3FF] transition-colors">
+                                {mod.title.replace(/^Módulo\s+\d+\s*[:—-]\s*/i, '')}
+                              </p>
+                              <p className="text-xs text-[#9BA3BE] line-clamp-2 leading-relaxed">
+                                {mod.description}
+                              </p>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                      <MarkdownArticle
+                        markdown={activeOverviewSection.markdown}
+                        accentHex={selectedCourse.accentHex}
+                        chunkSubcards
+                      />
+                    </div>
+                  )}
+
+                  {/* Dynamic Campus Tracking Notice (Replaces Static Manual Tracking Sheet) */}
+                  <div className="rounded-xl border border-[#22F3FF]/20 bg-[#0B1426]/85 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <p className="font-mono-tabular text-xs text-[#22F3FF]">
+                        SEGUIMIENTO AUTOMÁTICO EN NEXUS CAMPUS
+                      </p>
+                      <p className="text-xs sm:text-sm text-[#B8C0DA] leading-relaxed">
+                        Tu avance real en módulos, lecciones publicadas, actividades, evaluaciones y calificaciones se consulta directamente desde tu panel personal en NEXUS CAMPUS.
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={handleCopyJson}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium nexus-btn-secondary cursor-pointer self-start"
+                      onClick={() => onNavigate(user ? 'campus' : 'acceso')}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      {copiedJson ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-[#34D399]" />
-                          Copiado
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          Copiar JSON
-                        </>
-                      )}
+                      {user ? 'Ir a NEXUS CAMPUS' : 'Iniciar sesión en CAMPUS'}
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <pre className="rounded-xl bg-[#070911] border border-[rgba(244,245,250,0.1)] p-4 overflow-x-auto text-xs font-mono-tabular text-[#D8E2FF] leading-relaxed max-h-[720px]">
-                    <code>{schemaJsonText}</code>
-                  </pre>
+                </div>
+              ) : activeArea === 'PROJECT_EVAL' ? (
+                /* SECTION 10: STUDENT PROJECT & ASSESSMENTS (WITHOUT TEACHER ANSWER KEY) */
+                <div className="space-y-7">
+                  <div className="space-y-3 pb-5 border-b border-[rgba(244,245,250,0.09)]">
+                    <p className="font-mono-tabular text-xs text-[#22F3FF]">
+                      10. PROYECTO INTEGRADOR Y EVALUACIONES DEL ESTUDIANTE
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {studentEvalSections.map((sec, idx) => {
+                        const isCurrent = idx === safeEvalIdx;
+                        return (
+                          <button
+                            key={sec.key}
+                            type="button"
+                            onClick={() => setActiveEvalIdx(idx)}
+                            className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-all cursor-pointer ${
+                              isCurrent
+                                ? 'nexus-btn-primary font-medium'
+                                : 'bg-[#0A0E1E] text-[#9BA3BE] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.09)]'
+                            }`}
+                          >
+                            {sec.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {activeEvalSection && (
+                    <div className="space-y-5">
+                      <div className="space-y-1.5">
+                        <span
+                          className="inline-block font-mono-tabular text-xs uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#0A0E1E] border"
+                          style={{
+                            color: selectedCourse.accentHex,
+                            borderColor: `${selectedCourse.accentHex}44`,
+                          }}
+                        >
+                          {activeEvalSection.badge}
+                        </span>
+                        <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#F4F5FA] tracking-tight">
+                          {activeEvalSection.label}
+                        </h2>
+                      </div>
+                      <MarkdownArticle
+                        markdown={activeEvalSection.markdown}
+                        accentHex={selectedCourse.accentHex}
+                        chunkSubcards
+                      />
+                    </div>
+                  )}
                 </div>
               ) : (
-                <MarkdownArticle
-                  markdown={docMarkdown}
-                  accentHex={selectedCourse.accentHex}
-                />
+                /* SECTION 9 (MODULES 1–6) & SECTION 12 (BIBLIOGRAPHY & RESOURCES) IN SUBTOPICS */
+                <div className="space-y-7">
+                  {moduleSubtopics.length > 1 && (
+                    <div className="space-y-4 pb-6 border-b border-[rgba(244,245,250,0.09)]">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-2.5 text-xs font-mono-tabular">
+                          <span className="px-2.5 py-1 rounded-md bg-[#0A0F20] border border-[#22F3FF]/30 text-[#22F3FF]">
+                            {readingMode === 'subtopics'
+                              ? `Subtema ${safeSubtopicIdx + 1} de ${moduleSubtopics.length}`
+                              : `${moduleSubtopics.length} subtemas en vista continua`}
+                          </span>
+                          {readingMode === 'subtopics' && activeSubtopic && (
+                            <span className="inline-flex items-center gap-1.5 text-[#9BA3BE]">
+                              <Clock className="w-3.5 h-3.5" />
+                              Lectura aprox. {activeSubtopic.estimatedMinutes} min
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="inline-flex items-center rounded-lg bg-[#090D1B] border border-[rgba(244,245,250,0.1)] p-1 text-xs">
+                          <button
+                            type="button"
+                            onClick={() => setReadingMode('subtopics')}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                              readingMode === 'subtopics'
+                                ? 'bg-[#1D264C] text-[#22F3FF] font-medium'
+                                : 'text-[#9BA3BE] hover:text-[#F4F5FA]'
+                            }`}
+                          >
+                            <LayoutGrid className="w-3.5 h-3.5" />
+                            Por subtemas
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setReadingMode('full')}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                              readingMode === 'full'
+                                ? 'bg-[#1D264C] text-[#22F3FF] font-medium'
+                                : 'text-[#9BA3BE] hover:text-[#F4F5FA]'
+                            }`}
+                          >
+                            <List className="w-3.5 h-3.5" />
+                            Todo junto
+                          </button>
+                        </div>
+                      </div>
+
+                      {readingMode === 'subtopics' && (
+                        <div className="h-1.5 w-full rounded-full bg-[#090D1B] overflow-hidden">
+                          <div
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{
+                              width: `${((safeSubtopicIdx + 1) / moduleSubtopics.length) * 100}%`,
+                              background: `linear-gradient(90deg, ${selectedCourse.accentHex} 0%, #A855F7 60%, #FF3B7F 100%)`,
+                            }}
+                          />
+                        </div>
+                      )}
+
+                      {readingMode === 'subtopics' && (
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {moduleSubtopics.map((sub, idx) => {
+                            const isCurrent = idx === safeSubtopicIdx;
+                            return (
+                              <button
+                                key={sub.id}
+                                type="button"
+                                onClick={() => setActiveSubtopicIdx(idx)}
+                                className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer text-left ${
+                                  isCurrent
+                                    ? 'bg-[#1B2348] text-[#F4F5FA] border border-[#22F3FF]/50 shadow-[0_0_16px_-6px_rgba(34,243,255,0.45)]'
+                                    : 'bg-[#0A0E1E] text-[#9BA3BE] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.08)] hover:border-[rgba(244,245,250,0.2)]'
+                                }`}
+                              >
+                                <span
+                                  className="font-mono-tabular mr-1.5 font-semibold"
+                                  style={{ color: isCurrent ? selectedCourse.accentHex : '#7653D6' }}
+                                >
+                                  {sub.badge}
+                                </span>
+                                <span className="hidden sm:inline">{sub.shortTitle}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {readingMode === 'subtopics' && activeSubtopic ? (
+                    <div className="space-y-6">
+                      <div className="space-y-2 pb-4 border-b border-[rgba(244,245,250,0.08)]">
+                        <span
+                          className="inline-block font-mono-tabular text-xs uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#0A0E1E] border"
+                          style={{
+                            color: selectedCourse.accentHex,
+                            borderColor: `${selectedCourse.accentHex}44`,
+                          }}
+                        >
+                          {activeSubtopic.badge}
+                        </span>
+                        <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#F4F5FA] tracking-tight leading-snug">
+                          {activeSubtopic.fullTitle}
+                        </h2>
+                      </div>
+
+                      <MarkdownArticle
+                        markdown={activeSubtopic.markdown}
+                        accentHex={selectedCourse.accentHex}
+                        chunkSubcards
+                      />
+                    </div>
+                  ) : (
+                    <MarkdownArticle
+                      markdown={docMarkdown}
+                      accentHex={selectedCourse.accentHex}
+                      chunkSubcards
+                    />
+                  )}
+                </div>
               )}
 
-              {/* Bottom Prev / Next Module Navigation */}
+              {/* Bottom Prev / Next Stepper */}
               {!docLoading && !docError && (
                 <div className="pt-6 border-t border-[rgba(244,245,250,0.1)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                  {prevDocKey ? (
+                  {activeArea === 'OVERVIEW' && safeOverviewIdx > 0 ? (
                     <button
                       type="button"
-                      onClick={() => handleSelectDoc(prevDocKey)}
+                      onClick={() => {
+                        setActiveOverviewIdx((i) => Math.max(0, i - 1));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
                       className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
                     >
                       <ArrowLeft className="w-4 h-4" />
-                      Anterior: {getDocShortLabel(prevDocKey)}
+                      Anterior: {studentOverviewSections[safeOverviewIdx - 1]?.shortLabel}
+                    </button>
+                  ) : moduleSubtopics.length > 0 && readingMode === 'subtopics' && safeSubtopicIdx > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveSubtopicIdx((i) => Math.max(0, i - 1));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                      Anterior: {moduleSubtopics[safeSubtopicIdx - 1]?.badge}
+                    </button>
+                  ) : prevArea ? (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArea(prevArea)}
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                      Anterior: {getAreaShortLabel(prevArea)}
                     </button>
                   ) : (
                     <div />
                   )}
 
-                  {nextDocKey ? (
+                  {activeArea === 'OVERVIEW' && safeOverviewIdx < studentOverviewSections.length - 1 ? (
                     <button
                       type="button"
-                      onClick={() => handleSelectDoc(nextDocKey)}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      onClick={() => {
+                        setActiveOverviewIdx((i) => Math.min(studentOverviewSections.length - 1, i + 1));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
-                      Siguiente: {getDocShortLabel(nextDocKey)}
+                      Siguiente: {studentOverviewSections[safeOverviewIdx + 1]?.shortLabel}
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : moduleSubtopics.length > 0 &&
+                    readingMode === 'subtopics' &&
+                    safeSubtopicIdx < moduleSubtopics.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveSubtopicIdx((i) => Math.min(moduleSubtopics.length - 1, i + 1));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                    >
+                      Siguiente: {moduleSubtopics[safeSubtopicIdx + 1]?.badge} (
+                      {moduleSubtopics[safeSubtopicIdx + 1]?.shortTitle})
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : nextArea ? (
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArea(nextArea)}
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                    >
+                      Continuar a {getAreaShortLabel(nextArea)}
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={handleBackToOverview}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       Volver a los 5 cursos

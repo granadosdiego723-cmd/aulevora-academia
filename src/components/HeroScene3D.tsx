@@ -23,7 +23,7 @@ function detectSoftwareWebGL(): { supported: boolean; isSoftwareGl: boolean } {
   }
 }
 
-function createGlowTexture(innerHex: string, midHex: string): THREE.CanvasTexture {
+function createAmbientGlowTexture(): THREE.CanvasTexture {
   const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -33,13 +33,14 @@ function createGlowTexture(innerHex: string, midHex: string): THREE.CanvasTextur
     const grad = ctx.createRadialGradient(
       size / 2,
       size / 2,
-      size * 0.04,
+      size * 0.02,
       size / 2,
       size / 2,
-      size / 2
+      size * 0.46
     );
-    grad.addColorStop(0, innerHex);
-    grad.addColorStop(0.42, midHex);
+    grad.addColorStop(0, 'rgba(168, 85, 247, 0.26)');
+    grad.addColorStop(0.4, 'rgba(255, 59, 107, 0.12)');
+    grad.addColorStop(0.72, 'rgba(0, 240, 255, 0.05)');
     grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
@@ -49,12 +50,27 @@ function createGlowTexture(innerHex: string, midHex: string): THREE.CanvasTextur
   return tex;
 }
 
-function LiteOrbitalVisual({ reducedMotion }: { reducedMotion: boolean }) {
+function createNexusNShape(): THREE.Shape {
+  // Sharp angular NEXUS "N" silhouette matching the institutional emblem (parallel -1.0 diagonals)
+  const s = new THREE.Shape();
+  s.moveTo(-0.72, -0.84);
+  s.lineTo(-0.42, -0.62);
+  s.lineTo(-0.42, 0.28);
+  s.lineTo(0.72, -0.86);
+  s.lineTo(0.72, 0.84);
+  s.lineTo(0.42, 0.62);
+  s.lineTo(0.42, -0.28);
+  s.lineTo(-0.72, 0.86);
+  s.closePath();
+  return s;
+}
+
+function LiteNexusMonogram({ reducedMotion }: { reducedMotion: boolean }) {
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
   return (
     <div
-      className="relative w-full h-full flex items-center justify-center overflow-hidden select-none rounded-3xl border border-[#A855F7]/30 bg-[#0B0F20]/95 shadow-[0_0_60px_-16px_rgba(168,85,247,0.42),0_0_36px_-14px_rgba(0,240,255,0.28)]"
+      className="relative w-full h-full flex items-center justify-center select-none bg-transparent"
       onPointerMove={(e) => {
         if (reducedMotion) return;
         const rect = e.currentTarget.getBoundingClientRect();
@@ -63,50 +79,41 @@ function LiteOrbitalVisual({ reducedMotion }: { reducedMotion: boolean }) {
         setPointer({ x: nx, y: ny });
       }}
       onPointerLeave={() => setPointer({ x: 0, y: 0 })}
-      aria-label="Esfera orbital neón minimalista de NEXUS ACADEMY"
+      aria-label="Monograma N neón minimalista de NEXUS ACADEMY"
     >
-      {/* Subtle architectural stage separation */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-3xl"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 48%, rgba(168,85,247,0.18) 0%, rgba(0,240,255,0.08) 38%, rgba(9,11,20,0.88) 78%)',
-        }}
-      />
-
       <svg
-        viewBox="0 0 600 600"
-        className="relative z-10 w-[88%] max-w-[480px] h-auto"
+        viewBox="0 0 420 420"
+        className="w-[74%] max-w-[330px] h-auto overflow-visible"
         style={{
           transform: reducedMotion
             ? undefined
-            : `translate3d(${pointer.x * 12}px, ${pointer.y * 12}px, 0)`,
+            : `translate3d(${pointer.x * 10}px, ${pointer.y * 10}px, 0)`,
           transition: 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
         <defs>
-          <radialGradient id="minOrbFill" cx="38%" cy="32%" r="68%">
-            <stop offset="0%" stopColor="#262E5A" />
-            <stop offset="58%" stopColor="#121633" />
-            <stop offset="100%" stopColor="#090B1A" />
+          <radialGradient id="nAmbient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#A855F7" stopOpacity="0.24" />
+            <stop offset="48%" stopColor="#FF3B6B" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#090B14" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="minRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#22F3FF" />
-            <stop offset="52%" stopColor="#A855F7" />
-            <stop offset="100%" stopColor="#FF3B7F" />
+          <linearGradient id="nStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#A855F7" />
+            <stop offset="48%" stopColor="#E9D5FF" />
+            <stop offset="100%" stopColor="#FF3B6B" />
           </linearGradient>
-          <linearGradient id="minRingCyan" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#22F3FF" />
-            <stop offset="50%" stopColor="#A855F7" />
-            <stop offset="100%" stopColor="#22F3FF" />
+          <linearGradient id="nFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#26174D" stopOpacity="0.85" />
+            <stop offset="55%" stopColor="#171430" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#38132B" stopOpacity="0.85" />
           </linearGradient>
-          <linearGradient id="minRingPink" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FF3B7F" />
-            <stop offset="100%" stopColor="#A855F7" />
+          <linearGradient id="nOrbitGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#A855F7" />
+            <stop offset="46%" stopColor="#22F3FF" />
+            <stop offset="100%" stopColor="#FF3B6B" />
           </linearGradient>
-          <filter id="minNeonGlow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="6" result="blur" />
+          <filter id="nGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -114,47 +121,30 @@ function LiteOrbitalVisual({ reducedMotion }: { reducedMotion: boolean }) {
           </filter>
         </defs>
 
-        {/* Back orbital ring */}
-        <ellipse
-          cx="300"
-          cy="300"
-          rx="222"
-          ry="66"
-          fill="none"
-          stroke="url(#minRingPink)"
-          strokeWidth="2"
-          strokeOpacity="0.85"
-          filter="url(#minNeonGlow)"
-          transform="rotate(28 300 300)"
-        />
+        <circle cx="210" cy="210" r="155" fill="url(#nAmbient)" />
 
-        {/* Minimalist smooth sphere with crisp neon rim */}
-        <circle
-          cx="300"
-          cy="300"
-          r="116"
-          fill="url(#minOrbFill)"
-          stroke="url(#minRimGrad)"
+        {/* Tilted neon orbital ring echoing the NEXUS logo */}
+        <ellipse
+          cx="210"
+          cy="214"
+          rx="150"
+          ry="44"
+          fill="none"
+          stroke="url(#nOrbitGrad)"
           strokeWidth="3.2"
-          filter="url(#minNeonGlow)"
+          filter="url(#nGlow)"
+          transform="rotate(-24 210 214)"
         />
 
-        {/* Front primary neon ring */}
-        <ellipse
-          cx="300"
-          cy="300"
-          rx="236"
-          ry="74"
-          fill="none"
-          stroke="url(#minRingCyan)"
-          strokeWidth="2.8"
-          filter="url(#minNeonGlow)"
-          transform="rotate(-22 300 300)"
+        {/* Sharp angular NEXUS "N" monogram */}
+        <polygon
+          points="138,294 168,272 168,182 282,296 282,126 252,148 252,238 138,124"
+          fill="url(#nFillGrad)"
+          stroke="url(#nStrokeGrad)"
+          strokeWidth="3"
+          strokeLinejoin="miter"
+          filter="url(#nGlow)"
         />
-
-        {/* 2 clean minimalist orbital light nodes */}
-        <circle cx="88" cy="368" r="6" fill="#22F3FF" filter="url(#minNeonGlow)" />
-        <circle cx="496" cy="218" r="5.5" fill="#FF3B7F" filter="url(#minNeonGlow)" />
       </svg>
     </div>
   );
@@ -204,13 +194,14 @@ export function HeroScene3D({ forceLite = false }: HeroScene3DProps) {
       return;
     }
 
-    const width = container.clientWidth || 640;
-    const height = container.clientHeight || 560;
+    const width = container.clientWidth || 520;
+    const height = container.clientHeight || 440;
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0, 0.15, 7.2);
+    // Compact framing so the 3D NEXUS "N" monogram floats immersively with wide breathing room
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 0.08, 6.8);
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -223,6 +214,7 @@ export function HeroScene3D({ forceLite = false }: HeroScene3DProps) {
       setUseLite(true);
       return;
     }
+    renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
@@ -232,187 +224,184 @@ export function HeroScene3D({ forceLite = false }: HeroScene3DProps) {
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    // Clean minimalist studio lighting for smooth sculptural contrast
-    const ambient = new THREE.AmbientLight(0x6b7bb8, 0.55);
+    // Logo-matched dual-tone studio lighting: electric violet left, crimson-magenta right, cool white key
+    const ambient = new THREE.AmbientLight(0x6e68a8, 0.65);
     scene.add(ambient);
 
-    const keyCyan = new THREE.PointLight(0x22f3ff, 26, 18, 1.4);
-    keyCyan.position.set(-3.6, 2.8, 4.2);
-    scene.add(keyCyan);
+    const keyLight = new THREE.DirectionalLight(0xf4f0ff, 1.9);
+    keyLight.position.set(1.5, 4.0, 5.2);
+    scene.add(keyLight);
 
-    const rimCrimson = new THREE.PointLight(0xff3b7f, 24, 18, 1.4);
-    rimCrimson.position.set(3.8, -1.8, 3.6);
-    scene.add(rimCrimson);
+    const violetLeft = new THREE.PointLight(0xa855f7, 34, 16, 1.35);
+    violetLeft.position.set(-3.2, 1.2, 2.8);
+    scene.add(violetLeft);
 
-    const topViolet = new THREE.PointLight(0xa855f7, 20, 16, 1.4);
-    topViolet.position.set(0, 4.2, -2.5);
-    scene.add(topViolet);
+    const crimsonRight = new THREE.PointLight(0xff3b6b, 34, 16, 1.35);
+    crimsonRight.position.set(3.2, -0.6, 2.8);
+    scene.add(crimsonRight);
 
-    const orbGroup = new THREE.Group();
-    scene.add(orbGroup);
+    const cyanTop = new THREE.PointLight(0x22f3ff, 14, 14, 1.4);
+    cyanTop.position.set(0, 3.4, -2.0);
+    scene.add(cyanTop);
 
-    // 1. Soft neon volumetric backdrop sprite behind the orb so it pops cleanly off the stage
-    const backGlowTex = createGlowTexture(
-      'rgba(168, 85, 247, 0.42)',
-      'rgba(0, 240, 255, 0.16)'
-    );
-    const backGlowMat = new THREE.SpriteMaterial({
-      map: backGlowTex,
+    const emblemGroup = new THREE.Group();
+    scene.add(emblemGroup);
+
+    // 1. Soft ambient neon aura sprite melted cleanly into the dark background (zero box edges)
+    const glowTex = createAmbientGlowTexture();
+    const glowMat = new THREE.SpriteMaterial({
+      map: glowTex,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const backGlow = new THREE.Sprite(backGlowMat);
-    backGlow.scale.set(5.4, 5.4, 1);
-    backGlow.position.set(0, 0, -1.2);
-    scene.add(backGlow);
+    const ambientSprite = new THREE.Sprite(glowMat);
+    ambientSprite.scale.set(4.4, 4.4, 1);
+    ambientSprite.position.set(0, 0, -1.1);
+    scene.add(ambientSprite);
 
-    // 2. Smooth minimalist obsidian core sphere (no busy facets)
-    const sphereGeo = new THREE.SphereGeometry(1.16, 64, 64);
-    const sphereMat = new THREE.MeshPhysicalMaterial({
-      color: 0x151a38,
-      metalness: 0.42,
-      roughness: 0.16,
+    // 2. Sculpted 3D Beveled NEXUS "N" Monogram (matches the logo's angular obsidian-metallic N)
+    const nShape = createNexusNShape();
+    const nGeo = new THREE.ExtrudeGeometry(nShape, {
+      depth: 0.22,
+      bevelEnabled: true,
+      bevelThickness: 0.048,
+      bevelSize: 0.036,
+      bevelSegments: 2,
+    });
+    nGeo.center();
+
+    const nBodyMat = new THREE.MeshPhysicalMaterial({
+      color: 0x221b46,
+      metalness: 0.86,
+      roughness: 0.18,
       clearcoat: 1.0,
       clearcoatRoughness: 0.08,
-      emissive: new THREE.Color(0x1b1240),
-      emissiveIntensity: 0.65,
+      emissive: new THREE.Color(0x25124a),
+      emissiveIntensity: 0.55,
     });
-    const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
-    orbGroup.add(sphereMesh);
+    const nBodyMesh = new THREE.Mesh(nGeo, nBodyMat);
+    emblemGroup.add(nBodyMesh);
 
-    // 3. Crisp Fresnel Neon Rim Shell (keeps the sphere's outline luminous & unmistakable)
-    const rimGeo = new THREE.SphereGeometry(1.185, 64, 64);
-    const rimMat = new THREE.ShaderMaterial({
+    // 3. Razor-sharp glowing neon contour edges along the beveled N (violet left -> crimson right)
+    const nEdgesGeo = new THREE.EdgesGeometry(nGeo, 24);
+    const nEdgesMat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
-        uColorCyan: { value: new THREE.Color(0x22f3ff) },
-        uColorViolet: { value: new THREE.Color(0xa855f7) },
-        uColorCrimson: { value: new THREE.Color(0xff3b7f) },
+        uViolet: { value: new THREE.Color(0xc084fc) },
+        uCyan: { value: new THREE.Color(0x38f6ff) },
+        uCrimson: { value: new THREE.Color(0xff477e) },
       },
       vertexShader: `
-        varying vec3 vNormalView;
-        varying vec3 vViewDir;
-        varying vec3 vPos;
+        varying vec3 vLocalPos;
         void main() {
-          vPos = position;
-          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-          vNormalView = normalize(normalMatrix * normal);
-          vViewDir = normalize(-mvPosition.xyz);
-          gl_Position = projectionMatrix * mvPosition;
+          vLocalPos = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         }
       `,
       fragmentShader: `
         uniform float uTime;
-        uniform vec3 uColorCyan;
-        uniform vec3 uColorViolet;
-        uniform vec3 uColorCrimson;
-        varying vec3 vNormalView;
-        varying vec3 vViewDir;
-        varying vec3 vPos;
+        uniform vec3 uViolet;
+        uniform vec3 uCyan;
+        uniform vec3 uCrimson;
+        varying vec3 vLocalPos;
         void main() {
-          float ndotv = clamp(dot(normalize(vNormalView), normalize(vViewDir)), 0.0, 1.0);
-          float fresnel = pow(1.0 - ndotv, 2.35);
-          float sweep = 0.5 + 0.5 * sin(vPos.x * 1.6 - vPos.y * 1.1 + uTime * 0.7);
-          vec3 grad = mix(uColorCyan, uColorViolet, smoothstep(0.0, 0.55, sweep));
-          grad = mix(grad, uColorCrimson, smoothstep(0.5, 1.0, sweep));
-          float alpha = clamp(fresnel * 1.35, 0.0, 0.95);
-          gl_FragColor = vec4(grad * (1.15 + fresnel * 0.7), alpha);
+          float t = clamp((vLocalPos.x + 0.82) / 1.64, 0.0, 1.0);
+          float pulse = 0.88 + 0.18 * sin(uTime * 1.8 - vLocalPos.x * 2.5);
+          vec3 col = mix(uViolet, uCrimson, smoothstep(0.18, 0.86, t));
+          col = mix(col, uCyan, 0.22 * smoothstep(0.3, 0.65, 1.0 - abs(vLocalPos.x)));
+          gl_FragColor = vec4(col * 1.35 * pulse, 0.95);
+        }
+      `,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+    });
+    const nEdgesLines = new THREE.LineSegments(nEdgesGeo, nEdgesMat);
+    emblemGroup.add(nEdgesLines);
+
+    // 4. Signature tilted Neon Orbital Ring wrapping the "N" (violet -> cyan shimmer -> crimson flare)
+    const orbitGroup = new THREE.Group();
+    orbitGroup.rotation.set(Math.PI * 0.39, -0.34, 0.32);
+    emblemGroup.add(orbitGroup);
+
+    const orbitCoreGeo = new THREE.TorusGeometry(1.44, 0.024, 20, 144);
+    const orbitShaderMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uViolet: { value: new THREE.Color(0xb45eff) },
+        uCrimson: { value: new THREE.Color(0xff3b6b) },
+        uWhiteHot: { value: new THREE.Color(0xfff1f6) },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uViolet;
+        uniform vec3 uCrimson;
+        uniform vec3 uWhiteHot;
+        varying vec2 vUv;
+        void main() {
+          float sweep = 0.5 + 0.5 * sin(vUv.x * 6.283185 - uTime * 1.1);
+          vec3 col = mix(uViolet, uCrimson, smoothstep(0.15, 0.85, sweep));
+          float flare = pow(max(0.0, sin(vUv.x * 6.283185 - uTime * 1.1 + 0.6)), 8.0);
+          col = mix(col, uWhiteHot, flare * 0.65);
+          gl_FragColor = vec4(col * (1.2 + flare * 0.7), 0.96);
+        }
+      `,
+      transparent: true,
+    });
+    const orbitCoreMesh = new THREE.Mesh(orbitCoreGeo, orbitShaderMat);
+    orbitGroup.add(orbitCoreMesh);
+
+    const orbitHaloGeo = new THREE.TorusGeometry(1.44, 0.064, 16, 128);
+    const orbitHaloMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uViolet: { value: new THREE.Color(0xa855f7) },
+        uCrimson: { value: new THREE.Color(0xff3b6b) },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uViolet;
+        uniform vec3 uCrimson;
+        varying vec2 vUv;
+        void main() {
+          float sweep = 0.5 + 0.5 * sin(vUv.x * 6.283185 - uTime * 1.1);
+          vec3 col = mix(uViolet, uCrimson, smoothstep(0.15, 0.85, sweep));
+          gl_FragColor = vec4(col, 0.24);
         }
       `,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const rimMesh = new THREE.Mesh(rimGeo, rimMat);
-    orbGroup.add(rimMesh);
+    const orbitHaloMesh = new THREE.Mesh(orbitHaloGeo, orbitHaloMat);
+    orbitGroup.add(orbitHaloMesh);
 
-    // Subtle thin meridian accent on the sphere surface for quiet rotation readability
-    const equatorGeo = new THREE.TorusGeometry(1.19, 0.008, 12, 96);
-    const equatorMat = new THREE.MeshBasicMaterial({
+    // Subtle secondary razor-thin hairline arc for spatial depth
+    const accentArcGeo = new THREE.TorusGeometry(1.66, 0.007, 10, 128);
+    const accentArcMat = new THREE.MeshBasicMaterial({
       color: 0x22f3ff,
       transparent: true,
-      opacity: 0.45,
-      blending: THREE.AdditiveBlending,
-    });
-    const equatorRing = new THREE.Mesh(equatorGeo, equatorMat);
-    equatorRing.rotation.x = Math.PI * 0.5;
-    orbGroup.add(equatorRing);
-
-    // 4. Primary sleek Neon Cyan orbital ring + soft additive halo tube
-    const ring1CoreGeo = new THREE.TorusGeometry(2.02, 0.024, 20, 128);
-    const ring1CoreMat = new THREE.MeshBasicMaterial({
-      color: 0x5df8ff,
-    });
-    const ring1Core = new THREE.Mesh(ring1CoreGeo, ring1CoreMat);
-
-    const ring1GlowGeo = new THREE.TorusGeometry(2.02, 0.068, 20, 128);
-    const ring1GlowMat = new THREE.MeshBasicMaterial({
-      color: 0x00e5ff,
-      transparent: true,
-      opacity: 0.24,
+      opacity: 0.28,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const ring1Glow = new THREE.Mesh(ring1GlowGeo, ring1GlowMat);
-
-    const ring1Group = new THREE.Group();
-    ring1Group.add(ring1Core, ring1Glow);
-    ring1Group.rotation.set(Math.PI * 0.38, 0.24, -0.18);
-    orbGroup.add(ring1Group);
-
-    // 5. Secondary ultra-thin Neon Violet-Crimson counter-orbital ring + soft halo
-    const ring2CoreGeo = new THREE.TorusGeometry(2.34, 0.017, 16, 128);
-    const ring2CoreMat = new THREE.MeshBasicMaterial({
-      color: 0xff5a9c,
-    });
-    const ring2Core = new THREE.Mesh(ring2CoreGeo, ring2CoreMat);
-
-    const ring2GlowGeo = new THREE.TorusGeometry(2.34, 0.052, 16, 128);
-    const ring2GlowMat = new THREE.MeshBasicMaterial({
-      color: 0xc83dff,
-      transparent: true,
-      opacity: 0.22,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const ring2Glow = new THREE.Mesh(ring2GlowGeo, ring2GlowMat);
-
-    const ring2Group = new THREE.Group();
-    ring2Group.add(ring2Core, ring2Glow);
-    ring2Group.rotation.set(-Math.PI * 0.32, -0.38, 0.34);
-    orbGroup.add(ring2Group);
-
-    // 6. Two minimalist glowing neon satellite pearls riding the rings
-    const satGeo = new THREE.SphereGeometry(0.075, 24, 24);
-    const satCyanMat = new THREE.MeshBasicMaterial({ color: 0x8efaff });
-    const satPinkMat = new THREE.MeshBasicMaterial({ color: 0xff7eb3 });
-
-    const sat1 = new THREE.Mesh(satGeo, satCyanMat);
-    const sat1GlowTex = createGlowTexture('rgba(34, 243, 255, 0.95)', 'rgba(0, 229, 255, 0.3)');
-    const sat1GlowMat = new THREE.SpriteMaterial({
-      map: sat1GlowTex,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const sat1Glow = new THREE.Sprite(sat1GlowMat);
-    sat1Glow.scale.set(0.55, 0.55, 1);
-    sat1.add(sat1Glow);
-    ring1Group.add(sat1);
-
-    const sat2 = new THREE.Mesh(satGeo, satPinkMat);
-    const sat2GlowTex = createGlowTexture('rgba(255, 59, 127, 0.95)', 'rgba(168, 85, 247, 0.3)');
-    const sat2GlowMat = new THREE.SpriteMaterial({
-      map: sat2GlowTex,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const sat2Glow = new THREE.Sprite(sat2GlowMat);
-    sat2Glow.scale.set(0.5, 0.5, 1);
-    sat2.add(sat2Glow);
-    ring2Group.add(sat2);
+    const accentArcMesh = new THREE.Mesh(accentArcGeo, accentArcMat);
+    accentArcMesh.rotation.set(-Math.PI * 0.34, 0.42, -0.22);
+    emblemGroup.add(accentArcMesh);
 
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
@@ -478,23 +467,20 @@ export function HeroScene3D({ forceLite = false }: HeroScene3DProps) {
       const delta = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
 
-      pointerCurrent.x = THREE.MathUtils.damp(pointerCurrent.x, pointerTarget.x, 4.5, delta);
-      pointerCurrent.y = THREE.MathUtils.damp(pointerCurrent.y, pointerTarget.y, 4.5, delta);
+      pointerCurrent.x = THREE.MathUtils.damp(pointerCurrent.x, pointerTarget.x, 4.4, delta);
+      pointerCurrent.y = THREE.MathUtils.damp(pointerCurrent.y, pointerTarget.y, 4.4, delta);
 
-      rimMat.uniforms.uTime.value = elapsed;
+      nEdgesMat.uniforms.uTime.value = elapsed;
+      orbitShaderMat.uniforms.uTime.value = elapsed;
+      orbitHaloMat.uniforms.uTime.value = elapsed;
 
-      orbGroup.rotation.y = elapsed * 0.16 + pointerCurrent.x * 0.42;
-      orbGroup.rotation.x = Math.sin(elapsed * 0.35) * 0.06 + pointerCurrent.y * 0.24;
-      orbGroup.position.y = Math.sin(elapsed * 0.75) * 0.09;
+      // Gentle dignified sway around front-facing N so the emblem stays legible + interactive
+      emblemGroup.rotation.y = Math.sin(elapsed * 0.55) * 0.32 + pointerCurrent.x * 0.45;
+      emblemGroup.rotation.x = Math.sin(elapsed * 0.38) * 0.08 + pointerCurrent.y * 0.25;
+      emblemGroup.position.y = Math.sin(elapsed * 0.85) * 0.08;
 
-      equatorRing.rotation.z = elapsed * 0.25;
-
-      // Smooth orbital motion for the two minimalist satellites along each ring
-      const a1 = elapsed * 0.55;
-      sat1.position.set(Math.cos(a1) * 2.02, Math.sin(a1) * 2.02, 0);
-
-      const a2 = -elapsed * 0.42 + 1.8;
-      sat2.position.set(Math.cos(a2) * 2.34, Math.sin(a2) * 2.34, 0);
+      orbitGroup.rotation.z = 0.32 + elapsed * 0.22;
+      accentArcMesh.rotation.z = -0.22 - elapsed * 0.14;
 
       renderer.render(scene, camera);
 
@@ -515,61 +501,32 @@ export function HeroScene3D({ forceLite = false }: HeroScene3DProps) {
       container.removeEventListener('pointermove', handlePointerMove);
       container.removeEventListener('pointerleave', handlePointerLeave);
 
-      sphereGeo.dispose();
-      sphereMat.dispose();
-      rimGeo.dispose();
-      rimMat.dispose();
-      equatorGeo.dispose();
-      equatorMat.dispose();
-      ring1CoreGeo.dispose();
-      ring1CoreMat.dispose();
-      ring1GlowGeo.dispose();
-      ring1GlowMat.dispose();
-      ring2CoreGeo.dispose();
-      ring2CoreMat.dispose();
-      ring2GlowGeo.dispose();
-      ring2GlowMat.dispose();
-      satGeo.dispose();
-      satCyanMat.dispose();
-      satPinkMat.dispose();
-      sat1GlowTex.dispose();
-      sat1GlowMat.dispose();
-      sat2GlowTex.dispose();
-      sat2GlowMat.dispose();
-      backGlowTex.dispose();
-      backGlowMat.dispose();
+      nGeo.dispose();
+      nBodyMat.dispose();
+      nEdgesGeo.dispose();
+      nEdgesMat.dispose();
+      orbitCoreGeo.dispose();
+      orbitShaderMat.dispose();
+      orbitHaloGeo.dispose();
+      orbitHaloMat.dispose();
+      accentArcGeo.dispose();
+      accentArcMat.dispose();
+      glowTex.dispose();
+      glowMat.dispose();
       renderer.dispose();
     };
   }, [useLite]);
 
   if (useLite) {
-    return <LiteOrbitalVisual reducedMotion={reducedMotion} />;
+    return <LiteNexusMonogram reducedMotion={reducedMotion} />;
   }
 
+  // 100% borderless transparent viewport — fully immersed into the hero background
   return (
-    <div className="relative w-full h-full rounded-3xl overflow-hidden border border-[#A855F7]/30 bg-[#0B0F20]/92 shadow-[0_0_65px_-18px_rgba(168,85,247,0.45),0_0_36px_-14px_rgba(0,240,255,0.28)]">
-      {/* Subtle dark-stage depth & neon rim highlight so the orb stays visually distinct from the page */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-3xl"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 48%, rgba(168,85,247,0.16) 0%, rgba(0,240,255,0.07) 42%, rgba(8,10,20,0.88) 82%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-10 top-0 h-px"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent 0%, rgba(34,243,255,0.75) 35%, rgba(168,85,247,0.85) 65%, rgba(255,59,127,0.75) 85%, transparent 100%)',
-        }}
-      />
-      <div
-        ref={mountRef}
-        className="relative z-10 w-full h-full cursor-grab active:cursor-grabbing"
-        aria-label="Esfera orbital neón minimalista de NEXUS ACADEMY"
-      />
-    </div>
+    <div
+      ref={mountRef}
+      className="w-full h-full bg-transparent cursor-grab active:cursor-grabbing"
+      aria-label="Monograma 3D neón de NEXUS ACADEMY con anillo orbital"
+    />
   );
 }

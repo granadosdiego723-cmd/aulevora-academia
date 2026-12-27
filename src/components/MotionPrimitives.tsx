@@ -315,6 +315,15 @@ export function CourseVisualBanner({
           {level}
         </span>
       </div>
+      {/* Animated luminous accent rail on hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out"
+        style={{
+          background: `linear-gradient(90deg, ${accentHex} 0%, #22F3FF 60%, #C83DFF 100%)`,
+          boxShadow: `0 0 12px ${accentHex}`,
+        }}
+      />
       <span className="sr-only">{title}</span>
     </div>
   );

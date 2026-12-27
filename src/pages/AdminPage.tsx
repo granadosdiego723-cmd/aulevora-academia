@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { COURSES, SCHOOLS, WORKSHOPS } from '../data/academyData';
 import { AdminFinanceTabs } from '../components/AdminFinanceTabs';
+import { AdminAcademicDocsTab } from '../components/AdminAcademicDocsTab';
 import { NexusLoader } from '../components/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -88,6 +89,7 @@ type AdminTab =
   | 'enrollments'
   | 'schools'
   | 'courses'
+  | 'academic_docs'
   | 'workshops'
   | 'assessments'
   | 'resources'
@@ -658,8 +660,9 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       items: [
         { id: 'schools', label: 'Escuelas', icon: Building2 },
         { id: 'courses', label: 'Cursos', icon: BookOpen },
+        { id: 'academic_docs', label: 'Documentación académica', icon: FileCheck2 },
         { id: 'workshops', label: 'Talleres', icon: CalendarDays },
-        { id: 'assessments', label: 'Evaluaciones', icon: FileCheck2 },
+        { id: 'assessments', label: 'Evaluaciones', icon: ClipboardCheck },
         { id: 'resources', label: 'Recursos educativos', icon: FolderOpen },
       ],
     },
@@ -679,6 +682,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     enrollments: 'Revisión y confirmación de inscripciones',
     schools: 'Las cinco escuelas académicas de NEXUS ACADEMY',
     courses: 'Catálogo académico y creación de cursos',
+    academic_docs: 'Documentación académica interna completa (Primera Colección)',
     workshops: 'Gestión de talleres, pre-registros y consultas',
     assessments: 'Gestión de evaluaciones académicas',
     resources: 'Repositorio de recursos educativos por curso',
@@ -1975,6 +1979,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 )}
               </section>
             </div>
+          ) : activeTab === 'academic_docs' ? (
+            <AdminAcademicDocsTab />
           ) : (
             <AdminFinanceTabs
               activeSection={activeTab}

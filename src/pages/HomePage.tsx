@@ -20,6 +20,15 @@ import {
   NEXUS_EASE,
   RevealBlock,
 } from '../components/MotionPrimitives';
+import {
+  EditorialSectionDivider,
+  KineticHeroTriptych,
+  KineticWordReveal,
+  MagneticButton,
+  ScrollKineticMarquee,
+  ScrollOpacityText,
+  SpotlightTiltCard,
+} from '../components/CinematicPrimitives';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -91,25 +100,13 @@ export function HomePage({
                 NEXUS ACADEMY · Catálogo Inicial NEXUS 01 — STARTER
               </motion.p>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.08, ease: NEXUS_EASE }}
-                className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.02]"
-                style={{ fontSize: 'clamp(2.85rem, 5.8vw, 5.15rem)' }}
-              >
-                Aprende.
-                <br />
-                Desarrolla.
-                <br />
-                <span className="nexus-text-gradient">Transforma.</span>
-              </motion.h1>
+              <KineticHeroTriptych />
 
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.16, ease: NEXUS_EASE }}
-                className="text-base sm:text-lg text-[#9BA3BE] leading-relaxed max-w-[50ch]"
+                transition={{ duration: 0.65, delay: 0.42, ease: NEXUS_EASE }}
+                className="text-base sm:text-lg text-[#A8B0CA] leading-relaxed max-w-[50ch]"
               >
                 Academia digital multidisciplinaria abierta al público general. Programas iniciales desde cero en inteligencia artificial, producción audiovisual, diseño, desarrollo humano y emprendimiento digital.
               </motion.p>
@@ -117,28 +114,32 @@ export function HomePage({
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.24, ease: NEXUS_EASE }}
+                transition={{ duration: 0.65, delay: 0.5, ease: NEXUS_EASE }}
                 className="flex flex-wrap items-center gap-4 pt-2"
               >
-                <button
-                  type="button"
-                  onClick={() => onNavigate('coleccion')}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-medium rounded-lg nexus-btn-primary whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Primera Colección (5 cursos)
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('catalogo')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium rounded-lg nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Explorar catálogo
-                </button>
+                <MagneticButton>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('coleccion')}
+                    className="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-medium rounded-lg nexus-btn-primary whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Primera Colección (5 cursos)
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </MagneticButton>
+                <MagneticButton>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('catalogo')}
+                    className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium rounded-lg nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Explorar catálogo
+                  </button>
+                </MagneticButton>
                 <button
                   type="button"
                   onClick={() => onNavigate('academia')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium rounded-lg text-[#9BA3BE] hover:text-[#F4F5FA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-lg text-[#9BA3BE] hover:text-[#22F3FF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Conocer la academia
                 </button>
@@ -171,20 +172,21 @@ export function HomePage({
               </motion.div>
             </div>
 
-            {/* Right Interactive 3D Sculptural Viewport with subtle scroll parallax */}
+            {/* Right Immersive Minimalist 3D Neon Ribbon (borderless, fused into hero background) */}
             <motion.div style={{ y: heroVisualY }} className="lg:col-span-6 relative">
-              <div className="relative h-[380px] sm:h-[480px] lg:h-[600px] w-full">
+              <div className="relative h-[320px] sm:h-[380px] lg:h-[460px] w-full">
                 <HeroScene3D forceLite={forceLite3D} />
               </div>
 
-              <div className="mt-2 flex items-center justify-between text-xs text-[#9BA3BE] px-2">
-                <span>Mueve el cursor para orientar el núcleo orbital</span>
+              <div className="mt-1 flex items-center justify-center gap-5 text-[11px] text-[#9BA3BE]/75 px-2">
+                <span>Mueve el cursor para orientar la figura</span>
+                <span aria-hidden="true">·</span>
                 <button
                   type="button"
                   onClick={() => setForceLite3D((prev) => !prev)}
-                  className="font-mono-tabular text-xs text-[#9BA3BE] hover:text-[#00E5FF] transition-colors cursor-pointer whitespace-nowrap"
+                  className="font-mono-tabular text-[11px] text-[#9BA3BE]/80 hover:text-[#22F3FF] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  {forceLite3D ? 'Activar escena 3D' : 'Cambiar a modo ligero'}
+                  {forceLite3D ? 'Activar 3D' : 'Modo ligero'}
                 </button>
               </div>
             </motion.div>
@@ -192,60 +194,79 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 2. NOSOTROS + MISIÓN, VISIÓN Y PROPÓSITO (Editorial Asymmetric Feature) */}
-      <section className="max-w-[1320px] mx-auto px-5 sm:px-8 py-24 sm:py-28 border-b border-[rgba(244,245,250,0.09)]">
+      {/* KINETIC SCROLL TYPOGRAPHIC RIBBON */}
+      <ScrollKineticMarquee
+        items={[
+          'Aprende · Desarrolla · Transforma',
+          'NEXUS 01 — STARTER',
+          '05 Escuelas Multidisciplinarias',
+          '40 Programas Iniciales',
+          'Primera Colección Abierta',
+          'NEXUS Free Lab',
+          'NEXUS AI Assistant',
+        ]}
+      />
+
+      {/* 2. NOSOTROS + MISIÓN, VISIÓN Y PROPÓSITO (Editorial Unboxed Asymmetric Feature) */}
+      <section className="max-w-[1320px] mx-auto px-5 sm:px-8 py-24 sm:py-28">
         <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <p className="font-mono-tabular text-xs text-[#00E5FF]">
+            <p className="font-mono-tabular text-xs nexus-neon-cyan">
               01 · Identidad institucional
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-tight text-[#F4F5FA] leading-[1.12]">
-              Formación digital accesible para unir tecnología, creatividad y desarrollo humano.
-            </h2>
-            <p className="text-sm sm:text-base text-[#9BA3BE] leading-relaxed">
-              NEXUS ACADEMY abre sus puertas a personas con o sin experiencia previa. Nuestras cinco escuelas organizan el aprendizaje desde fundamentos claros y prácticos (NEXUS 01 — STARTER) hasta futuras rutas de profundización en NEXUS ADVANCED PATHWAYS.
-            </p>
+            <KineticWordReveal
+              as="h2"
+              text="Formación digital accesible para unir tecnología, creatividad y desarrollo humano."
+              highlightWords={['tecnología', 'creatividad', 'humano']}
+              className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-tight text-[#F4F5FA] leading-[1.12]"
+            />
+            <ScrollOpacityText
+              text="NEXUS ACADEMY abre sus puertas a personas con o sin experiencia previa. Nuestras cinco escuelas organizan el aprendizaje desde fundamentos claros y prácticos (NEXUS 01 — STARTER) hasta futuras rutas de profundización en NEXUS ADVANCED PATHWAYS."
+              className="text-sm sm:text-base text-[#A8B0CA] leading-relaxed"
+            />
             <button
               type="button"
               onClick={() => onNavigate('academia')}
-              className="inline-flex items-center gap-2 font-accent text-sm font-medium text-[#00E5FF] hover:text-[#F4F5FA] transition-colors pt-2 cursor-pointer group"
+              className="inline-flex items-center gap-2 font-accent text-sm font-medium text-[#22F3FF] hover:text-[#F4F5FA] transition-colors pt-2 cursor-pointer group"
             >
               Leer manifiesto y metodología completa
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-7 pt-2">
             {[
               {
                 index: 'Misión',
                 num: '01',
-                accent: '#00E5FF',
+                accent: '#22F3FF',
                 title: 'Aprendizaje práctico desde cero',
                 body: 'Acercar herramientas digitales, creatividad, inteligencia artificial y habilidades humanas mediante ejercicios guiados sin barreras técnicas innecesarias.',
               },
               {
                 index: 'Visión',
                 num: '02',
-                accent: '#7653D6',
+                accent: '#A855F7',
                 title: 'Comunidad multidisciplinaria abierta',
                 body: 'Consolidar una red internacional de estudiantes, creadores y emprendedores capaces de transformar conocimiento en proyectos reales.',
               },
               {
                 index: 'Propósito',
                 num: '03',
-                accent: '#C83DFF',
+                accent: '#FF5CA8',
                 title: 'Tecnología con sentido humano',
                 body: 'Cultivar autonomía, claridad comunicativa y criterio ético para que cualquier persona aproveche la innovación en su vida cotidiana y profesional.',
               },
             ].map((pillar) => (
               <div
                 key={pillar.index}
-                className="nexus-surface-interactive rounded-xl p-6 sm:p-7 flex flex-col justify-between space-y-6"
+                className="nexus-editorial-rail pt-6 flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between text-xs font-mono-tabular">
-                    <span style={{ color: pillar.accent }}>{pillar.index}</span>
+                    <span className="font-semibold tracking-wide" style={{ color: pillar.accent }}>
+                      {pillar.index}
+                    </span>
                     <span className="text-[#9BA3BE]/55">{pillar.num}</span>
                   </div>
                   <h3 className="font-display text-lg font-semibold text-[#F4F5FA] leading-snug">
@@ -253,22 +274,32 @@ export function HomePage({
                   </h3>
                   <p className="text-sm text-[#9BA3BE] leading-relaxed">{pillar.body}</p>
                 </div>
+                <div
+                  aria-hidden="true"
+                  className="h-[2px] w-10 rounded-full opacity-70"
+                  style={{ backgroundColor: pillar.accent }}
+                />
               </div>
             ))}
           </div>
         </RevealBlock>
       </section>
 
-      {/* 3. CINCO ESCUELAS — ASYMMETRIC MAGAZINE GALLERY */}
-      <section className="max-w-[1320px] mx-auto px-5 sm:px-8 py-24 sm:py-28 border-b border-[rgba(244,245,250,0.09)]">
+      <EditorialSectionDivider />
+
+      {/* 3. CINCO ESCUELAS — ASYMMETRIC MAGAZINE GALLERY WITH 3D SPOTLIGHT CARDS */}
+      <section className="max-w-[1320px] mx-auto px-5 sm:px-8 py-24 sm:py-28">
         <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="space-y-3 max-w-2xl">
-            <p className="font-mono-tabular text-xs text-[#00E5FF]">
+            <p className="font-mono-tabular text-xs nexus-neon-cyan">
               02 · Cinco escuelas multidisciplinarias
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-tight text-[#F4F5FA] leading-[1.12]">
-              Cinco áreas conectadas para empezar sin conocimientos previos
-            </h2>
+            <KineticWordReveal
+              as="h2"
+              text="Cinco áreas conectadas para empezar sin conocimientos previos"
+              highlightWords={['Cinco', 'conectadas']}
+              className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-tight text-[#F4F5FA] leading-[1.12]"
+            />
           </div>
           <button
             type="button"
@@ -297,8 +328,9 @@ export function HomePage({
 
             return (
               <RevealBlock key={school.id} delay={idx * 0.05} className={spanClass}>
-                <article
+                <SpotlightTiltCard
                   onClick={() => onSelectSchool(school.id)}
+                  accentHex={school.accentHex}
                   className={`h-full group nexus-surface-interactive rounded-2xl overflow-hidden cursor-pointer flex flex-col ${
                     idx === 4 ? 'lg:grid lg:grid-cols-12' : ''
                   }`}
@@ -316,7 +348,7 @@ export function HomePage({
                   />
 
                   <div
-                    className={`p-6 sm:p-8 flex flex-col justify-between gap-6 ${
+                    className={`relative z-10 p-6 sm:p-8 flex flex-col justify-between gap-6 ${
                       idx === 4 ? 'lg:col-span-6' : 'flex-1'
                     }`}
                   >
@@ -332,7 +364,7 @@ export function HomePage({
                           {courseCount} programas Starter
                         </span>
                       </div>
-                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F4F5FA] group-hover:text-[#00E5FF] transition-colors">
+                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F4F5FA] group-hover:text-[#22F3FF] transition-colors">
                         {school.name}
                       </h3>
                       <p className="text-sm text-[#9BA3BE] leading-relaxed">
@@ -344,29 +376,34 @@ export function HomePage({
                       <span className="truncate pr-4 text-[#9BA3BE]">
                         {school.competencies[0]}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-accent font-medium whitespace-nowrap shrink-0 group-hover:text-[#00E5FF] transition-colors">
+                      <span className="inline-flex items-center gap-1.5 font-accent font-medium whitespace-nowrap shrink-0 group-hover:text-[#22F3FF] transition-colors">
                         Ver escuela
                         <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                       </span>
                     </div>
                   </div>
-                </article>
+                </SpotlightTiltCard>
               </RevealBlock>
             );
           })}
         </div>
       </section>
 
+      <EditorialSectionDivider />
+
       {/* 4. METODOLOGÍA & MODALIDADES */}
-      <section className="max-w-[1320px] mx-auto px-5 sm:px-8 py-24 sm:py-28 border-b border-[rgba(244,245,250,0.09)]">
+      <section className="max-w-[1320px] mx-auto px-5 sm:px-8 py-24 sm:py-28">
         <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <p className="font-mono-tabular text-xs text-[#00E5FF]">
+            <p className="font-mono-tabular text-xs nexus-neon-cyan">
               03 · Metodología NEXUS
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F5FA] leading-[1.12]">
-              De los primeros pasos a resultados aplicables
-            </h2>
+            <KineticWordReveal
+              as="h2"
+              text="De los primeros pasos a resultados aplicables"
+              highlightWords={['resultados', 'aplicables']}
+              className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F5FA] leading-[1.12]"
+            />
             <p className="text-sm sm:text-base text-[#9BA3BE] leading-relaxed">
               Cada programa inicial avanza en cuatro etapas prácticas y claras. Selecciona una fase para ver su propósito y entregable.
             </p>
@@ -492,16 +529,21 @@ export function HomePage({
         </RevealBlock>
       </section>
 
+      <EditorialSectionDivider />
+
       {/* 5. PROGRAMAS INICIALES DESTACADOS & NEXUS WORKSHOPS */}
-      <section className="max-w-[1320px] mx-auto px-5 sm:px-8 py-24 sm:py-28 border-b border-[rgba(244,245,250,0.09)]">
+      <section className="max-w-[1320px] mx-auto px-5 sm:px-8 py-24 sm:py-28">
         <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-2">
-            <p className="font-mono-tabular text-xs text-[#00E5FF]">
+            <p className="font-mono-tabular text-xs nexus-neon-cyan">
               05 · Catálogo inicial · Nivel NEXUS 01 — STARTER
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F5FA]">
-              Puertas de entrada recomendadas
-            </h2>
+            <KineticWordReveal
+              as="h2"
+              text="Puertas de entrada recomendadas"
+              highlightWords={['recomendadas']}
+              className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F5FA]"
+            />
           </div>
           <button
             type="button"
@@ -518,11 +560,12 @@ export function HomePage({
             const school = SCHOOLS.find((s) => s.id === course.schoolId);
             return (
               <RevealBlock key={course.id} delay={idx * 0.06}>
-                <article
+                <SpotlightTiltCard
                   onClick={() => onSelectCourse(course.id)}
+                  accentHex={school?.accentHex ?? '#00E5FF'}
                   className="h-full group nexus-surface-interactive rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer"
                 >
-                  <div>
+                  <div className="relative z-10">
                     <CourseVisualBanner
                       imageUrl={school?.imageUrl ?? ''}
                       imageAlt={school?.imageAlt ?? course.title}
@@ -537,19 +580,19 @@ export function HomePage({
                       <p className="text-xs text-[#9BA3BE]">
                         {course.modality} <span aria-hidden="true">·</span> {course.durationLabel}
                       </p>
-                      <h3 className="font-display text-xl font-semibold text-[#F4F5FA] group-hover:text-[#00E5FF] transition-colors leading-snug">
+                      <h3 className="font-display text-xl font-semibold text-[#F4F5FA] group-hover:text-[#22F3FF] transition-colors leading-snug">
                         {course.title}
                       </h3>
                       <p className="text-sm text-[#9BA3BE] leading-relaxed">{course.summary}</p>
                     </div>
                   </div>
-                  <div className="px-6 py-4 border-t border-[rgba(244,245,250,0.08)] flex items-center justify-between gap-3 text-xs">
-                    <span className="text-[#00E5FF]">{course.publicationStatus}</span>
+                  <div className="relative z-10 px-6 py-4 border-t border-[rgba(244,245,250,0.08)] flex items-center justify-between gap-3 text-xs">
+                    <span className="text-[#22F3FF]">{course.publicationStatus}</span>
                     <span className="font-mono-tabular text-[#9BA3BE]">
                       {course.totalHours} h prácticas
                     </span>
                   </div>
-                </article>
+                </SpotlightTiltCard>
               </RevealBlock>
             );
           })}
@@ -590,14 +633,14 @@ export function HomePage({
             </button>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6">
             {upcomingWorkshops.map((ws) => (
               <div
                 key={ws.id}
-                className="nexus-surface-interactive rounded-xl p-6 flex flex-col justify-between gap-5"
+                className="nexus-editorial-rail pt-5 flex flex-col justify-between gap-5"
               >
                 <div className="space-y-2.5">
-                  <p className="text-xs font-mono-tabular text-[#C83DFF]">
+                  <p className="text-xs font-mono-tabular nexus-neon-magenta">
                     {ws.format} · {ws.durationLabel}
                   </p>
                   <h4 className="font-display text-base font-semibold text-[#F4F5FA] leading-snug">
@@ -608,7 +651,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigate('talleres')}
-                  className="text-left text-xs font-accent font-medium text-[#00E5FF] hover:text-[#F4F5FA] transition-colors cursor-pointer"
+                  className="text-left text-xs font-accent font-medium text-[#22F3FF] hover:text-[#F4F5FA] transition-colors cursor-pointer"
                 >
                   {ws.publicationStatus} →
                 </button>
@@ -618,10 +661,12 @@ export function HomePage({
         </RevealBlock>
       </section>
 
+      <EditorialSectionDivider />
+
       {/* 6. FREE LAB + NEXUS AI ASSISTANT DUAL EDITORIAL FEATURE */}
       <section className="max-w-[1320px] mx-auto px-5 sm:px-8 pt-24">
         <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 group nexus-surface-interactive rounded-2xl overflow-hidden flex flex-col justify-between">
+          <SpotlightTiltCard className="lg:col-span-6 group nexus-surface-interactive rounded-2xl overflow-hidden flex flex-col justify-between">
             <EditorialImageFrame
               src={EDITORIAL_IMAGES.freeLabStudio}
               alt="Estudio creativo interactivo de NEXUS Free Lab"
@@ -645,19 +690,21 @@ export function HomePage({
                 </p>
               </div>
               <div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('freelab')}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-lg nexus-btn-secondary cursor-pointer"
-                >
-                  Entrar a NEXUS Free Lab
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <MagneticButton>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('freelab')}
+                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-lg nexus-btn-secondary cursor-pointer"
+                  >
+                    Entrar a NEXUS Free Lab
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </MagneticButton>
               </div>
             </div>
-          </div>
+          </SpotlightTiltCard>
 
-          <div className="lg:col-span-6 group nexus-surface-interactive rounded-2xl overflow-hidden flex flex-col justify-between">
+          <SpotlightTiltCard className="lg:col-span-6 group nexus-surface-interactive rounded-2xl overflow-hidden flex flex-col justify-between">
             <EditorialImageFrame
               src={EDITORIAL_IMAGES.campusAtrium}
               alt="Arquitectura digital de NEXUS ACADEMY"
@@ -681,29 +728,31 @@ export function HomePage({
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenAssistant(
-                      'Quiero empezar desde cero: recomiéndame un programa inicial y explícame las 5 escuelas.'
-                    )
-                  }
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-lg nexus-btn-primary cursor-pointer"
-                >
-                  Conversar con NEXUS AI
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <MagneticButton>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenAssistant(
+                        'Quiero empezar desde cero: recomiéndame un programa inicial y explícame las 5 escuelas.'
+                      )
+                    }
+                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-lg nexus-btn-primary cursor-pointer"
+                  >
+                    Conversar con NEXUS AI
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </MagneticButton>
                 <button
                   type="button"
                   onClick={() => onNavigate('inscripciones')}
-                  className="inline-flex items-center gap-2 font-accent text-sm font-medium text-[#00E5FF] hover:text-[#F4F5FA] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 font-accent text-sm font-medium text-[#22F3FF] hover:text-[#F4F5FA] transition-colors cursor-pointer"
                 >
                   <Compass className="w-4 h-4" />
                   Ir a Inscripciones
                 </button>
               </div>
             </div>
-          </div>
+          </SpotlightTiltCard>
         </RevealBlock>
       </section>
     </div>

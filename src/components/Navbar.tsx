@@ -42,7 +42,15 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
       : { route: 'acceso' as PageRoute, label: 'Acceso' };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#090B14]/92 border-b border-[rgba(244,245,250,0.09)]">
+    <header className="sticky top-0 z-40 bg-[#090B14]/76 backdrop-blur-xl border-b border-[rgba(244,245,250,0.09)] shadow-[0_8px_32px_-18px_rgba(0,0,0,0.85)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px opacity-50"
+        style={{
+          background:
+            'linear-gradient(90deg, transparent 0%, rgba(168,85,247,0.5) 25%, rgba(0,229,255,0.55) 55%, rgba(255,59,127,0.45) 80%, transparent 100%)',
+        }}
+      />
       {/* Strict 3-zone Top Bar Contract */}
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Corner Emblem Logo + Neon Brand Wordmark */}
