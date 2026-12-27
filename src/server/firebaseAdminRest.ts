@@ -3,7 +3,7 @@ import { FIREBASE_PROJECT_ID } from './firebaseAuthVerify.ts';
 
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const FIRESTORE_SCOPE = 'https://www.googleapis.com/auth/datastore';
-type ServiceAccountCredentials = { project_id?: string; private_key?: string; client_email?: string };
+type ServiceAccountCredentials = { project_id: string; private_key: string; client_email: string };
 type CachedToken = { accessToken: string; expiresAtMs: number };
 let cachedToken: CachedToken | null = null;
 
@@ -12,17 +12,21 @@ function readCredentials(): ServiceAccountCredentials {
   const encoded = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64?.trim();
   const raw = json || (encoded ? Buffer.from(encoded, 'base64').toString('utf8') : '');
   if (!raw) throw new Error('FIREBASE_ADMIN_CREDENTIALS_MISSING');
-  let credentials: ServiceAccountCredentials;
-  try { credentials = JSON.parse(raw) as ServiceAccountCredentials; }
+  let parsed: Partial<ServiceAccountCredentials>;
+  try { parsed = JSON.parse(raw) as Partial<ServiceAccountCredentials>; }
   catch { throw new Error('FIREBASE_ADMIN_CREDENTIALS_INVALID_JSON'); }
-  if (credentials.project_id !== FIREBASE_PROJECT_ID ||
-      typeof credentials.client_email !== 'string' ||
-      !credentials.client_email.endsWith('.iam.gserviceaccount.com') ||
-      typeof credentials.private_key !== 'string' ||
-      !credentials.private_key.includes('PRIVATE KEY')) {
+  if (parsed.project_id !== FIREBASE_PROJECT_ID ||
+      typeof parsed.client_email !== 'string' ||
+      !parsed.client_email.endsWith('.iam.gserviceaccount.com') ||
+      typeof parsed.private_key !== 'string' ||
+      !parsed.private_key.includes('PRIVATE KEY')) {
     throw new Error('FIREBASE_ADMIN_CREDENTIALS_INVALID');
   }
-  return credentials;
+  return {
+    project_id: parsed.project_id,
+    client_email: parsed.client_email,
+    private_key: parsed.private_key,
+  };
 }
 function base64Url(value: string | Buffer): string {
   return Buffer.from(value).toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
