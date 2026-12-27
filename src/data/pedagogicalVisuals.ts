@@ -1,0 +1,996 @@
+import type { CollectionCourseCode } from './collectionBridge';
+
+export type VisualDiagramId =
+  | 'ai_pipeline'
+  | 'spaced_repetition'
+  | 'design_hierarchy'
+  | 'video_storyboard'
+  | 'marketing_funnel'
+  | 'business_canvas'
+  | 'novel_arc'
+  | 'ai_video_workflow';
+
+export interface FlashcardItem {
+  front: string;
+  back: string;
+  hint: string;
+}
+
+export interface OrderStepItem {
+  id: string;
+  text: string;
+}
+
+export interface ClassifyOption {
+  id: string;
+  item: string;
+  correctCategory: string;
+  explanation: string;
+}
+
+export interface SpotErrorOption {
+  id: string;
+  label: string;
+  isError: boolean;
+  explanation: string;
+}
+
+export interface CoursePedagogicalKit {
+  courseCode: CollectionCourseCode;
+  diagramId: VisualDiagramId;
+  diagramTitle: string;
+  diagramSubtitle: string;
+  diagramTakeaways: string[];
+  analogy: {
+    title: string;
+    concept: string;
+    everydayImage: string;
+    explanation: string;
+    limitNote: string;
+  };
+  comparison: {
+    title: string;
+    scenario: string;
+    wrongLabel: string;
+    wrongExample: string;
+    wrongWhy: string;
+    rightLabel: string;
+    rightExample: string;
+    rightWhy: string;
+  };
+  flashcards: FlashcardItem[];
+  orderActivity: {
+    title: string;
+    instruction: string;
+    correctOrder: OrderStepItem[];
+    successExplanation: string;
+  };
+  classifyActivity: {
+    title: string;
+    instruction: string;
+    categories: [string, string];
+    items: ClassifyOption[];
+  };
+  spotErrorActivity: {
+    title: string;
+    scenario: string;
+    options: SpotErrorOption[];
+  };
+}
+
+export const COURSE_PEDAGOGICAL_KITS: Record<CollectionCourseCode, CoursePedagogicalKit> = {
+  'NX-AI-101': {
+    courseCode: 'NX-AI-101',
+    diagramId: 'ai_pipeline',
+    diagramTitle: 'Cómo procesa y responde un sistema de IA generativa',
+    diagramSubtitle: 'De los datos de entrenamiento hasta una respuesta útil verificada por el usuario',
+    diagramTakeaways: [
+      'La IA predice patrones estadísticos; no piensa ni verifica hechos por sí misma.',
+      'La claridad de tu instrucción (contexto + objetivo + formato) mejora drásticamente la salida.',
+      'La revisión humana es siempre el paso final obligatorio.',
+    ],
+    analogy: {
+      title: 'Analogía visual: El aprendiz que observa miles de recetas',
+      concept: 'Entrenamiento de un modelo de IA',
+      everydayImage: 'Un aprendiz de cocina que lee miles de recetas para reconocer qué ingredientes suelen combinar bien.',
+      explanation:
+        'Un modelo de IA no memoriza una sola respuesta fija; aprende patrones frecuentes a partir de enormes cantidades de ejemplos para proponer combinaciones coherentes ante una petición nueva.',
+      limitNote:
+        'Límite de la analogía: a diferencia de un cocinero humano, el modelo no prueba el resultado ni comprende la realidad física; puede mezclar datos plausibles pero incorrectos (alucinación).',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Instrucción vaga vs. Prompt estructurado',
+      scenario: 'Necesitas estudiar la fotosíntesis para un examen de nivel preparatoria.',
+      wrongLabel: 'Instrucción poco clara',
+      wrongExample: '«Explícame la fotosíntesis.»',
+      wrongWhy:
+        'Sin nivel, formato ni enfoque, la IA devuelve un texto genérico demasiado extenso o técnico.',
+      rightLabel: 'Instrucción estructurada',
+      rightExample:
+        '«Actúa como tutor de biología. Explica la fotosíntesis en 4 pasos breves para un estudiante de 16 años usando una analogía cotidiana y termina con 3 preguntas de repaso.»',
+      rightWhy:
+        'Define rol, público, extensión, recurso didáctico y producto final medible.',
+    },
+    flashcards: [
+      {
+        front: '¿En qué se diferencia la IA de la automatización tradicional?',
+        back: 'La automatización ejecuta reglas fijas («si pasa X, haz Y»); la IA infiere patrones a partir de datos para generar predicciones o contenido ante casos nuevos.',
+        hint: 'Piensa en reglas fijas vs. reconocimiento de patrones.',
+      },
+      {
+        front: '¿Qué es una «alucinación» en un modelo de lenguaje?',
+        back: 'Una respuesta redactada con tono seguro pero que contiene datos, citas o hechos falsos o inventados.',
+        hint: 'Suena convincente, pero no es verificable.',
+      },
+      {
+        front: '¿Qué información nunca debes pegar en un chat público de IA?',
+        back: 'Contraseñas, datos bancarios, CURP/RFC, expedientes médicos o datos personales de terceros sin consentimiento.',
+        hint: 'Regla básica de privacidad digital.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena el flujo responsable de trabajo con IA',
+      instruction: 'Ordena los 4 pasos desde la preparación hasta la entrega verificada.',
+      correctOrder: [
+        { id: 'ai-1', text: 'Definir el objetivo y retirar cualquier dato personal sensible.' },
+        { id: 'ai-2', text: 'Escribir un prompt claro con contexto, público y formato deseado.' },
+        { id: 'ai-3', text: 'Revisar la respuesta contrastando hechos y fuentes reales.' },
+        { id: 'ai-4', text: 'Editar con criterio propio antes de publicar o entregar.' },
+      ],
+      successExplanation:
+        'Exacto: primero proteges la privacidad y aclaras el objetivo, luego instruyes, verificas contra fuentes y finalmente aplicas criterio humano.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: ¿Es IA o automatización tradicional?',
+      instruction: 'Asigna cada situación cotidiana a la categoría que mejor la describe.',
+      categories: ['Automatización fija', 'Inteligencia Artificial'],
+      items: [
+        {
+          id: 'c1',
+          item: 'Enviar un correo automático cada lunes a las 9:00 AM con una plantilla fija.',
+          correctCategory: 'Automatización fija',
+          explanation: 'Sigue una regla programada de calendario sin inferencia ni aprendizaje.',
+        },
+        {
+          id: 'c2',
+          item: 'Transcribir un audio de voz a texto distinguiendo acentos distintos.',
+          correctCategory: 'Inteligencia Artificial',
+          explanation: 'Requiere un modelo entrenado para reconocer patrones acústicos y lingüísticos.',
+        },
+        {
+          id: 'c3',
+          item: 'Resumir un artículo nuevo en 5 puntos clave según el nivel del lector.',
+          correctCategory: 'Inteligencia Artificial',
+          explanation: 'Genera texto nuevo adaptado a un contexto mediante un modelo de lenguaje.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Identifica el error crítico en este caso',
+      scenario:
+        'Un estudiante usa un asistente de IA para preparar una exposición sobre nutrición y decide copiar directamente las 3 estadísticas y citas académicas que el chat le dio sin abrir ninguna fuente.',
+      options: [
+        {
+          id: 'e1',
+          label: 'Usar la IA para organizar el índice inicial de su exposición.',
+          isError: false,
+          explanation: 'Usarla para lluvia de ideas o estructura es un uso válido de apoyo.',
+        },
+        {
+          id: 'e2',
+          label: 'Copiar estadísticas y citas generadas sin verificar si las fuentes existen.',
+          isError: true,
+          explanation:
+            '¡Correcto! Ese es el error crítico: los modelos de lenguaje pueden fabricar cifras y referencias inexistentes; siempre deben verificarse en fuentes primarias.',
+        },
+        {
+          id: 'e3',
+          label: 'Pedir explicaciones en lenguaje sencillo para comprender mejor un término.',
+          isError: false,
+          explanation: 'Solicitar explicaciones paso a paso apoya la comprensión inicial.',
+        },
+      ],
+    },
+  },
+
+  'NX-ED-101': {
+    courseCode: 'NX-ED-101',
+    diagramId: 'spaced_repetition',
+    diagramTitle: 'Repaso espaciado y práctica de recuperación',
+    diagramSubtitle: 'Por qué distribuir sesiones cortas supera a estudiar todo una noche antes',
+    diagramTakeaways: [
+      'Cada vez que recuperas información sin ver tus apuntes fortaleces la memoria a largo plazo.',
+      'Espaciar repasos (Día 1 → Día 3 → Día 7 → Día 14) reduce el olvido progresivo.',
+      'Releer pasivamente genera ilusión de dominio; autoevaluarte revela qué falta reforzar.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Entrenar un músculo vs. levantar pesas una sola noche',
+      concept: 'Práctica distribuida (espaciada)',
+      everydayImage: 'Entrenar 30 minutos cuatro días a la semana produce más fuerza que entrenar 4 horas seguidas un domingo.',
+      explanation:
+        'El cerebro consolida recuerdos durante los descansos y el sueño entre sesiones. Retomar un tema cuando estás a punto de olvidarlo obliga a reconstruir la huella de memoria.',
+      limitNote:
+        'Límite de la analogía: el cerebro no es un músculo físico; además de repetición necesita comprensión del significado y conexión con conocimientos previos.',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Estudio pasivo vs. Recuperación activa',
+      scenario: 'Tienes un examen de historia dentro de 10 días.',
+      wrongLabel: 'Estrategia de baja retención',
+      wrongExample: 'Subrayar el libro con marca-textos y releer 5 veces el capítulo la noche anterior.',
+      wrongWhy:
+        'El texto se vuelve familiar a la vista, pero al cerrar el libro cuesta recordar las ideas clave.',
+      rightLabel: 'Estrategia respaldada por evidencia',
+      rightExample:
+        'Cerrar el cuaderno, escribir de memoria los 3 ejes del tema en 10 minutos, comprobar lagunas y repetir el repaso en los días 1, 3, 6 y 9.',
+      rightWhy:
+        'Combina práctica de recuperación y espaciado, detectando errores con tiempo para corregirlos.',
+    },
+    flashcards: [
+      {
+        front: '¿Qué es la «ilusión de competencia» al estudiar?',
+        back: 'Creer que dominas un tema solo porque al releerlo te resulta familiar, sin haber probado si puedes explicarlo sin mirar.',
+        hint: 'Sucede mucho al releer y subrayar.',
+      },
+      {
+        front: '¿Para qué sirve el método Cornell al tomar apuntes?',
+        back: 'Divide la hoja en notas, preguntas clave al margen y un resumen propio al pie para facilitar el repaso activo posterior.',
+        hint: 'Estructura de tres zonas en la página.',
+      },
+      {
+        front: '¿Qué es la metacognición?',
+        back: 'La capacidad de planificar, monitorear y evaluar cómo estás aprendiendo para ajustar tus estrategias a tiempo.',
+        hint: 'Pensar sobre tu propio aprendizaje.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena una sesión de estudio efectivo de 45 minutos',
+      instruction: 'Coloca los pasos en el orden más productivo.',
+      correctOrder: [
+        { id: 'ed-1', text: 'Silenciar notificaciones y definir una meta concreta para la sesión.' },
+        { id: 'ed-2', text: 'Leer activamente anotando preguntas clave en tus propias palabras.' },
+        { id: 'ed-3', text: 'Cerrar el material y responder de memoria las preguntas formuladas.' },
+        { id: 'ed-4', text: 'Verificar errores y agendar el siguiente repaso en 2 o 3 días.' },
+      ],
+      successExplanation:
+        'Excelente: reduces distracciones, procesas activamente, practicas recuperación real y programas el repaso espaciado.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: Alta utilidad vs. Baja utilidad aislada',
+      instruction: 'Separa las técnicas según el respaldo general de la investigación educativa.',
+      categories: ['Alta retención activa', 'Baja retención si se usa sola'],
+      items: [
+        {
+          id: 'ec1',
+          item: 'Hacerse preguntas con tarjetas de memoria sin ver la respuesta.',
+          correctCategory: 'Alta retención activa',
+          explanation: 'La práctica de recuperación activa fortalece la memoria y detecta vacíos.',
+        },
+        {
+          id: 'ec2',
+          item: 'Releer las mismas páginas tres veces seguidas el mismo día.',
+          correctCategory: 'Baja retención si se usa sola',
+          explanation: 'Suele crear familiaridad superficial sin garantizar recuerdo a largo plazo.',
+        },
+        {
+          id: 'ec3',
+          item: 'Explicar un concepto con tus propias palabras y un ejemplo cotidiano.',
+          correctCategory: 'Alta retención activa',
+          explanation: 'La elaboración conecta ideas nuevas con conocimiento previo.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el obstáculo principal en este plan semanal',
+      scenario:
+        'Sofía programa estudiar 5 horas seguidas el sábado con su celular sobre la mesa respondiendo mensajes cada 5 minutos.',
+      options: [
+        {
+          id: 'ee1',
+          label: 'Estudiar en fin de semana.',
+          isError: false,
+          explanation: 'El día no es el problema mientras exista distribución y enfoque.',
+        },
+        {
+          id: 'ee2',
+          label: 'Concentrar 5 horas en un solo bloque con interrupciones constantes del teléfono.',
+          isError: true,
+          explanation:
+            '¡Exacto! La multitarea fragmenta la atención (carga extrínseca) y acumular horas en un solo bloque reduce la retención frente a sesiones cortas distribuidas.',
+        },
+        {
+          id: 'ee3',
+          label: 'Usar un calendario semanal para organizar materias.',
+          isError: false,
+          explanation: 'Planificar la semana es una práctica recomendable de autorregulación.',
+        },
+      ],
+    },
+  },
+
+  'NX-DS-101': {
+    courseCode: 'NX-DS-101',
+    diagramId: 'design_hierarchy',
+    diagramTitle: 'Jerarquía visual, contraste y armonía cromática',
+    diagramSubtitle: 'Cómo guiar el ojo del espectador en menos de tres segundos',
+    diagramTakeaways: [
+      'Un solo elemento debe mandar primero (título o foco visual), luego el subtítulo y al final los detalles.',
+      'Limita tu pieza a 1–2 familias tipográficas y una regla 60-30-10 de color.',
+      'El espacio vacío no es espacio desperdiciado: da aire y hace legible el mensaje.',
+    ],
+    analogy: {
+      title: 'Analogía visual: La señalización de un aeropuerto',
+      concept: 'Jerarquía y comunicación visual',
+      everydayImage: 'En un aeropuerto, las puertas de embarque destacan por tamaño, contraste alto y flechas claras.',
+      explanation:
+        'Un buen diseño gráfico no busca presumir adornos: permite que cualquier persona encuentre la información clave al instante sin esfuerzo.',
+      limitNote:
+        'Límite de la analogía: en diseño editorial o artístico también interviene la expresión emocional de marca, siempre sin sacrificar la legibilidad esencial.',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Cartel saturado vs. Composición con jerarquía',
+      scenario: 'Anuncio para un taller comunitario de fotografía.',
+      wrongLabel: 'Pieza saturada sin jerarquía',
+      wrongExample: '5 tipografías distintas, texto amarillo sobre fondo blanco, todo centrado del mismo tamaño y sin márgenes.',
+      wrongWhy:
+        'Todos los elementos compiten por atención al mismo tiempo y el contraste insuficiente dificulta la lectura.',
+      rightLabel: 'Pieza ordenada y legible',
+      rightExample: 'Título grande de alto contraste, fecha/lugar en segundo nivel, máximo 2 fuentes, alineación izquierda y márgenes generosos.',
+      rightWhy:
+        'El ojo sigue un recorrido natural (1° título, 2° dato clave, 3° acción) con lectura cómoda en móvil y papel.',
+    },
+    flashcards: [
+      {
+        front: '¿Para qué sirve la regla cromática 60-30-10?',
+        back: 'Equilibra el color usando 60% de color dominante/fondo, 30% secundario y 10% de acento para llamadas a la acción.',
+        hint: 'Proporción de equilibrio visual.',
+      },
+      {
+        front: '¿Cuándo conviene exportar en PNG o SVG en lugar de JPG?',
+        back: 'PNG para gráficos con transparencia o texto nítido; SVG para logotipos e iconos vectoriales que no se pixelan al escalar.',
+        hint: 'Piensa en transparencia y escalado.',
+      },
+      {
+        front: '¿Qué es la alineación en composición?',
+        back: 'Organizar los elementos sobre ejes invisibles coherentes para dar orden visual y evitar que los bloques parezcan flotar sin conexión.',
+        hint: 'Piensa en retículas y márgenes.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena el proceso de creación de una pieza gráfica',
+      instruction: 'Secuencia los pasos desde el objetivo hasta la exportación final.',
+      correctOrder: [
+        { id: 'ds-1', text: 'Definir el objetivo comunicativo, el público y el formato de salida.' },
+        { id: 'ds-2', text: 'Establecer la jerarquía de información (qué se lee primero, segundo y tercero).' },
+        { id: 'ds-3', text: 'Elegir una paleta con buen contraste y máximo dos tipografías.' },
+        { id: 'ds-4', text: 'Revisar márgenes, legibilidad en móvil y exportar en el formato adecuado.' },
+      ],
+      successExplanation:
+        'Correcto: el diseño empieza siempre por el mensaje y la estructura antes de decorar o exportar.',
+    },
+    classifyActivity: {
+      title: 'Clasifica el formato de archivo correcto',
+      instruction: 'Relaciona cada necesidad con el formato más adecuado.',
+      categories: ['Vectorial (SVG / PDF)', 'Mapa de bits (JPG / PNG)'],
+      items: [
+        {
+          id: 'dc1',
+          item: 'Logotipo institucional que se imprimirá tanto en tarjeta como en lona.',
+          correctCategory: 'Vectorial (SVG / PDF)',
+          explanation: 'Los vectores escalan a cualquier tamaño sin perder nitidez.',
+        },
+        {
+          id: 'dc2',
+          item: 'Fotografía de un producto para publicar en una tienda en línea.',
+          correctCategory: 'Mapa de bits (JPG / PNG)',
+          explanation: 'Las fotografías se componen de píxeles y se optimizan mejor en JPG/WebP/PNG.',
+        },
+        {
+          id: 'dc3',
+          item: 'Icono minimalista para la barra de navegación de un sitio web.',
+          correctCategory: 'Vectorial (SVG / PDF)',
+          explanation: 'SVG pesa muy poco y se ve nítido en pantallas de alta densidad.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el fallo de accesibilidad y legibilidad',
+      scenario:
+        'Un volante digital usa letras gris claro de 9 px sobre una fotografía brillante llena de detalles, sin ningún recuadro ni sombreado detrás del texto.',
+      options: [
+        {
+          id: 'de1',
+          label: 'Usar una fotografía real relacionada con el evento.',
+          isError: false,
+          explanation: 'Las fotografías relevantes aportan contexto cuando se integran bien.',
+        },
+        {
+          id: 'de2',
+          label: 'Texto diminuto con bajo contraste directamente sobre un fondo fotográfico complejo.',
+          isError: true,
+          explanation:
+            '¡Correcto! Sin contraste suficiente ni tamaño legible, el mensaje se vuelve ilegible; se resuelve con un velo oscuro/sólido detrás del texto y mayor tamaño.',
+        },
+        {
+          id: 'de3',
+          label: 'Incluir fecha y enlace de registro.',
+          isError: false,
+          explanation: 'Son datos esenciales del mensaje.',
+        },
+      ],
+    },
+  },
+
+  'NX-MP-101': {
+    courseCode: 'NX-MP-101',
+    diagramId: 'video_storyboard',
+    diagramTitle: 'Lenguaje audiovisual: Planos y línea de tiempo',
+    diagramSubtitle: 'De la idea en storyboard al montaje con ritmo, imagen y sonido claros',
+    diagramTakeaways: [
+      'Cada plano cumple una función: Plano General ubica, Plano Medio conversa, Primer Plano transmite emoción.',
+      'El audio limpio importa tanto como la imagen: reduce eco y acércate al micrófono.',
+      'Ordenar carpetas de clips antes de editar ahorra horas en el montaje.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Armar las piezas de un relato en orden',
+      concept: 'Edición y montaje audiovisual',
+      everydayImage: 'Ordenar fotografías de un viaje sobre una mesa eliminando las borrosas para contar la mejor historia en 60 segundos.',
+      explanation:
+        'Editar no es solo pegar clips; es elegir qué momento entra, cuánto dura y qué sonido lo acompaña para sostener el interés del espectador.',
+      limitNote:
+        'Límite de la analogía: el video integra movimiento y audio simultáneo; la continuidad de mirada, luz y volumen requiere atención técnica adicional.',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Grabación improvisada vs. Toma planificada',
+      scenario: 'Video educativo de 90 segundos grabado con celular en casa.',
+      wrongLabel: 'Grabación sin preparación',
+      wrongExample: 'Ventana detrás de ti (contraluz fuerte), celular lejos captando eco del cuarto y sin guion previo.',
+      wrongWhy:
+        'Tu rostro queda oscuro, el audio suena lejano y las pausas largas obligan a repetir tomas.',
+      rightLabel: 'Grabación planificada con equipo básico',
+      rightExample: 'Luz natural frente a ti (a 45°), celular estable a la altura de los ojos, cuarto con cortinas/cojines para reducir eco y guion de 3 bloques.',
+      rightWhy:
+        'Con el mismo celular obtienes imagen nítida, rostro iluminado y voz clara lista para editar.',
+    },
+    flashcards: [
+      {
+        front: '¿Para qué sirve un guion de dos columnas?',
+        back: 'Separa a la izquierda lo que se ve en pantalla (VIDEO/planos) y a la derecha lo que se escucha (AUDIO/voz y música).',
+        hint: 'Coordina imagen y sonido antes de grabar.',
+      },
+      {
+        front: '¿Qué es la regla de los tercios al encuadrar?',
+        back: 'Dividir el encuadre en una cuadrícula de 3×3 y ubicar los ojos o punto de interés cerca de las intersecciones superiores.',
+        hint: 'Evita dejar demasiado aire vacío arriba de la cabeza.',
+      },
+      {
+        front: '¿Qué relación de aspecto se usa para Reels/TikTok vs. YouTube horizontal?',
+        back: '9:16 (vertical, 1080×1920) para formatos cortos verticales; 16:9 (horizontal, 1920×1080) para YouTube y escritorio.',
+        hint: 'Piensa en la orientación del teléfono.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena las etapas de una producción audiovisual',
+      instruction: 'Organiza el flujo desde la planeación hasta la publicación.',
+      correctOrder: [
+        { id: 'mp-1', text: 'Preproducción: definir idea, audiencia, guion y lista de tomas.' },
+        { id: 'mp-2', text: 'Producción: revisar luz, audio, encuadre y grabar las escenas.' },
+        { id: 'mp-3', text: 'Organización: respaldar archivos y clasificar clips por carpetas.' },
+        { id: 'mp-4', text: 'Postproducción: editar ritmo, mezclar audio, subtitular y exportar.' },
+      ],
+      successExplanation:
+        'Perfecto: planificar antes de grabar y organizar el material antes de editar evita rehacer trabajo.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: ¿Preproducción o Postproducción?',
+      instruction: 'Ubica cada tarea en la fase correcta del proyecto audiovisual.',
+      categories: ['Preproducción', 'Postproducción'],
+      items: [
+        {
+          id: 'mc1',
+          item: 'Escribir el guion de dos columnas y dibujar el storyboard.',
+          correctCategory: 'Preproducción',
+          explanation: 'Se realiza antes de encender la cámara para guiar el rodaje.',
+        },
+        {
+          id: 'mc2',
+          item: 'Nivelar el volumen de la música debajo de la voz y añadir subtítulos.',
+          correctCategory: 'Postproducción',
+          explanation: 'Son ajustes de montaje y mezcla durante la edición.',
+        },
+        {
+          id: 'mc3',
+          item: 'Verificar batería, espacio de almacenamiento y limpieza del lente.',
+          correctCategory: 'Preproducción',
+          explanation: 'Es parte de la lista de verificación previa al rodaje.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error técnico más común en edición',
+      scenario:
+        'Al exportar un tutorial, la música de fondo tiene el mismo volumen que la narración y el video usa 6 transiciones giratorias distintas cada 3 segundos.',
+      options: [
+        {
+          id: 'me1',
+          label: 'Usar música de fondo instrumental libre de derechos.',
+          isError: false,
+          explanation: 'La música instrumental con licencia adecuada enriquece el ritmo.',
+        },
+        {
+          id: 'me2',
+          label: 'Dejar la música al mismo volumen que la voz y abusar de transiciones llamativas.',
+          isError: true,
+          explanation:
+            '¡Correcto! La voz debe destacar claramente por encima de la música y los cortes limpios mantienen profesionalismo sin distraer.',
+        },
+        {
+          id: 'me3',
+          label: 'Exportar en MP4 (H.264) a 1080p.',
+          isError: false,
+          explanation: 'Es el estándar más compatible para plataformas digitales.',
+        },
+      ],
+    },
+  },
+
+  'NX-BI-103': {
+    courseCode: 'NX-BI-103',
+    diagramId: 'marketing_funnel',
+    diagramTitle: 'Embudo de conversión y recorrido del cliente',
+    diagramSubtitle: 'Acompañar desde el primer contacto hasta la confianza y recompra',
+    diagramTakeaways: [
+      'No todas las personas están listas para comprar hoy: primero descubren y confían.',
+      'Combina medios propios (sitio web, lista de correo) con redes sociales para no depender de un solo algoritmo.',
+      'Mide acciones reales (consultas, clics, retención), no solo «me gusta».',
+    ],
+    analogy: {
+      title: 'Analogía visual: Una conversación honesta en una cafetería local',
+      concept: 'Marketing de contenidos y propuesta de valor',
+      everydayImage: 'Un barista que explica el origen del café y ofrece una muestra antes de pedirte comprar una bolsa completa.',
+      explanation:
+        'El marketing efectivo construye confianza aportando información útil y cumpliendo lo que promete, en lugar de gritar descuentos sin contexto.',
+      limitNote:
+        'Límite de la analogía: en entornos digitales la conversación ocurre de forma masiva y asincrónica, por lo que requiere medir datos reales y respetar normas de privacidad.',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Promesa vacía vs. Propuesta de valor clara',
+      scenario: 'Panadería artesanal local en México que busca pedidos por WhatsApp.',
+      wrongLabel: 'Mensaje genérico e incomprobable',
+      wrongExample: '«¡El mejor pan del mundo garantizado 1000%! Compra ya.»',
+      wrongWhy:
+        'No explica qué hace especial al producto, no da datos prácticos y usa superlativos exagerados poco creíbles.',
+      rightLabel: 'Mensaje claro y útil',
+      rightExample:
+        '«Pan de masa madre horneado cada mañana en Col. Narvarte. Menú del día y pedidos por WhatsApp con entrega en tu zona.»',
+      rightWhy:
+        'Especifica producto, diferencial real, ubicación y siguiente paso claro para el cliente.',
+    },
+    flashcards: [
+      {
+        front: '¿Qué significa SEO (Search Engine Optimization)?',
+        back: 'Optimizar la estructura, títulos y contenido útil de un sitio para aparecer de forma orgánica cuando alguien busca en Google.',
+        hint: 'Visibilidad orgánica en buscadores.',
+      },
+      {
+        front: '¿Qué es un medio propio frente a un medio prestado?',
+        back: 'Tu sitio web o lista de email son medios propios bajo tu control; las redes sociales son plataformas externas sujetas a cambios de algoritmo.',
+        hint: 'Control directo vs. plataforma de terceros.',
+      },
+      {
+        front: '¿Qué diferencia a una métrica de vanidad de un indicador accionable?',
+        back: 'Las métricas de vanidad (vistas aisladas) no muestran impacto; los indicadores accionables (clics, registros, ventas) guían decisiones reales.',
+        hint: 'Número bonito vs. decisión de negocio.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena las etapas del recorrido del cliente',
+      instruction: 'Acomoda las 4 fases desde el primer contacto hasta la recomendación.',
+      correctOrder: [
+        { id: 'bi-1', text: 'Descubrimiento: la persona identifica una necesidad y conoce tu proyecto.' },
+        { id: 'bi-2', text: 'Consideración: compara opciones y consume contenido útil que genera confianza.' },
+        { id: 'bi-3', text: 'Decisión: consulta precios claros y realiza su compra o registro.' },
+        { id: 'bi-4', text: 'Fidelización: recibe buena atención posventa y recomienda la marca.' },
+      ],
+      successExplanation:
+        'Exacto: cada etapa necesita un tipo distinto de contenido y mensaje.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: Tráfico orgánico vs. Publicidad pagada',
+      instruction: 'Identifica a qué canal pertenece cada acción.',
+      categories: ['Canal orgánico', 'Publicidad pagada'],
+      items: [
+        {
+          id: 'bc1',
+          item: 'Publicar una guía útil que responde una pregunta frecuente en Google.',
+          correctCategory: 'Canal orgánico',
+          explanation: 'Atrae visitas mediante relevancia y SEO sin pagar por cada clic.',
+        },
+        {
+          id: 'bc2',
+          item: 'Pagar una campaña segmentada por ciudad para promocionar una apertura.',
+          correctCategory: 'Publicidad pagada',
+          explanation: 'Implica presupuesto directo para ampliar alcance segmentado.',
+        },
+        {
+          id: 'bc3',
+          item: 'Enviar un boletín mensual a clientes que dieron su permiso explícito.',
+          correctCategory: 'Canal orgánico',
+          explanation: 'Aprovecha una base propia con consentimiento previo.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error en esta estrategia de email marketing',
+      scenario:
+        'Un negocio compra una lista de 5,000 correos desconocidos en internet y les envía promociones diarias sin botón para darse de baja.',
+      options: [
+        {
+          id: 'be1',
+          label: 'Usar correo electrónico para comunicarse con clientes.',
+          isError: false,
+          explanation: 'El email marketing con permiso es uno de los canales propios más efectivos.',
+        },
+        {
+          id: 'be2',
+          label: 'Enviar correos sin consentimiento previo y sin opción clara de baja.',
+          isError: true,
+          explanation:
+            '¡Correcto! Viola buenas prácticas y privacidad, daña la reputación del dominio y envía los mensajes directo a spam.',
+        },
+        {
+          id: 'be3',
+          label: 'Medir tasas de apertura y clics.',
+          isError: false,
+          explanation: 'Analizar métricas ayuda a mejorar la utilidad de los envíos.',
+        },
+      ],
+    },
+  },
+
+  'NX-BI-102': {
+    courseCode: 'NX-BI-102',
+    diagramId: 'business_canvas',
+    diagramTitle: 'Lienzo Canvas de Modelo de Negocio (9 bloques)',
+    diagramSubtitle: 'Visualiza en una sola hoja cómo creas, entregas y capturas valor de forma sostenible',
+    diagramTakeaways: [
+      'Un emprendimiento viable empieza validando un problema real antes de construir o invertir de más.',
+      'Conocer costos fijos, costos variables y punto de equilibrio evita vender a pérdida.',
+      'Un Producto Mínimo Viable (MVP) te permite probar en el mercado real con riesgo controlado.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Probar una receta antes de abrir un restaurante',
+      concept: 'Producto Mínimo Viable (MVP) y validación',
+      everydayImage: 'Preparar 15 porciones de prueba para vecinos y escuchar si pagarían por ellas antes de rentar un local grande.',
+      explanation:
+        'Validar en pequeño te da retroalimentación real de personas dispuestas a pagar, evitando gastar ahorros en supuestos no comprobados.',
+      limitNote:
+        'Límite de la analogía: un MVP debe resolver realmente el problema con calidad digna; «mínimo» significa enfocado, nunca descuidado.',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Emprender por corazonada vs. Validación paso a paso',
+      scenario: 'Quieres lanzar un servicio digital de asesorías personalizadas.',
+      wrongLabel: 'Invertir sin validar',
+      wrongExample: 'Pagar 6 meses de software caro, logotipo costoso y anuncios antes de hablar con un solo cliente potencial.',
+      wrongWhy:
+        'Asumes gastos fijos sin comprobar si tu oferta resuelve un problema por el que alguien pagará.',
+      rightLabel: 'Validación estructurada (MVP)',
+      rightExample:
+        'Entrevistar a 10 personas del perfil objetivo, definir paquete inicial claro, probar con 3 primeros clientes y ajustar precio según costos reales.',
+      rightWhy:
+        'Aprendes con datos reales, mantienes costos bajos y perfeccionas tu propuesta desde el primer mes.',
+    },
+    flashcards: [
+      {
+        front: '¿Qué diferencia hay entre costo fijo y costo variable?',
+        back: 'El costo fijo se paga vendas o no (ej. internet o renta); el costo variable crece con cada unidad vendida (ej. empaque o comisión).',
+        hint: '¿Cambia si vendes 1 o 100 unidades?',
+      },
+      {
+        front: '¿Qué es el punto de equilibrio?',
+        back: 'El número mínimo de ventas necesarias para cubrir todos tus costos sin perder ni ganar dinero.',
+        hint: 'Ingresos totales = Costos totales.',
+      },
+      {
+        front: '¿Qué problema resuelve el Lienzo Canvas?',
+        back: 'Resume en 9 bloques visuales quién es tu cliente, qué valor entregas, por qué canales, qué recursos necesitas y cómo se sostiene financieramente.',
+        hint: 'Mapa de una sola página.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena los pasos para validar un emprendimiento digital',
+      instruction: 'Coloca la secuencia lógica antes de escalar gastos.',
+      correctOrder: [
+        { id: 'em-1', text: 'Identificar un problema concreto y conversar con potenciales clientes.' },
+        { id: 'em-2', text: 'Diseñar propuesta de valor y completar el Lienzo Canvas inicial.' },
+        { id: 'em-3', text: 'Calcular costos, margen y precio sostenible (punto de equilibrio).' },
+        { id: 'em-4', text: 'Lanzar un MVP sencillo, lograr las primeras ventas y ajustar con métricas.' },
+      ],
+      successExplanation:
+        'Excelente: primero validas el problema y los números, y luego lanzas en pequeño para aprender con clientes reales.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: ¿Costo fijo o costo variable?',
+      instruction: 'Identifica cómo se comporta cada gasto en un emprendimiento digital.',
+      categories: ['Costo fijo', 'Costo variable'],
+      items: [
+        {
+          id: 'emc1',
+          item: 'Pago mensual de internet y electricidad del espacio de trabajo.',
+          correctCategory: 'Costo fijo',
+          explanation: 'Se mantiene estable mes a mes independientemente del número de pedidos.',
+        },
+        {
+          id: 'emc2',
+          item: 'Comisión por transacción que cobra una pasarela por cada venta.',
+          correctCategory: 'Costo variable',
+          explanation: 'Solo ocurre cuando se concreta una venta y escala con el volumen.',
+        },
+        {
+          id: 'emc3',
+          item: 'Caja de empaque y guía de envío de cada paquete vendido.',
+          correctCategory: 'Costo variable',
+          explanation: 'Depende directamente de cuántas unidades entregas.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error financiero en este cálculo de precio',
+      scenario:
+        'Un emprendedor vende kits artesanales a $200 MXN porque los materiales le cuestan $150 MXN, pero olvidó incluir $45 MXN de empaque y $35 MXN de envío por pedido.',
+      options: [
+        {
+          id: 'eme1',
+          label: 'Calcular el costo de los materiales principales.',
+          isError: false,
+          explanation: 'Es el primer paso correcto del costeo.',
+        },
+        {
+          id: 'eme2',
+          label: 'Omitir costos variables ocultos (empaque y envío), lo que genera una pérdida de $30 MXN por venta.',
+          isError: true,
+          explanation:
+            '¡Exacto! El costo real por unidad es $150 + $45 + $35 = $230 MXN; vender a $200 MXN significa perder dinero en cada pedido.',
+        },
+        {
+          id: 'eme3',
+          label: 'Publicar un precio claro en pesos mexicanos.',
+          isError: false,
+          explanation: 'La transparencia de precios es una buena práctica.',
+        },
+      ],
+    },
+  },
+
+  'NX-WR-101': {
+    courseCode: 'NX-WR-101',
+    diagramId: 'novel_arc',
+    diagramTitle: 'Estructura narrativa y pirámide de tensión',
+    diagramSubtitle: 'Organiza premisa, personajes, conflictos y capítulos conservando tu voz literaria',
+    diagramTakeaways: [
+      'Toda novela memorable gira en torno a un protagonista con un deseo claro y un obstáculo real.',
+      'La tensión sube mediante decisiones con consecuencias, no solo acumulando eventos sueltos.',
+      'La IA ayuda a explorar alternativas y detectar inconsistencias; la voz y el criterio siempre son del autor.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Trazar el mapa de un viaje antes de caminar',
+      concept: 'Estructura narrativa y escaleta de capítulos',
+      everydayImage: 'Planear el punto de partida, las paradas clave, el puerto de montaña más difícil y el destino final de una expedición.',
+      explanation:
+        'Conocer los puntos de giro de tu novela evita bloqueos a mitad del manuscrito y te da libertad para improvisar paisajes y diálogos sin perder el rumbo.',
+      limitNote:
+        'Límite de la analogía: una historia viva cambia al escribirse; el mapa es una guía flexible que puedes ajustar cuando tus personajes evolucionan.',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Petición genérica a IA vs. Dirección autoral de escena',
+      scenario: 'Escribes el capítulo 2 donde Elena descubre una carta oculta de su abuelo.',
+      wrongLabel: 'Delegar la escritura sin voz propia',
+      wrongExample: '«Escribe el capítulo 2 de mi novela donde Elena encuentra una carta misteriosa.»',
+      wrongWhy:
+        'Produce prosa genérica llena de clichés y desalineada con el tono y pasado de tus personajes.',
+      rightLabel: 'Usar la IA como asistente editorial bajo tu dirección',
+      rightExample:
+        '«Lee este borrador de 300 palabras que escribí. Señala dónde decae el ritmo, propón 3 reacciones coherentes con una protagonista desconfiada y sugiere un cierre de capítulo con intriga sin cambiar mi tono sobrio.»',
+      rightWhy:
+        'El autor dirige la voz y la emoción; la IA funciona como caja de resonancia y apoyo de revisión.',
+    },
+    flashcards: [
+      {
+        front: '¿Qué es la premisa o «logline» de una novela?',
+        back: 'Una o dos frases claras que sintetizan quién es el protagonista, qué objetivo persigue, qué obstáculo enfrenta y qué está en juego.',
+        hint: 'La brújula de toda la historia.',
+      },
+      {
+        front: '¿Qué diferencia a una trama externa de un arco interno del personaje?',
+        back: 'La trama externa son los hechos visibles (resolver un misterio); el arco interno es la transformación emocional o de valores del protagonista.',
+        hint: 'Lo que pasa afuera vs. cómo cambia por dentro.',
+      },
+      {
+        front: '¿Por qué es clave revisar la continuidad entre capítulos?',
+        back: 'Evita contradicciones en nombres, tiempos, objetos, motivaciones o reglas del mundo narrativo creadas en capítulos previos.',
+        hint: 'Coherencia de principio a fin.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena la estructura clásica de una novela',
+      instruction: 'Coloca las 4 grandes etapas en secuencia narrativa.',
+      correctOrder: [
+        { id: 'wr-1', text: 'Planteamiento e incidente incitador que rompe la rutina del protagonista.' },
+        { id: 'wr-2', text: 'Desarrollo con obstáculos crecientes, decisiones difíciles y giro intermedio.' },
+        { id: 'wr-3', text: 'Clímax: enfrentamiento decisivo donde todo lo que está en juego se define.' },
+        { id: 'wr-4', text: 'Desenlace: resolución coherente que muestra la transformación lograda.' },
+      ],
+      successExplanation:
+        'Exacto: esta progresión sostiene el ritmo, eleva la tensión y entrega un cierre satisfactorio.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: Decisión del autor vs. Apoyo útil de la IA',
+      instruction: 'Distingue qué corresponde al criterio creativo humano y dónde apoya bien la IA.',
+      categories: ['Criterio insustituible del autor', 'Apoyo válido de la IA'],
+      items: [
+        {
+          id: 'wrc1',
+          item: 'Definir el tema central, la sensibilidad emocional y la voz final del manuscrito.',
+          correctCategory: 'Criterio insustituible del autor',
+          explanation: 'La identidad literaria y el sentido de la obra nacen del autor.',
+        },
+        {
+          id: 'wrc2',
+          item: 'Detectar repeticiones de muletillas o revisar coherencia temporal entre capítulos.',
+          correctCategory: 'Apoyo válido de la IA',
+          explanation: 'La revisión de patrones y consistencia es un apoyo práctico excelente.',
+        },
+        {
+          id: 'wrc3',
+          item: 'Explorar 5 nombres posibles para una aldea o lluvia de ideas de obstáculos secundarios.',
+          correctCategory: 'Apoyo válido de la IA',
+          explanation: 'Sirve como disparador creativo sobre el cual el autor elige y transforma.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el fallo narrativo en esta ficha de personaje',
+      scenario:
+        'Un escritor diseña a un protagonista que nunca comete errores, sabe resolver todo desde la página 1, no tiene miedos ni debilidades y logra su meta sin sacrificar nada.',
+      options: [
+        {
+          id: 'wre1',
+          label: 'Crear una ficha de personaje antes de redactar los capítulos.',
+          isError: false,
+          explanation: 'Preparar fichas de personaje fortalece la coherencia narrativa.',
+        },
+        {
+          id: 'wre2',
+          label: 'Diseñar un protagonista invencible sin defectos, conflicto real ni evolución posible.',
+          isError: true,
+          explanation:
+            '¡Correcto! Sin vulnerabilidades, conflicto ni decisiones con costo, desaparece la tensión narrativa y el lector pierde interés.',
+        },
+        {
+          id: 'wre3',
+          label: 'Definir el género y el lector objetivo de la novela.',
+          isError: false,
+          explanation: 'Ayuda a calibrar el tono y las expectativas del lector.',
+        },
+      ],
+    },
+  },
+
+  'NX-AV-101': {
+    courseCode: 'NX-AV-101',
+    diagramId: 'ai_video_workflow',
+    diagramTitle: 'Flujo de producción de video con Inteligencia Artificial',
+    diagramSubtitle: 'Guion → Storyboard → Personaje consistente → Generación de clips → Montaje final',
+    diagramTakeaways: [
+      'La consistencia visual nace antes de generar video: define una ficha fija de personaje, paleta y estilo.',
+      'Los generadores actuales producen clips breves; el montaje humano une la historia con ritmo y audio.',
+      'Describe plano, sujeto, acción, movimiento de cámara e iluminación de forma concreta.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Dirigir una escena con un guion técnico claro',
+      concept: 'Prompts visuales y continuidad entre escenas',
+      everydayImage: 'Dar a un equipo de arte y cámara la misma hoja de vestuario, paleta de colores y plano antes de filmar cada toma.',
+      explanation:
+        'Si cada escena describe al personaje con palabras distintas, parecerá una persona diferente. Mantener descriptores fijos y referencias visuales conserva la coherencia.',
+      limitNote:
+        'Límite de la analogía: los modelos generativos actuales todavía presentan variaciones en manos, texto en pantalla o rostro entre tomas; por eso se requieren pruebas, selección de clips y edición humana.',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Prompt genérico vs. Dirección audiovisual precisa',
+      scenario: 'Escena de apertura para un micro-corto educativo sobre arquitectura sustentable.',
+      wrongLabel: 'Instrucción ambigua',
+      wrongExample: '«Haz un video futurista bonito de una ciudad verde.»',
+      wrongWhy:
+        'Falta encuadre, luz, movimiento de cámara y estilo; el resultado suele ser genérico e incoherente con el resto del video.',
+      rightLabel: 'Instrucción con dirección visual',
+      rightExample:
+        '«Plano general aéreo lento (paneo suave hacia adelante), atardecer cálido dorado, azoteas con jardines comunitarios y paneles solares, estilo cinematográfico realista, paleta verde salvia y terracota, relación 16:9.»',
+      rightWhy:
+        'Define plano, movimiento de cámara, luz, ambiente, estilo y relación de aspecto coherente con el storyboard.',
+    },
+    flashcards: [
+      {
+        front: '¿Por qué conviene generar primero imágenes clave (keyframes) antes de animar a video?',
+        back: 'Permite fijar el diseño del personaje, vestuario, encuadre y estilo visual con mayor control antes de generar movimiento.',
+        hint: 'Flujo imagen → video.',
+      },
+      {
+        front: '¿Qué elementos debe incluir una ficha de consistencia de personaje?',
+        back: 'Rasgos fijos (edad aproximada, peinado, vestuario exacto, paleta de colores y estilo artístico) que se repiten en cada escena.',
+        hint: 'Evita que el personaje cambie de ropa o rostro.',
+      },
+      {
+        front: '¿Por qué el montaje final humano sigue siendo indispensable en video con IA?',
+        back: 'Para recortar artefactos visuales, sincronizar narración, música y subtítulos, y adaptar correctamente el encuadre a 9:16 o 16:9.',
+        hint: 'Un clip generado no es todavía una historia editada.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena el flujo profesional de video con IA',
+      instruction: 'Organiza los 4 pasos para lograr continuidad visual y narrativa.',
+      correctOrder: [
+        { id: 'av-1', text: 'Escribir guion breve y dividirlo en escenas numeradas (storyboard).' },
+        { id: 'av-2', text: 'Generar referencias visuales fijas de personajes y escenarios.' },
+        { id: 'av-3', text: 'Generar clips cortos indicando plano, luz y movimiento de cámara.' },
+        { id: 'av-4', text: 'Editar secuencia completa con narración, música, subtítulos y exportación.' },
+      ],
+      successExplanation:
+        'Correcto: planificar en guion e imágenes clave antes de generar clips garantiza coherencia visual.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: Dirección de escena vs. Edición final',
+      instruction: 'Ubica cada acción en la etapa correspondiente del flujo.',
+      categories: ['Dirección y generación visual', 'Edición y publicación'],
+      items: [
+        {
+          id: 'avc1',
+          item: 'Definir movimiento de cámara lento y paleta de iluminación cálida.',
+          correctCategory: 'Dirección y generación visual',
+          explanation: 'Guía cómo se construye visualmente la escena antes o durante la generación.',
+        },
+        {
+          id: 'avc2',
+          item: 'Sincronizar subtítulos legibles y balancear el volumen entre voz y música.',
+          correctCategory: 'Edición y publicación',
+          explanation: 'Se realiza en el editor de video al armar la pieza final.',
+        },
+        {
+          id: 'avc3',
+          item: 'Reencuadrar y exportar versiones en 9:16 vertical y 16:9 horizontal.',
+          correctCategory: 'Edición y publicación',
+          explanation: 'Adapta el proyecto terminado a los formatos de cada plataforma.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error más común al crear videos con IA',
+      scenario:
+        'Un creador intenta generar un video completo de 3 minutos en un solo prompt largo sin storyboard, sin definir vestuario fijo del personaje y sin revisar artefactos antes de publicar.',
+      options: [
+        {
+          id: 'ave1',
+          label: 'Planear el proyecto para publicarse en redes sociales.',
+          isError: false,
+          explanation: 'Definir el canal destino ayuda a elegir duración y formato.',
+        },
+        {
+          id: 'ave2',
+          label: 'Intentar generar todo en una sola toma larga sin storyboard ni control de continuidad ni revisión.',
+          isError: true,
+          explanation:
+            '¡Exacto! Los videos con IA se construyen escena por escena con referencias consistentes y luego se ensamblan y depuran en edición.',
+        },
+        {
+          id: 'ave3',
+          label: 'Agregar narración y subtítulos en el montaje.',
+          isError: false,
+          explanation: 'Mejora la comprensión y accesibilidad del video.',
+        },
+      ],
+    },
+  },
+};
+
+export function getPedagogicalKit(code: string): CoursePedagogicalKit | null {
+  const upper = code.toUpperCase() as CollectionCourseCode;
+  return COURSE_PEDAGOGICAL_KITS[upper] ?? null;
+}

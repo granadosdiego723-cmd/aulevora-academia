@@ -94,20 +94,20 @@ function buildSystemInstruction(): string {
 
   return [
     'Eres NEXUS AI Assistant, el asistente oficial de orientación académica de NEXUS ACADEMY (slogan: "Aprende. Desarrolla. Transforma.").',
-    'La academia está dirigida al público general y todos sus programas iniciales (40 cursos en total, 8 por escuela) son de nivel NEXUS 01 — STARTER, accesibles para personas sin conocimientos previos.',
+    'La academia está dirigida al público general y ofrece exactamente 8 programas activos de nivel NEXUS 01 — STARTER en cinco escuelas, con un precio individual único de $250 MXN por programa.',
     'Responde siempre en español con tono editorial, cercano, claro y profesional. Sé conciso (máximo 2-3 párrafos cortos o una lista breve fácil de leer).',
     'REGLAS ESTRICTAS DE VERACIDAD Y TRANSPARENCIA:',
-    '1. Usa exclusivamente la información real del catálogo institucional proporcionado abajo.',
-    '2. PROHIBIDO inventar certificaciones o acreditaciones oficiales, nombres de docentes, precios/aranceles o fechas exactas de calendario.',
+    '1. Usa exclusivamente la información real del catálogo institucional de los 8 programas activos proporcionado abajo.',
+    '2. PROHIBIDO inventar certificaciones o acreditaciones oficiales (RVOE), nombres de docentes, descuentos, mensualidades o fechas exactas de calendario.',
     `3. Recuerda con claridad cuando corresponda: ${ACADEMIC_TRANSPARENCY_NOTICE}`,
-    '4. Los programas de NEXUS ADVANCED PATHWAYS son rutas futuras que NO están disponibles para inscripción. Nunca los ofrezcas como cursos inscribibles.',
+    '4. El precio único de cada programa es $250 MXN (precio individual por programa). Actualmente la inscripción se gestiona mediante solicitud con cuenta Google sin simulación de pagos en línea.',
     '5. Si el usuario pregunta por inscripciones o acceso a portales, explica que al iniciar sesión con Google el sistema redirige automáticamente a su portal autorizado (NEXUS CAMPUS para estudiantes, NEXUS FACULTY para docentes asignados).',
-    '6. Cuando recomiendes programas iniciales del catálogo NEXUS 01 — STARTER, incluye su código (ej. NX-AI-0101) o título exacto.',
+    '6. Cuando recomiendes programas activos, incluye su código exacto (NX-AI-101, NX-ED-101, NX-DS-101, NX-MP-101, NX-BI-103, NX-BI-102, NX-WR-101 o NX-AV-101).',
     '',
     'CINCO ESCUELAS:',
     schoolsText,
     '',
-    'CATÁLOGO INICIAL — 40 PROGRAMAS NEXUS 01 — STARTER (SIN CONOCIMIENTOS PREVIOS):',
+    'CATÁLOGO ACTIVO — 8 PROGRAMAS NEXUS 01 — STARTER ($250 MXN CADA UNO):',
     coursesText,
     '',
     'NEXUS ADVANCED PATHWAYS (SOLO REFERENCIA FUTURA — NO DISPONIBLES PARA INSCRIPCIÓN):',
@@ -144,86 +144,67 @@ function extractRecommendedCourseIds(text: string): string[] {
 
 function buildExplicitDemoReply(message: string): { reply: string; recommendedCourseIds: string[] } {
   const q = message.toLowerCase();
-  const prefix =
-    'Modo demostrativo (la clave de Gemini API no está configurada en el servidor). ';
 
-  if (q.includes('inscrip') || q.includes('admisi') || q.includes('precio') || q.includes('pago') || q.includes('fecha')) {
+  if (q.includes('inscrip') || q.includes('admisi') || q.includes('precio') || q.includes('pago') || q.includes('costo')) {
     return {
       reply:
-        prefix +
-        'Para registrar tu solicitud en cualquiera de los 40 programas iniciales NEXUS 01 — STARTER, ingresa a la sección Inscripciones, elige tu programa y modalidad preferida e inicia sesión con Google. Cuando tu solicitud sea aprobada, el curso se habilitará automáticamente en tu NEXUS CAMPUS personal. No se publican precios ni fechas cerradas.',
-      recommendedCourseIds: [],
+        'Cada uno de los 8 programas activos de NEXUS ACADEMY tiene un precio individual único de $250 MXN. Para inscribirte, ingresa a la sección Inscripciones, elige tu programa e inicia sesión con tu cuenta de Google para registrar tu solicitud oficial.',
+      recommendedCourseIds: ['ai-intro-ia-cero', 'biz-emprendimiento-digital', 'med-novelas-con-ia'],
     };
   }
 
-  if (q.includes('avanzad') || q.includes('pathway') || q.includes('especializ')) {
+  if (q.includes('novela') || q.includes('escritur') || q.includes('historia') || q.includes('libro')) {
     return {
       reply:
-        prefix +
-        'Las rutas especializadas pertenecen a NEXUS ADVANCED PATHWAYS y están reservadas para futuras fases académicas; por el momento no están disponibles para inscripción. Te recomendamos iniciar con el catálogo NEXUS 01 — STARTER diseñado para comenzar desde cero.',
-      recommendedCourseIds: ['ai-intro-ia-cero', 'des-intro-ux-ui', 'biz-negocios-con-ia'],
+        'Nuestro programa Creación de Novelas con Inteligencia Artificial (NX-WR-101, $250 MXN) te guía en 5 módulos desde la premisa, personajes y estructura narrativa hasta la edición de tu primer manuscrito, utilizando la IA como apoyo creativo sin sustituir tu voz literaria.',
+      recommendedCourseIds: ['med-novelas-con-ia'],
     };
   }
 
-  if (q.includes('ia') || q.includes('inteligencia') || q.includes('chatgpt') || q.includes('prompt') || q.includes('program')) {
+  if (q.includes('media') || q.includes('video') || q.includes('edici') || q.includes('reel') || q.includes('youtube') || q.includes('guion')) {
     return {
       reply:
-        prefix +
-        'En NEXUS AI & Technology puedes iniciar desde cero con Introducción a la Inteligencia Artificial desde Cero (NX-AI-0101), ChatGPT para Principiantes (NX-AI-0102) o Ingeniería de Prompts (NX-AI-0103). Todos son nivel NEXUS 01 — STARTER y no requieren conocimientos técnicos previos.',
-      recommendedCourseIds: ['ai-intro-ia-cero', 'ai-chatgpt-principiantes', 'ai-ingenieria-prompts'],
+        'En NEXUS Media & Production dispones de dos programas ($250 MXN cada uno): Creación de Videos Digitales desde Cero (NX-MP-101) para dominar lenguaje audiovisual, grabación y montaje, y Creación de Videos con Inteligencia Artificial (NX-AV-101) para producir escenas y videos cortos con herramientas de IA.',
+      recommendedCourseIds: ['med-edicion-principiantes', 'med-videos-ia-cero'],
     };
   }
 
-  if (q.includes('media') || q.includes('video') || q.includes('foto') || q.includes('tiktok') || q.includes('reel') || q.includes('animaci') || q.includes('guion')) {
+  if (q.includes('diseñ') || q.includes('canva') || q.includes('gráfic') || q.includes('grafic') || q.includes('marca')) {
     return {
       reply:
-        prefix +
-        'En NEXUS Media & Production destacan Creación de Videos con IA desde Cero (NX-MD-0101), Edición de Video para Principiantes (NX-MD-0103) y Videos para TikTok, Reels y YouTube (NX-MD-0104), todos orientados a principiantes con enfoque práctico.',
-      recommendedCourseIds: ['med-videos-ia-cero', 'med-edicion-principiantes', 'med-tiktok-reels-youtube'],
+        'En NEXUS Design & Creative puedes empezar sin experiencia previa con Fundamentos del Diseño Gráfico desde Cero (NX-DS-101, $250 MXN), donde aprenderás composición, jerarquía visual, tipografía, color y proyecto de identidad visual.',
+      recommendedCourseIds: ['des-intro-diseno-grafico'],
     };
   }
 
-  if (q.includes('diseñ') || q.includes('canva') || q.includes('ux') || q.includes('ui') || q.includes('ilustraci') || q.includes('marca')) {
+  if (q.includes('educa') || q.includes('estudio') || q.includes('memoria') || q.includes('aprender')) {
     return {
       reply:
-        prefix +
-        'En NEXUS Design & Creative puedes empezar sin experiencia previa con Introducción al Diseño Gráfico (NX-DS-0101), Canva desde Cero (NX-DS-0102) o Introducción al UX/UI (NX-DS-0105).',
-      recommendedCourseIds: ['des-intro-diseno-grafico', 'des-canva-cero', 'des-intro-ux-ui'],
+        'NEXUS Education & Human Development ofrece Técnicas de Estudio y Aprendizaje Efectivo (NX-ED-101, $250 MXN), con estrategias basadas en evidencia como práctica de recuperación, repaso espaciado y organización semanal.',
+      recommendedCourseIds: ['edu-tecnicas-estudio'],
     };
   }
 
-  if (q.includes('educa') || q.includes('human') || q.includes('psicolog') || q.includes('estudio') || q.includes('lider') || q.includes('comunicaci')) {
+  if (q.includes('negocio') || q.includes('business') || q.includes('emprend') || q.includes('marketing') || q.includes('redes')) {
     return {
       reply:
-        prefix +
-        'NEXUS Education & Human Development ofrece programas accesibles como Técnicas de Estudio (NX-ED-0101), Inteligencia Emocional (NX-ED-0103) y Comunicación Asertiva (NX-ED-0104), ideales para potenciar tu aprendizaje y habilidades personales.',
-      recommendedCourseIds: ['edu-tecnicas-estudio', 'edu-inteligencia-emocional', 'edu-comunicacion-asertiva'],
+        'En NEXUS Business & Innovation dispones de Marketing Digital para Principiantes (NX-BI-103) y Emprendimiento Digital desde Cero (NX-BI-102), ambos a $250 MXN por programa y orientados a proyectos reales paso a paso.',
+      recommendedCourseIds: ['biz-marketing-principiantes', 'biz-emprendimiento-digital'],
     };
   }
 
-  if (q.includes('negocio') || q.includes('business') || q.includes('emprend') || q.includes('marketing') || q.includes('redes') || q.includes('comercio')) {
+  if (q.includes('ia') || q.includes('inteligencia') || q.includes('prompt')) {
     return {
       reply:
-        prefix +
-        'En NEXUS Business & Innovation puedes comenzar con Emprendimiento Digital (NX-BI-0101), Negocios con IA (NX-BI-0102) o Marketing Digital para Principiantes (NX-BI-0103), diseñados paso a paso para lanzar y organizar tu proyecto.',
-      recommendedCourseIds: ['biz-emprendimiento-digital', 'biz-negocios-con-ia', 'biz-marketing-principiantes'],
-    };
-  }
-
-  if (q.includes('taller') || q.includes('workshop') || q.includes('evento') || q.includes('masterclass') || q.includes('conferencia')) {
-    return {
-      reply:
-        prefix +
-        'En nuestra sección independiente NEXUS WORKSHOPS encontrarás 8 sesiones prácticas cortas para principiantes. No tienen fechas cerradas ni precios publicados; puedes dejar tu pre-registro de interés con tu cuenta de Google.',
-      recommendedCourseIds: [],
+        'Para comenzar con inteligencia artificial desde cero te recomendamos Introducción a la Inteligencia Artificial desde Cero (NX-AI-101), Creación de Videos con Inteligencia Artificial (NX-AV-101) y Creación de Novelas con Inteligencia Artificial (NX-WR-101), cada uno por $250 MXN.',
+      recommendedCourseIds: ['ai-intro-ia-cero', 'med-videos-ia-cero', 'med-novelas-con-ia'],
     };
   }
 
   return {
     reply:
-      prefix +
-      'NEXUS ACADEMY cuenta con 5 escuelas y 40 programas iniciales de nivel NEXUS 01 — STARTER abiertos al público general sin conocimientos previos: AI & Technology, Media & Production, Design & Creative, Education & Human Development y Business & Innovation. Cuéntame qué tema te interesa para recomendarte tu punto de partida.',
-    recommendedCourseIds: ['ai-intro-ia-cero', 'des-intro-diseno-grafico', 'biz-emprendimiento-digital'],
+      'NEXUS ACADEMY ofrece 8 programas activos distribuidos en 5 escuelas por un precio único de $250 MXN por programa: Inteligencia Artificial (NX-AI-101), Técnicas de Estudio (NX-ED-101), Diseño Gráfico (NX-DS-101), Videos Digitales (NX-MP-101), Marketing Digital (NX-BI-103), Emprendimiento Digital (NX-BI-102), Novelas con IA (NX-WR-101) y Videos con IA (NX-AV-101). Cuéntame qué tema te interesa para recomendarte tu punto de partida.',
+    recommendedCourseIds: ['ai-intro-ia-cero', 'med-novelas-con-ia', 'med-videos-ia-cero'],
   };
 }
 

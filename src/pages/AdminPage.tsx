@@ -1416,7 +1416,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 </div>
                 {managedCourses.length === 0 ? (
                   <div className="p-6 text-sm text-[#9BA3BE]">
-                    No has creado cursos adicionales en Firestore todavía. Los 40 programas base NEXUS 01 — STARTER permanecen publicados en el catálogo.
+                    No has creado cursos adicionales en Firestore todavía. Los 8 programas activos ($250 MXN) permanecen publicados en el catálogo y los 33 programas anteriores se conservan en archivo histórico.
                   </div>
                 ) : (
                   <div className="divide-y divide-[rgba(244,245,250,0.08)]">

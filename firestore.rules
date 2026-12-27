@@ -737,7 +737,10 @@ service cloud.firestore {
         'NX-ED-101',
         'NX-DS-101',
         'NX-MP-101',
-        'NX-BI-103'
+        'NX-BI-103',
+        'NX-BI-102',
+        'NX-WR-101',
+        'NX-AV-101'
       ];
     }
 

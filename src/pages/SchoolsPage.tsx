@@ -43,7 +43,7 @@ export function SchoolsPage({
         {/* Editorial Header */}
         <section className="space-y-6 pb-12 border-b border-[rgba(244,245,250,0.09)]">
           <p className="font-mono-tabular text-xs nexus-neon-cyan">
-            Arquitectura académica · Cinco escuelas · 40 programas iniciales
+            Arquitectura académica · Cinco escuelas · {COURSES.length} programas activos
           </p>
           <KineticWordReveal
             as="h1"
@@ -52,7 +52,7 @@ export function SchoolsPage({
             className="font-display font-bold tracking-tight nexus-neon-heading max-w-4xl leading-[1.06] text-[clamp(2.35rem,4.4vw,3.85rem)]"
           />
           <p className="text-sm sm:text-base text-[#9BA3BE] max-w-3xl leading-relaxed">
-            Cada escuela reúne 8 programas iniciales de nivel NEXUS 01 — STARTER diseñados para el público general sin conocimientos previos. Las especializaciones futuras se reservan en NEXUS ADVANCED PATHWAYS.
+            Nuestra oferta reúne {COURSES.length} programas seleccionados de nivel NEXUS 01 — STARTER distribuidos en cinco escuelas multidisciplinarias, con precio individual de $250 MXN por programa y aprendizaje práctico paso a paso.
           </p>
 
           {/* Quick School Anchor Strip */}

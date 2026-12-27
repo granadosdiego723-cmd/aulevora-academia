@@ -7,11 +7,20 @@ import test from 'node:test';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import {
   COLLECTION_TO_CATALOG_ID,
+  COURSE_MODULE_COUNTS,
   ORDERED_COURSE_CODES,
   extractQuizAnswerKey,
   sanitizePublicCourseMarkdown,
   type CollectionQuizId,
 } from '../src/server/collectionQuizEngine.ts';
+import {
+  ALL_COURSES,
+  ARCHIVED_COURSES,
+  COURSES,
+  getCourseById,
+  isActiveCourseId,
+} from '../src/data/academyData.ts';
+import { getPedagogicalKit } from '../src/data/pedagogicalVisuals.ts';
 import { registerCollectionRoutes } from '../src/server/collectionRoutes.ts';
 import type { AuthenticatedRequest, ResolvedAuthContext } from '../src/server/firebaseAuthVerify.ts';
 import { MemoryRateLimitStore, createRateLimitMiddleware } from '../src/server/rateLimiter.ts';
@@ -150,8 +159,8 @@ function createTestCollectionServer() {
   return { app, persistedAttempts };
 }
 
-test('Phase 1 & 3: All 5 courses have 100% extractable server quiz keys (30 module quizzes + 5 final exams = 250 questions)', () => {
-  const moduleQuizIds: CollectionQuizId[] = [
+test('Phase 1 & 3: All 8 active courses have valid JSON schemas and 100% extractable server quiz keys', () => {
+  const allModuleIds: CollectionQuizId[] = [
     '01_MODULO_1',
     '02_MODULO_2',
     '03_MODULO_3',
@@ -160,13 +169,66 @@ test('Phase 1 & 3: All 5 courses have 100% extractable server quiz keys (30 modu
     '06_MODULO_6',
   ];
 
+  assert.equal(ORDERED_COURSE_CODES.length, 8, 'Exactly 8 active courses must be registered');
+
   for (const code of ORDERED_COURSE_CODES) {
-    for (const qid of moduleQuizIds) {
+    // Validate JSON schema parses cleanly
+    const schemaPath = path.resolve(
+      process.cwd(),
+      'docs/primera-coleccion',
+      code,
+      'nexus-campus-schema.json'
+    );
+    const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8')) as Record<string, unknown>;
+    assert.ok(schema.title, `${code} schema must have a title`);
+
+    const modCount = COURSE_MODULE_COUNTS[code];
+    for (let i = 0; i < modCount; i++) {
+      const qid = allModuleIds[i];
       const keys = extractQuizAnswerKey(code, qid);
       assert.equal(keys.length, 5, `${code} ${qid} must have 5 answers`);
     }
     const finalKeys = extractQuizAnswerKey(code, 'EXAMEN_FINAL');
     assert.equal(finalKeys.length, 20, `${code} EXAMEN_FINAL must have 20 answers`);
+  }
+});
+
+test('Commercial Catalog & Privacy: Exactly 8 active programs at $250 MXN, 33 archived preserved, visual kits active, zero founder PII in public source', () => {
+  assert.equal(COURSES.length, 8, 'Public catalog must expose exactly 8 active programs');
+  assert.equal(ARCHIVED_COURSES.length, 33, 'Legacy 33 courses must remain archived without deletion');
+  assert.equal(ALL_COURSES.length, 41);
+
+  const uniqueIds = new Set(COURSES.map((c) => c.id));
+  assert.equal(uniqueIds.size, 8, 'No duplicate course IDs');
+
+  for (const c of COURSES) {
+    assert.equal(c.priceMxn, 250, `${c.code} must be priced at 250 MXN`);
+    assert.equal(c.priceLabel, '$250 MXN');
+    assert.equal(isActiveCourseId(c.id), true);
+    assert.ok(getPedagogicalKit(c.code), `${c.code} must have a visual pedagogical kit`);
+  }
+
+  // Archived courses remain resolvable by getCourseById for existing students, but are not active for new enrollment
+  const sampleArchived = ARCHIVED_COURSES[0];
+  assert.ok(getCourseById(sampleArchived.id));
+  assert.equal(isActiveCourseId(sampleArchived.id), false);
+
+  // Confirm founder personal data (name, home address, phone) does NOT appear in public source files
+  const publicFiles = [
+    'index.html',
+    'src/pages/HomePage.tsx',
+    'src/pages/CatalogPage.tsx',
+    'src/pages/CollectionPage.tsx',
+    'src/components/Footer.tsx',
+    'src/components/Navbar.tsx',
+    'src/data/academyData.ts',
+    'src/data/legalCatalog.ts',
+  ];
+  for (const rel of publicFiles) {
+    const content = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
+    assert.equal(/Villagomez/i.test(content), false, `${rel} must not contain founder surname`);
+    assert.equal(/Ejido\s*68/i.test(content), false, `${rel} must not contain founder home address`);
+    assert.equal(/2204698077/.test(content), false, `${rel} must not contain founder phone`);
   }
 });
 
@@ -204,7 +266,8 @@ test('Phase 1: Public endpoints NEVER expose teacher answer keys, inline answers
       );
 
       // 2. Public module docs must strip inline answers inside Parte E
-      for (let m = 1; m <= 6; m++) {
+      const modCount = COURSE_MODULE_COUNTS[code];
+      for (let m = 1; m <= modCount; m++) {
         const modRes = await fetch(`${baseUrl}/api/collection/${code}/doc/0${m}_MODULO_${m}`);
         assert.equal(modRes.status, 200);
         const modJson = (await modRes.json()) as { markdown: string };

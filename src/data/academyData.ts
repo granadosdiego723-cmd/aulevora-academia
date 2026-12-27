@@ -10,7 +10,7 @@ import type {
 } from '../types/academy';
 
 export const ACADEMIC_TRANSPARENCY_NOTICE =
-  'Propuesta académica inicial de NEXUS ACADEMY (Nivel NEXUS 01 — STARTER). Contenidos estructurados con enfoque práctico para público general sin conocimientos previos. No declara acreditaciones universitarias oficiales, docentes asignados, precios ni fechas fijas de inicio.';
+  'Programa de formación continua de NEXUS ACADEMY (Nivel NEXUS 01 — STARTER). Contenidos estructurados con enfoque práctico para público general sin conocimientos previos. Precio individual: $250 MXN por programa. No cuenta con RVOE ni acreditación universitaria oficial.';
 
 export const SCHOOLS: School[] = [
   {
@@ -129,11 +129,7 @@ interface StarterCourseSeed {
   description: string;
   objectives: string[];
   prerequisites?: string[];
-  modules: [
-    { title: string; topics: string[] },
-    { title: string; topics: string[] },
-    { title: string; topics: string[] },
-  ];
+  modules: Array<{ title: string; topics: string[] }>;
 }
 
 const DEFAULT_STARTER_PREREQUISITES = [
@@ -150,7 +146,7 @@ function buildStarterCourse(seed: StarterCourseSeed): Course {
     category: seed.category,
     level: 'NEXUS 01 — STARTER',
     durationWeeks: seed.durationWeeks,
-    durationLabel: `${seed.durationWeeks} semanas (propuesta)`,
+    durationLabel: `${seed.totalHours} horas · ${seed.modules.length} módulos`,
     totalHours: seed.totalHours,
     modality: seed.modality,
     publicationStatus: seed.publicationStatus,
@@ -980,7 +976,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
       {
         title: 'Pack visual de muestra',
         topics: [
-          'Creación y revisión de un set completo para una cuenta demo',
+          'Creación y revisión de un set completo para un proyecto editorial',
         ],
       },
     ],
@@ -1875,9 +1871,356 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
       },
     ],
   },
+  {
+    id: 'med-novelas-con-ia',
+    code: 'NX-WR-101',
+    title: 'Creación de Novelas con Inteligencia Artificial',
+    schoolId: 'media-production',
+    category: 'Escritura Creativa con IA',
+    durationWeeks: 5,
+    totalHours: 10,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende a desarrollar una historia desde la idea inicial hasta un manuscrito estructurado por capítulos, utilizando la IA como herramienta de apoyo creativo.',
+    description:
+      'Aprende a desarrollar una historia desde la idea inicial hasta la construcción de una novela, utilizando herramientas de inteligencia artificial como apoyo creativo. Diseña personajes, universos, conflictos y tramas, y desarrolla un manuscrito con identidad narrativa propia. La IA se utiliza como apoyo, nunca como sustituta de tu creatividad, criterio ni revisión literaria.',
+    objectives: [
+      'Definir una premisa narrativa clara, género literario y lector objetivo para tu obra.',
+      'Construir protagonistas, antagonistas, personajes secundarios y universos narrativos coherentes.',
+      'Organizar la estructura de una novela en actos y capítulos manteniendo ritmo, tensión y continuidad.',
+      'Utilizar instrucciones precisas de IA para explorar escenas y revisar borradores conservando una voz literaria propia.',
+    ],
+    modules: [
+      {
+        title: 'El nacimiento de una historia',
+        topics: [
+          'Ideas y conceptos narrativos',
+          'Géneros literarios',
+          'Cómo encontrar una premisa',
+          'Definir el lector al que se dirige la historia',
+        ],
+      },
+      {
+        title: 'Creación de personajes y mundos',
+        topics: [
+          'Construcción de protagonistas',
+          'Antagonistas y personajes secundarios',
+          'Personalidad, motivaciones y conflictos',
+          'Creación de escenarios y universos narrativos',
+        ],
+      },
+      {
+        title: 'Construcción de la novela',
+        topics: [
+          'Estructuras narrativas (inicio, desarrollo y desenlace)',
+          'Organización de capítulos',
+          'Ritmo, tensión y continuidad',
+        ],
+      },
+      {
+        title: 'Inteligencia artificial como herramienta creativa',
+        topics: [
+          'Cómo formular instrucciones útiles',
+          'Desarrollo de escenas y búsqueda de alternativas narrativas',
+          'Corrección, revisión y conservación de una voz literaria propia',
+        ],
+      },
+      {
+        title: 'Edición y proyecto final',
+        topics: [
+          'Revisión integral del manuscrito y coherencia entre capítulos',
+          'Sinopsis y descripción de la obra',
+          'Proyecto final: novela corta o primer manuscrito organizado en capítulos',
+        ],
+      },
+    ],
+  },
 ];
 
-export const COURSES: Course[] = STARTER_SEEDS.map(buildStarterCourse);
+const ACTIVE_CATALOG_OVERRIDES: Record<
+  string,
+  Partial<Course> & { activeOrder: number; collectionCode: string }
+> = {
+  'ai-intro-ia-cero': {
+    activeOrder: 1,
+    collectionCode: 'NX-AI-101',
+    code: 'NX-AI-101',
+    title: 'Introducción a la Inteligencia Artificial desde Cero',
+    schoolId: 'ai-technology',
+    category: 'Inteligencia Artificial',
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Comprende los fundamentos de la IA, los modelos generativos, el diseño de prompts y el uso ético en proyectos reales desde cero.',
+    modules: [
+      { code: 'M1', title: 'Fundamentos de la Inteligencia Artificial', topics: ['Qué es la IA', 'IA vs automatización y programación tradicional', 'Aplicaciones cotidianas'] },
+      { code: 'M2', title: 'Datos, algoritmos y modelos', topics: ['Cómo aprenden los modelos', 'Aprendizaje automático y profundo', 'Calidad de datos y sesgos'] },
+      { code: 'M3', title: 'IA generativa y modelos de lenguaje', topics: ['Cómo funcionan los LLM', 'Herramientas actuales gratuitas y de pago', 'Casos de uso prácticos'] },
+      { code: 'M4', title: 'Ingeniería de instrucciones (Prompts)', topics: ['Estructura de un buen prompt', 'Iteración y verificación', 'Comparativas de resultados'] },
+      { code: 'M5', title: 'Privacidad, ética y uso responsable', topics: ['Alucinaciones y errores', 'Protección de datos', 'Criterios éticos de verificación'] },
+      { code: 'M6', title: 'Proyecto integrador con IA', topics: ['Diseño de un flujo práctico con IA', 'Documentación y validación del resultado'] },
+    ],
+  },
+  'edu-tecnicas-estudio': {
+    activeOrder: 2,
+    collectionCode: 'NX-ED-101',
+    code: 'NX-ED-101',
+    title: 'Técnicas de Estudio y Aprendizaje Efectivo',
+    schoolId: 'education-human',
+    category: 'Aprendizaje y Hábitos',
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aplica estrategias respaldadas por evidencia como práctica de recuperación, repaso espaciado y organización semanal para aprender mejor.',
+    modules: [
+      { code: 'M1', title: 'Cómo funciona el aprendizaje y la memoria', topics: ['Atención y carga cognitiva', 'Memoria de trabajo y largo plazo', 'Mitos frecuentes'] },
+      { code: 'M2', title: 'Práctica de recuperación y repaso espaciado', topics: ['Autoevaluación activa', 'Calendarios de repaso', 'Intercalado de temas'] },
+      { code: 'M3', title: 'Elaboración, lectura y toma de apuntes', topics: ['Comprensión profunda', 'Método Cornell y mapas conceptuales', 'Lectura activa'] },
+      { code: 'M4', title: 'Organización del tiempo y enfoque', topics: ['Planificación semanal', 'Bloques de concentración', 'Manejo de distracciones'] },
+      { code: 'M5', title: 'Preparación para exámenes y metacognición', topics: ['Simulacros y detección de lagunas', 'Autorregulación', 'Manejo del estrés'] },
+      { code: 'M6', title: 'Plan personal de estudio (Proyecto final)', topics: ['Diseño de un plan semanal realista', 'Seguimiento y ajustes'] },
+    ],
+  },
+  'des-intro-diseno-grafico': {
+    activeOrder: 3,
+    collectionCode: 'NX-DS-101',
+    code: 'NX-DS-101',
+    title: 'Fundamentos del Diseño Gráfico desde Cero',
+    schoolId: 'design-creative',
+    category: 'Diseño Gráfico',
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Domina composición, jerarquía visual, tipografía, color y exportación para crear piezas gráficas claras con fundamentos transferibles.',
+    modules: [
+      { code: 'M1', title: 'Qué es el diseño gráfico y la comunicación visual', topics: ['Función comunicativa', 'Elementos básicos del diseño', 'Análisis visual'] },
+      { code: 'M2', title: 'Composición, alineación y jerarquía visual', topics: ['Equilibrio y contraste', 'Retículas simples', 'Lectura visual'] },
+      { code: 'M3', title: 'Tipografía legible y combinaciones', topics: ['Familias tipográficas', 'Escala y espaciado', 'Errores comunes'] },
+      { code: 'M4', title: 'Teoría y uso práctico del color', topics: ['Rueda cromática y armonías', 'Contraste accesible', 'Psicología y propósito del color'] },
+      { code: 'M5', title: 'Imágenes, formatos y exportación', topics: ['Composición fotográfica', 'PNG, JPG, SVG y PDF', 'Buenas prácticas en Canva y otras herramientas'] },
+      { code: 'M6', title: 'Proyecto de identidad visual básica', topics: ['Paleta, tipografía y piezas aplicadas', 'Presentación del portafolio inicial'] },
+    ],
+  },
+  'med-edicion-principiantes': {
+    activeOrder: 4,
+    collectionCode: 'NX-MP-101',
+    code: 'NX-MP-101',
+    title: 'Creación de Videos Digitales desde Cero',
+    schoolId: 'media-production',
+    category: 'Producción Audiovisual',
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Planifica, graba, edita y exporta videos digitales claros usando el equipo que ya tienes, aplicando lenguaje audiovisual y montaje profesional.',
+    modules: [
+      { code: 'M1', title: 'Fundamentos y lenguaje audiovisual', topics: ['Comunicación audiovisual', 'Narrativa visual', 'Estructura de un video'] },
+      { code: 'M2', title: 'Idea, concepto, guion y planificación', topics: ['Guion de dos columnas', 'Escaleta y storyboard', 'Preparación del rodaje'] },
+      { code: 'M3', title: 'Encuadres, composición y grabación', topics: ['Tipos de planos', 'Regla de tercios', 'Grabación estable con celular o cámara'] },
+      { code: 'M4', title: 'Iluminación y sonido básicos', topics: ['Luz natural y luz de tres puntos', 'Audio claro sin eco', 'Organización de archivos'] },
+      { code: 'M5', title: 'Edición, montaje, música y exportación', topics: ['Cortes y ritmo', 'Música y transiciones', 'Adaptación a plataformas digitales'] },
+      { code: 'M6', title: 'Proyecto audiovisual final', topics: ['Producción de pieza completa', 'Revisión técnica y publicación'] },
+    ],
+  },
+  'biz-marketing-principiantes': {
+    activeOrder: 5,
+    collectionCode: 'NX-BI-103',
+    code: 'NX-BI-103',
+    title: 'Marketing Digital para Principiantes',
+    schoolId: 'business-innovation',
+    category: 'Marketing Digital',
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Diseña una estrategia digital clara para proyectos y negocios pequeños: propuesta de valor, contenidos, redes sociales, SEO y métricas.',
+    modules: [
+      { code: 'M1', title: 'Fundamentos del marketing tradicional y digital', topics: ['Intercambio de valor', 'Ecosistema digital', 'Recorrido del cliente'] },
+      { code: 'M2', title: 'Público objetivo, propuesta de valor y marca', topics: ['Perfil de cliente real', 'Presencia digital coherente', 'Mensajes honestos'] },
+      { code: 'M3', title: 'Estrategia de contenidos y redes sociales', topics: ['Calendario editorial', 'Formatos de valor', 'Gestión orgánica'] },
+      { code: 'M4', title: 'Fundamentos de SEO y email marketing', topics: ['Búsquedas orgánicas', 'Lista de contactos con permiso', 'Comunicación útil'] },
+      { code: 'M5', title: 'Publicidad digital y métricas clave', topics: ['Conceptos base de pauta', 'Indicadores de desempeño', 'Lectura de resultados'] },
+      { code: 'M6', title: 'Plan básico de marketing digital (Proyecto final)', topics: ['Estrategia integral para un emprendimiento', 'Plan de acción medible'] },
+    ],
+  },
+  'biz-emprendimiento-digital': {
+    activeOrder: 6,
+    collectionCode: 'NX-BI-102',
+    code: 'NX-BI-102',
+    title: 'Emprendimiento Digital desde Cero',
+    schoolId: 'business-innovation',
+    category: 'Emprendimiento Digital',
+    durationWeeks: 5,
+    durationLabel: '10 horas · 5 módulos',
+    totalHours: 10,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Convierte una idea en un proyecto digital viable paso a paso: validación de problemas, modelo Canvas, costos, primeras ventas y lanzamiento.',
+    description:
+      'Guía práctica diseñada para personas que desean emprender un proyecto digital con bases realistas y sin inversión excesiva. Aprenderás a detectar necesidades concretas, diseñar una propuesta de valor clara, calcular costos y márgenes, construir tu presencia digital mínima viable y validar tus primeras ventas.',
+    objectives: [
+      'Identificar oportunidades reales y validar hipótesis con clientes potenciales antes de invertir.',
+      'Estructurar un modelo de negocio digital claro utilizando el Lienzo Canvas y el Mapa de Propuesta de Valor.',
+      'Calcular costos fijos, costos variables, punto de equilibrio y precios sostenibles.',
+      'Lanzar una versión mínima viable y organizar un plan de acción para las primeras ventas.',
+    ],
+    modules: [
+      { code: 'M1', title: 'Idea, problema real y validación inicial', topics: ['Detección de necesidades cotidianas', 'Entrevistas de descubrimiento', 'Errores comunes al emprender'] },
+      { code: 'M2', title: 'Propuesta de valor y Modelo Canvas', topics: ['Los 9 bloques del Canvas', 'Diferenciación clara', 'Segmentos de clientes'] },
+      { code: 'M3', title: 'Costos, precios y viabilidad financiera', topics: ['Costos fijos y variables', 'Cálculo de margen y punto de equilibrio', 'Precios transparentes'] },
+      { code: 'M4', title: 'Producto mínimo viable y canales digitales', topics: ['Diseño de MVP accesible', 'Presencia digital profesional', 'Atención al cliente y confianza'] },
+      { code: 'M5', title: 'Lanzamiento y proyecto final de emprendimiento', topics: ['Plan de 30 días para primeras ventas', 'Métricas de aprendizaje', 'Proyecto final: dossier completo de proyecto digital'] },
+    ],
+  },
+  'med-novelas-con-ia': {
+    activeOrder: 7,
+    collectionCode: 'NX-WR-101',
+    code: 'NX-WR-101',
+    title: 'Creación de Novelas con Inteligencia Artificial',
+    schoolId: 'media-production',
+    category: 'Escritura Creativa con IA',
+    durationWeeks: 5,
+    durationLabel: '10 horas · 5 módulos',
+    totalHours: 10,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+  },
+  'med-videos-ia-cero': {
+    activeOrder: 8,
+    collectionCode: 'NX-AV-101',
+    code: 'NX-AV-101',
+    title: 'Creación de Videos con Inteligencia Artificial',
+    schoolId: 'media-production',
+    category: 'Video con Inteligencia Artificial',
+    durationWeeks: 5,
+    durationLabel: '10 horas · 5 módulos',
+    totalHours: 10,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende a crear videos digitales utilizando herramientas de inteligencia artificial: guiones, storyboards, personajes consistentes, clips y montaje final.',
+    description:
+      'Aprende a crear videos digitales utilizando herramientas de inteligencia artificial. Desarrolla ideas, guiones, escenas, imágenes, secuencias audiovisuales y proyectos terminados para redes sociales y otros formatos digitales, trabajando con expectativas realistas sobre las capacidades actuales de las herramientas.',
+    objectives: [
+      'Comprender qué es la generación audiovisual con IA, sus tipos de herramientas, formatos y límites actuales.',
+      'Desarrollar guiones, storyboards y planes de escenas con continuidad visual.',
+      'Diseñar personajes, ambientes y referencias visuales consistentes entre escenas.',
+      'Generar secuencias de video con dirección de cámara e iluminación, y editar un video corto listo para publicar.',
+    ],
+    modules: [
+      {
+        code: 'M1',
+        title: 'Fundamentos del video con IA',
+        topics: [
+          'Qué es la generación audiovisual con IA',
+          'Tipos de herramientas (texto a imagen, imagen a video, audio y edición)',
+          'Formatos y resoluciones (9:16 y 16:9)',
+          'Concepto y planificación realista',
+        ],
+      },
+      {
+        code: 'M2',
+        title: 'Guion y dirección creativa',
+        topics: [
+          'Desarrollo de ideas y objetivo del video',
+          'Escritura de guiones claros',
+          'Creación de escenas y storyboards',
+          'Continuidad visual y narrativa',
+        ],
+      },
+      {
+        code: 'M3',
+        title: 'Creación de imágenes y personajes',
+        topics: [
+          'Diseño de personajes y fichas visuales',
+          'Ambientes y escenarios coherentes',
+          'Referencias visuales y consistencia entre escenas',
+          'Dirección artística y paleta cromática',
+        ],
+      },
+      {
+        code: 'M4',
+        title: 'Generación de video',
+        topics: [
+          'Instrucciones claras para generar secuencias',
+          'Movimiento de cámara y movimiento de personajes',
+          'Iluminación y composición visual',
+          'Organización y selección de clips',
+        ],
+      },
+      {
+        code: 'M5',
+        title: 'Edición y publicación',
+        topics: [
+          'Montaje audiovisual y ritmo',
+          'Música, sonido, narración y subtítulos',
+          'Adaptación a formatos verticales y horizontales',
+          'Proyecto final: video corto terminado listo para publicación',
+        ],
+      },
+    ],
+  },
+};
+
+export const ALL_COURSES: Course[] = STARTER_SEEDS.map((seed) => {
+  const base = buildStarterCourse(seed);
+  const override = ACTIVE_CATALOG_OVERRIDES[seed.id];
+  if (override) {
+    const { activeOrder: _order, ...fields } = override;
+    return {
+      ...base,
+      ...fields,
+      priceMxn: 250,
+      priceLabel: '$250 MXN',
+      catalogStatus: 'active' as const,
+      academicNotice: ACADEMIC_TRANSPARENCY_NOTICE,
+    };
+  }
+  return {
+    ...base,
+    priceMxn: 250,
+    priceLabel: '$250 MXN',
+    catalogStatus: 'archived' as const,
+  };
+});
+
+/**
+ * Definitive public catalog: EXACTLY 8 active commercial programs ($250 MXN each).
+ */
+export const COURSES: Course[] = ALL_COURSES.filter(
+  (c) => c.catalogStatus === 'active'
+).sort(
+  (a, b) =>
+    (ACTIVE_CATALOG_OVERRIDES[a.id]?.activeOrder ?? 99) -
+    (ACTIVE_CATALOG_OVERRIDES[b.id]?.activeOrder ?? 99)
+);
+
+/**
+ * Archived legacy programs (preserved for historical student enrollments and data integrity,
+ * hidden from the public catalog and disabled for new enrollments).
+ */
+export const ARCHIVED_COURSES: Course[] = ALL_COURSES.filter(
+  (c) => c.catalogStatus === 'archived'
+);
+
+export function isActiveCourseId(courseId: string): boolean {
+  return COURSES.some((c) => c.id === courseId);
+}
 
 // Future advanced / specialized pathways — clearly separated & NOT open for enrollment
 export const ADVANCED_PATHWAYS: AdvancedPathway[] = [
@@ -2070,7 +2413,7 @@ export const WORKSHOPS: WorkshopEvent[] = [
     durationLabel: '90 minutos',
     modality: 'Streaming interactivo',
     description:
-      'Presentación abierta del ecosistema NEXUS ACADEMY, recorrido por los 40 programas NEXUS 01 — STARTER, muestra de NEXUS Free Lab y espacio de preguntas.',
+      'Presentación abierta del ecosistema NEXUS ACADEMY, recorrido por los 8 programas activos de nivel NEXUS 01 — STARTER, muestra de NEXUS Free Lab y espacio de preguntas.',
     publicationStatus: 'Pre-registro de interés',
     audienceNote: 'Evento abierto de orientación académica',
   },
@@ -2153,19 +2496,19 @@ export const INSTITUTIONAL_FAQ = [
       'No. Todo nuestro catálogo inicial pertenece al nivel NEXUS 01 — STARTER y está diseñado específicamente para público general sin experiencia previa, priorizando explicaciones claras y práctica paso a paso.',
   },
   {
-    question: '¿Los programas incluyen acreditación universitaria oficial, precios o fechas fijas?',
+    question: '¿Cuál es el precio de los programas y cómo se realiza la inscripción?',
     answer:
-      'No. Presentamos nuestra estructura académica con total transparencia: no declaramos titulaciones universitarias oficiales, docentes asignados, precios ni fechas fijas en esta etapa, y no existen cobros en línea.',
+      'Cada uno de los 8 programas activos tiene un precio individual único de $250 MXN. Actualmente el registro se realiza mediante solicitud de inscripción con tu cuenta de Google, sin cargos automáticos en línea; nuestro equipo confirma tu acceso al NEXUS CAMPUS una vez validada tu solicitud.',
   },
   {
-    question: '¿Qué es NEXUS ADVANCED PATHWAYS?',
+    question: '¿Los programas cuentan con RVOE o acreditación universitaria oficial?',
     answer:
-      'Es la sección de rutas avanzadas y especializadas planificadas para una etapa futura de la academia. Se muestra con fines informativos de proyección académica y no está habilitada para inscripción en este momento.',
+      'No. Los programas de NEXUS ACADEMY corresponden a formación continua práctica en habilidades digitales y tecnológicas, y no cuentan con RVOE ni reconocimiento oficial externo.',
   },
   {
-    question: '¿Cómo funciona el registro de interés o solicitud de inscripción?',
+    question: '¿Cómo funciona el guardado de progreso al estudiar?',
     answer:
-      'Puedes explorar libremente los 40 programas iniciales y las sesiones de NEXUS WORKSHOPS. Al enviar una solicitud o pre-registro, inicias sesión con tu cuenta de Google y el servidor confirma el folio real en Cloud Firestore.',
+      'Al iniciar sesión con tu cuenta de Google, tu avance en módulos, lecciones consultadas, prácticas formativas y notas de proyecto integrador se sincroniza en Cloud Firestore para que puedas continuar desde cualquier dispositivo.',
   },
 ];
 
@@ -2174,5 +2517,5 @@ export function getSchoolById(schoolId: School['id']): School {
 }
 
 export function getCourseById(courseId: string): Course | undefined {
-  return COURSES.find((c) => c.id === courseId);
+  return ALL_COURSES.find((c) => c.id === courseId);
 }

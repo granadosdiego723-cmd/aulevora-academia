@@ -133,13 +133,13 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
               ))}
             </ul>
             <p className="text-[11px] font-mono-tabular text-[#9BA3BE]/75 pt-2">
-              Estado documental: BORRADOR — pendiente de revisión jurídica.
+              Formación continua digital · Precio único: $250 MXN por programa.
             </p>
           </div>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9BA3BE]">
-          <p>© 2027 NEXUS ACADEMY · Catálogo Inicial NEXUS 01 — STARTER.</p>
+          <p>© 2027 NEXUS ACADEMY · Oferta Académica NEXUS 01 — STARTER.</p>
           <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"

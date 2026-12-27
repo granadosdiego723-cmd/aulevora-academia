@@ -165,12 +165,12 @@ export function CatalogPage({
             <div className="space-y-4 max-w-3xl">
               <KineticWordReveal
                 as="h1"
-                text="Programas iniciales desde cero en cinco escuelas"
-                highlightWords={['cero', 'escuelas']}
-                className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06] text-[clamp(2.35rem,4.4vw,3.85rem)]"
+                text="Ocho programas diseñados para aprender desde cero"
+                highlightWords={['Ocho', 'cero']}
+                className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06] text-[clamp(2.25rem,4.2vw,3.5rem)]"
               />
               <p className="text-sm sm:text-base text-[#9BA3BE] leading-relaxed">
-                40 programas accesibles pensados para público general sin conocimientos previos. Formación práctica, clara y progresiva para aplicar tecnología, creatividad y habilidades humanas en la vida real.
+                Catálogo selecto de {COURSES.length} programas prácticos organizados en cinco escuelas. Cada programa incluye módulos guiados, recursos visuales interactivos y proyecto final por un precio único de <strong className="text-[#F4F5FA]">$250 MXN</strong>.
               </p>
             </div>
             <div className="lg:text-right shrink-0">
@@ -233,21 +233,21 @@ export function CatalogPage({
             })}
           </div>
 
-          {/* Search + Structured Selectors */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
-            <div className="sm:col-span-2 lg:col-span-4 relative">
+          {/* Clean Search + Category Filter */}
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+            <div className="sm:col-span-8 relative">
               <Search className="w-4 h-4 text-[#9BA3BE] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar por nombre, código o tema..."
+                placeholder="Buscar programa por nombre, código o tema..."
                 aria-label="Buscar programas"
                 className="w-full pl-10 pr-4 py-2.5 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] placeholder:text-[#9BA3BE]/70 hairline-border focus:border-[#00E5FF]"
               />
             </div>
 
-            <div className="lg:col-span-2">
+            <div className="sm:col-span-4">
               <select
                 value={effectiveCategoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
@@ -255,58 +255,11 @@ export function CatalogPage({
                 className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
               >
                 <option value="all" className="bg-[#090B14]">
-                  Todas las áreas
+                  Todas las categorías ({availableCategories.length})
                 </option>
                 {availableCategories.map((cat) => (
                   <option key={cat} value={cat} className="bg-[#090B14]">
                     {cat}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="lg:col-span-2">
-              <select
-                value={modalityFilter}
-                onChange={(e) => setModalityFilter(e.target.value as Modality | 'all')}
-                aria-label="Filtrar por modalidad"
-                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
-              >
-                {MODALITIES.map((mod) => (
-                  <option key={mod} value={mod} className="bg-[#090B14]">
-                    {mod === 'all' ? 'Todas las modalidades' : mod}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="lg:col-span-2">
-              <select
-                value={durationFilter}
-                onChange={(e) =>
-                  setDurationFilter(e.target.value as 'all' | '4' | '5' | '6')
-                }
-                aria-label="Filtrar por duración propuesta"
-                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
-              >
-                {DURATIONS.map((dur) => (
-                  <option key={dur.id} value={dur.id} className="bg-[#090B14]">
-                    {dur.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="lg:col-span-2">
-              <select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value as PublicationStatus | 'all')}
-                aria-label="Filtrar por estado de publicación"
-                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
-              >
-                {PUBLICATION_STATUSES.map((st) => (
-                  <option key={st} value={st} className="bg-[#090B14]">
-                    {st === 'all' ? 'Todos los estados' : st}
                   </option>
                 ))}
               </select>
@@ -371,10 +324,15 @@ export function CatalogPage({
                       />
                     </div>
 
-                    <div className="p-6 space-y-3">
-                      <p className="text-xs text-[#9BA3BE]">
-                        {school?.shortName} <span aria-hidden="true">/</span> {course.category}
-                      </p>
+                    <div className="p-6 space-y-3.5">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <p className="text-[#9BA3BE] truncate">
+                          {school?.shortName} <span aria-hidden="true">·</span> {course.category}
+                        </p>
+                        <span className="font-mono-tabular text-[11px] text-[#D2D7EA] shrink-0">
+                          {course.modules.length} módulos
+                        </span>
+                      </div>
 
                       <h2
                         onClick={() => onSelectCourse(course.id)}
@@ -386,30 +344,32 @@ export function CatalogPage({
                       <p className="text-sm text-[#9BA3BE] leading-relaxed">
                         {course.summary}
                       </p>
+
+                      {course.objectives.length > 0 && (
+                        <ul className="space-y-1 text-xs text-[#B8C0DA] pt-1">
+                          {course.objectives.slice(0, 2).map((obj) => (
+                            <li key={obj} className="line-clamp-1">
+                              • {obj}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </div>
 
                   <div className="relative z-10 px-6 pb-6 space-y-4">
-                    <div className="pt-4 border-t border-[rgba(244,245,250,0.08)] space-y-2 text-xs">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-[#9BA3BE]">{course.modality}</span>
-                        <span className="font-mono-tabular text-[#F4F5FA] whitespace-nowrap">
-                          {course.durationLabel}
-                        </span>
+                    <div className="pt-4 border-t border-[rgba(244,245,250,0.08)] flex items-end justify-between gap-3">
+                      <div>
+                        <p className="font-display text-xl font-bold text-[#F4F5FA]">
+                          {course.priceLabel ?? '$250 MXN'}
+                        </p>
+                        <p className="text-[11px] text-[#9BA3BE]">
+                          Precio individual por programa
+                        </p>
                       </div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span
-                          className={
-                            course.publicationStatus === 'Publicado — Catálogo Inicial'
-                              ? 'text-[#22F3FF]'
-                              : 'text-[#C83DFF]'
-                          }
-                        >
-                          {course.publicationStatus}
-                        </span>
-                        <span className="font-mono-tabular text-[#9BA3BE] whitespace-nowrap">
-                          {course.totalHours} h prácticas
-                        </span>
+                      <div className="text-right text-xs">
+                        <p className="font-mono-tabular text-[#D2D7EA]">{course.durationLabel}</p>
+                        <p className="text-[11px] text-[#9BA3BE]">Proyecto final incluido</p>
                       </div>
                     </div>
 
@@ -427,7 +387,7 @@ export function CatalogPage({
                         onClick={() => onStartEnrollment(course.id)}
                         className="px-4 py-2.5 text-xs font-medium rounded-lg nexus-btn-primary whitespace-nowrap cursor-pointer"
                       >
-                        Solicitar
+                        Inscribirme
                       </button>
                     </div>
                   </div>

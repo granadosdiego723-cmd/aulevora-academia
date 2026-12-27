@@ -205,8 +205,8 @@ export function HomePage({
           'Aprende · Desarrolla · Transforma',
           'NEXUS 01 — STARTER',
           '05 Escuelas Multidisciplinarias',
-          '40 Programas Iniciales',
-          'Primera Colección Abierta',
+          '08 Programas Activos · $250 MXN',
+          'Aprendizaje Visual e Interactivo',
           'NEXUS Free Lab',
           'NEXUS AI Assistant',
         ]}
@@ -729,7 +729,7 @@ export function HomePage({
                   ¿Dudas sobre con qué programa empezar desde cero?
                 </h2>
                 <p className="text-sm text-[#9BA3BE] leading-relaxed">
-                  Conversa con nuestro asistente conectado a Gemini API desde servidor seguro para comparar las 5 escuelas, explorar los 40 programas Starter y encontrar tu mejor punto de partida.
+                  Conversa con nuestro asistente académico para comparar nuestras 5 escuelas, explorar los 8 programas activos ($250 MXN por programa) y encontrar tu mejor punto de partida desde cero.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-4">

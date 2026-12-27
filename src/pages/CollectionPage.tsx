@@ -46,6 +46,8 @@ import {
   type StudentCourseProgressRecord,
 } from '../services/studentProgressService';
 import { ServerGradedQuizWidget } from '../components/ServerGradedQuizWidget';
+import { LessonVisualKit } from '../components/LessonVisualKit';
+import { getPedagogicalKit } from '../data/pedagogicalVisuals';
 import {
   extractStudentEvaluationSections,
   extractStudentManualSections,
@@ -544,11 +546,20 @@ export function CollectionPage({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const activeAreaIdx = MODULE_AREA_ORDER.indexOf(activeArea);
-  const prevArea = activeAreaIdx > 0 ? MODULE_AREA_ORDER[activeAreaIdx - 1] : null;
+  const courseAreaOrder = useMemo<StudentViewArea[]>(() => {
+    const modCount = selectedCourse?.modulesCount ?? 6;
+    const modAreas = MODULE_AREA_ORDER.filter((area) => {
+      const m = area.match(/^0([1-6])_MODULO_\d$/);
+      return !m || Number(m[1]) <= modCount;
+    });
+    return modAreas;
+  }, [selectedCourse]);
+
+  const activeAreaIdx = courseAreaOrder.indexOf(activeArea);
+  const prevArea = activeAreaIdx > 0 ? courseAreaOrder[activeAreaIdx - 1] : null;
   const nextArea =
-    activeAreaIdx >= 0 && activeAreaIdx < MODULE_AREA_ORDER.length - 1
-      ? MODULE_AREA_ORDER[activeAreaIdx + 1]
+    activeAreaIdx >= 0 && activeAreaIdx < courseAreaOrder.length - 1
+      ? courseAreaOrder[activeAreaIdx + 1]
       : null;
 
   const getAreaShortLabel = (area: StudentViewArea): string => {
@@ -566,10 +577,10 @@ export function CollectionPage({
         <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#B8C0DA]">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-tabular bg-[#00E5FF]/15 text-[#22F3FF] border border-[#00E5FF]/30">
             <ShieldCheck className="w-3.5 h-3.5" />
-            VISTA DEL ESTUDIANTE · ACCESO ABIERTO
+            AULA DE ESTUDIO · $250 MXN POR PROGRAMA
           </span>
           <span>
-            Primera Colección <strong className="text-[#F4F5FA]">NEXUS 01 STARTER</strong> · Borrador académico en revisión institucional (sin RVOE ni acreditación externa).
+            Oferta Académica <strong className="text-[#F4F5FA]">NEXUS 01 STARTER</strong> · 8 programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
           </span>
         </div>
 
@@ -591,7 +602,7 @@ export function CollectionPage({
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              Ver los 5 cursos
+              Ver los 8 programas
             </button>
           )}
         </div>
@@ -1555,6 +1566,27 @@ export function CollectionPage({
                         accentHex={selectedCourse.accentHex}
                         chunkSubcards
                       />
+
+                      {/* Visual, Didactic & Interactive Learning Lab (SVG Diagram + Analogy + Comparison + Activity) */}
+                      {isModuleArea(activeArea) &&
+                        (() => {
+                          const kit = getPedagogicalKit(selectedCourse.code);
+                          const modMatch = activeArea.match(/^0([1-6])_MODULO_\d$/);
+                          const modNum = modMatch ? Number(modMatch[1]) : 1;
+                          const isLessonOrIntro =
+                            safeSubtopicIdx === 1 ||
+                            /lecci[oó]n|introducci[oó]n|actividad/i.test(
+                              `${activeSubtopic.badge} ${activeSubtopic.fullTitle}`
+                            );
+                          if (!kit || !isLessonOrIntro) return null;
+                          return (
+                            <LessonVisualKit
+                              kit={kit}
+                              moduleNumber={modNum}
+                              accentHex={selectedCourse.accentHex}
+                            />
+                          );
+                        })()}
 
                       {/* Server-Graded Module Quiz Form (Parte E) */}
                       {isModuleArea(activeArea) &&

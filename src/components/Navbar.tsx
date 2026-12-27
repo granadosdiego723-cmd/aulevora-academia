@@ -12,7 +12,7 @@ interface NavbarProps {
 }
 
 const PRIMARY_LINKS: Array<{ route: PageRoute; label: string }> = [
-  { route: 'coleccion', label: 'Primera Colección' },
+  { route: 'coleccion', label: 'Aula (8 Programas)' },
   { route: 'academia', label: 'Academia' },
   { route: 'escuelas', label: 'Escuelas' },
   { route: 'catalogo', label: 'Catálogo' },

@@ -99,18 +99,24 @@ export function CourseDetailPage({
                   Abrir curso completo ({collectionBridge.collectionCode})
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => onStartEnrollment(course.id)}
-                className={`inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium rounded-lg cursor-pointer whitespace-nowrap ${
-                  collectionBridge && onOpenCollectionCourse
-                    ? 'nexus-btn-secondary'
-                    : 'nexus-btn-primary'
-                }`}
-              >
-                Solicitar inscripción
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              {course.catalogStatus === 'archived' ? (
+                <div className="rounded-xl bg-[#101426] border border-amber-400/35 px-4 py-3 text-xs text-amber-200 max-w-xl">
+                  Este programa pertenece al archivo histórico y no admite nuevas inscripciones. Si ya cuentas con acceso en tu NEXUS CAMPUS, tus registros y materiales permanecen intactos.
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onStartEnrollment(course.id)}
+                  className={`inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium rounded-lg cursor-pointer whitespace-nowrap ${
+                    collectionBridge && onOpenCollectionCourse
+                      ? 'nexus-btn-secondary'
+                      : 'nexus-btn-primary'
+                  }`}
+                >
+                  Solicitar inscripción · {course.priceLabel ?? '$250 MXN'}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() =>
@@ -151,15 +157,15 @@ export function CourseDetailPage({
           </div>
         </section>
 
-        {/* Key Program Metrics Strip — No invented prices or calendar dates */}
+        {/* Key Program Metrics Strip */}
         <section className="nexus-surface rounded-2xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(244,245,250,0.08)] overflow-hidden">
           {[
             { label: 'Código académico', value: course.code },
             { label: 'Escuela', value: school.shortName },
             { label: 'Nivel', value: course.level },
-            { label: 'Duración propuesta', value: course.durationLabel },
-            { label: 'Carga práctica', value: `${course.totalHours} horas · ${course.modality}` },
-            { label: 'Estado de publicación', value: course.publicationStatus },
+            { label: 'Duración', value: course.durationLabel },
+            { label: 'Modalidad', value: course.modality },
+            { label: 'Precio individual', value: course.priceLabel ?? '$250 MXN' },
           ].map((meta) => (
             <div key={meta.label} className="p-5 space-y-1.5">
               <p className="text-[11px] font-mono-tabular text-[#9BA3BE]">{meta.label}</p>

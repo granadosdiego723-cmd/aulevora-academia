@@ -85,6 +85,10 @@ export interface Course {
   totalHours: number;
   modality: Modality;
   publicationStatus: PublicationStatus;
+  priceMxn?: number;
+  priceLabel?: string;
+  catalogStatus?: 'active' | 'archived';
+  collectionCode?: string;
   summary: string;
   description: string;
   objectives: string[];

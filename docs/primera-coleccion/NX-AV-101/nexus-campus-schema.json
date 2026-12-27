@@ -1,0 +1,913 @@
+{
+  "editorial_status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna de educación continua de NEXUS ACADEMY sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "course_id": "nx-av-101",
+  "course_code": "NX-AV-101",
+  "title": "Creación de Videos con Inteligencia Artificial",
+  "school": "NEXUS Media & Production",
+  "co_school": "NEXUS AI & Technology",
+  "level": "NEXUS 01 STARTER",
+  "modality": "Autogestiva y en línea",
+  "price_mxn": 250,
+  "description": "Curso introductorio autogestivo en línea de 10 horas (5 módulos, 15 lecciones) enfocado en principios transferibles de dirección audiovisual y producción asistida por inteligencia artificial: fundamentos y límites reales de la generación audiovisual con IA, tipos de herramientas y uso ético, formatos 9:16 y 16:9, guion a dos columnas y storyboard, diseño de personajes y dirección artística con fotogramas clave, dirección de movimiento de cámara y control de artefactos, montaje audiovisual, mezcla sonora, subtítulos accesibles y exportación estándar sin herramientas de pago obligatorias.",
+  "objectives": {
+    "general": "Planificar, producir, editar y exportar un video corto terminado (30 a 60 segundos) asistido por herramientas de inteligencia artificial, aplicando principios transferibles de guion, storyboard, dirección de arte, control de movimiento, revisión de artefactos, montaje audiovisual, diseño sonoro, subtítulos accesibles y publicación ética en formato vertical (9:16) u horizontal (16:9).",
+    "learning_outcomes": [
+      "Explicar el funcionamiento general, las capacidades reales y las limitaciones técnicas actuales de la generación audiovisual con IA, diferenciando tipos de herramientas y modalidades de acceso.",
+      "Seleccionar formatos, relaciones de aspecto (9:16 y 16:9), resoluciones y conceptos creativos acordes con el objetivo comunicativo y la plataforma de destino antes de producir material visual.",
+      "Elaborar un guion audiovisual breve a dos columnas y un storyboard básico que organicen escenas, tipos de plano y criterios de continuidad visual.",
+      "Diseñar personajes, escenarios y fotogramas clave (keyframes) coherentes mediante descripciones estructuradas y referencias visuales, aplicando criterios básicos de dirección artística.",
+      "Dirigir y evaluar clips de video generados con IA utilizando instrucciones claras de movimiento de cámara, acción de personajes, iluminación y composición, descartando artefactos críticos y organizando archivos de forma profesional.",
+      "Ensamblar, sonorizar y exportar un video corto completo en un editor audiovisual, integrando ritmo de montaje, narración o voz, música libre de derechos, subtítulos accesibles y criterios básicos de transparencia y ética digital."
+    ]
+  },
+  "duration_hours": 10,
+  "prerequisites": [
+    "No se requieren conocimientos previos de edición de video, cine, inteligencia artificial ni programación.",
+    "Manejo básico de computadora o teléfono inteligente, navegación web y organización de carpetas y archivos.",
+    "Comprensión lectora en español a nivel bachillerato o equivalente.",
+    "Acceso a un editor de video gratuito (como DaVinci Resolve gratuito, CapCut gratuito, Clipchamp gratuito, Shotcut u OpenShot) y procesador de textos gratuito."
+  ],
+  "modules": [
+    {
+      "module_id": "m1",
+      "module_number": 1,
+      "title": "Fundamentos del video con IA",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "01_MODULO_1.md",
+      "objective": "Comprender qué es la generación audiovisual asistida por inteligencia artificial, reconocer con honestidad sus alcances y limitaciones actuales, clasificar las categorías de herramientas disponibles y definir el formato, la resolución y el concepto de un video corto antes de producirlo.",
+      "lesson_ids": [
+        "m1-l1",
+        "m1-l2",
+        "m1-l3"
+      ],
+      "activity_id": "act-m1",
+      "assessment_id": "quiz-m1",
+      "description": "Qué es la generación audiovisual con IA, capacidades y límites reales, tipos de herramientas, capas gratuitas vs. pago, ética básica, formatos 9:16 y 16:9, resoluciones y planificación del concepto.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Explicar cómo se integra la inteligencia artificial dentro de un flujo real de producción audiovisual sin confundir generación de clips con edición terminada.",
+        "Clasificar los tipos de herramientas (imagen, video, audio y edición) distinguiendo de manera neutral capas gratuitas y planes de pago, así como principios éticos básicos.",
+        "Seleccionar el formato (9:16 o 16:9), la resolución y el concepto central de un video breve en una ficha de planificación clara."
+      ],
+      "lessons": [
+        "m1-l1",
+        "m1-l2",
+        "m1-l3"
+      ],
+      "activity": "act-m1",
+      "quiz": "quiz-m1",
+      "references": [
+        "Adobe Learn. (s. f.). Video editing fundamentals and aspect ratios. https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+        "Google DeepMind. (s. f.). Veo — Generative video capabilities and responsible development. https://deepmind.google/technologies/veo/",
+        "UNESCO. (2021). Recommendation on the Ethics of Artificial Intelligence. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+        "YouTube Help. (s. f.). Recommended upload encoding settings. https://support.google.com/youtube/answer/1722171"
+      ]
+    },
+    {
+      "module_id": "m2",
+      "module_number": 2,
+      "title": "Guion y dirección creativa",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "02_MODULO_2.md",
+      "objective": "Desarrollar una idea narrativa clara para video corto, escribir un guion audiovisual a dos columnas dividido en escenas viables para generación con IA y elaborar un storyboard funcional con encuadres básicos y criterios de continuidad visual.",
+      "lesson_ids": [
+        "m2-l1",
+        "m2-l2",
+        "m2-l3"
+      ],
+      "activity_id": "act-m2",
+      "assessment_id": "quiz-m2",
+      "description": "Desarrollo de ideas, estructura narrativa breve, escritura de guiones a dos columnas, desglose en escenas cortas, storyboards, tipos de plano y continuidad visual.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Estructurar una idea audiovisual de 30 a 60 segundos con gancho inicial, desarrollo enfocado y cierre memorable.",
+        "Redactar un guion técnico a dos columnas (Imagen / Audio) segmentado en planos cortos de 3 a 5 segundos que respeten las capacidades de la IA.",
+        "Diseñar un storyboard simple aplicando tipos de plano, regla de los tercios y reglas básicas de continuidad visual (raccord)."
+      ],
+      "lessons": [
+        "m2-l1",
+        "m2-l2",
+        "m2-l3"
+      ],
+      "activity": "act-m2",
+      "quiz": "quiz-m2",
+      "references": [
+        "Adobe Learn. (s. f.). Storyboarding and pre-production fundamentals for video creators. https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+        "Blackmagic Design. (s. f.). DaVinci Resolve Training — Editing and storytelling principles. https://www.blackmagicdesign.com/products/davinciresolve/training"
+      ]
+    },
+    {
+      "module_id": "m3",
+      "module_number": 3,
+      "title": "Creación de imágenes y personajes",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "03_MODULO_3.md",
+      "objective": "Diseñar personajes con identidad visual estable, construir escenarios coherentes con dirección artística definida y producir fotogramas clave (keyframes) consistentes entre escenas mediante descripciones estructuradas y referencias visuales.",
+      "lesson_ids": [
+        "m3-l1",
+        "m3-l2",
+        "m3-l3"
+      ],
+      "activity_id": "act-m3",
+      "assessment_id": "quiz-m3",
+      "description": "Diseño de personajes, ambientes y escenarios, dirección artística en 6 capas, referencias visuales, flujo image-first y consistencia entre escenas.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Construir una ficha descriptiva de personaje (biblia visual) con rasgos inconfundibles y repetibles que reduzcan variaciones entre imágenes.",
+        "Redactar instrucciones estructuradas para escenarios y ambientes manteniendo coherencia cromática, luminosa y de estilo artístico.",
+        "Aplicar el flujo image-first (imagen primero, video después) y criterios de revisión crítica para mantener consistencia visual entre escenas."
+      ],
+      "lessons": [
+        "m3-l1",
+        "m3-l2",
+        "m3-l3"
+      ],
+      "activity": "act-m3",
+      "quiz": "quiz-m3",
+      "references": [
+        "Adobe Learn. (s. f.). Color theory, visual consistency, and art direction basics. https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+        "Google DeepMind. (s. f.). Imagen & Veo — Generative media overview and responsible use. https://deepmind.google/technologies/veo/"
+      ]
+    },
+    {
+      "module_id": "m4",
+      "module_number": 4,
+      "title": "Generación de video",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "04_MODULO_4.md",
+      "objective": "Dirigir la generación de secuencias en movimiento mediante instrucciones claras de acción, movimiento de cámara, iluminación y composición, aplicando control de calidad crítico frente a artefactos visuales y organizando los clips seleccionados para el montaje.",
+      "lesson_ids": [
+        "m4-l1",
+        "m4-l2",
+        "m4-l3"
+      ],
+      "activity_id": "act-m4",
+      "assessment_id": "quiz-m4",
+      "description": "Instrucciones de movimiento (image-to-video, text-to-video y animación en editor), dirección de cámara, movimiento de personajes, iluminación, composición, auditoría de artefactos y organización de clips.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Redactar instrucciones efectivas de movimiento diferenciando cuándo conviene usar text-to-video, image-to-video o animación de fotogramas en editor.",
+        "Aplicar vocabulario básico de movimiento de cámara, acción sutil de personajes, iluminación y composición para lograr clips naturales y estables.",
+        "Auditar clips generados detectando artefactos comunes y organizar carpetas y nombres de archivos de forma estructurada para posproducción."
+      ],
+      "lessons": [
+        "m4-l1",
+        "m4-l2",
+        "m4-l3"
+      ],
+      "activity": "act-m4",
+      "quiz": "quiz-m4",
+      "references": [
+        "Adobe Learn. (s. f.). Camera movement, framing, and media organization for video editing. https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+        "Google DeepMind. (s. f.). Veo — Prompting concepts for camera motion and visual coherence. https://deepmind.google/technologies/veo/",
+        "Blackmagic Design. (s. f.). DaVinci Resolve Training — Media management and bins. https://www.blackmagicdesign.com/products/davinciresolve/training"
+      ]
+    },
+    {
+      "module_id": "m5",
+      "module_number": 5,
+      "title": "Edición y publicación",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "05_MODULO_5.md",
+      "objective": "Ensamblar los clips seleccionados en una línea de tiempo coherente, integrar narración, música libre de derechos, efectos sutiles y subtítulos accesibles, y exportar el video terminado en formato vertical (9:16) u horizontal (16:9) aplicando buenas prácticas de publicación y ética digital.",
+      "lesson_ids": [
+        "m5-l1",
+        "m5-l2",
+        "m5-l3"
+      ],
+      "activity_id": "act-m5",
+      "assessment_id": "quiz-m5",
+      "description": "Montaje audiovisual, ritmo, cortes y color básico, música y sonido, narración y subtítulos accesibles (W3C WAI), adaptación 9:16 y 16:9, exportación MP4/H.264/AAC y presentación ética.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Editar una secuencia audiovisual aplicando cortes limpios, ritmo narrativo, transiciones sobrias y unificación básica de color entre clips.",
+        "Mezclar voz, música y efectos sonoros de forma equilibrada y diseñar subtítulos legibles conforme a criterios básicos de accesibilidad (W3C WAI / WCAG).",
+        "Configurar parámetros estándar de exportación (MP4/H.264, 1080p, audio AAC) respetando zonas seguras en 9:16 y 16:9, licencias y transparencia sobre uso de IA."
+      ],
+      "lessons": [
+        "m5-l1",
+        "m5-l2",
+        "m5-l3"
+      ],
+      "activity": "act-m5",
+      "quiz": "quiz-m5",
+      "references": [
+        "Adobe Learn. (s. f.). Video editing, audio mixing, and export basics. https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+        "Audacity Manual. (s. f.). Basic audio editing and noise reduction. https://manual.audacityteam.org/",
+        "Blackmagic Design. (s. f.). DaVinci Resolve Training — Editing, Fairlight audio, and delivery. https://www.blackmagicdesign.com/products/davinciresolve/training",
+        "Creative Commons. (s. f.). About CC Licenses. https://creativecommons.org/share-your-work/cclicenses/",
+        "W3C Web Accessibility Initiative (WAI). (s. f.). Making Audio and Video Media Accessible. https://www.w3.org/WAI/media/av/",
+        "YouTube Help. (s. f.). Recommended upload encoding settings. https://support.google.com/youtube/answer/1722171"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "m1-l1",
+      "module_id": "m1",
+      "order": 1,
+      "title": "Qué es la generación audiovisual con IA: capacidades reales y límites",
+      "duration_minutes": 30,
+      "objective": "Comprender en qué consiste la generación audiovisual con IA y reconocer sus fortalezas prácticas y limitaciones habituales.",
+      "file": "01_MODULO_1.md",
+      "content": "Introducción al funcionamiento de modelos generativos audiovisuales como taller de piezas breves, analizando capacidades reales y cinco límites técnicos (duración corta de clips, artefactos visuales, texto deformado, consistencia entre tomas y necesidad imprescindible de edición humana). Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "Comparativa entre un prompt único irreal de 1 minuto vs. desglose profesional en 3 escenas cortas + edición humana con voz, música y títulos."
+      ],
+      "key_concepts": [
+        "La IA genera insumos visuales y sonoros breves, no sustituye el montaje humano.",
+        "Anticipar límites técnicos (clips cortos, artefactos y texto deformado) guía mejores decisiones creativas.",
+        "Flujo base: planificar → generar piezas → revisar y seleccionar → editar y sonorizar."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "Google DeepMind. (s. f.). Veo — Generative video capabilities. https://deepmind.google/technologies/veo/"
+      ]
+    },
+    {
+      "lesson_id": "m1-l2",
+      "module_id": "m1",
+      "order": 2,
+      "title": "Tipos de herramientas, capas gratuitas vs. pago y uso ético",
+      "duration_minutes": 30,
+      "objective": "Clasificar las cinco categorías de herramientas del ecosistema audiovisual con IA, evaluar de forma neutral capas gratuitas y de pago y aplicar criterios éticos básicos.",
+      "file": "01_MODULO_1.md",
+      "content": "Organización del ecosistema en cinco categorías estables (asistentes de texto, generadores de imagen, generadores de video, herramientas de audio/voz y editores tradicionales), distinción neutral del modelo freemium y principios éticos de consentimiento, licencias y transparencia. Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "Flujo accesible sin gastos obligatorios para una cápsula educativa de 45 segundos sobre ahorro de agua combinando herramientas gratuitas y editor de escritorio."
+      ],
+      "key_concepts": [
+        "Cinco categorías de herramientas donde el editor de video actúa como centro de mando.",
+        "Distinción objetiva entre límites habituales de capas gratuitas y capacidades opcionales de planes de pago.",
+        "Ética audiovisual: no suplantación, transparencia con la audiencia y verificación de licencias."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "UNESCO. (2021). Recommendation on the Ethics of Artificial Intelligence. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+      ]
+    },
+    {
+      "lesson_id": "m1-l3",
+      "module_id": "m1",
+      "order": 3,
+      "title": "Formatos, resoluciones (9:16 y 16:9) y planificación del concepto",
+      "duration_minutes": 25,
+      "objective": "Seleccionar relación de aspecto (9:16 o 16:9), resolución Full HD y FPS consistentes, y redactar una ficha de concepto en 5 preguntas.",
+      "file": "01_MODULO_1.md",
+      "content": "Definición técnica de relaciones de aspecto (9:16 vertical 1080×1920, 16:9 horizontal 1920×1080, 1:1 cuadrado), tasa de fotogramas (24/30 fps), zonas seguras y planificación previa mediante ficha de concepto. Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "Ficha de concepto completa para la microcápsula 'Cómo nace el café de altura' en formato vertical 9:16 (1080×1920 px, 30 fps, 40 s)."
+      ],
+      "key_concepts": [
+        "La relación de aspecto (9:16 o 16:9) se define antes de generar la primera imagen.",
+        "Mantener 1080p y una sola tasa de FPS (24 o 30) evita problemas de calidad y compatibilidad.",
+        "Una ficha de concepto de 5 preguntas alinea propósito, audiencia, mensaje, tono y formato."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "YouTube Help. (s. f.). Recommended upload encoding settings. https://support.google.com/youtube/answer/1722171"
+      ]
+    },
+    {
+      "lesson_id": "m2-l1",
+      "module_id": "m2",
+      "order": 4,
+      "title": "Desarrollo de ideas y estructura narrativa para videos cortos",
+      "duration_minutes": 30,
+      "objective": "Transformar un tema general en una idea visual concreta estructurada en gancho, planteamiento, desarrollo breve y cierre.",
+      "file": "02_MODULO_2.md",
+      "content": "Conversión de temas abstractos en acciones visibles, estructura en cuatro bloques para 30 a 60 segundos, regla de extensión de voz (~2 a 2.5 palabras por segundo) y principio de mostrar en lugar de solo explicar. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "Escaleta de 40 segundos sobre el hábito de leer 15 minutos antes de dormir, desde el gancho con luz azul del celular hasta la calma con lámpara cálida."
+      ],
+      "key_concepts": [
+        "Gancho (0–5 s) → Planteamiento → Desarrollo (2–3 momentos) → Cierre claro.",
+        "Controlar la extensión de la narración (60–75 palabras para 30 s; 90–110 para 45 s) y cronometrar en voz alta.",
+        "Principio audiovisual 'mostrar en lugar de solo explicar'."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "Adobe Learn. (s. f.). Storytelling fundamentals for video creators. https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+      ]
+    },
+    {
+      "lesson_id": "m2-l2",
+      "module_id": "m2",
+      "order": 5,
+      "title": "Escritura de guiones audiovisuales y desglose de escenas",
+      "duration_minutes": 30,
+      "objective": "Redactar un guion técnico a dos columnas (Imagen / Audio) segmentado en planos cortos de 3 a 5 segundos con una acción principal por plano.",
+      "file": "02_MODULO_2.md",
+      "content": "Estructura del guion a dos columnas, sincronización de imagen, tiempos, voz, música y SFX, y aplicación de la regla de una sola acción principal por plano para evitar deformaciones en clips de IA. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "Conversión de un párrafo institucional sobre un taller de lámparas de madera en un desglose audiovisual de 3 planos de 4 segundos."
+      ],
+      "key_concepts": [
+        "El guion a dos columnas alinea lo que se ve y lo que se escucha plano por plano.",
+        "Regla de 'un plano = una acción principal = 3 a 5 segundos'.",
+        "Incluir música y efectos sonoros desde la etapa de guion."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "Blackmagic Design. (s. f.). DaVinci Resolve Training — Storytelling principles. https://www.blackmagicdesign.com/products/davinciresolve/training"
+      ]
+    },
+    {
+      "lesson_id": "m2-l3",
+      "module_id": "m2",
+      "order": 6,
+      "title": "Storyboards, encuadres básicos y continuidad visual",
+      "duration_minutes": 25,
+      "objective": "Elaborar un storyboard sencillo usando cuatro encuadres esenciales, regla de los tercios y cinco reglas de continuidad visual (raccord).",
+      "file": "02_MODULO_2.md",
+      "content": "Cómo dibujar storyboards funcionales sin saber dibujar, uso de Plano general, Plano medio, Primer plano y Plano detalle, regla de los tercios y verificación de los cinco pilares de continuidad visual. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "Storyboard de 4 viñetas de una cafetería local alternando PG → PD → PM → PP con luz cálida y objeto puente constante."
+      ],
+      "key_concepts": [
+        "Un storyboard respeta la proporción real del video (9:16 o 16:9) y organiza encuadres antes de generar.",
+        "Alternar escalas de plano genera dinamismo y facilita el montaje con IA.",
+        "Continuidad visual: vestuario, iluminación, objetos clave, paleta/estilo y dirección de mirada."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "Adobe Learn. (s. f.). Storyboarding and framing basics. https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+      ]
+    },
+    {
+      "lesson_id": "m3-l1",
+      "module_id": "m3",
+      "order": 7,
+      "title": "Diseño de personajes con rasgos claros y repetibles",
+      "duration_minutes": 30,
+      "objective": "Construir un bloque descriptivo fijo de personaje (biblia visual) con cinco anclajes visuales para favorecer la consistencia entre escenas.",
+      "file": "03_MODULO_3.md",
+      "content": "Por qué los nombres propios no bastan para mantener consistencia y cómo estructurar los 5 anclajes visuales (edad y rasgos, cabello, vestuario de color sólido, accesorio distintivo y estilo fijo). Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "Bloque fijo reutilizable de personaje barista aplicado de forma consistente en dos escenas diferentes (moliendo café y sirviendo una taza)."
+      ],
+      "key_concepts": [
+        "Los generadores requieren anclajes visuales explícitos repetidos de forma idéntica.",
+        "Vestuario sencillo de color sólido evita parpadeos y deformaciones de estampados o letras.",
+        "Respeto ético: evitar replicar rasgos de personas reales sin consentimiento."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "Google DeepMind. (s. f.). Generative media overview and responsible use. https://deepmind.google/technologies/veo/"
+      ]
+    },
+    {
+      "lesson_id": "m3-l2",
+      "module_id": "m3",
+      "order": 8,
+      "title": "Construcción de ambientes, escenarios y dirección artística",
+      "duration_minutes": 30,
+      "objective": "Aplicar la fórmula de 6 capas de dirección artística para diseñar escenarios coherentes en paleta, iluminación y estilo visual.",
+      "file": "03_MODULO_3.md",
+      "content": "Definición de dirección artística, fórmula transferible de 6 capas (encuadre, sujeto/acción, escenario, iluminación, paleta cromática, estilo y formato) y manejo del espacio limpio para subtítulos. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "Transformación de una instrucción vaga ('biblioteca bonita') en una escena estructurada en 6 capas con paleta cálida y luz de tarde."
+      ],
+      "key_concepts": [
+        "Fórmula de 6 capas: Encuadre + Sujeto/Acción + Escenario + Iluminación + Paleta + Estilo/Formato.",
+        "Evitar contradicciones de estilo y fondos saturados mejora estética y estabilidad.",
+        "Definir 2 a 3 colores dominantes unifica visualmente todo el proyecto."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "Adobe Learn. (s. f.). Color theory and art direction basics. https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+      ]
+    },
+    {
+      "lesson_id": "m3-l3",
+      "module_id": "m3",
+      "order": 9,
+      "title": "Referencias visuales, keyframes y consistencia entre escenas",
+      "duration_minutes": 25,
+      "objective": "Aplicar el método image-first, el uso de referencias visuales y estrategias de encuadre para resolver variaciones entre planos.",
+      "file": "03_MODULO_3.md",
+      "content": "Flujo image-first aprobando fotogramas clave antes de animar, revisión comparativa lado a lado, diagnóstico de defectos en manos/rostros/texto y técnicas de encuadre para sostener continuidad. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "Diagnóstico y corrección de una serie de 3 fotogramas clave cuando el tercer fotograma cambia de vestuario, luz y anatomía de mano."
+      ],
+      "key_concepts": [
+        "Image-first: corregir errores en imagen fija evita amplificarlos en video.",
+        "Comparar todos los keyframes lado a lado revela rupturas de luz o estilo al instante.",
+        "Alternar planos detalle y planos generales refuerza la continuidad narrativa."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "Adobe Learn. (s. f.). Visual consistency workflows. https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+      ]
+    },
+    {
+      "lesson_id": "m4-l1",
+      "module_id": "m4",
+      "order": 10,
+      "title": "Instrucciones efectivas para generar secuencias en movimiento",
+      "duration_minutes": 30,
+      "objective": "Diferenciar text-to-video, image-to-video y animación de fotogramas en editor, y estructurar prompts claros de movimiento.",
+      "file": "04_MODULO_4.md",
+      "content": "Ventajas de image-to-video para conservar dirección artística, alternativa siempre gratuita de animación controlada en editor (efecto Ken Burns) y fórmula de 4 partes para describir movimiento sin sobrecargar el clip. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "Contraste entre un prompt sobrecargado de múltiples acciones caóticas y un prompt dirigido de barista vertiendo leche con acercamiento lento."
+      ],
+      "key_concepts": [
+        "Image-to-video ancla personaje y estilo para concentrarse en la acción.",
+        "Prompt de movimiento: acción física concreta + detalle ambiental + un movimiento de cámara + ritmo natural.",
+        "El efecto Ken Burns en editor es un respaldo legítimo y gratuito ante límites de cuota."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "Google DeepMind. (s. f.). Veo — Prompting concepts for camera motion. https://deepmind.google/technologies/veo/"
+      ]
+    },
+    {
+      "lesson_id": "m4-l2",
+      "module_id": "m4",
+      "order": 11,
+      "title": "Movimiento de cámara, acción de personajes, iluminación y composición",
+      "duration_minutes": 30,
+      "objective": "Elegir movimientos de cámara con intención narrativa, acciones sobrias de personajes e iluminación direccional para maximizar la estabilidad visual.",
+      "file": "04_MODULO_4.md",
+      "content": "Cinco movimientos esenciales de cámara (plano fijo, acercamiento, alejamiento, paneo y seguimiento), su estabilidad habitual en IA, sobriedad en gestos humanos, luz direccional y profundidad de campo. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "Tres planos planificados con movimiento intencional: apertura en pull back, centro en plano fijo con página pasando y cierre en push in suave."
+      ],
+      "key_concepts": [
+        "Un solo movimiento de cámara por plano, preferentemente lento y constante.",
+        "Planos fijos con movimiento ambiental y acercamientos suaves ofrecen mayor estabilidad.",
+        "Luz direccional y fondo desenfocado elevan la calidad visual."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "Adobe Learn. (s. f.). Camera movement and framing fundamentals. https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+      ]
+    },
+    {
+      "lesson_id": "m4-l3",
+      "module_id": "m4",
+      "order": 12,
+      "title": "Revisión de artefactos, control de calidad y organización de clips",
+      "duration_minutes": 25,
+      "objective": "Auditar clips generados buscando los 6 artefactos más frecuentes, aplicar la regla Aprobar/Recortar/Regenerar y organizar carpetas con nomenclatura clara.",
+      "file": "04_MODULO_4.md",
+      "content": "Inspección en pantalla completa de anatomía, estabilidad facial, física, parpadeo temporal, geometría/texto y bordes finales, junto con la estructura de 5 carpetas y nomenclatura E01_P02_v2_OK.mp4. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "Bitácora de control de calidad con tres clips reales simulados mostrando casos de Aprobar, Recortar (usar primeros 2.8 s) y Regenerar."
+      ],
+      "key_concepts": [
+        "Revisar siempre los clips en pantalla completa antes de aprobarlos.",
+        "Regla Aprobar / Recortar / Regenerar para rescatar tomas útiles y descartar fallos graves.",
+        "Organizar carpetas y nombres de archivo antes de importar al editor evita medios sin conexión."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "Blackmagic Design. (s. f.). DaVinci Resolve Training — Media management. https://www.blackmagicdesign.com/products/davinciresolve/training"
+      ]
+    },
+    {
+      "lesson_id": "m5-l1",
+      "module_id": "m5",
+      "order": 13,
+      "title": "Montaje audiovisual, ritmo, cortes y coherencia visual",
+      "duration_minutes": 30,
+      "objective": "Ensamblar clips en una línea de tiempo aplicando recorte de extremos débiles, ritmo adecuado, cortes directos y unificación básica de luz y color.",
+      "file": "05_MODULO_5.md",
+      "content": "Organización de pistas de video y audio en el editor, recorte de extremos inestables (trimming), ritmo según formato, primacía del corte directo y ajustes básicos de exposición y temperatura de color. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "Montaje de una secuencia de 12 segundos en 3 planos recortando medio segundo inestable, empatando temperatura cálida y cerrando con fundido breve."
+      ],
+      "key_concepts": [
+        "La línea de tiempo separa pistas de video/títulos y pistas de voz/efectos/música.",
+        "Entrar tarde y salir temprano (trimming) oculta bordes inestables de clips de IA.",
+        "El corte directo y el ajuste básico de exposición/temperatura unifican la pieza."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "Blackmagic Design. (s. f.). DaVinci Resolve Training — Editing and color basics. https://www.blackmagicdesign.com/products/davinciresolve/training"
+      ]
+    },
+    {
+      "lesson_id": "m5-l2",
+      "module_id": "m5",
+      "order": 14,
+      "title": "Música, sonido, narración y subtítulos accesibles",
+      "duration_minutes": 30,
+      "objective": "Equilibrar voz, música libre de derechos y efectos sonoros en la mezcla, e integrar subtítulos accesibles siguiendo criterios W3C WAI.",
+      "file": "05_MODULO_5.md",
+      "content": "Jerarquía de tres capas de audio (voz clara, música con licencia verificada a volumen bajo y SFX sutiles) y diseño de subtítulos legibles con contraste, brevedad, sincronización y corrección ortográfica manual. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "Diagnóstico y corrección de una mezcla donde la batería tapaba la voz y los subtítulos blancos desaparecían sobre un fondo claro."
+      ],
+      "key_concepts": [
+        "Voz inteligible primero; música libre de derechos de apoyo con fade in/out.",
+        "Dos o tres efectos sonoros sutiles dan vida a clips generados en silencio.",
+        "Subtítulos accesibles (W3C WAI): alto contraste, 1–2 líneas, ortografía revisada y zona segura."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "Audacity Manual. (s. f.). Basic audio editing. https://manual.audacityteam.org/",
+        "Creative Commons. (s. f.). About CC Licenses. https://creativecommons.org/share-your-work/cclicenses/",
+        "W3C Web Accessibility Initiative (WAI). (s. f.). Making Audio and Video Media Accessible. https://www.w3.org/WAI/media/av/"
+      ]
+    },
+    {
+      "lesson_id": "m5-l3",
+      "module_id": "m5",
+      "order": 15,
+      "title": "Formatos verticales y horizontales, exportación y presentación final",
+      "duration_minutes": 25,
+      "objective": "Verificar zonas seguras en 9:16 y 16:9, configurar parámetros estándar de exportación (MP4/H.264/AAC) y presentar el video con transparencia ética.",
+      "file": "05_MODULO_5.md",
+      "content": "Márgenes seguros para interfaces móviles y reproductores horizontales, configuración de exportación universal (MP4, H.264, 1080p, 24/30 fps, AAC 48 kHz), revisión final del archivo renderizado y créditos/transparencia. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "Ficha de entrega completa para NX-AV-101_RitualLectura_9x16_v1.mp4 con especificaciones verificadas y nota de transparencia."
+      ],
+      "key_concepts": [
+        "Respetar zonas seguras evita que la interfaz de apps cubra subtítulos o rostros.",
+        "Estándar universal de exportación: MP4 + H.264 + 1080p + AAC 48 kHz.",
+        "Revisar siempre el archivo .mp4 completo fuera del editor e incluir créditos y transparencia ética."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "YouTube Help. (s. f.). Recommended upload encoding settings. https://support.google.com/youtube/answer/1722171",
+        "UNESCO. (2021). Recommendation on the Ethics of Artificial Intelligence. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "act-m1",
+      "module_id": "m1",
+      "title": "Ficha de Concepto Audiovisual y Selección de Flujo de Trabajo Accesible",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "01_MODULO_1.md"
+    },
+    {
+      "activity_id": "act-m2",
+      "module_id": "m2",
+      "title": "Guion Técnico a Dos Columnas y Storyboard de 6 Planos",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "02_MODULO_2.md"
+    },
+    {
+      "activity_id": "act-m3",
+      "module_id": "m3",
+      "title": "Hoja de Dirección de Arte y Producción de 3 Fotogramas Clave (Keyframes) Consistentes",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "03_MODULO_3.md"
+    },
+    {
+      "activity_id": "act-m4",
+      "module_id": "m4",
+      "title": "Producción y Bitácora de Control de Calidad de Secuencias en Movimiento",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "04_MODULO_4.md"
+    },
+    {
+      "activity_id": "act-m5",
+      "module_id": "m5",
+      "title": "Montaje de Secuencia Completa, Mezcla Sonora, Subtítulos y Exportación Estándar",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "05_MODULO_5.md"
+    }
+  ],
+  "assessments": [
+    {
+      "assessment_id": "diag-01",
+      "type": "diagnostic",
+      "title": "Examen Diagnóstico Inicial",
+      "question_count": 10,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 0,
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    },
+    {
+      "assessment_id": "quiz-m1",
+      "type": "module_quiz",
+      "module_id": "m1",
+      "title": "Evaluación del Módulo 1",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "01_MODULO_1.md"
+    },
+    {
+      "assessment_id": "quiz-m2",
+      "type": "module_quiz",
+      "module_id": "m2",
+      "title": "Evaluación del Módulo 2",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "02_MODULO_2.md"
+    },
+    {
+      "assessment_id": "quiz-m3",
+      "type": "module_quiz",
+      "module_id": "m3",
+      "title": "Evaluación del Módulo 3",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "03_MODULO_3.md"
+    },
+    {
+      "assessment_id": "quiz-m4",
+      "type": "module_quiz",
+      "module_id": "m4",
+      "title": "Evaluación del Módulo 4",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "04_MODULO_4.md"
+    },
+    {
+      "assessment_id": "quiz-m5",
+      "type": "module_quiz",
+      "module_id": "m5",
+      "title": "Evaluación del Módulo 5",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "05_MODULO_5.md"
+    },
+    {
+      "assessment_id": "final-exam",
+      "type": "final_exam",
+      "title": "Examen Final Integrador",
+      "question_count": 20,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 15,
+      "module_distribution": {
+        "m1": 4,
+        "m2": 4,
+        "m3": 4,
+        "m4": 4,
+        "m5": 4
+      },
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    }
+  ],
+  "final_project": {
+    "project_id": "proj-nx-av-101",
+    "title": "Video Corto Terminado con Guion, Escenas, Sonido y Formato de Publicación",
+    "weight_percent": 40,
+    "max_score": 100,
+    "paid_tools_required": false,
+    "file": "07_EVALUACIONES_Y_PROYECTO.md",
+    "required_sections": [
+      "1. Ficha de concepto y especificaciones técnicas (9:16 o 16:9)",
+      "2. Guion a dos columnas y storyboard mínimo de 6 planos",
+      "3. Hoja de dirección de arte y fotogramas clave (keyframes) consistentes",
+      "4. Bitácora de generación de movimiento, control de artefactos y carpetas ordenadas",
+      "5. Video corto terminado exportado en MP4 (30–60 s, H.264, 1080p, AAC, sonido y subtítulos accesibles)",
+      "6. Nota de transparencia ética y créditos de licencias"
+    ]
+  },
+  "rubric": {
+    "total_points": 100,
+    "performance_levels": [
+      {
+        "level": "Excelente",
+        "percentage": 100
+      },
+      {
+        "level": "Competente",
+        "percentage": 80
+      },
+      {
+        "level": "En desarrollo",
+        "percentage": 55
+      },
+      {
+        "level": "Inicial",
+        "percentage": 25
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "rub-1",
+        "name": "Concepto, Guion y Storyboard",
+        "max_points": 20
+      },
+      {
+        "criterion_id": "rub-2",
+        "name": "Dirección de Arte y Consistencia Visual",
+        "max_points": 20
+      },
+      {
+        "criterion_id": "rub-3",
+        "name": "Dirección de Movimiento y Control de Artefactos",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "rub-4",
+        "name": "Montaje Audiovisual y Diseño Sonoro",
+        "max_points": 20
+      },
+      {
+        "criterion_id": "rub-5",
+        "name": "Subtítulos Accesibles, Zonas Seguras y Exportación",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "rub-6",
+        "name": "Ética, Licencias y Transparencia",
+        "max_points": 10
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Artefacto visual",
+      "definition": "Anomalía no deseada en una imagen o clip generado por IA (dedos extra, rostros cambiantes, objetos flotantes o texto ilegible) que debe filtrarse en control de calidad."
+    },
+    {
+      "term": "Biblia visual (Hoja de personaje)",
+      "definition": "Documento breve con los rasgos fijos de un personaje (edad, cabello, vestuario simple, accesorio y estilo) reutilizable para sostener consistencia entre escenas."
+    },
+    {
+      "term": "B-roll (Planos de apoyo)",
+      "definition": "Tomas complementarias (entorno, manos, objetos) que enriquecen visualmente una narración y cubren cortes."
+    },
+    {
+      "term": "Códec (H.264 / AAC)",
+      "definition": "Tecnología que comprime y descomprime video (H.264) o audio (AAC) dentro de un archivo estándar como .mp4 para compatibilidad web."
+    },
+    {
+      "term": "Continuidad visual (Raccord)",
+      "definition": "Coherencia lógica entre planos consecutivos de una misma escena en vestuario, luz, objetos, paleta, estilo y dirección de movimiento."
+    },
+    {
+      "term": "Corte directo (Hard Cut)",
+      "definition": "Transición inmediata de un plano al siguiente sin efectos intermedios; base del ritmo audiovisual limpio."
+    },
+    {
+      "term": "Dirección artística",
+      "definition": "Conjunto de decisiones sobre estilo visual, paleta cromática, iluminación y composición que dan unidad estética al video."
+    },
+    {
+      "term": "Efecto Ken Burns",
+      "definition": "Movimiento lento de acercamiento o desplazamiento aplicado en el editor sobre una imagen estática de alta resolución."
+    },
+    {
+      "term": "Efectos sonoros (SFX)",
+      "definition": "Sonidos puntuales o ambientales agregados en edición para dar realismo e inmersión a escenas generadas en silencio."
+    },
+    {
+      "term": "Fade in / Fade out",
+      "definition": "Aparición o desvanecimiento gradual de audio o imagen para suavizar el inicio y el cierre."
+    },
+    {
+      "term": "Fotograma clave (Keyframe)",
+      "definition": "Imagen estática aprobada que fija personaje, encuadre, luz y estilo antes de animar la escena."
+    },
+    {
+      "term": "FPS (Frames Per Second)",
+      "definition": "Número de fotogramas mostrados cada segundo en un video (habitualmente 24 o 30 fps para web)."
+    },
+    {
+      "term": "Guion a dos columnas",
+      "definition": "Formato técnico que sincroniza la columna de Imagen (lo que se ve) y la columna de Audio (voz, música y efectos) con la duración de cada plano."
+    },
+    {
+      "term": "Image-to-Video (Imagen a video)",
+      "definition": "Modalidad generativa que anima una imagen base aprobada siguiendo una instrucción de movimiento, aumentando la coherencia visual."
+    },
+    {
+      "term": "Línea de tiempo (Timeline)",
+      "definition": "Espacio de trabajo del editor donde se organizan cronológicamente las pistas de video, títulos, subtítulos, voz, efectos y música."
+    },
+    {
+      "term": "Mezcla de audio",
+      "definition": "Balance intencional de volúmenes entre narración, efectos y música ambiental para asegurar claridad de la voz sin saturación."
+    },
+    {
+      "term": "Modelo freemium",
+      "definition": "Esquema de plataformas digitales que ofrece una capa gratuita con límites junto con planes de pago opcionales."
+    },
+    {
+      "term": "Parpadeo temporal (Flickering)",
+      "definition": "Artefacto de video en el que luces, sombras o texturas vibran de forma inestable entre fotogramas consecutivos."
+    },
+    {
+      "term": "Plano detalle (PD / Extreme Close-Up)",
+      "definition": "Encuadre muy cerrado sobre un objeto o gesto específico que aporta dinamismo y reduce dependencia de rostros constantes."
+    },
+    {
+      "term": "Profundidad de campo (Depth of Field)",
+      "definition": "Relación de nitidez entre sujeto principal y fondo; un fondo desenfocado dirige la mirada al protagonista."
+    },
+    {
+      "term": "Recorte (Trimming)",
+      "definition": "Eliminación de fragmentos iniciales o finales inestables de un clip en edición para conservar solo su tramo limpio."
+    },
+    {
+      "term": "Relación de aspecto (Aspect Ratio)",
+      "definition": "Proporción ancho × alto del video, como 9:16 (vertical móvil, 1080×1920) o 16:9 (horizontal panorámico, 1920×1080)."
+    },
+    {
+      "term": "Storyboard",
+      "definition": "Secuencia de viñetas simples que planifica encuadres, composición y continuidad antes de producir imágenes o video."
+    },
+    {
+      "term": "Zonas seguras (Safe Zones)",
+      "definition": "Área interior del encuadre libre de obstrucciones donde deben colocarse rostros, títulos y subtítulos para que la interfaz de las apps no los tape."
+    }
+  ],
+  "references": [
+    {
+      "source": "Adobe Learn",
+      "title": "Creative Cloud Tutorials — Video editing, storytelling, framing, and audio basics",
+      "url": "https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Google DeepMind",
+      "title": "Veo — Generative video model overview, capabilities, and safety principles",
+      "url": "https://deepmind.google/technologies/veo/",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "UNESCO",
+      "title": "Recommendation on the Ethics of Artificial Intelligence (2021)",
+      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "W3C Web Accessibility Initiative (WAI)",
+      "title": "Making Audio and Video Media Accessible (Captions/Subtitles)",
+      "url": "https://www.w3.org/WAI/media/av/",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "YouTube Help (Google)",
+      "title": "Recommended upload encoding settings",
+      "url": "https://support.google.com/youtube/answer/1722171",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Blackmagic Design",
+      "title": "DaVinci Resolve Official Training",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Audacity Team",
+      "title": "Audacity Reference Manual",
+      "url": "https://manual.audacityteam.org/",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Creative Commons",
+      "title": "About CC Licenses",
+      "url": "https://creativecommons.org/share-your-work/cclicenses/",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    }
+  ],
+  "completion_requirements": {
+    "grading_weights": {
+      "activities_percent": 30,
+      "assessments_percent": 30,
+      "final_project_percent": 40
+    },
+    "minimum_passing_score": 70,
+    "scale_max": 100,
+    "mandatory_deliverables": [
+      "Completar las 5 actividades prácticas (1 por módulo).",
+      "Completar las 5 evaluaciones de módulo y el examen final integrador de 20 reactivos.",
+      "Entregar el Proyecto Integrador (Video Corto Terminado en MP4 con guion, storyboard, dirección de arte, bitácora y nota ética)."
+    ],
+    "institutional_notice": "Propuesta académica interna de educación continua de NEXUS ACADEMY en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+  }
+}

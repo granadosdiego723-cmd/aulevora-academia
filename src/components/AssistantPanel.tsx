@@ -150,8 +150,8 @@ export function AssistantPanel({
             <span>
               NEXUS AI Assistant ·{' '}
               {status?.configured
-                ? 'Gemini API activa en servidor'
-                : 'Modo demostrativo (sin clave Gemini en servidor)'}
+                ? 'Orientación académica activa'
+                : 'Guía académica institucional'}
             </span>
           </div>
           <h1
@@ -240,7 +240,6 @@ export function AssistantPanel({
 
               <span className="font-mono-tabular text-[11px] text-[#9BA3BE]/75 px-1">
                 {msg.role === 'user' ? 'Tú' : 'NEXUS AI'} · {msg.timestamp}
-                {msg.mode === 'demo' ? ' · Demostrativo' : ''}
               </span>
             </div>
           ))}

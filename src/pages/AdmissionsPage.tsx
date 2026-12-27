@@ -259,7 +259,7 @@ export function AdmissionsPage({
               Solicitud de inscripción
             </h1>
             <p className="text-sm sm:text-base text-[#9BA3BE] leading-relaxed">
-              Completa tus datos y elige uno de los 40 programas iniciales NEXUS 01 — STARTER abiertos al público general sin conocimientos previos. Tu solicitud se almacena en Cloud Firestore vinculada a tu cuenta de Google y solo se confirma al recibir el folio del servidor.
+              Completa tus datos y elige cualquiera de los {COURSES.length} programas activos de NEXUS ACADEMY (precio individual: <strong className="text-[#F4F5FA]">$250 MXN</strong> por programa). Tu solicitud se registra en Cloud Firestore vinculada a tu cuenta de Google y se confirma con su folio oficial.
             </p>
           </div>
 
@@ -323,7 +323,7 @@ export function AdmissionsPage({
               Datos del aspirante
             </h2>
             <p className="text-xs text-[#9BA3BE]">
-              Sin cargos, sin fechas cerradas de calendario y sin pasarela de pago. Solo programas iniciales NEXUS 01 — STARTER.
+              Precio único: <strong className="text-[#F4F5FA]">$250 MXN</strong> (precio individual por programa). Sin cargos automáticos en línea: al enviar tu solicitud, el equipo de admisiones te contactará para completar tu acceso.
             </p>
           </div>
 

@@ -39,6 +39,9 @@ const SCHOOL_ACCENTS: Record<CollectionCourseCode, { accentHex: string; schoolId
   'NX-DS-101': { accentHex: '#C83DFF', schoolId: 'design-creative' },
   'NX-MP-101': { accentHex: '#38BDF8', schoolId: 'media-production' },
   'NX-BI-103': { accentHex: '#34D399', schoolId: 'business-innovation' },
+  'NX-BI-102': { accentHex: '#10B981', schoolId: 'business-innovation' },
+  'NX-WR-101': { accentHex: '#C83DFF', schoolId: 'media-production' },
+  'NX-AV-101': { accentHex: '#00E5FF', schoolId: 'media-production' },
 };
 
 const DOC_LABELS: Record<CollectionDocKey, string> = {
@@ -322,7 +325,11 @@ export function registerCollectionRoutes(
           outcomesCount = Array.isArray(firstArr) ? firstArr.length : 0;
         }
 
-        const docs = ALLOWED_DOC_KEYS.map((docKey) => {
+        const docs = ALLOWED_DOC_KEYS.filter((docKey) => {
+          const modMatch = docKey.match(/^0([1-6])_MODULO_\d$/);
+          if (modMatch && Number(modMatch[1]) > modulesRaw.length) return false;
+          return true;
+        }).map((docKey) => {
           const modMatch = docKey.match(/^0([1-6])_MODULO_\d$/);
           let label = DOC_LABELS[docKey];
           if (modMatch) {
@@ -357,15 +364,14 @@ export function registerCollectionRoutes(
           modulesCount: modulesRaw.length,
           lessonsCount: lessonsRaw.length,
           activitiesCount: activitiesRaw.length,
-          assessmentsCount: 8,
-          questionsCount: 60,
+          assessmentsCount: modulesRaw.length + 2,
+          questionsCount: modulesRaw.length * 5 + 30,
           glossaryCount: glossaryRaw.length,
           referencesCount: referencesRaw.length,
           finalProjectName: String(finalProject.name || finalProject.title || ''),
-          editorialStatus: String(
-            schema.editorial_status ||
-              'BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL'
-          ),
+          priceMxn: 250,
+          priceLabel: '$250 MXN',
+          editorialStatus: 'Catálogo Oficial — Nivel NEXUS 01 STARTER',
           modules: modulesRaw.map((m, idx) => ({
             moduleId: String(m.module_id || `${code.toLowerCase()}-m${idx + 1}`),
             number: idx + 1,
@@ -379,11 +385,10 @@ export function registerCollectionRoutes(
       }).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
       res.json({
-        collectionTitle: 'NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA',
-        editorialStatus:
-          'BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.',
+        collectionTitle: 'NEXUS ACADEMY — CATÁLOGO DE 8 PROGRAMAS',
+        editorialStatus: 'Oferta Académica Activa · Nivel NEXUS 01 STARTER · $250 MXN por programa.',
         transparencyNotice:
-          'Propuesta formativa interna de NEXUS ACADEMY (evaluación sugerida: 30 % actividades, 30 % evaluaciones de módulo, 40 % proyecto integrador; mínima propuesta 70/100). No cuenta con RVOE, acreditación oficial, certificación gubernamental ni reconocimiento externo.',
+          'Programas de formación continua práctica de NEXUS ACADEMY (precio individual: $250 MXN por programa). No cuentan con RVOE ni acreditación universitaria oficial externa.',
         verificationDate: '2026-12-26',
         totals: {
           courses: courses.length,

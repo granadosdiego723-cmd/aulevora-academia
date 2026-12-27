@@ -13,6 +13,9 @@ export const ORDERED_COURSE_CODES = [
   'NX-DS-101',
   'NX-MP-101',
   'NX-BI-103',
+  'NX-BI-102',
+  'NX-WR-101',
+  'NX-AV-101',
 ] as const;
 
 export type CollectionCourseCode = (typeof ORDERED_COURSE_CODES)[number];
@@ -49,8 +52,22 @@ export const COLLECTION_TO_CATALOG_ID: Record<CollectionCourseCode, string> = {
   'NX-AI-101': 'ai-intro-ia-cero',
   'NX-ED-101': 'edu-tecnicas-estudio',
   'NX-DS-101': 'des-intro-diseno-grafico',
-  'NX-MP-101': 'med-videos-ia-cero',
+  'NX-MP-101': 'med-edicion-principiantes',
   'NX-BI-103': 'biz-marketing-principiantes',
+  'NX-BI-102': 'biz-emprendimiento-digital',
+  'NX-WR-101': 'med-novelas-con-ia',
+  'NX-AV-101': 'med-videos-ia-cero',
+};
+
+export const COURSE_MODULE_COUNTS: Record<CollectionCourseCode, number> = {
+  'NX-AI-101': 6,
+  'NX-ED-101': 6,
+  'NX-DS-101': 6,
+  'NX-MP-101': 6,
+  'NX-BI-103': 6,
+  'NX-BI-102': 5,
+  'NX-WR-101': 5,
+  'NX-AV-101': 5,
 };
 
 export function isAllowedCourseCode(value: string): value is CollectionCourseCode {

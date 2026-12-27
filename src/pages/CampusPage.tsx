@@ -533,10 +533,10 @@ export function CampusPage({
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[rgba(244,245,250,0.09)]">
                     <div className="space-y-1">
                       <p className="font-mono-tabular text-[11px] text-[#22F3FF] uppercase">
-                        Primera Colección Académica · Progreso guardado en tu cuenta
+                        Oferta Académica · 8 programas activos · Progreso guardado en tu cuenta
                       </p>
                       <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F5FA]">
-                        Tus 5 cursos autogestivos disponibles
+                        Tus 8 programas disponibles ($250 MXN por programa)
                       </h3>
                       <p className="text-xs text-[#9BA3BE]">
                         Cada módulo completado, autoevaluación registrada y nota de proyecto integrador se sincroniza automáticamente en tu perfil.
@@ -646,7 +646,7 @@ export function CampusPage({
                       Todavía no tienes cursos autorizados en tu Campus
                     </h3>
                     <p className="text-sm text-[#9BA3BE] leading-relaxed max-w-2xl">
-                      Explora los 40 programas iniciales NEXUS 01 — STARTER abiertos al público general y envía tu solicitud de inscripción. Una vez aprobada, el curso, sus lecciones, materiales, evaluaciones y sesiones LIVE aparecerán automáticamente aquí.
+                      Explora los 8 programas activos NEXUS 01 — STARTER ($250 MXN por programa) y envía tu solicitud de inscripción. Una vez confirmada, el curso, sus lecciones, materiales, evaluaciones y sesiones LIVE aparecerán automáticamente aquí.
                     </p>
                     <div className="flex flex-wrap gap-3">
                       <button

@@ -1,0 +1,932 @@
+{
+  "editorial_status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna de educación continua de NEXUS ACADEMY sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "course_id": "nx-wr-101",
+  "course_code": "NX-WR-101",
+  "title": "Creación de Novelas con Inteligencia Artificial",
+  "school": "NEXUS Media & Production",
+  "level": "NEXUS 01 STARTER",
+  "modality": "Autogestiva y en línea (a tu ritmo guiado)",
+  "price_mxn": 250,
+  "description": "Curso introductorio de educación continua en línea de 10 horas (5 módulos, 15 lecciones) diseñado para principiantes que desean desarrollar una historia desde la idea inicial hasta una novela corta o primer manuscrito organizado en capítulos. Abarca premisa, géneros, lector objetivo, diseño de personajes y mundos narrativos, estructura en tres actos, escaleta, ritmo, continuidad, uso responsable de la inteligencia artificial estrictamente como herramienta de apoyo creativo y editorial —nunca como sustituta de la creatividad, el criterio, la voz literaria ni la revisión humana—, edición por capas, sinopsis y preparación final del documento.",
+  "objectives": {
+    "general": "Desarrollar una novela corta o primer manuscrito organizado en capítulos con identidad narrativa propia, integrando premisa, personajes, universo narrativo, estructura por actos, ritmo y edición editorial, utilizando la inteligencia artificial únicamente como herramienta de apoyo creativo y revisión sin delegar la autoría ni el criterio literario.",
+    "learning_outcomes": [
+      "Transformar una idea narrativa inicial en una premisa clara con conflicto central, género literario definido y perfil específico de lector objetivo.",
+      "Construir perfiles coherentes de protagonistas, antagonistas y personajes secundarios —articulando deseo, necesidad, motivaciones y contradicciones— dentro de un escenario o universo narrativo con reglas verosímiles.",
+      "Estructurar el arco completo de una novela en inicio, desarrollo y desenlace, desglosándolo en una escaleta de capítulos que sostenga el ritmo, la tensión y la continuidad.",
+      "Formular instrucciones precisas y contextualizadas (prompts narrativos) para utilizar herramientas de IA en lluvia de ideas, exploración de alternativas de escena y revisión preliminar, conservando siempre la decisión creativa y la voz literaria propia.",
+      "Aplicar un protocolo de revisión estructural y corrección de estilo para asegurar coherencia entre capítulos, redactar una sinopsis editorial y presentar un primer manuscrito limpio, ordenado y con transparencia ética sobre el uso de herramientas de apoyo."
+    ]
+  },
+  "duration_hours": 10,
+  "prerequisites": [
+    "No se requieren conocimientos previos de escritura literaria, filología ni inteligencia artificial.",
+    "Manejo básico de procesador de textos (Google Docs, LibreOffice Writer o equivalente) y navegación web elemental.",
+    "Comprensión lectora y redacción básica en español.",
+    "Acceso a computadora o tableta con internet y herramientas gratuitas."
+  ],
+  "modules": [
+    {
+      "module_id": "m1",
+      "module_number": 1,
+      "title": "El nacimiento de una historia",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "01_MODULO_1.md",
+      "objective": "Transformar una idea inicial o inquietud creativa en una premisa narrativa clara, ubicándola dentro de un género literario coherente y orientándola hacia un lector objetivo bien definido.",
+      "lesson_ids": [
+        "m1-l1",
+        "m1-l2",
+        "m1-l3"
+      ],
+      "activity_id": "act-m1",
+      "assessment_id": "quiz-m1",
+      "description": "Transformar una idea inicial o inquietud creativa en una premisa narrativa clara, ubicándola dentro de un género literario coherente y orientándola hacia un lector objetivo bien definido.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Distinguir entre un tema general, una ocurrencia suelta y un concepto narrativo con capacidad de sostener una novela.",
+        "Identificar las convenciones, el tono y las promesas principales de los géneros literarios más habituales.",
+        "Redactar una premisa narrativa funcional (personaje, detonante, conflicto y apuesta) y definir el perfil del lector al que se dirige la obra."
+      ],
+      "lessons": [
+        "m1-l1",
+        "m1-l2",
+        "m1-l3"
+      ],
+      "activity": "act-m1",
+      "quiz": "quiz-m1",
+      "references": [
+        "Aristóteles. (Poética, c. 335 a. C.). Unidad de acción y verosimilitud dramática.",
+        "McKee, R. (1997). Story: Substance, Structure, Style, and the Principles of Screenwriting.",
+        "Sanderson, B. Creative Writing Lectures at Brigham Young University (BYU) — Promises, Progress, and Payoffs. https://www.youtube.com/@BrandSanderson",
+        "UNESCO. (2023). Guidance for Generative AI in Education and Research. https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research"
+      ]
+    },
+    {
+      "module_id": "m2",
+      "module_number": 2,
+      "title": "Creación de personajes y mundos",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "02_MODULO_2.md",
+      "objective": "Construir protagonistas, antagonistas y personajes secundarios creíbles a partir de sus motivaciones, conflictos internos y funciones narrativas, situándolos dentro de escenarios y universos narrativos coherentes y verosímiles.",
+      "lesson_ids": [
+        "m2-l1",
+        "m2-l2",
+        "m2-l3"
+      ],
+      "activity_id": "act-m2",
+      "assessment_id": "quiz-m2",
+      "description": "Construir protagonistas, antagonistas y personajes secundarios creíbles a partir de sus motivaciones, conflictos internos y funciones narrativas, situándolos dentro de escenarios y universos narrativos coherentes y verosímiles.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Diseñar un protagonista tridimensional articulando deseo externo, necesidad interna, herida o creencia limitante y arco de transformación.",
+        "Construir un antagonista o fuerza de oposición con lógica comprensible y personajes secundarios con funciones narrativas diferenciadas.",
+        "Definir las reglas, la atmósfera sensorial y los límites de un escenario o universo narrativo para que influya activamente en las decisiones de la trama."
+      ],
+      "lessons": [
+        "m2-l1",
+        "m2-l2",
+        "m2-l3"
+      ],
+      "activity": "act-m2",
+      "quiz": "quiz-m2",
+      "references": [
+        "Aristóteles. (Poética, c. 335 a. C.). Carácter, acción y verosimilitud.",
+        "Forster, E. M. (1927). Aspects of the Novel.",
+        "McKee, R. (1997). Story: Substance, Structure, Style, and the Principles of Screenwriting.",
+        "Sanderson, B. Creative Writing Lectures at Brigham Young University (BYU) — Characters & Worldbuilding. https://www.youtube.com/@BrandSanderson"
+      ]
+    },
+    {
+      "module_id": "m3",
+      "module_number": 3,
+      "title": "Construcción de la novela",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "03_MODULO_3.md",
+      "objective": "Organizar la historia en una estructura narrativa sólida de inicio, desarrollo y desenlace, descomponerla en capítulos y escenas con propósito definido, y administrar el ritmo, la tensión, el punto de vista y la continuidad narrativa.",
+      "lesson_ids": [
+        "m3-l1",
+        "m3-l2",
+        "m3-l3"
+      ],
+      "activity_id": "act-m3",
+      "assessment_id": "quiz-m3",
+      "description": "Organizar la historia en una estructura narrativa sólida de inicio, desarrollo y desenlace, descomponerla en capítulos y escenas con propósito definido, y administrar el ritmo, la tensión, el punto de vista y la continuidad narrativa.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Estructurar la trama completa de una novela aplicando la arquitectura en tres actos y los hitos del arco dramático (detonante, punto medio, clímax y resolución).",
+        "Diseñar una escaleta de capítulos donde cada capítulo y escena provoque un cambio concreto de valor o información.",
+        "Regular el ritmo narrativo, sostener la tensión entre capítulos y preservar la consistencia del punto de vista y la continuidad temporal."
+      ],
+      "lessons": [
+        "m3-l1",
+        "m3-l2",
+        "m3-l3"
+      ],
+      "activity": "act-m3",
+      "quiz": "quiz-m3",
+      "references": [
+        "Aristóteles. (Poética, c. 335 a. C.). Principio, medio y fin; necesidad causal de la trama.",
+        "Freytag, G. (1863). Die Technik des Dramas.",
+        "McKee, R. (1997). Story: Substance, Structure, Style, and the Principles of Screenwriting.",
+        "Sanderson, B. Creative Writing Lectures at Brigham Young University (BYU) — Plot & Outlining. https://www.youtube.com/@BrandSanderson"
+      ]
+    },
+    {
+      "module_id": "m4",
+      "module_number": 4,
+      "title": "Inteligencia artificial como herramienta creativa",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "04_MODULO_4.md",
+      "objective": "Utilizar herramientas de inteligencia artificial generativa estrictamente como apoyo creativo y editorial —mediante instrucciones claras y acotadas— para destrabar escenas, explorar alternativas narrativas y detectar áreas de mejora, preservando siempre la autoría humana, el criterio y una voz literaria propia.",
+      "lesson_ids": [
+        "m4-l1",
+        "m4-l2",
+        "m4-l3"
+      ],
+      "activity_id": "act-m4",
+      "assessment_id": "quiz-m4",
+      "description": "Utilizar herramientas de inteligencia artificial generativa estrictamente como apoyo creativo y editorial —mediante instrucciones claras y acotadas— para destrabar escenas, explorar alternativas narrativas y detectar áreas de mejora, preservando siempre la autoría humana, el criterio y una voz literaria propia.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Formular instrucciones (prompts) narrativas precisas con contexto, objetivo, restricciones y tono para obtener respuestas útiles sin delegar la escritura completa de la obra.",
+        "Emplear asistentes de IA para explorar variantes de escenas, tensiones de diálogo y pruebas de verosimilitud manteniendo el control total sobre las decisiones de trama.",
+        "Identificar patrones genéricos del texto generado por IA y aplicar técnicas de revisión y reescritura humana para conservar una voz literaria auténtica y personal."
+      ],
+      "lessons": [
+        "m4-l1",
+        "m4-l2",
+        "m4-l3"
+      ],
+      "activity": "act-m4",
+      "quiz": "quiz-m4",
+      "references": [
+        "FundéuRAE (Fundación del Español Urgente). Recomendaciones sobre estilo, puntuación y uso de la raya de diálogo. https://www.fundeu.es/",
+        "Real Academia Española (RAE). Diccionario de la lengua española y Diccionario panhispánico de dudas (DPD). https://www.rae.es/",
+        "UNESCO. (2023). Guidance for Generative AI in Education and Research. https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research"
+      ]
+    },
+    {
+      "module_id": "m5",
+      "module_number": 5,
+      "title": "Edición y proyecto final",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "05_MODULO_5.md",
+      "objective": "Revisar de manera ordenada un manuscrito completo para garantizar coherencia estructural entre capítulos, pulir su estilo, redactar una sinopsis y descripción editorial eficaces, y preparar el documento final del proyecto integrador con criterios profesionales y ética autoral.",
+      "lesson_ids": [
+        "m5-l1",
+        "m5-l2",
+        "m5-l3"
+      ],
+      "activity_id": "act-m5",
+      "assessment_id": "quiz-m5",
+      "description": "Revisar de manera ordenada un manuscrito completo para garantizar coherencia estructural entre capítulos, pulir su estilo, redactar una sinopsis y descripción editorial eficaces, y preparar el documento final del proyecto integrador con criterios profesionales y ética autoral.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Aplicar un método de revisión por capas (estructural, continuidad entre capítulos y estilo) para mejorar un primer borrador sin abrumarse.",
+        "Redactar correctamente una sinopsis editorial (con el arco completo) y una contraportada o descripción comercial (con gancho y sin revelar el final).",
+        "Dar formato limpio y profesional a un primer manuscrito organizado en capítulos e integrar una declaración transparente de autoría y uso de herramientas de apoyo."
+      ],
+      "lessons": [
+        "m5-l1",
+        "m5-l2",
+        "m5-l3"
+      ],
+      "activity": "act-m5",
+      "quiz": "quiz-m5",
+      "references": [
+        "FundéuRAE (Fundación del Español Urgente). Raya de diálogo, puntuación y estilo en español. https://www.fundeu.es/",
+        "King, S. (2000). On Writing: A Memoir of the Craft.",
+        "Real Academia Española (RAE) y ASALE. Diccionario panhispánico de dudas (DPD) y Ortografía de la lengua española. https://www.rae.es/",
+        "Sanderson, B. Creative Writing Lectures at Brigham Young University (BYU) — Revision & Publishing Basics. https://www.youtube.com/@BrandSanderson",
+        "UNESCO. (2023). Guidance for Generative AI in Education and Research. https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "m1-l1",
+      "module_id": "m1",
+      "order": 1,
+      "title": "Ideas, semillas narrativas y conceptos que sostienen una novela",
+      "duration_minutes": 30,
+      "objective": "Diferenciar entre un tema abstracto, una escena aislada y un concepto narrativo con conflicto suficiente para desarrollarse en varios capítulos.",
+      "file": "01_MODULO_1.md",
+      "content": "Un tema o un escenario no bastan para sostener una novela: se requiere un concepto narrativo con protagonista, detonante, resistencia y consecuencias. La pregunta '¿Y si...?' transforma observaciones cotidianas en semillas dramáticas. Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "(Ejemplo didáctico) 'El relojero de Guanajuato': Mateo descubre en un reloj de 1912 una carta que implica a su familia en un fraude antiguo.",
+        "(Ejemplo didáctico) 'Ceniza sobre el Pacífico': Valeria detecta en 2048 una anomalía marina que la corporación portuaria intenta silenciar."
+      ],
+      "key_concepts": [
+        "Tema abstracto vs. concepto narrativo con conflicto.",
+        "La pregunta '¿Y si...?' para conectar ideas.",
+        "Prueba de resistencia para evaluar si una idea sostiene varios capítulos."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "Aristóteles. (Poética, c. 335 a. C.).",
+        "McKee, R. (1997). Story."
+      ]
+    },
+    {
+      "lesson_id": "m1-l2",
+      "module_id": "m1",
+      "order": 2,
+      "title": "Géneros literarios, tono y promesas al lector",
+      "duration_minutes": 30,
+      "objective": "Comprender cómo funcionan los géneros literarios como acuerdos de expectativas con el lector y cómo elegir un tono coherente desde las primeras páginas.",
+      "file": "01_MODULO_1.md",
+      "content": "El género literario funciona como un pacto implícito de expectativas emocionales y promesas narrativas con el lector, acompañado de un tono coherente que define la mirada de la obra. Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "(Ejemplo didáctico) Contraste entre tono de misterio sobrio y tono de comedia costumbrista aplicados a la misma escena del taller de relojería."
+      ],
+      "key_concepts": [
+        "Género literario como pacto con el lector.",
+        "Promesas narrativas y recompensas.",
+        "Coherencia de tono y elección de un género principal claro."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "Sanderson, B. Creative Writing Lectures (BYU) — Promises, Progress, and Payoffs."
+      ]
+    },
+    {
+      "lesson_id": "m1-l3",
+      "module_id": "m1",
+      "order": 3,
+      "title": "Cómo formular una premisa sólida y definir al lector objetivo",
+      "duration_minutes": 25,
+      "objective": "Redactar una premisa narrativa en una a tres oraciones con sus cuatro componentes esenciales y perfilar al lector objetivo para orientar las decisiones de estilo y extensión.",
+      "file": "01_MODULO_1.md",
+      "content": "Una premisa funcional sintetiza en menos de 60 palabras quién protagoniza, qué detona la historia, qué conflicto u oposición enfrenta y qué está en juego, alineada a un lector objetivo definido. Desarrollo completo en 01_MODULO_1.md.",
+      "examples": [
+        "(Ejemplo didáctico) Premisa completa y perfil de lector objetivo de 'El relojero de Guanajuato' y 'Las cartas del Café Mirador'."
+      ],
+      "key_concepts": [
+        "Los 4 ingredientes de la premisa (protagonista, detonante, conflicto y apuesta).",
+        "Perfil práctico del lector objetivo.",
+        "Brújula narrativa para evaluar escenas futuras."
+      ],
+      "activity": "act-m1",
+      "references": [
+        "McKee, R. (1997). Story.",
+        "UNESCO. (2023). Guidance for Generative AI in Education and Research."
+      ]
+    },
+    {
+      "lesson_id": "m2-l1",
+      "module_id": "m2",
+      "order": 4,
+      "title": "Protagonistas memorables: deseo, necesidad, herida y arco de transformación",
+      "duration_minutes": 30,
+      "objective": "Construir un protagonista activo y creíble diferenciando entre su deseo consciente, su necesidad emocional profunda, su conflicto interno y su arco de cambio.",
+      "file": "02_MODULO_2.md",
+      "content": "El verdadero carácter se revela en las decisiones bajo presión. Articular deseo externo, necesidad interna, creencia limitante y contradicciones humanas genera protagonistas activos y memorables. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "(Ejemplo didáctico) Ficha psicológica y diálogo revelador de Mateo y su tío Raúl en 'El relojero de Guanajuato'."
+      ],
+      "key_concepts": [
+        "Deseo externo vs. necesidad interna.",
+        "Herida o creencia limitante y arco de transformación.",
+        "Mostrar carácter mediante acciones y diálogos bajo presión."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "McKee, R. (1997). Story.",
+        "Forster, E. M. (1927). Aspects of the Novel."
+      ]
+    },
+    {
+      "lesson_id": "m2-l2",
+      "module_id": "m2",
+      "order": 5,
+      "title": "Antagonistas, fuerzas de oposición y personajes secundarios con función narrativa",
+      "duration_minutes": 30,
+      "objective": "Diseñar fuerzas antagónicas verosímiles y un elenco secundario equilibrado donde cada personaje cumpla un propósito claro en la trama o en el arco del protagonista.",
+      "file": "02_MODULO_2.md",
+      "content": "Un antagonista sólido tiene razones comprensibles desde su propia perspectiva y recursos que representan una oposición real. Los personajes secundarios deben ser compactos, funcionales y aportar fricción constructiva. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "(Ejemplo didáctico) Antagonismo humano de Ramiro Ibáñez y fricción de Tomás en 'Ceniza sobre el Pacífico'; Elena y Salgado en 'El relojero de Guanajuato'."
+      ],
+      "key_concepts": [
+        "Antagonista con lógica propia (persona, sistema, entorno o conflicto interno).",
+        "Funciones narrativas de personajes secundarios (aliado, mentor imperfecto, contraste, catalizador).",
+        "Economía de elenco para primeras novelas."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "McKee, R. (1997). Story.",
+        "Sanderson, B. Creative Writing Lectures (BYU) — Characters."
+      ]
+    },
+    {
+      "lesson_id": "m2-l3",
+      "module_id": "m2",
+      "order": 6,
+      "title": "Escenarios y universos narrativos: reglas, atmósfera y verosimilitud",
+      "duration_minutes": 25,
+      "objective": "Construir escenarios y mundos narrativos coherentes mediante reglas claras, detalles sensoriales específicos y verosimilitud interna, evitando bloques pesados de exposición.",
+      "file": "02_MODULO_2.md",
+      "content": "Toda novela construye un universo con reglas coherentes (verosimilitud interna). Aplicando el principio del iceberg y detalles de los cinco sentidos, el entorno participa en el conflicto sin caer en el infodump. Desarrollo completo en 02_MODULO_2.md.",
+      "examples": [
+        "(Ejemplo didáctico) Contraste entre volcado expositivo y escena sensorial con salitre y etiquetas en 'Ceniza sobre el Pacífico'."
+      ],
+      "key_concepts": [
+        "Verosimilitud interna y reglas consistentes.",
+        "Principio del iceberg y biblia breve del mundo.",
+        "Atmósfera sensorial frente al infodump."
+      ],
+      "activity": "act-m2",
+      "references": [
+        "Aristóteles. (Poética, c. 335 a. C.).",
+        "Sanderson, B. Creative Writing Lectures (BYU) — Worldbuilding."
+      ]
+    },
+    {
+      "lesson_id": "m3-l1",
+      "module_id": "m3",
+      "order": 7,
+      "title": "Estructuras narrativas: inicio, desarrollo y desenlace",
+      "duration_minutes": 30,
+      "objective": "Comprender la estructura en tres actos y la progresión dramática clásica para organizar los giros principales de una novela desde la presentación hasta el clímax y la resolución.",
+      "file": "03_MODULO_3.md",
+      "content": "La estructura en tres actos articula planteamiento, confrontación y resolución mediante relaciones de causa y efecto ('por lo tanto' y 'pero'), con hitos claros como detonante, punto medio, crisis y clímax. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "(Ejemplo didáctico) Mapa completo en tres actos de 'El relojero de Guanajuato'."
+      ],
+      "key_concepts": [
+        "Estructura en tres actos y arco dramático (Aristóteles; Freytag).",
+        "Causalidad ('por lo tanto' / 'pero') frente a episodios desconectados.",
+        "Punto medio y prevención del deus ex machina."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "Aristóteles. (Poética, c. 335 a. C.).",
+        "Freytag, G. (1863). Die Technik des Dramas."
+      ]
+    },
+    {
+      "lesson_id": "m3-l2",
+      "module_id": "m3",
+      "order": 8,
+      "title": "Organización de capítulos y diseño de escaleta",
+      "duration_minutes": 30,
+      "objective": "Traducir el arco general de la novela en una escaleta práctica de capítulos y escenas donde cada unidad tenga un objetivo narrativo claro y un cambio visible.",
+      "file": "03_MODULO_3.md",
+      "content": "La escaleta organiza cada capítulo mediante objetivo, obstáculo y cambio de estado ('sí, pero...' / 'no, y además...'), aplicando el principio de entrar tarde y salir temprano para mantener la historia viva. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "(Ejemplo didáctico) Mini-escaleta de los 3 primeros capítulos de 'Ceniza sobre el Pacífico'."
+      ],
+      "key_concepts": [
+        "Diseño de escaleta flexible por capítulos.",
+        "Anatomía de escena: objetivo, obstáculo y resultado con cambio.",
+        "Entrar tarde, salir temprano y ganchos de cierre."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "McKee, R. (1997). Story.",
+        "Sanderson, B. Creative Writing Lectures (BYU) — Plot & Outlining."
+      ]
+    },
+    {
+      "lesson_id": "m3-l3",
+      "module_id": "m3",
+      "order": 9,
+      "title": "Ritmo, tensión narrativa, punto de vista y continuidad",
+      "duration_minutes": 25,
+      "objective": "Controlar la velocidad de lectura, sostener la tensión emocional, elegir un punto de vista coherente y aplicar técnicas simples para preservar la continuidad entre capítulos.",
+      "file": "03_MODULO_3.md",
+      "content": "El ritmo equilibra escenas ágiles de urgencia con breves secuelas reflexivas; la tensión se apoya en preguntas abiertas, reloj en marcha y subtexto; y el punto de vista consistente junto a una hoja de continuidad evitan confusiones. Desarrollo completo en 03_MODULO_3.md.",
+      "examples": [
+        "(Ejemplo didáctico) Contraste de ritmo pausado vs. acelerado en 'Ceniza sobre el Pacífico' y corrección de salto de cabeza en 'El relojero de Guanajuato'."
+      ],
+      "key_concepts": [
+        "Regulación del ritmo y alternancia escena/secuela.",
+        "Tensión mediante subtexto y plazos.",
+        "Consistencia del punto de vista (evitar head-hopping) y hoja de continuidad."
+      ],
+      "activity": "act-m3",
+      "references": [
+        "McKee, R. (1997). Story.",
+        "Sanderson, B. Creative Writing Lectures (BYU)."
+      ]
+    },
+    {
+      "lesson_id": "m4-l1",
+      "module_id": "m4",
+      "order": 10,
+      "title": "Criterio autoral y cómo formular instrucciones útiles (prompts narrativos)",
+      "duration_minutes": 30,
+      "objective": "Comprender cómo funcionan los asistentes de IA conversacional desde la perspectiva del escritor y aprender una estructura clara para redactar instrucciones precisas y éticas que apoyen tu proceso creativo.",
+      "file": "04_MODULO_4.md",
+      "content": "La IA generativa funciona como interlocutor de taller y nunca como sustituto del autor. El marco C-O-R-E (Contexto, Objetivo acotado, Restricciones y Entrega) permite solicitar lluvia de ideas y diagnósticos manteniendo el 100 % del control creativo. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "(Ejemplo didáctico) Comparativa entre prompt delegativo y prompt C-O-R-E para 'El relojero de Guanajuato' y diagnóstico de escaleta para 'Ceniza sobre el Pacífico'."
+      ],
+      "key_concepts": [
+        "Naturaleza estadística de los modelos de lenguaje y supervisión humana.",
+        "Marco C-O-R-E para prompts narrativos acotados.",
+        "Verificación factual y criterio autoral."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "UNESCO. (2023). Guidance for Generative AI in Education and Research."
+      ]
+    },
+    {
+      "lesson_id": "m4-l2",
+      "module_id": "m4",
+      "order": 11,
+      "title": "Desarrollo de escenas y búsqueda de alternativas narrativas sin ceder el control",
+      "duration_minutes": 30,
+      "objective": "Aplicar técnicas concretas para usar la IA en el destrabe de escenas, la exploración de alternativas de trama y el contraste de diálogos, garantizando que la redacción definitiva salga de la mano del autor.",
+      "file": "04_MODULO_4.md",
+      "content": "Mediante el ciclo Humano → IA → Humano y la regla de las tres puertas, el escritor explora opciones de obstáculos, prueba subtexto de diálogos y reescribe personalmente cada escena con su propia sensibilidad. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "(Ejemplo didáctico) Destrabe de la escena de Clara y don Héctor en 'Las cartas del Café Mirador' con redacción final 100 % humana."
+      ],
+      "key_concepts": [
+        "Ciclo de trabajo Humano → IA → Humano.",
+        "Regla de las tres puertas para explorar alternativas narrativas.",
+        "Diagnóstico de diálogos y verificación de detalles de oficio."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "UNESCO. (2023). Guidance for Generative AI in Education and Research."
+      ]
+    },
+    {
+      "lesson_id": "m4-l3",
+      "module_id": "m4",
+      "order": 12,
+      "title": "Corrección, revisión asistida y cómo conservar una voz literaria propia",
+      "duration_minutes": 25,
+      "objective": "Emplear la IA como primer filtro de revisión lingüística y estructural sin aplanar tu estilo, aprendiendo a reconocer tics típicos del texto artificial y a proteger tu voz literaria personal.",
+      "file": "04_MODULO_4.md",
+      "content": "En revisión asistida se piden diagnósticos y listas de hallazgos, nunca reescrituras masivas que aplanen el estilo. Reconocer tics genéricos de IA y leer en voz alta protege la autenticidad de la voz literaria. Desarrollo completo en 04_MODULO_4.md.",
+      "examples": [
+        "(Ejemplo didáctico) Comparación directa entre un párrafo aplanado con clichés de IA y la versión concreta con voz humana en 'El relojero de Guanajuato'."
+      ],
+      "key_concepts": [
+        "Voz literaria como huella personal del autor.",
+        "Cinco tics típicos del texto generado por IA a depurar.",
+        "Revisión por diagnóstico sin reescritura automática."
+      ],
+      "activity": "act-m4",
+      "references": [
+        "FundéuRAE. Recomendaciones de estilo.",
+        "RAE. Diccionario panhispánico de dudas.",
+        "UNESCO. (2023). Guidance for Generative AI in Education and Research."
+      ]
+    },
+    {
+      "lesson_id": "m5-l1",
+      "module_id": "m5",
+      "order": 13,
+      "title": "Revisión integral del manuscrito y coherencia entre capítulos",
+      "duration_minutes": 30,
+      "objective": "Aplicar una revisión en capas de lo macro a lo micro para detectar fallos de estructura, ritmo, arcos de personaje y continuidad entre capítulos antes de corregir detalles de estilo.",
+      "file": "05_MODULO_5.md",
+      "content": "Editar eficazmente exige dejar reposar el borrador y revisarlo por capas: primero estructura y arco general, luego coherencia y continuidad entre capítulos mediante escaleta inversa, y por último el estilo. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "(Ejemplo didáctico) Corrección de inconsistencia temporal en 'El relojero de Guanajuato' y recorte de escena repetitiva en 'Las cartas del Café Mirador'."
+      ],
+      "key_concepts": [
+        "Reposo del primer borrador y revisión de lo macro a lo micro.",
+        "Escaleta inversa y auditoría de continuidad entre capítulos.",
+        "Valor de los lectores beta humanos."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "King, S. (2000). On Writing.",
+        "Sanderson, B. Creative Writing Lectures (BYU) — Revision."
+      ]
+    },
+    {
+      "lesson_id": "m5-l2",
+      "module_id": "m5",
+      "order": 14,
+      "title": "Corrección de estilo, sinopsis y descripción editorial de la obra",
+      "duration_minutes": 30,
+      "objective": "Pulir la claridad y musicalidad de la prosa en español mediante reglas editoriales básicas, y aprender a redactar tanto una sinopsis completa como una descripción comercial (contraportada) sin confundir ambos formatos.",
+      "file": "05_MODULO_5.md",
+      "content": "La lectura en voz alta, la normativa de la raya de diálogo (—) y la consulta a RAE/FundéuRAE pulen el manuscrito, mientras que distinguir entre sinopsis editorial (con final) y contraportada (sin final) prepara su presentación. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "(Ejemplo didáctico) Contraportada sin spoiler y extracto de sinopsis editorial completa de 'El relojero de Guanajuato'."
+      ],
+      "key_concepts": [
+        "Lectura en voz alta y depuración de muletillas.",
+        "Uso normativo de la raya de diálogo (—) en español.",
+        "Diferencia entre sinopsis editorial y contraportada (blurb)."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "FundéuRAE. Raya de diálogo y estilo.",
+        "RAE y ASALE. Ortografía de la lengua española y DPD."
+      ]
+    },
+    {
+      "lesson_id": "m5-l3",
+      "module_id": "m5",
+      "order": 15,
+      "title": "Preparación del documento final, ética de autoría y ruta del proyecto integrador",
+      "duration_minutes": 25,
+      "objective": "Maquetar un primer manuscrito limpio, ordenado y legible en herramientas gratuitas, incorporar una declaración ética de autoría y uso responsable de IA, y preparar la entrega del Proyecto Integrador.",
+      "file": "05_MODULO_5.md",
+      "content": "Un formato editorial sobrio en Google Docs o LibreOffice Writer (fuente legible, interlineado 1.5, saltos de página por capítulo, numeración y PDF) junto con una declaración honesta de autoría completan la preparación del proyecto final. Desarrollo completo en 05_MODULO_5.md.",
+      "examples": [
+        "(Ejemplo didáctico) Lista de comprobación visual previa a exportar PDF y modelo de declaración ética de autoría."
+      ],
+      "key_concepts": [
+        "Estándares limpios de maquetación en herramientas gratuitas.",
+        "Saltos de página formales, respaldos por versión y exportación a PDF.",
+        "Declaración transparente de autoría y uso acotado de herramientas de apoyo."
+      ],
+      "activity": "act-m5",
+      "references": [
+        "UNESCO. (2023). Guidance for Generative AI in Education and Research.",
+        "Sanderson, B. Creative Writing Lectures (BYU) — Publishing Basics."
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "activity_id": "act-m1",
+      "module_id": "m1",
+      "title": "Semilla, Premisa y Brújula del Lector (Tu Ficha Fundacional de Novela)",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "01_MODULO_1.md"
+    },
+    {
+      "activity_id": "act-m2",
+      "module_id": "m2",
+      "title": "Dossier de Personajes y Biblia Breve del Mundo",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "02_MODULO_2.md"
+    },
+    {
+      "activity_id": "act-m3",
+      "module_id": "m3",
+      "title": "Mapa de Tres Actos y Escaleta de 5 Capítulos",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "03_MODULO_3.md"
+    },
+    {
+      "activity_id": "act-m4",
+      "module_id": "m4",
+      "title": "Taller Controlado de Apoyo Creativo (Ciclo Humano → IA → Humano)",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "04_MODULO_4.md"
+    },
+    {
+      "activity_id": "act-m5",
+      "module_id": "m5",
+      "title": "Auditoría de Continuidad, Sinopsis Editorial y Formato Listo para Entrega",
+      "duration_minutes": 20,
+      "weight_points": 6,
+      "paid_tools_required": false,
+      "file": "05_MODULO_5.md"
+    }
+  ],
+  "assessments": [
+    {
+      "assessment_id": "diag-01",
+      "type": "diagnostic",
+      "title": "Examen Diagnóstico Inicial",
+      "question_count": 10,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 0,
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    },
+    {
+      "assessment_id": "quiz-m1",
+      "type": "module_quiz",
+      "module_id": "m1",
+      "title": "Evaluación del Módulo 1",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "01_MODULO_1.md"
+    },
+    {
+      "assessment_id": "quiz-m2",
+      "type": "module_quiz",
+      "module_id": "m2",
+      "title": "Evaluación del Módulo 2",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "02_MODULO_2.md"
+    },
+    {
+      "assessment_id": "quiz-m3",
+      "type": "module_quiz",
+      "module_id": "m3",
+      "title": "Evaluación del Módulo 3",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "03_MODULO_3.md"
+    },
+    {
+      "assessment_id": "quiz-m4",
+      "type": "module_quiz",
+      "module_id": "m4",
+      "title": "Evaluación del Módulo 4",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "04_MODULO_4.md"
+    },
+    {
+      "assessment_id": "quiz-m5",
+      "type": "module_quiz",
+      "module_id": "m5",
+      "title": "Evaluación del Módulo 5",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "05_MODULO_5.md"
+    },
+    {
+      "assessment_id": "final-exam",
+      "type": "final_exam",
+      "title": "Examen Final Integrador",
+      "question_count": 20,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 15,
+      "module_distribution": {
+        "m1": 4,
+        "m2": 4,
+        "m3": 4,
+        "m4": 4,
+        "m5": 4
+      },
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    }
+  ],
+  "final_project": {
+    "project_id": "proj-nx-wr-101",
+    "title": "Novela Corta o Primer Manuscrito Organizado en Capítulos",
+    "weight_percent": 40,
+    "max_score": 100,
+    "paid_tools_required": false,
+    "file": "07_EVALUACIONES_Y_PROYECTO.md",
+    "required_sections": [
+      "1. Portada sobria del manuscrito",
+      "2. Ficha fundacional (premisa, género, tono y lector objetivo)",
+      "3. Dossier de personajes y biblia breve del mundo",
+      "4. Escaleta completa de capítulos y elección de punto de vista",
+      "5. Descripción de contraportada (sin final) y sinopsis editorial (con final)",
+      "6. Bitácora de revisión y declaración ética de autoría y uso acotado de IA",
+      "7. Manuscrito organizado en capítulos (3,000 a 6,000 palabras en 3 a 5 capítulos con formato limpio en PDF)"
+    ]
+  },
+  "rubric": {
+    "total_points": 100,
+    "performance_levels": [
+      {
+        "level": "Excelente",
+        "percentage": 100
+      },
+      {
+        "level": "Competente",
+        "percentage": 80
+      },
+      {
+        "level": "En desarrollo",
+        "percentage": 55
+      },
+      {
+        "level": "Inicial",
+        "percentage": 25
+      }
+    ],
+    "criteria": [
+      {
+        "criterion_id": "rub-1",
+        "name": "Premisa, género, tono y lector objetivo",
+        "max_points": 15
+      },
+      {
+        "criterion_id": "rub-2",
+        "name": "Personajes y universo narrativo",
+        "max_points": 20
+      },
+      {
+        "criterion_id": "rub-3",
+        "name": "Estructura, escaleta, ritmo y continuidad",
+        "max_points": 20
+      },
+      {
+        "criterion_id": "rub-4",
+        "name": "Voz literaria propia y uso ético de IA",
+        "max_points": 20
+      },
+      {
+        "criterion_id": "rub-5",
+        "name": "Edición, sinopsis, contraportada y formato final",
+        "max_points": 25
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Antagonista",
+      "definition": "Personaje, institución, entorno o fuerza de oposición cuyos intereses o efectos chocan directamente con el objetivo del protagonista."
+    },
+    {
+      "term": "Aplanamiento de estilo",
+      "definition": "Pérdida de personalidad y concreción en la prosa causada por delegar reescrituras masivas a un modelo de IA."
+    },
+    {
+      "term": "Arco de transformación (arco de personaje)",
+      "definition": "Evolución interna que experimenta un personaje a lo largo de la novela a raíz de las decisiones que toma frente al conflicto."
+    },
+    {
+      "term": "Atmósfera sensorial",
+      "definition": "Sensación viva de presencia en un escenario lograda al integrar estímulos concretos de los cinco sentidos."
+    },
+    {
+      "term": "Biblia del mundo",
+      "definition": "Documento breve de consulta interna donde el autor registra reglas, escenarios, costumbres y límites del universo narrativo."
+    },
+    {
+      "term": "Clímax",
+      "definition": "Momento de máxima tensión dramática en el Acto III donde el conflicto principal alcanza su resolución decisiva."
+    },
+    {
+      "term": "Continuidad narrativa",
+      "definition": "Coherencia sostenida entre capítulos en tiempos, espacios, detalles físicos y conocimientos de los personajes."
+    },
+    {
+      "term": "Contraportada (blurb)",
+      "definition": "Texto breve dirigido al lector potencial (100–180 palabras) que presenta el conflicto y el tono sin revelar el desenlace."
+    },
+    {
+      "term": "Creencia limitante (o herida)",
+      "definition": "Convicción defensiva o herida emocional previa que condiciona al protagonista y es puesta a prueba por la trama."
+    },
+    {
+      "term": "Deus ex machina",
+      "definition": "Recurso defectuoso que resuelve un conflicto mediante una coincidencia o salvador inesperado sin preparación previa."
+    },
+    {
+      "term": "Escaleta",
+      "definition": "Esquema de trabajo que organiza capítulo a capítulo objetivos, obstáculos y cambios de estado de la novela."
+    },
+    {
+      "term": "Escaleta inversa",
+      "definition": "Resumen breve de lo que realmente quedó escrito en cada capítulo del primer borrador para auditar estructura y continuidad."
+    },
+    {
+      "term": "Estructura en tres actos",
+      "definition": "Organización clásica del relato en Inicio (Acto I), Desarrollo (Acto II) y Desenlace (Acto III) unidos por causa y efecto."
+    },
+    {
+      "term": "Incidente incitador (detonante)",
+      "definition": "Acontecimiento del Acto I que rompe la normalidad del protagonista y dispara el conflicto central."
+    },
+    {
+      "term": "Infodump (volcado de datos)",
+      "definition": "Bloque pesado de exposición que detiene la acción para explicar de golpe antecedentes del mundo o de los personajes."
+    },
+    {
+      "term": "Lector beta",
+      "definition": "Lector humano que revisa un borrador antes de su versión definitiva para ofrecer retroalimentación sobre claridad, ritmo y emoción."
+    },
+    {
+      "term": "Marco C-O-R-E",
+      "definition": "Esquema práctico para formular instrucciones útiles a asistentes de IA con Contexto, Objetivo acotado, Restricciones y Entrega esperada."
+    },
+    {
+      "term": "Premisa narrativa (logline)",
+      "definition": "Síntesis breve de 1 a 3 oraciones que reúne protagonista, detonante, objetivo/conflicto y qué está en juego."
+    },
+    {
+      "term": "Principio del iceberg",
+      "definition": "Estrategia por la cual el autor domina las reglas del mundo tras bambalinas y muestra en el texto solo lo necesario en cada escena."
+    },
+    {
+      "term": "Punto de vista (POV)",
+      "definition": "Perspectiva narrativa (primera persona, tercera limitada u omnisciente) desde la cual el lector experimenta cada escena."
+    },
+    {
+      "term": "Punto medio (midpoint)",
+      "definition": "Revelación o giro hacia la mitad del Acto II que transforma la comprensión del problema y eleva la apuesta."
+    },
+    {
+      "term": "Raya de diálogo (—)",
+      "definition": "Signo ortotipográfico reglamentario en español utilizado para introducir intervenciones de personajes y enmarcar incisos del narrador."
+    },
+    {
+      "term": "Salto de cabeza (head-hopping)",
+      "definition": "Error técnico de punto de vista que consiste en saltar desordenadamente entre pensamientos internos de distintos personajes en una misma escena."
+    },
+    {
+      "term": "Sinopsis editorial",
+      "definition": "Resumen profesional (250–450 palabras) en tercera persona y presente dirigido a editores o evaluadores que sí incluye el clímax y el desenlace."
+    },
+    {
+      "term": "Voz literaria",
+      "definition": "Huella estilística única del autor humano —vocabulario, ritmo, tono y sensibilidad— que distingue su obra de cualquier texto genérico."
+    }
+  ],
+  "references": [
+    {
+      "source": "Aristóteles",
+      "title": "Poética (c. 335 a. C.)",
+      "url": "",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified_classic"
+    },
+    {
+      "source": "Freytag, Gustav",
+      "title": "Die Technik des Dramas (1863)",
+      "url": "",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified_classic"
+    },
+    {
+      "source": "Forster, E. M.",
+      "title": "Aspects of the Novel (1927)",
+      "url": "",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified_classic"
+    },
+    {
+      "source": "McKee, Robert",
+      "title": "Story: Substance, Structure, Style, and the Principles of Screenwriting (1997)",
+      "url": "",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified_reference"
+    },
+    {
+      "source": "King, Stephen",
+      "title": "On Writing: A Memoir of the Craft (2000)",
+      "url": "",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified_reference"
+    },
+    {
+      "source": "Sanderson, Brandon (Brigham Young University)",
+      "title": "Creative Writing Lectures at BYU",
+      "url": "https://www.youtube.com/@BrandSanderson",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "Real Academia Española (RAE) y ASALE",
+      "title": "Diccionario de la lengua española (DLE), Diccionario panhispánico de dudas (DPD) y Ortografía de la lengua española",
+      "url": "https://www.rae.es/",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "FundéuRAE (Fundación del Español Urgente)",
+      "title": "Recomendaciones sobre raya de diálogo, puntuación y estilo en español",
+      "url": "https://www.fundeu.es/",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    },
+    {
+      "source": "UNESCO",
+      "title": "Guidance for Generative AI in Education and Research (2023)",
+      "url": "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research",
+      "consultation_date": "2026-12-27",
+      "verification_status": "verified"
+    }
+  ],
+  "completion_requirements": {
+    "grading_weights": {
+      "activities_percent": 30,
+      "assessments_percent": 30,
+      "final_project_percent": 40
+    },
+    "minimum_passing_score": 70,
+    "scale_max": 100,
+    "mandatory_deliverables": [
+      "Completar las 5 actividades prácticas (1 por módulo).",
+      "Completar las 5 evaluaciones de módulo y el examen final integrador de 20 reactivos.",
+      "Entregar el Proyecto Integrador original (Novela Corta o Primer Manuscrito Organizado en Capítulos) con declaración transparente de autoría."
+    ],
+    "institutional_notice": "Propuesta académica interna de educación continua de NEXUS ACADEMY en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+  }
+}
