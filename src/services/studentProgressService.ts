@@ -81,7 +81,7 @@ export interface ServerQuizSubmissionResponse {
   scorePercent: number;
   passingScore: number;
   passed: boolean;
-  attemptNumber: number;
+  attemptNumber: number | null;
   gradedAt: string;
   persistedToFirestore: boolean;
   storageNotice: string | null;
