@@ -47,8 +47,8 @@ export interface StudentCourseProgressRecord {
 
 /**
  * Self-study fields that a student may update directly.
- * NOTE: quizScores is intentionally NOT accepted from arbitrary client input;
- * formative quiz scores are evaluated strictly on the backend via POST /api/collection/:code/submit-quiz.
+ * quizScores are personal practice/self-assessment results. They are owner-scoped but editable by the student,
+ * so they must never be used as official grades, certification evidence, or instructor assessment records.
  */
 export interface SaveStudyProgressInput {
   completedUnits: string[];
@@ -198,7 +198,7 @@ function normalizeRecord(
         .filter((m): m is string => typeof m === 'string' && VALID_MODULE_KEYS.has(m))
         .slice(0, 6)
     : [];
-  const quizScores = raw.serverScoreVersion === 1 ? sanitizeQuizScoresMap(raw.quizScores) : {};
+  const quizScores = sanitizeQuizScoresMap(raw.quizScores);
 
   const projectNotes =
     typeof raw.projectNotes === 'string' ? raw.projectNotes.slice(0, 4000) : '';
@@ -297,14 +297,14 @@ export async function listAllStudentCourseProgress(
 }
 
 /**
- * Persists strictly validated self-study progress fields (completedUnits, completedModules,
- * lastArea, projectNotes, projectSubmissionUrl) while preserving server-graded quizScores.
+ * Persists owner-scoped self-study data and student-editable practice quiz scores.
+ * Practice scores are not authoritative and must never affect official grades/certificates.
  */
 export async function saveStudentCourseProgress(
   user: User,
   courseCode: CollectionCourseCode,
   input: SaveStudyProgressInput,
-  currentServerQuizScores: Record<string, number> = {}
+  currentPracticeQuizScores: Record<string, number> = {}
 ): Promise<SaveProgressResult> {
   if (!user?.uid || !isValidCollectionCourseCode(courseCode)) {
     throw new Error('Identificador de usuario o curso no válido.');
@@ -320,7 +320,7 @@ export async function saveStudentCourseProgress(
     .filter((m) => VALID_MODULE_KEYS.has(m))
     .slice(0, 6);
 
-  const preservedQuizScores = sanitizeQuizScoresMap(currentServerQuizScores);
+  const preservedQuizScores = sanitizeQuizScoresMap(currentPracticeQuizScores);
   const projectNotes = input.projectNotes.trim().slice(0, 4000);
   const projectSubmissionUrl = input.projectSubmissionUrl.trim().slice(0, 500);
 
@@ -365,17 +365,14 @@ export async function saveStudentCourseProgress(
     const existing = await getDoc(ref);
 
     if (!existing.exists()) {
-      // The client creates only self-study data. Quiz scores and aggregate progress are server-owned.
-      localRecord.quizScores = {};
-      localRecord.progressPercent = calculateStudentProgressPercent(
-        completedModules, {}, projectNotes, projectSubmissionUrl
-      );
+      // Practice scores are stored as student-owned, editable self-assessment data.
       await setDoc(ref, {
         userId: user.uid,
         courseCode,
         catalogCourseId,
         completedUnits,
         completedModules,
+        quizScores: preservedQuizScores,
         lastArea,
         lastSubtopicIndex,
         projectNotes,
@@ -384,11 +381,8 @@ export async function saveStudentCourseProgress(
         updatedAt: serverTimestamp(),
       });
     } else {
-      // Preserve only scores marked as server-verified.
-      const existingData = existing.data() as Record<string, unknown>;
-      const storedScores = existingData.serverScoreVersion === 1
-        ? sanitizeQuizScoresMap(existingData.quizScores)
-        : {};
+      // These are explicitly self-reported practice scores, never official grades.
+      const storedScores = preservedQuizScores;
       const safeProgressPercent = calculateStudentProgressPercent(
         completedModules,
         storedScores,
@@ -398,6 +392,7 @@ export async function saveStudentCourseProgress(
       await updateDoc(ref, {
         completedUnits,
         completedModules,
+        quizScores: storedScores,
         lastArea,
         lastSubtopicIndex,
         projectNotes,
