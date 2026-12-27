@@ -238,6 +238,43 @@ async function startServer() {
     res.json({ ok: true });
   });
 
+  // SEO: robots.txt & sitemap.xml for Google Search Console indexing
+  const publicBaseUrl = (
+    process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL'
+      ? process.env.APP_URL
+      : 'https://nexus-academy-ceik.onrender.com'
+  ).replace(/\/+$/, '');
+
+  app.get('/robots.txt', (_req, res) => {
+    res.type('text/plain; charset=utf-8').send(
+      [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /api/',
+        `Sitemap: ${publicBaseUrl}/sitemap.xml`,
+        '',
+      ].join('\n')
+    );
+  });
+
+  app.get('/sitemap.xml', (_req, res) => {
+    const today = '2026-12-26';
+    res.type('application/xml; charset=utf-8').send(
+      [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '  <url>',
+        `    <loc>${publicBaseUrl}/</loc>`,
+        `    <lastmod>${today}</lastmod>`,
+        '    <changefreq>weekly</changefreq>',
+        '    <priority>1.0</priority>',
+        '  </url>',
+        '</urlset>',
+        '',
+      ].join('\n')
+    );
+  });
+
   // 1. Authoritative RBAC Session Verification
   app.get('/api/rbac/session', requireAuth, async (req: AuthenticatedRequest, res) => {
     const rbac = req.rbac!;
