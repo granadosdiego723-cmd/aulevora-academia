@@ -340,7 +340,7 @@ async function startServer() {
   });
 
   app.get('/sitemap.xml', (_req, res) => {
-    const today = '2026-12-26';
+    const today = new Date().toISOString().slice(0, 10);
     res.type('application/xml; charset=utf-8').send(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
