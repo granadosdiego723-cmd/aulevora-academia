@@ -148,8 +148,8 @@ export function extractStudentManualSections(manualMarkdown: string): StudentMan
     },
     {
       key: 'competencias',
-      studentOrder: 11,
-      label: '11. Competencias que desarrollarás',
+      studentOrder: 9,
+      label: '9. Competencias que desarrollarás',
       shortLabel: 'Competencias',
       source: findByNumOrKeyword(12, /competencias/i),
     },

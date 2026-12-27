@@ -15,6 +15,12 @@ import {
 import { registerCollectionRoutes } from '../src/server/collectionRoutes.ts';
 import type { AuthenticatedRequest, ResolvedAuthContext } from '../src/server/firebaseAuthVerify.ts';
 import { MemoryRateLimitStore, createRateLimitMiddleware } from '../src/server/rateLimiter.ts';
+import {
+  calculateStudentProgressPercent,
+  makeCanonicalUnitKey,
+  mergeCourseProgressSafely,
+} from '../src/utils/progressMerge.ts';
+import { extractStudentManualSections } from '../src/utils/courseDocParser.ts';
 
 // Synthetic test personas (zero real student accounts or production data)
 const TEST_USERS: Record<string, ResolvedAuthContext> = {
@@ -563,4 +569,84 @@ test('Phase 1 unit check: sanitizePublicCourseMarkdown strips inline answers & t
   assert.equal(cleaned.includes('Clave de respuestas'), false);
   assert.equal(cleaned.includes('Respuesta correcta'), false);
   assert.equal(cleaned.includes('Enunciado...'), true);
+});
+
+test('Phase 4 & Persistence: Idempotent progress merge preserves multi-device progress, blocks duplicates, and prevents stale offline overwrites', () => {
+  // 1. Canonical unit key validation
+  assert.equal(makeCanonicalUnitKey('01_MODULO_1', 2), '01_MODULO_1::u2');
+  assert.equal(makeCanonicalUnitKey('FAKE_MOD', 0), null);
+  assert.equal(makeCanonicalUnitKey('01_MODULO_1', 99), null);
+
+  // 2. Multi-device union merge + deduplication (Device A completed M1::u1, Device B offline completed M1::u2 + duplicate M1::u1)
+  const cloud = {
+    completedUnits: ['01_MODULO_1::u1'],
+    visitedUnits: ['01_MODULO_1::u0', '01_MODULO_1::u1'],
+    completedModules: ['01_MODULO_1'],
+    quizScores: { '01_MODULO_1': 80 },
+    lastArea: '02_MODULO_2',
+    lastSubtopicIndex: 3,
+    readingMode: 'subtopics' as const,
+    projectNotes: 'Nota más reciente guardada en la nube desde Laptop A.',
+    projectSubmissionUrl: 'https://drive.google.com/file/d/cloud-latest',
+    updatedAtMs: 2_000_000,
+  };
+  const olderOffline = {
+    completedUnits: ['01_MODULO_1::u1', '01_MODULO_1::u2', 'INVALID_KEY'],
+    visitedUnits: ['01_MODULO_1::u2'],
+    completedModules: ['01_MODULO_1', '02_MODULO_2', 'HACKED_MOD'],
+    quizScores: { '01_MODULO_1': 100, HACK: 999 }, // must NOT overwrite authoritative cloud quizScores
+    lastArea: '01_MODULO_1',
+    lastSubtopicIndex: 0,
+    readingMode: 'full' as const,
+    projectNotes: 'Borrador viejo offline',
+    projectSubmissionUrl: 'javascript:alert(1)',
+    updatedAtMs: 1_000_000,
+  };
+
+  const merged = mergeCourseProgressSafely(cloud, olderOffline);
+  // Union of valid units/modules without duplicates or invalid entries
+  assert.deepEqual(merged.completedUnits, ['01_MODULO_1::u1', '01_MODULO_1::u2']);
+  assert.deepEqual(merged.completedModules, ['01_MODULO_1', '02_MODULO_2']);
+  // Cloud quizScores preserved intact
+  assert.deepEqual(merged.quizScores, { '01_MODULO_1': 80 });
+  // Newer cloud scalar fields preserved over older offline cache
+  assert.equal(merged.lastArea, '02_MODULO_2');
+  assert.equal(merged.lastSubtopicIndex, 3);
+  assert.equal(merged.projectNotes, cloud.projectNotes);
+  assert.equal(merged.projectSubmissionUrl, cloud.projectSubmissionUrl);
+  // Progress strictly bounded 0..100
+  assert.ok(merged.progressPercent >= 0 && merged.progressPercent <= 100);
+  assert.equal(
+    calculateStudentProgressPercent(
+      ['01_MODULO_1', '02_MODULO_2', '03_MODULO_3', '04_MODULO_4', '05_MODULO_5', '06_MODULO_6'],
+      {
+        '01_MODULO_1': 100,
+        '02_MODULO_2': 100,
+        '03_MODULO_3': 100,
+        '04_MODULO_4': 100,
+        '05_MODULO_5': 100,
+        '06_MODULO_6': 100,
+        EXAMEN_FINAL: 100,
+      },
+      'Reflexión completa de más de veinte caracteres.',
+      'https://drive.google.com/ok'
+    ),
+    100
+  );
+});
+
+test('UX Integrity: Student course manual sections are numbered sequentially 1..9 without skipping 9/10 across all 5 courses', () => {
+  for (const code of ORDERED_COURSE_CODES) {
+    const raw = fs.readFileSync(
+      path.resolve(process.cwd(), 'docs/primera-coleccion', code, '00_MANUAL_GENERAL.md'),
+      'utf8'
+    );
+    const sanitized = sanitizePublicCourseMarkdown('00_MANUAL_GENERAL', raw);
+    const sections = extractStudentManualSections(sanitized);
+    assert.deepEqual(
+      sections.map((s) => s.studentOrder),
+      [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      `${code} overview pills must be sequential 1..9`
+    );
+  }
 });

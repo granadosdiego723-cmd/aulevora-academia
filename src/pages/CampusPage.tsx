@@ -395,6 +395,136 @@ export function CampusPage({
               </div>
             ) : activeTab === 'courses' ? (
               <div className="space-y-6">
+                {/* Real Computed Student Summary & "Continuar aprendiendo" Banner (Section 5) */}
+                {(() => {
+                  const startedCourses = collectionProgress.filter(
+                    (p) =>
+                      p.progressPercent > 0 ||
+                      p.completedUnits.length > 0 ||
+                      p.visitedUnits.length > 0 ||
+                      Object.keys(p.quizScores).length > 0
+                  );
+                  const completedCourses = startedCourses.filter(
+                    (p) => p.completedModules.length >= 6 || p.progressPercent >= 100
+                  );
+                  const inProgressCourses = startedCourses.filter(
+                    (p) => p.completedModules.length < 6 && p.progressPercent < 100
+                  );
+                  const overallAvg =
+                    startedCourses.length > 0
+                      ? Math.round(
+                          startedCourses.reduce((sum, p) => sum + p.progressPercent, 0) /
+                            startedCourses.length
+                        )
+                      : 0;
+                  const totalCompletedLessons = collectionProgress.reduce(
+                    (sum, p) => sum + p.completedUnits.length,
+                    0
+                  );
+                  const totalVisitedLessons = collectionProgress.reduce(
+                    (sum, p) => sum + p.visitedUnits.length,
+                    0
+                  );
+                  const latestActive = [...startedCourses].sort(
+                    (a, b) => (b.updatedAt?.getTime() ?? 0) - (a.updatedAt?.getTime() ?? 0)
+                  )[0];
+                  const resumeCourse =
+                    inProgressCourses.sort(
+                      (a, b) => (b.updatedAt?.getTime() ?? 0) - (a.updatedAt?.getTime() ?? 0)
+                    )[0] ?? latestActive;
+                  const resumeBridge = resumeCourse
+                    ? COLLECTION_COURSE_BRIDGES.find(
+                        (b) => b.collectionCode === resumeCourse.courseCode
+                      )
+                    : null;
+                  const resumeAreaLabel = resumeCourse
+                    ? /^0([1-6])_MODULO_\d$/.test(resumeCourse.lastArea)
+                      ? `Módulo ${resumeCourse.lastArea.slice(1, 2)} · Subtema ${
+                          resumeCourse.lastSubtopicIndex + 1
+                        }`
+                      : resumeCourse.lastArea === 'PROJECT_EVAL'
+                      ? 'Proyecto integrador y evaluaciones'
+                      : 'Programa del curso'
+                    : '';
+
+                  return (
+                    <section
+                      aria-label="Continuar aprendiendo y resumen real de avance"
+                      className="nexus-surface rounded-2xl p-6 space-y-5 border border-[#00E5FF]/25"
+                    >
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div className="space-y-1.5">
+                          <p className="font-mono-tabular text-[11px] text-[#00E5FF] uppercase">
+                            Continuar aprendiendo · Datos reales de tu cuenta
+                          </p>
+                          {resumeCourse && resumeBridge ? (
+                            <>
+                              <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F5FA]">
+                                {resumeBridge.collectionCode} — {resumeBridge.title}
+                              </h3>
+                              <p className="text-xs text-[#9BA3BE]">
+                                Última posición: <span className="text-[#F4F5FA]">{resumeAreaLabel}</span> · Avance: <span className="text-[#00E5FF] font-semibold">{resumeCourse.progressPercent}%</span> · Módulos restantes: {Math.max(0, 6 - resumeCourse.completedModules.length)} · Última actividad: {formatDate(resumeCourse.updatedAt)}
+                              </p>
+                            </>
+                          ) : (
+                            <>
+                              <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F5FA]">
+                                Aún no has iniciado ningún curso en tu Campus
+                              </h3>
+                              <p className="text-xs text-[#9BA3BE]">
+                                Elige cualquiera de los 5 cursos gratuitos de la Primera Colección para empezar. Tu avance, lecciones vistas y prácticas se guardarán automáticamente en Firestore.
+                              </p>
+                            </>
+                          )}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const targetCode = resumeBridge?.collectionCode ?? 'NX-AI-101';
+                            if (onOpenCollectionCourse) {
+                              onOpenCollectionCourse(targetCode);
+                            } else {
+                              onNavigate('coleccion');
+                            }
+                          }}
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-xs sm:text-sm font-medium shrink-0 cursor-pointer"
+                        >
+                          {resumeCourse ? 'Continuar aprendiendo' : 'Iniciar mi primer curso (NX-AI-101)'}
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-[rgba(244,245,250,0.08)] text-xs">
+                        <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                          <span className="text-[#9BA3BE] block">Avance general</span>
+                          <span className="font-mono-tabular text-base font-semibold text-[#00E5FF]">
+                            {overallAvg}%
+                          </span>
+                        </div>
+                        <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                          <span className="text-[#9BA3BE] block">En progreso / Finalizados</span>
+                          <span className="font-mono-tabular text-base font-semibold text-[#F4F5FA]">
+                            {inProgressCourses.length} / {completedCourses.length}
+                          </span>
+                        </div>
+                        <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                          <span className="text-[#9BA3BE] block">Lecciones comp. / vistas</span>
+                          <span className="font-mono-tabular text-base font-semibold text-[#F4F5FA]">
+                            {totalCompletedLessons} / {totalVisitedLessons}
+                          </span>
+                        </div>
+                        <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                          <span className="text-[#9BA3BE] block">Última actividad</span>
+                          <span className="font-mono-tabular text-base font-semibold text-[#F4F5FA]">
+                            {latestActive ? formatDate(latestActive.updatedAt) : 'Sin actividad'}
+                          </span>
+                        </div>
+                      </div>
+                    </section>
+                  );
+                })()}
+
                 {/* Primera Colección — Real Self-Study Progress Panel (Synced from Firestore) */}
                 <section
                   aria-label="Mi avance en la Primera Colección Académica"

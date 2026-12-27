@@ -189,29 +189,33 @@ async function defaultPersistQuizAttempt(params: {
       existingProjectUrl
     );
 
-    const attemptId = `qa_${params.courseCode.replace(/-/g, '')}_${params.quizId}_${Date.now()}_${crypto
-      .randomBytes(3)
-      .toString('hex')}`;
+    const attemptHistoryEnabled = process.env.ENABLE_QUIZ_ATTEMPTS_HISTORY === 'true';
+    const writes: FirestoreCommitWrite[] = [];
 
-    const attemptWrite: FirestoreCommitWrite = {
-      update: {
-        name: firestoreDocName(`users/${params.uid}/quizAttempts/${attemptId}`),
-        fields: {
-          userId: toFsString(params.uid),
-          courseCode: toFsString(params.courseCode),
-          catalogCourseId: toFsString(params.catalogCourseId),
-          quizId: toFsString(params.quizId),
-          scorePercent: toFsNumber(params.scorePercent),
-          correctCount: toFsNumber(params.correctCount),
-          totalQuestions: toFsNumber(params.totalQuestions),
-          attemptNumber: toFsNumber(attemptNumber),
-          passed: toFsBool(params.passed),
-          verifiedByServer: toFsString(params.serverSignature),
+    if (attemptHistoryEnabled) {
+      const attemptId = `qa_${params.courseCode.replace(/-/g, '')}_${params.quizId}_${Date.now()}_${crypto
+        .randomBytes(3)
+        .toString('hex')}`;
+      writes.push({
+        update: {
+          name: firestoreDocName(`users/${params.uid}/quizAttempts/${attemptId}`),
+          fields: {
+            userId: toFsString(params.uid),
+            courseCode: toFsString(params.courseCode),
+            catalogCourseId: toFsString(params.catalogCourseId),
+            quizId: toFsString(params.quizId),
+            scorePercent: toFsNumber(params.scorePercent),
+            correctCount: toFsNumber(params.correctCount),
+            totalQuestions: toFsNumber(params.totalQuestions),
+            attemptNumber: toFsNumber(attemptNumber),
+            passed: toFsBool(params.passed),
+            verifiedByServer: toFsString(params.serverSignature),
+          },
         },
-      },
-      updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
-      currentDocument: { exists: false },
-    };
+        updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
+        currentDocument: { exists: false },
+      });
+    }
 
     const progressWrite: FirestoreCommitWrite = existingProgress
       ? {
@@ -258,14 +262,15 @@ async function defaultPersistQuizAttempt(params: {
           currentDocument: { exists: false },
         };
 
-    await firestoreRestCommit([attemptWrite, progressWrite], params.bearerToken);
+    writes.push(progressWrite);
+    await firestoreRestCommit(writes, params.bearerToken);
     return { persisted: true, attemptNumber };
   } catch {
     return {
       persisted: false,
       attemptNumber: 1,
       notice:
-        'Resultado evaluado en el servidor. Para guardarlo en Firestore, despliega las reglas actualizadas de courseProgress y quizAttempts en Firebase Console.',
+        'Resultado de práctica calculado en el servidor. Para guardarlo en Firestore, verifica que las reglas de courseProgress estén desplegadas en Firebase Console.',
     };
   }
 }
@@ -504,12 +509,13 @@ export function registerCollectionRoutes(
           serverSignature: provisionalSig,
         });
 
-        // Return ONLY student-permitted result (NEVER answer keys)
+        // Return ONLY student-permitted formative practice result (NEVER answer keys)
         res.json({
           courseCode: grading.result.courseCode,
           quizId: grading.result.quizId,
           evaluationType: 'formative_self_assessment',
           officialGradeAffected: false,
+          attemptHistoryEnabled: process.env.ENABLE_QUIZ_ATTEMPTS_HISTORY === 'true',
           totalQuestions: grading.result.totalQuestions,
           correctCount: grading.result.correctCount,
           scorePercent: grading.result.scorePercent,

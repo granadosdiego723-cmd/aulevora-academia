@@ -35,10 +35,13 @@ import {
 import {
   calculateStudentProgressPercent,
   createEmptyCourseProgress,
+  flushPendingCourseProgress,
   getStudentCourseProgress,
   makeCanonicalUnitKey,
   saveStudentCourseProgress,
   type CollectionQuizId,
+  type ProgressSyncStatus,
+  type ReadingModePreference,
   type ServerQuizSubmissionResponse,
   type StudentCourseProgressRecord,
 } from '../services/studentProgressService';
@@ -171,6 +174,7 @@ export function CollectionPage({
   const [progress, setProgress] = useState<StudentCourseProgressRecord | null>(null);
   const [progressLoading, setProgressLoading] = useState(false);
   const [progressSaving, setProgressSaving] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<ProgressSyncStatus>('idle');
   const [progressNotice, setProgressNotice] = useState<{
     type: 'ok' | 'warn';
     text: string;
@@ -188,12 +192,13 @@ export function CollectionPage({
     }
   }, [initialCourseCode]);
 
-  // Load persisted progress from Firestore whenever signed-in student opens one of the 5 courses
+  // Load persisted progress from Firestore (and flush any pending offline delta safely)
   useEffect(() => {
     if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) {
       setProgress(null);
       setProjectUrlDraft('');
       setProjectNotesDraft('');
+      setSyncStatus('idle');
       setProgressNotice(null);
       return;
     }
@@ -201,14 +206,35 @@ export function CollectionPage({
     setProgressLoading(true);
     setProgressNotice(null);
     getStudentCourseProgress(user.uid, selectedCode)
-      .then((loaded) => {
+      .then(async (loaded) => {
         if (cancelled) return;
         const record = loaded ?? createEmptyCourseProgress(user.uid, selectedCode);
         setProgress(record);
         setProjectUrlDraft(record.projectSubmissionUrl);
         setProjectNotesDraft(record.projectNotes);
+        setReadingMode(record.readingMode);
         if (isModuleArea(record.lastArea as StudentViewArea)) {
           setLastModuleVisited(record.lastArea as StudentViewArea);
+        }
+        if (record.hasPendingLocalChanges) {
+          setSyncStatus('pending_offline');
+          if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+            const flushed = await flushPendingCourseProgress(user, selectedCode);
+            if (!cancelled && flushed) {
+              setProgress(flushed.record);
+              setSyncStatus(flushed.syncStatus);
+              if (flushed.syncedToCloud) {
+                setProgressNotice({
+                  type: 'ok',
+                  text: 'Cambios pendientes sincronizados automáticamente con Firestore.',
+                });
+              }
+            }
+          }
+        } else if (loaded) {
+          setSyncStatus('saved');
+        } else {
+          setSyncStatus('idle');
         }
       })
       .finally(() => {
@@ -219,13 +245,35 @@ export function CollectionPage({
     };
   }, [user, selectedCode]);
 
+  // Automatically sync pending offline progress when browser reconnects
+  useEffect(() => {
+    if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) return;
+    const handleOnline = () => {
+      void flushPendingCourseProgress(user, selectedCode).then((flushed) => {
+        if (!flushed) return;
+        setProgress(flushed.record);
+        setSyncStatus(flushed.syncStatus);
+        if (flushed.syncedToCloud) {
+          setProgressNotice({
+            type: 'ok',
+            text: 'Conexión restablecida: tu avance se sincronizó con Firestore.',
+          });
+        }
+      });
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [user, selectedCode]);
+
   const persistProgressUpdate = useCallback(
     async (
       nextValues: Partial<{
         completedUnits: string[];
+        visitedUnits: string[];
         completedModules: string[];
         lastArea: string;
         lastSubtopicIndex: number;
+        readingMode: ReadingModePreference;
         projectNotes: string;
         projectSubmissionUrl: string;
       }>,
@@ -235,9 +283,11 @@ export function CollectionPage({
       const base = progress ?? createEmptyCourseProgress(user.uid, selectedCode);
       const merged = {
         completedUnits: nextValues.completedUnits ?? base.completedUnits,
+        visitedUnits: nextValues.visitedUnits ?? base.visitedUnits,
         completedModules: nextValues.completedModules ?? base.completedModules,
         lastArea: nextValues.lastArea ?? activeArea,
         lastSubtopicIndex: nextValues.lastSubtopicIndex ?? activeSubtopicIdx,
+        readingMode: nextValues.readingMode ?? readingMode,
         projectNotes: nextValues.projectNotes ?? base.projectNotes,
         projectSubmissionUrl: nextValues.projectSubmissionUrl ?? base.projectSubmissionUrl,
       };
@@ -254,6 +304,7 @@ export function CollectionPage({
         updatedAt: new Date(),
       });
       setProgressSaving(true);
+      setSyncStatus('saving');
       const result = await saveStudentCourseProgress(
         user,
         selectedCode as CollectionCourseCode,
@@ -261,22 +312,36 @@ export function CollectionPage({
         base.quizScores
       );
       setProgressSaving(false);
+      setSyncStatus(result.syncStatus);
       if (result.syncedToCloud) {
         setProgress(result.record);
         if (successLabel) {
           setProgressNotice({ type: 'ok', text: successLabel });
         }
       } else {
+        setProgress(result.record);
         setProgressNotice({
           type: 'warn',
           text:
             result.errorMessage ||
-            'Avance actualizado en esta sesión; sincronización en la nube pendiente.',
+            'Avance conservado temporalmente en este dispositivo; sincronización con Firestore pendiente.',
         });
       }
     },
-    [user, selectedCode, progress, activeArea, activeSubtopicIdx]
+    [user, selectedCode, progress, activeArea, activeSubtopicIdx, readingMode]
   );
+
+  // Idempotent visit tracking: records consulted subtopic ONLY once (no duplicate Firestore writes)
+  useEffect(() => {
+    if (!user || !progress || progressLoading || !isModuleArea(activeArea)) return;
+    const unitKey = makeCanonicalUnitKey(activeArea, activeSubtopicIdx);
+    if (!unitKey || progress.visitedUnits.includes(unitKey)) return;
+    void persistProgressUpdate({
+      visitedUnits: [...progress.visitedUnits, unitKey],
+      lastArea: activeArea,
+      lastSubtopicIndex: activeSubtopicIdx,
+    });
+  }, [user, progress, progressLoading, activeArea, activeSubtopicIdx, persistProgressUpdate]);
 
   const handleToggleSubtopicComplete = useCallback(
     (area: StudentViewArea, subtopicIndex: number) => {
@@ -764,9 +829,23 @@ export function CollectionPage({
               <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectArea(activeArea === 'OVERVIEW' ? lastModuleVisited : '01_MODULO_1')
-                  }
+                  onClick={() => {
+                    const targetArea: StudentViewArea =
+                      activeArea === 'OVERVIEW'
+                        ? progress?.lastArea && isModuleArea(progress.lastArea as StudentViewArea)
+                          ? (progress.lastArea as StudentViewArea)
+                          : lastModuleVisited
+                        : '01_MODULO_1';
+                    handleSelectArea(targetArea);
+                    if (
+                      activeArea === 'OVERVIEW' &&
+                      progress &&
+                      progress.lastArea === targetArea &&
+                      progress.lastSubtopicIndex > 0
+                    ) {
+                      setTimeout(() => setActiveSubtopicIdx(progress.lastSubtopicIndex), 200);
+                    }
+                  }}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium nexus-btn-primary whitespace-nowrap cursor-pointer"
                 >
                   <Play className="w-4 h-4" />
@@ -824,17 +903,57 @@ export function CollectionPage({
               {user ? (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-2">
-                      {progressSaving ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      {syncStatus === 'saving' || progressSaving ? (
                         <Loader2 className="w-3.5 h-3.5 text-[#22F3FF] animate-spin" />
-                      ) : progressNotice?.type === 'warn' ? (
+                      ) : syncStatus === 'pending_offline' || syncStatus === 'error' ? (
                         <CloudOff className="w-3.5 h-3.5 text-amber-300" />
                       ) : (
                         <Cloud className="w-3.5 h-3.5 text-[#22F3FF]" />
                       )}
                       <span className="font-mono-tabular text-[#22F3FF] uppercase">
-                        Tu avance guardado en este curso
+                        Tu avance en este curso
                       </span>
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-mono-tabular border ${
+                          syncStatus === 'saving'
+                            ? 'bg-[#192142] text-[#22F3FF] border-[#22F3FF]/35'
+                            : syncStatus === 'saved'
+                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
+                            : syncStatus === 'pending_offline'
+                            ? 'bg-amber-500/15 text-amber-300 border-amber-400/35'
+                            : syncStatus === 'error'
+                            ? 'bg-rose-500/15 text-rose-300 border-rose-400/35'
+                            : 'bg-[#090B14] text-[#9BA3BE] border-[rgba(244,245,250,0.1)]'
+                        }`}
+                      >
+                        {syncStatus === 'saving'
+                          ? 'Guardando...'
+                          : syncStatus === 'saved'
+                          ? 'Guardado en Firestore'
+                          : syncStatus === 'pending_offline'
+                          ? 'Pendiente (cola local)'
+                          : syncStatus === 'error'
+                          ? 'Error de sincronización'
+                          : 'Listo para guardar'}
+                      </span>
+                      {(syncStatus === 'pending_offline' || syncStatus === 'error') &&
+                        selectedCode &&
+                        isValidCollectionCourseCode(selectedCode) && (
+                          <button
+                            type="button"
+                            disabled={progressSaving}
+                            onClick={() => {
+                              void persistProgressUpdate(
+                                {},
+                                'Progreso sincronizado con Firestore.'
+                              );
+                            }}
+                            className="text-[11px] text-[#22F3FF] hover:underline cursor-pointer"
+                          >
+                            Reintentar
+                          </button>
+                        )}
                     </div>
                     <div className="flex flex-wrap items-center gap-3 font-mono-tabular text-[#D2D7EA]">
                       <span>
@@ -842,7 +961,11 @@ export function CollectionPage({
                       </span>
                       <span>·</span>
                       <span>
-                        Autoevaluaciones: {progress ? Object.keys(progress.quizScores).length : 0}
+                        Lecciones: {progress?.completedUnits.length ?? 0} comp. / {progress?.visitedUnits.length ?? 0} vistas
+                      </span>
+                      <span>·</span>
+                      <span>
+                        Prácticas: {progress ? Object.keys(progress.quizScores).length : 0}
                       </span>
                       <span>·</span>
                       <span className="font-semibold text-[#22F3FF]">
@@ -949,10 +1072,10 @@ export function CollectionPage({
                     </span>
                   </button>
 
-                  {/* 9: 6 Modules */}
+                  {/* Modules */}
                   <div className="pt-2 pb-1 px-2">
                     <p className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE]/80">
-                      9. Módulos y lecciones
+                      Módulos y lecciones
                     </p>
                   </div>
                   {selectedCourse.modules.map((mod) => {
@@ -1008,10 +1131,10 @@ export function CollectionPage({
                       className="w-4 h-4 shrink-0 mt-0.5"
                       style={{ color: activeArea === 'PROJECT_EVAL' ? selectedCourse.accentHex : '#9BA3BE' }}
                     />
-                    <span className="leading-snug">10. Proyecto integrador y evaluaciones</span>
+                    <span className="leading-snug">Proyecto integrador y evaluaciones</span>
                   </button>
 
-                  {/* 12: Bibliography & Resources */}
+                  {/* Bibliography & Resources */}
                   <button
                     type="button"
                     onClick={() => handleSelectArea('RESOURCES')}
@@ -1025,7 +1148,7 @@ export function CollectionPage({
                       className="w-4 h-4 shrink-0 mt-0.5"
                       style={{ color: activeArea === 'RESOURCES' ? selectedCourse.accentHex : '#9BA3BE' }}
                     />
-                    <span className="leading-snug">12. Bibliografía y recursos</span>
+                    <span className="leading-snug">Bibliografía y recursos</span>
                   </button>
                 </nav>
               </div>

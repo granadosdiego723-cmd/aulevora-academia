@@ -86,10 +86,10 @@ export function ServerGradedQuizWidget({
         <div className="space-y-0.5">
           <div className="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] text-[#22F3FF] uppercase">
             <ShieldCheck className="w-3.5 h-3.5" />
-            Evaluación formativa calificada en el servidor · {title}
+            Práctica formativa de autoevaluación · {title}
           </div>
           <p className="text-xs text-[#9BA3BE]">
-            Tus respuestas se evalúan de forma segura en el servidor. Separada de las calificaciones oficiales asignadas por docentes en NEXUS CAMPUS.
+            Tus respuestas se revisan en el servidor para mantener protegidas las claves. Es una práctica formativa (no sustituye calificaciones oficiales ni acreditación RVOE).
           </p>
         </div>
         {savedScore !== undefined && (
@@ -201,10 +201,10 @@ export function ServerGradedQuizWidget({
                   : 'Te sugerimos repasar los reactivos marcados en rojo e intentar nuevamente'}
               </p>
               <p className="text-[11px] opacity-85">
-                Intento #{lastResult.attemptNumber} · Evaluado por servidor ·{' '}
+                Práctica formativa revisada en servidor ·{' '}
                 {lastResult.persistedToFirestore
-                  ? 'Guardado en tu progreso en Firestore'
-                  : lastResult.storageNotice || 'Evaluado en sesión actual'}
+                  ? 'Guardada en tu progreso en Firestore'
+                  : lastResult.storageNotice || 'Visible en esta sesión (sincronización en la nube pendiente)'}
               </p>
             </div>
           )}

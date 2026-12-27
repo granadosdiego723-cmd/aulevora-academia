@@ -817,10 +817,12 @@ service cloud.firestore {
           'courseCode',
           'catalogCourseId',
           'completedUnits',
+          'visitedUnits',
           'completedModules',
           'quizScores',
           'lastArea',
           'lastSubtopicIndex',
+          'readingMode',
           'projectNotes',
           'projectSubmissionUrl',
           'progressPercent',
@@ -846,6 +848,8 @@ service cloud.firestore {
         && isValidId(data.catalogCourseId)
         && data.catalogCourseId.size() <= 64
         && isValidCompletedUnitsList(data.completedUnits)
+        && (!('visitedUnits' in data) || isValidCompletedUnitsList(data.visitedUnits))
+        && (!('readingMode' in data) || data.readingMode in ['subtopics', 'full'])
         && data.completedModules is list
         && data.completedModules.size() <= 6
         && data.completedModules.hasOnly([
@@ -1050,10 +1054,12 @@ service cloud.firestore {
           && incoming().updatedAt == request.time
           && incoming().diff(existing()).affectedKeys().hasOnly([
             'completedUnits',
+            'visitedUnits',
             'completedModules',
             'quizScores',
             'lastArea',
             'lastSubtopicIndex',
+            'readingMode',
             'projectNotes',
             'projectSubmissionUrl',
             'progressPercent',

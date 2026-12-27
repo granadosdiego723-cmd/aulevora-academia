@@ -17,6 +17,30 @@ import {
   isValidCollectionCourseCode,
   type CollectionCourseCode,
 } from '../data/collectionBridge';
+import {
+  VALID_AREAS,
+  calculateStudentProgressPercent,
+  dedupeCanonicalUnits,
+  dedupeModuleKeys,
+  isValidCanonicalUnitKey,
+  isValidHttpsSubmissionUrl,
+  makeCanonicalUnitKey,
+  mergeCourseProgressSafely,
+  sanitizeQuizScoresMap,
+  type MergeableProgressSnapshot,
+  type ProgressSyncStatus,
+  type ReadingModePreference,
+} from '../utils/progressMerge';
+
+export {
+  calculateStudentProgressPercent,
+  isValidCanonicalUnitKey,
+  isValidHttpsSubmissionUrl,
+  makeCanonicalUnitKey,
+  mergeCourseProgressSafely,
+  type ProgressSyncStatus,
+  type ReadingModePreference,
+};
 
 export type QuizOptionLetter = 'A' | 'B' | 'C' | 'D';
 
@@ -34,27 +58,31 @@ export interface StudentCourseProgressRecord {
   courseCode: CollectionCourseCode;
   catalogCourseId: string;
   completedUnits: string[];
+  visitedUnits: string[];
   completedModules: string[];
   quizScores: Record<string, number>;
   lastArea: string;
   lastSubtopicIndex: number;
+  readingMode: ReadingModePreference;
   projectNotes: string;
   projectSubmissionUrl: string;
   progressPercent: number;
   createdAt: Date | null;
   updatedAt: Date | null;
+  hasPendingLocalChanges?: boolean;
 }
 
 /**
  * Self-study fields that a student may update directly.
- * NOTE: quizScores is intentionally NOT accepted from arbitrary client input;
- * formative quiz scores are evaluated strictly on the backend via POST /api/collection/:code/submit-quiz.
+ * quizScores is preserved from Firestore / backend evaluation and never overwritten blindly.
  */
 export interface SaveStudyProgressInput {
   completedUnits: string[];
+  visitedUnits?: string[];
   completedModules: string[];
   lastArea: string;
   lastSubtopicIndex: number;
+  readingMode?: ReadingModePreference;
   projectNotes: string;
   projectSubmissionUrl: string;
 }
@@ -62,6 +90,7 @@ export interface SaveStudyProgressInput {
 export interface SaveProgressResult {
   record: StudentCourseProgressRecord;
   syncedToCloud: boolean;
+  syncStatus: ProgressSyncStatus;
   errorMessage?: string;
 }
 
@@ -76,6 +105,7 @@ export interface ServerQuizSubmissionResponse {
   quizId: CollectionQuizId;
   evaluationType: 'formative_self_assessment';
   officialGradeAffected: false;
+  attemptHistoryEnabled?: boolean;
   totalQuestions: number;
   correctCount: number;
   scorePercent: number;
@@ -88,98 +118,121 @@ export interface ServerQuizSubmissionResponse {
   itemResults: ServerQuizItemResult[];
 }
 
-const VALID_MODULE_KEYS = new Set([
-  '01_MODULO_1',
-  '02_MODULO_2',
-  '03_MODULO_3',
-  '04_MODULO_4',
-  '05_MODULO_5',
-  '06_MODULO_6',
-]);
+const PENDING_STORAGE_PREFIX = 'nexus_progress_pending_v1:';
 
-const VALID_QUIZ_KEYS = new Set([
-  '01_MODULO_1',
-  '02_MODULO_2',
-  '03_MODULO_3',
-  '04_MODULO_4',
-  '05_MODULO_5',
-  '06_MODULO_6',
-  'EXAMEN_FINAL',
-]);
-
-const VALID_AREAS = new Set([
-  'OVERVIEW',
-  '01_MODULO_1',
-  '02_MODULO_2',
-  '03_MODULO_3',
-  '04_MODULO_4',
-  '05_MODULO_5',
-  '06_MODULO_6',
-  'PROJECT_EVAL',
-  'RESOURCES',
-]);
-
-const CANONICAL_UNIT_REGEX = /^0[1-6]_MODULO_[1-6]::u[0-9]$/;
-
-export function makeCanonicalUnitKey(moduleArea: string, subtopicIndex: number): string | null {
-  if (!VALID_MODULE_KEYS.has(moduleArea)) return null;
-  const idx = Math.floor(subtopicIndex);
-  if (idx < 0 || idx > 9) return null;
-  return `${moduleArea}::u${idx}`;
+function pendingStorageKey(userId: string, courseCode: CollectionCourseCode): string {
+  return `${PENDING_STORAGE_PREFIX}${userId}:${courseCode}`;
 }
 
-export function isValidCanonicalUnitKey(value: string): boolean {
-  return CANONICAL_UNIT_REGEX.test(value);
+function readPendingOfflineSnapshot(
+  userId: string,
+  courseCode: CollectionCourseCode
+): MergeableProgressSnapshot | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    const raw = window.localStorage.getItem(pendingStorageKey(userId, courseCode));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<MergeableProgressSnapshot>;
+    if (!parsed || typeof parsed !== 'object') return null;
+    return {
+      completedUnits: dedupeCanonicalUnits(
+        Array.isArray(parsed.completedUnits) ? parsed.completedUnits : []
+      ),
+      visitedUnits: dedupeCanonicalUnits(
+        Array.isArray(parsed.visitedUnits) ? parsed.visitedUnits : []
+      ),
+      completedModules: dedupeModuleKeys(
+        Array.isArray(parsed.completedModules) ? parsed.completedModules : []
+      ),
+      quizScores: sanitizeQuizScoresMap(parsed.quizScores),
+      lastArea:
+        typeof parsed.lastArea === 'string' && VALID_AREAS.has(parsed.lastArea)
+          ? parsed.lastArea
+          : 'OVERVIEW',
+      lastSubtopicIndex: Math.max(
+        0,
+        Math.min(20, Math.floor(Number(parsed.lastSubtopicIndex) || 0))
+      ),
+      readingMode: parsed.readingMode === 'full' ? 'full' : 'subtopics',
+      projectNotes: typeof parsed.projectNotes === 'string' ? parsed.projectNotes.slice(0, 4000) : '',
+      projectSubmissionUrl:
+        typeof parsed.projectSubmissionUrl === 'string' &&
+        isValidHttpsSubmissionUrl(parsed.projectSubmissionUrl)
+          ? parsed.projectSubmissionUrl.trim().slice(0, 500)
+          : '',
+      updatedAtMs:
+        typeof parsed.updatedAtMs === 'number' && Number.isFinite(parsed.updatedAtMs)
+          ? parsed.updatedAtMs
+          : Date.now(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writePendingOfflineSnapshot(
+  userId: string,
+  courseCode: CollectionCourseCode,
+  snapshot: MergeableProgressSnapshot
+): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem(pendingStorageKey(userId, courseCode), JSON.stringify(snapshot));
+  } catch {
+    // Ignore storage quota errors cleanly
+  }
+}
+
+function clearPendingOfflineSnapshot(
+  userId: string,
+  courseCode: CollectionCourseCode
+): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.removeItem(pendingStorageKey(userId, courseCode));
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 function toDate(val: unknown): Date | null {
   return val instanceof Timestamp ? val.toDate() : null;
 }
 
-export function calculateStudentProgressPercent(
-  completedModules: string[],
-  quizScores: Record<string, number>,
-  projectNotes: string,
-  projectSubmissionUrl: string
-): number {
-  const uniqueMods = new Set(completedModules.filter((m) => VALID_MODULE_KEYS.has(m)));
-  const modulesPart = Math.min(6, uniqueMods.size) * 10; // up to 60%
-
-  const validScores = Object.entries(quizScores).filter(
-    ([k, s]) =>
-      VALID_QUIZ_KEYS.has(k) &&
-      typeof s === 'number' &&
-      Number.isFinite(s) &&
-      s >= 0 &&
-      s <= 100
+function isTransientNetworkError(err: unknown): boolean {
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code).toLowerCase()
+      : '';
+  const msg = err instanceof Error ? err.message.toLowerCase() : '';
+  return (
+    code.includes('unavailable') ||
+    code.includes('deadline-exceeded') ||
+    code.includes('aborted') ||
+    msg.includes('offline') ||
+    msg.includes('network') ||
+    msg.includes('failed to fetch')
   );
-  const quizzesPart = Math.min(25, Math.round((Math.min(7, validScores.length) / 7) * 25)); // up to 25%
-
-  const hasProject =
-    projectNotes.trim().length >= 20 || /^https:\/\/[^\s]+$/i.test(projectSubmissionUrl.trim());
-  const projectPart = hasProject ? 15 : 0; // 15%
-
-  return Math.max(0, Math.min(100, Math.round(modulesPart + quizzesPart + projectPart)));
 }
 
-export function isValidHttpsSubmissionUrl(url: string): boolean {
-  const trimmed = url.trim();
-  if (!trimmed) return true;
-  return trimmed.length <= 500 && /^https:\/\/[^\s]+$/i.test(trimmed);
-}
-
-function sanitizeQuizScoresMap(raw: unknown): Record<string, number> {
-  const quizScores: Record<string, number> = {};
-  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
-    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
-      if (!VALID_QUIZ_KEYS.has(k)) continue;
-      const n = Number(v);
-      if (Number.isFinite(n) && n >= 0 && n <= 100) {
-        quizScores[k] = Math.round(n);
+async function withControlledRetries<T>(
+  operation: () => Promise<T>,
+  maxAttempts = 3
+): Promise<T> {
+  const delaysMs = [350, 900, 1800];
+  let lastError: unknown;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      return await operation();
+    } catch (err) {
+      lastError = err;
+      if (!isTransientNetworkError(err) || attempt === maxAttempts - 1) {
+        throw err;
       }
+      await new Promise((resolve) => setTimeout(resolve, delaysMs[attempt] ?? 1200));
     }
   }
-  return quizScores;
+  throw lastError;
 }
 
 function normalizeRecord(
@@ -188,16 +241,16 @@ function normalizeRecord(
   raw: Record<string, unknown>
 ): StudentCourseProgressRecord {
   const bridge = getBridgeByCollectionCode(courseCode);
-  const completedUnits = Array.isArray(raw.completedUnits)
-    ? raw.completedUnits
-        .filter((u): u is string => typeof u === 'string' && isValidCanonicalUnitKey(u))
-        .slice(0, 60)
-    : [];
-  const completedModules = Array.isArray(raw.completedModules)
-    ? raw.completedModules
-        .filter((m): m is string => typeof m === 'string' && VALID_MODULE_KEYS.has(m))
-        .slice(0, 6)
-    : [];
+  const completedUnits = dedupeCanonicalUnits(
+    Array.isArray(raw.completedUnits) ? (raw.completedUnits as string[]) : []
+  );
+  const visitedUnits = dedupeCanonicalUnits([
+    ...(Array.isArray(raw.visitedUnits) ? (raw.visitedUnits as string[]) : []),
+    ...completedUnits,
+  ]);
+  const completedModules = dedupeModuleKeys(
+    Array.isArray(raw.completedModules) ? (raw.completedModules as string[]) : []
+  );
   const quizScores = sanitizeQuizScoresMap(raw.quizScores);
 
   const projectNotes =
@@ -213,6 +266,7 @@ function normalizeRecord(
     0,
     Math.min(20, Math.floor(Number(raw.lastSubtopicIndex) || 0))
   );
+  const readingMode: ReadingModePreference = raw.readingMode === 'full' ? 'full' : 'subtopics';
   const progressPercent =
     typeof raw.progressPercent === 'number' && Number.isFinite(raw.progressPercent)
       ? Math.max(0, Math.min(100, Math.round(raw.progressPercent)))
@@ -231,15 +285,33 @@ function normalizeRecord(
         ? raw.catalogCourseId
         : bridge?.catalogCourseId || courseCode.toLowerCase(),
     completedUnits,
+    visitedUnits,
     completedModules,
     quizScores,
     lastArea,
     lastSubtopicIndex,
+    readingMode,
     projectNotes,
     projectSubmissionUrl,
     progressPercent,
     createdAt: toDate(raw.createdAt),
     updatedAt: toDate(raw.updatedAt),
+    hasPendingLocalChanges: false,
+  };
+}
+
+function recordToMergeSnapshot(rec: StudentCourseProgressRecord): MergeableProgressSnapshot {
+  return {
+    completedUnits: rec.completedUnits,
+    visitedUnits: rec.visitedUnits,
+    completedModules: rec.completedModules,
+    quizScores: rec.quizScores,
+    lastArea: rec.lastArea,
+    lastSubtopicIndex: rec.lastSubtopicIndex,
+    readingMode: rec.readingMode,
+    projectNotes: rec.projectNotes,
+    projectSubmissionUrl: rec.projectSubmissionUrl,
+    updatedAtMs: rec.updatedAt ? rec.updatedAt.getTime() : 0,
   };
 }
 
@@ -253,15 +325,18 @@ export function createEmptyCourseProgress(
     courseCode,
     catalogCourseId: bridge?.catalogCourseId || courseCode.toLowerCase(),
     completedUnits: [],
+    visitedUnits: [],
     completedModules: [],
     quizScores: {},
     lastArea: 'OVERVIEW',
     lastSubtopicIndex: 0,
+    readingMode: 'subtopics',
     projectNotes: '',
     projectSubmissionUrl: '',
     progressPercent: 0,
     createdAt: null,
     updatedAt: null,
+    hasPendingLocalChanges: false,
   };
 }
 
@@ -270,38 +345,105 @@ export async function getStudentCourseProgress(
   courseCode: CollectionCourseCode
 ): Promise<StudentCourseProgressRecord | null> {
   if (!userId || !isValidCollectionCourseCode(courseCode)) return null;
+  const pending = readPendingOfflineSnapshot(userId, courseCode);
+
+  let cloudRecord: StudentCourseProgressRecord | null = null;
   try {
     const ref = doc(db, 'users', userId, 'courseProgress', courseCode);
-    const snap = await getDoc(ref);
-    if (!snap.exists()) return null;
-    return normalizeRecord(userId, courseCode, snap.data() as Record<string, unknown>);
+    const snap = await withControlledRetries(() => getDoc(ref), 2);
+    if (snap.exists()) {
+      cloudRecord = normalizeRecord(userId, courseCode, snap.data() as Record<string, unknown>);
+    }
   } catch {
-    return null;
+    // Cloud unreachable: fall back to pending temporary local snapshot if available
   }
+
+  if (pending) {
+    const merged = mergeCourseProgressSafely(
+      cloudRecord ? recordToMergeSnapshot(cloudRecord) : null,
+      pending
+    );
+    const base = cloudRecord ?? createEmptyCourseProgress(userId, courseCode);
+    return {
+      ...base,
+      completedUnits: merged.completedUnits,
+      visitedUnits: merged.visitedUnits,
+      completedModules: merged.completedModules,
+      quizScores: merged.quizScores,
+      lastArea: merged.lastArea,
+      lastSubtopicIndex: merged.lastSubtopicIndex,
+      readingMode: merged.readingMode,
+      projectNotes: merged.projectNotes,
+      projectSubmissionUrl: merged.projectSubmissionUrl,
+      progressPercent: merged.progressPercent,
+      updatedAt: new Date(merged.updatedAtMs),
+      hasPendingLocalChanges: true,
+    };
+  }
+
+  return cloudRecord;
 }
 
 export async function listAllStudentCourseProgress(
   userId: string
 ): Promise<StudentCourseProgressRecord[]> {
   if (!userId) return [];
+  const cloudMap = new Map<CollectionCourseCode, StudentCourseProgressRecord>();
   try {
     const colRef = collection(db, 'users', userId, 'courseProgress');
-    const snap = await getDocs(query(colRef, limit(10)));
-    const items: StudentCourseProgressRecord[] = [];
+    const snap = await withControlledRetries(() => getDocs(query(colRef, limit(10))), 2);
     for (const d of snap.docs) {
       if (isValidCollectionCourseCode(d.id)) {
-        items.push(normalizeRecord(userId, d.id, d.data() as Record<string, unknown>));
+        cloudMap.set(d.id, normalizeRecord(userId, d.id, d.data() as Record<string, unknown>));
       }
     }
-    return items;
   } catch {
-    return [];
+    // Return any pending local snapshots below while flagging hasPendingLocalChanges: true
   }
+
+  const allCodes: CollectionCourseCode[] = [
+    'NX-AI-101',
+    'NX-ED-101',
+    'NX-DS-101',
+    'NX-MP-101',
+    'NX-BI-103',
+  ];
+  for (const code of allCodes) {
+    const pending = readPendingOfflineSnapshot(userId, code);
+    if (pending) {
+      const cloudRec = cloudMap.get(code) ?? null;
+      const merged = mergeCourseProgressSafely(
+        cloudRec ? recordToMergeSnapshot(cloudRec) : null,
+        pending
+      );
+      const base = cloudRec ?? createEmptyCourseProgress(userId, code);
+      cloudMap.set(code, {
+        ...base,
+        completedUnits: merged.completedUnits,
+        visitedUnits: merged.visitedUnits,
+        completedModules: merged.completedModules,
+        quizScores: merged.quizScores,
+        lastArea: merged.lastArea,
+        lastSubtopicIndex: merged.lastSubtopicIndex,
+        readingMode: merged.readingMode,
+        projectNotes: merged.projectNotes,
+        projectSubmissionUrl: merged.projectSubmissionUrl,
+        progressPercent: merged.progressPercent,
+        updatedAt: new Date(merged.updatedAtMs),
+        hasPendingLocalChanges: true,
+      });
+    }
+  }
+
+  return Array.from(cloudMap.values());
 }
 
 /**
- * Persists strictly validated self-study progress fields (completedUnits, completedModules,
- * lastArea, projectNotes, projectSubmissionUrl) while preserving server-graded quizScores.
+ * Persists strictly validated self-study progress fields to Cloud Firestore with:
+ * - Controlled exponential-backoff retries on transient network errors
+ * - Idempotent deduplication of units/modules
+ * - Temporary localStorage offline queue if disconnected (never falsely labeled as cloud-synced)
+ * - Preservation of authoritative server-evaluated quizScores
  */
 export async function saveStudentCourseProgress(
   user: User,
@@ -316,28 +458,31 @@ export async function saveStudentCourseProgress(
   const bridge = getBridgeByCollectionCode(courseCode);
   const catalogCourseId = bridge?.catalogCourseId || courseCode.toLowerCase();
 
-  const completedUnits = Array.from(new Set(input.completedUnits))
-    .filter((u) => typeof u === 'string' && isValidCanonicalUnitKey(u))
-    .slice(0, 60);
-  const completedModules = Array.from(new Set(input.completedModules))
-    .filter((m) => VALID_MODULE_KEYS.has(m))
-    .slice(0, 6);
-
+  const completedUnits = dedupeCanonicalUnits(input.completedUnits);
+  const visitedUnits = dedupeCanonicalUnits([
+    ...(input.visitedUnits ?? []),
+    ...completedUnits,
+  ]);
+  const completedModules = dedupeModuleKeys(input.completedModules);
   const preservedQuizScores = sanitizeQuizScoresMap(currentServerQuizScores);
   const projectNotes = input.projectNotes.trim().slice(0, 4000);
   const projectSubmissionUrl = input.projectSubmissionUrl.trim().slice(0, 500);
+  const readingMode: ReadingModePreference =
+    input.readingMode === 'full' ? 'full' : 'subtopics';
 
   if (!isValidHttpsSubmissionUrl(projectSubmissionUrl)) {
     const fallback = createEmptyCourseProgress(user.uid, courseCode);
     return {
       record: fallback,
       syncedToCloud: false,
+      syncStatus: 'error',
       errorMessage: 'El enlace del proyecto debe comenzar con https:// y no contener espacios.',
     };
   }
 
   const lastArea = VALID_AREAS.has(input.lastArea) ? input.lastArea : 'OVERVIEW';
   const lastSubtopicIndex = Math.max(0, Math.min(20, Math.floor(input.lastSubtopicIndex || 0)));
+  const nowMs = Date.now();
   const progressPercent = calculateStudentProgressPercent(
     completedModules,
     preservedQuizScores,
@@ -345,86 +490,188 @@ export async function saveStudentCourseProgress(
     projectSubmissionUrl
   );
 
+  const pendingSnapshot: MergeableProgressSnapshot = {
+    completedUnits,
+    visitedUnits,
+    completedModules,
+    quizScores: preservedQuizScores,
+    lastArea,
+    lastSubtopicIndex,
+    readingMode,
+    projectNotes,
+    projectSubmissionUrl,
+    updatedAtMs: nowMs,
+  };
+
   const localRecord: StudentCourseProgressRecord = {
     userId: user.uid,
     courseCode,
     catalogCourseId,
     completedUnits,
+    visitedUnits,
     completedModules,
     quizScores: preservedQuizScores,
     lastArea,
     lastSubtopicIndex,
+    readingMode,
     projectNotes,
     projectSubmissionUrl,
     progressPercent,
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: new Date(nowMs),
+    updatedAt: new Date(nowMs),
+    hasPendingLocalChanges: false,
   };
 
+  // Explicit offline detection before attempting network write
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    writePendingOfflineSnapshot(user.uid, courseCode, pendingSnapshot);
+    return {
+      record: { ...localRecord, hasPendingLocalChanges: true },
+      syncedToCloud: false,
+      syncStatus: 'pending_offline',
+      errorMessage:
+        'Sin conexión a internet. Tu avance se guardó temporalmente en este dispositivo y se sincronizará con Firestore al reconectar.',
+    };
+  }
+
   try {
-    await syncUserProfile(user);
+    await withControlledRetries(async () => {
+      await syncUserProfile(user);
 
-    const ref = doc(db, 'users', user.uid, 'courseProgress', courseCode);
-    const existing = await getDoc(ref);
+      const ref = doc(db, 'users', user.uid, 'courseProgress', courseCode);
+      const existing = await getDoc(ref);
 
-    if (!existing.exists()) {
-      await setDoc(ref, {
-        userId: user.uid,
-        courseCode,
-        catalogCourseId,
-        completedUnits,
-        completedModules,
-        quizScores: preservedQuizScores,
-        lastArea,
-        lastSubtopicIndex,
-        projectNotes,
-        projectSubmissionUrl,
-        progressPercent,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    } else {
-      // Always preserve authoritative quizScores already stored in Firestore
-      const storedScores = sanitizeQuizScoresMap(
-        (existing.data() as Record<string, unknown>).quizScores
-      );
-      const safeProgressPercent = calculateStudentProgressPercent(
-        completedModules,
-        storedScores,
-        projectNotes,
-        projectSubmissionUrl
-      );
-      await updateDoc(ref, {
-        completedUnits,
-        completedModules,
-        lastArea,
-        lastSubtopicIndex,
-        projectNotes,
-        projectSubmissionUrl,
-        progressPercent: safeProgressPercent,
-        updatedAt: serverTimestamp(),
-      });
-      localRecord.quizScores = storedScores;
-      localRecord.progressPercent = safeProgressPercent;
-    }
+      if (!existing.exists()) {
+        await setDoc(ref, {
+          userId: user.uid,
+          courseCode,
+          catalogCourseId,
+          completedUnits,
+          visitedUnits,
+          completedModules,
+          quizScores: preservedQuizScores,
+          lastArea,
+          lastSubtopicIndex,
+          readingMode,
+          projectNotes,
+          projectSubmissionUrl,
+          progressPercent,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+      } else {
+        // Preserve authoritative quizScores already stored in Firestore and avoid losing visitedUnits
+        const existingData = existing.data() as Record<string, unknown>;
+        const storedScores = sanitizeQuizScoresMap(existingData.quizScores);
+        const existingVisited = Array.isArray(existingData.visitedUnits)
+          ? (existingData.visitedUnits as string[])
+          : [];
+        const mergedVisited = dedupeCanonicalUnits([
+          ...existingVisited,
+          ...visitedUnits,
+          ...completedUnits,
+        ]);
+        const safeProgressPercent = calculateStudentProgressPercent(
+          completedModules,
+          storedScores,
+          projectNotes,
+          projectSubmissionUrl
+        );
+        await updateDoc(ref, {
+          completedUnits,
+          visitedUnits: mergedVisited,
+          completedModules,
+          lastArea,
+          lastSubtopicIndex,
+          readingMode,
+          projectNotes,
+          projectSubmissionUrl,
+          progressPercent: safeProgressPercent,
+          updatedAt: serverTimestamp(),
+        });
+        localRecord.visitedUnits = mergedVisited;
+        localRecord.quizScores = storedScores;
+        localRecord.progressPercent = safeProgressPercent;
+      }
+    }, 3);
 
-    return { record: localRecord, syncedToCloud: true };
+    clearPendingOfflineSnapshot(user.uid, courseCode);
+    return {
+      record: { ...localRecord, hasPendingLocalChanges: false },
+      syncedToCloud: true,
+      syncStatus: 'saved',
+    };
   } catch (err) {
     const rawMsg = err instanceof Error ? err.message : '';
     const isPermDenied = /permission|PERMISSION_DENIED/i.test(rawMsg);
+    if (!isPermDenied) {
+      writePendingOfflineSnapshot(user.uid, courseCode, pendingSnapshot);
+      return {
+        record: { ...localRecord, hasPendingLocalChanges: true },
+        syncedToCloud: false,
+        syncStatus: 'pending_offline',
+        errorMessage:
+          'Fallo temporal de conexión con la nube. Cambio conservado en cola local para reintentar automáticamente al reconectar.',
+      };
+    }
+
     return {
-      record: localRecord,
+      record: { ...localRecord, hasPendingLocalChanges: true },
       syncedToCloud: false,
-      errorMessage: isPermDenied
-        ? 'Las reglas de Firestore en producción aún deben desplegarse para habilitar el guardado en la nube.'
-        : 'No fue posible sincronizar tu progreso en la nube en este momento. Intenta nuevamente.',
+      syncStatus: 'error',
+      errorMessage:
+        'Las reglas de Firestore en Firebase Console aún deben desplegarse para permitir el guardado en la nube de courseProgress.',
     };
   }
 }
 
 /**
- * Submits student quiz answers (A/B/C/D) to the backend for authoritative server-side grading.
- * Never sends or trusts client-calculated scores.
+ * Flushes any pending offline snapshot for a course using conflict-safe union merging
+ * so reconnection NEVER duplicates items or overwrites newer cloud records.
+ */
+export async function flushPendingCourseProgress(
+  user: User,
+  courseCode: CollectionCourseCode
+): Promise<SaveProgressResult | null> {
+  if (!user?.uid || !isValidCollectionCourseCode(courseCode)) return null;
+  const pending = readPendingOfflineSnapshot(user.uid, courseCode);
+  if (!pending) return null;
+
+  let cloudRec: StudentCourseProgressRecord | null = null;
+  try {
+    const ref = doc(db, 'users', user.uid, 'courseProgress', courseCode);
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      cloudRec = normalizeRecord(user.uid, courseCode, snap.data() as Record<string, unknown>);
+    }
+  } catch {
+    return null;
+  }
+
+  const merged = mergeCourseProgressSafely(
+    cloudRec ? recordToMergeSnapshot(cloudRec) : null,
+    pending
+  );
+  return saveStudentCourseProgress(
+    user,
+    courseCode,
+    {
+      completedUnits: merged.completedUnits,
+      visitedUnits: merged.visitedUnits,
+      completedModules: merged.completedModules,
+      lastArea: merged.lastArea,
+      lastSubtopicIndex: merged.lastSubtopicIndex,
+      readingMode: merged.readingMode,
+      projectNotes: merged.projectNotes,
+      projectSubmissionUrl: merged.projectSubmissionUrl,
+    },
+    merged.quizScores
+  );
+}
+
+/**
+ * Submits student quiz answers (A/B/C/D) to the backend for server-side evaluation.
+ * Correct answer keys remain exclusively on the server.
  */
 export async function submitQuizAnswersToServer(
   courseCode: CollectionCourseCode,
@@ -433,7 +680,7 @@ export async function submitQuizAnswersToServer(
 ): Promise<ServerQuizSubmissionResponse> {
   const currentUser = auth.currentUser;
   if (!currentUser) {
-    throw new Error('Debes iniciar sesión para evaluar y guardar tu intento.');
+    throw new Error('Debes iniciar sesión para evaluar y guardar tu práctica.');
   }
 
   const token = await currentUser.getIdToken();
@@ -450,7 +697,7 @@ export async function submitQuizAnswersToServer(
     error?: string;
   };
   if (!res.ok) {
-    throw new Error(data.error || 'No se pudo evaluar el cuestionario en el servidor.');
+    throw new Error(data.error || 'No se pudo evaluar la práctica en el servidor.');
   }
   return data as ServerQuizSubmissionResponse;
 }

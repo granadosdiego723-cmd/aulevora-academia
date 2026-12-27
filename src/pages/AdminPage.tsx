@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   CreditCard,
+  Database,
   DollarSign,
   ExternalLink,
   FileCheck2,
@@ -25,6 +26,7 @@ import {
 import { COURSES, SCHOOLS, WORKSHOPS } from '../data/academyData';
 import { AdminFinanceTabs } from '../components/AdminFinanceTabs';
 import { AdminAcademicDocsTab } from '../components/AdminAcademicDocsTab';
+import { AdminBackupTab } from '../components/AdminBackupTab';
 import { NexusLoader } from '../components/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -95,7 +97,8 @@ type AdminTab =
   | 'resources'
   | 'memberships'
   | 'payments'
-  | 'certificates';
+  | 'certificates'
+  | 'backup';
 
 const MODALITIES: Modality[] = [
   'En vivo síncrono',
@@ -672,6 +675,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         { id: 'memberships', label: 'Membresías', icon: CreditCard },
         { id: 'payments', label: 'Pagos', icon: DollarSign },
         { id: 'certificates', label: 'Certificados', icon: Award },
+        { id: 'backup', label: 'Respaldo (JSON)', icon: Database },
       ],
     },
   ];
@@ -689,6 +693,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     memberships: 'Gestión de membresías estudiantiles',
     payments: 'Control de pagos e ingresos reales',
     certificates: 'Emisión y verificación de certificados',
+    backup: 'Respaldo manual y verificación de integridad (JSON)',
   };
 
   return (
@@ -1981,6 +1986,22 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             </div>
           ) : activeTab === 'academic_docs' ? (
             <AdminAcademicDocsTab />
+          ) : activeTab === 'backup' ? (
+            <AdminBackupTab
+              users={users}
+              enrollments={enrollments}
+              assignments={assignments}
+              workshopRegs={workshopRegs}
+              inquiries={inquiries}
+              managedCourses={managedCourses}
+              managedWorkshops={managedWorkshops}
+              allAuthorizations={allAuthorizations}
+              allAssessments={allAssessments}
+              allResources={allResources}
+              memberships={memberships}
+              payments={payments}
+              certificates={certificates}
+            />
           ) : (
             <AdminFinanceTabs
               activeSection={activeTab}
