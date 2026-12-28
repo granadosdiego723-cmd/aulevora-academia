@@ -14,10 +14,13 @@ import type { LegalDocSlug, PageRoute, PortalRoute } from '../types/academy';
 import { EDITORIAL_IMAGES, EditorialImageFrame, NexusLoader } from '../components/MotionPrimitives';
 import { KineticWordReveal } from '../components/CinematicPrimitives';
 import { AulevoraLogo } from '../components/AulevoraLogo';
+import { consumePendingPurchase, peekPendingPurchase } from '../config/aulevoraConfig';
+import { getCourseById } from '../data/academyData';
 
 interface AccessPageProps {
   onNavigate: (route: PageRoute) => void;
   onOpenLegalDoc: (slug?: LegalDocSlug) => void;
+  onResumePendingPurchase?: (courseId: string) => void;
 }
 
 const PORTAL_META: Record<
@@ -42,7 +45,11 @@ const PORTAL_META: Record<
   },
 };
 
-export function AccessPage({ onNavigate, onOpenLegalDoc }: AccessPageProps) {
+export function AccessPage({
+  onNavigate,
+  onOpenLegalDoc,
+  onResumePendingPurchase,
+}: AccessPageProps) {
   const {
     user,
     authReady,
@@ -58,15 +65,22 @@ export function AccessPage({ onNavigate, onOpenLegalDoc }: AccessPageProps) {
   } = useAuth();
 
   const redirectedRef = useRef(false);
+  const pendingCourseId = peekPendingPurchase();
+  const pendingCourse = pendingCourseId ? getCourseById(pendingCourseId) : null;
 
-  // Automatic post-login redirect based on backend-verified role
+  // Automatic post-login redirect: returns to pending purchase if present, else authorized portal
   useEffect(() => {
     if (!authReady || sessionLoading || !rbacSession) return;
     if (rbacSession.status !== 'active') return;
     if (redirectedRef.current) return;
     redirectedRef.current = true;
+    const savedCourse = consumePendingPurchase();
+    if (savedCourse && onResumePendingPurchase) {
+      onResumePendingPurchase(savedCourse);
+      return;
+    }
     onNavigate(rbacSession.defaultPortal);
-  }, [authReady, sessionLoading, rbacSession, onNavigate]);
+  }, [authReady, sessionLoading, rbacSession, onNavigate, onResumePendingPurchase]);
 
   const handleUnifiedSignIn = async () => {
     clearAuthError();
@@ -74,6 +88,11 @@ export function AccessPage({ onNavigate, onOpenLegalDoc }: AccessPageProps) {
     const result = await signInAndResolveSession();
     if (result && result.session.status === 'active') {
       redirectedRef.current = true;
+      const savedCourse = consumePendingPurchase();
+      if (savedCourse && onResumePendingPurchase) {
+        onResumePendingPurchase(savedCourse);
+        return;
+      }
       onNavigate(result.session.defaultPortal);
     }
   };
@@ -161,9 +180,18 @@ export function AccessPage({ onNavigate, onOpenLegalDoc }: AccessPageProps) {
                   <KeyRound className="w-3.5 h-3.5" />
                   Autenticación institucional
                 </div>
-                <h2 className="font-display text-2xl font-semibold text-[#F4F5FA]">
-                  Ingresar a NEXUS ACADEMY
+                <h2 className="font-display text-2xl font-semibold text-[#FFFFFF]">
+                  Ingresar a AULEVORA
                 </h2>
+                {pendingCourse && (
+                  <div className="p-3.5 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/45 text-xs text-[#F5F7FA]">
+                    Inicia sesión con Google para continuar la compra de{' '}
+                    <strong>
+                      {pendingCourse.code} — {pendingCourse.title} ($250 MXN)
+                    </strong>
+                    .
+                  </div>
+                )}
               </div>
 
               {!authReady || sessionLoading ? (
@@ -272,26 +300,43 @@ export function AccessPage({ onNavigate, onOpenLegalDoc }: AccessPageProps) {
                     type="button"
                     onClick={() => void handleUnifiedSignIn()}
                     disabled={authBusy}
-                    className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl nexus-btn-primary disabled:opacity-60 text-sm font-medium cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl au-google-btn disabled:opacity-60 text-sm sm:text-base font-semibold shadow-md transition-transform hover:-translate-y-0.5 cursor-pointer"
                   >
                     {authBusy ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <Loader2 className="w-5 h-5 animate-spin" />
                     ) : (
-                      <LogIn className="w-4 h-4" />
+                      <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          fill="#4285F4"
+                          d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"
+                        />
+                        <path
+                          fill="#34A853"
+                          d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24Z"
+                        />
+                        <path
+                          fill="#FBBC05"
+                          d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09Z"
+                        />
+                        <path
+                          fill="#EA4335"
+                          d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z"
+                        />
+                      </svg>
                     )}
-                    {authBusy ? 'Iniciando sesión...' : 'Continuar con Google'}
+                    {authBusy ? 'Conectando con Google...' : 'CONTINUAR CON GOOGLE'}
                   </button>
 
                   {authError && (
-                    <p role="alert" className="text-xs text-[#FF8A8A]">
+                    <p role="alert" className="text-xs text-[#F87171]">
                       {authError}
                     </p>
                   )}
 
-                  <div className="p-4 rounded-xl bg-[#090B14] hairline-border space-y-2 text-xs text-[#9BA3BE] leading-relaxed">
+                  <div className="p-4 rounded-xl bg-[#0E1422] hairline-border space-y-2 text-xs text-[#C4CAD4] leading-relaxed">
                     <p>
-                      <span className="text-[#F4F5FA] font-medium">Acceso exclusivo con cuenta Google:</span>{' '}
-                      NEXUS ACADEMY no almacena contraseñas locales. Si olvidaste la contraseña de tu cuenta Google, puedes recuperarla directamente en{' '}
+                      <span className="text-[#FFFFFF] font-medium">Acceso exclusivo con cuenta Google:</span>{' '}
+                      AULEVORA no solicita contraseñas ni formularios de registro locales. Si olvidaste la contraseña de tu cuenta Google, puedes recuperarla en{' '}
                       <a
                         href="https://accounts.google.com/signin/recovery"
                         target="_blank"

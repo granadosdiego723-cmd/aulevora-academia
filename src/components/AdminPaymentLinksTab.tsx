@@ -14,8 +14,10 @@ import { COURSES } from '../data/academyData';
 import {
   deletePaymentLinkApi,
   savePaymentLinkApi,
+  saveStoreConfigApi,
   saveTransferInstructionsApi,
 } from '../services/salesService';
+import { fetchPublicStoreConfig } from '../config/aulevoraConfig';
 import type {
   PaymentLinkRecord,
   PaymentLinkStatus,
@@ -57,6 +59,28 @@ export function AdminPaymentLinksTab({
   const [tChannel, setTChannel] = useState(transferInstructions?.contactChannel ?? '');
   const [tInstructions, setTInstructions] = useState(transferInstructions?.instructions ?? '');
   const [savingTransfer, setSavingTransfer] = useState(false);
+
+  // Official WhatsApp config state
+  const [waNumberInput, setWaNumberInput] = useState('');
+  const [savingWa, setSavingWa] = useState(false);
+
+  const handleSaveWhatsApp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingWa(true);
+    try {
+      const res = await saveStoreConfigApi({ whatsappNumber: waNumberInput });
+      await fetchPublicStoreConfig(true);
+      onFeedback(
+        res.whatsappNumber
+          ? `Número oficial de WhatsApp actualizado (${res.whatsappNumber}).`
+          : 'Número oficial de WhatsApp limpiado.'
+      );
+    } catch (err) {
+      onError(err instanceof Error ? err.message : 'No se pudo actualizar WhatsApp.');
+    } finally {
+      setSavingWa(false);
+    }
+  };
 
   const resetLinkForm = () => {
     setEditingId(undefined);
@@ -169,6 +193,62 @@ export function AdminPaymentLinksTab({
 
   return (
     <div className="space-y-8">
+      {/* Official WhatsApp Configuration + 8-Course Link Coverage */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <form
+          onSubmit={handleSaveWhatsApp}
+          className="bg-[#101426] hairline-border rounded-2xl p-6 space-y-4"
+        >
+          <h3 className="font-display text-base font-semibold text-[#FFFFFF]">
+            Configuración de WhatsApp oficial
+          </h3>
+          <p className="text-xs text-[#C4CAD4]">
+            Centraliza <code className="text-[#60A5FA]">[NUMERO_WHATSAPP_OFICIAL]</code> en formato
+            internacional sin espacios ni signos (ej. <code>5215512345678</code>). Se reflejará en
+            encabezado, pie de página, tarjetas y botón flotante.
+          </p>
+          <input
+            type="text"
+            maxLength={18}
+            placeholder="521XXXXXXXXXX"
+            value={waNumberInput}
+            onChange={(e) => setWaNumberInput(e.target.value)}
+            className="w-full px-3 py-2 text-sm rounded-lg border"
+          />
+          <button
+            type="submit"
+            disabled={savingWa}
+            className="px-4 py-2 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer disabled:opacity-50"
+          >
+            {savingWa ? 'Guardando...' : 'Guardar número de WhatsApp'}
+          </button>
+        </form>
+
+        <div className="bg-[#101426] hairline-border rounded-2xl p-6 space-y-3">
+          <h3 className="font-display text-base font-semibold text-[#FFFFFF]">
+            Estado de enlaces de compra directa (8 programas AU)
+          </h3>
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            {COURSES.map((c) => {
+              const active = paymentLinks.some(
+                (l) => l.courseId === c.id && l.status === 'active'
+              );
+              return (
+                <div
+                  key={c.id}
+                  className="px-3 py-2 rounded-lg bg-[#0E1422] border border-[#243049] flex items-center justify-between gap-2"
+                >
+                  <span className="font-mono-tabular text-[#FFFFFF]">{c.code}</span>
+                  <span className={active ? 'text-[#34D399] font-semibold' : 'text-[#F87171]'}>
+                    {active ? 'Activo' : 'Falta enlace'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
       {/* Security reminder */}
       <div className="p-4 rounded-xl bg-[#101426] hairline-border border-[#00E5FF]/30 flex items-start gap-3">
         <ShieldAlert className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />

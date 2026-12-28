@@ -50,6 +50,26 @@ export interface SalesRouteDeps {
   firestoreGet?: (relativePath: string, bearerToken: string) => Promise<FirestoreRestDocument | null>;
   firestoreCommit?: (writes: FirestoreCommitWrite[], bearerToken: string) => Promise<void>;
   firestoreDelete?: (relativePath: string, bearerToken: string) => Promise<void>;
+  webhookSecret?: string;
+  onWebhookGrantAccess?: (params: {
+    paymentId: string;
+    studentUid: string;
+    studentEmail: string;
+    courseId: string;
+    courseCode: string;
+    amountMxn: number;
+    provider: string;
+  }) => Promise<void>;
+}
+
+interface RuntimeCheckoutLink {
+  courseId: string;
+  courseCode: string;
+  courseTitle: string;
+  providerName: string;
+  paymentUrl: string;
+  priceMxn: number;
+  acceptedMethods: string;
 }
 
 function makeDocId(prefix: string): string {
@@ -80,6 +100,151 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
   const fsGet = deps.firestoreGet ?? firestoreRestGet;
   const fsCommit = deps.firestoreCommit ?? firestoreRestCommit;
   const fsDelete = deps.firestoreDelete ?? firestoreRestDelete;
+
+  // Runtime store config cache (populated from env vars + Admin updates; zero hardcoded personal data)
+  let runtimeWhatsAppNumber = (
+    process.env.WHATSAPP_NUMBER ||
+    process.env.VITE_WHATSAPP_NUMBER ||
+    ''
+  ).replace(/\D+/g, '');
+  const runtimeCheckoutLinks = new Map<string, RuntimeCheckoutLink>();
+  const processedWebhookIds = new Set<string>();
+
+  // Public read-only store config (WhatsApp number + active https:// checkout links only)
+  app.get('/api/store/config', (_req, res) => {
+    const checkoutLinks: Record<string, RuntimeCheckoutLink> = {};
+    for (const [code, item] of runtimeCheckoutLinks.entries()) {
+      checkoutLinks[code] = item;
+    }
+    res.json({
+      whatsappNumber: runtimeWhatsAppNumber,
+      checkoutLinks,
+    });
+  });
+
+  // Admin: update official WhatsApp number (SUPER_ADMIN exclusive)
+  app.put(
+    '/api/admin/store-config',
+    requireAuth,
+    requireSuperAdmin,
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const rawNumber = typeof req.body?.whatsappNumber === 'string' ? req.body.whatsappNumber : '';
+        const digits = rawNumber.replace(/\D+/g, '').slice(0, 18);
+        if (digits.length > 0 && digits.length < 10) {
+          res.status(400).json({
+            error: 'El número de WhatsApp debe incluir lada internacional (mínimo 10 dígitos, ej. 521XXXXXXXXXX).',
+          });
+          return;
+        }
+        runtimeWhatsAppNumber = digits;
+        res.json({ ok: true, whatsappNumber: runtimeWhatsAppNumber });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'No se pudo actualizar la configuración.';
+        res.status(500).json({ error: msg });
+      }
+    }
+  );
+
+  // Secure Payment Webhook (HMAC-SHA256 verified + strict idempotency + MXN amount/status validation)
+  app.post('/api/webhooks/payments', async (req, res) => {
+    try {
+      const secret = deps.webhookSecret ?? process.env.PAYMENT_WEBHOOK_SECRET ?? '';
+      if (!secret || secret.length < 16) {
+        res.status(503).json({
+          error:
+            'Webhook de pagos no configurado en este entorno. Define PAYMENT_WEBHOOK_SECRET para habilitar confirmaciones automáticas.',
+          code: 'WEBHOOK_NOT_CONFIGURED',
+        });
+        return;
+      }
+
+      const providedSig = String(req.headers['x-aulevora-signature'] || '').trim();
+      if (!providedSig) {
+        res.status(401).json({ error: 'Firma de webhook ausente.', code: 'MISSING_SIGNATURE' });
+        return;
+      }
+
+      const rawPayload = JSON.stringify(req.body ?? {});
+      const expectedSig = crypto
+        .createHmac('sha256', secret)
+        .update(rawPayload)
+        .digest('hex');
+
+      const sigBuf = Buffer.from(providedSig, 'utf8');
+      const expBuf = Buffer.from(expectedSig, 'utf8');
+      if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+        res.status(401).json({ error: 'Firma de webhook inválida.', code: 'INVALID_SIGNATURE' });
+        return;
+      }
+
+      const paymentId = typeof req.body?.paymentId === 'string' ? req.body.paymentId.trim() : '';
+      const status = typeof req.body?.status === 'string' ? req.body.status.trim().toLowerCase() : '';
+      const currency = typeof req.body?.currency === 'string' ? req.body.currency.trim().toUpperCase() : '';
+      const amountMxn = Number(req.body?.amountMxn ?? 0);
+      const studentUid = typeof req.body?.studentUid === 'string' ? req.body.studentUid.trim() : '';
+      const studentEmail = normalizeEmail(req.body?.studentEmail);
+      const courseId = typeof req.body?.courseId === 'string' ? req.body.courseId.trim() : '';
+      const provider = typeof req.body?.provider === 'string' ? req.body.provider.trim().slice(0, 60) : 'external';
+
+      if (!SAFE_ID_REGEX.test(paymentId)) {
+        res.status(400).json({ error: 'Identificador de pago inválido.' });
+        return;
+      }
+
+      // Idempotency guard: never process the same payment twice
+      if (processedWebhookIds.has(paymentId)) {
+        res.status(200).json({ ok: true, duplicate: true, paymentId });
+        return;
+      }
+
+      if (status !== 'approved' && status !== 'paid') {
+        res.status(200).json({
+          ok: true,
+          granted: false,
+          status,
+          message: 'El pago no está aprobado; no se concede acceso.',
+        });
+        return;
+      }
+
+      if (currency !== 'MXN' || !Number.isFinite(amountMxn) || amountMxn < 250) {
+        res.status(400).json({ error: 'Moneda o importe inválido (requiere >= $250 MXN).' });
+        return;
+      }
+
+      const course = getCourseById(courseId);
+      if (!course || !SAFE_ID_REGEX.test(studentUid) || !VALID_EMAIL_REGEX.test(studentEmail)) {
+        res.status(400).json({ error: 'Datos de curso o identidad de estudiante inválidos.' });
+        return;
+      }
+
+      if (deps.onWebhookGrantAccess) {
+        await deps.onWebhookGrantAccess({
+          paymentId,
+          studentUid,
+          studentEmail,
+          courseId: course.id,
+          courseCode: course.code,
+          amountMxn,
+          provider,
+        });
+      }
+
+      processedWebhookIds.add(paymentId);
+      res.status(200).json({
+        ok: true,
+        granted: true,
+        duplicate: false,
+        paymentId,
+        studentUid,
+        courseCode: course.code,
+      });
+    } catch {
+      res.status(500).json({ error: 'Error procesando webhook de pago.' });
+    }
+  });
 
   // =========================================================================
   // 1. ENLACES DE PAGO EXTERNOS (SUPER_ADMIN exclusive)
@@ -186,6 +351,19 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
         ];
 
         await fsCommit(writes, rbac.bearerToken);
+        if (status === 'active') {
+          runtimeCheckoutLinks.set(course.code, {
+            courseId: course.id,
+            courseCode: course.code,
+            courseTitle: course.title,
+            providerName,
+            paymentUrl,
+            priceMxn: Math.round(priceMxn),
+            acceptedMethods,
+          });
+        } else {
+          runtimeCheckoutLinks.delete(course.code);
+        }
         res.json({ ok: true, id: linkId, courseCode: course.code, status });
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'No se pudo guardar el enlace de pago.';

@@ -8,6 +8,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { PortalGuard } from './components/PortalGuard';
 import { NEXUS_EASE, NexusLoader, PageTransition, ScrollProgressBar } from './components/MotionPrimitives';
 import {
@@ -110,7 +111,7 @@ function parseHashRoute(): { route: PageRoute; param: string | null; invalidPath
 function RouteSuspenseFallback() {
   return (
     <div className="min-h-[50vh] flex items-center justify-center px-5">
-      <NexusLoader label="Cargando vista de NEXUS ACADEMY..." />
+      <NexusLoader label="Cargando AULEVORA..." />
     </div>
   );
 }
@@ -334,17 +335,13 @@ function NexusAppShell() {
               />
             )}
 
-            {route === 'contacto' && (
-              <ContactPage
-                onOpenAssistant={handleOpenAssistant}
-                onOpenLegalDoc={handleOpenLegalDoc}
-              />
-            )}
+            {route === 'contacto' && <ContactPage onNavigate={navigate} />}
 
             {route === 'acceso' && (
               <AccessPage
                 onNavigate={navigate}
                 onOpenLegalDoc={handleOpenLegalDoc}
+                onResumePendingPurchase={(courseId) => handleStartEnrollment(courseId)}
               />
             )}
 
@@ -488,6 +485,7 @@ function NexusAppShell() {
           </motion.div>
         )}
       </AnimatePresence>
+      {!isPortalRoute && <WhatsAppFloatingButton onNavigate={navigate} />}
     </div>
   );
 }

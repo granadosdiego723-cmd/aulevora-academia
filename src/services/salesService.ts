@@ -269,6 +269,18 @@ export async function grantSalesAccessApi(
   return parseJson(res);
 }
 
+export async function saveStoreConfigApi(payload: {
+  whatsappNumber: string;
+}): Promise<{ ok: true; whatsappNumber: string }> {
+  const headers = await getBearerHeaders();
+  const res = await fetch('/api/admin/store-config', {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify(payload),
+  });
+  return parseJson(res);
+}
+
 export async function revokeSalesAccessApi(
   requestId: string,
   reason?: string

@@ -237,10 +237,10 @@ export function CampusPage({
 
             <nav aria-label="Navegación NEXUS CAMPUS" className="space-y-1">
               {[
-                { id: 'courses' as CampusTab, label: 'Cursos autorizados', icon: BookOpen },
-                { id: 'applications' as CampusTab, label: 'Mis solicitudes', icon: FileText },
-                { id: 'activity' as CampusTab, label: 'Workshops y consultas', icon: Calendar },
-                { id: 'credentials' as CampusTab, label: 'Certificados y membresía', icon: Award },
+                { id: 'courses' as CampusTab, label: 'Mis programas', icon: BookOpen },
+                { id: 'applications' as CampusTab, label: 'Historial de compras', icon: FileText },
+                { id: 'activity' as CampusTab, label: 'Actividad', icon: Calendar },
+                { id: 'credentials' as CampusTab, label: 'Constancias', icon: Award },
                 { id: 'profile' as CampusTab, label: 'Mi perfil', icon: UserCircle },
               ].map((item) => {
                 const Icon = item.icon;
@@ -322,15 +322,15 @@ export function CampusPage({
                 <p className="font-mono-tabular text-xs text-[#00E5FF]">
                   Espacio personal aislado · Datos protegidos por cuenta
                 </p>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F5FA]">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FFFFFF]">
                   {activeTab === 'courses'
-                    ? 'Mis cursos autorizados'
+                    ? 'MIS PROGRAMAS'
                     : activeTab === 'applications'
-                    ? 'Historial de solicitudes de inscripción'
+                    ? 'Historial de compras y accesos'
                     : activeTab === 'activity'
-                    ? 'Workshops y consultas enviadas'
+                    ? 'Actividad reciente'
                     : activeTab === 'credentials'
-                    ? 'Certificados, membresías y comprobantes'
+                    ? 'Constancias y comprobantes'
                     : 'Información de mi cuenta'}
                 </h2>
               </div>
@@ -673,27 +673,28 @@ export function CampusPage({
                     />
                   </div>
                   <div className="p-8 sm:p-10 space-y-5">
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F4F5FA]">
-                      Todavía no tienes cursos autorizados en tu Campus
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#FFFFFF]">
+                      Todavía no tienes programas en tu biblioteca
                     </h3>
-                    <p className="text-sm text-[#9BA3BE] leading-relaxed max-w-2xl">
-                      Explora los 8 programas oficiales de AULEVORA ($250 MXN por programa · modalidad 100 % asíncrona) y envía tu solicitud de inscripción. Una vez confirmado tu pago, el programa aparecerá habilitado automáticamente aquí.
+                    <p className="text-sm text-[#C4CAD4] leading-relaxed max-w-2xl">
+                      Todavía no tienes programas en tu biblioteca. Explora nuestra oferta académica
+                      y encuentra el programa ideal para ti.
                     </p>
                     <div className="flex flex-wrap gap-3">
                       <button
                         type="button"
                         onClick={() => onNavigate('catalogo')}
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-sm font-medium cursor-pointer"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl au-btn-red text-sm font-semibold cursor-pointer"
                       >
-                        Explorar catálogo inicial
+                        Explorar programas
                         <ArrowRight className="w-4 h-4" />
                       </button>
                       <button
                         type="button"
-                        onClick={() => onNavigate('inscripciones')}
-                        className="inline-flex items-center px-5 py-3 rounded-xl nexus-btn-secondary text-sm cursor-pointer"
+                        onClick={() => onNavigate('contacto')}
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-sm font-semibold cursor-pointer"
                       >
-                        Ir a Inscripciones
+                        Soporte por WhatsApp
                       </button>
                     </div>
                   </div>

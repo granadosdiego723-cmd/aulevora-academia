@@ -1077,6 +1077,142 @@ test('AULEVORA Scenarios A-G: Manual sales, payment verification, pending accoun
     assert.match(rulesText, /data\.currency == 'MXN'/);
     assert.match(rulesText, /data\.currency == 'USD'/);
     assert.match(rulesText, /isAuthorizedStudentForCourse\(incoming\(\)\.catalogCourseId\)/);
+
+    // Verify public store config exposes active checkout link without leaking admin secrets
+    const storeRes = await fetch(`${baseUrl}/api/store/config`);
+    assert.equal(storeRes.status, 200);
+    const storeJson = (await storeRes.json()) as {
+      whatsappNumber: string;
+      checkoutLinks: Record<string, { paymentUrl: string; priceMxn: number }>;
+    };
+    assert.equal(storeJson.checkoutLinks['AU-WR-101']?.paymentUrl, 'https://mpago.la/test-nx-wr-101');
+    assert.equal(storeJson.checkoutLinks['AU-WR-101']?.priceMxn, 250);
+
+    // Verify unconfigured payment webhook returns 503 (never accepts unsigned browser payloads)
+    const unsignedWebhook = await fetch(`${baseUrl}/api/webhooks/payments`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        paymentId: 'pay_test_1',
+        status: 'approved',
+        currency: 'MXN',
+        amountMxn: 250,
+        studentUid: TEST_USERS.student_a.uid,
+        studentEmail: TEST_USERS.student_a.email,
+        courseId: 'ai-intro-ia-cero',
+      }),
+    });
+    assert.equal(unsignedWebhook.status, 503);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('AULEVORA Payment Webhook: Enforces HMAC-SHA256 signature, rejects tampered/pending payments, and guarantees idempotency on duplicate events', async () => {
+  const cryptoMod = await import('node:crypto');
+  const webhookSecret = 'test_webhook_secret_32_bytes_minimum_value';
+  const grantedCalls: Array<{ paymentId: string; studentUid: string; courseCode: string }> = [];
+
+  const app = express();
+  app.use(express.json());
+  registerSalesRoutes(app, {
+    webhookSecret,
+    onWebhookGrantAccess: async (params) => {
+      grantedCalls.push({
+        paymentId: params.paymentId,
+        studentUid: params.studentUid,
+        courseCode: params.courseCode,
+      });
+    },
+  });
+
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  const signPayload = (body: Record<string, unknown>) =>
+    cryptoMod.createHmac('sha256', webhookSecret).update(JSON.stringify(body)).digest('hex');
+
+  try {
+    const validPayload = {
+      paymentId: 'mp_tx_2026_001',
+      status: 'approved',
+      currency: 'MXN',
+      amountMxn: 250,
+      studentUid: TEST_USERS.student_a.uid,
+      studentEmail: TEST_USERS.student_a.email,
+      courseId: 'ai-intro-ia-cero',
+      provider: 'mercadopago',
+    };
+
+    // 1. Missing signature -> 401
+    assert.equal(
+      (
+        await fetch(`${baseUrl}/api/webhooks/payments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(validPayload),
+        })
+      ).status,
+      401
+    );
+
+    // 2. Invalid signature -> 401
+    assert.equal(
+      (
+        await fetch(`${baseUrl}/api/webhooks/payments`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Aulevora-Signature': 'forged_sig',
+          },
+          body: JSON.stringify(validPayload),
+        })
+      ).status,
+      401
+    );
+
+    // 3. Pending payment with valid signature -> 200 but granted: false
+    const pendingPayload = { ...validPayload, paymentId: 'mp_tx_pending', status: 'pending' };
+    const pendingRes = await fetch(`${baseUrl}/api/webhooks/payments`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Aulevora-Signature': signPayload(pendingPayload),
+      },
+      body: JSON.stringify(pendingPayload),
+    });
+    assert.equal(pendingRes.status, 200);
+    assert.equal(((await pendingRes.json()) as { granted: boolean }).granted, false);
+    assert.equal(grantedCalls.length, 0);
+
+    // 4. Valid approved payment -> 200 granted: true
+    const okRes = await fetch(`${baseUrl}/api/webhooks/payments`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Aulevora-Signature': signPayload(validPayload),
+      },
+      body: JSON.stringify(validPayload),
+    });
+    assert.equal(okRes.status, 200);
+    assert.equal(grantedCalls.length, 1);
+    assert.equal(grantedCalls[0].courseCode, 'AU-AI-101');
+
+    // 5. Duplicate webhook replay -> 200 duplicate: true, does NOT grant twice
+    const dupRes = await fetch(`${baseUrl}/api/webhooks/payments`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Aulevora-Signature': signPayload(validPayload),
+      },
+      body: JSON.stringify(validPayload),
+    });
+    assert.equal(dupRes.status, 200);
+    assert.equal(((await dupRes.json()) as { duplicate: boolean }).duplicate, true);
+    assert.equal(grantedCalls.length, 1);
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
