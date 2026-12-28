@@ -13,6 +13,7 @@ import { useAuth } from '../context/AuthContext';
 import type { LegalDocSlug, PageRoute, PortalRoute } from '../types/academy';
 import { EDITORIAL_IMAGES, EditorialImageFrame, NexusLoader } from '../components/MotionPrimitives';
 import { KineticWordReveal } from '../components/CinematicPrimitives';
+import { AulevoraLogo } from '../components/AulevoraLogo';
 
 interface AccessPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -24,20 +25,20 @@ const PORTAL_META: Record<
   { title: string; subtitle: string }
 > = {
   control: {
-    title: 'NEXUS CONTROL',
+    title: 'AULEVORA CONTROL',
     subtitle: 'Gobierno exclusivo de plataforma, roles y auditoría',
   },
   admin: {
-    title: 'NEXUS ADMIN',
-    subtitle: 'Operación académica, admisiones y asignaciones',
+    title: 'AULEVORA ADMIN',
+    subtitle: 'Ventas, verificación de pagos, enlaces y asignación de cursos',
   },
   faculty: {
-    title: 'NEXUS FACULTY',
+    title: 'AULEVORA FACULTY',
     subtitle: 'Portal docente para cursos asignados',
   },
   campus: {
-    title: 'NEXUS CAMPUS',
-    subtitle: 'Campus personal de estudiantes y cursos autorizados',
+    title: 'AULEVORA CAMPUS',
+    subtitle: 'Campus personal 100 % asíncrono con tus programas autorizados',
   },
 };
 
@@ -92,12 +93,13 @@ export function AccessPage({ onNavigate, onOpenLegalDoc }: AccessPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left editorial identity & portal overview */}
           <section className="lg:col-span-6 space-y-6">
+            <AulevoraLogo size="md" showText showSlogan />
             <p className="font-mono-tabular text-xs nexus-neon-cyan">
-              Acceso unificado · Control de acceso basado en roles
+              Acceso unificado · Modalidad 100 % Asíncrona
             </p>
             <KineticWordReveal
               as="h1"
-              text="Un solo acceso para toda la plataforma NEXUS"
+              text="Inicia sesión en AULEVORA — Academia Digital"
               highlightWords={['NEXUS']}
               className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06] text-[clamp(2.25rem,4.2vw,3.6rem)]"
             />

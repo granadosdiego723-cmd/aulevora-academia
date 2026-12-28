@@ -31,6 +31,7 @@ import { AdminAcademicDocsTab } from '../components/AdminAcademicDocsTab';
 import { AdminBackupTab } from '../components/AdminBackupTab';
 import { AdminPaymentLinksTab } from '../components/AdminPaymentLinksTab';
 import { AdminSalesTab } from '../components/AdminSalesTab';
+import { AulevoraLogo } from '../components/AulevoraLogo';
 import {
   getTransferInstructions,
   listPaymentLinks,
@@ -739,13 +740,14 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
           {/* 256px Sticky Grouped Sidebar */}
           <aside className="w-full lg:w-[256px] shrink-0 lg:sticky lg:top-24 nexus-surface rounded-2xl p-5 space-y-5">
             <div className="space-y-1.5 pb-4 border-b border-[rgba(244,245,250,0.09)]">
+              <AulevoraLogo size="sm" showText={false} className="mb-1" />
               <div className="flex items-center gap-2 text-[#C83DFF]">
                 <Shield className="w-4 h-4" />
                 <span className="font-mono-tabular text-[11px] uppercase tracking-wider">
                   SUPER_ADMIN
                 </span>
               </div>
-              <h1 className="font-display text-lg font-bold tracking-tight text-[#F4F5FA]">NEXUS ADMIN</h1>
+              <h1 className="font-display text-lg font-bold tracking-tight text-[#F4F5FA]">AULEVORA ADMIN</h1>
               <p className="text-xs text-[#9BA3BE] truncate">{rbacSession?.email}</p>
             </div>
 

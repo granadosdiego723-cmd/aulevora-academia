@@ -20,7 +20,7 @@ import {
   getCourseById,
   isActiveCourseId,
 } from '../src/data/academyData.ts';
-import { getPedagogicalKit } from '../src/data/pedagogicalVisuals.ts';
+import { getDecisionSimulation, getPedagogicalKit } from '../src/data/pedagogicalVisuals.ts';
 import { registerCollectionRoutes } from '../src/server/collectionRoutes.ts';
 import { registerSalesRoutes } from '../src/server/salesRoutes.ts';
 import type {
@@ -212,10 +212,20 @@ test('Commercial Catalog & Privacy: Exactly 8 active programs at $250 MXN, 33 ar
   assert.equal(uniqueIds.size, 8, 'No duplicate course IDs');
 
   for (const c of COURSES) {
+    assert.ok(c.code.startsWith('AU-'), `${c.code} must use official AU- prefix`);
     assert.equal(c.priceMxn, 250, `${c.code} must be priced at 250 MXN`);
     assert.equal(c.priceLabel, '$250 MXN');
     assert.equal(isActiveCourseId(c.id), true);
     assert.ok(getPedagogicalKit(c.code), `${c.code} must have a visual pedagogical kit`);
+    assert.ok(getDecisionSimulation(c.code), `${c.code} must have a discipline-specific decision simulation`);
+  }
+
+  // Official AULEVORA logo preserved & zero NEXUS ACADEMY brand in public pages
+  assert.equal(fs.existsSync(path.resolve(process.cwd(), 'src/assets/aulevora-logo.jpg')), true);
+  assert.equal(fs.existsSync(path.resolve(process.cwd(), 'public/aulevora-logo.jpg')), true);
+  for (const rel of ['index.html', 'src/components/Navbar.tsx', 'src/components/Footer.tsx', 'src/pages/HomePage.tsx', 'src/pages/CatalogPage.tsx']) {
+    const content = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
+    assert.equal(/NEXUS ACADEMY/i.test(content), false, `${rel} must not contain old NEXUS ACADEMY brand`);
   }
 
   // Archived courses remain resolvable by getCourseById for existing students, but are not active for new enrollment
@@ -974,13 +984,17 @@ test('AULEVORA Scenarios A-G: Manual sales, payment verification, pending accoun
     });
     assert.equal(grantA.status, 200);
 
-    // Student A can access NX-WR-101 (200) but is DENIED NX-AI-101 (403)
+    // Student A can access AU-WR-101 & legacy NX-WR-101 (200) but is DENIED AU-AI-101 (403)
+    assert.equal(
+      (await fetch(`${baseUrl}/api/collection/AU-WR-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
+      200
+    );
     assert.equal(
       (await fetch(`${baseUrl}/api/collection/NX-WR-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
       200
     );
     assert.equal(
-      (await fetch(`${baseUrl}/api/collection/NX-AI-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
+      (await fetch(`${baseUrl}/api/collection/AU-AI-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
       403
     );
 

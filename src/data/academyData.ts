@@ -10,13 +10,13 @@ import type {
 } from '../types/academy';
 
 export const ACADEMIC_TRANSPARENCY_NOTICE =
-  'Programa de formación continua de NEXUS ACADEMY (Nivel NEXUS 01 — STARTER). Contenidos estructurados con enfoque práctico para público general sin conocimientos previos. Precio individual: $250 MXN por programa. No cuenta con RVOE ni acreditación universitaria oficial.';
+  'Programa de formación continua 100 % asíncrona de AULEVORA — Academia Digital. Contenidos digitales estructurados para aprender a tu propio ritmo, sin horarios fijos ni clases en vivo. Precio individual: $250 MXN por programa. No cuenta con RVOE ni acreditación universitaria oficial.';
 
 export const SCHOOLS: School[] = [
   {
     id: 'ai-technology',
     index: '01',
-    name: 'NEXUS AI & Technology',
+    name: 'AULEVORA AI & Technology',
     shortName: 'AI & Technology',
     tagline: 'Inteligencia artificial práctica, herramientas cotidianas, prompts y primeros pasos en programación.',
     description:
@@ -36,7 +36,7 @@ export const SCHOOLS: School[] = [
   {
     id: 'media-production',
     index: '02',
-    name: 'NEXUS Media & Production',
+    name: 'AULEVORA Media & Production',
     shortName: 'Media & Production',
     tagline: 'Creación audiovisual, imágenes con IA, video corto, fotografía digital y animación desde cero.',
     description:
@@ -56,7 +56,7 @@ export const SCHOOLS: School[] = [
   {
     id: 'design-creative',
     index: '03',
-    name: 'NEXUS Design & Creative',
+    name: 'AULEVORA Design & Creative',
     shortName: 'Design & Creative',
     tagline: 'Diseño gráfico inicial, Canva, redes sociales, identidad visual, UX/UI e ilustración digital.',
     description:
@@ -76,7 +76,7 @@ export const SCHOOLS: School[] = [
   {
     id: 'education-human',
     index: '04',
-    name: 'NEXUS Education & Human Development',
+    name: 'AULEVORA Education & Human Development',
     shortName: 'Education & Human Dev',
     tagline: 'Técnicas de estudio, psicología, inteligencia emocional, comunicación asertiva y educación digital.',
     description:
@@ -96,7 +96,7 @@ export const SCHOOLS: School[] = [
   {
     id: 'business-innovation',
     index: '05',
-    name: 'NEXUS Business & Innovation',
+    name: 'AULEVORA Business & Innovation',
     shortName: 'Business & Innovation',
     tagline: 'Emprendimiento digital, negocios con IA, marketing inicial, marca personal y productividad.',
     description:
@@ -1945,7 +1945,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
   'ai-intro-ia-cero': {
     activeOrder: 1,
     collectionCode: 'NX-AI-101',
-    code: 'NX-AI-101',
+    code: 'AU-AI-101',
     title: 'Introducción a la Inteligencia Artificial desde Cero',
     schoolId: 'ai-technology',
     category: 'Inteligencia Artificial',
@@ -1968,7 +1968,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
   'edu-tecnicas-estudio': {
     activeOrder: 2,
     collectionCode: 'NX-ED-101',
-    code: 'NX-ED-101',
+    code: 'AU-ED-101',
     title: 'Técnicas de Estudio y Aprendizaje Efectivo',
     schoolId: 'education-human',
     category: 'Aprendizaje y Hábitos',
@@ -1991,7 +1991,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
   'des-intro-diseno-grafico': {
     activeOrder: 3,
     collectionCode: 'NX-DS-101',
-    code: 'NX-DS-101',
+    code: 'AU-DS-101',
     title: 'Fundamentos del Diseño Gráfico desde Cero',
     schoolId: 'design-creative',
     category: 'Diseño Gráfico',
@@ -2014,7 +2014,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
   'med-edicion-principiantes': {
     activeOrder: 4,
     collectionCode: 'NX-MP-101',
-    code: 'NX-MP-101',
+    code: 'AU-MP-101',
     title: 'Creación de Videos Digitales desde Cero',
     schoolId: 'media-production',
     category: 'Producción Audiovisual',
@@ -2037,7 +2037,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
   'biz-marketing-principiantes': {
     activeOrder: 5,
     collectionCode: 'NX-BI-103',
-    code: 'NX-BI-103',
+    code: 'AU-BI-103',
     title: 'Marketing Digital para Principiantes',
     schoolId: 'business-innovation',
     category: 'Marketing Digital',
@@ -2060,7 +2060,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
   'biz-emprendimiento-digital': {
     activeOrder: 6,
     collectionCode: 'NX-BI-102',
-    code: 'NX-BI-102',
+    code: 'AU-BI-102',
     title: 'Emprendimiento Digital desde Cero',
     schoolId: 'business-innovation',
     category: 'Emprendimiento Digital',
@@ -2090,7 +2090,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
   'med-novelas-con-ia': {
     activeOrder: 7,
     collectionCode: 'NX-WR-101',
-    code: 'NX-WR-101',
+    code: 'AU-WR-101',
     title: 'Creación de Novelas con Inteligencia Artificial',
     schoolId: 'media-production',
     category: 'Escritura Creativa con IA',
@@ -2103,7 +2103,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
   'med-videos-ia-cero': {
     activeOrder: 8,
     collectionCode: 'NX-AV-101',
-    code: 'NX-AV-101',
+    code: 'AU-AV-101',
     title: 'Creación de Videos con Inteligencia Artificial',
     schoolId: 'media-production',
     category: 'Video con Inteligencia Artificial',

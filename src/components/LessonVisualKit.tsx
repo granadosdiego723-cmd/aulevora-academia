@@ -10,11 +10,13 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
-import type {
-  CoursePedagogicalKit,
-  OrderStepItem,
-  VisualDiagramId,
+import {
+  getDecisionSimulation,
+  type CoursePedagogicalKit,
+  type OrderStepItem,
+  type VisualDiagramId,
 } from '../data/pedagogicalVisuals';
+import { toOfficialAuCode } from '../data/collectionBridge';
 
 interface LessonVisualKitProps {
   kit: CoursePedagogicalKit;
@@ -330,15 +332,22 @@ function DisciplineSvgDiagram({
 }
 
 export function LessonVisualKit({ kit, moduleNumber, accentHex }: LessonVisualKitProps) {
-  // Rotate interactive mode cleanly by module number so lessons feel varied & dynamic
-  const activityMode: 'flashcards' | 'order' | 'classify' | 'spot_error' =
-    moduleNumber % 4 === 1
+  const defaultMode: 'flashcards' | 'order' | 'classify' | 'spot_error' | 'simulation' =
+    moduleNumber % 5 === 1
       ? 'flashcards'
-      : moduleNumber % 4 === 2
+      : moduleNumber % 5 === 2
       ? 'order'
-      : moduleNumber % 4 === 3
+      : moduleNumber % 5 === 3
       ? 'classify'
-      : 'spot_error';
+      : moduleNumber % 5 === 4
+      ? 'spot_error'
+      : 'simulation';
+
+  const [activityMode, setActivityMode] = useState<
+    'flashcards' | 'order' | 'classify' | 'spot_error' | 'simulation'
+  >(defaultMode);
+  const [selectedSimChoice, setSelectedSimChoice] = useState<string | null>(null);
+  const decisionSim = getDecisionSimulation(kit.courseCode);
 
   // Flashcards state
   const [flippedIdx, setFlippedIdx] = useState<Record<number, boolean>>({});
@@ -356,12 +365,14 @@ export function LessonVisualKit({ kit, moduleNumber, accentHex }: LessonVisualKi
   const [pickedErrorId, setPickedErrorId] = useState<string | null>(null);
 
   useEffect(() => {
+    setActivityMode(defaultMode);
+    setSelectedSimChoice(null);
     setFlippedIdx({});
     setOrderedSteps([...kit.orderActivity.correctOrder].reverse());
     setOrderChecked(false);
     setClassified({});
     setPickedErrorId(null);
-  }, [kit, moduleNumber]);
+  }, [kit, moduleNumber, defaultMode]);
 
   const moveStep = (index: number, delta: -1 | 1) => {
     const nextIdx = index + delta;
@@ -388,7 +399,7 @@ export function LessonVisualKit({ kit, moduleNumber, accentHex }: LessonVisualKi
           Laboratorio visual e interactivo · Aprende → Observa → Practica
         </div>
         <span className="font-mono-tabular text-[11px] text-[#9BA3BE]">
-          Módulo {moduleNumber} · {kit.courseCode}
+          Módulo {moduleNumber} · {toOfficialAuCode(kit.courseCode)}
         </span>
       </div>
 
@@ -470,10 +481,78 @@ export function LessonVisualKit({ kit, moduleNumber, accentHex }: LessonVisualKi
 
       {/* 3. Interactive Reinforcement Activity (Varied by Module) */}
       <div className="rounded-xl bg-[#090B14] border border-[rgba(244,245,250,0.1)] p-4 sm:p-5 space-y-4">
-        <div className="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] uppercase" style={{ color: accentHex }}>
-          <Sparkles className="w-3.5 h-3.5" />
-          Ponlo a prueba · Actividad interactiva de refuerzo
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] uppercase" style={{ color: accentHex }}>
+            <Sparkles className="w-3.5 h-3.5" />
+            Ponlo a prueba · Actividad interactiva de refuerzo
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                { id: 'flashcards', label: 'Tarjetas' },
+                { id: 'order', label: 'Ordenar' },
+                { id: 'classify', label: 'Clasificar' },
+                { id: 'spot_error', label: 'Detectar error' },
+                { id: 'simulation', label: 'Simulación' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActivityMode(tab.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                  activityMode === tab.id
+                    ? 'bg-[#7653D6] text-white'
+                    : 'bg-[#101426] text-[#9BA3BE] hairline-border hover:text-[#0F172A]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
+
+        {activityMode === 'simulation' && decisionSim && (
+          <div className="space-y-3">
+            <p className="font-display text-sm font-semibold text-[#F4F5FA]">
+              {decisionSim.title}
+            </p>
+            <p className="text-[11px] font-mono-tabular text-[#7653D6]">
+              Propósito: {decisionSim.purpose}
+            </p>
+            <p className="text-xs text-[#9BA3BE] leading-relaxed">{decisionSim.scenario}</p>
+            <div className="space-y-2">
+              {decisionSim.choices.map((choice) => {
+                const chosen = selectedSimChoice === choice.id;
+                return (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    onClick={() => setSelectedSimChoice(choice.id)}
+                    className={`w-full text-left rounded-xl p-3.5 border text-xs space-y-1.5 transition-all cursor-pointer ${
+                      chosen
+                        ? choice.isOptimal
+                          ? 'bg-emerald-50 border-emerald-500/60'
+                          : 'bg-rose-50 border-rose-500/50'
+                        : 'bg-[#101426] hairline-border hover:border-[#7653D6]/50'
+                    }`}
+                  >
+                    <p className="font-medium text-[#F4F5FA]">{choice.label}</p>
+                    {chosen && (
+                      <p
+                        className={`text-[11px] leading-relaxed ${
+                          choice.isOptimal ? 'text-emerald-700 font-medium' : 'text-rose-700'
+                        }`}
+                      >
+                        {choice.feedback}
+                      </p>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {activityMode === 'flashcards' && (
           <div className="space-y-3">

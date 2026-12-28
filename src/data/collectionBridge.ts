@@ -9,7 +9,10 @@ export type CollectionCourseCode =
   | 'NX-AV-101';
 
 export interface CollectionCourseBridge {
+  /** Internal canonical storage key (preserved for 100% Firestore backward compatibility) */
   collectionCode: CollectionCourseCode;
+  /** Official visible AULEVORA program code (AU-*) */
+  officialCode: string;
   catalogCourseId: string;
   catalogCode: string;
   title: string;
@@ -25,128 +28,157 @@ export interface CollectionCourseBridge {
   durationHours: number;
   priceMxn: number;
   priceLabel: string;
+  modalityLabel: string;
 }
 
 export const COURSE_PRICE_MXN = 250;
 export const COURSE_PRICE_LABEL = '$250 MXN';
+export const COURSE_MODALITY_LABEL = '100 % Asíncrona';
 
 export const COLLECTION_COURSE_BRIDGES: CollectionCourseBridge[] = [
   {
     collectionCode: 'NX-AI-101',
+    officialCode: 'AU-AI-101',
     catalogCourseId: 'ai-intro-ia-cero',
-    catalogCode: 'NX-AI-101',
+    catalogCode: 'AU-AI-101',
     title: 'Introducción a la Inteligencia Artificial desde Cero',
-    schoolName: 'NEXUS AI & Technology',
+    schoolName: 'AULEVORA AI & Technology',
     schoolId: 'ai-technology',
-    accentHex: '#00E5FF',
+    accentHex: '#7653D6',
     totalModules: 6,
     durationHours: 12,
     priceMxn: COURSE_PRICE_MXN,
     priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
   },
   {
     collectionCode: 'NX-ED-101',
+    officialCode: 'AU-ED-101',
     catalogCourseId: 'edu-tecnicas-estudio',
-    catalogCode: 'NX-ED-101',
+    catalogCode: 'AU-ED-101',
     title: 'Técnicas de Estudio y Aprendizaje Efectivo',
-    schoolName: 'NEXUS Education & Human Development',
+    schoolName: 'AULEVORA Education & Human Development',
     schoolId: 'education-human',
-    accentHex: '#A855F7',
+    accentHex: '#6366F1',
     totalModules: 6,
     durationHours: 12,
     priceMxn: COURSE_PRICE_MXN,
     priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
   },
   {
     collectionCode: 'NX-DS-101',
+    officialCode: 'AU-DS-101',
     catalogCourseId: 'des-intro-diseno-grafico',
-    catalogCode: 'NX-DS-101',
+    catalogCode: 'AU-DS-101',
     title: 'Fundamentos del Diseño Gráfico desde Cero',
-    schoolName: 'NEXUS Design & Creative',
+    schoolName: 'AULEVORA Design & Creative',
     schoolId: 'design-creative',
-    accentHex: '#C83DFF',
+    accentHex: '#00B8D9',
     totalModules: 6,
     durationHours: 12,
     priceMxn: COURSE_PRICE_MXN,
     priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
   },
   {
     collectionCode: 'NX-MP-101',
+    officialCode: 'AU-MP-101',
     catalogCourseId: 'med-edicion-principiantes',
-    catalogCode: 'NX-MP-101',
+    catalogCode: 'AU-MP-101',
     title: 'Creación de Videos Digitales desde Cero',
-    schoolName: 'NEXUS Media & Production',
+    schoolName: 'AULEVORA Media & Production',
     schoolId: 'media-production',
-    accentHex: '#38BDF8',
+    accentHex: '#0284C7',
     totalModules: 6,
     durationHours: 12,
     priceMxn: COURSE_PRICE_MXN,
     priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
   },
   {
     collectionCode: 'NX-BI-103',
+    officialCode: 'AU-BI-103',
     catalogCourseId: 'biz-marketing-principiantes',
-    catalogCode: 'NX-BI-103',
+    catalogCode: 'AU-BI-103',
     title: 'Marketing Digital para Principiantes',
-    schoolName: 'NEXUS Business & Innovation',
+    schoolName: 'AULEVORA Business & Innovation',
     schoolId: 'business-innovation',
-    accentHex: '#34D399',
+    accentHex: '#059669',
     totalModules: 6,
     durationHours: 12,
     priceMxn: COURSE_PRICE_MXN,
     priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
   },
   {
     collectionCode: 'NX-BI-102',
+    officialCode: 'AU-BI-102',
     catalogCourseId: 'biz-emprendimiento-digital',
-    catalogCode: 'NX-BI-102',
+    catalogCode: 'AU-BI-102',
     title: 'Emprendimiento Digital desde Cero',
-    schoolName: 'NEXUS Business & Innovation',
+    schoolName: 'AULEVORA Business & Innovation',
     schoolId: 'business-innovation',
-    accentHex: '#10B981',
+    accentHex: '#0D9488',
     totalModules: 5,
     durationHours: 10,
     priceMxn: COURSE_PRICE_MXN,
     priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
   },
   {
     collectionCode: 'NX-WR-101',
+    officialCode: 'AU-WR-101',
     catalogCourseId: 'med-novelas-con-ia',
-    catalogCode: 'NX-WR-101',
+    catalogCode: 'AU-WR-101',
     title: 'Creación de Novelas con Inteligencia Artificial',
-    schoolName: 'NEXUS Media & Production',
+    schoolName: 'AULEVORA Media & Production',
     schoolId: 'media-production',
     accentHex: '#C83DFF',
     totalModules: 5,
     durationHours: 10,
     priceMxn: COURSE_PRICE_MXN,
     priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
   },
   {
     collectionCode: 'NX-AV-101',
+    officialCode: 'AU-AV-101',
     catalogCourseId: 'med-videos-ia-cero',
-    catalogCode: 'NX-AV-101',
+    catalogCode: 'AU-AV-101',
     title: 'Creación de Videos con Inteligencia Artificial',
-    schoolName: 'NEXUS Media & Production · AI & Technology',
+    schoolName: 'AULEVORA Media & Production · AI & Technology',
     schoolId: 'media-production',
-    accentHex: '#00E5FF',
+    accentHex: '#7653D6',
     totalModules: 5,
     durationHours: 10,
     priceMxn: COURSE_PRICE_MXN,
     priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
   },
 ];
+
+export function toInternalCollectionCode(code: string): CollectionCourseCode | null {
+  const upper = code.trim().toUpperCase();
+  const normalized = upper.startsWith('AU-') ? `NX-${upper.slice(3)}` : upper;
+  const found = COLLECTION_COURSE_BRIDGES.find((item) => item.collectionCode === normalized);
+  return found ? found.collectionCode : null;
+}
+
+export function toOfficialAuCode(code: string): string {
+  const upper = code.trim().toUpperCase();
+  if (upper.startsWith('NX-')) return `AU-${upper.slice(3)}`;
+  return upper;
+}
 
 export function isValidCollectionCourseCode(value: string): value is CollectionCourseCode {
   return COLLECTION_COURSE_BRIDGES.some((item) => item.collectionCode === value);
 }
 
 export function getBridgeByCollectionCode(code: string): CollectionCourseBridge | null {
-  return (
-    COLLECTION_COURSE_BRIDGES.find(
-      (item) => item.collectionCode === code.toUpperCase()
-    ) ?? null
-  );
+  const internal = toInternalCollectionCode(code);
+  if (!internal) return null;
+  return COLLECTION_COURSE_BRIDGES.find((item) => item.collectionCode === internal) ?? null;
 }
 
 export function getBridgeByCatalogCourseId(courseId: string): CollectionCourseBridge | null {

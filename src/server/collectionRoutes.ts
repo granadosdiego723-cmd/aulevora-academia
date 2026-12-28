@@ -6,12 +6,14 @@ import {
   ALLOWED_DOC_KEYS,
   COLLECTION_ROOT,
   COLLECTION_TO_CATALOG_ID,
+  OFFICIAL_AU_CODES,
   ORDERED_COURSE_CODES,
   calculateCanonicalProgressPercent,
   gradeQuizSubmission,
   isAllowedCourseCode,
   isAllowedDocKey,
   isAllowedQuizId,
+  resolveInternalCourseCode,
   sanitizePublicCourseMarkdown,
   signQuizAttemptRecord,
   type CollectionCourseCode,
@@ -385,14 +387,15 @@ export function registerCollectionRoutes(
 
         return {
           code,
+          officialCode: OFFICIAL_AU_CODES[code],
           courseId: String(schema.course_id || code.toLowerCase()),
           catalogCourseId: COLLECTION_TO_CATALOG_ID[code],
           title: String(schema.title || code),
-          school: String(schema.school || ''),
+          school: String(schema.school || '').replace(/^NEXUS\s+/i, 'AULEVORA '),
           schoolId: meta.schoolId,
           accentHex: meta.accentHex,
-          level: String(schema.level || 'NEXUS 01 STARTER'),
-          modality: String(schema.modality || 'Autogestiva y en línea'),
+          level: 'AULEVORA 01 — STARTER',
+          modality: '100 % Asíncrona',
           durationHours: Number(schema.duration_hours || 12),
           description: String(schema.description || ''),
           outcomesCount,
@@ -406,7 +409,7 @@ export function registerCollectionRoutes(
           finalProjectName: String(finalProject.name || finalProject.title || ''),
           priceMxn: 250,
           priceLabel: '$250 MXN',
-          editorialStatus: 'Catálogo Oficial — Nivel NEXUS 01 STARTER',
+          editorialStatus: 'Disponible · Modalidad 100 % Asíncrona',
           modules: modulesRaw.map((m, idx) => ({
             moduleId: String(m.module_id || `${code.toLowerCase()}-m${idx + 1}`),
             number: idx + 1,
@@ -420,10 +423,10 @@ export function registerCollectionRoutes(
       }).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
       res.json({
-        collectionTitle: 'NEXUS ACADEMY — CATÁLOGO DE 8 PROGRAMAS',
-        editorialStatus: 'Oferta Académica Activa · Nivel NEXUS 01 STARTER · $250 MXN por programa.',
+        collectionTitle: 'AULEVORA — PROGRAMAS ACADÉMICOS',
+        editorialStatus: '8 Programas Oficiales · Modalidad 100 % Asíncrona · $250 MXN por programa.',
         transparencyNotice:
-          'Programas de formación continua práctica de NEXUS ACADEMY (precio individual: $250 MXN por programa). No cuentan con RVOE ni acreditación universitaria oficial externa.',
+          'Programas de formación continua 100 % asíncrona de AULEVORA — Academia Digital ($250 MXN por programa). No cuentan con RVOE ni acreditación universitaria oficial externa.',
         verificationDate: '2026-12-26',
         totals: {
           courses: courses.length,
@@ -460,10 +463,10 @@ export function registerCollectionRoutes(
           return;
         }
 
-        const code = String(req.params.code || '').trim().toUpperCase();
+        const code = resolveInternalCourseCode(String(req.params.code || ''));
         const docKey = String(req.params.docKey || '').trim().toUpperCase();
 
-        if (!isAllowedCourseCode(code)) {
+        if (!code) {
           res.status(404).json({ error: 'Curso no encontrado en el catálogo activo.' });
           return;
         }
@@ -527,8 +530,8 @@ export function registerCollectionRoutes(
           return;
         }
 
-        const courseCode = String(req.params.courseCode || '').trim().toUpperCase();
-        if (!isAllowedCourseCode(courseCode)) {
+        const courseCode = resolveInternalCourseCode(String(req.params.courseCode || ''));
+        if (!courseCode) {
           res.status(404).json({ error: 'El curso indicado no existe en el catálogo activo.' });
           return;
         }
@@ -646,10 +649,10 @@ export function registerCollectionRoutes(
     async (req: AuthenticatedRequest, res) => {
       try {
         const rbac = req.rbac!;
-        const code = String(req.params.code || '').trim().toUpperCase();
+        const code = resolveInternalCourseCode(String(req.params.code || ''));
         const docKey = String(req.params.docKey || '').trim().toUpperCase();
 
-        if (!isAllowedCourseCode(code)) {
+        if (!code) {
           res.status(404).json({ error: 'Curso no encontrado en la Primera Colección.' });
           return;
         }
@@ -702,8 +705,8 @@ export function registerCollectionRoutes(
     async (req: AuthenticatedRequest, res) => {
       try {
         const rbac = req.rbac!;
-        const code = String(req.params.code || '').trim().toUpperCase();
-        if (!isAllowedCourseCode(code)) {
+        const code = resolveInternalCourseCode(String(req.params.code || ''));
+        if (!code) {
           res.status(404).json({ error: 'Curso no encontrado en la Primera Colección.' });
           return;
         }

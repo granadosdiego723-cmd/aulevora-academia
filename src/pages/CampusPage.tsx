@@ -228,7 +228,7 @@ export function CampusPage({
                 <GraduationCap className="w-4 h-4" />
                 <span className="font-mono-tabular text-[11px] uppercase tracking-wider">STUDENT</span>
               </div>
-              <h1 className="font-display text-lg font-bold tracking-tight text-[#F4F5FA]">NEXUS CAMPUS</h1>
+              <h1 className="font-display text-lg font-bold tracking-tight text-[#F4F5FA]">AULEVORA CAMPUS</h1>
               <p className="text-xs text-[#9BA3BE] truncate">{rbacSession?.displayName}</p>
               <p className="font-mono-tabular text-[11px] text-[#9BA3BE]/80 truncate">
                 {rbacSession?.email}
@@ -482,7 +482,7 @@ export function CampusPage({
                           {resumeCourse && resumeBridge ? (
                             <>
                               <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F5FA]">
-                                {resumeBridge.collectionCode} — {resumeBridge.title}
+                                {resumeBridge.officialCode} — {resumeBridge.title}
                               </h3>
                               <p className="text-xs text-[#9BA3BE]">
                                 Última posición: <span className="text-[#F4F5FA]">{resumeAreaLabel}</span> · Avance: <span className="text-[#00E5FF] font-semibold">{resumeCourse.progressPercent}%</span> · Última actividad: {formatDate(resumeCourse.updatedAt)}
@@ -491,7 +491,7 @@ export function CampusPage({
                           ) : resumeBridge ? (
                             <>
                               <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F5FA]">
-                                {resumeBridge.collectionCode} — {resumeBridge.title}
+                                {resumeBridge.officialCode} — {resumeBridge.title}
                               </h3>
                               <p className="text-xs text-[#9BA3BE]">
                                 Tu programa ya está habilitado en tu campus personal. Comienza desde el Módulo 1 y tu avance se guardará automáticamente.
@@ -512,7 +512,7 @@ export function CampusPage({
                             }}
                             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-xs sm:text-sm font-medium shrink-0 cursor-pointer"
                           >
-                            {resumeCourse ? 'Continuar aprendiendo' : `Comenzar ${resumeBridge.collectionCode}`}
+                            {resumeCourse ? 'Continuar aprendiendo' : `Comenzar ${resumeBridge.officialCode}`}
                             <ArrowRight className="w-4 h-4" />
                           </button>
                         )}
@@ -609,7 +609,7 @@ export function CampusPage({
                                       borderColor: `${bridge.accentHex}44`,
                                     }}
                                   >
-                                    {bridge.collectionCode}
+                                    {bridge.officialCode}
                                   </span>
                                   <span className="font-mono-tabular text-xs font-semibold text-[#F4F5FA]">
                                     {percent}%
@@ -677,7 +677,7 @@ export function CampusPage({
                       Todavía no tienes cursos autorizados en tu Campus
                     </h3>
                     <p className="text-sm text-[#9BA3BE] leading-relaxed max-w-2xl">
-                      Explora los 8 programas activos NEXUS 01 — STARTER ($250 MXN por programa) y envía tu solicitud de inscripción. Una vez confirmada, el curso, sus lecciones, materiales, evaluaciones y sesiones LIVE aparecerán automáticamente aquí.
+                      Explora los 8 programas oficiales de AULEVORA ($250 MXN por programa · modalidad 100 % asíncrona) y envía tu solicitud de inscripción. Una vez confirmado tu pago, el programa aparecerá habilitado automáticamente aquí.
                     </p>
                     <div className="flex flex-wrap gap-3">
                       <button

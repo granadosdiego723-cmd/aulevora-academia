@@ -70,6 +70,23 @@ export const COURSE_MODULE_COUNTS: Record<CollectionCourseCode, number> = {
   'NX-AV-101': 5,
 };
 
+export const OFFICIAL_AU_CODES: Record<CollectionCourseCode, string> = {
+  'NX-AI-101': 'AU-AI-101',
+  'NX-ED-101': 'AU-ED-101',
+  'NX-DS-101': 'AU-DS-101',
+  'NX-MP-101': 'AU-MP-101',
+  'NX-BI-103': 'AU-BI-103',
+  'NX-BI-102': 'AU-BI-102',
+  'NX-WR-101': 'AU-WR-101',
+  'NX-AV-101': 'AU-AV-101',
+};
+
+export function resolveInternalCourseCode(raw: string): CollectionCourseCode | null {
+  const upper = raw.trim().toUpperCase();
+  const mapped = upper.startsWith('AU-') ? `NX-${upper.slice(3)}` : upper;
+  return isAllowedCourseCode(mapped) ? mapped : null;
+}
+
 export function isAllowedCourseCode(value: string): value is CollectionCourseCode {
   return (ORDERED_COURSE_CODES as readonly string[]).includes(value);
 }

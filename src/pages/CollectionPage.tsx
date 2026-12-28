@@ -31,6 +31,7 @@ import { SpotlightTiltCard } from '../components/CinematicPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
   isValidCollectionCourseCode,
+  toOfficialAuCode,
   type CollectionCourseCode,
 } from '../data/collectionBridge';
 import {
@@ -72,6 +73,7 @@ interface CollectionModuleSummary {
 
 interface CollectionCourseSummary {
   code: string;
+  officialCode?: string;
   courseId: string;
   title: string;
   school: string;
@@ -1267,7 +1269,7 @@ export function CollectionPage({
                           : 'Acceso individual restringido'}
                       </p>
                       <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F4F5FA]">
-                        {selectedCourse.code} — {selectedCourse.title}
+                        {selectedCourse.officialCode || toOfficialAuCode(selectedCourse.code)} — {selectedCourse.title}
                       </h2>
                       <p className="text-sm text-[#9BA3BE] leading-relaxed">
                         {accessLocked === 'auth_required'

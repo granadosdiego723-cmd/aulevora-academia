@@ -990,7 +990,270 @@ export const COURSE_PEDAGOGICAL_KITS: Record<CollectionCourseCode, CoursePedagog
   },
 };
 
+export interface DecisionSimChoice {
+  id: string;
+  label: string;
+  isOptimal: boolean;
+  feedback: string;
+}
+
+export interface DecisionSimulation {
+  title: string;
+  purpose: string;
+  scenario: string;
+  choices: DecisionSimChoice[];
+}
+
+export const COURSE_DECISION_SIMULATIONS: Record<CollectionCourseCode, DecisionSimulation> = {
+  'NX-AI-101': {
+    title: 'Simulador de Prompt: Mejora un resultado con IA',
+    purpose: 'Practicar cómo estructurar instrucciones claras y verificables sin delegar el criterio humano.',
+    scenario:
+      'Necesitas un resumen comparativo de 3 herramientas gratuitas de productividad para estudiantes, en una tabla breve y sin inventar precios.',
+    choices: [
+      {
+        id: 'ai-s1',
+        label: 'Escribir: «Dime las mejores apps de productividad y sus precios exactos de hoy.»',
+        isOptimal: false,
+        feedback:
+          'Riesgo alto de alucinación: pedir precios actuales sin fuente suele generar cifras desactualizadas y una respuesta demasiado vaga.',
+      },
+      {
+        id: 'ai-s2',
+        label:
+          'Escribir rol, público, formato de tabla de 3 columnas (herramienta, uso escolar, límite gratuito) e indicar que si no tiene certeza de un dato lo señale para verificarlo.',
+        isOptimal: true,
+        feedback:
+          '¡Excelente decisión! Defines estructura, público y control anti-alucinación, manteniendo la verificación humana al final.',
+      },
+      {
+        id: 'ai-s3',
+        label: 'Copiar la primera respuesta larga que entregue la IA sin revisarla.',
+        isOptimal: false,
+        feedback:
+          'Nunca publiques ni estudies contenido de IA sin verificar hechos, vigencia y pertinencia.',
+      },
+    ],
+  },
+  'NX-ED-101': {
+    title: 'Simulador de planificación semanal de estudio',
+    purpose: 'Aplicar práctica de recuperación y repaso espaciado frente a un examen real en 7 días.',
+    scenario:
+      'Tienes un examen en una semana y dispones de 60 minutos diarios. ¿Qué estrategia produce mayor retención real?',
+    choices: [
+      {
+        id: 'ed-s1',
+        label: 'Releer y subrayar todos los apuntes durante 4 horas el día anterior.',
+        isOptimal: false,
+        feedback:
+          'La relectura pasiva genera ilusión de dominio pero poca retención a mediano plazo y alta fatiga cognitiva.',
+      },
+      {
+        id: 'ed-s2',
+        label:
+          'Estudiar 45 minutos al día con bloques espaciados (días 1, 3, 5 y 6) cerrando los apuntes para explicar en voz alta y responder preguntas de recuperación.',
+        isOptimal: true,
+        feedback:
+          '¡Correcto! Combinar repaso espaciado con práctica de recuperación activa fortalece el recuerdo real en exámenes.',
+      },
+      {
+        id: 'ed-s3',
+        label: 'Copiar palabra por palabra el libro en una libreta nueva.',
+        isOptimal: false,
+        feedback:
+          'Transcribir sin procesar ni elaborar con tus propias palabras consume mucho tiempo con bajo aprendizaje profundo.',
+      },
+    ],
+  },
+  'NX-DS-101': {
+    title: 'Auditoría visual: Corrige un cartel saturado',
+    purpose: 'Aplicar jerarquía visual, contraste y regla 60-30-10 en una pieza real.',
+    scenario:
+      'Diseñas un anuncio para redes sociales y notas que el título, la fecha y 5 párrafos tienen el mismo tamaño sobre un fondo con textura muy cargada.',
+    choices: [
+      {
+        id: 'ds-s1',
+        label: 'Agregar 3 colores neón más y cambiar cada línea a una tipografía distinta.',
+        isOptimal: false,
+        feedback:
+          'Más colores y fuentes rompen la unidad visual y dificultan la lectura rápida en celular.',
+      },
+      {
+        id: 'ds-s2',
+        label:
+          'Limpiar el fondo con espacio en blanco (60%), definir 1 título protagonista, 1 dato clave destacado y máximo 2 familias tipográficas con alto contraste.',
+        isOptimal: true,
+        feedback:
+          '¡Decisión de diseño acertada! La jerarquía clara y el espacio negativo guían la mirada al mensaje principal en segundos.',
+      },
+      {
+        id: 'ds-s3',
+        label: 'Reducir los márgenes al mínimo para que quepa todo el texto.',
+        isOptimal: false,
+        feedback:
+          'Eliminar márgenes genera saturación visual; sintetizar el mensaje es siempre mejor que apretar texto.',
+      },
+    ],
+  },
+  'NX-MP-101': {
+    title: 'Decisión de rodaje: Audio e iluminación con celular',
+    purpose: 'Priorizar lo que más impacta la calidad percibida en un video digital.',
+    scenario:
+      'Grabarás un tutorial de 2 minutos en casa con tu celular. Tienes una ventana grande con luz natural y un cuarto vacío con mucho eco.',
+    choices: [
+      {
+        id: 'mp-s1',
+        label: 'Grabarte de espaldas a la ventana en el cuarto con eco y arreglar todo con filtros en edición.',
+        isOptimal: false,
+        feedback:
+          'El contraluz oscurece tu rostro y el eco severo rara vez se corrige por completo en postproducción.',
+      },
+      {
+        id: 'mp-s2',
+        label:
+          'Colocarte frente a la luz natural de la ventana, grabar en una habitación con muebles/cortinas que absorban eco y acercar el micrófono o celular en soporte estable.',
+        isOptimal: true,
+        feedback:
+          '¡Excelente criterio audiovisual! Luz suave frontal, encuadre estable y audio limpio elevan cualquier producción sin equipo costoso.',
+      },
+      {
+        id: 'mp-s3',
+        label: 'Poner música de fondo a volumen alto para tapar el eco de la voz.',
+        isOptimal: false,
+        feedback:
+          'La música alta compite con la voz y hace que el espectador abandone el video.',
+      },
+    ],
+  },
+  'NX-BI-103': {
+    title: 'Simulador de campaña: Diagnóstico de métricas',
+    purpose: 'Interpretar métricas reales y ajustar una estrategia de marketing sin gastar a ciegas.',
+    scenario:
+      'Una cafetería local publica videos con muchas vistas, pero casi nadie pregunta por pedidos ni visita su enlace de menú.',
+    choices: [
+      {
+        id: 'bi3-s1',
+        label: 'Invertir más presupuesto en la misma publicación sin cambiar el mensaje.',
+        isOptimal: false,
+        feedback:
+          'Escalar un anuncio que no convierte solo multiplica el gasto sin resolver la falta de propuesta de valor o llamada a la acción.',
+      },
+      {
+        id: 'bi3-s2',
+        label:
+          'Revisar la propuesta de valor, añadir una llamada a la acción clara (ubicación, horario y pedido) y medir clics/mensajes reales en lugar de solo vistas.',
+        isOptimal: true,
+        feedback:
+          '¡Muy bien! Las vistas son métricas de alcance; las decisiones comerciales deben guiarse por clics, consultas y ventas reales.',
+      },
+      {
+        id: 'bi3-s3',
+        label: 'Borrar la cuenta y empezar desde cero en otra red social.',
+        isOptimal: false,
+        feedback:
+          'El problema no es la plataforma sino la claridad del mensaje y la conexión entre el contenido y la acción esperada.',
+      },
+    ],
+  },
+  'NX-BI-102': {
+    title: 'Simulador de costos y validación de emprendimiento',
+    purpose: 'Calcular viabilidad real antes de invertir recursos en un negocio digital.',
+    scenario:
+      'Quieres lanzar un servicio digital de plantillas personalizadas. Tus costos mensuales fijos son $600 MXN y cada venta tiene un costo variable de $50 MXN. Piensas vender a $250 MXN.',
+    choices: [
+      {
+        id: 'bi2-s1',
+        label: 'Con un margen de $200 MXN por venta, necesitas 3 ventas al mes para cubrir costos fijos; primero valida con 5 clientes potenciales antes de pagar herramientas extra.',
+        isOptimal: true,
+        feedback:
+          '¡Cálculo y estrategia exactos! $250 − $50 = $200 de margen de contribución; $600 / $200 = 3 ventas de punto de equilibrio.',
+      },
+      {
+        id: 'bi2-s2',
+        label: 'Bajar el precio a $40 MXN para conseguir muchos clientes rápido.',
+        isOptimal: false,
+        feedback:
+          'Vender por debajo del costo variable ($50 MXN) genera pérdida en cada operación: entre más vendes, más pierdes.',
+      },
+      {
+        id: 'bi2-s3',
+        label: 'Contratar software caro y publicidad masiva antes de hablar con un solo cliente.',
+        isOptimal: false,
+        feedback:
+          'Primero se valida el problema y la disposición de pago con un MVP ligero.',
+      },
+    ],
+  },
+  'NX-WR-101': {
+    title: 'Taller narrativo: Conserva tu voz literaria con IA',
+    purpose: 'Usar la IA como apoyo creativo sin perder conflicto, subtexto ni identidad de autor.',
+    scenario:
+      'Pides a la IA un borrador del diálogo donde tu protagonista descubre una traición, pero el resultado suena melodramático y lleno de clichés.',
+    choices: [
+      {
+        id: 'wr-s1',
+        label: 'Dejar el diálogo genérico tal cual para terminar el capítulo más rápido.',
+        isOptimal: false,
+        feedback:
+          'Los diálogos genéricos desconectan al lector y borran la personalidad única de tus personajes.',
+      },
+      {
+        id: 'wr-s2',
+        label:
+          'Indicar el temperamento reservado del personaje, el subtexto de lo que oculta y pedir 3 variaciones breves para reescribir tú la escena final con tu propia voz.',
+        isOptimal: true,
+        feedback:
+          '¡Excelente oficio narrativo! La IA propone alternativas controladas, pero el criterio dramático y el estilo final siempre son del autor.',
+      },
+      {
+        id: 'wr-s3',
+        label: 'Pedirle a la IA que escriba toda la novela en un solo mensaje sin escaleta.',
+        isOptimal: false,
+        feedback:
+          'Sin estructura por capítulos ni fichas de personajes, la trama pierde coherencia y continuidad rápidamente.',
+      },
+    ],
+  },
+  'NX-AV-101': {
+    title: 'Laboratorio audiovisual IA: Continuidad entre escenas',
+    purpose: 'Planificar secuencias cortas coherentes con prompts audiovisuales precisos.',
+    scenario:
+      'Tu personaje cambia de ropa, edad e iluminación entre el plano 1 y el plano 2 de tu video corto generado con IA.',
+    choices: [
+      {
+        id: 'av-s1',
+        label: 'Publicar el video así y esperar que el público no note los saltos visuales.',
+        isOptimal: false,
+        feedback:
+          'Los saltos bruscos de vestuario e iluminación rompen la inmersión narrativa del espectador.',
+      },
+      {
+        id: 'av-s2',
+        label:
+          'Definir una ficha fija de personaje (rasgos, vestuario, paleta e iluminación), reutilizar imagen de referencia y generar planos cortos (3–5 s) organizados en storyboard.',
+        isOptimal: true,
+        feedback:
+          '¡Directiva profesional! Controlar la hoja de referencia visual y trabajar por planos cortos maximiza la continuidad en montaje.',
+      },
+      {
+        id: 'av-s3',
+        label: 'Escribir prompts totalmente distintos para cada escena sin mencionar el estilo visual.',
+        isOptimal: false,
+        feedback:
+          'Sin anclas visuales repetidas (estilo, luz, paleta y vestuario), el modelo reinventa la estética en cada generación.',
+      },
+    ],
+  },
+};
+
 export function getPedagogicalKit(code: string): CoursePedagogicalKit | null {
-  const upper = code.toUpperCase() as CollectionCourseCode;
-  return COURSE_PEDAGOGICAL_KITS[upper] ?? null;
+  const upper = code.trim().toUpperCase();
+  const normalized = (upper.startsWith('AU-') ? `NX-${upper.slice(3)}` : upper) as CollectionCourseCode;
+  return COURSE_PEDAGOGICAL_KITS[normalized] ?? null;
+}
+
+export function getDecisionSimulation(code: string): DecisionSimulation | null {
+  const upper = code.trim().toUpperCase();
+  const normalized = (upper.startsWith('AU-') ? `NX-${upper.slice(3)}` : upper) as CollectionCourseCode;
+  return COURSE_DECISION_SIMULATIONS[normalized] ?? null;
 }

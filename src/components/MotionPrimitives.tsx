@@ -170,7 +170,7 @@ export function EditorialImageFrame({
         }}
       >
         <div className="space-y-1">
-          <p className="text-xs font-mono-tabular text-[#9BA3BE]">NEXUS ACADEMY</p>
+          <p className="text-xs font-mono-tabular text-[#9BA3BE]">AULEVORA</p>
           <p className="font-display text-base font-semibold text-[#F4F5FA]">{title}</p>
         </div>
       </div>
