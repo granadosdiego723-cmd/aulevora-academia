@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Download, ShoppingBag, Wrench } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
 import { getBridgeByCatalogCourseId, type CollectionCourseCode } from '../data/collectionBridge';
+import { downloadProgramTemplate, getProgramProfile } from '../data/programProfiles';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { NEXUS_EASE } from '../components/MotionPrimitives';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
@@ -48,6 +49,7 @@ export function CourseDetailPage({
 
   const school = getSchoolById(course.schoolId);
   const collectionBridge = getBridgeByCatalogCourseId(course.id);
+  const profile = getProgramProfile(course.code);
 
   return (
     <div className="relative overflow-x-clip">
@@ -158,11 +160,11 @@ export function CourseDetailPage({
         {/* Key Program Metrics Strip */}
         <section className="nexus-surface rounded-2xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(244,245,250,0.08)] overflow-hidden">
           {[
-            { label: 'Código académico', value: course.code },
-            { label: 'Escuela', value: school.shortName },
-            { label: 'Nivel', value: course.level },
-            { label: 'Duración', value: course.durationLabel },
-            { label: 'Modalidad', value: course.modality },
+            { label: 'Código oficial', value: course.code },
+            { label: 'Área académica', value: profile?.disciplineTag || school.shortName },
+            { label: 'Módulos reales', value: `${course.modules.length} módulos` },
+            { label: 'Duración estimada', value: `${course.totalHours} horas` },
+            { label: 'Modalidad', value: '100 % Asíncrona' },
             { label: 'Precio individual', value: course.priceLabel ?? '$250 MXN' },
           ].map((meta) => (
             <div key={meta.label} className="p-5 space-y-1.5">
@@ -249,6 +251,65 @@ export function CourseDetailPage({
                 })}
               </div>
             </div>
+
+            {/* Verified Current Tools (2026) & Downloadable Practical Template */}
+            {profile && (
+              <div className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <Wrench className="w-5 h-5 text-[#60A5FA]" />
+                    <h2 className="font-display text-2xl font-semibold text-[#FFFFFF]">
+                      Herramientas vigentes y plantilla práctica
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => downloadProgramTemplate(profile)}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
+                  >
+                    <Download className="w-4 h-4" />
+                    Descargar plantilla (.md)
+                  </button>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#C4CAD4] bg-[#0E1422] border border-[#243049] rounded-xl p-4 leading-relaxed">
+                  <strong className="text-[#60A5FA]">Principio transferible:</strong>{' '}
+                  {profile.transferablePrinciple}
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  {profile.tools.map((tool) => (
+                    <div
+                      key={tool.name}
+                      className="nexus-surface rounded-xl p-4 space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-display text-sm font-bold text-[#FFFFFF]">
+                          {tool.name}
+                        </h3>
+                        <span
+                          className={`px-2 py-0.5 rounded-md text-[10px] font-mono-tabular font-semibold ${
+                            tool.tier === 'Gratuita'
+                              ? 'bg-emerald-500/20 text-[#34D399]'
+                              : tool.tier === 'Gratuita con límites'
+                              ? 'bg-[#2563EB]/20 text-[#60A5FA]'
+                              : 'bg-[#DC2626]/20 text-[#F87171]'
+                          }`}
+                        >
+                          {tool.tier}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#C4CAD4] leading-relaxed">{tool.role}</p>
+                      {tool.alternative && (
+                        <p className="text-[11px] text-[#AEB8C6]">
+                          Alternativa gratuita: <strong className="text-[#FFFFFF]">{tool.alternative}</strong>
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Side Column: Prerequisites & Enrollment Info */}

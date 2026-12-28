@@ -16,6 +16,7 @@ import {
   COURSES,
   SCHOOLS,
 } from '../data/academyData';
+import { getProgramProfile } from '../data/programProfiles';
 import type { PageRoute, SchoolId } from '../types/academy';
 import { CourseVisualBanner, NEXUS_EASE, RevealBlock } from '../components/MotionPrimitives';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
@@ -329,6 +330,8 @@ export function HomePage({
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             {COURSES.map((course, idx) => {
               const school = SCHOOLS.find((s) => s.id === course.schoolId);
+              const profile = getProgramProfile(course.code);
+              const accentHex = profile?.accentVariant === 'red' ? '#EF4444' : '#3B82F6';
               const waCourseUrl = buildWhatsAppUrl(
                 buildCourseWhatsAppMessage(course.title),
                 storeConfig.whatsappNumber
@@ -342,13 +345,23 @@ export function HomePage({
                   transition={{ duration: 0.42, delay: (idx % 4) * 0.06, ease: NEXUS_EASE }}
                   className="group nexus-surface-interactive rounded-2xl flex flex-col overflow-hidden"
                 >
+                  <div
+                    aria-hidden="true"
+                    className="h-1 w-full"
+                    style={{
+                      background:
+                        profile?.accentVariant === 'red'
+                          ? 'linear-gradient(90deg, #EF4444 0%, #3B82F6 100%)'
+                          : 'linear-gradient(90deg, #3B82F6 0%, #EF4444 100%)',
+                    }}
+                  />
                   <div className="relative">
                     <CourseVisualBanner
                       imageUrl={school?.imageUrl || ''}
                       imageAlt={school?.imageAlt || course.title}
-                      accentHex="#3B82F6"
+                      accentHex={accentHex}
                       courseCode={course.code}
-                      schoolShortName={school?.shortName || 'AULEVORA'}
+                      schoolShortName={profile?.disciplineTag || school?.shortName || 'AULEVORA'}
                       level="100 % Asíncrona"
                       title={course.title}
                       className="h-36"
@@ -361,7 +374,13 @@ export function HomePage({
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div className="space-y-2.5">
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-tabular">
-                        <span className="px-2 py-0.5 rounded-md bg-[#2563EB]/20 text-[#60A5FA] font-semibold border border-[#3B82F6]/30">
+                        <span
+                          className={`px-2 py-0.5 rounded-md font-semibold border ${
+                            profile?.accentVariant === 'red'
+                              ? 'bg-[#DC2626]/20 text-[#F87171] border-[#EF4444]/35'
+                              : 'bg-[#2563EB]/20 text-[#60A5FA] border-[#3B82F6]/35'
+                          }`}
+                        >
                           {course.code}
                         </span>
                         <span className="px-2 py-0.5 rounded-md bg-[#0E1422] text-[#C4CAD4] border border-[#243049]">
@@ -374,8 +393,14 @@ export function HomePage({
                       </h3>
 
                       <p className="text-xs text-[#C4CAD4] leading-relaxed line-clamp-3">
-                        {course.summary}
+                        {profile?.heroFocus || course.summary}
                       </p>
+
+                      {profile?.deliverableLabel && (
+                        <p className="text-[11px] text-[#AEB8C6] bg-[#0E1422] border border-[#243049] rounded-lg px-2.5 py-1.5">
+                          <strong className="text-[#F5F7FA]">Proyecto:</strong> {profile.deliverableLabel}
+                        </p>
+                      )}
                     </div>
 
                     <div className="space-y-3 pt-3 border-t border-[#243049]">
