@@ -7,10 +7,13 @@
  * or Admin -> Configuración / Enlaces de pago.
  */
 
+export const OFFICIAL_WHATSAPP_NUMBER = '522204698077';
+export const OFFICIAL_WHATSAPP_DISPLAY = '+52 220 469 8077';
+
 export const PENDING_PURCHASE_STORAGE_KEY = 'aulevora_pending_purchase_course_id';
 
 export const DEFAULT_WHATSAPP_MESSAGE =
-  'Hola, me interesa conocer más sobre AULEVORA y sus programas académicos.';
+  'Hola, me interesa conocer los programas académicos de AULEVORA.';
 
 export type SupportTopic = 'acceso' | 'compras' | 'tecnico' | 'general';
 
@@ -49,7 +52,7 @@ export function getConfiguredWhatsAppNumber(override?: string | null): string {
   const fromStore = normalizeWhatsAppDigits(cachedStoreConfig?.whatsappNumber);
   if (fromStore.length >= 10) return fromStore;
   if (ENV_WHATSAPP_DIGITS.length >= 10) return ENV_WHATSAPP_DIGITS;
-  return '';
+  return OFFICIAL_WHATSAPP_NUMBER;
 }
 
 export function isWhatsAppConfigured(override?: string | null): boolean {
@@ -76,9 +79,8 @@ export function buildSupportWhatsAppMessage(topic: SupportTopic): string {
 export function buildWhatsAppUrl(
   message: string = DEFAULT_WHATSAPP_MESSAGE,
   overrideNumber?: string | null
-): string | null {
-  const digits = getConfiguredWhatsAppNumber(overrideNumber);
-  if (!digits) return null;
+): string {
+  const digits = getConfiguredWhatsAppNumber(overrideNumber) || OFFICIAL_WHATSAPP_NUMBER;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 

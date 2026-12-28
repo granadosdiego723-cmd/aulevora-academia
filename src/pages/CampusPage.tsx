@@ -18,6 +18,8 @@ import {
   XCircle,
 } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
+import { buildSupportWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import {
   COLLECTION_COURSE_BRIDGES,
   getBridgeByCatalogCourseId,
@@ -264,13 +266,25 @@ export function CampusPage({
             </nav>
 
             <div className="pt-4 border-t border-[rgba(244,245,250,0.09)] space-y-2">
+              <a
+                href={buildWhatsAppUrl(buildSupportWhatsAppMessage('acceso'))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl nexus-btn-primary text-xs font-semibold"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
+                  Ayuda por WhatsApp
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
               <button
                 type="button"
                 onClick={() => onNavigate('catalogo')}
                 className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl nexus-btn-secondary text-xs font-medium cursor-pointer"
               >
-                <span>Explorar catálogo</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
+                <span>Explorar programas</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#60A5FA]" />
               </button>
               <button
                 type="button"

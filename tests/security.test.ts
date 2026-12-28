@@ -248,8 +248,16 @@ test('Commercial Catalog & Privacy: Exactly 8 active programs at $250 MXN, 33 ar
     const content = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
     assert.equal(/Villagomez/i.test(content), false, `${rel} must not contain founder surname`);
     assert.equal(/Ejido\s*68/i.test(content), false, `${rel} must not contain founder home address`);
-    assert.equal(/2204698077/.test(content), false, `${rel} must not contain founder phone`);
   }
+
+  // Verify centralized official WhatsApp config (+52 220 469 8077) and semantic WCAG contrast tokens
+  const waConfigText = fs.readFileSync(path.resolve(process.cwd(), 'src/config/aulevoraConfig.ts'), 'utf8');
+  assert.match(waConfigText, /OFFICIAL_WHATSAPP_NUMBER\s*=\s*'522204698077'/);
+  const cssText = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf8');
+  assert.match(cssText, /--text-on-light:/);
+  assert.match(cssText, /--text-on-dark:/);
+  assert.match(cssText, /--accent-blue:/);
+  assert.match(cssText, /--accent-red:/);
 });
 
 test('Phase 1: Authorized student endpoints NEVER expose teacher answer keys, inline answers, or internal docs (and unauth/unauthorized are blocked)', async () => {

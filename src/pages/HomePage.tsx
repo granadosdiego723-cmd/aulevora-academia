@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Laptop,
   Layers,
@@ -24,6 +25,7 @@ import {
   buildWhatsAppUrl,
   DEFAULT_WHATSAPP_MESSAGE,
   fetchPublicStoreConfig,
+  OFFICIAL_WHATSAPP_DISPLAY,
   savePendingPurchase,
   type PublicStoreConfig,
 } from '../config/aulevoraConfig';
@@ -48,12 +50,40 @@ const ASYNC_FEATURES = [
   'Aprendizaje desde computadora, tablet o celular',
 ];
 
+const HOME_FAQS = [
+  {
+    q: '¿Cómo funciona la modalidad 100 % asíncrona?',
+    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios fijos, clases en vivo ni sesiones obligatorias en tiempo real: todos los módulos, actividades y evaluaciones están disponibles para que avances según tu agenda.',
+  },
+  {
+    q: '¿Cuánto cuesta cada programa y qué incluye?',
+    a: 'Cada uno de los 8 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, actividades interactivas, evaluaciones con retroalimentación y proyecto integrador.',
+  },
+  {
+    q: '¿Qué métodos de pago se aceptan?',
+    a: 'Puedes pagar mediante enlace de pago externo con tarjeta o transferencia bancaria en pesos mexicanos (MXN), o coordinar tu compra directamente por WhatsApp al +52 220 469 8077.',
+  },
+  {
+    q: '¿Cómo y cuándo recibo acceso a mi programa?',
+    a: 'El acceso a tu programa se habilita exclusivamente después de confirmar tu pago real, vinculado a tu cuenta de Google. Una vez habilitado, aparece automáticamente en el apartado "Mis programas" de tu Campus.',
+  },
+  {
+    q: '¿Por qué inicio sesión con Google y sin contraseña propia?',
+    a: 'Utilizamos Firebase Authentication con Google para que no tengas que crear ni recordar contraseñas adicionales ni llenar formularios de registro. Tu progreso queda guardado de forma segura en tu cuenta.',
+  },
+  {
+    q: '¿Puedo usar mi Campus desde distintos dispositivos?',
+    a: 'Sí. Al iniciar sesión con la misma cuenta de Google desde tu celular, tablet o computadora, recuperas tus programas autorizados, lecciones completadas y porcentaje de avance automáticamente.',
+  },
+];
+
 export function HomePage({
   onNavigate,
   onSelectSchool,
   onSelectCourse,
 }: HomePageProps) {
   const { user, rbacSession } = useAuth();
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [storeConfig, setStoreConfig] = useState<PublicStoreConfig>({
     whatsappNumber: '',
     checkoutLinks: {},
@@ -170,7 +200,7 @@ export function HomePage({
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl nexus-btn-primary text-sm sm:text-base font-semibold"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
-                    HABLAR POR WHATSAPP
+                    CONTACTAR POR WHATSAPP
                   </a>
                 ) : (
                   <button
@@ -179,7 +209,7 @@ export function HomePage({
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl nexus-btn-primary text-sm sm:text-base font-semibold cursor-pointer"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
-                    HABLAR POR WHATSAPP
+                    CONTACTAR POR WHATSAPP
                   </button>
                 )}
               </motion.div>
@@ -297,15 +327,19 @@ export function HomePage({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            {COURSES.map((course) => {
+            {COURSES.map((course, idx) => {
               const school = SCHOOLS.find((s) => s.id === course.schoolId);
               const waCourseUrl = buildWhatsAppUrl(
                 buildCourseWhatsAppMessage(course.title),
                 storeConfig.whatsappNumber
               );
               return (
-                <article
+                <motion.article
                   key={course.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.42, delay: (idx % 4) * 0.06, ease: NEXUS_EASE }}
                   className="group nexus-surface-interactive rounded-2xl flex flex-col overflow-hidden"
                 >
                   <div className="relative">
@@ -371,7 +405,6 @@ export function HomePage({
                         </button>
                       </div>
 
-                      {waCourseUrl ? (
                         <a
                           href={waCourseUrl}
                           target="_blank"
@@ -379,65 +412,125 @@ export function HomePage({
                           className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-medium text-[#60A5FA] hover:text-[#FFFFFF] bg-[#0E1422] border border-[#243049] transition-colors"
                         >
                           <WhatsAppIcon className="w-3.5 h-3.5" />
-                          Consultar por WhatsApp
+                          Contactar por WhatsApp
                         </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => onNavigate('contacto')}
-                          className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-medium text-[#60A5FA] hover:text-[#FFFFFF] bg-[#0E1422] border border-[#243049] transition-colors cursor-pointer"
-                        >
-                          <WhatsAppIcon className="w-3.5 h-3.5" />
-                          Consultar por WhatsApp
-                        </button>
-                      )}
                     </div>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 4. CÓMO FUNCIONA LA COMPRA DIRECTA + GOOGLE */}
+      {/* 4. CÓMO FUNCIONA (6 PASOS CLAROS) */}
       <section className="bg-[#0E1422] border-t border-[#243049] py-16">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
+          <div className="max-w-2xl space-y-2">
+            <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
+              Proceso claro de principio a fin
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
+              ¿Cómo funciona AULEVORA?
+            </h2>
+            <p className="text-sm text-[#C4CAD4]">
+              Los accesos a cada programa se habilitan después de confirmar tu pago real, vinculados
+              directamente a tu cuenta de Google.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              {
-                step: '01',
-                icon: ShoppingBag,
-                title: 'Elige tu programa ($250 MXN)',
-                desc: 'Consulta los 8 programas oficiales y pulsa "Comprar ahora" o "Hablar por WhatsApp".',
-              },
-              {
-                step: '02',
-                icon: ShieldCheck,
-                title: 'Continúa con Google y paga seguro',
-                desc: 'Inicia sesión con Google sin formularios extra y completa tu pago en el proveedor externo.',
-              },
-              {
-                step: '03',
-                icon: Laptop,
-                title: 'Accede a Mis Programas en tu Campus',
-                desc: 'Al confirmarse el pago, el programa queda habilitado en tu cuenta con progreso guardado.',
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.step} className="nexus-surface rounded-2xl p-6 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tabular text-xs font-bold text-[#F87171]">
-                      PASO {item.step}
-                    </span>
-                    <Icon className="w-5 h-5 text-[#60A5FA]" />
+              { step: '01', title: 'Explorar programas', desc: 'Revisa los 8 programas oficiales ($250 MXN c/u) y sus temarios.' },
+              { step: '02', title: 'Elegir un curso', desc: 'Selecciona el programa que mejor se adapte a tus metas actuales.' },
+              { step: '03', title: 'Iniciar sesión con Google', desc: 'Accede en un clic sin crear contraseñas ni formularios locales.' },
+              { step: '04', title: 'Realizar el pago', desc: 'Paga con tarjeta o transferencia vía proveedor externo o WhatsApp.' },
+              { step: '05', title: 'Recibir acceso', desc: 'Tras confirmar el pago, tu programa se habilita en tu cuenta.' },
+              { step: '06', title: 'Comenzar a aprender', desc: 'Avanza a tu ritmo 100 % asíncrono con progreso guardado.' },
+            ].map((item, i) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.35, delay: i * 0.05, ease: NEXUS_EASE }}
+                className="nexus-surface rounded-2xl p-5 space-y-2"
+              >
+                <span className="font-mono-tabular text-xs font-bold text-[#F87171]">
+                  PASO {item.step}
+                </span>
+                <h3 className="font-display text-base font-bold text-[#FFFFFF]">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-[#C4CAD4] leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* 5. PREGUNTAS FRECUENTES (FAQ INTERACTIVO) */}
+          <div className="pt-8 border-t border-[#243049] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4 space-y-3">
+              <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#F87171]">
+                Preguntas frecuentes
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
+                Resuelve tus dudas antes de empezar
+              </h2>
+              <p className="text-sm text-[#C4CAD4] leading-relaxed">
+                ¿Prefieres atención directa? Escríbenos por WhatsApp oficial al{' '}
+                <strong className="text-[#FFFFFF]">{OFFICIAL_WHATSAPP_DISPLAY}</strong>.
+              </p>
+              <a
+                href={mainWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-xs sm:text-sm font-semibold"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                CONTACTAR POR WHATSAPP
+              </a>
+            </div>
+
+            <div className="lg:col-span-8 space-y-2.5">
+              {HOME_FAQS.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="rounded-xl bg-[#141B2D] border border-[#243049] overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#1A233A] transition-colors"
+                    >
+                      <span className="font-display text-sm sm:text-base font-semibold text-[#FFFFFF]">
+                        {faq.q}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#60A5FA] shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22, ease: NEXUS_EASE }}
+                          className="overflow-hidden"
+                        >
+                          <p className="px-5 pb-4 text-xs sm:text-sm text-[#C4CAD4] leading-relaxed border-t border-[#243049] pt-3">
+                            {faq.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#FFFFFF]">{item.title}</h3>
-                  <p className="text-sm text-[#C4CAD4] leading-relaxed">{item.desc}</p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
           <div className="rounded-2xl bg-[#141B2D] border border-[#243049] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">

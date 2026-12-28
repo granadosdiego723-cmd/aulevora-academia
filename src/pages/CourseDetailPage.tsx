@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, MessageSquare } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, ShoppingBag } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
 import { getBridgeByCatalogCourseId, type CollectionCourseCode } from '../data/collectionBridge';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { NEXUS_EASE } from '../components/MotionPrimitives';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { buildCourseWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
 
 interface CourseDetailPageProps {
   courseId: string;
@@ -88,47 +90,43 @@ export function CourseDetailPage({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              {collectionBridge && onOpenCollectionCourse && (
-                <button
-                  type="button"
-                  onClick={() => onOpenCollectionCourse(collectionBridge.collectionCode)}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium rounded-lg nexus-btn-primary cursor-pointer whitespace-nowrap"
-                >
-                  <BookOpen className="w-4 h-4" />
-                  Abrir curso completo ({collectionBridge.collectionCode})
-                </button>
-              )}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               {course.catalogStatus === 'archived' ? (
-                <div className="rounded-xl bg-[#101426] border border-amber-400/35 px-4 py-3 text-xs text-amber-200 max-w-xl">
-                  Este programa pertenece al archivo histórico y no admite nuevas inscripciones. Si ya cuentas con acceso en tu NEXUS CAMPUS, tus registros y materiales permanecen intactos.
+                <div className="rounded-xl bg-[#141B2D] border border-amber-400/40 px-4 py-3 text-xs text-amber-200 max-w-xl">
+                  Este programa pertenece al archivo histórico y no admite nuevas compras. Si ya cuentas con acceso en tu Campus de AULEVORA, tus registros y materiales permanecen intactos.
                 </div>
               ) : (
                 <button
                   type="button"
                   onClick={() => onStartEnrollment(course.id)}
-                  className={`inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium rounded-lg cursor-pointer whitespace-nowrap ${
-                    collectionBridge && onOpenCollectionCourse
-                      ? 'nexus-btn-secondary'
-                      : 'nexus-btn-primary'
-                  }`}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl au-btn-red cursor-pointer whitespace-nowrap"
                 >
-                  Solicitar inscripción · {course.priceLabel ?? '$250 MXN'}
+                  <ShoppingBag className="w-4 h-4" />
+                  Comprar ahora · {course.priceLabel ?? '$250 MXN'}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() =>
-                  onAskAssistant(
-                    `Explícame en detalle el programa "${course.title}" (${course.code}) y cómo puedo aprovecharlo empezando desde cero.`
-                  )
-                }
-                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium rounded-lg nexus-btn-secondary cursor-pointer whitespace-nowrap"
+
+              <a
+                href={buildWhatsAppUrl(buildCourseWhatsAppMessage(course.title))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl nexus-btn-primary whitespace-nowrap"
               >
-                <MessageSquare className="w-4 h-4 text-[#00E5FF]" />
-                Consultar a NEXUS AI
-              </button>
+                <WhatsAppIcon className="w-4 h-4" />
+                CONTACTAR POR WHATSAPP
+              </a>
+
+              {collectionBridge && onOpenCollectionCourse && (
+                <button
+                  type="button"
+                  onClick={() => onOpenCollectionCourse(collectionBridge.collectionCode)}
+                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl nexus-btn-secondary cursor-pointer whitespace-nowrap"
+                >
+                  <BookOpen className="w-4 h-4 text-[#60A5FA]" />
+                  Entrar al curso ({collectionBridge.officialCode})
+                </button>
+              )}
             </div>
           </div>
 

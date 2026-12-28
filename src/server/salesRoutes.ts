@@ -101,11 +101,11 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
   const fsCommit = deps.firestoreCommit ?? firestoreRestCommit;
   const fsDelete = deps.firestoreDelete ?? firestoreRestDelete;
 
-  // Runtime store config cache (populated from env vars + Admin updates; zero hardcoded personal data)
+  // Runtime store config cache (centralized official AULEVORA WhatsApp + active checkout links)
   let runtimeWhatsAppNumber = (
     process.env.WHATSAPP_NUMBER ||
     process.env.VITE_WHATSAPP_NUMBER ||
-    ''
+    '522204698077'
   ).replace(/\D+/g, '');
   const runtimeCheckoutLinks = new Map<string, RuntimeCheckoutLink>();
   const processedWebhookIds = new Set<string>();

@@ -26,7 +26,7 @@ const FOOTER_LEGAL_LINKS: Array<{ slug?: LegalDocSlug; label: string }> = [
 ];
 
 export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterProps) {
-  const [waUrl, setWaUrl] = useState<string | null>(() =>
+  const [waUrl, setWaUrl] = useState<string>(() =>
     buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)
   );
 
@@ -58,7 +58,6 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
               Academia digital con 8 programas académicos en modalidad <strong className="text-[#FFFFFF]">100 % asíncrona</strong>:
               sin clases en vivo ni horarios fijos. Aprende a tu propio ritmo desde cualquier dispositivo.
             </p>
-            {waUrl ? (
               <a
                 href={waUrl}
                 target="_blank"
@@ -66,18 +65,8 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-primary text-xs font-semibold"
               >
                 <WhatsAppIcon className="w-4 h-4" />
-                HABLAR POR WHATSAPP
+                CONTACTAR POR WHATSAPP · +52 220 469 8077
               </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onNavigate('contacto')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                HABLAR POR WHATSAPP
-              </button>
-            )}
           </div>
 
           <div className="md:col-span-2 space-y-3.5">

@@ -27,14 +27,33 @@
 
 :root {
   color-scheme: dark;
-  --au-bg: #060913;
-  --au-surface: #0E1422;
-  --au-card: #141B2D;
-  --au-border: #243049;
-  --au-text-primary: #F5F7FA;
-  --au-text-secondary: #C4CAD4;
-  --au-text-tertiary: #AEB8C6;
-  --au-link: #60A5FA;
+  /* Semantic Surface & Contrast Tokens (WCAG 2.2 AA) */
+  --background: #060913;
+  --surface: #0E1422;
+  --surface-elevated: #151D30;
+  --text-primary: #F5F7FA;
+  --text-secondary: #C4CAD4;
+  --text-muted: #AEB8C6;
+  --text-on-light: #0F172A;
+  --text-on-light-secondary: #334155;
+  --text-on-dark: #F5F7FA;
+  --border: #243049;
+  --accent-blue: #3B82F6;
+  --accent-blue-light: #60A5FA;
+  --accent-red: #EF4444;
+  --accent-red-light: #F87171;
+  --button-text: #FFFFFF;
+  --link-color: #60A5FA;
+
+  /* Compatibility aliases */
+  --au-bg: var(--background);
+  --au-surface: var(--surface);
+  --au-card: var(--surface-elevated);
+  --au-border: var(--border);
+  --au-text-primary: var(--text-primary);
+  --au-text-secondary: var(--text-secondary);
+  --au-text-tertiary: var(--text-muted);
+  --au-link: var(--link-color);
   --au-blue: #2563EB;
   --au-red: #DC2626;
   --au-success: #34D399;
@@ -361,9 +380,65 @@
 }
 
 /* ============================================================================
- * STRICT WCAG DARK-MODE CONTRAST GUARD
- * Guarantees ZERO black/dark text on dark backgrounds across ALL legacy/new views.
+ * SMART SURFACE-AWARE CONTRAST SYSTEM (WCAG 2.2 AA)
+ * Guarantees dark text on light surfaces and light text on dark surfaces.
+ * Zero white-on-white, zero black-on-dark, zero low-contrast traps.
  * ========================================================================== */
+.au-surface-dark {
+  background-color: var(--surface-elevated);
+  color: var(--text-on-dark);
+}
+
+.au-surface-light {
+  background-color: #F8FAFC !important;
+  color: var(--text-on-light) !important;
+  border-color: #CBD5E1 !important;
+}
+
+.au-surface-light h1,
+.au-surface-light h2,
+.au-surface-light h3,
+.au-surface-light h4,
+.au-surface-light strong {
+  color: #0F172A !important;
+}
+
+.au-surface-light p,
+.au-surface-light span,
+.au-surface-light li {
+  color: #1E293B !important;
+}
+
+.au-surface-light a {
+  color: #1D4ED8 !important;
+}
+
+/* Harmonize legacy light badges/cards into crisp dark-mode high-contrast surfaces */
+.bg-white,
+.bg-\[\#F6F8FC\],
+.bg-\[\#F8FAFC\] {
+  background-color: var(--surface-elevated) !important;
+  color: var(--text-on-dark) !important;
+}
+
+.bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  color: #A7F3D0 !important;
+}
+
+.bg-rose-50 {
+  background-color: rgba(239, 68, 68, 0.16) !important;
+  color: #FECACA !important;
+}
+
+.text-emerald-700 {
+  color: #6EE7B7 !important;
+}
+
+.text-rose-700 {
+  color: #FCA5A5 !important;
+}
+
 .text-\[\#0F172A\],
 .text-slate-900,
 .text-gray-900,
@@ -393,22 +468,16 @@
   color: #60A5FA !important;
 }
 
-.bg-white,
-.bg-\[\#F6F8FC\],
-.bg-\[\#F8FAFC\] {
-  background-color: #141B2D !important;
-}
-
 .border-slate-200,
 .border-slate-100 {
   border-color: #243049 !important;
 }
 
-/* Exception: Google OAuth button uses official crisp white surface with dark text */
+/* Explicit Light-Surface Official Google OAuth Button (Dark Navy text on Pure White) */
 .au-google-btn {
   background-color: #FFFFFF !important;
   color: #0F172A !important;
-  border: 1px solid #E2E8F0 !important;
+  border: 1px solid #CBD5E1 !important;
 }
 
 .au-google-btn,
@@ -417,7 +486,7 @@
 }
 
 .au-google-btn:hover:not(:disabled) {
-  background-color: #F8FAFC !important;
+  background-color: #F1F5F9 !important;
 }
 
 /* Ambient subtle drift animation */

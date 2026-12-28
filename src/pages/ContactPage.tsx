@@ -5,6 +5,7 @@ import {
   buildWhatsAppUrl,
   DEFAULT_WHATSAPP_MESSAGE,
   fetchPublicStoreConfig,
+  OFFICIAL_WHATSAPP_DISPLAY,
   type SupportTopic,
 } from '../config/aulevoraConfig';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
@@ -66,38 +67,26 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               Canal Oficial Único · Atención Directa
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#FFFFFF]">
-              Habla directamente por WhatsApp
+              Contacto Oficial por WhatsApp
             </h1>
             <p className="text-base text-[#C4CAD4] leading-relaxed">
-              En AULEVORA eliminamos formularios largos y tickets. El único canal oficial de
-              contacto y soporte es WhatsApp directo, sin registros previos.
+              Número oficial de AULEVORA:{' '}
+              <strong className="text-[#FFFFFF] font-mono-tabular">{OFFICIAL_WHATSAPP_DISPLAY}</strong>.
+              Atención directa sin formularios, sin tickets y sin registros previos.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            {mainWaUrl ? (
-              <a
-                href={mainWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl nexus-btn-primary text-sm sm:text-base font-semibold"
-              >
-                <WhatsAppIcon className="w-5 h-5" />
-                HABLAR POR WHATSAPP
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            ) : (
-              <div className="rounded-xl bg-[#0E1422] border border-[#EF4444]/40 px-5 py-3.5 text-xs sm:text-sm text-[#F5F7FA] space-y-1">
-                <p className="font-semibold text-[#F87171]">
-                  Número oficial de WhatsApp pendiente de configuración
-                </p>
-                <p className="text-[#C4CAD4]">
-                  El administrador debe configurar <code className="text-[#60A5FA]">[NUMERO_WHATSAPP_OFICIAL]</code> en{' '}
-                  <strong>AULEVORA ADMIN → Configuración</strong> o mediante la variable{' '}
-                  <code className="text-[#60A5FA]">VITE_WHATSAPP_NUMBER</code>.
-                </p>
-              </div>
-            )}
+            <a
+              href={mainWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl nexus-btn-primary text-sm sm:text-base font-semibold"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
+              CONTACTAR POR WHATSAPP
+              <ArrowRight className="w-4 h-4" />
+            </a>
 
             {onNavigate && (
               <button
