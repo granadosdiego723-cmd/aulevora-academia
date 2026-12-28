@@ -36,6 +36,7 @@ import {
 import { registerSprint4Routes } from './src/server/sprint4Routes.ts';
 import { registerLegalRoutes } from './src/server/legalRoutes.ts';
 import { registerCollectionRoutes } from './src/server/collectionRoutes.ts';
+import { registerSalesRoutes } from './src/server/salesRoutes.ts';
 import {
   createDefaultRateLimitStore,
   createRateLimitMiddleware,
@@ -1051,7 +1052,9 @@ async function startServer() {
   registerSprint4Routes(app);
   // Mount Legal & Compliance Center routes
   registerLegalRoutes(app);
-  // Mount Public Read-Only First Academic Collection routes
+  // Mount AULEVORA Manual Sales, External Payment Links & Access Workflow routes
+  registerSalesRoutes(app);
+  // Mount Course Collection & Server Quiz Grading routes (strict per-course authorization)
   registerCollectionRoutes(app);
 
   // =========================================================================

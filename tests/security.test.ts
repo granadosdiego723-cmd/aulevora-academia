@@ -22,7 +22,13 @@ import {
 } from '../src/data/academyData.ts';
 import { getPedagogicalKit } from '../src/data/pedagogicalVisuals.ts';
 import { registerCollectionRoutes } from '../src/server/collectionRoutes.ts';
-import type { AuthenticatedRequest, ResolvedAuthContext } from '../src/server/firebaseAuthVerify.ts';
+import { registerSalesRoutes } from '../src/server/salesRoutes.ts';
+import type {
+  AuthenticatedRequest,
+  FirestoreCommitWrite,
+  FirestoreRestDocument,
+  ResolvedAuthContext,
+} from '../src/server/firebaseAuthVerify.ts';
 import { MemoryRateLimitStore, createRateLimitMiddleware } from '../src/server/rateLimiter.ts';
 import {
   calculateStudentProgressPercent,
@@ -141,6 +147,10 @@ function createTestCollectionServer() {
         catalogCourseId === COLLECTION_TO_CATALOG_ID['NX-AI-101']
       );
     },
+    // Student A is authorized in baseline suite; Student B has 0 authorized courses
+    checkStudentCourseAuthorization: async (studentUid) => {
+      return studentUid === TEST_USERS.student_a.uid;
+    },
     persistQuizAttempt: async (params) => {
       persistedAttempts.push({
         uid: params.uid,
@@ -232,7 +242,7 @@ test('Commercial Catalog & Privacy: Exactly 8 active programs at $250 MXN, 33 ar
   }
 });
 
-test('Phase 1: Public endpoints NEVER expose teacher answer keys, inline answers, or internal docs', async () => {
+test('Phase 1: Authorized student endpoints NEVER expose teacher answer keys, inline answers, or internal docs (and unauth/unauthorized are blocked)', async () => {
   const { app } = createTestCollectionServer();
   const server = http.createServer(app);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -241,34 +251,49 @@ test('Phase 1: Public endpoints NEVER expose teacher answer keys, inline answers
   const baseUrl = `http://127.0.0.1:${addr.port}`;
 
   try {
+    // 0. Unauthenticated user receives 401 and unauthorized Student B receives 403
+    const unauthDoc = await fetch(`${baseUrl}/api/collection/NX-AI-101/doc/01_MODULO_1`);
+    assert.equal(unauthDoc.status, 401);
+    const unauthStudentDoc = await fetch(`${baseUrl}/api/collection/NX-AI-101/doc/01_MODULO_1`, {
+      headers: { Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}` },
+    });
+    assert.equal(unauthStudentDoc.status, 403);
+
+    const authHeaders = { Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}` };
+
     for (const code of ORDERED_COURSE_CODES) {
-      // 1. Public evaluation doc must NEVER leak teacher answer key or inline answers
-      const evalRes = await fetch(`${baseUrl}/api/collection/${code}/doc/07_EVALUACIONES_Y_PROYECTO`);
+      // 1. Evaluation doc must NEVER leak teacher answer key or inline answers even to authorized students
+      const evalRes = await fetch(
+        `${baseUrl}/api/collection/${code}/doc/07_EVALUACIONES_Y_PROYECTO`,
+        { headers: authHeaders }
+      );
       assert.equal(evalRes.status, 200);
       const evalJson = (await evalRes.json()) as { markdown: string; audience: string };
-      assert.equal(evalJson.audience, 'student_public');
+      assert.equal(evalJson.audience, 'student_authorized');
       assert.equal(
         /^#{2,3}\s+.*clave/im.test(evalJson.markdown),
         false,
-        `${code} public eval doc must not contain Section 5 / Clave heading`
+        `${code} student eval doc must not contain Section 5 / Clave heading`
       );
       assert.equal(
         /\|\s*\*{0,2}1\*{0,2}\s*\|\s*(?:M1|Módulo 1|\*{0,2}[A-D]\*{0,2})\s*\|/i.test(
           evalJson.markdown
         ),
         false,
-        `${code} public eval doc must not contain answer-key table rows`
+        `${code} student eval doc must not contain answer-key table rows`
       );
       assert.equal(
         /respuesta correcta\s*:/i.test(evalJson.markdown),
         false,
-        `${code} public eval doc must not contain inline Respuesta correcta`
+        `${code} student eval doc must not contain inline Respuesta correcta`
       );
 
-      // 2. Public module docs must strip inline answers inside Parte E
+      // 2. Module docs must strip inline answers inside Parte E
       const modCount = COURSE_MODULE_COUNTS[code];
       for (let m = 1; m <= modCount; m++) {
-        const modRes = await fetch(`${baseUrl}/api/collection/${code}/doc/0${m}_MODULO_${m}`);
+        const modRes = await fetch(`${baseUrl}/api/collection/${code}/doc/0${m}_MODULO_${m}`, {
+          headers: authHeaders,
+        });
         assert.equal(modRes.status, 200);
         const modJson = (await modRes.json()) as { markdown: string };
         const partEStart = modJson.markdown.search(/^##\s+E\./im);
@@ -280,8 +305,10 @@ test('Phase 1: Public endpoints NEVER expose teacher answer keys, inline answers
         );
       }
 
-      // 3. Public manual strips internal administrative sections
-      const manRes = await fetch(`${baseUrl}/api/collection/${code}/doc/00_MANUAL_GENERAL`);
+      // 3. Manual strips internal administrative sections
+      const manRes = await fetch(`${baseUrl}/api/collection/${code}/doc/00_MANUAL_GENERAL`, {
+        headers: authHeaders,
+      });
       assert.equal(manRes.status, 200);
       const manJson = (await manRes.json()) as { markdown: string };
       assert.equal(/^##\s+4\.\s*justificaci/im.test(manJson.markdown), false);
@@ -447,12 +474,22 @@ test('Phase 3 & 8: POST /api/collection/:code/submit-quiz enforces auth, validat
     assert.equal(persistedAttempts[0].uid, TEST_USERS.student_a.uid);
     assert.equal(persistedAttempts[0].scorePercent, 0);
 
-    // 4. Student B submits all correct answers for EXAMEN_FINAL (20 Qs)
+    // 4. Unauthorized Student B is rejected (403); authorized Student A submits all correct answers for EXAMEN_FINAL (20 Qs)
     const finalKey = extractQuizAnswerKey('NX-AI-101', 'EXAMEN_FINAL');
-    const finalAttempt = await fetch(submitUrl, {
+    const unauthFinalAttempt = await fetch(submitUrl, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ quizId: 'EXAMEN_FINAL', answers: finalKey }),
+    });
+    assert.equal(unauthFinalAttempt.status, 403);
+
+    const finalAttempt = await fetch(submitUrl, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ quizId: 'EXAMEN_FINAL', answers: finalKey }),
@@ -462,7 +499,7 @@ test('Phase 3 & 8: POST /api/collection/:code/submit-quiz enforces auth, validat
     assert.equal(finalBody.scorePercent, 100);
     assert.equal(finalBody.correctCount, 20);
     assert.equal(finalBody.passed, true);
-    assert.equal(persistedAttempts[1].uid, TEST_USERS.student_b.uid);
+    assert.equal(persistedAttempts[1].uid, TEST_USERS.student_a.uid);
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
@@ -711,5 +748,322 @@ test('UX Integrity: Student course manual sections are numbered sequentially 1..
       [1, 2, 3, 4, 5, 6, 7, 8, 9],
       `${code} overview pills must be sequential 1..9`
     );
+  }
+});
+
+test('AULEVORA Scenarios A-G: Manual sales, payment verification, pending account linking, email mismatch block, multi-course isolation, direct tampering denial, and progress-preserving revocation', async () => {
+  // In-memory Firestore mock simulating documents/{relativePath}
+  const store = new Map<string, FirestoreRestDocument>();
+
+  const extractRelPath = (fullName: string): string => {
+    const marker = '/documents/';
+    const idx = fullName.indexOf(marker);
+    return idx >= 0 ? fullName.slice(idx + marker.length) : fullName;
+  };
+
+  // Seed synthetic Student A and Student B accounts (zero real student data)
+  store.set(`users/${TEST_USERS.student_a.uid}`, {
+    fields: {
+      uid: { stringValue: TEST_USERS.student_a.uid },
+      displayName: { stringValue: TEST_USERS.student_a.displayName },
+      email: { stringValue: TEST_USERS.student_a.email },
+      role: { stringValue: 'STUDENT' },
+      status: { stringValue: 'active' },
+    },
+  });
+  store.set(`users/${TEST_USERS.student_b.uid}`, {
+    fields: {
+      uid: { stringValue: TEST_USERS.student_b.uid },
+      displayName: { stringValue: TEST_USERS.student_b.displayName },
+      email: { stringValue: TEST_USERS.student_b.email },
+      role: { stringValue: 'STUDENT' },
+      status: { stringValue: 'active' },
+    },
+  });
+  // Seed historical progress for Student A in NX-WR-101 to prove Scenario G preserves it
+  store.set(`users/${TEST_USERS.student_a.uid}/courseProgress/NX-WR-101`, {
+    fields: {
+      userId: { stringValue: TEST_USERS.student_a.uid },
+      courseCode: { stringValue: 'NX-WR-101' },
+      progressPercent: { integerValue: '40' },
+    },
+  });
+
+  const mockGet = async (relPath: string): Promise<FirestoreRestDocument | null> => {
+    return store.get(relPath) ?? null;
+  };
+
+  const mockCommit = async (writes: FirestoreCommitWrite[]): Promise<void> => {
+    for (const w of writes) {
+      if (!w.update) continue;
+      const rel = extractRelPath(w.update.name);
+      const prev = store.get(rel);
+      const mergedFields = {
+        ...(prev?.fields ?? {}),
+        ...(w.update.fields ?? {}),
+      };
+      store.set(rel, { name: w.update.name, fields: mergedFields });
+    }
+  };
+
+  const mockDelete = async (relPath: string): Promise<void> => {
+    store.delete(relPath);
+  };
+
+  const app = express();
+  app.use(express.json());
+
+  const mockAuth = (req: Request, res: Response, next: NextFunction) => {
+    const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+    const user = Object.values(TEST_USERS).find((u) => u.bearerToken === token);
+    if (!user) {
+      res.status(401).json({ error: 'No autenticado.' });
+      return;
+    }
+    (req as AuthenticatedRequest).rbac = user;
+    next();
+  };
+
+  const mockSuperAdmin = (req: Request, res: Response, next: NextFunction) => {
+    if ((req as AuthenticatedRequest).rbac?.role !== 'SUPER_ADMIN') {
+      res.status(403).json({ error: 'Solo SUPER_ADMIN.' });
+      return;
+    }
+    next();
+  };
+
+  registerSalesRoutes(app, {
+    requireAuth: mockAuth,
+    requireSuperAdmin: mockSuperAdmin,
+    firestoreGet: mockGet,
+    firestoreCommit: mockCommit,
+    firestoreDelete: mockDelete,
+  });
+
+  registerCollectionRoutes(app, {
+    requireAuth: mockAuth,
+    requireFacultyOrAdmin: mockSuperAdmin,
+    checkStudentCourseAuthorization: async (studentUid, catalogCourseId) => {
+      const doc = store.get(`users/${studentUid}/authorizedCourses/${catalogCourseId}`);
+      const statusField = doc?.fields?.status;
+      return Boolean(statusField && 'stringValue' in statusField && statusField.stringValue === 'active');
+    },
+  });
+
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  const adminHeaders = {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${TEST_USERS.super_admin.bearerToken}`,
+  };
+  const studentAHeaders = {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+  };
+  const studentBHeaders = {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}`,
+  };
+
+  try {
+    // Payment Links CRUD + card/CVV guard
+    const plRes = await fetch(`${baseUrl}/api/admin/payment-links`, {
+      method: 'POST',
+      headers: adminHeaders,
+      body: JSON.stringify({
+        providerName: 'Mercado Pago',
+        paymentUrl: 'https://mpago.la/test-nx-wr-101',
+        courseId: 'med-novelas-con-ia',
+        priceMxn: 250,
+        acceptedMethods: 'Tarjeta y Transferencia',
+        status: 'active',
+        notes: 'Enlace prueba MXN',
+      }),
+    });
+    assert.equal(plRes.status, 200);
+
+    // Scenario F (Admin tampering): Student cannot access admin sales routes
+    const studentAdminAttempt = await fetch(`${baseUrl}/api/admin/sales-requests`, {
+      method: 'POST',
+      headers: studentAHeaders,
+      body: JSON.stringify({
+        studentName: 'Hack',
+        studentEmail: TEST_USERS.student_a.email,
+        courseId: 'med-novelas-con-ia',
+      }),
+    });
+    assert.equal(studentAdminAttempt.status, 403);
+
+    // Create sales request for Student A on NX-WR-101 ($250 MXN)
+    const createSaleA = await fetch(`${baseUrl}/api/admin/sales-requests`, {
+      method: 'POST',
+      headers: adminHeaders,
+      body: JSON.stringify({
+        studentName: 'Estudiante A (Test)',
+        studentEmail: TEST_USERS.student_a.email.toUpperCase(), // normalized lowercase
+        courseId: 'med-novelas-con-ia',
+        agreedPriceMxn: 250,
+        paymentMethod: 'Tarjeta (enlace externo)',
+        paymentReference: 'MP-REF-001',
+        exemptionAuthorized: false,
+        notes: 'WhatsApp',
+      }),
+    });
+    assert.equal(createSaleA.status, 201);
+    const saleA = (await createSaleA.json()) as { id: string; studentEmail: string };
+    assert.equal(saleA.studentEmail, TEST_USERS.student_a.email);
+
+    // Scenario D: Unconfirmed payment -> grant-access MUST be rejected (400), Student A stays 403
+    const grantUnconfirmed = await fetch(
+      `${baseUrl}/api/admin/sales-requests/${saleA.id}/grant-access`,
+      {
+        method: 'POST',
+        headers: adminHeaders,
+        body: JSON.stringify({ studentUid: TEST_USERS.student_a.uid }),
+      }
+    );
+    assert.equal(grantUnconfirmed.status, 400);
+    assert.equal(
+      (await fetch(`${baseUrl}/api/collection/NX-WR-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
+      403
+    );
+
+    // Confirm payment manually
+    const confirmPayA = await fetch(`${baseUrl}/api/admin/sales-requests/${saleA.id}/payment`, {
+      method: 'PATCH',
+      headers: adminHeaders,
+      body: JSON.stringify({ paymentStatus: 'confirmed', paymentReference: 'MP-REF-001-OK' }),
+    });
+    assert.equal(confirmPayA.status, 200);
+
+    // Scenario C: Email mismatch (trying to link Student B's UID to Student A's purchase) -> 409 EMAIL_MISMATCH
+    const mismatchGrant = await fetch(
+      `${baseUrl}/api/admin/sales-requests/${saleA.id}/grant-access`,
+      {
+        method: 'POST',
+        headers: adminHeaders,
+        body: JSON.stringify({ studentUid: TEST_USERS.student_b.uid }),
+      }
+    );
+    assert.equal(mismatchGrant.status, 409);
+    const mismatchJson = (await mismatchGrant.json()) as { code: string };
+    assert.equal(mismatchJson.code, 'EMAIL_MISMATCH');
+
+    // Scenario B: Account not yet registered -> grant without UID returns 202 (acceso_pendiente_cuenta)
+    const pendingGrant = await fetch(
+      `${baseUrl}/api/admin/sales-requests/${saleA.id}/grant-access`,
+      {
+        method: 'POST',
+        headers: adminHeaders,
+        body: JSON.stringify({ studentUid: '' }),
+      }
+    );
+    assert.equal(pendingGrant.status, 202);
+    const pendingJson = (await pendingGrant.json()) as { accessStatus: string };
+    assert.equal(pendingJson.accessStatus, 'acceso_pendiente_cuenta');
+
+    // Scenario A: Verified match -> CONCEDER ACCESO for Student A on NX-WR-101 ONLY
+    const grantA = await fetch(`${baseUrl}/api/admin/sales-requests/${saleA.id}/grant-access`, {
+      method: 'POST',
+      headers: adminHeaders,
+      body: JSON.stringify({ studentUid: TEST_USERS.student_a.uid }),
+    });
+    assert.equal(grantA.status, 200);
+
+    // Student A can access NX-WR-101 (200) but is DENIED NX-AI-101 (403)
+    assert.equal(
+      (await fetch(`${baseUrl}/api/collection/NX-WR-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
+      200
+    );
+    assert.equal(
+      (await fetch(`${baseUrl}/api/collection/NX-AI-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
+      403
+    );
+
+    // Scenario F: Student B cannot access NX-WR-101, and Student A cannot submit quiz on unauthorized NX-AI-101
+    assert.equal(
+      (await fetch(`${baseUrl}/api/collection/NX-WR-101/doc/01_MODULO_1`, { headers: studentBHeaders })).status,
+      403
+    );
+    assert.equal(
+      (
+        await fetch(`${baseUrl}/api/collection/NX-AI-101/submit-quiz`, {
+          method: 'POST',
+          headers: studentAHeaders,
+          body: JSON.stringify({ quizId: '01_MODULO_1', answers: ['A', 'B', 'C', 'D', 'A'] }),
+        })
+      ).status,
+      403
+    );
+
+    // Scenario E: Grant a second course (NX-AI-101) to Student A -> sees both NX-WR-101 & NX-AI-101, denied NX-AV-101
+    const createSaleA2 = await fetch(`${baseUrl}/api/admin/sales-requests`, {
+      method: 'POST',
+      headers: adminHeaders,
+      body: JSON.stringify({
+        studentName: 'Estudiante A (Test)',
+        studentEmail: TEST_USERS.student_a.email,
+        courseId: 'ai-intro-ia-cero',
+        agreedPriceMxn: 250,
+        paymentMethod: 'Transferencia bancaria',
+        paymentReference: 'SPEI-9988',
+        exemptionAuthorized: false,
+        notes: 'Segundo curso',
+      }),
+    });
+    const saleA2 = (await createSaleA2.json()) as { id: string };
+    await fetch(`${baseUrl}/api/admin/sales-requests/${saleA2.id}/payment`, {
+      method: 'PATCH',
+      headers: adminHeaders,
+      body: JSON.stringify({ paymentStatus: 'confirmed' }),
+    });
+    const grantA2 = await fetch(`${baseUrl}/api/admin/sales-requests/${saleA2.id}/grant-access`, {
+      method: 'POST',
+      headers: adminHeaders,
+      body: JSON.stringify({ studentUid: TEST_USERS.student_a.uid }),
+    });
+    assert.equal(grantA2.status, 200);
+    assert.equal(
+      (await fetch(`${baseUrl}/api/collection/NX-AI-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
+      200
+    );
+    assert.equal(
+      (await fetch(`${baseUrl}/api/collection/NX-AV-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
+      403
+    );
+
+    // Scenario G: Revoke NX-WR-101 -> content immediately returns 403, historical courseProgress stays intact!
+    const revokeA = await fetch(
+      `${baseUrl}/api/admin/sales-requests/${saleA.id}/revoke-access`,
+      {
+        method: 'POST',
+        headers: adminHeaders,
+        body: JSON.stringify({ reason: 'Reembolso solicitado' }),
+      }
+    );
+    assert.equal(revokeA.status, 200);
+    assert.equal(
+      (await fetch(`${baseUrl}/api/collection/NX-WR-101/doc/01_MODULO_1`, { headers: studentAHeaders })).status,
+      403
+    );
+    assert.ok(
+      store.has(`users/${TEST_USERS.student_a.uid}/courseProgress/NX-WR-101`),
+      'Historical courseProgress MUST be preserved after access revocation'
+    );
+
+    // Verify firestore.rules enforces AULEVORA collections & legacy USD preservation
+    const rulesText = fs.readFileSync(path.resolve(process.cwd(), 'firestore.rules'), 'utf8');
+    assert.match(rulesText, /match \/paymentLinks\/\{linkId\}/);
+    assert.match(rulesText, /match \/paymentSettings\/\{settingId\}/);
+    assert.match(rulesText, /match \/salesRequests\/\{requestId\}/);
+    assert.match(rulesText, /data\.currency == 'MXN'/);
+    assert.match(rulesText, /data\.currency == 'USD'/);
+    assert.match(rulesText, /isAuthorizedStudentForCourse\(incoming\(\)\.catalogCourseId\)/);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
   }
 });

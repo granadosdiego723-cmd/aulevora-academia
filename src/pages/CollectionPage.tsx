@@ -16,6 +16,7 @@ import {
   LayoutGrid,
   List,
   Loader2,
+  Lock,
   Play,
   Save,
   ShieldCheck,
@@ -165,6 +166,7 @@ export function CollectionPage({
   const [docMarkdown, setDocMarkdown] = useState<string>('');
   const [docLoading, setDocLoading] = useState(false);
   const [docError, setDocError] = useState<string | null>(null);
+  const [accessLocked, setAccessLocked] = useState<'none' | 'auth_required' | 'not_authorized'>('none');
 
   // Student section selectors inside Overview, Modules, and Project/Eval
   const [activeOverviewIdx, setActiveOverviewIdx] = useState(0);
@@ -466,14 +468,45 @@ export function CollectionPage({
     let cancelled = false;
     setDocLoading(true);
     setDocError(null);
+    setAccessLocked('none');
 
-    fetch(`/api/collection/${selectedCourse.code}/doc/${backendDocKey}`)
+    if (!user) {
+      setDocMarkdown('');
+      setAccessLocked('auth_required');
+      setDocLoading(false);
+      return;
+    }
+
+    user
+      .getIdToken()
+      .then((token) =>
+        fetch(`/api/collection/${selectedCourse.code}/doc/${backendDocKey}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+      )
       .then(async (res) => {
+        if (res.status === 401) {
+          if (!cancelled) {
+            setDocMarkdown('');
+            setAccessLocked('auth_required');
+            setDocLoading(false);
+          }
+          return null;
+        }
+        if (res.status === 403) {
+          if (!cancelled) {
+            setDocMarkdown('');
+            setAccessLocked('not_authorized');
+            setDocLoading(false);
+          }
+          return null;
+        }
         if (!res.ok) throw new Error('No se pudo cargar el contenido del curso.');
         return (await res.json()) as { markdown: string };
       })
       .then((data) => {
-        if (!cancelled) {
+        if (!cancelled && data) {
+          setAccessLocked('none');
           setDocMarkdown(data.markdown);
           setActiveSubtopicIdx(0);
           setActiveOverviewIdx(0);
@@ -491,7 +524,7 @@ export function CollectionPage({
     return () => {
       cancelled = true;
     };
-  }, [selectedCourse, backendDocKey]);
+  }, [selectedCourse, backendDocKey, user]);
 
   // Student-filtered sections (omitting internal ficha técnica, justificación, resumen interno, manual tracking & teacher key)
   const studentOverviewSections = useMemo(() => {
@@ -1220,6 +1253,100 @@ export function CollectionPage({
                   <p className="text-xs text-[#9BA3BE]">
                     Organizando las secciones del curso para una lectura clara.
                   </p>
+                </div>
+              ) : accessLocked !== 'none' ? (
+                <div className="rounded-2xl border border-[#00E5FF]/30 bg-[#0B1020] p-6 sm:p-8 space-y-6">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#00E5FF]/10 border border-[#00E5FF]/35 flex items-center justify-center shrink-0">
+                      <Lock className="w-5 h-5 text-[#00E5FF]" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <p className="font-mono-tabular text-xs uppercase text-[#00E5FF]">
+                        {accessLocked === 'auth_required'
+                          ? 'Inicia sesión para acceder a tu programa'
+                          : 'Acceso individual restringido'}
+                      </p>
+                      <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F4F5FA]">
+                        {selectedCourse.code} — {selectedCourse.title}
+                      </h2>
+                      <p className="text-sm text-[#9BA3BE] leading-relaxed">
+                        {accessLocked === 'auth_required'
+                          ? 'El contenido académico completo, lecciones, actividades y evaluaciones están disponibles exclusivamente para estudiantes con acceso habilitado en su cuenta de Google.'
+                          : 'Tu cuenta actual no tiene acceso activo a este programa. Si ya realizaste tu pago ($250 MXN), verifica que iniciaste sesión con el mismo correo de Google proporcionado al administrador.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div className="rounded-xl bg-[#101426] hairline-border p-3.5">
+                      <span className="text-[#9BA3BE] block">Precio individual</span>
+                      <span className="font-mono-tabular text-base font-bold text-[#00E5FF]">
+                        $250 MXN
+                      </span>
+                    </div>
+                    <div className="rounded-xl bg-[#101426] hairline-border p-3.5">
+                      <span className="text-[#9BA3BE] block">Estructura</span>
+                      <span className="font-mono-tabular text-sm font-semibold text-[#F4F5FA]">
+                        {selectedCourse.modulesCount} módulos · {selectedCourse.lessonsCount} lecciones
+                      </span>
+                    </div>
+                    <div className="rounded-xl bg-[#101426] hairline-border p-3.5">
+                      <span className="text-[#9BA3BE] block">Modalidad</span>
+                      <span className="font-mono-tabular text-sm font-semibold text-[#F4F5FA]">
+                        {selectedCourse.modality}
+                      </span>
+                    </div>
+                  </div>
+
+                  {selectedCourse.modules.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="font-mono-tabular text-[11px] uppercase text-[#9BA3BE]">
+                        Temario general del programa
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {selectedCourse.modules.map((mod) => (
+                          <div
+                            key={mod.moduleId}
+                            className="rounded-lg bg-[#101426]/80 hairline-border px-3.5 py-2.5 text-xs text-[#F4F5FA]"
+                          >
+                            <span className="font-mono-tabular text-[#00E5FF] mr-1.5">
+                              M{mod.number}.
+                            </span>
+                            {mod.title.replace(/^Módulo\s+\d+\s*[:—-]\s*/i, '')}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    {accessLocked === 'auth_required' ? (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('acceso')}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl nexus-btn-primary text-xs sm:text-sm font-medium cursor-pointer"
+                      >
+                        Iniciar sesión con Google
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('campus')}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl nexus-btn-primary text-xs sm:text-sm font-medium cursor-pointer"
+                      >
+                        Ir a mi Campus personal
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('inscripciones')}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-medium cursor-pointer"
+                    >
+                      Solicitar inscripción ($250 MXN)
+                    </button>
+                  </div>
                 </div>
               ) : docError ? (
                 <div className="rounded-xl border border-red-400/30 bg-red-950/30 p-6 text-sm text-red-200">

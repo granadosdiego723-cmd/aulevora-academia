@@ -15,11 +15,13 @@ import {
   FileCheck2,
   FolderOpen,
   GraduationCap,
+  Link2,
   Loader2,
   LogOut,
   RefreshCw,
   Search,
   Shield,
+  ShoppingBag,
   Trash2,
   type LucideIcon,
 } from 'lucide-react';
@@ -27,6 +29,13 @@ import { COURSES, SCHOOLS, WORKSHOPS } from '../data/academyData';
 import { AdminFinanceTabs } from '../components/AdminFinanceTabs';
 import { AdminAcademicDocsTab } from '../components/AdminAcademicDocsTab';
 import { AdminBackupTab } from '../components/AdminBackupTab';
+import { AdminPaymentLinksTab } from '../components/AdminPaymentLinksTab';
+import { AdminSalesTab } from '../components/AdminSalesTab';
+import {
+  getTransferInstructions,
+  listPaymentLinks,
+  listSalesRequests,
+} from '../services/salesService';
 import { NexusLoader } from '../components/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -74,8 +83,11 @@ import type {
   MembershipRecord,
   Modality,
   PageRoute,
+  PaymentLinkRecord,
   PaymentRecord,
+  SalesRequestRecord,
   SchoolId,
+  TransferInstructionsRecord,
   UserProfileRecord,
   WorkshopFormat,
   WorkshopRegistrationRecord,
@@ -86,6 +98,8 @@ interface AdminPageProps {
 }
 
 type AdminTab =
+  | 'sales'
+  | 'payment_links'
   | 'students'
   | 'instructors'
   | 'enrollments'
@@ -135,10 +149,14 @@ function formatDate(date: Date | null | undefined): string {
 
 export function AdminPage({ onNavigate }: AdminPageProps) {
   const { rbacSession, signOut } = useAuth();
-  const [activeTab, setActiveTab] = useState<AdminTab>('enrollments');
+  const [activeTab, setActiveTab] = useState<AdminTab>('sales');
 
   // Real Firestore datasets
   const [users, setUsers] = useState<UserProfileRecord[]>([]);
+  const [salesRequests, setSalesRequests] = useState<SalesRequestRecord[]>([]);
+  const [paymentLinks, setPaymentLinks] = useState<PaymentLinkRecord[]>([]);
+  const [transferInstructions, setTransferInstructions] =
+    useState<TransferInstructionsRecord | null>(null);
   const [enrollments, setEnrollments] = useState<EnrollmentRecord[]>([]);
   const [assignments, setAssignments] = useState<InstructorAssignmentRecord[]>([]);
   const [workshopRegs, setWorkshopRegs] = useState<WorkshopRegistrationRecord[]>([]);
@@ -230,6 +248,9 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         memList,
         payList,
         certList,
+        salesList,
+        pLinks,
+        tInst,
       ] = await Promise.all([
         listAllUsers(),
         listAllEnrollments(),
@@ -244,6 +265,9 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         listAllMemberships(),
         listAllPayments(),
         listAllCertificates(),
+        listSalesRequests().catch(() => []),
+        listPaymentLinks().catch(() => []),
+        getTransferInstructions().catch(() => null),
       ]);
       setUsers(uList);
       setEnrollments(eList);
@@ -258,6 +282,9 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       setMemberships(memList);
       setPayments(payList);
       setCertificates(certList);
+      setSalesRequests(salesList);
+      setPaymentLinks(pLinks);
+      setTransferInstructions(tInst);
     } catch {
       setErrorMsg('No fue posible cargar los registros operativos de NEXUS ADMIN.');
     } finally {
@@ -651,6 +678,13 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
   const navGroups: { group: string; items: { id: AdminTab; label: string; icon: LucideIcon }[] }[] = [
     {
+      group: 'Ventas y Accesos',
+      items: [
+        { id: 'sales', label: 'Ventas e inscripciones', icon: ShoppingBag },
+        { id: 'payment_links', label: 'Enlaces de pago', icon: Link2 },
+      ],
+    },
+    {
       group: 'Personas y Admisiones',
       items: [
         { id: 'enrollments', label: 'Inscripciones', icon: ClipboardCheck },
@@ -681,6 +715,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
   ];
 
   const tabTitles: Record<AdminTab, string> = {
+    sales: 'Ventas e inscripciones — Verificación manual de pagos (MXN) y asignación individual',
+    payment_links: 'Enlaces externos de pago e instrucciones de transferencia',
     students: 'Gestión de estudiantes y autorizaciones de Campus',
     instructors: 'Gestión de docentes y asignación de cursos',
     enrollments: 'Revisión y confirmación de inscripciones',
@@ -1984,6 +2020,36 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 )}
               </section>
             </div>
+          ) : activeTab === 'sales' ? (
+            <AdminSalesTab
+              salesRequests={salesRequests}
+              paymentLinks={paymentLinks}
+              users={users}
+              allAuthorizations={allAuthorizations}
+              onReload={loadData}
+              onFeedback={(msg) => {
+                setErrorMsg(null);
+                setFeedbackMsg(msg);
+              }}
+              onError={(msg) => {
+                setFeedbackMsg(null);
+                setErrorMsg(msg);
+              }}
+            />
+          ) : activeTab === 'payment_links' ? (
+            <AdminPaymentLinksTab
+              paymentLinks={paymentLinks}
+              transferInstructions={transferInstructions}
+              onReload={loadData}
+              onFeedback={(msg) => {
+                setErrorMsg(null);
+                setFeedbackMsg(msg);
+              }}
+              onError={(msg) => {
+                setFeedbackMsg(null);
+                setErrorMsg(msg);
+              }}
+            />
           ) : activeTab === 'academic_docs' ? (
             <AdminAcademicDocsTab />
           ) : activeTab === 'backup' ? (

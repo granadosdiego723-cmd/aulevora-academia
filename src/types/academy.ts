@@ -263,9 +263,11 @@ export interface CourseAuthorizationRecord {
   courseTitle: string;
   schoolId: SchoolId;
   status: 'active' | 'revoked';
-  source: 'enrollment' | 'direct';
+  source: 'enrollment' | 'direct' | 'manual_sale';
   grantedBy: string;
   enrollmentId?: string;
+  salesRequestId?: string;
+  paymentReference?: string;
   createdAt?: Date | null;
   updatedAt?: Date | null;
 }
@@ -464,7 +466,97 @@ export type AuditActionType =
   | 'LEGAL_DRAFT_SAVED'
   | 'LEGAL_PUBLISHED'
   | 'LEGAL_ENTITY_UPDATED'
-  | 'PRIVACY_REQUEST_UPDATED';
+  | 'PRIVACY_REQUEST_UPDATED'
+  | 'PAYMENT_LINK_SAVED'
+  | 'PAYMENT_LINK_DELETED'
+  | 'TRANSFER_SETTINGS_UPDATED'
+  | 'SALES_REQUEST_CREATED'
+  | 'SALES_PAYMENT_UPDATED'
+  | 'SALES_ACCESS_GRANTED'
+  | 'SALES_ACCESS_REVOKED';
+
+// =========================================================================
+// AULEVORA MANUAL SALES, EXTERNAL PAYMENT LINKS & ACCESS WORKFLOW (MXN)
+// =========================================================================
+
+export type PaymentLinkStatus = 'active' | 'paused';
+
+export interface PaymentLinkRecord {
+  id: string;
+  providerName: string;
+  paymentUrl: string;
+  courseId: string;
+  courseCode: string;
+  courseTitle: string;
+  priceMxn: number;
+  acceptedMethods: string;
+  status: PaymentLinkStatus;
+  notes: string;
+  updatedBy: string;
+  createdAt?: Date | null;
+  updatedAt?: Date | null;
+}
+
+export interface TransferInstructionsRecord {
+  enabled: boolean;
+  beneficiaryLabel: string;
+  bankName: string;
+  clabeOrAccount: string;
+  contactChannel: string;
+  instructions: string;
+  updatedBy: string;
+  updatedAt?: Date | null;
+}
+
+export type SalesPaymentMethod =
+  | 'Tarjeta (enlace externo)'
+  | 'Transferencia bancaria'
+  | 'Exención autorizada'
+  | 'Otro';
+
+export type SalesPaymentStatus =
+  | 'pending'
+  | 'in_review'
+  | 'confirmed'
+  | 'rejected'
+  | 'refunded';
+
+export type SalesAccessStatus =
+  | 'solicitud_recibida'
+  | 'pago_pendiente'
+  | 'pago_en_revision'
+  | 'pago_confirmado'
+  | 'acceso_pendiente_cuenta'
+  | 'acceso_concedido'
+  | 'acceso_revocado'
+  | 'reembolso_registrado';
+
+export interface SalesRequestRecord {
+  id: string;
+  studentName: string;
+  studentEmail: string;
+  linkedStudentUid?: string;
+  courseId: string;
+  courseCode: string;
+  courseTitle: string;
+  agreedPriceMxn: number;
+  currency: 'MXN';
+  paymentMethod: SalesPaymentMethod;
+  paymentReference: string;
+  paymentStatus: SalesPaymentStatus;
+  accessStatus: SalesAccessStatus;
+  exemptionAuthorized: boolean;
+  notes: string;
+  createdBy: string;
+  reviewedBy?: string;
+  reviewedAt?: Date | null;
+  grantedBy?: string;
+  grantedAt?: Date | null;
+  revokedBy?: string;
+  revokedAt?: Date | null;
+  createdAt?: Date | null;
+  updatedAt?: Date | null;
+}
 
 export interface AuditLogRecord {
   id: string;

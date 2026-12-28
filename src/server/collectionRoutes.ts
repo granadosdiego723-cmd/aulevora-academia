@@ -64,6 +64,11 @@ export interface CollectionRouteDeps {
     catalogCourseId: string,
     bearerToken: string
   ) => Promise<boolean>;
+  checkStudentCourseAuthorization?: (
+    studentUid: string,
+    catalogCourseId: string,
+    bearerToken: string
+  ) => Promise<boolean>;
   persistQuizAttempt?: (params: {
     uid: string;
     bearerToken: string;
@@ -149,6 +154,22 @@ async function defaultCheckInstructorCourseAssignment(
       bearerToken
     );
     return Boolean(assignmentDoc && readFsString(assignmentDoc, 'status') === 'active');
+  } catch {
+    return false;
+  }
+}
+
+async function defaultCheckStudentCourseAuthorization(
+  studentUid: string,
+  catalogCourseId: string,
+  bearerToken: string
+): Promise<boolean> {
+  try {
+    const authDoc = await firestoreRestGet(
+      `users/${studentUid}/authorizedCourses/${catalogCourseId}`,
+      bearerToken
+    );
+    return Boolean(authDoc && readFsString(authDoc, 'status') === 'active');
   } catch {
     return false;
   }
@@ -287,7 +308,21 @@ export function registerCollectionRoutes(
     deps.requireFacultyOrAdmin ?? defaultRequireRoles('INSTRUCTOR', 'SUPER_ADMIN');
   const checkInstructorAssignment =
     deps.checkInstructorCourseAssignment ?? defaultCheckInstructorCourseAssignment;
+  const checkStudentAuthorization =
+    deps.checkStudentCourseAuthorization ?? defaultCheckStudentCourseAuthorization;
   const persistQuizAttempt = deps.persistQuizAttempt ?? defaultPersistQuizAttempt;
+
+  async function verifyCourseContentAccess(
+    rbac: NonNullable<AuthenticatedRequest['rbac']>,
+    courseCode: CollectionCourseCode
+  ): Promise<boolean> {
+    if (rbac.role === 'SUPER_ADMIN') return true;
+    const catalogCourseId = COLLECTION_TO_CATALOG_ID[courseCode];
+    if (rbac.role === 'INSTRUCTOR') {
+      return checkInstructorAssignment(rbac.uid, catalogCourseId, rbac.bearerToken);
+    }
+    return checkStudentAuthorization(rbac.uid, catalogCourseId, rbac.bearerToken);
+  }
 
   // =========================================================================
   // 1. PUBLIC STUDENT-SAFE ENDPOINTS (Zero teacher keys, zero internal docs)
@@ -407,41 +442,67 @@ export function registerCollectionRoutes(
     }
   });
 
-  // Public student document endpoint — strictly sanitized server-side
-  app.get('/api/collection/:code/doc/:docKey', (req, res) => {
-    try {
-      const code = String(req.params.code || '').trim().toUpperCase();
-      const docKey = String(req.params.docKey || '').trim().toUpperCase();
+  // Protected student course document endpoint — requires authentication + active per-course authorization + server-side sanitization
+  app.get(
+    '/api/collection/:code/doc/:docKey',
+    requireAuth,
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac;
+        if (!rbac || !rbac.uid) {
+          res.status(401).json({
+            error: 'Debes iniciar sesión con tu cuenta autorizada para acceder al contenido del programa.',
+          });
+          return;
+        }
+        if (rbac.status === 'suspended') {
+          res.status(403).json({ error: 'Tu cuenta se encuentra suspendida.' });
+          return;
+        }
 
-      if (!isAllowedCourseCode(code)) {
-        res.status(404).json({ error: 'Curso no encontrado en la Primera Colección.' });
-        return;
+        const code = String(req.params.code || '').trim().toUpperCase();
+        const docKey = String(req.params.docKey || '').trim().toUpperCase();
+
+        if (!isAllowedCourseCode(code)) {
+          res.status(404).json({ error: 'Curso no encontrado en el catálogo activo.' });
+          return;
+        }
+        if (!isAllowedDocKey(docKey)) {
+          res.status(404).json({ error: 'Documento no válido para este curso.' });
+          return;
+        }
+
+        const hasAccess = await verifyCourseContentAccess(rbac, code);
+        if (!hasAccess) {
+          res.status(403).json({
+            code: 'COURSE_NOT_AUTHORIZED',
+            error:
+              'Acceso restringido: este programa no está habilitado en tu campus. Solicita tu inscripción ($250 MXN) y espera la confirmación de pago por administración.',
+          });
+          return;
+        }
+
+        const filePath = path.join(COLLECTION_ROOT, code, `${docKey}.md`);
+        if (!fs.existsSync(filePath)) {
+          res.status(404).json({ error: 'Archivo de contenido no encontrado.' });
+          return;
+        }
+
+        const rawMarkdown = fs.readFileSync(filePath, 'utf8');
+        const sanitizedMarkdown = sanitizePublicCourseMarkdown(docKey, rawMarkdown);
+
+        res.json({
+          code,
+          docKey,
+          audience: 'student_authorized',
+          filename: `${docKey}.md`,
+          markdown: sanitizedMarkdown,
+        });
+      } catch {
+        res.status(500).json({ error: 'No se pudo cargar el documento del curso en este momento.' });
       }
-      if (!isAllowedDocKey(docKey)) {
-        res.status(404).json({ error: 'Documento no válido para este curso.' });
-        return;
-      }
-
-      const filePath = path.join(COLLECTION_ROOT, code, `${docKey}.md`);
-      if (!fs.existsSync(filePath)) {
-        res.status(404).json({ error: 'Archivo de contenido no encontrado.' });
-        return;
-      }
-
-      const rawMarkdown = fs.readFileSync(filePath, 'utf8');
-      const sanitizedMarkdown = sanitizePublicCourseMarkdown(docKey, rawMarkdown);
-
-      res.json({
-        code,
-        docKey,
-        audience: 'student_public',
-        filename: `${docKey}.md`,
-        markdown: sanitizedMarkdown,
-      });
-    } catch {
-      res.status(500).json({ error: 'No se pudo cargar el documento del curso en este momento.' });
     }
-  });
+  );
 
   // =========================================================================
   // 2. SERVER-SIDE QUIZ GRADING ENDPOINT (Authenticated students / users)
@@ -468,7 +529,17 @@ export function registerCollectionRoutes(
 
         const courseCode = String(req.params.courseCode || '').trim().toUpperCase();
         if (!isAllowedCourseCode(courseCode)) {
-          res.status(404).json({ error: 'El curso indicado no existe en la Primera Colección.' });
+          res.status(404).json({ error: 'El curso indicado no existe en el catálogo activo.' });
+          return;
+        }
+
+        const hasAccess = await verifyCourseContentAccess(rbac, courseCode);
+        if (!hasAccess) {
+          res.status(403).json({
+            code: 'COURSE_NOT_AUTHORIZED',
+            error:
+              'Acceso denegado: solo los estudiantes con acceso activo a este programa pueden presentar evaluaciones.',
+          });
           return;
         }
 

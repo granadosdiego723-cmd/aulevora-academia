@@ -395,9 +395,23 @@ export function CampusPage({
               </div>
             ) : activeTab === 'courses' ? (
               <div className="space-y-6">
-                {/* Real Computed Student Summary & "Continuar aprendiendo" Banner (Section 5) */}
+                {/* Real Computed Student Summary & "Continuar aprendiendo" Banner — Strictly Authorized Courses Only */}
                 {(() => {
-                  const startedCourses = collectionProgress.filter(
+                  const authorizedIds = new Set(
+                    authorizedCourses
+                      .filter((a) => a.status === 'active')
+                      .map((a) => a.courseId)
+                  );
+                  const authorizedBridges = COLLECTION_COURSE_BRIDGES.filter((b) =>
+                    authorizedIds.has(b.catalogCourseId)
+                  );
+                  const authorizedCodes = new Set(
+                    authorizedBridges.map((b) => b.collectionCode)
+                  );
+                  const authorizedProgress = collectionProgress.filter((p) =>
+                    authorizedCodes.has(p.courseCode as CollectionCourseCode)
+                  );
+                  const startedCourses = authorizedProgress.filter(
                     (p) =>
                       p.progressPercent > 0 ||
                       p.completedUnits.length > 0 ||
@@ -405,23 +419,27 @@ export function CampusPage({
                       Object.keys(p.quizScores).length > 0
                   );
                   const completedCourses = startedCourses.filter(
-                    (p) => p.completedModules.length >= 6 || p.progressPercent >= 100
+                    (p) => p.completedModules.length >= 5 && p.progressPercent >= 100
                   );
                   const inProgressCourses = startedCourses.filter(
-                    (p) => p.completedModules.length < 6 && p.progressPercent < 100
+                    (p) => p.progressPercent < 100
                   );
                   const overallAvg =
-                    startedCourses.length > 0
+                    authorizedBridges.length > 0
                       ? Math.round(
-                          startedCourses.reduce((sum, p) => sum + p.progressPercent, 0) /
-                            startedCourses.length
+                          authorizedBridges.reduce((sum, b) => {
+                            const saved = authorizedProgress.find(
+                              (p) => p.courseCode === b.collectionCode
+                            );
+                            return sum + (saved?.progressPercent ?? 0);
+                          }, 0) / authorizedBridges.length
                         )
                       : 0;
-                  const totalCompletedLessons = collectionProgress.reduce(
+                  const totalCompletedLessons = authorizedProgress.reduce(
                     (sum, p) => sum + p.completedUnits.length,
                     0
                   );
-                  const totalVisitedLessons = collectionProgress.reduce(
+                  const totalVisitedLessons = authorizedProgress.reduce(
                     (sum, p) => sum + p.visitedUnits.length,
                     0
                   );
@@ -433,10 +451,10 @@ export function CampusPage({
                       (a, b) => (b.updatedAt?.getTime() ?? 0) - (a.updatedAt?.getTime() ?? 0)
                     )[0] ?? latestActive;
                   const resumeBridge = resumeCourse
-                    ? COLLECTION_COURSE_BRIDGES.find(
+                    ? authorizedBridges.find(
                         (b) => b.collectionCode === resumeCourse.courseCode
                       )
-                    : null;
+                    : authorizedBridges[0] ?? null;
                   const resumeAreaLabel = resumeCourse
                     ? /^0([1-6])_MODULO_\d$/.test(resumeCourse.lastArea)
                       ? `Módulo ${resumeCourse.lastArea.slice(1, 2)} · Subtema ${
@@ -447,6 +465,10 @@ export function CampusPage({
                       : 'Programa del curso'
                     : '';
 
+                  if (authorizedBridges.length === 0) {
+                    return null;
+                  }
+
                   return (
                     <section
                       aria-label="Continuar aprendiendo y resumen real de avance"
@@ -455,7 +477,7 @@ export function CampusPage({
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div className="space-y-1.5">
                           <p className="font-mono-tabular text-[11px] text-[#00E5FF] uppercase">
-                            Continuar aprendiendo · Datos reales de tu cuenta
+                            Continuar aprendiendo · Acceso individual verificado
                           </p>
                           {resumeCourse && resumeBridge ? (
                             <>
@@ -463,36 +485,37 @@ export function CampusPage({
                                 {resumeBridge.collectionCode} — {resumeBridge.title}
                               </h3>
                               <p className="text-xs text-[#9BA3BE]">
-                                Última posición: <span className="text-[#F4F5FA]">{resumeAreaLabel}</span> · Avance: <span className="text-[#00E5FF] font-semibold">{resumeCourse.progressPercent}%</span> · Módulos restantes: {Math.max(0, 6 - resumeCourse.completedModules.length)} · Última actividad: {formatDate(resumeCourse.updatedAt)}
+                                Última posición: <span className="text-[#F4F5FA]">{resumeAreaLabel}</span> · Avance: <span className="text-[#00E5FF] font-semibold">{resumeCourse.progressPercent}%</span> · Última actividad: {formatDate(resumeCourse.updatedAt)}
                               </p>
                             </>
-                          ) : (
+                          ) : resumeBridge ? (
                             <>
                               <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F5FA]">
-                                Aún no has iniciado ningún curso en tu Campus
+                                {resumeBridge.collectionCode} — {resumeBridge.title}
                               </h3>
                               <p className="text-xs text-[#9BA3BE]">
-                                Elige cualquiera de los 5 cursos gratuitos de la Primera Colección para empezar. Tu avance, lecciones vistas y prácticas se guardarán automáticamente en Firestore.
+                                Tu programa ya está habilitado en tu campus personal. Comienza desde el Módulo 1 y tu avance se guardará automáticamente.
                               </p>
                             </>
-                          )}
+                          ) : null}
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const targetCode = resumeBridge?.collectionCode ?? 'NX-AI-101';
-                            if (onOpenCollectionCourse) {
-                              onOpenCollectionCourse(targetCode);
-                            } else {
-                              onNavigate('coleccion');
-                            }
-                          }}
-                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-xs sm:text-sm font-medium shrink-0 cursor-pointer"
-                        >
-                          {resumeCourse ? 'Continuar aprendiendo' : 'Iniciar mi primer curso (NX-AI-101)'}
-                          <ArrowRight className="w-4 h-4" />
-                        </button>
+                        {resumeBridge && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (onOpenCollectionCourse) {
+                                onOpenCollectionCourse(resumeBridge.collectionCode);
+                              } else {
+                                onNavigate('coleccion');
+                              }
+                            }}
+                            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-xs sm:text-sm font-medium shrink-0 cursor-pointer"
+                          >
+                            {resumeCourse ? 'Continuar aprendiendo' : `Comenzar ${resumeBridge.collectionCode}`}
+                            <ArrowRight className="w-4 h-4" />
+                          </button>
+                        )}
                       </div>
 
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-[rgba(244,245,250,0.08)] text-xs">
@@ -525,108 +548,116 @@ export function CampusPage({
                   );
                 })()}
 
-                {/* Primera Colección — Real Self-Study Progress Panel (Synced from Firestore) */}
-                <section
-                  aria-label="Mi avance en la Primera Colección Académica"
-                  className="nexus-surface rounded-2xl p-6 space-y-5"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[rgba(244,245,250,0.09)]">
-                    <div className="space-y-1">
-                      <p className="font-mono-tabular text-[11px] text-[#22F3FF] uppercase">
-                        Oferta Académica · 8 programas activos · Progreso guardado en tu cuenta
-                      </p>
-                      <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F5FA]">
-                        Tus 8 programas disponibles ($250 MXN por programa)
-                      </h3>
-                      <p className="text-xs text-[#9BA3BE]">
-                        Cada módulo completado, autoevaluación registrada y nota de proyecto integrador se sincroniza automáticamente en tu perfil.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('coleccion')}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs shrink-0 cursor-pointer self-start sm:self-auto"
+                {/* EXCLUSIVELY Authorized Programs for this Student UID */}
+                {(() => {
+                  const authorizedIds = new Set(
+                    authorizedCourses
+                      .filter((a) => a.status === 'active')
+                      .map((a) => a.courseId)
+                  );
+                  const authorizedBridges = COLLECTION_COURSE_BRIDGES.filter((b) =>
+                    authorizedIds.has(b.catalogCourseId)
+                  );
+                  if (authorizedBridges.length === 0) return null;
+
+                  return (
+                    <section
+                      aria-label="Programas habilitados en tu campus personal"
+                      className="nexus-surface rounded-2xl p-6 space-y-5"
                     >
-                      Ver colección completa
-                      <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                    {COLLECTION_COURSE_BRIDGES.map((bridge) => {
-                      const saved = collectionProgress.find(
-                        (p) => p.courseCode === bridge.collectionCode
-                      );
-                      const percent = saved?.progressPercent ?? 0;
-                      const modsDone = saved?.completedModules.length ?? 0;
-                      const quizzesDone = saved ? Object.keys(saved.quizScores).length : 0;
-                      const hasProject = Boolean(
-                        saved &&
-                          (saved.projectNotes.trim().length >= 20 ||
-                            saved.projectSubmissionUrl.trim().length > 0)
-                      );
-
-                      return (
-                        <div
-                          key={bridge.collectionCode}
-                          className="rounded-xl bg-[#090B14] hairline-border p-4 flex flex-col justify-between gap-4"
-                        >
-                          <div className="space-y-2.5">
-                            <div className="flex items-center justify-between gap-2">
-                              <span
-                                className="font-mono-tabular text-[11px] font-semibold px-2 py-0.5 rounded bg-[#101426] border"
-                                style={{
-                                  color: bridge.accentHex,
-                                  borderColor: `${bridge.accentHex}44`,
-                                }}
-                              >
-                                {bridge.collectionCode}
-                              </span>
-                              <span className="font-mono-tabular text-xs font-semibold text-[#F4F5FA]">
-                                {percent}%
-                              </span>
-                            </div>
-
-                            <h4 className="font-display text-sm font-semibold text-[#F4F5FA] leading-snug">
-                              {bridge.title}
-                            </h4>
-
-                            <div className="h-1.5 w-full rounded-full bg-[#101426] overflow-hidden">
-                              <div
-                                className="h-full rounded-full transition-all duration-300"
-                                style={{
-                                  width: `${percent}%`,
-                                  background: `linear-gradient(90deg, ${bridge.accentHex} 0%, #A855F7 70%, #FF3B7F 100%)`,
-                                }}
-                              />
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#9BA3BE]">
-                              <span>Módulos: {modsDone}/6</span>
-                              <span>·</span>
-                              <span>Autoeval.: {quizzesDone}</span>
-                              <span>·</span>
-                              <span>Proyecto: {hasProject ? 'Guardado' : 'Pendiente'}</span>
-                            </div>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onOpenCollectionCourse
-                                ? onOpenCollectionCourse(bridge.collectionCode)
-                                : onNavigate('coleccion')
-                            }
-                            className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg nexus-btn-secondary text-xs font-medium cursor-pointer"
-                          >
-                            {percent > 0 ? 'Continuar curso' : 'Comenzar curso'}
-                            <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
-                          </button>
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[rgba(244,245,250,0.09)]">
+                        <div className="space-y-1">
+                          <p className="font-mono-tabular text-[11px] text-[#22F3FF] uppercase">
+                            Campus personal · Acceso exclusivo a tus programas autorizados
+                          </p>
+                          <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F5FA]">
+                            {authorizedBridges.length === 1
+                              ? 'Tu programa habilitado'
+                              : `Tus ${authorizedBridges.length} programas habilitados`}
+                          </h3>
+                          <p className="text-xs text-[#9BA3BE]">
+                            Solo se muestran los cursos confirmados y asignados a tu cuenta. Cada módulo completado, práctica y proyecto se sincroniza automáticamente.
+                          </p>
                         </div>
-                      );
-                    })}
-                  </div>
-                </section>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        {authorizedBridges.map((bridge) => {
+                          const saved = collectionProgress.find(
+                            (p) => p.courseCode === bridge.collectionCode
+                          );
+                          const percent = saved?.progressPercent ?? 0;
+                          const modsDone = saved?.completedModules.length ?? 0;
+                          const quizzesDone = saved ? Object.keys(saved.quizScores).length : 0;
+                          const hasProject = Boolean(
+                            saved &&
+                              (saved.projectNotes.trim().length >= 20 ||
+                                saved.projectSubmissionUrl.trim().length > 0)
+                          );
+
+                          return (
+                            <div
+                              key={bridge.collectionCode}
+                              className="rounded-xl bg-[#090B14] hairline-border p-4 flex flex-col justify-between gap-4"
+                            >
+                              <div className="space-y-2.5">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span
+                                    className="font-mono-tabular text-[11px] font-semibold px-2 py-0.5 rounded bg-[#101426] border"
+                                    style={{
+                                      color: bridge.accentHex,
+                                      borderColor: `${bridge.accentHex}44`,
+                                    }}
+                                  >
+                                    {bridge.collectionCode}
+                                  </span>
+                                  <span className="font-mono-tabular text-xs font-semibold text-[#F4F5FA]">
+                                    {percent}%
+                                  </span>
+                                </div>
+
+                                <h4 className="font-display text-sm font-semibold text-[#F4F5FA] leading-snug">
+                                  {bridge.title}
+                                </h4>
+
+                                <div className="h-1.5 w-full rounded-full bg-[#101426] overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full transition-all duration-300"
+                                    style={{
+                                      width: `${percent}%`,
+                                      background: `linear-gradient(90deg, ${bridge.accentHex} 0%, #A855F7 70%, #FF3B7F 100%)`,
+                                    }}
+                                  />
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#9BA3BE]">
+                                  <span>Módulos: {modsDone}</span>
+                                  <span>·</span>
+                                  <span>Prácticas: {quizzesDone}</span>
+                                  <span>·</span>
+                                  <span>Proyecto: {hasProject ? 'Guardado' : 'Pendiente'}</span>
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onOpenCollectionCourse
+                                    ? onOpenCollectionCourse(bridge.collectionCode)
+                                    : onNavigate('coleccion')
+                                }
+                                className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg nexus-btn-secondary text-xs font-medium cursor-pointer"
+                              >
+                                {percent > 0 ? 'Continuar curso' : 'Abrir curso'}
+                                <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  );
+                })()}
 
                 {authorizedCourses.length === 0 ? (
                 <div className="nexus-surface rounded-2xl overflow-hidden">

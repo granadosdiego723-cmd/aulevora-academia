@@ -106,6 +106,13 @@ const AUDIT_ACTION_LABELS: Record<AuditActionType, string> = {
   LEGAL_PUBLISHED: 'Documento legal publicado',
   LEGAL_ENTITY_UPDATED: 'Datos legales actualizados',
   PRIVACY_REQUEST_UPDATED: 'Solicitud ARCO actualizada',
+  PAYMENT_LINK_SAVED: 'Enlace de pago guardado',
+  PAYMENT_LINK_DELETED: 'Enlace de pago eliminado',
+  TRANSFER_SETTINGS_UPDATED: 'Instrucciones de transferencia actualizadas',
+  SALES_REQUEST_CREATED: 'Solicitud de venta registrada',
+  SALES_PAYMENT_UPDATED: 'Estado de pago actualizado (MXN)',
+  SALES_ACCESS_GRANTED: 'Acceso a curso concedido',
+  SALES_ACCESS_REVOKED: 'Acceso a curso revocado',
 };
 
 function formatDateTime(date: Date | null | undefined): string {

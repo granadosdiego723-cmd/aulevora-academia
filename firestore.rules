@@ -238,7 +238,7 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'studentUid', 'studentName', 'courseId', 'courseCode',
           'courseTitle', 'schoolId', 'status', 'source',
-          'grantedBy', 'enrollmentId', 'createdAt', 'updatedAt'
+          'grantedBy', 'enrollmentId', 'salesRequestId', 'paymentReference', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.studentUid)
         && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
@@ -247,9 +247,11 @@ service cloud.firestore {
         && data.courseTitle is string && data.courseTitle.size() >= 3 && data.courseTitle.size() <= 140
         && isValidSchoolId(data.schoolId)
         && data.status is string && data.status in ['active', 'revoked']
-        && data.source is string && data.source in ['enrollment', 'direct']
+        && data.source is string && data.source in ['enrollment', 'direct', 'manual_sale']
         && data.grantedBy is string && data.grantedBy.size() >= 3 && data.grantedBy.size() <= 160
         && (!('enrollmentId' in data) || isValidId(data.enrollmentId))
+        && (!('salesRequestId' in data) || isValidId(data.salesRequestId))
+        && (!('paymentReference' in data) || (data.paymentReference is string && data.paymentReference.size() <= 80))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -532,7 +534,14 @@ service cloud.firestore {
           'LEGAL_DRAFT_SAVED',
           'LEGAL_PUBLISHED',
           'LEGAL_ENTITY_UPDATED',
-          'PRIVACY_REQUEST_UPDATED'
+          'PRIVACY_REQUEST_UPDATED',
+          'PAYMENT_LINK_SAVED',
+          'PAYMENT_LINK_DELETED',
+          'TRANSFER_SETTINGS_UPDATED',
+          'SALES_REQUEST_CREATED',
+          'SALES_PAYMENT_UPDATED',
+          'SALES_ACCESS_GRANTED',
+          'SALES_ACCESS_REVOKED'
         ]
         && data.targetCollection is string && data.targetCollection.size() >= 2 && data.targetCollection.size() <= 64
         && data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 160
@@ -712,6 +721,126 @@ service cloud.firestore {
         && data.status is string && data.status in ['recibida', 'en_revision', 'atendida', 'rechazada']
         && (!('responseNote' in data) || (data.responseNote is string && data.responseNote.size() <= 800))
         && (!('handledBy' in data) || (data.handledBy is string && data.handledBy.size() >= 3 && data.handledBy.size() <= 160))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Assumed Data Model — AULEVORA Manual Sales, External Payment Links & Transfer Settings (MXN)
+    // Legacy `payments` collection remains strictly USD and untouched.
+    //
+    // Collection: paymentLinks/{linkId} (SUPER_ADMIN exclusive)
+    //   - providerName: string (2..80)
+    //   - paymentUrl: string (https://..., 8..500)
+    //   - courseId: string (valid ID, 2..80)
+    //   - courseCode: string (3..24)
+    //   - courseTitle: string (3..140)
+    //   - priceMxn: number (0..100000)
+    //   - acceptedMethods: string (2..120)
+    //   - status: 'active' | 'paused'
+    //   - notes: string (0..400)
+    //   - updatedBy: string (3..160)
+    //   - createdAt, updatedAt: timestamp
+    function isValidPaymentLink(data) {
+      return data.keys().hasAll([
+          'providerName', 'paymentUrl', 'courseId', 'courseCode', 'courseTitle',
+          'priceMxn', 'acceptedMethods', 'status', 'notes', 'updatedBy',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'providerName', 'paymentUrl', 'courseId', 'courseCode', 'courseTitle',
+          'priceMxn', 'acceptedMethods', 'status', 'notes', 'updatedBy',
+          'createdAt', 'updatedAt'
+        ])
+        && data.providerName is string && data.providerName.size() >= 2 && data.providerName.size() <= 80
+        && data.paymentUrl is string && data.paymentUrl.size() >= 8 && data.paymentUrl.size() <= 500
+        && data.paymentUrl.matches('^https://[^\\s]+$')
+        && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
+        && data.courseCode is string && data.courseCode.size() >= 3 && data.courseCode.size() <= 24
+        && data.courseTitle is string && data.courseTitle.size() >= 3 && data.courseTitle.size() <= 140
+        && data.priceMxn is number && data.priceMxn >= 0 && data.priceMxn <= 100000
+        && data.acceptedMethods is string && data.acceptedMethods.size() >= 2 && data.acceptedMethods.size() <= 120
+        && data.status is string && data.status in ['active', 'paused']
+        && data.notes is string && data.notes.size() <= 400
+        && data.updatedBy is string && data.updatedBy.size() >= 3 && data.updatedBy.size() <= 160
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Collection: paymentSettings/transferInstructions (SUPER_ADMIN exclusive)
+    function isValidTransferInstructions(data) {
+      return data.keys().hasAll([
+          'enabled', 'beneficiaryLabel', 'bankName', 'clabeOrAccount',
+          'contactChannel', 'instructions', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'enabled', 'beneficiaryLabel', 'bankName', 'clabeOrAccount',
+          'contactChannel', 'instructions', 'updatedBy', 'updatedAt'
+        ])
+        && data.enabled is bool
+        && data.beneficiaryLabel is string && data.beneficiaryLabel.size() <= 140
+        && data.bankName is string && data.bankName.size() <= 100
+        && data.clabeOrAccount is string && data.clabeOrAccount.size() <= 80
+        && data.contactChannel is string && data.contactChannel.size() <= 160
+        && data.instructions is string && data.instructions.size() <= 1200
+        && data.updatedBy is string && data.updatedBy.size() >= 3 && data.updatedBy.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    // Collection: salesRequests/{requestId} (SUPER_ADMIN manages; linked student may read own record)
+    function isValidSalesRequest(data) {
+      return data.keys().hasAll([
+          'studentName', 'studentEmail', 'courseId', 'courseCode', 'courseTitle',
+          'agreedPriceMxn', 'currency', 'paymentMethod', 'paymentReference',
+          'paymentStatus', 'accessStatus', 'exemptionAuthorized', 'notes',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'studentName', 'studentEmail', 'linkedStudentUid',
+          'courseId', 'courseCode', 'courseTitle',
+          'agreedPriceMxn', 'currency', 'paymentMethod', 'paymentReference',
+          'paymentStatus', 'accessStatus', 'exemptionAuthorized', 'notes',
+          'createdBy', 'reviewedBy', 'reviewedAt',
+          'grantedBy', 'grantedAt', 'revokedBy', 'revokedAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120
+        && isValidEmail(data.studentEmail)
+        && data.studentEmail == data.studentEmail.lower()
+        && (!('linkedStudentUid' in data) || isValidId(data.linkedStudentUid))
+        && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
+        && data.courseCode is string && data.courseCode.size() >= 3 && data.courseCode.size() <= 24
+        && data.courseTitle is string && data.courseTitle.size() >= 3 && data.courseTitle.size() <= 140
+        && data.agreedPriceMxn is number && data.agreedPriceMxn >= 0 && data.agreedPriceMxn <= 100000
+        && data.currency == 'MXN'
+        && data.paymentMethod is string && data.paymentMethod in [
+          'Tarjeta (enlace externo)',
+          'Transferencia bancaria',
+          'Exención autorizada',
+          'Otro'
+        ]
+        && data.paymentReference is string && data.paymentReference.size() <= 80
+        && data.paymentStatus is string && data.paymentStatus in [
+          'pending', 'in_review', 'confirmed', 'rejected', 'refunded'
+        ]
+        && data.accessStatus is string && data.accessStatus in [
+          'solicitud_recibida',
+          'pago_pendiente',
+          'pago_en_revision',
+          'pago_confirmado',
+          'acceso_pendiente_cuenta',
+          'acceso_concedido',
+          'acceso_revocado',
+          'reembolso_registrado'
+        ]
+        && data.exemptionAuthorized is bool
+        && data.notes is string && data.notes.size() <= 600
+        && data.createdBy is string && data.createdBy.size() >= 3 && data.createdBy.size() <= 160
+        && (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 160))
+        && (!('reviewedAt' in data) || data.reviewedAt is timestamp)
+        && (!('grantedBy' in data) || (data.grantedBy is string && data.grantedBy.size() <= 160))
+        && (!('grantedAt' in data) || data.grantedAt is timestamp)
+        && (!('revokedBy' in data) || (data.revokedBy is string && data.revokedBy.size() <= 160))
+        && (!('revokedAt' in data) || data.revokedAt is timestamp)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -1022,11 +1151,11 @@ service cloud.firestore {
           && incoming().courseId == existing().courseId
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'source', 'grantedBy', 'enrollmentId', 'studentName', 'updatedAt']);
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'source', 'grantedBy', 'enrollmentId', 'salesRequestId', 'paymentReference', 'studentName', 'updatedAt']);
         allow delete: if false;
       }
 
-      // 1c. Student self-study progress for Primera Colección courses (strictly owner-scoped, separate from official grades)
+      // 1c. Student self-study progress for authorized courses (owner-scoped, writes require active course authorization; reads preserve history even after revocation)
       match /courseProgress/{courseCode} {
         allow get: if isSignedIn()
           && isValidId(userId)
@@ -1041,6 +1170,7 @@ service cloud.firestore {
           && isValidCollectionCode(courseCode)
           && exists(/databases/$(database)/documents/users/$(userId))
           && isValidStudentCourseProgress(incoming())
+          && (isAuthorizedStudentForCourse(incoming().catalogCourseId) || isSuperAdmin())
           && incoming().userId == request.auth.uid
           && incoming().courseCode == courseCode
           && incoming().createdAt == request.time
@@ -1050,6 +1180,7 @@ service cloud.firestore {
           && userId == request.auth.uid
           && isValidCollectionCode(courseCode)
           && isValidStudentCourseProgress(incoming())
+          && (isAuthorizedStudentForCourse(existing().catalogCourseId) || isSuperAdmin())
           && incoming().userId == existing().userId
           && incoming().courseCode == existing().courseCode
           && incoming().catalogCourseId == existing().catalogCourseId
@@ -1123,7 +1254,7 @@ service cloud.firestore {
           && incoming().studentUid == existing().studentUid
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'source', 'grantedBy', 'enrollmentId', 'studentName', 'updatedAt']);
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'source', 'grantedBy', 'enrollmentId', 'salesRequestId', 'paymentReference', 'studentName', 'updatedAt']);
         allow delete: if false;
       }
 
@@ -1697,6 +1828,76 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'responseNote', 'handledBy', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // 10. AULEVORA MANUAL SALES, EXTERNAL PAYMENT LINKS & ACCESS WORKFLOW (MXN)
+    // =========================================================================
+    match /paymentLinks/{linkId} {
+      allow get: if isSuperAdmin() && isValidId(linkId);
+      allow list: if isSuperAdmin();
+      allow create: if isSuperAdmin()
+        && isValidId(linkId)
+        && isValidPaymentLink(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSuperAdmin()
+        && isValidId(linkId)
+        && isValidPaymentLink(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'providerName', 'paymentUrl', 'courseId', 'courseCode', 'courseTitle',
+          'priceMxn', 'acceptedMethods', 'status', 'notes', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if isSuperAdmin() && isValidId(linkId);
+    }
+
+    match /paymentSettings/{settingId} {
+      allow get: if isSuperAdmin() && isValidId(settingId);
+      allow list: if isSuperAdmin();
+      allow create: if isSuperAdmin()
+        && settingId == 'transferInstructions'
+        && isValidTransferInstructions(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isSuperAdmin()
+        && settingId == 'transferInstructions'
+        && isValidTransferInstructions(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'enabled', 'beneficiaryLabel', 'bankName', 'clabeOrAccount',
+          'contactChannel', 'instructions', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /salesRequests/{requestId} {
+      allow get: if isSignedIn()
+        && isValidId(requestId)
+        && (isSuperAdmin() || ('linkedStudentUid' in existing() && existing().linkedStudentUid == request.auth.uid));
+      allow list: if isSignedIn()
+        && (isSuperAdmin() || ('linkedStudentUid' in existing() && existing().linkedStudentUid == request.auth.uid));
+      allow create: if isSuperAdmin()
+        && isValidId(requestId)
+        && isValidSalesRequest(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSuperAdmin()
+        && isValidId(requestId)
+        && isValidSalesRequest(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().currency == existing().currency
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'studentName', 'studentEmail', 'linkedStudentUid',
+          'courseId', 'courseCode', 'courseTitle',
+          'agreedPriceMxn', 'paymentMethod', 'paymentReference',
+          'paymentStatus', 'accessStatus', 'exemptionAuthorized', 'notes',
+          'reviewedBy', 'reviewedAt', 'grantedBy', 'grantedAt',
+          'revokedBy', 'revokedAt', 'updatedAt'
+        ]);
       allow delete: if false;
     }
   }
