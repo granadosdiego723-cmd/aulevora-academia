@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Download, ShoppingBag, Wrench } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, FileDown, ShoppingBag, Wrench } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
 import { getBridgeByCatalogCourseId, type CollectionCourseCode } from '../data/collectionBridge';
-import { downloadProgramTemplate, getProgramProfile } from '../data/programProfiles';
+import { getProgramProfile, openToolsGuidePdf } from '../data/programProfiles';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { NEXUS_EASE } from '../components/MotionPrimitives';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
@@ -252,23 +252,23 @@ export function CourseDetailPage({
               </div>
             </div>
 
-            {/* Verified Current Tools (2026) & Downloadable Practical Template */}
+            {/* Verified Current Tools (2026) & Printable PDF Tools Guide */}
             {profile && (
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Wrench className="w-5 h-5 text-[#60A5FA]" />
                     <h2 className="font-display text-2xl font-semibold text-[#FFFFFF]">
-                      Herramientas vigentes y plantilla práctica
+                      Herramientas del programa
                     </h2>
                   </div>
                   <button
                     type="button"
-                    onClick={() => downloadProgramTemplate(profile)}
+                    onClick={() => openToolsGuidePdf(profile, course.title)}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
                   >
-                    <Download className="w-4 h-4" />
-                    Descargar plantilla (.md)
+                    <FileDown className="w-4 h-4" />
+                    Descargar PDF de herramientas
                   </button>
                 </div>
 

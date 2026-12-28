@@ -1,6 +1,6 @@
 /**
- * Distinctive academic identity, verified current tooling (2026), and downloadable
- * practical templates for each of the 8 official AULEVORA programs (AU-*).
+ * Distinctive academic identity and verified current tooling (2026) for each of the
+ * 8 official AULEVORA programs (AU-*), with a real printable/saveable PDF Tools Guide.
  *
  * Every tool explicitly states its real access tier:
  *   - 'Gratuita'
@@ -29,9 +29,6 @@ export interface ProgramProfile {
   deliverableLabel: string;
   transferablePrinciple: string;
   tools: VerifiedToolItem[];
-  templateFilename: string;
-  templateTitle: string;
-  templateContent: string;
 }
 
 export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
@@ -45,32 +42,21 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       'Las interfaces de IA cambian cada mes; la estructura Contexto + Objetivo + Formato + Verificación Humana permanece vigente en cualquier modelo.',
     tools: [
       {
-        name: 'ChatGPT / Claude / Gemini (web)',
+        name: 'ChatGPT (versión web)',
         tier: 'Gratuita con límites',
-        role: 'Práctica de prompts, síntesis y análisis asistido.',
+        role: 'Redacción asistida, práctica de prompts estructurados y análisis de textos.',
       },
       {
-        name: 'Google Docs / LibreOffice',
+        name: 'Claude / Google Gemini',
+        tier: 'Gratuita con límites',
+        role: 'Comparación de respuestas entre distintos modelos de lenguaje y síntesis de documentos.',
+      },
+      {
+        name: 'Google Docs / LibreOffice Writer',
         tier: 'Gratuita',
-        role: 'Documentación y verificación del proyecto integrador.',
+        role: 'Organización, verificación y documentación del proyecto integrador.',
       },
     ],
-    templateFilename: 'AULEVORA_AU-AI-101_Plantilla_Prompt_y_Verificacion.md',
-    templateTitle: 'Plantilla de Prompt Estructurado y Lista de Verificación',
-    templateContent: `# AULEVORA — AU-AI-101 · Plantilla de Prompt y Verificación
-
-## 1. Estructura de Prompt
-- **Rol:** [Ej. Tutor de redacción / Analista de organización]
-- **Contexto:** [Describe tu situación real sin incluir datos privados sensibles]
-- **Objetivo concreto:** [Qué resultado necesitas lograr]
-- **Formato de salida:** [Tabla, lista numerada, máximo 5 puntos, etc.]
-- **Control anti-alucinación:** "Si no tienes certeza sobre un dato, indícalo explícitamente para que yo lo verifique."
-
-## 2. Lista de Verificación Humana (Obligatoria)
-- [ ] ¿Revisé fechas, cifras y nombres en una fuente oficial?
-- [ ] ¿Evité compartir contraseñas, datos bancarios o información confidencial?
-- [ ] ¿Adapté el resultado a mi propia voz y necesidad real?
-`,
   },
   'AU-ED-101': {
     code: 'AU-ED-101',
@@ -84,29 +70,20 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       {
         name: 'Anki (tarjetas de repaso espaciado)',
         tier: 'Gratuita',
-        role: 'Práctica de recuperación y calendarios automáticos de repaso (open-source en escritorio/Android).',
+        role: 'Práctica de recuperación activa y calendarios automáticos de repaso (open-source en escritorio y Android).',
       },
       {
-        name: 'Notion / Google Calendar',
+        name: 'Google Calendar',
+        tier: 'Gratuita',
+        role: 'Bloques de estudio semanales y recordatorios de repaso espaciado.',
+      },
+      {
+        name: 'Notion',
         tier: 'Gratuita con límites',
-        role: 'Planificación semanal por bloques de enfoque.',
+        role: 'Bitácora de apuntes, mapas conceptuales y seguimiento de temas.',
         alternative: 'Cuaderno físico y método Cornell en papel (100 % gratuito).',
       },
     ],
-    templateFilename: 'AULEVORA_AU-ED-101_Plan_Semanal_Estudio.md',
-    templateTitle: 'Plantilla de Plan Semanal y Repaso Espaciado',
-    templateContent: `# AULEVORA — AU-ED-101 · Plan Personal de Estudio
-
-## 1. Meta de la semana
-- **Tema principal:** [Ej. Módulo 1 de mi curso]
-- **Tiempo realista diario:** [Ej. 45 minutos]
-
-## 2. Calendario de Repaso Espaciado
-- **Día 1 (Comprensión):** Leer + tomar apuntes propios (Método Cornell).
-- **Día 3 (Recuperación 1):** Cerrar apuntes y explicar en voz alta 3 ideas clave.
-- **Día 7 (Recuperación 2):** Responder 5 preguntas sin consultar material.
-- **Día 14 (Consolidación):** Aplicar el concepto en un ejercicio práctico.
-`,
   },
   'AU-DS-101': {
     code: 'AU-DS-101',
@@ -120,37 +97,24 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       {
         name: 'Canva',
         tier: 'Gratuita con límites',
-        role: 'Creación rápida de piezas digitales y práctica de composición.',
+        role: 'Creación práctica de piezas gráficas, publicaciones y presentaciones.',
       },
       {
         name: 'Figma (plan Starter)',
         tier: 'Gratuita con límites',
-        role: 'Retículas, jerarquía visual y diseño vectorial moderno.',
+        role: 'Retículas, jerarquía visual, diseño vectorial y sistemas de identidad.',
       },
       {
         name: 'Photopea (editor web)',
         tier: 'Gratuita',
-        role: 'Edición de imágenes y exportación sin licencia de pago.',
+        role: 'Edición de imágenes y exportación en PNG, JPG y PDF sin licencia de pago.',
+      },
+      {
+        name: 'Google Fonts',
+        tier: 'Gratuita',
+        role: 'Selección de familias tipográficas legibles y libres de licencia.',
       },
     ],
-    templateFilename: 'AULEVORA_AU-DS-101_Brief_Identidad_Visual.md',
-    templateTitle: 'Plantilla de Brief y Sistema de Identidad Visual',
-    templateContent: `# AULEVORA — AU-DS-101 · Sistema de Identidad Visual Básica
-
-## 1. Propósito de la pieza o marca
-- **Nombre del proyecto:**
-- **Mensaje principal en una frase:**
-- **Dónde se publicará (formato):** [Ej. 1080×1080 px, 1080×1920 px, PDF]
-
-## 2. Regla Cromática 60 · 30 · 10
-- **60 % Fondo / Espacio de respiro:** [#HEX]
-- **30 % Color base / Superficie:** [#HEX]
-- **10 % Color de acento / Acción:** [#HEX]
-
-## 3. Tipografía (Máximo 2 familias)
-- **Títulos:** [Ej. Space Grotesk / Montserrat]
-- **Lectura:** [Ej. Inter / Source Sans]
-`,
   },
   'AU-MP-101': {
     code: 'AU-MP-101',
@@ -164,34 +128,25 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       {
         name: 'DaVinci Resolve (versión gratuita)',
         tier: 'Gratuita',
-        role: 'Edición profesional, corrección de color y mezcla de audio.',
+        role: 'Edición profesional en línea de tiempo, corrección de color y mezcla de audio.',
       },
       {
         name: 'CapCut (escritorio / móvil)',
         tier: 'Gratuita con límites',
-        role: 'Montaje ágil y subtítulos para formatos cortos.',
+        role: 'Montaje ágil, subtítulos y adaptación a formatos verticales y horizontales.',
+      },
+      {
+        name: 'Audacity',
+        tier: 'Gratuita',
+        role: 'Limpieza básica de ruido y nivelación de voz (open-source).',
       },
       {
         name: 'Adobe Premiere Pro',
         tier: 'De pago (con alternativa gratuita)',
-        role: 'Referencia profesional de edición; todos los conceptos se aplican igual en DaVinci Resolve.',
+        role: 'Referencia de industria; todos los principios del curso aplican igual en DaVinci Resolve.',
         alternative: 'DaVinci Resolve (gratuita).',
       },
     ],
-    templateFilename: 'AULEVORA_AU-MP-101_Guion_Dos_Columnas.md',
-    templateTitle: 'Plantilla de Guion Audiovisual de Dos Columnas',
-    templateContent: `# AULEVORA — AU-MP-101 · Guion de Dos Columnas
-
-- **Título del video:**
-- **Duración objetivo:** [Ej. 60–90 segundos]
-- **Formato:** [9:16 vertical / 16:9 horizontal]
-
-| Escena | Imagen / Plano / Encuadre | Audio / Voz / Música |
-| --- | --- | --- |
-| 1 (Gancho 0-5s) | Plano medio, luz frontal | Pregunta o problema directo |
-| 2 (Desarrollo) | Plano detalle / demostración | Explicación paso a paso |
-| 3 (Cierre) | Plano medio + texto en pantalla | Resumen y llamada a la acción |
-`,
   },
   'AU-BI-103': {
     code: 'AU-BI-103',
@@ -203,37 +158,26 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       'Los algoritmos cambian; entender a tu cliente real, comunicar una propuesta de valor clara y medir resultados reales siempre funciona.',
     tools: [
       {
-        name: 'Google Search Console y Google Analytics 4',
+        name: 'Google Search Console',
         tier: 'Gratuita',
-        role: 'Medición real de búsquedas orgánicas y comportamiento web.',
+        role: 'Diagnóstico de búsquedas orgánicas, indexación y palabras clave reales.',
+      },
+      {
+        name: 'Google Analytics 4 (GA4)',
+        tier: 'Gratuita',
+        role: 'Medición de visitas, fuentes de tráfico y acciones de usuarios.',
       },
       {
         name: 'Meta Business Suite',
         tier: 'Gratuita',
-        role: 'Programación y métricas básicas en Facebook e Instagram.',
+        role: 'Programación de contenidos y análisis de alcance e interacción en Facebook e Instagram.',
       },
       {
         name: 'Canva',
         tier: 'Gratuita con límites',
-        role: 'Diseño de calendario visual de contenidos.',
+        role: 'Creación de piezas visuales para campañas orgánicas y calendarios editoriales.',
       },
     ],
-    templateFilename: 'AULEVORA_AU-BI-103_Plan_Marketing_Digital.md',
-    templateTitle: 'Plantilla de Plan Básico de Marketing Digital',
-    templateContent: `# AULEVORA — AU-BI-103 · Estrategia Básica de Marketing Digital
-
-## 1. Cliente y Propuesta de Valor
-- **Público objetivo:** [Quién es, qué problema resuelve]
-- **Propuesta de valor en una oración:**
-
-## 2. Pilares de Contenido (3 ejes)
-1. Educativo (resuelve dudas reales)
-2. Demostrativo (muestra cómo funciona tu producto/servicio)
-3. Confianza (preguntas frecuentes, proceso transparente)
-
-## 3. Métricas que SÍ importan
-- Alcance / Clics al enlace / Mensajes recibidos / Ventas cerradas.
-`,
   },
   'AU-BI-102': {
     code: 'AU-BI-102',
@@ -247,35 +191,24 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       {
         name: 'Google Sheets / LibreOffice Calc',
         tier: 'Gratuita',
-        role: 'Presupuesto inicial, costos fijos/variables y punto de equilibrio.',
+        role: 'Presupuesto inicial, costos fijos/variables, márgenes y punto de equilibrio.',
       },
       {
         name: 'Google Forms',
         tier: 'Gratuita',
-        role: 'Encuestas breves de validación con clientes potenciales.',
+        role: 'Encuestas de descubrimiento y validación de hipótesis con clientes potenciales.',
       },
       {
         name: 'WhatsApp Business',
         tier: 'Gratuita',
-        role: 'Atención comercial directa y catálogo inicial.',
+        role: 'Atención comercial directa, mensajes rápidos y catálogo inicial.',
+      },
+      {
+        name: 'Canva',
+        tier: 'Gratuita con límites',
+        role: 'Diseño del Business Model Canvas y presentación del proyecto emprendedor.',
       },
     ],
-    templateFilename: 'AULEVORA_AU-BI-102_Canvas_y_Punto_Equilibrio.md',
-    templateTitle: 'Plantilla de Modelo Canvas y Punto de Equilibrio',
-    templateContent: `# AULEVORA — AU-BI-102 · Lienzo y Viabilidad Financiera
-
-## 1. Problema y Solución
-- **Problema concreto detectado:**
-- **Cliente ideal:**
-- **Producto o servicio mínimo viable (MVP):**
-
-## 2. Cálculo de Punto de Equilibrio (MXN)
-- **Costos fijos mensuales ($):**
-- **Costo variable por unidad ($):**
-- **Precio de venta ($):**
-- **Margen unitario = Precio − Costo variable:**
-- **Ventas mínimas al mes = Costos fijos / Margen unitario:**
-`,
   },
   'AU-WR-101': {
     code: 'AU-WR-101',
@@ -289,32 +222,19 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       {
         name: 'Google Docs / LibreOffice Writer',
         tier: 'Gratuita',
-        role: 'Redacción, control de capítulos y revisión de estilo.',
+        role: 'Redacción principal, organización de capítulos y exportación del manuscrito.',
       },
       {
-        name: 'Modelos de lenguaje (ChatGPT / Claude / Gemini)',
+        name: 'ChatGPT / Claude / Gemini',
         tier: 'Gratuita con límites',
-        role: 'Lluvia de ideas, pruebas de conflicto y revisión de continuidad.',
+        role: 'Exploración de premisas, alternativas de escenas y revisión de coherencia narrativa.',
+      },
+      {
+        name: 'LanguageTool (versión web)',
+        tier: 'Gratuita con límites',
+        role: 'Apoyo en ortografía, puntuación y corrección de estilo en español.',
       },
     ],
-    templateFilename: 'AULEVORA_AU-WR-101_Ficha_Personaje_y_Escaleta.md',
-    templateTitle: 'Plantilla de Ficha de Personaje y Escaleta de Novela',
-    templateContent: `# AULEVORA — AU-WR-101 · Biblia Narrativa Inicial
-
-## 1. Premisa en 2 líneas
-[Protagonista] desea [meta concreta], pero [conflicto/antagonista] amenaza con [consecuencia].
-
-## 2. Ficha del Protagonista
-- **Nombre y edad:**
-- **Deseo externo (lo que busca):**
-- **Herida o miedo interno:**
-- **Voz y forma de hablar:**
-
-## 3. Estructura por Actos
-- **Acto I (Detonante):**
-- **Acto II (Complicaciones y punto medio):**
-- **Acto III (Clímax y desenlace):**
-`,
   },
   'AU-AV-101': {
     code: 'AU-AV-101',
@@ -326,32 +246,21 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       'El secreto del video con IA no es generar una toma eterna, sino planear planos cortos (3–5 s) con ficha visual fija y ensamblarlos con buen sonido.',
     tools: [
       {
-        name: 'Generadores de imagen y video con IA (planes gratuitos)',
+        name: 'Generadores de imagen IA (planes gratuitos)',
         tier: 'Gratuita con límites',
-        role: 'Creación de referencias visuales de personaje, escenarios y clips cortos.',
+        role: 'Creación de fichas visuales de personajes, escenarios y storyboards consistentes.',
+      },
+      {
+        name: 'Generadores de video IA (planes gratuitos)',
+        tier: 'Gratuita con límites',
+        role: 'Generación de clips cortos (3–5 segundos) con control de cámara e iluminación.',
       },
       {
         name: 'DaVinci Resolve / CapCut',
         tier: 'Gratuita con límites',
-        role: 'Montaje final, música, narración, subtítulos y exportación 9:16 o 16:9.',
+        role: 'Montaje final, música, narración, subtítulos y exportación en 9:16 o 16:9.',
       },
     ],
-    templateFilename: 'AULEVORA_AU-AV-101_Storyboard_Continuidad_IA.md',
-    templateTitle: 'Plantilla de Storyboard y Continuidad Visual para IA',
-    templateContent: `# AULEVORA — AU-AV-101 · Storyboard y Ficha de Continuidad
-
-## 1. Anclas Visuales Fijas (Repetir en cada prompt)
-- **Personaje:** [Edad, rasgos, peinado, vestuario exacto]
-- **Estilo visual:** [Ej. Cinematográfico realista, iluminación azul y roja suave]
-- **Relación de aspecto:** [9:16 vertical / 16:9 horizontal]
-
-## 2. Secuencia de Planos Cortos (3–5 segundos)
-| Plano | Acción + Movimiento de cámara | Iluminación / Entorno | Audio / Subtítulo |
-| --- | --- | --- | --- |
-| 1 | Plano general, paneo lento | Interior nocturno | Narración apertura |
-| 2 | Plano medio, cámara fija | Misma luz y vestuario | Idea principal |
-| 3 | Primer plano, zoom suave | Mismo estilo visual | Cierre visual |
-`,
   },
 };
 
@@ -361,14 +270,106 @@ export function getProgramProfile(code: string): ProgramProfile | null {
   return PROGRAM_PROFILES[normalized] ?? null;
 }
 
-export function downloadProgramTemplate(profile: ProgramProfile): void {
-  const blob = new Blob([profile.templateContent], { type: 'text/markdown;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = profile.templateFilename;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/**
+ * Generates a clean, printable/saveable PDF document ("Guardar como PDF") containing
+ * the verified tools guide for a specific AULEVORA course. Zero extra dependencies.
+ */
+export function openToolsGuidePdf(profile: ProgramProfile, courseTitle: string): void {
+  const rowsHtml = profile.tools
+    .map(
+      (tool) => `
+      <tr>
+        <td style="padding:10px 12px;border:1px solid #cbd5e1;font-weight:600;color:#0f172a;">${escapeHtml(tool.name)}</td>
+        <td style="padding:10px 12px;border:1px solid #cbd5e1;color:#1d4ed8;font-weight:600;white-space:nowrap;">${escapeHtml(tool.tier)}</td>
+        <td style="padding:10px 12px;border:1px solid #cbd5e1;color:#334155;">
+          ${escapeHtml(tool.role)}
+          ${
+            tool.alternative
+              ? `<div style="margin-top:4px;font-size:12px;color:#0f172a;"><strong>Alternativa gratuita:</strong> ${escapeHtml(tool.alternative)}</div>`
+              : ''
+          }
+        </td>
+      </tr>`
+    )
+    .join('');
+
+  const html = `<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AULEVORA — Herramientas ${escapeHtml(profile.code)}</title>
+    <style>
+      @page { margin: 18mm; }
+      body { font-family: Inter, system-ui, -apple-system, sans-serif; color: #0f172a; background: #ffffff; margin: 0; padding: 24px; line-height: 1.5; }
+      .header { border-bottom: 3px solid #2563eb; padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+      .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #2563eb; text-transform: uppercase; }
+      .code { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 6px; background: #fee2e2; color: #b91c1c; font-weight: 700; font-size: 12px; }
+      h1 { margin: 8px 0 4px; font-size: 22px; color: #0f172a; }
+      .sub { margin: 0; font-size: 13px; color: #475569; }
+      .callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 14px; margin: 18px 0; font-size: 13px; color: #1e293b; }
+      table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
+      th { background: #0f172a; color: #ffffff; text-align: left; padding: 10px 12px; border: 1px solid #0f172a; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+      .footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #cbd5e1; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; gap: 12px; }
+      .no-print { margin-bottom: 16px; display: flex; gap: 10px; }
+      .btn { padding: 8px 16px; border-radius: 8px; border: none; background: #2563eb; color: #ffffff; font-weight: 600; font-size: 13px; cursor: pointer; }
+      @media print { .no-print { display: none; } body { padding: 0; } }
+    </style>
+  </head>
+  <body>
+    <div class="no-print">
+      <button class="btn" onclick="window.print()">Guardar / Imprimir PDF</button>
+    </div>
+    <div class="header">
+      <div>
+        <div class="brand">AULEVORA — ACADEMIA DIGITAL · GUÍA DE HERRAMIENTAS</div>
+        <h1>${escapeHtml(courseTitle)}</h1>
+        <p class="sub">${escapeHtml(profile.disciplineTag)} · Modalidad 100 % Asíncrona · Proyecto: ${escapeHtml(profile.deliverableLabel)}</p>
+      </div>
+      <div class="code">${escapeHtml(profile.code)}</div>
+    </div>
+    <div class="callout">
+      <strong>Principio transferible:</strong> ${escapeHtml(profile.transferablePrinciple)}
+    </div>
+    <h2 style="font-size:15px;margin:18px 0 6px;color:#0f172a;">Herramientas recomendadas para este programa</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%;">Herramienta</th>
+          <th style="width:22%;">Acceso</th>
+          <th>Uso dentro del programa</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="footer">
+      <span>AULEVORA — Aprende. Crea. Transforma. · WhatsApp oficial: +52 220 469 8077</span>
+      <span>Precio individual: $250 MXN · Formación continua 100 % asíncrona</span>
+    </div>
+    <script>
+      window.addEventListener('load', function () {
+        setTimeout(function () { window.print(); }, 250);
+      });
+    </script>
+  </body>
+</html>`;
+
+  const printWin = window.open('', '_blank', 'width=920,height=740');
+  if (printWin) {
+    printWin.document.open();
+    printWin.document.write(html);
+    printWin.document.close();
+  } else {
+    // Graceful fallback if browser blocks popups: open via Blob URL
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    window.location.href = url;
+  }
 }
