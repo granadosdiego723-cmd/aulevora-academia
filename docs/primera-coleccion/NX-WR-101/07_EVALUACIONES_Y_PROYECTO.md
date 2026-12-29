@@ -5,7 +5,7 @@
 ---
 
 # EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
-## Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)
+## Escritura de Novelas de Ficción con Inteligencia Artificial (`AU-WR-101`)
 
 ---
 

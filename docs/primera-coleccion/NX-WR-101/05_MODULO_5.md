@@ -3,7 +3,7 @@
 ---
 
 # MÓDULO 5: Edición y cierre editorial
-**Curso:** Creación de Novelas con Inteligencia Artificial (`AU-WR-101`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA Media & Production
+**Curso:** Escritura de Novelas de Ficción con Inteligencia Artificial (`AU-WR-101`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA Media & Production
 
 ---
 

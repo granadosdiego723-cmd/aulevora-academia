@@ -193,120 +193,6 @@ export const COURSE_PEDAGOGICAL_KITS: Record<CollectionCourseCode, CoursePedagog
     },
   },
 
-  'NX-ED-101': {
-    courseCode: 'NX-ED-101',
-    diagramId: 'spaced_repetition',
-    diagramTitle: 'Repaso espaciado y práctica de recuperación',
-    diagramSubtitle: 'Por qué distribuir sesiones cortas supera a estudiar todo una noche antes',
-    diagramTakeaways: [
-      'Cada vez que recuperas información sin ver tus apuntes fortaleces la memoria a largo plazo.',
-      'Espaciar repasos (Día 1 → Día 3 → Día 7 → Día 14) reduce el olvido progresivo.',
-      'Releer pasivamente genera ilusión de dominio; autoevaluarte revela qué falta reforzar.',
-    ],
-    analogy: {
-      title: 'Analogía visual: Entrenar un músculo vs. levantar pesas una sola noche',
-      concept: 'Práctica distribuida (espaciada)',
-      everydayImage: 'Entrenar 30 minutos cuatro días a la semana produce más fuerza que entrenar 4 horas seguidas un domingo.',
-      explanation:
-        'El cerebro consolida recuerdos durante los descansos y el sueño entre sesiones. Retomar un tema cuando estás a punto de olvidarlo obliga a reconstruir la huella de memoria.',
-      limitNote:
-        'Límite de la analogía: el cerebro no es un músculo físico; además de repetición necesita comprensión del significado y conexión con conocimientos previos.',
-    },
-    comparison: {
-      title: 'Comparativa práctica: Estudio pasivo vs. Recuperación activa',
-      scenario: 'Tienes un examen de historia dentro de 10 días.',
-      wrongLabel: 'Estrategia de baja retención',
-      wrongExample: 'Subrayar el libro con marca-textos y releer 5 veces el capítulo la noche anterior.',
-      wrongWhy:
-        'El texto se vuelve familiar a la vista, pero al cerrar el libro cuesta recordar las ideas clave.',
-      rightLabel: 'Estrategia respaldada por evidencia',
-      rightExample:
-        'Cerrar el cuaderno, escribir de memoria los 3 ejes del tema en 10 minutos, comprobar lagunas y repetir el repaso en los días 1, 3, 6 y 9.',
-      rightWhy:
-        'Combina práctica de recuperación y espaciado, detectando errores con tiempo para corregirlos.',
-    },
-    flashcards: [
-      {
-        front: '¿Qué es la «ilusión de competencia» al estudiar?',
-        back: 'Creer que dominas un tema solo porque al releerlo te resulta familiar, sin haber probado si puedes explicarlo sin mirar.',
-        hint: 'Sucede mucho al releer y subrayar.',
-      },
-      {
-        front: '¿Para qué sirve el método Cornell al tomar apuntes?',
-        back: 'Divide la hoja en notas, preguntas clave al margen y un resumen propio al pie para facilitar el repaso activo posterior.',
-        hint: 'Estructura de tres zonas en la página.',
-      },
-      {
-        front: '¿Qué es la metacognición?',
-        back: 'La capacidad de planificar, monitorear y evaluar cómo estás aprendiendo para ajustar tus estrategias a tiempo.',
-        hint: 'Pensar sobre tu propio aprendizaje.',
-      },
-    ],
-    orderActivity: {
-      title: 'Ordena una sesión de estudio efectivo de 45 minutos',
-      instruction: 'Coloca los pasos en el orden más productivo.',
-      correctOrder: [
-        { id: 'ed-1', text: 'Silenciar notificaciones y definir una meta concreta para la sesión.' },
-        { id: 'ed-2', text: 'Leer activamente anotando preguntas clave en tus propias palabras.' },
-        { id: 'ed-3', text: 'Cerrar el material y responder de memoria las preguntas formuladas.' },
-        { id: 'ed-4', text: 'Verificar errores y agendar el siguiente repaso en 2 o 3 días.' },
-      ],
-      successExplanation:
-        'Excelente: reduces distracciones, procesas activamente, practicas recuperación real y programas el repaso espaciado.',
-    },
-    classifyActivity: {
-      title: 'Clasifica: Alta utilidad vs. Baja utilidad aislada',
-      instruction: 'Separa las técnicas según el respaldo general de la investigación educativa.',
-      categories: ['Alta retención activa', 'Baja retención si se usa sola'],
-      items: [
-        {
-          id: 'ec1',
-          item: 'Hacerse preguntas con tarjetas de memoria sin ver la respuesta.',
-          correctCategory: 'Alta retención activa',
-          explanation: 'La práctica de recuperación activa fortalece la memoria y detecta vacíos.',
-        },
-        {
-          id: 'ec2',
-          item: 'Releer las mismas páginas tres veces seguidas el mismo día.',
-          correctCategory: 'Baja retención si se usa sola',
-          explanation: 'Suele crear familiaridad superficial sin garantizar recuerdo a largo plazo.',
-        },
-        {
-          id: 'ec3',
-          item: 'Explicar un concepto con tus propias palabras y un ejemplo cotidiano.',
-          correctCategory: 'Alta retención activa',
-          explanation: 'La elaboración conecta ideas nuevas con conocimiento previo.',
-        },
-      ],
-    },
-    spotErrorActivity: {
-      title: 'Detecta el obstáculo principal en este plan semanal',
-      scenario:
-        'Sofía programa estudiar 5 horas seguidas el sábado con su celular sobre la mesa respondiendo mensajes cada 5 minutos.',
-      options: [
-        {
-          id: 'ee1',
-          label: 'Estudiar en fin de semana.',
-          isError: false,
-          explanation: 'El día no es el problema mientras exista distribución y enfoque.',
-        },
-        {
-          id: 'ee2',
-          label: 'Concentrar 5 horas en un solo bloque con interrupciones constantes del teléfono.',
-          isError: true,
-          explanation:
-            '¡Exacto! La multitarea fragmenta la atención (carga extrínseca) y acumular horas en un solo bloque reduce la retención frente a sesiones cortas distribuidas.',
-        },
-        {
-          id: 'ee3',
-          label: 'Usar un calendario semanal para organizar materias.',
-          isError: false,
-          explanation: 'Planificar la semana es una práctica recomendable de autorregulación.',
-        },
-      ],
-    },
-  },
-
   'NX-DS-101': {
     courseCode: 'NX-DS-101',
     diagramId: 'design_hierarchy',
@@ -988,6 +874,232 @@ export const COURSE_PEDAGOGICAL_KITS: Record<CollectionCourseCode, CoursePedagog
       ],
     },
   },
+  'NX-LR-101': {
+    courseCode: 'NX-LR-101',
+    diagramId: 'novel_arc',
+    diagramTitle: 'Ciclo editorial de lectura, escritura y revisión asistida por IA',
+    diagramSubtitle: 'Lectura crítica → Intención y género → Borrador con voz propia → Crítica con IA → Edición y publicación',
+    diagramTakeaways: [
+      'Escribir con solvencia nace de leer con atención crítica: estructura, ritmo, subtexto e intención comunicativa.',
+      'Cada género (cuento, microficción, poesía, ensayo, crónica o informe) exige un pacto propio con el lector.',
+      'La IA apoya la lluvia de ideas y el diagnóstico editorial, pero la voz, la verificación documental y la autoría son humanas.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Un taller de lutería donde el instrumento es el lenguaje',
+      concept: 'Voz autoral humana vs. Inteligencia artificial como asistente editorial',
+      everydayImage: 'Un artesano diseña y afina cada cuerda de la guitarra; el afinador electrónico le señala desajustes, pero no compone la melodía.',
+      explanation:
+        'Cuando delegas la redacción completa a un modelo generativo, el texto suena genérico y pierde singularidad. Cuando escribes tu borrador y usas la IA para detectar ambigüedades, repeticiones o huecos argumentativos, el texto conserva tu voz con mayor precisión.',
+      limitNote:
+        'Límite importante: los modelos de lenguaje pueden inventar citas, fechas o fuentes (alucinaciones); toda referencia bibliográfica y dato real debe verificarse en fuentes primarias.',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Prosa genérica sin foco vs. Escritura precisa con voz propia',
+      scenario: 'Apertura de una crónica urbana o cuento breve sobre una biblioteca nocturna.',
+      wrongLabel: 'Texto genérico e impersonal',
+      wrongExample: '«En el vibrante tapiz de la ciudad moderna, la biblioteca es un faro mágico que nos recuerda la importancia de leer libros cada día.»',
+      wrongWhy:
+        'Abusa de clichés predecibles, abstracciones vacías y un tono artificial típico de generaciones sin dirección autoral.',
+      rightLabel: 'Escritura concreta y sensorial',
+      rightExample:
+        '«A las diez de la noche, cuando el resto de la avenida bajaba las cortinas metálicas, solo quedaban encendidas las lámparas verdes de la sala de lectura y el rumor lento de las páginas.»',
+      rightWhy:
+        'Muestra detalles concretos, ritmo respirable e imagen visual precisa sin dictarle al lector qué emoción debe sentir.',
+    },
+    flashcards: [
+      {
+        front: '¿Qué diferencia a la microficción de un simple resumen?',
+        back: 'La microficción concentra tensión narrativa, elipsis y un giro o resonancia en pocas líneas; un resumen solo enumera hechos sin efecto estético.',
+        hint: 'Lo que se omite importa tanto como lo que se nombra.',
+      },
+      {
+        front: '¿Cuál es el orden correcto de la corrección por capas?',
+        back: 'Primero estructura e intención (macroedición), luego claridad y ritmo de párrafos (estilo) y por último ortografía, puntuación y tipografía (ortotipografía).',
+        hint: 'No tiene sentido pulir comas de un párrafo que luego eliminarás.',
+      },
+      {
+        front: '¿Qué debes hacer siempre antes de citar una fuente sugerida por IA?',
+        back: 'Verificar en la fuente primaria o catálogo editorial oficial que el autor, título, año y cita textual existan realmente.',
+        hint: 'Los modelos generativos predicen palabras; no garantizan veracidad bibliográfica.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena el proceso editorial de un texto original en AU-LR-101',
+      instruction: 'Organiza las 4 fases desde la planeación hasta la publicación ética.',
+      correctOrder: [
+        { id: 'lr-1', text: 'Definir género, lector destinatario, intención comunicativa y esquema inicial.' },
+        { id: 'lr-2', text: 'Redactar un primer borrador con voz propia y verificar todos los datos y fuentes.' },
+        { id: 'lr-3', text: 'Aplicar revisión por capas (estructura, estilo y ortotipografía) usando IA solo como lector crítico.' },
+        { id: 'lr-4', text: 'Maquetar en formato limpio (EPUB/PDF o web) respetando licencias, citas y derechos de autor.' },
+      ],
+      successExplanation:
+        'Excelente: planear con intención, escribir con voz humana, corregir por capas y verificar fuentes garantiza textos memorables y rigurosos.',
+    },
+    classifyActivity: {
+      title: 'Clasifica cada práctica: Uso ético de IA vs. Mala práctica editorial',
+      instruction: 'Asigna cada situación a la categoría que corresponde.',
+      categories: ['Uso editorial ético', 'Mala práctica'],
+      items: [
+        {
+          id: 'lrc1',
+          item: 'Pedir a la IA que señale repeticiones léxicas y párrafos confusos en un ensayo escrito por ti.',
+          correctCategory: 'Uso editorial ético',
+          explanation: 'Actúa como herramienta de diagnóstico estilístico mientras mantienes la autoría y el criterio final.',
+        },
+        {
+          id: 'lrc2',
+          item: 'Copiar en una reseña académica tres citas bibliográficas que la IA generó sin comprobar si existen.',
+          correctCategory: 'Mala práctica',
+          explanation: 'Incorporar fuentes inventadas compromete la integridad académica y la credibilidad del autor.',
+        },
+        {
+          id: 'lrc3',
+          item: 'Leer tu cuento en voz alta para ajustar la cadencia de los diálogos y eliminar muletillas.',
+          correctCategory: 'Uso editorial ético',
+          explanation: 'La lectura en voz alta es una técnica clásica e insustituible de corrección de ritmo.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error editorial al preparar un ensayo literario con apoyo de IA',
+      scenario:
+        'Una estudiante investiga sobre el cuento hispanoamericano, genera el borrador completo con un solo prompt sin leer las obras originales, conserva citas sin verificar y publica el texto sin revisar coherencia ni estilo.',
+      options: [
+        {
+          id: 'lre1',
+          label: 'Leer primero el cuento original y tomar notas propias sobre su estructura.',
+          isError: false,
+          explanation: 'La lectura directa de la obra primaria es la base de todo análisis literario serio.',
+        },
+        {
+          id: 'lre2',
+          label: 'Generar el ensayo completo sin leer las obras, conservar citas sin verificar y omitir la revisión autoral.',
+          isError: true,
+          explanation:
+            '¡Correcto! Sustituir la lectura crítica y aceptar fuentes sin verificar conduce a plagio accidental, alucinaciones y pérdida de voz propia.',
+        },
+        {
+          id: 'lre3',
+          label: 'Solicitar retroalimentación de claridad argumentativa sobre un borrador propio.',
+          isError: false,
+          explanation: 'Usar la IA como lector crítico sobre un texto propio fortalece la argumentación sin suplantar al autor.',
+        },
+      ],
+    },
+  },
+  'NX-TK-101': {
+    courseCode: 'NX-TK-101',
+    diagramId: 'ai_video_workflow',
+    diagramTitle: 'Sistema integral de creador en TikTok: Estrategia → IA → Studio → Monetización 2027',
+    diagramSubtitle: 'Nicho y tendencia → Guion en tabla → Consistencia IA + 9:16 → TikTok Studio → 4 vías de ingreso',
+    diagramTakeaways: [
+      'Combina narrativa variada, consistencia visual con IA y dominio operativo de TikTok Studio.',
+      'Evalúa tendencias por lotes (curva de retención, búsqueda, guardados y demografía real en México).',
+      'Diversifica entre programas oficiales, colaboraciones, TikTok Shop/afiliados y modelos externos con cultura fiscal SAT.',
+    ],
+    analogy: {
+      title: 'Analogía visual: De un video suelto a un estudio editorial con tablero de vuelo',
+      concept: 'Producción creativa + TikTok Studio + Economía de creadores',
+      everydayImage: 'Una revista digital que combina redacción clara, dirección de arte consistente y un tablero de lectura real para decidir qué publicar y cómo sostenerse.',
+      explanation:
+        'Crear clips atractivos sin leer métricas ni ordenar ingresos limita el proyecto; unir creatividad con IA, analítica en TikTok Studio y modelo financiero realista profesionaliza la cuenta.',
+      limitNote:
+        'Límite importante: ningún curso ni herramienta garantiza viralidad ni ingresos fijos; los requisitos oficiales de monetización en México deben verificarse en TikTok Studio (revisión base: 2026-12-29).',
+    },
+    comparison: {
+      title: 'Comparativa práctica: Crecimiento improvisado vs. Gestión profesional en TikTok',
+      scenario: 'Creador en México que busca construir comunidad y monetizar de forma sostenible hacia 2027.',
+      wrongLabel: 'Publicación sin estrategia ni transparencia',
+      wrongExample: 'Cambiar de nicho cada día, mirar solo «me gusta», ocultar patrocinios/IA y depender de una sola promesa de pago por vistas.',
+      wrongWhy:
+        'Confunde a la audiencia, expone la cuenta a sanciones y vuelve frágiles los ingresos ante cualquier cambio de algoritmo.',
+      rightLabel: 'Operación editorial y comercial diversificada',
+      rightExample:
+        'Calendario por lotes, bloque ancla IA, revisión semanal en TikTok Studio (retención/búsqueda) y combinación de vías (Creator Rewards, Shop afiliados, marcas y activos propios) con etiquetas AIGC/comerciales.',
+      rightWhy:
+        'Genera retención medible, confianza con audiencia y marcas, y mayor estabilidad financiera en el largo plazo.',
+    },
+    flashcards: [
+      {
+        front: '¿Qué diferencia a TikTok Studio de Creator Search Insights?',
+        back: 'TikTok Studio analiza el rendimiento de tu propia cuenta; Creator Search Insights muestra qué buscan los usuarios para detectar nuevos temas.',
+        hint: 'Uno mira hacia adentro y el otro hacia la demanda real.',
+      },
+      {
+        front: '¿Qué requisitos base se verificaron en México (2026-12-29) para Creator Rewards?',
+        back: '18+ años, 10,000 seguidores, 100,000 vistas auténticas/30 días, cuenta personal en buen estado y videos originales mayores de 1 minuto.',
+        hint: 'Los pagos dependen de vistas calificadas, sin tarifa fija garantizada.',
+      },
+      {
+        front: '¿Cómo se calcula una comisión estimada de afiliado en TikTok Shop México?',
+        back: '(Precio efectivamente pagado − Reembolsos) × Tasa de comisión definida por cada vendedor.',
+        hint: 'Verifica siempre identidad, cuenta bancaria y devoluciones.',
+      },
+    ],
+    orderActivity: {
+      title: 'Ordena el ciclo profesional de AU-TK-101',
+      instruction: 'Organiza las 4 etapas desde la estrategia hasta la monetización sostenible.',
+      correctOrder: [
+        { id: 'tk-1', text: 'Definir nicho, pilares editoriales y guion en tabla con hook honesto y formato adecuado.' },
+        { id: 'tk-2', text: 'Producir personajes/escenas consistentes con IA y editar en 9:16 con voz limpia y subtítulos seguros.' },
+        { id: 'tk-3', text: 'Publicar con SEO nativo y etiquetas AIGC/comerciales, y analizar retención en TikTok Studio.' },
+        { id: 'tk-4', text: 'Diversificar ingresos entre programas oficiales, marcas, Shop/afiliados y modelos externos con orden SAT.' },
+      ],
+      successExplanation:
+        'Excelente: estrategia, consistencia creativa, analítica en TikTok Studio y diversificación ética consolidan una carrera sostenible en 2027.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: Programa oficial de TikTok vs. Negocio/modelo externo',
+      instruction: 'Asigna cada fuente de ingreso a su categoría correcta.',
+      categories: ['Programa oficial TikTok', 'Modelo externo / propio'],
+      items: [
+        {
+          id: 'tkc1',
+          item: 'Creator Rewards Program (videos originales > 1 min en cuenta personal elegible).',
+          correctCategory: 'Programa oficial TikTok',
+          explanation: 'Es un programa nativo regulado y liquidado directamente por TikTok.',
+        },
+        {
+          id: 'tkc2',
+          item: 'Taller digital, consultoría o tienda propia dirigida desde el enlace de tu biografía.',
+          correctCategory: 'Modelo externo / propio',
+          explanation: 'Es un activo propio con mayor control frente a cambios de algoritmo.',
+        },
+        {
+          id: 'tkc3',
+          item: 'TikTok Series (colecciones premium de pago dentro de la app).',
+          correctCategory: 'Programa oficial TikTok',
+          explanation: 'Se comercializa dentro de las herramientas nativas de monetización de TikTok.',
+        },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error crítico al monetizar una cuenta en México',
+      scenario:
+        'Un creador cambia a cuenta Business para buscar más vistas, promete un sueldo fijo mensual garantizado por Creator Rewards, oculta enlaces de afiliado y no registra canjes en especie para el SAT.',
+      options: [
+        {
+          id: 'tke1',
+          label: 'Separar sus ingresos del proyecto y llevar registro mensual en $MXN.',
+          isError: false,
+          explanation: 'El orden financiero básico desde el inicio es una buena práctica indispensable.',
+        },
+        {
+          id: 'tke2',
+          label: 'Usar cuenta Business esperando cobrar Creator Rewards, prometer pagos fijos, ocultar afiliación y omitir registro fiscal de canjes.',
+          isError: true,
+          explanation:
+            '¡Correcto! Creator Rewards requiere cuenta personal, no existen pagos fijos garantizados y tanto la afiliación como los ingresos en especie requieren transparencia y control fiscal.',
+        },
+        {
+          id: 'tke3',
+          label: 'Verificar periódicamente los requisitos oficiales en TikTok Studio y sat.gob.mx.',
+          isError: false,
+          explanation: 'Consultar fuentes oficiales evita decisiones basadas en rumores.',
+        },
+      ],
+    },
+  },
 };
 
 export interface DecisionSimChoice {
@@ -1032,36 +1144,6 @@ export const COURSE_DECISION_SIMULATIONS: Record<CollectionCourseCode, DecisionS
         isOptimal: false,
         feedback:
           'Nunca publiques ni estudies contenido de IA sin verificar hechos, vigencia y pertinencia.',
-      },
-    ],
-  },
-  'NX-ED-101': {
-    title: 'Simulador de planificación semanal de estudio',
-    purpose: 'Aplicar práctica de recuperación y repaso espaciado frente a un examen real en 7 días.',
-    scenario:
-      'Tienes un examen en una semana y dispones de 60 minutos diarios. ¿Qué estrategia produce mayor retención real?',
-    choices: [
-      {
-        id: 'ed-s1',
-        label: 'Releer y subrayar todos los apuntes durante 4 horas el día anterior.',
-        isOptimal: false,
-        feedback:
-          'La relectura pasiva genera ilusión de dominio pero poca retención a mediano plazo y alta fatiga cognitiva.',
-      },
-      {
-        id: 'ed-s2',
-        label:
-          'Estudiar 45 minutos al día con bloques espaciados (días 1, 3, 5 y 6) cerrando los apuntes para explicar en voz alta y responder preguntas de recuperación.',
-        isOptimal: true,
-        feedback:
-          '¡Correcto! Combinar repaso espaciado con práctica de recuperación activa fortalece el recuerdo real en exámenes.',
-      },
-      {
-        id: 'ed-s3',
-        label: 'Copiar palabra por palabra el libro en una libreta nueva.',
-        isOptimal: false,
-        feedback:
-          'Transcribir sin procesar ni elaborar con tus propias palabras consume mucho tiempo con bajo aprendizaje profundo.',
       },
     ],
   },
@@ -1215,7 +1297,7 @@ export const COURSE_DECISION_SIMULATIONS: Record<CollectionCourseCode, DecisionS
     ],
   },
   'NX-AV-101': {
-    title: 'Laboratorio audiovisual IA: Continuidad entre escenas',
+    title: 'Taller audiovisual IA: Continuidad entre escenas',
     purpose: 'Planificar secuencias cortas coherentes con prompts audiovisuales precisos.',
     scenario:
       'Tu personaje cambia de ropa, edad e iluminación entre el plano 1 y el plano 2 de tu video corto generado con IA.',
@@ -1241,6 +1323,64 @@ export const COURSE_DECISION_SIMULATIONS: Record<CollectionCourseCode, DecisionS
         isOptimal: false,
         feedback:
           'Sin anclas visuales repetidas (estilo, luz, paleta y vestuario), el modelo reinventa la estética en cada generación.',
+      },
+    ],
+  },
+  'NX-LR-101': {
+    title: 'Simulador editorial: Preserva tu voz y el rigor documental con IA',
+    purpose: 'Elegir decisiones éticas y de calidad literaria al combinar redacción propia con asistencia de inteligencia artificial.',
+    scenario:
+      'Debes entregar una crónica cultural de 1,200 palabras para una revista digital. Escribiste tu borrador tras entrevistar a dos libreros, pero sientes que el tercer bloque pierde ritmo y te falta confirmar el año de publicación de un poemario citado.',
+    choices: [
+      {
+        id: 'lr-s1',
+        label: 'Pedir a la IA que reescriba toda la crónica desde cero en tono poético y aceptar el año que sugiera sin comprobarlo.',
+        isOptimal: false,
+        feedback:
+          'Perderías la autenticidad de tus entrevistas, introducirías clichés y te expondrías a publicar una fecha inventada (alucinación).',
+      },
+      {
+        id: 'lr-s2',
+        label: 'Pedir a la IA un diagnóstico de ritmo y redundancias sobre el tercer bloque manteniendo tu borrador, leer los ajustes en voz alta y verificar el año del poemario en un catálogo editorial oficial.',
+        isOptimal: true,
+        feedback:
+          '¡Decisión impecable! Conservas tu voz y reporteo original, aprovechas la IA como editor crítico y garantizas rigor bibliográfico.',
+      },
+      {
+        id: 'lr-s3',
+        label: 'Publicar el primer borrador sin revisar para evitar cualquier cambio en el texto.',
+        isOptimal: false,
+        feedback:
+          'La primera versión casi siempre necesita revisión por capas (estructura, ritmo y ortotipografía) antes de llegar al lector.',
+      },
+    ],
+  },
+  'NX-TK-101': {
+    title: 'Simulador TikTok Studio y Monetización 2027 (México)',
+    purpose: 'Elegir decisiones basadas en datos reales de retención, transparencia y sostenibilidad financiera.',
+    scenario:
+      'Tu cuenta educativa en México tiene 11,500 seguidores, pero tu último video de 68 segundos perdió al 60 % en el segundo 2 y recibes oferta de reseñar un producto con pago en especie y comisión de afiliado.',
+    choices: [
+      {
+        id: 'tk-s1',
+        label: 'Cambiar a cuenta Business, ocultar el pago en especie para que parezca reseña natural y estirar el video a 90 segundos sin cambiar el inicio.',
+        isOptimal: false,
+        feedback:
+          'Cambiar a cuenta Business deshabilita Creator Rewards, ocultar la relación comercial infringe transparencia y alargar el video empeora la caída inicial.',
+      },
+      {
+        id: 'tk-s2',
+        label: 'Mantener cuenta personal, diagnosticar el hook en TikTok Studio para probar una apertura directa (una sola variable), activar divulgación comercial y registrar el ingreso en especie para consulta fiscal con contador.',
+        isOptimal: true,
+        feedback:
+          '¡Decisión sólida! Combina lectura precisa en TikTok Studio, elegibilidad preservada, transparencia ante la audiencia y orden fiscal en México.',
+      },
+      {
+        id: 'tk-s3',
+        label: 'Usar música comercial sin licencia muy fuerte y comprar seguidores para compensar.',
+        isOptimal: false,
+        feedback:
+          'Infringir licencias y usar seguidores artificiales daña las señales algorítmicas y pone en riesgo la monetización.',
       },
     ],
   },

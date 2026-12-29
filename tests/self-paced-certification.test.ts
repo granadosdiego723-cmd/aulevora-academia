@@ -232,9 +232,9 @@ function buildAnswersForScore(
 }
 
 // ===========================================================================
-// ESCENARIO 4: Banco real de 80 preguntas (10 por cada uno de los 8 programas)
+// ESCENARIO 4: Banco real de 90 preguntas (10 por cada uno de los 9 programas)
 // ===========================================================================
-test('Scenario 4: Final quiz bank has 10 unique scenario-based questions per program across all 8 programs (80 total) with zero leaked keys', () => {
+test('Scenario 4: Final quiz bank has 10 unique scenario-based questions per program across all 9 programs (90 total) with zero leaked keys', () => {
   const globalIds = new Set<string>();
   const globalPrompts = new Set<string>();
   let totalQuestions = 0;
@@ -277,8 +277,8 @@ test('Scenario 4: Final quiz bank has 10 unique scenario-based questions per pro
     }
   }
 
-  assert.equal(ORDERED_COURSE_CODES.length, 8);
-  assert.equal(totalQuestions, 80);
+  assert.equal(ORDERED_COURSE_CODES.length, 9);
+  assert.equal(totalQuestions, 90);
 });
 
 // ===========================================================================

@@ -28,6 +28,10 @@ export function SchoolsPage({
     }
   }, [focusedSchoolId]);
 
+  const activeSchools = SCHOOLS.filter((school) =>
+    COURSES.some((course) => course.schoolId === school.id)
+  );
+
   return (
     <div className="relative overflow-x-clip">
       <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8 py-16 space-y-20">
@@ -48,7 +52,7 @@ export function SchoolsPage({
 
           {/* Quick School Anchor Strip */}
           <div className="flex flex-wrap gap-2.5 pt-4">
-            {SCHOOLS.map((school) => (
+            {activeSchools.map((school) => (
               <button
                 key={school.id}
                 type="button"
@@ -75,7 +79,7 @@ export function SchoolsPage({
 
         {/* Differentiated Editorial Compositions per School */}
         <div className="space-y-28">
-          {SCHOOLS.map((school, idx) => {
+          {activeSchools.map((school, idx) => {
             const schoolCourses = COURSES.filter((c) => c.schoolId === school.id);
             const isReversed = idx % 2 === 1;
             const isCinematicBanner = school.layoutVariant === 'cinematic-full';
@@ -181,7 +185,7 @@ export function SchoolsPage({
                     </div>
                   )}
 
-                  {/* 8 Initial Starter Programs per School */}
+                  {/* Active Official Programs per School */}
                   <div className="space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                       <p className="text-xs font-mono-tabular text-[#C4CAD4]">

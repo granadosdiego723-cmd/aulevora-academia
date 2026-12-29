@@ -1,12 +1,13 @@
 export type CollectionCourseCode =
   | 'NX-AI-101'
-  | 'NX-ED-101'
   | 'NX-DS-101'
   | 'NX-MP-101'
   | 'NX-BI-103'
   | 'NX-BI-102'
   | 'NX-WR-101'
-  | 'NX-AV-101';
+  | 'NX-AV-101'
+  | 'NX-TK-101'
+  | 'NX-LR-101';
 
 export interface CollectionCourseBridge {
   /** Internal canonical storage key (preserved for 100% Firestore backward compatibility) */
@@ -45,21 +46,6 @@ export const COLLECTION_COURSE_BRIDGES: CollectionCourseBridge[] = [
     schoolName: 'AULEVORA AI & Technology',
     schoolId: 'ai-technology',
     accentHex: '#7653D6',
-    totalModules: 6,
-    durationHours: 12,
-    priceMxn: COURSE_PRICE_MXN,
-    priceLabel: COURSE_PRICE_LABEL,
-    modalityLabel: COURSE_MODALITY_LABEL,
-  },
-  {
-    collectionCode: 'NX-ED-101',
-    officialCode: 'AU-ED-101',
-    catalogCourseId: 'edu-tecnicas-estudio',
-    catalogCode: 'AU-ED-101',
-    title: 'Técnicas de Estudio y Aprendizaje Efectivo',
-    schoolName: 'AULEVORA Education & Human Development',
-    schoolId: 'education-human',
-    accentHex: '#6366F1',
     totalModules: 6,
     durationHours: 12,
     priceMxn: COURSE_PRICE_MXN,
@@ -131,7 +117,7 @@ export const COLLECTION_COURSE_BRIDGES: CollectionCourseBridge[] = [
     officialCode: 'AU-WR-101',
     catalogCourseId: 'med-novelas-con-ia',
     catalogCode: 'AU-WR-101',
-    title: 'Creación de Novelas con Inteligencia Artificial',
+    title: 'Escritura de Novelas de Ficción con Inteligencia Artificial',
     schoolName: 'AULEVORA Media & Production',
     schoolId: 'media-production',
     accentHex: '#C83DFF',
@@ -150,6 +136,36 @@ export const COLLECTION_COURSE_BRIDGES: CollectionCourseBridge[] = [
     schoolName: 'AULEVORA Media & Production · AI & Technology',
     schoolId: 'media-production',
     accentHex: '#7653D6',
+    totalModules: 6,
+    durationHours: 12,
+    priceMxn: COURSE_PRICE_MXN,
+    priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
+  },
+  {
+    collectionCode: 'NX-TK-101',
+    officialCode: 'AU-TK-101',
+    catalogCourseId: 'ai-tiktok-ia',
+    catalogCode: 'AU-TK-101',
+    title: 'Creación de Contenido para TikTok con Inteligencia Artificial',
+    schoolName: 'AULEVORA AI & Technology',
+    schoolId: 'ai-technology',
+    accentHex: '#EC4899',
+    totalModules: 6,
+    durationHours: 12,
+    priceMxn: COURSE_PRICE_MXN,
+    priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
+  },
+  {
+    collectionCode: 'NX-LR-101',
+    officialCode: 'AU-LR-101',
+    catalogCourseId: 'lit-literatura-redaccion-ia',
+    catalogCode: 'AU-LR-101',
+    title: 'Literatura y Redacción Creativa con Inteligencia Artificial',
+    schoolName: 'AULEVORA Education & Human Development',
+    schoolId: 'education-human',
+    accentHex: '#8B5CF6',
     totalModules: 6,
     durationHours: 12,
     priceMxn: COURSE_PRICE_MXN,

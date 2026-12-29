@@ -9,7 +9,9 @@ export type DisciplineKey =
   | 'marketing'
   | 'business'
   | 'writing'
-  | 'ai-video';
+  | 'ai-video'
+  | 'literature'
+  | 'tiktok-lab';
 
 export function resolveDisciplineKey(code: string): DisciplineKey {
   const upper = code.toUpperCase();
@@ -21,6 +23,8 @@ export function resolveDisciplineKey(code: string): DisciplineKey {
   if (upper.includes('BI-102')) return 'business';
   if (upper.includes('WR-101')) return 'writing';
   if (upper.includes('AV-101')) return 'ai-video';
+  if (upper.includes('LR-101')) return 'literature';
+  if (upper.includes('TK-101')) return 'tiktok-lab';
   return 'ai';
 }
 
@@ -32,7 +36,7 @@ interface DisciplineVisualArtworkProps {
 }
 
 /**
- * Lightweight, accessible discipline-specific SVG motif for each of the 8 AULEVORA programs.
+ * Lightweight, accessible discipline-specific SVG motif for each of the 9 AULEVORA programs.
  * Uses GPU-friendly opacity/transform transitions and disables motion when prefers-reduced-motion is set.
  */
 export function DisciplineVisualArtwork({
@@ -279,6 +283,119 @@ export function DisciplineVisualArtwork({
           <polygon points="269,89 274,94 269,99 264,94" fill="#F4F5FA" />
           <polygon points="315,89 320,94 315,99 310,94" fill={secondaryHex} />
           <path d="M223 110 C252 122, 286 102, 315 112" fill="none" stroke={secondaryHex} strokeWidth="1" strokeOpacity="0.65" />
+        </g>
+      )}
+
+      {/* 8. LITERATURA Y REDACCIÓN CREATIVA CON IA (AU-LR-101): Libro abierto, líneas editoriales y trazo estilográfico */}
+      {discipline === 'literature' && (
+        <g opacity={isHeader ? 0.62 : 0.52}>
+          {/* Open book spreads */}
+          <path
+            d="M204 34 Q238 26 268 38 L268 106 Q238 96 204 104 Z"
+            fill="none"
+            stroke="#8B5CF6"
+            strokeWidth="1.2"
+            strokeOpacity="0.85"
+          />
+          <path
+            d="M332 34 Q298 26 268 38 L268 106 Q298 96 332 104 Z"
+            fill="none"
+            stroke="#F4F5FA"
+            strokeWidth="1"
+            strokeOpacity="0.55"
+          />
+          {/* Editorial lines left & right */}
+          <line x1="216" y1="52" x2="256" y2="54" stroke="#F4F5FA" strokeWidth="1" strokeOpacity="0.45" />
+          <line x1="216" y1="64" x2="254" y2="66" stroke="#F4F5FA" strokeWidth="0.8" strokeOpacity="0.32" />
+          <line x1="216" y1="76" x2="250" y2="78" stroke="#8B5CF6" strokeWidth="0.9" strokeOpacity="0.65" />
+          <line x1="280" y1="54" x2="320" y2="52" stroke="#F4F5FA" strokeWidth="1" strokeOpacity="0.45" />
+          <line x1="280" y1="66" x2="318" y2="64" stroke="#F4F5FA" strokeWidth="0.8" strokeOpacity="0.32" />
+          <line x1="280" y1="78" x2="312" y2="76" stroke={secondaryHex} strokeWidth="0.9" strokeOpacity="0.7" />
+          {/* Calligraphic ink flourish underneath */}
+          <motion.path
+            d="M198 122 Q242 110 268 120 T338 112"
+            fill="none"
+            stroke="#A78BFA"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            initial={prefersReduced ? false : { pathLength: 0, opacity: 0.25 }}
+            whileInView={{ pathLength: 1, opacity: 0.9 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={drawTransition}
+          />
+          <circle cx="338" cy="112" r="3" fill={secondaryHex} />
+          <circle cx="268" cy="24" r="2.5" fill="#A78BFA" fillOpacity="0.85" />
+        </g>
+      )}
+
+      {/* 9. CREACIÓN DE CONTENIDO PARA TIKTOK CON IA (AU-TK-101): Tarjeta móvil vertical, onda creativa y barras de analítica TikTok Studio */}
+      {discipline === 'tiktok-lab' && (
+        <g opacity={isHeader ? 0.64 : 0.54}>
+          {/* Left audio/creator pulse bars */}
+          <rect x="200" y="68" width="4" height="16" rx="2" fill="#EC4899" fillOpacity="0.65" />
+          <rect x="209" y="54" width="4" height="30" rx="2" fill="#F472B6" fillOpacity="0.85" />
+          <rect x="218" y="62" width="4" height="22" rx="2" fill="#22F3FF" fillOpacity="0.7" />
+          {/* Tilted vertical creator studio card */}
+          <rect x="238" y="18" width="52" height="92" rx="9" fill="none" stroke="#EC4899" strokeWidth="1.3" strokeOpacity="0.9" />
+          <circle cx="264" cy="48" r="11" fill="#EC4899" fillOpacity="0.18" stroke="#F472B6" strokeWidth="1" />
+          <polygon points="261,43 271,48 261,53" fill="#F4F5FA" fillOpacity="0.92" />
+          <line x1="250" y1="74" x2="278" y2="74" stroke="#F4F5FA" strokeWidth="1.3" strokeOpacity="0.4" strokeLinecap="round" />
+          <line x1="250" y1="82" x2="268" y2="82" stroke="#F472B6" strokeWidth="1.3" strokeOpacity="0.75" strokeLinecap="round" />
+          <rect x="250" y="92" width="28" height="4" rx="2" fill="#22F3FF" fillOpacity="0.65" />
+          {/* Right TikTok Studio growth & monetization bars */}
+          <motion.rect
+            x="306"
+            y="84"
+            width="8"
+            height="32"
+            rx="2"
+            fill="#EC4899"
+            fillOpacity="0.55"
+            initial={prefersReduced ? false : { opacity: 0.25 }}
+            whileInView={{ opacity: 0.7 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={drawTransition}
+          />
+          <motion.rect
+            x="319"
+            y="64"
+            width="8"
+            height="52"
+            rx="2"
+            fill="#F472B6"
+            fillOpacity="0.75"
+            initial={prefersReduced ? false : { opacity: 0.25 }}
+            whileInView={{ opacity: 0.85 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={drawTransition}
+          />
+          <motion.rect
+            x="332"
+            y="42"
+            width="8"
+            height="74"
+            rx="2"
+            fill="#22F3FF"
+            fillOpacity="0.8"
+            initial={prefersReduced ? false : { opacity: 0.25 }}
+            whileInView={{ opacity: 0.9 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={drawTransition}
+          />
+          {/* Subtle growth arrow line */}
+          <motion.path
+            d="M304 72 L319 52 L336 32"
+            fill="none"
+            stroke="#F4F5FA"
+            strokeWidth="1.2"
+            strokeOpacity="0.75"
+            strokeLinecap="round"
+            initial={prefersReduced ? false : { pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={drawTransition}
+          />
+          <circle cx="336" cy="32" r="2.6" fill="#22F3FF" />
         </g>
       )}
     </svg>

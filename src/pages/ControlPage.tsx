@@ -694,7 +694,7 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
               >
                 <span className="inline-flex items-center gap-2">
                   <BookOpen className="w-3.5 h-3.5 text-[#60A5FA]" />
-                  Probar los 8 cursos
+                  Probar los {COURSES.length} cursos
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#60A5FA]" />
               </button>

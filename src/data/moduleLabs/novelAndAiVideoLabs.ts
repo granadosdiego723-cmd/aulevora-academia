@@ -2,7 +2,7 @@ import type { ModuleLabConfig } from './types';
 
 export const NOVEL_AND_AI_VIDEO_LABS: ModuleLabConfig[] = [
   // =========================================================================
-  // AU-WR-101 — Creación de Novelas con Inteligencia Artificial (5 módulos)
+  // AU-WR-101 — Escritura de Novelas de Ficción con Inteligencia Artificial (6 módulos)
   // =========================================================================
   {
     id: 'AU-WR-101::01_MODULO_1',

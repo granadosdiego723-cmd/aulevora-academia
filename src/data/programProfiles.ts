@@ -1,6 +1,6 @@
 /**
  * Distinctive academic identity and verified current tooling (2026) for each of the
- * 8 official AULEVORA programs (AU-*), with a real printable/saveable PDF Tools Guide.
+ * 9 official AULEVORA programs (AU-*), with a real printable/saveable PDF Tools Guide.
  *
  * Every tool explicitly states its real access tier:
  *   - 'Gratuita'
@@ -55,33 +55,6 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
         name: 'Google Docs / LibreOffice Writer',
         tier: 'Gratuita',
         role: 'Organización, verificación y preparación para la evaluación final.',
-      },
-    ],
-  },
-  'AU-ED-101': {
-    code: 'AU-ED-101',
-    disciplineTag: 'Aprendizaje Basado en Evidencia',
-    accentVariant: 'blue',
-    heroFocus: 'Reemplaza la relectura pasiva por recuperación activa, repaso espaciado y organización realista.',
-    deliverableLabel: 'Plan personal de estudio semanal',
-    transferablePrinciple:
-      'Sin importar la app que uses, recordar activamente (sin mirar tus apuntes) y espaciar los repasos supera consistentemente a releer o subrayar.',
-    tools: [
-      {
-        name: 'Anki (tarjetas de repaso espaciado)',
-        tier: 'Gratuita',
-        role: 'Práctica de recuperación activa y calendarios automáticos de repaso (open-source en escritorio y Android).',
-      },
-      {
-        name: 'Google Calendar',
-        tier: 'Gratuita',
-        role: 'Bloques de estudio semanales y recordatorios de repaso espaciado.',
-      },
-      {
-        name: 'Notion',
-        tier: 'Gratuita con límites',
-        role: 'Bitácora de apuntes, mapas conceptuales y seguimiento de temas.',
-        alternative: 'Cuaderno físico y método Cornell en papel (100 % gratuito).',
       },
     ],
   },
@@ -259,6 +232,68 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
         name: 'DaVinci Resolve / CapCut',
         tier: 'Gratuita con límites',
         role: 'Montaje final, música, narración, subtítulos y exportación en 9:16 o 16:9.',
+      },
+    ],
+  },
+  'AU-LR-101': {
+    code: 'AU-LR-101',
+    disciplineTag: 'Humanidades, Literatura y Creatividad Digital',
+    accentVariant: 'blue',
+    heroFocus: 'Domina lectura crítica, análisis literario, géneros creativos y académicos, asistencia ética con IA y producción editorial digital.',
+    deliverableLabel: 'Portafolio de escritura, reseña literaria o publicación digital PDF',
+    transferablePrinciple:
+      'La IA apoya la ideación y el diagnóstico estilístico, pero la lectura directa, el rigor documental y la voz literaria siempre pertenecen al autor humano.',
+    tools: [
+      {
+        name: 'Diccionario panhispánico de dudas (RAE) y FundéuRAE',
+        tier: 'Gratuita',
+        role: 'Consulta normativa oficial de ortografía, puntuación, concordancia y ortotipografía del español.',
+      },
+      {
+        name: 'Zotero / Biblioteca Virtual Miguel de Cervantes',
+        tier: 'Gratuita',
+        role: 'Lectura de obras primarias, gestión de fuentes verificadas y generación consistente de citas en formato APA 7.ª edición.',
+      },
+      {
+        name: 'ChatGPT / Claude / Google Gemini',
+        tier: 'Gratuita con límites',
+        role: 'Lluvia de ideas, comparación de esquemas, diálogo analítico sobre textos ya leídos y diagnóstico de estilo con restricciones.',
+      },
+      {
+        name: 'LibreOffice Writer / Google Docs / LanguageTool',
+        tier: 'Gratuita con límites',
+        role: 'Redacción limpia, revisión por capas, maquetación editorial con estilos y exportación de publicaciones en PDF.',
+      },
+    ],
+  },
+  'AU-TK-101': {
+    code: 'AU-TK-101',
+    disciplineTag: 'Creatividad Digital, IA y Economía de Creadores',
+    accentVariant: 'red',
+    heroFocus: 'Domina formatos para TikTok, consistencia visual con IA, TikTok Studio y estrategias verificadas de monetización 2027 en México.',
+    deliverableLabel: 'Serie digital, plan TikTok Studio o estrategia de monetización 2027',
+    transferablePrinciple:
+      'La consistencia narrativa, la lectura rigurosa de retención en TikTok Studio y la diversificación de ingresos superan cualquier truco pasajero o promesa de viralidad.',
+    tools: [
+      {
+        name: 'TikTok Studio / Creative Center / Creator Academy',
+        tier: 'Gratuita',
+        role: 'Gestión de publicaciones, programación, analítica de retención, detección de tendencias y requisitos oficiales vigentes.',
+      },
+      {
+        name: 'ChatGPT / Claude / Google Gemini',
+        tier: 'Gratuita con límites',
+        role: 'Ideación de ganchos, desarrollo iterativo de guiones en tabla y apoyo editorial con verificación humana.',
+      },
+      {
+        name: 'Generadores de imagen y video IA (capas gratuitas)',
+        tier: 'Gratuita con límites',
+        role: 'Creación consistente de personajes digitales, escenarios 9:16 y animaciones sutiles con transparencia AIGC.',
+      },
+      {
+        name: 'DaVinci Resolve / Audacity / CapCut',
+        tier: 'Gratuita con límites',
+        role: 'Edición vertical 1080 × 1920, mezcla de voz y licencias musicales comerciales, subtítulos accesibles y exportación MP4.',
       },
     ],
   },

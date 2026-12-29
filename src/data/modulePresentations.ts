@@ -110,102 +110,6 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     ]
   },
   {
-    "courseCode": "NX-ED-101",
-    "officialCode": "AU-ED-101",
-    "docKey": "01_MODULO_1",
-    "moduleNumber": 1,
-    "moduleTitle": "Fundamentos del Aprendizaje, la Memoria y el Tiempo de Estudio",
-    "filename": "AU-ED-101_Modulo_1_Fundamentos_Del_Aprendizaje_La_Memoria.pdf",
-    "publicPath": "/presentaciones/AU-ED-101/AU-ED-101_Modulo_1_Fundamentos_Del_Aprendizaje_La_Memoria.pdf",
-    "pageCount": 13,
-    "fileSizeKb": 229,
-    "highlights": [
-      "Cómo funciona el aprendizaje y la memoria: memoria de trabajo, memoria a largo plazo y carga cognitiva",
-      "Ilusiones de competencia, dificultades deseables y mitos comunes del estudio",
-      "Organización del tiempo, gestión de descansos, sueño y entorno libre de distracciones"
-    ]
-  },
-  {
-    "courseCode": "NX-ED-101",
-    "officialCode": "AU-ED-101",
-    "docKey": "02_MODULO_2",
-    "moduleNumber": 2,
-    "moduleTitle": "Práctica de Recuperación y Aprendizaje Espaciado",
-    "filename": "AU-ED-101_Modulo_2_Practica_De_Recuperacion_Y_Aprendizaje.pdf",
-    "publicPath": "/presentaciones/AU-ED-101/AU-ED-101_Modulo_2_Practica_De_Recuperacion_Y_Aprendizaje.pdf",
-    "pageCount": 13,
-    "fileSizeKb": 227,
-    "highlights": [
-      "Práctica de recuperación (retrieval practice) y efecto de prueba: recordar para aprender",
-      "Aprendizaje espaciado (spaced practice) frente al estudio masivo o atracón",
-      "Práctica espaciada de recuperación e intercalado (interleaving) aplicados al estudio autónomo"
-    ]
-  },
-  {
-    "courseCode": "NX-ED-101",
-    "officialCode": "AU-ED-101",
-    "docKey": "03_MODULO_3",
-    "moduleNumber": 3,
-    "moduleTitle": "Elaboración, Comprensión Profunda y Conexión de Ideas",
-    "filename": "AU-ED-101_Modulo_3_Elaboracion_Comprension_Profunda_Y_Conexion.pdf",
-    "publicPath": "/presentaciones/AU-ED-101/AU-ED-101_Modulo_3_Elaboracion_Comprension_Profunda_Y_Conexion.pdf",
-    "pageCount": 13,
-    "fileSizeKb": 232,
-    "highlights": [
-      "Interrogación elaborativa y autoexplicación para comprender por qué y cómo funcionan los conceptos",
-      "Ejemplos concretos, codificación dual y conexión entre lo abstracto y lo práctico",
-      "Resúmenes efectivos, mapas conceptuales y límites de las técnicas de elaboración según el contexto"
-    ]
-  },
-  {
-    "courseCode": "NX-ED-101",
-    "officialCode": "AU-ED-101",
-    "docKey": "04_MODULO_4",
-    "moduleNumber": 4,
-    "moduleTitle": "Lectura Comprensiva y Toma de Apuntes Activa",
-    "filename": "AU-ED-101_Modulo_4_Lectura_Comprensiva_Y_Toma_De.pdf",
-    "publicPath": "/presentaciones/AU-ED-101/AU-ED-101_Modulo_4_Lectura_Comprensiva_Y_Toma_De.pdf",
-    "pageCount": 13,
-    "fileSizeKb": 230,
-    "highlights": [
-      "Lectura activa y comprensión profunda frente a la relectura y el subrayado pasivos",
-      "Toma de apuntes como procesamiento: el sistema Cornell y la transformación de información",
-      "Del apunte al estudio activo: convertir lecturas y notas en insumos de recuperación"
-    ]
-  },
-  {
-    "courseCode": "NX-ED-101",
-    "officialCode": "AU-ED-101",
-    "docKey": "05_MODULO_5",
-    "moduleNumber": 5,
-    "moduleTitle": "Estrategias de Preparación y Desempeño en Exámenes",
-    "filename": "AU-ED-101_Modulo_5_Estrategias_De_Preparacion_Y_Desempeno.pdf",
-    "publicPath": "/presentaciones/AU-ED-101/AU-ED-101_Modulo_5_Estrategias_De_Preparacion_Y_Desempeno.pdf",
-    "pageCount": 13,
-    "fileSizeKb": 231,
-    "highlights": [
-      "Planificación estratégica hacia un examen: calibración del estudio y práctica de recuperación progresiva",
-      "Simulacros, práctica con ejemplos resueltos y manejo de distintos tipos de evaluación",
-      "Revisión posterior al examen, análisis de errores y gestión práctica del estrés evaluativo"
-    ]
-  },
-  {
-    "courseCode": "NX-ED-101",
-    "officialCode": "AU-ED-101",
-    "docKey": "06_MODULO_6",
-    "moduleNumber": 6,
-    "moduleTitle": "Autorregulación, Metacognición y Diseño del Plan Personal de Estudio",
-    "filename": "AU-ED-101_Modulo_6_Autorregulacion_Metacognicion_Y_Diseno_Del.pdf",
-    "publicPath": "/presentaciones/AU-ED-101/AU-ED-101_Modulo_6_Autorregulacion_Metacognicion_Y_Diseno_Del.pdf",
-    "pageCount": 13,
-    "fileSizeKb": 231,
-    "highlights": [
-      "Metacognición: planificar, monitorear y evaluar el propio aprendizaje",
-      "Aprendizaje autorregulado: ciclo de previsión, desempeño y autorreflexión",
-      "Integración en un Plan Personal de Estudio sostenible y basado en evidencia"
-    ]
-  },
-  {
     "courseCode": "NX-DS-101",
     "officialCode": "AU-DS-101",
     "docKey": "01_MODULO_1",
@@ -630,7 +534,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_3_Construccion_De_La_Novela.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_3_Construccion_De_La_Novela.pdf",
     "pageCount": 13,
-    "fileSizeKb": 222,
+    "fileSizeKb": 223,
     "highlights": [
       "Estructuras narrativas: inicio, desarrollo y desenlace",
       "Organización de capítulos y diseño de escaleta",
@@ -646,7 +550,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_4_Inteligencia_Artificial_Como_Herramienta_Creativa.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_4_Inteligencia_Artificial_Como_Herramienta_Creativa.pdf",
     "pageCount": 13,
-    "fileSizeKb": 224,
+    "fileSizeKb": 225,
     "highlights": [
       "Criterio autoral y cómo formular instrucciones útiles (prompts narrativos)",
       "Desarrollo de escenas y búsqueda de alternativas narrativas sin ceder el control",
@@ -662,7 +566,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_5_Edicion_Y_Cierre_Editorial.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_5_Edicion_Y_Cierre_Editorial.pdf",
     "pageCount": 13,
-    "fileSizeKb": 225,
+    "fileSizeKb": 226,
     "highlights": [
       "Revisión integral del manuscrito y coherencia entre capítulos",
       "Corrección de estilo, sinopsis y descripción editorial de la obra",
@@ -779,6 +683,198 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
       "Estrategia de distribución multiplataforma y empaquetado audiovisual",
       "Lectura de métricas de retención e iteración creativa basada en evidencia",
       "Propiedad intelectual, transparencia en medios sintéticos y flujo profesional sostenible"
+    ]
+  },
+  {
+    "courseCode": "NX-TK-101",
+    "officialCode": "AU-TK-101",
+    "docKey": "01_MODULO_1",
+    "moduleNumber": 1,
+    "moduleTitle": "Estrategia Digital y Fundamentos del Contenido Viral",
+    "filename": "AU-TK-101_Modulo_1_Estrategia_Digital_Y_Fundamentos_Del.pdf",
+    "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_1_Estrategia_Digital_Y_Fundamentos_Del.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 218,
+    "highlights": [
+      "Ecosistema de redes sociales y rol estratégico de TikTok",
+      "Psicología de las audiencias y comportamiento de consumo móvil",
+      "Distribución y principios generales de los algoritmos"
+    ]
+  },
+  {
+    "courseCode": "NX-TK-101",
+    "officialCode": "AU-TK-101",
+    "docKey": "02_MODULO_2",
+    "moduleNumber": 2,
+    "moduleTitle": "Storytelling, Guiones y Formatos de Contenido Viral",
+    "filename": "AU-TK-101_Modulo_2_Storytelling_Guiones_Y_Formatos_De.pdf",
+    "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_2_Storytelling_Guiones_Y_Formatos_De.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 219,
+    "highlights": [
+      "Storytelling digital y narrativa en formato corto",
+      "Formatos populares de contenido viral (catálogo diverso)",
+      "Guionización para TikTok: estructura de tabla práctica"
+    ]
+  },
+  {
+    "courseCode": "NX-TK-101",
+    "officialCode": "AU-TK-101",
+    "docKey": "03_MODULO_3",
+    "moduleNumber": 3,
+    "moduleTitle": "Creatividad Visual con Inteligencia Artificial",
+    "filename": "AU-TK-101_Modulo_3_Creatividad_Visual_Con_Inteligencia_Artificial.pdf",
+    "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_3_Creatividad_Visual_Con_Inteligencia_Artificial.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 219,
+    "highlights": [
+      "Fundamentos de la IA generativa aplicada a medios visuales",
+      "Diseño de personajes digitales y consistencia visual",
+      "Escenarios, iluminación y universos digitales coherentes"
+    ]
+  },
+  {
+    "courseCode": "NX-TK-101",
+    "officialCode": "AU-TK-101",
+    "docKey": "04_MODULO_4",
+    "moduleNumber": 4,
+    "moduleTitle": "Producción, Edición y Publicación de Contenido para Redes Sociales",
+    "filename": "AU-TK-101_Modulo_4_Produccion_Edicion_Y_Publicacion_De.pdf",
+    "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_4_Produccion_Edicion_Y_Publicacion_De.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 222,
+    "highlights": [
+      "Producción audiovisual vertical y estándares técnicos (9:16)",
+      "Edición creativa, ritmo visual y subtítulos legibles",
+      "Diseño de audio, voz y licencias musicales"
+    ]
+  },
+  {
+    "courseCode": "NX-TK-101",
+    "officialCode": "AU-TK-101",
+    "docKey": "05_MODULO_5",
+    "moduleNumber": 5,
+    "moduleTitle": "TikTok Studio, Analítica y Crecimiento de Audiencias",
+    "filename": "AU-TK-101_Modulo_5_Tiktok_Studio_Analitica_Y_Crecimiento.pdf",
+    "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_5_Tiktok_Studio_Analitica_Y_Crecimiento.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 220,
+    "highlights": [
+      "Introducción a TikTok Studio (versión web vs. móvil)",
+      "Gestión de contenido, borradores, programación y comentarios",
+      "Analítica y estadísticas completas en TikTok Studio"
+    ]
+  },
+  {
+    "courseCode": "NX-TK-101",
+    "officialCode": "AU-TK-101",
+    "docKey": "06_MODULO_6",
+    "moduleNumber": 6,
+    "moduleTitle": "Monetización, Economía de Creadores y Negocios Digitales en 2027",
+    "filename": "AU-TK-101_Modulo_6_Monetizacion_Economia_De_Creadores_Y.pdf",
+    "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_6_Monetizacion_Economia_De_Creadores_Y.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 223,
+    "highlights": [
+      "Panorama de la economía de creadores en 2027 (las 4 vías reales)",
+      "Programa de Recompensas para Creadores (Creator Rewards Program) en México",
+      "TikTok LIVE (Regalos virtuales y Suscripciones)"
+    ]
+  },
+  {
+    "courseCode": "NX-LR-101",
+    "officialCode": "AU-LR-101",
+    "docKey": "01_MODULO_1",
+    "moduleNumber": 1,
+    "moduleTitle": "Fundamentos de la Literatura, el Lenguaje y la Expresión Escrita",
+    "filename": "AU-LR-101_Modulo_1_Fundamentos_De_La_Literatura_El.pdf",
+    "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_1_Fundamentos_De_La_Literatura_El.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 215,
+    "highlights": [
+      "Introducción a la literatura",
+      "Historia y evolución de la literatura",
+      "Géneros literarios"
+    ]
+  },
+  {
+    "courseCode": "NX-LR-101",
+    "officialCode": "AU-LR-101",
+    "docKey": "02_MODULO_2",
+    "moduleNumber": 2,
+    "moduleTitle": "Análisis Literario, Interpretación y Cultura Escrita",
+    "filename": "AU-LR-101_Modulo_2_Analisis_Literario_Interpretacion_Y_Cultura.pdf",
+    "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_2_Analisis_Literario_Interpretacion_Y_Cultura.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 207,
+    "highlights": [
+      "Introducción al análisis literario",
+      "Análisis de textos narrativos",
+      "Análisis de poesía"
+    ]
+  },
+  {
+    "courseCode": "NX-LR-101",
+    "officialCode": "AU-LR-101",
+    "docKey": "03_MODULO_3",
+    "moduleNumber": 3,
+    "moduleTitle": "Escritura Creativa y Desarrollo de la Voz Propia",
+    "filename": "AU-LR-101_Modulo_3_Escritura_Creativa_Y_Desarrollo_De.pdf",
+    "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_3_Escritura_Creativa_Y_Desarrollo_De.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 212,
+    "highlights": [
+      "Fundamentos de la escritura creativa",
+      "Escritura poética",
+      "Microficción y cuento breve"
+    ]
+  },
+  {
+    "courseCode": "NX-LR-101",
+    "officialCode": "AU-LR-101",
+    "docKey": "04_MODULO_4",
+    "moduleNumber": 4,
+    "moduleTitle": "Redacción Académica, Profesional y Comunicación Escrita",
+    "filename": "AU-LR-101_Modulo_4_Redaccion_Academica_Profesional_Y_Comunicacion.pdf",
+    "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_4_Redaccion_Academica_Profesional_Y_Comunicacion.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 210,
+    "highlights": [
+      "Escritura académica",
+      "Elaboración de ensayos académicos",
+      "Resúmenes y síntesis"
+    ]
+  },
+  {
+    "courseCode": "NX-LR-101",
+    "officialCode": "AU-LR-101",
+    "docKey": "05_MODULO_5",
+    "moduleNumber": 5,
+    "moduleTitle": "Inteligencia Artificial Aplicada a la Literatura y la Redacción",
+    "filename": "AU-LR-101_Modulo_5_Inteligencia_Artificial_Aplicada_A_La.pdf",
+    "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_5_Inteligencia_Artificial_Aplicada_A_La.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 213,
+    "highlights": [
+      "Fundamentos de IA aplicada al lenguaje",
+      "Ingeniería de prompts para escritura",
+      "IA para desarrollar ideas y textos"
+    ]
+  },
+  {
+    "courseCode": "NX-LR-101",
+    "officialCode": "AU-LR-101",
+    "docKey": "06_MODULO_6",
+    "moduleNumber": 6,
+    "moduleTitle": "Edición, Producción Editorial y Publicación Digital",
+    "filename": "AU-LR-101_Modulo_6_Edicion_Produccion_Editorial_Y_Publicacion.pdf",
+    "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_6_Edicion_Produccion_Editorial_Y_Publicacion.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 216,
+    "highlights": [
+      "Fundamentos del proceso editorial",
+      "Corrección y revisión de textos",
+      "Diseño y presentación de documentos"
     ]
   }
 ];

@@ -59,7 +59,7 @@ export interface FinalQuizGradingResult {
 
 /**
  * Banco autoritativo de cuestionarios finales (exclusivo del servidor).
- * 8 programas × 10 preguntas aplicadas y basadas en el contenido real de cada programa.
+ * 9 programas × 10 preguntas aplicadas y basadas en el contenido real de cada programa.
  * NUNCA importar este módulo desde código del navegador.
  */
 export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuestion[]> = {
@@ -356,302 +356,6 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
       correctKey: 'B',
       explanation:
         'Los modelos pueden confabular citas inexistentes con tono seguro; la supervisión humana exige verificar hechos en fuentes confiables y proteger la privacidad evitando cargar datos sensibles en servicios públicos.',
-    },
-  ],
-
-  // =========================================================================
-  // 2. AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
-  // =========================================================================
-  'NX-ED-101': [
-    {
-      id: 'ed101-q01',
-      moduleRef: 'Módulo 1',
-      scenario:
-        'Laura relee tres veces sus apuntes subrayados con marcador amarillo la noche anterior al examen. Siente que «ya se lo sabe todo» porque las frases le resultan familiares, pero al ver las preguntas abiertas no logra explicar los conceptos.',
-      question:
-        '¿Qué fenómeno cognitivo del Módulo 1 explica lo que le ocurrió a Laura?',
-      options: [
-        {
-          key: 'A',
-          text: 'Ilusión de competencia: confundir la familiaridad al releer con la capacidad real de recuperar y aplicar la información.',
-        },
-        {
-          key: 'B',
-          text: 'Consolidación profunda por exceso de práctica de recuperación.',
-        },
-        {
-          key: 'C',
-          text: 'Efecto positivo de la codificación dual.',
-        },
-        {
-          key: 'D',
-          text: 'Sobrecarga motora por uso del método Cornell.',
-        },
-      ],
-      correctKey: 'A',
-      explanation:
-        'La relectura pasiva y el subrayado excesivo generan familiaridad superficial (ilusión de competencia), pero no entrenan a la memoria para recuperar el conocimiento sin el texto delante.',
-    },
-    {
-      id: 'ed101-q02',
-      moduleRef: 'Módulo 1',
-      scenario:
-        'Mientras estudia un tema complejo de biología, Carlos mantiene abiertas notificaciones de redes sociales, responde mensajes cada tres minutos y escucha un pódcast con diálogo de fondo.',
-      question:
-        '¿Cómo afecta esta situación a su memoria de trabajo según la teoría de la carga cognitiva?',
-      options: [
-        {
-          key: 'A',
-          text: 'Amplía la memoria de trabajo al estimular varios canales verbales a la vez.',
-        },
-        {
-          key: 'B',
-          text: 'Incrementa la carga cognitiva ajena, consumiendo los recursos limitados de atención que necesita para procesar y consolidar el contenido.',
-        },
-        {
-          key: 'C',
-          text: 'No produce ningún efecto porque el cerebro realiza multitarea verbal perfecta.',
-        },
-        {
-          key: 'D',
-          text: 'Reemplaza la necesidad de dormir después de la sesión de estudio.',
-        },
-      ],
-      correctKey: 'B',
-      explanation:
-        'La memoria de trabajo tiene capacidad limitada; las interrupciones y el audio verbal compiten directamente por esos recursos (carga cognitiva ajena), reduciendo la retención y la comprensión.',
-    },
-    {
-      id: 'ed101-q03',
-      moduleRef: 'Módulo 2',
-      scenario:
-        'Después de leer un capítulo de historia, Sofía cierra el libro y escribe en una hoja en blanco las ideas principales, causas y consecuencias que recuerda, y luego compara con el texto para detectar lagunas.',
-      question:
-        '¿Qué estrategia de alto impacto está aplicando Sofía?',
-      options: [
-        {
-          key: 'A',
-          text: 'Relectura masiva continua.',
-        },
-        {
-          key: 'B',
-          text: 'Práctica de recuperación (retrieval practice) con verificación posterior.',
-        },
-        {
-          key: 'C',
-          text: 'Estudio intensivo de última hora sin autoevaluación.',
-        },
-        {
-          key: 'D',
-          text: 'Memorización mecánica por repetición visual pasiva.',
-        },
-      ],
-      correctKey: 'B',
-      explanation:
-        'Esforzarse por evocar la información sin mirar el material (práctica de recuperación) fortalece las rutas de memoria a largo plazo y revela con precisión qué falta por reforzar.',
-    },
-    {
-      id: 'ed101-q04',
-      moduleRef: 'Módulo 2',
-      scenario:
-        'Tienes un examen en tres semanas y dispones de 6 horas totales para preparar la asignatura.',
-      question:
-        'Según el principio de repetición espaciada, ¿cuál distribución produce mejor retención duradera?',
-      options: [
-        {
-          key: 'A',
-          text: 'Estudiar las 6 horas seguidas la noche previa al examen sin dormir.',
-        },
-        {
-          key: 'B',
-          text: 'Distribuir el estudio en sesiones cortas separadas a lo largo de las tres semanas, retomando cada tema cuando empieza un ligero olvido.',
-        },
-        {
-          key: 'C',
-          text: 'Leer todo el temario en un solo día al inicio y no volver a repasarlo hasta el examen.',
-        },
-        {
-          key: 'D',
-          text: 'Estudiar únicamente los subtítulos en negritas 30 minutos antes de entrar.',
-        },
-      ],
-      correctKey: 'B',
-      explanation:
-        'La práctica espaciada aprovecha los intervalos de tiempo y el sueño para consolidar recuerdos en la memoria a largo plazo, superando ampliamente al estudio concentrado en una sola sesión.',
-    },
-    {
-      id: 'ed101-q05',
-      moduleRef: 'Módulo 2',
-      scenario:
-        'Un estudiante de matemáticas resuelve primero 20 ejercicios idénticos de un solo tipo y acierta todos por inercia, pero en el examen real mezcla problemas de tres temas y no sabe qué procedimiento elegir.',
-      question:
-        '¿Qué técnica del Módulo 2 resuelve específicamente esta dificultad para discriminar estrategias?',
-      options: [
-        {
-          key: 'A',
-          text: 'Intercalado (interleaving): alternar distintos tipos de problemas dentro de la misma sesión de práctica.',
-        },
-        {
-          key: 'B',
-          text: 'Aumentar a 60 ejercicios idénticos del mismo tipo antes de cambiar de tema.',
-        },
-        {
-          key: 'C',
-          text: 'Evitar resolver ejercicios y únicamente leer ejemplos resueltos.',
-        },
-        {
-          key: 'D',
-          text: 'Copiar las fórmulas diez veces seguidas en el mismo cuaderno.',
-        },
-      ],
-      correctKey: 'A',
-      explanation:
-        'El intercalado obliga al cerebro a identificar qué concepto o estrategia corresponde a cada problema, entrenando la discriminación que requieren las evaluaciones reales.',
-    },
-    {
-      id: 'ed101-q06',
-      moduleRef: 'Módulo 3',
-      scenario:
-        'Al estudiar cómo funciona el ciclo del agua, Diego redacta explicaciones breves con sus propias palabras preguntándose «¿por qué ocurre cada fase?» y además dibuja un diagrama de flujo que conecta las etapas.',
-      question:
-        '¿Qué combinación de técnicas de aprendizaje profundo está utilizando Diego?',
-      options: [
-        {
-          key: 'A',
-          text: 'Interrogación elaborativa / autoexplicación combinada con codificación dual (texto y esquema visual).',
-        },
-        {
-          key: 'B',
-          text: 'Copiado literal palabra por palabra sin organización.',
-        },
-        {
-          key: 'C',
-          text: 'Subrayado decorativo con múltiples colores sin relación conceptual.',
-        },
-        {
-          key: 'D',
-          text: 'Lectura rápida superficial sin pausas de reflexión.',
-        },
-      ],
-      correctKey: 'A',
-      explanation:
-        'Formular preguntas de «por qué» y explicar con palabras propias promueve la elaboración profunda, mientras que combinar explicaciones verbales con diagramas aprovecha la codificación dual.',
-    },
-    {
-      id: 'ed101-q07',
-      moduleRef: 'Módulo 4',
-      scenario:
-        'Elena aplica el método Cornell al tomar apuntes de una lectura académica.',
-      question:
-        '¿Cuál es la función práctica de la columna izquierda de palabras clave/preguntas y del bloque inferior de resumen en el método Cornell?',
-      options: [
-        {
-          key: 'A',
-          text: 'Decorar la página para que ocupe más espacio visual.',
-        },
-        {
-          key: 'B',
-          text: 'Transformar los apuntes en una herramienta de autoevaluación activa (cubriendo las notas principales para responder desde las preguntas clave) y sintetizar la esencia del tema.',
-        },
-        {
-          key: 'C',
-          text: 'Transcribir textualmente todo el libro sin omitir ninguna palabra.',
-        },
-        {
-          key: 'D',
-          text: 'Evitar cualquier repaso posterior porque basta con escribir la página una vez.',
-        },
-      ],
-      correctKey: 'B',
-      explanation:
-        'El método Cornell divide la hoja para estudiar activamente: las preguntas de la columna izquierda permiten practicar recuperación y el resumen inferior exige síntesis comprensiva.',
-    },
-    {
-      id: 'ed101-q08',
-      moduleRef: 'Módulo 5',
-      scenario:
-        'Una semana antes de una prueba importante, Mateo realiza un simulacro cronometrado sin consultar apuntes y después revisa únicamente su calificación total sin analizar en qué falló.',
-      question:
-        '¿Qué paso clave del Módulo 5 omitió Mateo para convertir el simulacro en aprendizaje real?',
-      options: [
-        {
-          key: 'A',
-          text: 'El análisis de errores: clasificar si falló por falta de conocimiento, lectura precipitada o confusión entre conceptos, y planificar repasos dirigidos.',
-        },
-        {
-          key: 'B',
-          text: 'Hacer el simulacro con el libro abierto para sentirse más tranquilo.',
-        },
-        {
-          key: 'C',
-          text: 'Repetir exactamente las preguntas que ya acertó e ignorar las incorrectas.',
-        },
-        {
-          key: 'D',
-          text: 'Suspender todo estudio el resto de la semana sin importar el resultado.',
-        },
-      ],
-      correctKey: 'A',
-      explanation:
-        'Un simulacro rinde su máximo valor cuando va seguido de un análisis honesto de errores que identifica causas concretas y guía el repaso final.',
-    },
-    {
-      id: 'ed101-q09',
-      moduleRef: 'Módulo 1',
-      scenario:
-        'Para rendir más, un estudiante decide dormir solo 4 horas durante cinco noches seguidas y estudiar en bloques continuos de 4 horas sin pausas.',
-      question:
-        '¿Por qué esta estrategia perjudica el aprendizaje según la evidencia revisada en el curso?',
-      options: [
-        {
-          key: 'A',
-          text: 'Porque el sueño es indispensable para la consolidación de la memoria y los descansos breves previenen la fatiga atencional.',
-        },
-        {
-          key: 'B',
-          text: 'Porque estudiar menos de 5 horas seguidas impide activar la memoria de trabajo.',
-        },
-        {
-          key: 'C',
-          text: 'Porque dormir menos de 5 horas acelera la recuperación de datos pero daña únicamente la ortografía.',
-        },
-        {
-          key: 'D',
-          text: 'Porque los descansos borran lo aprendido durante los 30 minutos previos.',
-        },
-      ],
-      correctKey: 'A',
-      explanation:
-        'Durante el sueño el cerebro consolida las conexiones formadas al estudiar; la privación de sueño y la ausencia de pausas deterioran atención, razonamiento y retención.',
-    },
-    {
-      id: 'ed101-q10',
-      moduleRef: 'Módulo 6',
-      scenario:
-        'Al final de cada semana, Valeria revisa su Plan Personal de Estudio, evalúa qué técnicas le ayudaron a recordar mejor, identifica en qué horario se distrajo más y ajusta su calendario de la semana siguiente.',
-      question:
-        '¿Qué competencia clave del Módulo 6 está ejerciendo Valeria?',
-      options: [
-        {
-          key: 'A',
-          text: 'Metacognición y autorregulación: monitorear el propio proceso de aprendizaje y adaptar las estrategias con base en resultados reales.',
-        },
-        {
-          key: 'B',
-          text: 'Dependencia pasiva de horarios impuestos por terceros.',
-        },
-        {
-          key: 'C',
-          text: 'Improvisación aleatoria sin registro de avances.',
-        },
-        {
-          key: 'D',
-          text: 'Memorización mecánica sin reflexión sobre el método.',
-        },
-      ],
-      correctKey: 'A',
-      explanation:
-        'La metacognición consiste en observar y evaluar cómo aprendemos para ajustar hábitos, técnicas y tiempos de manera autónoma y sostenible.',
     },
   ],
 
@@ -1840,7 +1544,7 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
   ],
 
   // =========================================================================
-  // 7. AU-WR-101 — Creación de Novelas con Inteligencia Artificial
+  // 7. AU-WR-101 — Escritura de Novelas de Ficción con Inteligencia Artificial
   // =========================================================================
   'NX-WR-101': [
     {
@@ -2428,6 +2132,598 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
       correctKey: 'A',
       explanation:
         'El uso ético del video con IA protege los derechos de imagen y voz, rechaza la suplantación engañosa (deepfakes sin consentimiento) y promueve la transparencia con la audiencia.',
+    },
+  ],
+
+  // =========================================================================
+  // 8. AU-LR-101 — Literatura y Redacción Creativa con Inteligencia Artificial
+  // =========================================================================
+  'NX-LR-101': [
+    {
+      id: 'lr101-q01',
+      moduleRef: 'Módulo 2',
+      scenario:
+        'Al leer un fragmento literario para un taller de análisis, un compañero afirma que «interpretar una obra significa adivinar literalmente qué desayunó el autor ese día».',
+      question:
+        'Según los fundamentos de lectura crítica y análisis literario del Módulo 2, ¿qué enfoque profesional corresponde aplicar?',
+      options: [
+        {
+          key: 'A',
+          text: 'Analizar la obra a partir de evidencia textual: género, voz narrativa o poética, estructura, lenguaje figurado, contexto histórico e intención comunicativa.',
+        },
+        {
+          key: 'B',
+          text: 'Ignorar por completo el texto y repetir únicamente una biografía breve del autor.',
+        },
+        {
+          key: 'C',
+          text: 'Reducir la lectura crítica a decir si la obra gustó o no gustó en una sola palabra.',
+        },
+        {
+          key: 'D',
+          text: 'Sustituir la lectura directa de la obra por un resumen genérico sin citar pasajes.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'El análisis literario riguroso se sostiene en evidencia verificable dentro del texto y en su diálogo con el género y el contexto cultural.',
+    },
+    {
+      id: 'lr101-q02',
+      moduleRef: 'Módulo 1',
+      scenario:
+        'Debes clasificar tres textos distintos para una antología escolar: un soneto de tono elegíaco, un cuento breve con conflicto y desenlace, y un ensayo argumentativo sobre lectura digital.',
+      question:
+        '¿Qué clasificación por género literario y función dominante del lenguaje es la correcta?',
+      options: [
+        {
+          key: 'A',
+          text: 'El soneto pertenece al género lírico, el cuento al género narrativo y el ensayo al género ensayístico o didáctico-argumentativo.',
+        },
+        {
+          key: 'B',
+          text: 'Los tres pertenecen obligatoriamente al género dramático porque utilizan signos de puntuación.',
+        },
+        {
+          key: 'C',
+          text: 'El ensayo pertenece al género lírico porque expresa ideas del autor.',
+        },
+        {
+          key: 'D',
+          text: 'El cuento breve y el soneto son idénticos porque ambos pueden ocupar una sola página.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'Distinguir los grandes géneros (lírico, narrativo, dramático y ensayístico) permite reconocer sus convenciones, recursos expresivos y expectativas de lectura.',
+    },
+    {
+      id: 'lr101-q03',
+      moduleRef: 'Módulo 3',
+      scenario:
+        'Estás redactando un cuento breve de 900 palabras, pero en los primeros tres párrafos explicas durante media página el árbol genealógico de la protagonista antes de que ocurra ningún conflicto.',
+      question:
+        'De acuerdo con las técnicas de escritura creativa y cuento breve del Módulo 3, ¿qué ajuste fortalece de inmediato el relato?',
+      options: [
+        {
+          key: 'A',
+          text: 'Entrar en escena cerca del detonante o tensión inicial y dosificar los datos del pasado solo cuando influyan directamente en la acción presente.',
+        },
+        {
+          key: 'B',
+          text: 'Agregar dos páginas más de antecedentes familiares para demorar aún más el conflicto.',
+        },
+        {
+          key: 'C',
+          text: 'Eliminar toda acción y describir únicamente objetos inmóviles.',
+        },
+        {
+          key: 'D',
+          text: 'Explicar en el primer renglón la moraleja exacta que el lector debe aprender.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'El cuento breve exige economía narrativa y tensión temprana: abrir en situación concreta y dosificar la información sostiene el interés del lector.',
+    },
+    {
+      id: 'lr101-q04',
+      moduleRef: 'Módulo 3',
+      scenario:
+        'Escribes una microficción de 65 palabras sobre un relojero que repara relojes detenidos, y dudas entre explicar paso a paso el giro final o confiar en una imagen sugerente.',
+      question:
+        '¿Qué principio esencial de la microficción estudiado en el Módulo 3 debes priorizar?',
+      options: [
+        {
+          key: 'A',
+          text: 'Aprovechar la elipsis, la precisión verbal y un título activo para que el lector complete el sentido sin sobreexplicaciones.',
+        },
+        {
+          key: 'B',
+          text: 'Repetir el significado del final en tres oraciones aclaratorias adicionales.',
+        },
+        {
+          key: 'C',
+          text: 'Convertir la microficción en una lista de diez personajes secundarios sin vínculo entre sí.',
+        },
+        {
+          key: 'D',
+          text: 'Usar un título genérico como «Texto 1» que no dialogue con el relato.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'La eficacia de la microficción depende de su condensación, del peso significativo del título y de la elipsis que invita a la participación activa del lector.',
+    },
+    {
+      id: 'lr101-q05',
+      moduleRef: 'Módulo 3',
+      scenario:
+        'En un taller de poesía te entregan un poema en verso libre donde cada línea es una frase cotidiana cortada al azar y repleta de adjetivos abstractos como «triste», «hermoso» e «infinito».',
+      question:
+        '¿Qué intervención técnica del Módulo 3 elevará la calidad poética del texto?',
+      options: [
+        {
+          key: 'A',
+          text: 'Sustituir abstracciones desgastadas por imágenes sensoriales concretas, cuidar la cadencia acentual y colocar cortes de verso con intención rítmica y de sentido.',
+        },
+        {
+          key: 'B',
+          text: 'Forzar rimas consonantes artificiales invirtiendo el orden de las palabras sin sentido.',
+        },
+        {
+          key: 'C',
+          text: 'Añadir todavía más adjetivos abstractos al final de cada verso.',
+        },
+        {
+          key: 'D',
+          text: 'Eliminar todas las pausas y escribir el poema como un formulario técnico.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'El verso libre no carece de técnica: se sostiene en ritmo interno, precisión imaginativa, densidad metafórica y cortes de verso significativos.',
+    },
+    {
+      id: 'lr101-q06',
+      moduleRef: 'Módulo 4',
+      scenario:
+        'Te encargan un ensayo argumentativo de 1,000 palabras sobre el impacto de la lectura en voz alta en jóvenes, pero tu primer esquema solo reúne anécdotas personales sin tesis clara ni contraargumento.',
+      question:
+        '¿Qué estructura del Módulo 4 convierte el borrador en un ensayo sólido y convincente?',
+      options: [
+        {
+          key: 'A',
+          text: 'Formular una tesis debatible, respaldar cada argumento con evidencia verificable, dialogar honestamente con una objeción razonable y cerrar con una conclusión de síntesis.',
+        },
+        {
+          key: 'B',
+          text: 'Descalificar a quienes opinan distinto sin presentar ninguna fuente ni argumento.',
+        },
+        {
+          key: 'C',
+          text: 'Omitir la tesis para que el lector adivine cuál es la postura del texto.',
+        },
+        {
+          key: 'D',
+          text: 'Copiar definiciones de diccionario sin hilarlas mediante transiciones lógicas.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'Un ensayo riguroso articula tesis clara, argumentos sustentados, consideración crítica de contraargumentos y cohesión lógica entre párrafos.',
+    },
+    {
+      id: 'lr101-q07',
+      moduleRef: 'Módulo 4',
+      scenario:
+        'Debes escribir una crónica periodística sobre una feria de libros usados y, además, redactar un informe breve para el equipo organizador con hallazgos clave.',
+      question:
+        '¿Cómo debes diferenciar el registro y enfoque de ambos textos según el Módulo 4?',
+      options: [
+        {
+          key: 'A',
+          text: 'La crónica combina veracidad fáctica con escenas, voces y ritmo narrativo; el informe profesional prioriza claridad ejecutiva, estructura jerárquica y datos accionables sin adornos innecesarios.',
+        },
+        {
+          key: 'B',
+          text: 'Ambos textos deben redactarse con idéntica estructura de poema lírico.',
+        },
+        {
+          key: 'C',
+          text: 'La crónica permite inventar entrevistas y datos falsos mientras suenen entretenidos.',
+        },
+        {
+          key: 'D',
+          text: 'El informe profesional debe redactarse en un solo bloque sin subtítulos ni conclusiones.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'Adecuar tono, estructura y nivel de síntesis al género y al destinatario es una competencia central de la redacción profesional y periodística.',
+    },
+    {
+      id: 'lr101-q08',
+      moduleRef: 'Módulo 5',
+      scenario:
+        'Al utilizar un asistente de inteligencia artificial para investigar antecedentes de una reseña literaria, el modelo te entrega dos citas textuales atribuidas a una autora clásica junto con páginas exactas.',
+      question:
+        '¿Qué protocolo de verificación del Módulo 5 debes ejecutar antes de incorporar esas citas a tu texto?',
+      options: [
+        {
+          key: 'A',
+          text: 'Comprobar cada cita, edición y número de página directamente en la obra original o en un catálogo académico confiable, pues los modelos pueden fabricar citas verosímiles.',
+        },
+        {
+          key: 'B',
+          text: 'Confiar automáticamente en la respuesta porque el modelo citó un número de página específico.',
+        },
+        {
+          key: 'C',
+          text: 'Cambiar el nombre de la autora para evitar revisar la fuente.',
+        },
+        {
+          key: 'D',
+          text: 'Publicar las citas sin comillas ni atribución para hacerlas pasar como propias.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'Las alucinaciones bibliográficas son frecuentes en modelos de lenguaje; toda cita textual o dato histórico requiere validación en fuentes primarias.',
+    },
+    {
+      id: 'lr101-q09',
+      moduleRef: 'Módulo 5',
+      scenario:
+        'Quieres aprovechar la inteligencia artificial durante la escritura de un cuento sin que tu prosa termine sonando uniforme, genérica o plagada de clichés.',
+      question:
+        '¿Qué estrategia de interacción con IA enseñada en el Módulo 5 protege mejor tu voz autoral?',
+      options: [
+        {
+          key: 'A',
+          text: 'Escribir tú mismo el borrador base y usar prompts acotados para explorar alternativas, recibir diagnóstico de claridad o ritmo y decidir críticamente qué cambios aceptar o rechazar.',
+        },
+        {
+          key: 'B',
+          text: 'Pedir «escribe un cuento perfecto» y entregar el resultado sin leerlo ni editarlo.',
+        },
+        {
+          key: 'C',
+          text: 'Solicitar que imite literalmente el estilo de una autora viva para publicarlo como obra original.',
+        },
+        {
+          key: 'D',
+          text: 'Evitar cualquier revisión humana tras la generación inicial.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'Mantener la autoría en el borrador y utilizar la IA como interlocutor editorial bajo criterios explícitos preserva la originalidad y el estilo propio.',
+    },
+    {
+      id: 'lr101-q10',
+      moduleRef: 'Módulo 6',
+      scenario:
+        'Has reunido cinco textos propios (dos cuentos, un poema, una crónica y un ensayo) para publicarlos en una antología digital descargable en EPUB y PDF.',
+      question:
+        '¿Qué secuencia editorial del Módulo 6 asegura una publicación cuidada, ética y profesional?',
+      options: [
+        {
+          key: 'A',
+          text: 'Aplicar corrección por capas (estructura, estilo y ortotipografía con lectura en voz alta), verificar derechos de citas e imágenes, maquetar con jerarquía limpia y declarar con transparencia cualquier apoyo editorial cuando corresponda.',
+        },
+        {
+          key: 'B',
+          text: 'Exportar directamente el primer borrador sin índice, sin revisión ortográfica y con imágenes tomadas al azar de internet.',
+        },
+        {
+          key: 'C',
+          text: 'Corregir únicamente tildes antes de decidir si los textos tienen coherencia interna.',
+        },
+        {
+          key: 'D',
+          text: 'Omitir los créditos de autoría y las referencias de obras citadas.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'La calidad editorial integra revisión por capas, respeto riguroso a los derechos de autor, maquetación legible y transparencia con los lectores.',
+    },
+  ],
+
+  // =========================================================================
+  // 9. AU-TK-101 — Creación de Contenido para TikTok con Inteligencia Artificial
+  // =========================================================================
+  'NX-TK-101': [
+    {
+      id: 'tk101-q01',
+      moduleRef: 'Módulo 1',
+      scenario:
+        'Un emprendedor en México tiene 4 horas semanales para redes sociales y quiere comenzar a promocionar sus asesorías con humor y explicaciones breves.',
+      question:
+        '¿Cuál estrategia de plataforma y calendario resulta más sostenible según el Módulo 1?',
+      options: [
+        {
+          key: 'A',
+          text: 'Elegir TikTok como plataforma principal de descubrimiento con 3 videos semanales trabajados por lotes (batching) y adaptar después los mejores a Reels y Shorts.',
+        },
+        {
+          key: 'B',
+          text: 'Crear desde el día uno contenido totalmente distinto tres veces al día para cuatro redes sociales.',
+        },
+        {
+          key: 'C',
+          text: 'Descargar videos de otros creadores y resubirlos con marca de agua.',
+        },
+        {
+          key: 'D',
+          text: 'Esperar a comprar un estudio de cine antes de grabar el primer video.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'Dominar una red principal con una cadencia sostenible y trabajo por lotes protege la constancia, la calidad y el aprendizaje.',
+    },
+    {
+      id: 'tk101-q02',
+      moduleRef: 'Módulo 2',
+      scenario:
+        'Escribes un episodio de 45 segundos sobre un error común en pequeños negocios y deseas sostener la atención hasta la recompensa final.',
+      question:
+        '¿Qué combinación estructural produce mejor progresión narrativa en ese guion?',
+      options: [
+        {
+          key: 'A',
+          text: 'Saludo de 8 segundos seguido de una lista plana de definiciones sin ejemplo.',
+        },
+        {
+          key: 'B',
+          text: 'Apertura in media res (~100–115 palabras totales), causalidad con «pero / por lo tanto», un re-hook alrededor del segundo 15 y una resolución útil.',
+        },
+        {
+          key: 'C',
+          text: 'Un cliffhanger vacío que corta el video sin entregar valor ni respuesta alguna.',
+        },
+        {
+          key: 'D',
+          text: 'Un texto de 400 palabras leído a velocidad doble sin pausas.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'El ritmo natural en español ronda ~100–115 palabras para 45 s; iniciar en el conflicto y sostener causalidad con un re-hook eleva la retención.',
+    },
+    {
+      id: 'tk101-q03',
+      moduleRef: 'Módulo 3',
+      scenario:
+        'Creas un presentador digital original para una serie educativa en TikTok y notas que en cada escena generada con IA cambia de ropa, peinado y estilo artístico.',
+      question:
+        '¿Qué práctica resuelve esa deriva visual entre episodios?',
+      options: [
+        {
+          key: 'A',
+          text: 'Escribir «hazlo increíble y épico en 16k» cambiando el estilo en cada escena.',
+        },
+        {
+          key: 'B',
+          text: 'Usar una ficha visual con paleta 60-30-10, repetir exactamente el mismo bloque ancla dentro de prompts en 6 capas y apoyarse en una imagen de referencia.',
+        },
+        {
+          key: 'C',
+          text: 'Generar las escenas en formato horizontal 16:9 y recortar el rostro al azar.',
+        },
+        {
+          key: 'D',
+          text: 'Publicar sin revisar manos, rostros ni texto fantasma.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'El bloque ancla invariable, la paleta 60-30-10 y las imágenes de referencia mantienen reconocible al personaje a través de múltiples episodios.',
+    },
+    {
+      id: 'tk101-q04',
+      moduleRef: 'Módulo 3',
+      scenario:
+        'Producirás un cortometraje de ficción realista con personajes completamente sintéticos generados con IA.',
+      question:
+        '¿Qué acción de transparencia exige el criterio ético y las políticas de TikTok?',
+      options: [
+        {
+          key: 'A',
+          text: 'Ocultar que se usó IA para fingir que es un testimonio documental real.',
+        },
+        {
+          key: 'B',
+          text: 'Activar la etiqueta oficial de contenido generado por IA (AIGC) y aclarar con honestidad que es ficción.',
+        },
+        {
+          key: 'C',
+          text: 'Clonar la voz de una persona famosa sin consentimiento.',
+        },
+        {
+          key: 'D',
+          text: 'Eliminar la descripción del video para evitar contexto.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'Divulgar contenido sintético realista protege la confianza de la audiencia y mantiene la cuenta en regla frente a las normas de TikTok.',
+    },
+    {
+      id: 'tk101-q05',
+      moduleRef: 'Módulo 4',
+      scenario:
+        'Terminas de editar un tutorial patrocinado sobre accesorios de oficina y vas a exportar el archivo maestro para subirlo a TikTok, Reels y Shorts.',
+      question:
+        '¿Qué decisiones técnicas y de licencias son las correctas?',
+      options: [
+        {
+          key: 'A',
+          text: 'Exportar en 1080 × 1920 (MP4 / H.264 / 30 fps / AAC 48 kHz) sin marca de agua, priorizar la voz sobre la música y usar únicamente pistas con licencia comercial.',
+        },
+        {
+          key: 'B',
+          text: 'Descargar el video ya subido a TikTok con marca de agua y añadir cualquier canción pop protegida.',
+        },
+        {
+          key: 'C',
+          text: 'Colocar subtítulos automáticos sin revisar pegados al borde inferior.',
+        },
+        {
+          key: 'D',
+          text: 'Poner la música al mismo volumen máximo que la voz principal.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'El maestro limpio garantiza calidad multiplataforma, la jerarquía sonora asegura claridad y los usos comerciales requieren licencias válidas.',
+    },
+    {
+      id: 'tk101-q06',
+      moduleRef: 'Módulo 5',
+      scenario:
+        'En las estadísticas de TikTok Studio observas dos videos de 35 segundos con vistas parecidas: el Video A pierde al 62 % de la audiencia en el segundo 2 y tiene 4 guardados; el Video B tiene caída gradual suave, 21 s de tiempo medio y 84 guardados.',
+      question:
+        '¿Qué decisión basada en datos corresponde tomar?',
+      options: [
+        {
+          key: 'A',
+          text: 'Descartar el Video B porque tuvo unos cientos de vistas menos al inicio.',
+        },
+        {
+          key: 'B',
+          text: 'Concluir que el Video B aporta mayor retención y valor, y repetir una prueba mejorando únicamente el hook inicial del formato del Video A.',
+        },
+        {
+          key: 'C',
+          text: 'Cambiar al mismo tiempo tema, duración, voz, horario y estilo visual.',
+        },
+        {
+          key: 'D',
+          text: 'Borrar ambos videos en los primeros 10 minutos.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'La curva de retención, tiempo medio y guardados explican la calidad real; aislar una sola variable (el hook) permite mejorar con precisión.',
+    },
+    {
+      id: 'tk101-q07',
+      moduleRef: 'Módulo 5',
+      scenario:
+        'Quieres planificar los próximos 12 temas educativos de tu cuenta en México basándote en dudas reales que las personas escriben en el buscador.',
+      question:
+        '¿Qué par de herramientas oficiales gratuitas de TikTok conviene consultar antes de redactar guiones?',
+      options: [
+        {
+          key: 'A',
+          text: 'TikTok Creative Center (tendencias por país y audio comercial) y Creator Search Insights (consultas y brechas de contenido).',
+        },
+        {
+          key: 'B',
+          text: 'Sitios externos no oficiales que piden tu contraseña de TikTok.',
+        },
+        {
+          key: 'C',
+          text: 'Foros anónimos que venden paquetes de seguidores artificiales.',
+        },
+        {
+          key: 'D',
+          text: 'Capturas de pantalla antiguas de hace cuatro años sin fuente.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'Creative Center y Creator Search Insights ofrecen información oficial de tendencias y búsquedas reales sin exponer las credenciales de tu cuenta.',
+    },
+    {
+      id: 'tk101-q08',
+      moduleRef: 'Módulo 6',
+      scenario:
+        'Un creador mexicano alcanza 10,000 seguidores y 100,000 vistas auténticas recientes, es mayor de 18 años y evalúa entrar al Programa de Recompensas para Creadores.',
+      question:
+        '¿Qué condición adicional es correcta respecto al tipo de cuenta y al cálculo de pagos?',
+      options: [
+        {
+          key: 'A',
+          text: 'Debe usar una cuenta personal en buen estado (no Business), crear videos originales mayores de 1 minuto y considerar que los pagos dependen de vistas calificadas sin tarifa fija garantizada.',
+        },
+        {
+          key: 'B',
+          text: 'Debe cambiar a cuenta de empresa y subir clips de 15 segundos de películas ajenas.',
+        },
+        {
+          key: 'C',
+          text: 'Recibirá automáticamente un sueldo fijo garantizado independientemente de la retención.',
+        },
+        {
+          key: 'D',
+          text: 'El programa no existe en México bajo ninguna modalidad.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'Al 2026-12-29 el Creator Rewards Program opera en México para cuentas personales elegibles con piezas originales > 60 s pagadas por vistas calificadas variables.',
+    },
+    {
+      id: 'tk101-q09',
+      moduleRef: 'Módulo 6',
+      scenario:
+        'Como creador afiliado en TikTok Shop México vendes con confirmación de entrega y sin reembolsos una lámpara cuyo precio efectivamente pagado fue de $400 MXN y cuya tasa definida por el vendedor es del 12 %.',
+      question:
+        '¿Cuál es la comisión bruta estimada (antes de impuestos aplicables)?',
+      options: [
+        {
+          key: 'A',
+          text: '$48 MXN (resultado de 400 × 0.12).',
+        },
+        {
+          key: 'B',
+          text: '$12 MXN.',
+        },
+        {
+          key: 'C',
+          text: '$400 MXN.',
+        },
+        {
+          key: 'D',
+          text: '$120 MXN.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'La fórmula base de afiliados en TikTok Shop es (Precio efectivamente pagado − Reembolsos) × Tasa definida por el vendedor.',
+    },
+    {
+      id: 'tk101-q10',
+      moduleRef: 'Módulo 6',
+      scenario:
+        'Empiezas a percibir ingresos regulares por colaboraciones pagadas, comisiones de afiliado y un producto de cortesía en México.',
+      question:
+        '¿Cuál conjunto de acciones cumple con las buenas prácticas fiscales y de transparencia?',
+      options: [
+        {
+          key: 'A',
+          text: 'Ocultar la relación comercial porque no fue en efectivo y no llevar registro financiero.',
+        },
+        {
+          key: 'B',
+          text: 'Activar la divulgación comercial en TikTok, registrar ingresos monetarios y en especie en $MXN y validar con un contador certificado el régimen fiscal aplicable ante el SAT (sat.gob.mx).',
+        },
+        {
+          key: 'C',
+          text: 'Asumir que los ingresos de internet están siempre exentos de impuestos.',
+        },
+        {
+          key: 'D',
+          text: 'Usar testimonios falsos creados con IA para aumentar ventas.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'Tanto los ingresos monetarios como los canjes en especie deben organizarse y declararse conforme al régimen fiscal aplicable en México, manteniendo total transparencia comercial.',
     },
   ],
 };

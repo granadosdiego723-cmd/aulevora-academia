@@ -1,0 +1,367 @@
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
+
+---
+
+# MÓDULO 4: Producción, Edición y Publicación de Contenido para Redes Sociales
+**Curso:** Creación de Contenido para TikTok con Inteligencia Artificial (`AU-TK-101`) | **Nivel:** AULEVORA Oficial | **Escuela:** AULEVORA AI & Technology
+
+---
+
+## A. Identificación
+
+- **Número y nombre del módulo:** Módulo 4 — Producción, Edición y Publicación de Contenido para Redes Sociales.
+- **Duración estimada:** 2 horas (120 minutos).
+- **Objetivo particular:** Dominar el ensamblaje técnico, rítmico, sonoro y accesible de videos verticales `9:16`, así como optimizar su empaquetado (portadas, SEO nativo, descripciones y llamados a la acción) para su publicación profesional en TikTok y adaptación a Reels y Shorts.
+- **Resultados de aprendizaje del módulo:**
+  1. Configurar proyectos, cortes, ritmo visual, subtítulos legibles y estándares de exportación (`MP4 / H.264 / 1080×1920`).
+  2. Mezclar voz principal, música libre de derechos y efectos sonoros con jerarquía auditiva clara y accesibilidad.
+  3. Redactar metadatos orientados al SEO nativo de TikTok, elegir portadas coherentes y cumplir normas de comunidad y transparencia antes de publicar.
+
+---
+
+## B. Introducción
+
+Un gran guion y personajes espectaculares pueden perder la mitad de su impacto en la mesa de edición si el volumen de la música tapa la voz, los subtítulos quedan cortados por los botones de TikTok o el archivo se exporta borroso. La **postproducción y el empaquetado** convierten material suelto en una pieza profesional lista para competir en el *feed*.
+
+**Importancia del módulo:** Aquí cerrarás el ciclo productivo completo —desde el corte inicial hasta el botón de *Publicar*— dejando lista la pieza para su posterior análisis en TikTok Studio (Módulo 5) y monetización responsable (Módulo 6).
+
+**Relación curricular:**
+- **Módulo anterior:** En el **Módulo 3** generaste y curaste tus recursos visuales y sonoros consistentes con IA.
+- **Módulo siguiente:** En el **Módulo 5** administrarás tu cuenta en **TikTok Studio**, interpretarás estadísticas y optimizarás tu crecimiento con datos.
+
+---
+
+## C. Temas desarrollados
+
+### Lección 4.1: Producción audiovisual vertical y estándares técnicos (`9:16`)
+
+#### 1. Título
+Flujo de producción vertical, resolución, fotogramas y exportación limpia
+
+#### 2. Objetivo
+Configurar correctamente un proyecto vertical y exportar archivos ligeros pero nítidos que soporten la recompresión de TikTok, Reels y Shorts.
+
+#### 3. Explicación conceptual completa
+Las plataformas sociales recomprimen cada video subido para distribuirlo rápido en redes móviles. Si partes de una exportación de baja calidad o en relación incorrecta, el resultado final se verá pixelado. El estándar universal confiable para video vertical actual es **1080 × 1920 píxeles (`9:16`), contenedor `.MP4`, códec `H.264`, audio `AAC` a 48 kHz y 30 fps** (60 fps solo cuando el movimiento rápido o demostración lo justifiquen realmente).
+
+#### 4. Desarrollo de los conceptos principales
+| Parámetro | Configuración recomendada | Por qué importa |
+| :--- | :--- | :--- |
+| **Relación de aspecto** | `9:16` vertical | Aprovecha el 100 % de la pantalla móvil. |
+| **Resolución** | `1080 × 1920` px (Full HD) | Evita pérdidas graves al recomprimir. |
+| **Fotogramas por segundo** | `30 fps` (estándar narrativo) | Movimiento fluido y archivo equilibrado. |
+| **Códec de video** | `H.264` en contenedor `.MP4` | Máxima compatibilidad multiplataforma. |
+| **Audio** | `AAC`, estéreo, `48 kHz`, `192–320 kbps` | Voz clara sin distorsión metálica. |
+| **Tasa de bits (*bitrate*)** | `8–12 Mbps` (orientativo) | Suficiente nitidez sin archivos innecesariamente gigantes. |
+
+- **Editores recomendados:** **DaVinci Resolve**, **Shotcut** y **Kdenlive** ofrecen edición completa gratuita sin marcas de agua; **CapCut** ofrece flujos ágiles para móvil/escritorio (verifica qué funciones son gratuitas y cuáles de pago en la versión vigente).
+
+#### 5. Ejemplo concreto
+- Una creadora que graba parte de su video en teléfono (a `30 fps`) y descarga clips IA (a `24 fps`) unifica la línea de tiempo en `1080 × 1920` a `30 fps` antes de exportar, evitando saltos de calidad y manteniendo tamaño manejable para subir con Wi-Fi estable.
+
+#### 6. Errores frecuentes o confusiones
+- **Exportar con barras negras laterales** porque el proyecto quedó en `16:9` horizontal.
+- **Usar *zoom* digital excesivo sobre imágenes pequeñas:** revela píxeles borrosos de inmediato.
+
+#### 7. Resumen de ideas esenciales
+- Configura desde el primer minuto en `1080 × 1920` (`9:16`), `MP4 / H.264 / AAC / 30 fps`.
+- Mantén archivos ordenados en carpetas por episodio (`01_guion`, `02_visuales`, `03_audio`, `04_export`).
+
+---
+
+### Lección 4.2: Edición creativa, ritmo visual y subtítulos legibles
+
+#### 1. Título
+Cortes con propósito, eliminación de tiempos muertos y diseño de subtítulos
+
+#### 2. Objetivo
+Aplicar ritmo de montaje para sostener la atención sin saturar al espectador y diseñar subtítulos claros dentro de las zonas seguras móviles.
+
+#### 3. Explicación conceptual completa
+Editar bien no es agregar 50 transiciones llamativas: es **recortar todo lo que no hace avanzar la historia, el chiste o la explicación**. En una narración vertical funciona el **corte limpio** (*cut*) que elimina pausas accidentales o respiros largos, combinado con **variaciones visuales cada 2 a 5 segundos** (cambio de encuadre, acercamiento sutil, gráfico de apoyo o reacción de personaje).
+
+Además, una parte considerable de la audiencia inicia el video con volumen bajo o en silencio: los **subtítulos revisados** no son un adorno, sino una herramienta de retención y accesibilidad.
+
+#### 4. Desarrollo de los conceptos principales
+- **Tres tipos de cortes clave:**
+  - *Jump cut* limpio: elimina silencios muertos entre frases.
+  - *Corte en J* (*J-cut*): el audio de la siguiente escena entra unas décimas de segundo antes que la imagen, suavizando el paso.
+  - *Reencuadre dinámico (100 % → 112 %):* resalta una frase clave en una misma toma sin distraer.
+- **Reglas de oro para subtítulos en TikTok:**
+  - Máximo **2 líneas cortas** por bloque (3 a 6 palabras visibles por golpe).
+  - Tipografía sans-serif gruesa y limpia, **alto contraste** (texto blanco con contorno o caja oscura semitransparente).
+  - **Revisión ortográfica obligatoria:** corrige siempre los errores de transcripción automática (nombres propios, siglas, `$MXN`, porcentajes con espacio como `15 %`).
+  - **Ubicación segura:** tercio medio-bajo por encima de la descripción de TikTok, nunca pegado al borde inferior ni a la columna derecha de iconos.
+
+#### 5. Ejemplo concreto
+- En un video educativo sobre impuestos básicos en México, el subtítulo automático escribe *«resico»* en minúscula y *«sat»* como *«sal»*. Al corregir manualmente a `RESICO` y `SAT`, la pieza transmite profesionalismo inmediato y evita confusiones.
+
+#### 6. Errores frecuentes o confusiones
+- **Colocar subtítulos en el extremo inferior:** quedan completamente cubiertos por el texto de la publicación y el nombre de usuario.
+- **Abusar de efectos parpadeantes o palabras rebotando en exceso:** cansa la vista y dificulta la lectura.
+
+#### 7. Resumen de ideas esenciales
+- Prioriza cortes limpios y microcambios con intención narrativa sobre transiciones recargadas.
+- Revisa ortografía, contraste y zona segura en cada bloque de subtítulos.
+
+---
+
+### Lección 4.3: Diseño de audio, voz y licencias musicales
+
+#### 1. Título
+Jerarquía sonora, limpieza de voz y uso legal de música y efectos
+
+#### 2. Objetivo
+Lograr una mezcla clara donde la voz siempre se entienda sobre la música y elegir pistas y efectos con licencias adecuadas para cuentas personales o comerciales.
+
+#### 3. Explicación conceptual completa
+Un espectador tolera una imagen sencilla durante más tiempo que un audio molesto o incomprensible. En la mezcla vertical la **voz (narración o diálogo) es la protagonista absoluta**. Como referencia práctica en la mayoría de editores:
+- **Voz principal:** aproximadamente entre `-6 dB` y `-12 dB` (picos cercanos a `-3 dB` sin saturar en rojo).
+- **Efectos sonoros (*SFX*):** alrededor de `-12 dB` a `-18 dB` (apoyan, no asustan).
+- **Música de fondo:** entre `-22 dB` y `-28 dB` bajo voz hablada (nunca compitiendo en el mismo volumen).
+
+#### 4. Desarrollo de los conceptos principales
+- **Limpieza rápida (gratuita en Audacity o DaVinci Resolve):** reducción ligera de ruido de fondo, corte de graves retumbantes (*filtro paso alto* cerca de 80 Hz) y nivelación suave (*compresor*) para que el volumen sea estable en altavoces pequeños de celular.
+- **Licencias musicales según tipo de cuenta:**
+  - *Cuentas personales/creadores:* pueden usar la biblioteca general de TikTok dentro de la app, aunque para monetización externa o multiplataforma conviene música libre o **Creative Commons** con atribución correcta.
+  - *Cuentas de empresa (Business) y contenido comercial/patrocinado:* deben utilizar únicamente la **Biblioteca de Música Comercial de TikTok (*Commercial Music Library*)** o pistas con licencia comercial adquirida/libre verificable.
+
+#### 5. Ejemplo concreto
+- Una creadora que colabora con una marca de café evita añadir una canción pop famosa desde su editor externo y selecciona una pista instrumental limpia de la **Biblioteca de Música Comercial de TikTok** o de una biblioteca libre con licencia comercial documentada, previniendo silencios o reclamos legales.
+
+#### 6. Errores frecuentes o confusiones
+- **Poner la música al mismo volumen que la voz:** obliga al usuario a esforzarse y provoca abandono inmediato.
+- **Suponer que «si está en TikTok puedo usarlo en anuncios pagados o en YouTube»:** cada plataforma y uso comercial tiene licencias distintas.
+
+#### 7. Resumen de ideas esenciales
+- Mezcla siempre priorizando la claridad de la voz y valida en altavoz normal de teléfono antes de publicar.
+- Verifica si tu cuenta y publicación requieren música con licencia comercial.
+
+---
+
+### Lección 4.4: Optimización para publicación: portadas, SEO en TikTok, hashtags y CTA
+
+#### 1. Título
+Empaquetado inteligente para búsqueda interna (*TikTok SEO*) y conversión en el perfil
+
+#### 2. Objetivo
+Configurar portadas coherentes, títulos/descripciones ricas en palabras clave reales, hashtags pertinentes y llamados a la acción naturales.
+
+#### 3. Explicación conceptual completa
+TikTok ya no solo distribuye por el *feed Para ti*: una proporción creciente de usuarios lo utiliza como **buscador visual** (*«mejores cafeterías en CDMX»*, *«cómo usar TikTok Studio»*, *«reseña micrófono económico»*). El **SEO en TikTok** consiste en ayudar tanto a las personas como al sistema a entender exactamente de qué trata tu video mediante cuatro señales coherentes: **lo que dices en los primeros segundos**, **el texto que aparece en pantalla**, **la descripción natural** y **los hashtags específicos**.
+
+#### 4. Desarrollo de los conceptos principales
+- **Portada (*thumbnail*) legible en la cuadrícula del perfil:** elige un fotograma nítido con expresión clara y un título breve de **3 a 5 palabras** centrado dentro del recorte cuadrado/vertical de la vista de perfil. Mantener un estilo tipográfico coherente facilita explorar series.
+- **Descripción clara (en lugar de bloques de relleno):** escribe 1 o 2 frases directas incluyendo la palabra clave principal de forma natural (*«Cómo configurar subtítulos en TikTok Studio desde el celular para que no queden cortados»*).
+- **Hashtags con criterio (3 a 5 relevantes):** combina 1–2 amplios de tu sector (`#creadordecontenido`, `#tiktokstudio`) con 2–3 específicos del tema o ciudad (`#emprendedoresmexico`, `#guionvideo`). Evita saturar con `#fyp #parati #viral` sin relación temática.
+- **Llamado a la acción (*CTA*) natural:** pide **una sola acción** vinculada al valor del video (p. ej., *«¿Qué parte te cuesta más al editar? Te leo en comentarios»* o *«Guárdalo para revisarlo antes de subir tu próximo video»*).
+
+#### 5. Ejemplo concreto
+- En lugar de una descripción vacía como *«Nuevo video!! #fyp #viral #humor»*, una cuenta de recetas saludables escribe: *«Desayuno alto en proteína en 5 minutos sin horno. Ideal si sales temprano a trabajar. #recetasfaciles #desayunosaludable #cocinapractica»*.
+
+#### 6. Errores frecuentes o confusiones
+- **Poner 20 hashtags irrelevantes:** confunde la categorización del video y ensucia la lectura.
+- **Pedir al mismo tiempo *like*, comentario, guardado, seguido y clic en enlace:** cuando se piden cinco cosas, el usuario no hace ninguna.
+
+#### 7. Resumen de ideas esenciales
+- Alinea voz, texto inicial, descripción y hashtags en torno a la búsqueda real del usuario.
+- Una portada consistente y un único CTA claro elevan la experiencia al visitar el perfil.
+
+---
+
+### Lección 4.5: Adaptación multiplataforma (Reels y Shorts) y accesibilidad
+
+#### 1. Título
+Reutilización profesional del archivo maestro y diseño inclusivo para audiencias diversas
+
+#### 2. Objetivo
+Exportar un archivo maestro limpio para distribuir en TikTok, Instagram Reels y YouTube Shorts sin marcas de agua, incorporando prácticas reales de accesibilidad.
+
+#### 3. Explicación conceptual completa
+Grabar o editar una pieza profesional lleva esfuerzo; limitarla a un solo canal cuando puede servir en tres desperdicia trabajo valioso. La clave es el **flujo de archivo maestro sin marca de agua**: exportas el video final desde tu editor (sin logotipos de TikTok ni textos de «sígueme en TikTok»), lo subes de forma nativa a cada plataforma y ajustas en cada una la **descripción, portada, hashtags y audio nativo** si corresponde.
+
+#### 4. Desarrollo de los conceptos principales
+- **Checklist rápido de adaptación multiplataforma:**
+  - *TikTok:* portada vertical con zona de perfil limpia, etiqueta AIGC si aplica, *CTA* alineado a serie o TikTok Shop.
+  - *Instagram Reels:* verificar recorte `4:5` en la cuadrícula principal para que el título de portada no quede cortado; tono cercano para guardar/enviar por DM.
+  - *YouTube Shorts:* título directo y buscable (menos de 60 caracteres), descripción clara con contexto útil.
+- **Accesibilidad básica (estándar W3C WAI adaptado a móvil):**
+  - Subtítulos sincronizados y sin errores (benefician a personas con discapacidad auditiva y a quienes miran sin audio).
+  - Contraste alto entre texto y fondo (evitar letra blanca sobre cielo blanco o gris claro sobre beige).
+  - Evitar destellos rápidos repetitivos y mantener una velocidad de lectura cómoda.
+  - Añadir texto alternativo (*alt text*) descriptivo cuando la plataforma lo ofrezca.
+
+#### 5. Ejemplo concreto
+- Una cuenta educativa exporta su archivo maestro limpio en `.MP4` (`1080 × 1920`). En TikTok usa el llamado *«¿Quieres el episodio 4 de la serie?»*; en YouTube Shorts titula *«Cómo crear subtítulos legibles en 30 segundos»* para captar búsqueda directa; en Reels ajusta el recorte `4:5` de portada para su feed.
+
+#### 6. Errores frecuentes o confusiones
+- **Descargar el video ya subido a TikTok y subirlo con marca de agua a Reels o Shorts:** afecta percepción profesional y puede limitar recomendación.
+- **Usar tipografías delgadas y colores pastel sobre fondos claros:** excluye a personas con baja visión y reduce retención móvil.
+
+#### 7. Resumen de ideas esenciales
+- Conserva siempre un archivo maestro limpio en `.MP4` sin marcas de agua.
+- La accesibilidad (subtítulos revisados, contraste alto y lectura cómoda) amplía tu audiencia real y mejora el rendimiento.
+
+---
+
+### Lección 4.6: Publicación profesional, normas de la comunidad y transparencia
+
+#### 1. Título
+Verificación previa al lanzamiento, cumplimiento de normas y divulgación responsable
+
+#### 2. Objetivo
+Realizar una revisión previa a la publicación que proteja el estado de la cuenta frente a infracciones, reclamos o errores técnicos.
+
+#### 3. Explicación conceptual completa
+Una cuenta en buen estado es el activo más valioso de un creador: sin él se pierden el alcance y el acceso a herramientas de monetización. Dedicar **tres minutos a una lista de verificación previa** evita borrar y resubir videos por descuidos evitables o recibir avisos por incumplir las **Normas de la Comunidad de TikTok**.
+
+#### 4. Desarrollo de los conceptos principales
+- **Puntos críticos de las Normas de la Comunidad (panorama general):**
+  - No promover actividades peligrosas, acoso, odio, autolesiones ni desinformación dañina.
+  - Respetar propiedad intelectual (música, fragmentos de películas, marcas registradas y obras ajenas sin permiso).
+  - No usar prácticas engañosas (sorteos falsos, manipulación artificial de métricas, suplantación).
+- **Lista de verificación pre-publicación (8 pasos):**
+  1. Reproducir el archivo completo en teléfono (con audio **y** en silencio).
+  2. Revisar subtítulos, cifras, `$MXN` y zonas seguras.
+  3. Confirmar licencia de música y ausencia de marcas de agua ajenas.
+  4. Elegir portada clara y legible en cuadrícula.
+  5. Redactar descripción con palabras clave naturales + 3–5 hashtags relevantes.
+  6. Activar **etiqueta de contenido generado por IA** si la pieza contiene escenas sintéticas realistas.
+  7. Activar **divulgación de contenido comercial/patrocinado** si existe pago, comisión, canje o producto propio (detalle ampliado en Módulo 6).
+  8. Verificar configuración de comentarios, dúos/pegar y visibilidad (`Público`, `Amigos` o `Programado` en TikTok Studio).
+
+#### 5. Ejemplo concreto
+- Antes de publicar un video donde reseña un audífono recibido por cortesía de una marca, un creador revisa el audio, corrige un precio mal escrito (`$450 MXN`), selecciona la portada clara y activa la **etiqueta de divulgación de contenido promocional**, manteniendo total transparencia ante su comunidad y la plataforma.
+
+#### 6. Errores frecuentes o confusiones
+- **Borrar un video a los 10 minutos porque tuvo pocas vistas:** en ocasiones la distribución toma horas; además, borrar y resubir en serie no suele mejorar resultados.
+- **No revisar la vista previa de publicación en el teléfono:** un error tipográfico en el título de portada se nota mucho más en el perfil público.
+
+#### 7. Resumen de ideas esenciales
+- Una revisión de 3 minutos antes de publicar protege la calidad editorial y la salud de la cuenta.
+- El cumplimiento de normas comunitarias, licencias y etiquetas de transparencia habilita el crecimiento y la monetización a largo plazo.
+
+---
+
+## D. Práctica autogestiva sugerida
+
+- **Ejercicio breve (sin entrega obligatoria):** Prepara una **lista de verificación pre-publicación personalizada** con tu estándar técnico (`1080 × 1920`, `30 fps`, `H.264 / AAC`), tus niveles aproximados de mezcla (voz, SFX, música), estilo de portada y los dos interruptores de transparencia (IA y divulgación comercial). Úsala para auditar tu próximo video o un borrador de prueba antes de publicarlo.
+
+---
+
+## E. Evaluación del módulo
+
+Responde las siguientes 10 preguntas seleccionando una sola opción (A, B, C o D).
+
+### Pregunta 1
+¿Cuál es la configuración de exportación vertical más compatible y confiable para subir piezas nítidas a TikTok, Reels y Shorts?
+- A) `640 × 360` horizontal en formato `.AVI`.
+- B) `1080 × 1920` (`9:16`), contenedor `.MP4`, códec `H.264`, `30 fps` y audio `AAC` a `48 kHz`.
+- C) Imagen fija `.GIF` sin sonido.
+- D) Resolución `4000 × 2000` cuadrada con barras negras.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Este estándar ofrece excelente relación calidad-peso y minimiza pérdidas al ser recomprimido por las plataformas verticales.
+
+### Pregunta 2
+En edición de contenido vertical, ¿cuál es el objetivo principal de los **cortes limpios** y los cambios visuales cada 2 a 5 segundos?
+- A) Marear al espectador con efectos giratorios constantes.
+- B) Eliminar tiempos muertos y sostener el interés narrativo sin saturar la vista.
+- C) Ocultar la voz del presentador con música muy alta.
+- D) Reducir el contraste de los subtítulos.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El ritmo ágil con propósito editorial evita monotonía y mantiene el foco en el mensaje principal.
+
+### Pregunta 3
+¿Qué práctica es **indispensable** al usar subtítulos automáticos generados por el editor o la plataforma?
+- A) Publicarlos sin leerlos porque la IA nunca se equivoca.
+- B) Escribirlos en letra muy pequeña pegados al borde inferior derecho.
+- C) Revisar ortografía, siglas, precios (`$MXN`), contraste visual y ubicarlos dentro de zonas seguras en máximo 2 líneas cortas.
+- D) Usar diez colores distintos en una sola palabra.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** La revisión manual evita errores vergonzosos o técnicos y garantiza legibilidad tanto con sonido como en silencio.
+
+### Pregunta 4
+En la mezcla sonora de un video hablado para redes sociales, ¿cuál es la jerarquía de volumen correcta?
+- A) Música al máximo, efectos al máximo y voz casi inaudible.
+- B) Voz principal protagonista (`-6` a `-12 dB` orientativo), efectos sutiles por debajo (`-12` a `-18 dB`) y música de fondo discreta (`-22` a `-28 dB`).
+- C) Todos los canales saturando en zona roja.
+- D) Eliminar siempre cualquier pista de voz.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Una voz clara y cómoda es clave para la retención; la música y los SFX acompañan sin competir.
+
+### Pregunta 5
+Si tu cuenta es de empresa (*Business*) o estás publicando un video patrocinado/comercial en TikTok, ¿qué música debes utilizar?
+- A) Cualquier canción famosa extraída sin permiso de un video musical.
+- B) Únicamente música de la Biblioteca de Música Comercial de TikTok o pistas con licencia comercial verificable.
+- C) Audios descargados de otras cuentas sin revisar derechos.
+- D) Cualquier pista de película comercial recortada a 30 segundos.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El uso comercial exige licencias comerciales específicas para evitar silencios, bajas o reclamos legales.
+
+### Pregunta 6
+¿Qué elementos deben alinearse entre sí para aplicar correctamente el **SEO nativo en TikTok**?
+- A) Palabras clave distintas e inventadas que nadie busca.
+- B) Lo que se dice en los primeros segundos, el texto en pantalla, una descripción natural y de 3 a 5 hashtags específicos y relevantes.
+- C) Solo 30 hashtags genéricos como `#viral #fyp #parati`.
+- D) Únicamente emojis sin ninguna palabra de contexto.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La coherencia entre audio, texto visual, descripción y hashtags facilita que TikTok comprenda y muestre el video ante búsquedas reales.
+
+### Pregunta 7
+¿Cuál es la manera más recomendable de reutilizar un video de TikTok en Instagram Reels y YouTube Shorts?
+- A) Descargarlo desde TikTok con marca de agua y subirlo así a las demás redes.
+- B) Conservar un archivo maestro limpio en `.MP4` sin marcas de agua, subirlo de forma nativa a cada red y adaptar portada, título y descripción.
+- C) Grabar la pantalla del teléfono reproduciendo el TikTok original.
+- D) Subir el mismo enlace de TikTok como imagen estática.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Subir el maestro nativo preserva calidad, evita marcas de agua ajenas y permite adaptar el empaquetado a cada plataforma.
+
+### Pregunta 8
+¿Qué práctica de accesibilidad beneficia tanto a personas con discapacidad auditiva como a quienes navegan en silencio en transporte público?
+- A) Usar letra blanca sobre fondo blanco sin contorno.
+- B) Incluir subtítulos revisados y sincronizados con alto contraste y velocidad de lectura cómoda.
+- C) Agregar luces estroboscópicas rápidas en toda la pantalla.
+- D) Hablar al doble de velocidad para acortar el video.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Los subtítulos bien diseñados y legibles hacen el contenido inclusivo y elevan la retención en contextos cotidianos de consumo móvil.
+
+### Pregunta 9
+Al usar una portada (*thumbnail*) para organizar una serie en tu perfil de TikTok, ¿qué característica es más efectiva?
+- A) Dejar un fotograma borroso con ojos cerrados al azar.
+- B) Seleccionar un fotograma nítido con título breve (3 a 5 palabras) centrado y tipografía coherente entre episodios.
+- C) Colocar un párrafo entero en la parte inferior de la imagen.
+- D) Usar una captura de pantalla negra sin texto.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Una portada legible y coherente ayuda al visitante a comprender la temática del perfil y encontrar episodios de una serie fácilmente.
+
+### Pregunta 10
+¿Qué dos etiquetas o divulgaciones conviene verificar en el paso final antes de publicar cuando apliquen?
+- A) Contraseña del correo y dirección particular.
+- B) Divulgación de contenido generado por IA (cuando hay escenas sintéticas realistas) y divulgación de contenido comercial/patrocinado (cuando hay pago, comisión o canje).
+- C) Número de tarjeta bancaria y nombre de la mascota.
+- D) Etiqueta de archivo oculto y volumen en cero.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Ambas etiquetas cumplen políticas de transparencia de TikTok, protegen la integridad de la cuenta y sostienen la confianza de la audiencia.
+
+---
+
+## F. Cierre
+
+- **Síntesis del módulo:** Aprendiste a configurar y exportar en estándar vertical `9:16` (`MP4 / H.264 / AAC`), editar con cortes limpios y subtítulos revisados en zonas seguras, mezclar voz/SFX/música respetando licencias comerciales, optimizar con SEO nativo de TikTok, adaptar el archivo maestro a Reels/Shorts con accesibilidad y ejecutar una revisión pre-publicación ética.
+- **Conceptos clave:** Estándar `1080 × 1920`, corte limpio y *J-cut*, jerarquía sonora, licencia comercial musical, TikTok SEO, portada coherente, archivo maestro sin marca de agua, accesibilidad W3C WAI y revisión pre-publicación.
+- **Referencias utilizadas:**
+  - Blackmagic Design. (s. f.). *DaVinci Resolve Official Training*. https://www.blackmagicdesign.com/products/davinciresolve/training
+  - Audacity Team. (s. f.). *Audacity Reference Manual*. https://manual.audacityteam.org/
+  - YouTube Help (Google). (s. f.). *Recommended upload encoding settings*. https://support.google.com/youtube/answer/1722171
+  - W3C WAI. (s. f.). *Making Audio and Video Media Accessible*. https://www.w3.org/WAI/media/av/
+  - Creative Commons. (s. f.). *About CC Licenses*. https://creativecommons.org/share-your-work/cclicenses/

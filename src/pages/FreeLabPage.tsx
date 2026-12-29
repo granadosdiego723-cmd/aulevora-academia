@@ -62,7 +62,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
     crisp: 'cubic-bezier(0.25, 1, 0.5, 1)',
   };
 
-  // Lab 3: Starter Learning Pathway Simulator (anchored to the 8 official AULEVORA courses)
+  // Lab 3: Starter Learning Pathway Simulator (anchored to the 9 official AULEVORA courses)
   const [targetSchool, setTargetSchool] = useState<SchoolId>('ai-technology');
   const [learningGoal, setLearningGoal] = useState<LearningGoal>('Fundamentos esenciales');
   const [weeklyHours, setWeeklyHours] = useState(4);
@@ -124,7 +124,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                 Experimenta nuestra forma de aprender en tiempo real
               </h1>
               <p className="text-sm sm:text-base text-[#F4F5FA]/82 leading-relaxed">
-                Tres espacios interactivos abiertos a cualquier visitante. Ajusta parámetros, observa resultados al instante y descubre los 8 programas oficiales de AULEVORA conectados.
+                Tres espacios interactivos abiertos a cualquier visitante. Ajusta parámetros, observa resultados al instante y descubre los 9 programas oficiales de AULEVORA conectados.
               </p>
             </div>
           </div>

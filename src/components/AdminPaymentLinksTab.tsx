@@ -78,7 +78,7 @@ export function AdminPaymentLinksTab({
   const [waNumberInput, setWaNumberInput] = useState(OFFICIAL_WHATSAPP_NUMBER);
   const [savingWa, setSavingWa] = useState(false);
 
-  // Centralized General Payment Link state (Priority 2 fallback for all 8 AU courses)
+  // Centralized General Payment Link state (Priority 2 fallback for all AU courses)
   const [gProvider, setGProvider] = useState('');
   const [gUrl, setGUrl] = useState('');
   const [gPriceMxn, setGPriceMxn] = useState('250');
@@ -342,7 +342,7 @@ export function AdminPaymentLinksTab({
 
   return (
     <div className="space-y-8">
-      {/* CENTRALIZED GENERAL PAYMENT LINK (PRIORITY 2 FALLBACK FOR ALL 8 AU PROGRAMS) */}
+      {/* CENTRALIZED GENERAL PAYMENT LINK (PRIORITY 2 FALLBACK FOR ALL AU PROGRAMS) */}
       <section className="bg-[#10162B] border border-[#3B82F6]/45 rounded-2xl p-6 space-y-5 shadow-[0_0_32px_-16px_rgba(59,130,246,0.45)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
           <div className="space-y-1">
@@ -614,7 +614,7 @@ export function AdminPaymentLinksTab({
         <div className="rounded-xl bg-[#090F20] border border-white/10 p-4 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-mono-tabular uppercase text-[#93C5FD]">
-              Programas que usan actualmente el enlace general ({coursesUsingGeneral.length}/8)
+              Programas que usan actualmente el enlace general ({coursesUsingGeneral.length}/{COURSES.length})
             </span>
             <span className="text-[#AEB8C6]">
               Los programas con enlace individual activo siempre tienen prioridad.
@@ -641,7 +641,7 @@ export function AdminPaymentLinksTab({
         </div>
       </section>
 
-      {/* Official WhatsApp Configuration + 8-Course Link Coverage */}
+      {/* Official WhatsApp Configuration + Course Link Coverage */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form
           onSubmit={handleSaveWhatsApp}
@@ -674,7 +674,7 @@ export function AdminPaymentLinksTab({
 
         <div className="bg-[#101426] hairline-border rounded-2xl p-6 space-y-3">
           <h3 className="font-display text-base font-semibold text-[#FFFFFF]">
-            Cobertura efectiva de pago (8 programas AU)
+            Cobertura efectiva de pago (9 programas AU)
           </h3>
           <p className="text-xs text-[#C4CAD4]">
             Haz clic en cualquier programa para crear o editar su enlace individual ($250 MXN).

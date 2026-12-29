@@ -14,7 +14,7 @@ Base de datos configurada en `firebase-applet-config.json`:
 | :--- | :--- | :--- | :--- |
 | `users/{userId}` | Perfil de cuenta (`uid`, `displayName`, `email`, `role`, `status`) | Dueño o `SUPER_ADMIN` | Dueño (sin cambiar rol ni suplantar correo) / `SUPER_ADMIN` |
 | `users/{userId}/authorizedCourses/{courseId}` | Programas `AU-*` autorizados tras pago real | Dueño o `SUPER_ADMIN` | Solo `SUPER_ADMIN` / servidor |
-| `users/{userId}/courseProgress/{courseCode}` | Progreso persistente del estudiante en los 8 programas (`AU-AI-101`…`AU-AV-101`) | Dueño o `SUPER_ADMIN` | Dueño verificado (validación estricta en `firestore.rules`) |
+| `users/{userId}/courseProgress/{courseCode}` | Progreso persistente del estudiante en los 9 programas (`AU-AI-101`…`AU-LR-101`) | Dueño o `SUPER_ADMIN` | Dueño verificado (validación estricta en `firestore.rules`) |
 | `paymentLinks/{linkId}` | Enlaces de pago individuales por curso y enlace general centralizado (`general_default`) | Solo `SUPER_ADMIN` | Solo `SUPER_ADMIN` |
 | `paymentSettings/publicStore` | Configuración comercial pública (WhatsApp oficial, enlaces activos y enlace general activo) | Público | Solo `SUPER_ADMIN` |
 | `enrollments` / `payments` / `auditLogs` | Solicitudes, pagos confirmados y bitácora inmutable | Dueño o `SUPER_ADMIN` | Según `firestore.rules` |

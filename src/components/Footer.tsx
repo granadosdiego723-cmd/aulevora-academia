@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { LegalDocSlug, PageRoute, SchoolId } from '../types/academy';
-import { SCHOOLS } from '../data/academyData';
+import { COURSES, SCHOOLS } from '../data/academyData';
 import { AulevoraLogo } from './AulevoraLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import {
@@ -55,7 +55,7 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
               Aprende. Crea. Transforma.
             </p>
             <p className="text-sm text-[#C4CAD4] leading-relaxed max-w-md">
-              Academia digital con 8 programas académicos en modalidad <strong className="text-[#FFFFFF]">100 % asíncrona</strong>:
+              Academia digital con {COURSES.length} cursos oficiales en modalidad <strong className="text-[#FFFFFF]">100 % asíncrona</strong>:
               sin clases en vivo ni horarios fijos. Aprende a tu propio ritmo desde cualquier dispositivo.
             </p>
               <a
@@ -101,7 +101,9 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
               Áreas de Formación
             </h2>
             <ul className="space-y-2.5 text-sm">
-              {SCHOOLS.map((school) => (
+              {SCHOOLS.filter((school) =>
+                COURSES.some((course) => course.schoolId === school.id)
+              ).map((school, idx) => (
                 <li key={school.id}>
                   <button
                     type="button"
@@ -109,7 +111,7 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
                     className="text-[#C4CAD4] hover:text-[#60A5FA] transition-colors cursor-pointer text-left"
                   >
                     <span className="font-mono-tabular text-xs font-semibold mr-2 text-[#60A5FA]">
-                      {school.index}.
+                      0{idx + 1}.
                     </span>
                     {school.shortName}
                   </button>

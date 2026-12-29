@@ -453,13 +453,13 @@ export const PRACTICAL_WORKSHOPS_PART_2: PracticalWorkshopConfig[] = [
   },
 
   // =========================================================================
-  // 7. AU-WR-101 — Creación de Novelas con Inteligencia Artificial
+  // 7. AU-WR-101 — Escritura de Novelas de Ficción con Inteligencia Artificial
   // =========================================================================
   {
     id: 'workshop-AU-WR-101',
     courseCode: 'NX-WR-101',
     officialAuCode: 'AU-WR-101',
-    courseTitle: 'Creación de Novelas con Inteligencia Artificial',
+    courseTitle: 'Escritura de Novelas de Ficción con Inteligencia Artificial',
     curricularPlacement: 'Unidad práctica integradora (conserva los 5 módulos oficiales de AU-WR-101)',
     projectName: 'Escribe y desarrolla una escena completa de una novela',
     estimatedTime: '90 a 120 minutos',

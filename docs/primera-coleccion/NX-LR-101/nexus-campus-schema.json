@@ -1,0 +1,181 @@
+{
+  "schema_version": "2.0",
+  "course_id": "lit-literatura-redaccion-ia",
+  "internal_code": "NX-LR-101",
+  "course_code": "AU-LR-101",
+  "title": "Literatura y Redacción Creativa con Inteligencia Artificial",
+  "school": "AULEVORA Education & Human Development",
+  "school_id": "education-human",
+  "area": "Humanidades, Literatura y Creatividad Digital",
+  "level": "Universitario introductorio e intermedio",
+  "modality": "100 % Asíncrona",
+  "price_mxn": 250,
+  "duration_hours": 12,
+  "description": "Curso integral de humanidades, literatura universal, análisis textual, escritura creativa en múltiples géneros (poesía, microficción, cuento breve, ensayo, crónica, opinión), redacción académica y profesional, uso crítico y ético de inteligencia artificial en escritura y producción editorial digital.",
+  "prerequisites": [
+    "No se requieren conocimientos previos de teoría literaria ni experiencia previa con herramientas de IA."
+  ],
+  "objectives": [
+    "Comprender los fundamentos de la literatura, la historia literaria, los géneros y las reglas de gramática, ortografía, puntuación y redacción clara.",
+    "Analizar obras narrativas, poéticas y argumentativas identificando figuras retóricas, corrientes literarias y redactando reseñas fundamentadas.",
+    "Crear textos originales en poesía, microficción, cuento breve, memoria reflexiva, ensayo, crónica y columna de opinión desarrollando una voz propia.",
+    "Redactar documentos académicos, profesionales y digitales con argumentación lógica, normas APA y prevención del plagio.",
+    "Integrar herramientas de inteligencia artificial de manera crítica, verificable y ética en ideación, corrección, análisis e investigación documental.",
+    "Ejecutar el ciclo editorial completo: corrección ortotipográfica y de estilo, diseño de PDF, publicación digital y portafolio de escritura."
+  ],
+  "modules": [
+    {
+      "module_id": "01_MODULO_1",
+      "number": 1,
+      "title": "Fundamentos de la Literatura, el Lenguaje y la Expresión Escrita",
+      "duration": "2 horas",
+      "description": "Función cultural y estética de la literatura, evolución histórica universal y latinoamericana, géneros literarios, fundamentos de redacción, gramática, ortografía, lectura comprensiva y organización del pensamiento escrito.",
+      "learning_objectives": [
+        "Explicar la función estética, cultural e identitaria de la literatura.",
+        "Situar los principales periodos de la historia literaria universal, latinoamericana y mexicana.",
+        "Aplicar claridad, coherencia, cohesión, gramática y ortografía normativa en párrafos y discursos escritos."
+      ],
+      "lessons": [
+        { "lesson_id": "1.1", "title": "Introducción a la literatura" },
+        { "lesson_id": "1.2", "title": "Historia y evolución de la literatura" },
+        { "lesson_id": "1.3", "title": "Géneros literarios" },
+        { "lesson_id": "1.4", "title": "Fundamentos de la redacción" },
+        { "lesson_id": "1.5", "title": "Gramática y estructura del lenguaje" },
+        { "lesson_id": "1.6", "title": "Ortografía y puntuación" },
+        { "lesson_id": "1.7", "title": "Lectura y comprensión textual" },
+        { "lesson_id": "1.8", "title": "Pensamiento y expresión escrita" }
+      ],
+      "quiz": { "quiz_id": "01_MODULO_1", "questions_count": 10 }
+    },
+    {
+      "module_id": "02_MODULO_2",
+      "number": 2,
+      "title": "Análisis Literario, Interpretación y Cultura Escrita",
+      "duration": "2 horas",
+      "description": "Métodos de interpretación textual, análisis narrativo y poético, figuras retóricas, movimientos literarios, tradiciones universales y latinoamericanas, lectura crítica y redacción de reseñas literarias.",
+      "learning_objectives": [
+        "Distinguir la lectura espontánea del análisis literario sustentado en evidencias textuales.",
+        "Analizar elementos narrativos, recursos poéticos y once figuras retóricas fundamentales.",
+        "Contrastar movimientos literarios y redactar reseñas críticas equilibradas."
+      ],
+      "lessons": [
+        { "lesson_id": "2.1", "title": "Introducción al análisis literario" },
+        { "lesson_id": "2.2", "title": "Análisis de textos narrativos" },
+        { "lesson_id": "2.3", "title": "Análisis de poesía" },
+        { "lesson_id": "2.4", "title": "Recursos literarios y figuras retóricas" },
+        { "lesson_id": "2.5", "title": "Corrientes y movimientos literarios" },
+        { "lesson_id": "2.6", "title": "Literatura universal y latinoamericana" },
+        { "lesson_id": "2.7", "title": "Lectura crítica y pensamiento interpretativo" },
+        { "lesson_id": "2.8", "title": "Reseña y comentario literario" }
+      ],
+      "quiz": { "quiz_id": "02_MODULO_2", "questions_count": 10 }
+    },
+    {
+      "module_id": "03_MODULO_3",
+      "number": 3,
+      "title": "Escritura Creativa y Desarrollo de la Voz Propia",
+      "duration": "2 horas",
+      "description": "Experimentación literaria en múltiples géneros breves y no ficcionales: poesía, microficción, cuento corto, escritura personal, ensayo, crónica, columna de opinión y desarrollo de un estilo propio.",
+      "learning_objectives": [
+        "Aplicar estrategias de creatividad verbal, poesía contemporánea y síntesis narrativa.",
+        "Producir escritura personal, ensayos argumentativos, crónicas veraces y textos de opinión.",
+        "Consolidar una voz propia mediante control de ritmo, tono y revisión auditiva."
+      ],
+      "lessons": [
+        { "lesson_id": "3.1", "title": "Fundamentos de la escritura creativa" },
+        { "lesson_id": "3.2", "title": "Escritura poética" },
+        { "lesson_id": "3.3", "title": "Microficción y cuento breve" },
+        { "lesson_id": "3.4", "title": "Escritura personal y expresiva" },
+        { "lesson_id": "3.5", "title": "Ensayo y reflexión" },
+        { "lesson_id": "3.6", "title": "Crónica y narración de la realidad" },
+        { "lesson_id": "3.7", "title": "Escritura de opinión y comunicación argumentativa" },
+        { "lesson_id": "3.8", "title": "Desarrollo de un estilo propio" }
+      ],
+      "quiz": { "quiz_id": "03_MODULO_3", "questions_count": 10 }
+    },
+    {
+      "module_id": "04_MODULO_4",
+      "number": 4,
+      "title": "Redacción Académica, Profesional y Comunicación Escrita",
+      "duration": "2 horas",
+      "description": "Registro académico, elaboración de ensayos universitarios, resúmenes, paráfrasis y síntesis, investigación documental con normas APA, redacción laboral, escritura digital, argumentación lógica sin falacias y revisión por capas.",
+      "learning_objectives": [
+        "Producir ensayos académicos delimitados, resúmenes, paráfrasis fieles y citas APA 7.ª edición.",
+        "Redactar correos, informes, propuestas y contenidos digitales accesibles.",
+        "Construir argumentos válidos, detectar falacias y revisar documentos con control de versiones."
+      ],
+      "lessons": [
+        { "lesson_id": "4.1", "title": "Escritura académica" },
+        { "lesson_id": "4.2", "title": "Elaboración de ensayos académicos" },
+        { "lesson_id": "4.3", "title": "Resúmenes y síntesis" },
+        { "lesson_id": "4.4", "title": "Investigación y escritura documental" },
+        { "lesson_id": "4.5", "title": "Redacción profesional" },
+        { "lesson_id": "4.6", "title": "Comunicación digital escrita" },
+        { "lesson_id": "4.7", "title": "Argumentación y pensamiento crítico" },
+        { "lesson_id": "4.8", "title": "Calidad y revisión de documentos" }
+      ],
+      "quiz": { "quiz_id": "04_MODULO_4", "questions_count": 10 }
+    },
+    {
+      "module_id": "05_MODULO_5",
+      "number": 5,
+      "title": "Inteligencia Artificial Aplicada a la Literatura y la Redacción",
+      "duration": "2 horas",
+      "description": "Modelos de lenguaje, ingeniería de prompts para escritura, apoyo en ideación y corrección de estilo, diálogo analítico literario, verificación documental frente a citas fantasma, ética de autoría y ecosistema modular de herramientas.",
+      "learning_objectives": [
+        "Diseñar prompts estructurados de diagnóstico y exploración preservando la voz personal.",
+        "Verificar fuentes y detectar alucinaciones y citas fantasma en investigación asistida.",
+        "Aplicar principios éticos de autoría humana y combinar herramientas gratuitas sin dependencia única."
+      ],
+      "lessons": [
+        { "lesson_id": "5.1", "title": "Fundamentos de IA aplicada al lenguaje" },
+        { "lesson_id": "5.2", "title": "Ingeniería de prompts para escritura" },
+        { "lesson_id": "5.3", "title": "IA para desarrollar ideas y textos" },
+        { "lesson_id": "5.4", "title": "IA para corrección y edición" },
+        { "lesson_id": "5.5", "title": "IA para análisis literario y comprensión" },
+        { "lesson_id": "5.6", "title": "Investigación y documentación asistida" },
+        { "lesson_id": "5.7", "title": "Ética, autoría y derechos de autor" },
+        { "lesson_id": "5.8", "title": "Herramientas digitales de escritura" }
+      ],
+      "quiz": { "quiz_id": "05_MODULO_5", "questions_count": 10 }
+    },
+    {
+      "module_id": "06_MODULO_6",
+      "number": 6,
+      "title": "Edición, Producción Editorial y Publicación Digital",
+      "duration": "2 horas",
+      "description": "Proceso editorial completo, corrección ortotipográfica y de estilo, diseño tipográfico y preparación de PDF, publicación electrónica, líneas editoriales, sinopsis y difusión cultural, portafolio de escritura y publicaciones personales.",
+      "learning_objectives": [
+        "Ejecutar las etapas del proceso editorial y aplicar normas ortotipográficas del español.",
+        "Diseñar documentos y PDFs legibles con jerarquía tipográfica y control de pruebas.",
+        "Planificar publicaciones digitales, difundir obras y curar un portafolio profesional de escritura."
+      ],
+      "lessons": [
+        { "lesson_id": "6.1", "title": "Fundamentos del proceso editorial" },
+        { "lesson_id": "6.2", "title": "Corrección y revisión de textos" },
+        { "lesson_id": "6.3", "title": "Diseño y presentación de documentos" },
+        { "lesson_id": "6.4", "title": "Publicación digital" },
+        { "lesson_id": "6.5", "title": "Creación de proyectos editoriales" },
+        { "lesson_id": "6.6", "title": "Comunicación y difusión de textos" },
+        { "lesson_id": "6.7", "title": "Portafolio de escritura" },
+        { "lesson_id": "6.8", "title": "Desarrollo de proyectos editoriales personales" }
+      ],
+      "quiz": { "quiz_id": "06_MODULO_6", "questions_count": 10 }
+    }
+  ],
+  "assessments": {
+    "diagnostic_questions": 10,
+    "modular_quizzes": 6,
+    "modular_questions_each": 10,
+    "final_exam_questions": 20,
+    "certification_scenario_questions": 10,
+    "passing_score_percent": 70
+  },
+  "glossary_terms_count": 30,
+  "references_count": 22,
+  "completion_requirements": {
+    "required_modules": 6,
+    "final_quiz_min_percent": 70,
+    "self_paced": true
+  }
+}

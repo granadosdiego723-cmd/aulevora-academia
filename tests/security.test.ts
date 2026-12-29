@@ -170,7 +170,7 @@ function createTestCollectionServer() {
   return { app, persistedAttempts };
 }
 
-test('Phase 1 & 3: All 8 active courses have valid JSON schemas and 100% extractable server quiz keys', () => {
+test('Phase 1 & 3: All 9 active courses have valid JSON schemas and 100% extractable server quiz keys', () => {
   const allModuleIds: CollectionQuizId[] = [
     '01_MODULO_1',
     '02_MODULO_2',
@@ -180,7 +180,7 @@ test('Phase 1 & 3: All 8 active courses have valid JSON schemas and 100% extract
     '06_MODULO_6',
   ];
 
-  assert.equal(ORDERED_COURSE_CODES.length, 8, 'Exactly 8 active courses must be registered');
+  assert.equal(ORDERED_COURSE_CODES.length, 9, 'Exactly 9 active courses must be registered');
 
   for (const code of ORDERED_COURSE_CODES) {
     // Validate JSON schema parses cleanly
@@ -197,22 +197,24 @@ test('Phase 1 & 3: All 8 active courses have valid JSON schemas and 100% extract
     for (let i = 0; i < modCount; i++) {
       const qid = allModuleIds[i];
       const keys = extractQuizAnswerKey(code, qid);
-      assert.equal(keys.length, 5, `${code} ${qid} must have 5 answers`);
+      const expectedModQ = code === 'NX-LR-101' || code === 'NX-TK-101' ? 10 : 5;
+      assert.equal(keys.length, expectedModQ, `${code} ${qid} must have ${expectedModQ} answers`);
     }
     const finalKeys = extractQuizAnswerKey(code, 'EXAMEN_FINAL');
     assert.equal(finalKeys.length, 20, `${code} EXAMEN_FINAL must have 20 answers`);
   }
 });
 
-test('Commercial Catalog & Privacy: Exactly 8 active programs at $250 MXN, 33 archived preserved, visual kits active, zero founder PII in public source', () => {
-  assert.equal(COURSES.length, 8, 'Public catalog must expose exactly 8 active programs');
-  assert.equal(ARCHIVED_COURSES.length, 33, 'Legacy 33 courses must remain archived without deletion');
-  assert.equal(ALL_COURSES.length, 41);
+test('Commercial Catalog & Privacy: Exactly 9 active programs at $250 MXN, 35 archived preserved, visual kits active, zero founder PII in public source', () => {
+  assert.equal(COURSES.length, 9, 'Public catalog must expose exactly 9 active programs');
+  assert.equal(ARCHIVED_COURSES.length, 35, 'Legacy 35 courses must remain archived without deletion');
+  assert.equal(ALL_COURSES.length, 44);
 
   const uniqueIds = new Set(COURSES.map((c) => c.id));
-  assert.equal(uniqueIds.size, 8, 'No duplicate course IDs');
+  assert.equal(uniqueIds.size, 9, 'No duplicate course IDs');
 
   for (const c of COURSES) {
+    assert.equal(/laboratorio/i.test(c.title), false, `${c.code} title must not contain Laboratorio`);
     assert.ok(c.code.startsWith('AU-'), `${c.code} must use official AU- prefix`);
     assert.equal(c.priceMxn, 250, `${c.code} must be priced at 250 MXN`);
     assert.equal(c.priceLabel, '$250 MXN');
@@ -1413,8 +1415,8 @@ test('AULEVORA Module Presentation PDF Endpoint: enforces auth, per-course autho
         modules: Array<{ docKey: string; presentationPdf: { filename: string; pageCount: number } | null }>;
       }>;
     };
-    assert.equal(indexPayload.totals.courses, 8);
-    assert.equal(indexPayload.totals.modules, 48);
+    assert.equal(indexPayload.totals.courses, 9);
+    assert.equal(indexPayload.totals.modules, 54);
     for (const c of indexPayload.courses) {
       assert.equal(c.modulesCount, 6, `${c.code} must expose exactly 6 modules`);
       assert.equal(c.modules.length, 6);

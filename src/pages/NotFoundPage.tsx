@@ -1,4 +1,5 @@
 import { ArrowLeft, BookOpen, Compass, Home, LogIn } from 'lucide-react';
+import { COURSES } from '../data/academyData';
 import type { PageRoute } from '../types/academy';
 
 interface NotFoundPageProps {
@@ -46,7 +47,7 @@ export function NotFoundPage({ invalidPath, onNavigate }: NotFoundPageProps) {
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl nexus-btn-secondary text-sm font-medium cursor-pointer"
           >
             <BookOpen className="w-4 h-4 text-[#00E5FF]" />
-            Programas Académicos (8)
+            Programas Académicos ({COURSES.length})
           </button>
           <button
             type="button"

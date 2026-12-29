@@ -43,13 +43,14 @@ const PRESENTATIONS_ROOT = fs.existsSync(path.resolve(process.cwd(), 'public', '
 
 const SCHOOL_ACCENTS: Record<CollectionCourseCode, { accentHex: string; schoolId: string }> = {
   'NX-AI-101': { accentHex: '#60A5FA', schoolId: 'ai-technology' },
-  'NX-ED-101': { accentHex: '#3B82F6', schoolId: 'education-human' },
   'NX-DS-101': { accentHex: '#F87171', schoolId: 'design-creative' },
   'NX-MP-101': { accentHex: '#38BDF8', schoolId: 'media-production' },
   'NX-BI-103': { accentHex: '#34D399', schoolId: 'business-innovation' },
   'NX-BI-102': { accentHex: '#10B981', schoolId: 'business-innovation' },
   'NX-WR-101': { accentHex: '#EF4444', schoolId: 'media-production' },
   'NX-AV-101': { accentHex: '#60A5FA', schoolId: 'media-production' },
+  'NX-TK-101': { accentHex: '#EC4899', schoolId: 'ai-technology' },
+  'NX-LR-101': { accentHex: '#8B5CF6', schoolId: 'education-human' },
 };
 
 const DOC_LABELS: Record<CollectionDocKey, string> = {
@@ -442,10 +443,10 @@ export function registerCollectionRoutes(
 
       res.json({
         collectionTitle: 'AULEVORA — PROGRAMAS ACADÉMICOS',
-        editorialStatus: '8 Programas Oficiales · Modalidad 100 % Asíncrona · $250 MXN por programa.',
+        editorialStatus: `${courses.length} Programas Oficiales · Modalidad 100 % Asíncrona · $250 MXN por programa.`,
         transparencyNotice:
           'Programas de formación continua 100 % asíncrona de AULEVORA — Academia Digital ($250 MXN por programa). No cuentan con RVOE ni acreditación universitaria oficial externa.',
-        verificationDate: '2026-12-26',
+        verificationDate: '2026-12-29',
         totals: {
           courses: courses.length,
           hours: courses.reduce((sum, c) => sum + c.durationHours, 0),

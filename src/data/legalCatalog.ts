@@ -137,7 +137,7 @@ export function getTechProvidersInventory(config: LegalEntityConfigRecord): Tech
       category: 'Inteligencia Artificial (Asistente AULEVORA)',
       connectionStatus: 'connected',
       purpose:
-        'Generación automatizada de respuestas de orientación académica sobre áreas de formación, catálogo oficial de 8 programas y procesos de compra/acceso desde el servidor.',
+        'Generación automatizada de respuestas de orientación académica sobre áreas de formación, catálogo oficial de 9 programas y procesos de compra/acceso desde el servidor.',
       dataProcessed:
         'Texto de las consultas enviadas voluntariamente por el usuario en el chat de orientación. No se recomienda ingresar datos sensibles ni bancarios.',
       notes: 'Conectado exclusivamente en el servidor backend; la clave API nunca se expone en el navegador.',
@@ -307,7 +307,7 @@ Para las finalidades señaladas en el presente Aviso de Privacidad, únicamente 
 
 3. DATOS FINANCIEROS, PATRIMONIALES Y DATOS PERSONALES SENSIBLES
 • Datos personales sensibles: {{COMMERCIAL_NAME}} NO solicita ni recopila datos personales sensibles (origen racial o étnico, estado de salud, información genética, creencias religiosas, filosóficas o morales, afiliación sindical, opiniones políticas o preferencia sexual). Solicitamos expresamente a las personas usuarias abstenerse de ingresar este tipo de información en formularios abiertos o en el Asistente AULEVORA.
-• Datos financieros o patrimoniales: Los pagos de los 8 programas digitales ($250 MXN cada uno) se realizan mediante enlaces de pago externos operados por proveedores certificados o mediante transferencia bancaria confirmada por WhatsApp oficial (+52 220 469 8077). {{COMMERCIAL_NAME}} NO solicita ni almacena números de tarjeta bancaria, fechas de vencimiento ni códigos CVV dentro de la plataforma; únicamente resguarda referencias de operación y estatus administrativo de pago para habilitar o gestionar el acceso al programa.
+• Datos financieros o patrimoniales: Los pagos de los 9 programas digitales ($250 MXN cada uno) se realizan mediante enlaces de pago externos operados por proveedores certificados o mediante transferencia bancaria confirmada por WhatsApp oficial (+52 220 469 8077). {{COMMERCIAL_NAME}} NO solicita ni almacena números de tarjeta bancaria, fechas de vencimiento ni códigos CVV dentro de la plataforma; únicamente resguarda referencias de operación y estatus administrativo de pago para habilitar o gestionar el acceso al programa.
 
 4. FINALIDADES DEL TRATAMIENTO (PRIMARIAS VS. SECUNDARIAS)
 A) Finalidades Primarias (necesarias para la relación jurídica y prestación del servicio):
@@ -374,7 +374,7 @@ RESPONSABLE DEL TRATAMIENTO
 FINALIDADES PRIMARIAS (NECESARIAS PARA EL SERVICIO)
 Utilizaremos sus datos de identificación, contacto y seguimiento académico exclusivamente para:
 • Autenticar su acceso seguro con Google y habilitar su portal correspondiente (AULEVORA CAMPUS o AULEVORA FACULTY).
-• Registrar, confirmar y dar seguimiento a compras de los 8 programas digitales ($250 MXN c/u) y consultas de atención al estudiante.
+• Registrar, confirmar y dar seguimiento a compras de los 9 programas digitales ($250 MXN c/u) y consultas de atención al estudiante.
 • Gestionar cursos autorizados en modalidad 100 % asíncrona, evaluaciones formativas, constancias internas y evidencias de aceptación legal.
 • Atender solicitudes de soporte (WhatsApp oficial +52 220 469 8077) y el ejercicio de sus Derechos ARCO.
 
@@ -414,7 +414,7 @@ Los presentes Términos y Condiciones regulan el acceso y uso de la plataforma e
 El acceso a los portales privados se realiza mediante autenticación única con cuenta verificada de Google. Cada usuario recibe un rol verificado por el servidor (Estudiante en AULEVORA CAMPUS, Docente autorizado en AULEVORA FACULTY o Administración exclusiva). Queda estrictamente prohibido intentar modificar, eludir o suplantar roles, credenciales o permisos de acceso.
 
 4. NATURALEZA DEL CATÁLOGO OFICIAL Y TRANSPARENCIA
-El catálogo oficial de {{COMMERCIAL_NAME}} consta de 8 programas digitales en modalidad 100 % asíncrona con precio individual de $250 MXN, ofrecidos como formación digital práctica para el público general. La plataforma informa de manera transparente que los programas no constituyen educación superior con RVOE ni otorgan grados académicos oficiales. Consulte la Política de Certificados y Constancias para conocer el alcance exacto de las constancias emitidas.
+El catálogo oficial de {{COMMERCIAL_NAME}} consta de 9 programas digitales en modalidad 100 % asíncrona con precio individual de $250 MXN, ofrecidos como formación digital práctica para el público general. La plataforma informa de manera transparente que los programas no constituyen educación superior con RVOE ni otorgan grados académicos oficiales. Consulte la Política de Certificados y Constancias para conocer el alcance exacto de las constancias emitidas.
 
 5. PROPIEDAD INTELECTUAL Y CONDUCTA
 Todo el software, diseño, marca, textos, materiales, lecciones y recursos están protegidos por la Política de Propiedad Intelectual. El comportamiento dentro de cursos y evaluaciones se rige por la Política de Uso Aceptable.
@@ -437,7 +437,7 @@ Los cambios a estos Términos se publicarán con número de versión y fecha de 
     status: 'draft',
     currentVersion: '0.1-draft',
     summary:
-      'Marco contractual para compra de los 8 programas asíncronos ($250 MXN c/u), requisitos de acceso, duración, evaluación, conducta, cancelaciones, reembolsos y soporte.',
+      'Marco contractual para compra de los 9 programas asíncronos ($250 MXN c/u), requisitos de acceso, duración, evaluación, conducta, cancelaciones, reembolsos y soporte.',
     changeSummary: 'Borrador actualizado para AULEVORA — Academia Digital (pendiente de revisión jurídica).',
     requiresLegalReview: true,
     updatedBy: 'Sistema Legal AULEVORA (Borrador)',
@@ -447,7 +447,7 @@ Los cambios a estos Términos se publicarán con número de versión y fecha de 
 La adquisición de cada programa oficial de {{COMMERCIAL_NAME}} ($250 MXN por curso) se perfecciona una vez confirmado el pago real mediante enlace de pago externo verificado o validación administrativa de transferencia bancaria. El acceso se habilita exclusivamente en la cuenta de Google del estudiante dentro de AULEVORA CAMPUS; no existen accesos automáticos sin pago confirmado.
 
 2. REQUISITOS DE ACCESO TÉCNICOS Y ACADÉMICOS
-• Académicos: Los 8 programas oficiales de AULEVORA (AU-AI-101, AU-ED-101, AU-DS-101, AU-MP-101, AU-BI-103, AU-BI-102, AU-WR-101 y AU-AV-101) están diseñados desde cero para público general sin conocimientos previos obligatorios.
+• Académicos: Los 9 programas oficiales de AULEVORA (AU-AI-101, AU-DS-101, AU-MP-101, AU-BI-103, AU-BI-102, AU-WR-101, AU-AV-101, AU-TK-101 y AU-LR-101) están diseñados desde cero para público general sin conocimientos previos obligatorios.
 • Técnicos: Cuenta de correo verificada compatible con Google Auth, conexión estable a internet, navegador web actualizado y computadora, tablet o celular.
 • Capacidad legal y menores de edad: Las personas menores de 18 años requieren aceptación y autorización expresa de su madre, padre o tutor legal para formalizar cualquier compra o inscripción.
 
@@ -487,7 +487,7 @@ El avance del estudiante se registra de forma automática por cuenta de Google e
     content: `ESTATUS DEL DOCUMENTO: DRAFT — PENDIENTE DE REVISIÓN JURÍDICA.
 
 1. PRECIO OFICIAL, MONEDA Y MODELO DE COMPRA
-• Cada uno de los 8 programas digitales oficiales de {{COMMERCIAL_NAME}} tiene un precio individual de $250 MXN (pesos mexicanos), exhibido de forma clara y transparente conforme a la Ley Federal de Protección al Consumidor (LFPC).
+• Cada uno de los 9 programas digitales oficiales de {{COMMERCIAL_NAME}} tiene un precio individual de $250 MXN (pesos mexicanos), exhibido de forma clara y transparente conforme a la Ley Federal de Protección al Consumidor (LFPC).
 • Métodos de pago habilitados: enlaces de pago externos configurados por la administración con proveedores autorizados (tarjeta bancaria / checkout externo) y transferencia bancaria en MXN coordinada vía WhatsApp oficial ({{PHONE}}). Estado de integración declarada: {{PAYMENT_GATEWAY_LINE}}.
 • {{COMMERCIAL_NAME}} nunca solicita ni almacena números de tarjeta bancaria ni códigos CVV dentro de la plataforma.
 
@@ -556,7 +556,7 @@ Para dudas sobre esta política, escriba a {{PRIVACY_EMAIL}}.`,
 
 1. TITULARIDAD DE DERECHOS Y CONTENIDOS PROTEGIDOS
 Todos los contenidos originales creados, licenciados o dispuestos en {{COMMERCIAL_NAME}} son propiedad de {{ENTITY_NAME}} o de sus respectivos titulares licenciantes y se encuentran protegidos por la Ley Federal del Derecho de Autor, la Ley Federal de Protección a la Propiedad Industrial de México y tratados internacionales aplicables. Esto incluye de manera enunciativa más no limitativa:
-• Lecciones digitales escritas, infografías, diagramas, temarios, metodologías y guías académicas de los 8 programas oficiales.
+• Lecciones digitales escritas, infografías, diagramas, temarios, metodologías y guías académicas de los 9 programas oficiales.
 • Materiales didácticos, ejercicios prácticos, actividades interactivas, evaluaciones y rúbricas.
 • Presentaciones, interfaces, diseños gráficos y recursos descargables.
 • La marca y denominación {{COMMERCIAL_NAME}}, logotipos oficiales, signos distintivos e identidad visual ([ESTADO DE REGISTRO ANTE IMPI — PENDIENTE DE VALIDAR Y COMPLETAR]).
@@ -628,7 +628,7 @@ Ante el incumplimiento de esta Política, {{ENTITY_NAME}} podrá aplicar, según
 El Asistente AULEVORA es un sistema automatizado de orientación académica impulsado por modelos de lenguaje (Google Gemini API) operado desde el servidor de {{COMMERCIAL_NAME}}. Sus respuestas se generan de manera automatizada en tiempo real y NO sustituyen a un asesor humano, docente, ni asesoría legal, médica, fiscal o financiera profesional.
 
 2. LIMITACIONES DEL SISTEMA
-• Aunque el Asistente AULEVORA está instruido para responder estrictamente con base en el catálogo oficial de 8 programas asíncronos ($250 MXN c/u) de {{COMMERCIAL_NAME}}, los sistemas de inteligencia artificial generativa pueden presentar imprecisiones, omisiones o interpretaciones incompletas.
+• Aunque el Asistente AULEVORA está instruido para responder estrictamente con base en el catálogo oficial de 9 programas asíncronos ($250 MXN c/u) de {{COMMERCIAL_NAME}}, los sistemas de inteligencia artificial generativa pueden presentar imprecisiones, omisiones o interpretaciones incompletas.
 • Las respuestas del Asistente AULEVORA tienen carácter exclusivamente informativo y orientativo. No constituyen ofertas contractuales vinculantes, garantías de admisión, confirmación de pagos ni acreditaciones oficiales.
 • En caso de discrepancia entre una respuesta del asistente y los documentos publicados en el Centro Legal o confirmados por la administración, prevalecerán siempre los documentos oficiales y confirmaciones administrativas.
 
@@ -666,7 +666,7 @@ Si prefiere hablar directamente con una persona del equipo de {{COMMERCIAL_NAME}
 1. DECLARACIÓN EXPRESA DE TRANSPARENCIA EDUCATIVA
 En cumplimiento del deber de información veraz, clara y comprobable frente a los estudiantes y consumidores en México:
 • {{COMMERCIAL_NAME}} ({{ENTITY_NAME}}) es una academia digital de formación privada y continua en modalidad 100 % asíncrona.
-• Los 8 programas del catálogo oficial de AULEVORA NO cuentan con Reconocimiento de Validez Oficial de Estudios (RVOE) ante la Secretaría de Educación Pública (SEP) ni ante autoridades educativas estatales o federales.
+• Los 9 programas del catálogo oficial de AULEVORA NO cuentan con Reconocimiento de Validez Oficial de Estudios (RVOE) ante la Secretaría de Educación Pública (SEP) ni ante autoridades educativas estatales o federales.
 • Los documentos que emite {{COMMERCIAL_NAME}} NO constituyen títulos profesionales, cédulas, diplomas universitarios con validez oficial ni grados académicos de licenciatura, especialidad, maestría o doctorado.
 • {{COMMERCIAL_NAME}} nunca declarará acreditaciones, registros ante STPS/DC-3 u organismos certificadores externos salvo que cuente con registro verificable vigente y lo indique expresamente en la ficha oficial del programa correspondiente.
 

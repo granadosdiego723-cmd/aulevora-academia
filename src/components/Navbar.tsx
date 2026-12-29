@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { NEXUS_EASE } from './MotionPrimitives';
 import { AulevoraLogo } from './AulevoraLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { COURSES } from '../data/academyData';
 import {
   buildWhatsAppUrl,
   DEFAULT_WHATSAPP_MESSAGE,
@@ -147,7 +148,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               }`}
             >
               <BookOpen className="w-3.5 h-3.5 text-[#60A5FA]" />
-              Probar cursos (8)
+              Probar cursos ({COURSES.length})
             </button>
           )}
 
@@ -184,7 +185,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             <nav aria-label="Navegación móvil" className="flex flex-col gap-1.5">
               {[
                 { route: 'inicio' as PageRoute, label: 'Inicio' },
-                { route: 'catalogo' as PageRoute, label: 'Programas Académicos (8)' },
+                { route: 'catalogo' as PageRoute, label: `Programas Académicos (${COURSES.length})` },
                 { route: 'escuelas' as PageRoute, label: 'Áreas de Formación' },
                 { route: 'inscripciones' as PageRoute, label: 'Comprar programa ($250 MXN)' },
                 { route: 'contacto' as PageRoute, label: 'Hablar por WhatsApp' },
@@ -216,7 +217,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                         className="w-full flex items-center gap-2 text-left px-3.5 py-3 rounded-xl text-base font-semibold text-[#FFFFFF] bg-[#DC2626]/20 border border-[#EF4444]/45 min-h-[44px]"
                       >
                         <BookOpen className="w-4 h-4 text-[#F87171]" />
-                        Probar los 8 cursos (Vista completa)
+                        Probar los {COURSES.length} cursos (Vista completa)
                       </button>
                     )}
                     {rbacSession.allowedPortals.map((portal) => (

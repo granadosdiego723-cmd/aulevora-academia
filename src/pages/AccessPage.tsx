@@ -403,7 +403,7 @@ export function AccessPage({
                       onClick={() => onNavigate('catalogo')}
                       className="text-[#60A5FA] hover:underline cursor-pointer"
                     >
-                      Explorar los 8 programas
+                      Explorar los 9 programas
                     </button>
                   </div>
                 </div>

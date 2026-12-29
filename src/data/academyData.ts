@@ -78,18 +78,18 @@ export const SCHOOLS: School[] = [
     index: '04',
     name: 'AULEVORA Education & Human Development',
     shortName: 'Education & Human Dev',
-    tagline: 'Técnicas de estudio, psicología, inteligencia emocional, comunicación asertiva y educación digital.',
+    tagline: 'Humanidades, literatura, redacción creativa, expresión escrita, pensamiento crítico y creatividad digital.',
     description:
-      'Fortalece habilidades humanas, pedagógicas y de aprendizaje autónomo. Combina bases de psicología, psicopedagogía, liderazgo y herramientas digitales educativas para estudiantes, docentes y público general.',
-    editorialFocus: 'Crecimiento personal, comunicación sana y aprendizaje consciente apoyado en recursos digitales.',
+      'Fortalece las competencias de lectura crítica, análisis literario, redacción profesional y escritura creativa asistida por inteligencia artificial. Combina tradición humanística, rigor editorial y herramientas digitales para formar autores, comunicadores y lectores críticos.',
+    editorialFocus: 'Expresión escrita, interpretación literaria y creación textual ética con apoyo de inteligencia artificial.',
     accentHex: '#8FA7FF',
     accentLabel: 'Índigo claro',
     imageUrl: '/src/assets/images/school_education_human_1798320292869.jpg',
     imageAlt: 'Pabellón arquitectónico contemporáneo en pizarra oscura al atardecer representando AULEVORA Education & Human Development',
     competencies: [
-      'Métodos de estudio, aprendizaje activo e IA educativa',
-      'Inteligencia emocional, comunicación asertiva y liderazgo',
-      'Bases introductorias de psicología y psicopedagogía',
+      'Literatura universal, análisis de textos y géneros narrativos, líricos y ensayísticos',
+      'Redacción creativa, académica, periodística y corrección de estilo',
+      'Escritura asistida por IA con voz propia, verificación documental y ética autoral',
     ],
     layoutVariant: 'split-balanced',
   },
@@ -554,6 +554,93 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
           'Edición final, formato vertical/horizontal y exportación',
         ],
       },
+    ],
+  },
+  {
+    id: 'ai-contenido-viral-ia',
+    code: 'AU-VC-101',
+    title: 'Creación de Contenido Viral con Inteligencia Artificial',
+    schoolId: 'ai-technology',
+    category: 'Inteligencia Artificial y Creatividad Digital',
+    durationWeeks: 6,
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Crea formatos digitales originales con IA, narrativa serializada (frutinovelas y miniseries), personajes antropomórficos y programación creativa en HTML, CSS y JavaScript.',
+    description:
+      'Curso práctico y creativo enfocado en desarrollar formatos originales para TikTok, Instagram Reels y otras plataformas verticales: anatomía de la atención, storytelling serializado, personajes consistentes, minijuegos y retos en HTML/CSS/JS grabables, producción vertical y estrategia ética.',
+    objectives: [
+      'Comprender la anatomía del contenido digital con potencial de retención e interacción.',
+      'Crear miniseries serializadas, frutinovelas y personajes antropomórficos consistentes.',
+      'Construir animaciones, cuestionarios y minijuegos en HTML, CSS y JavaScript.',
+      'Producir piezas verticales 9:16 y planificar estrategia, analítica y transparencia ética.',
+    ],
+    modules: [
+      { title: 'Anatomía del Contenido Viral', topics: ['Hooks, algoritmos y retención'] },
+      { title: 'Narrativa y Creación de Historias con IA', topics: ['Frutinovelas, guiones y cliffhangers'] },
+      { title: 'Diseño de Personajes y Universos Digitales', topics: ['Antropomorfismo y consistencia'] },
+      { title: 'Programación Creativa: HTML, CSS y JavaScript', topics: ['Animaciones, retos y minijuegos'] },
+      { title: 'Producción, Edición y Presentación de Contenido', topics: ['Grabación de navegador y 9:16'] },
+      { title: 'Estrategia, Publicación y Crecimiento Digital', topics: ['Calendario, métricas y ética IA'] },
+    ],
+  },
+  {
+    id: 'ai-tiktok-ia',
+    code: 'AU-TK-101',
+    title: 'Creación de Contenido para TikTok con Inteligencia Artificial',
+    schoolId: 'ai-technology',
+    category: 'Creatividad Digital, Inteligencia Artificial y Economía de Creadores',
+    durationWeeks: 6,
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'De la creatividad al crecimiento y la monetización digital: formatos virales, personajes IA consistentes, TikTok Studio y monetización 2027 verificada en México.',
+    description:
+      'Programa profesional de 6 módulos (40 unidades desarrolladas) enfocado en estrategia digital, storytelling y formatos seriados, creatividad visual con IA, producción y SEO nativo, dominio profundo de TikTok Studio y economía de creadores 2027 en México (Creator Rewards, LIVE, Series, TikTok One, TikTok Shop, modelos externos y cultura fiscal SAT). Sin programación web ni minijuegos.',
+    objectives: [
+      'Diseñar nicho, pilares editoriales y calendario sostenible comprendiendo algoritmos y tendencias.',
+      'Escribir guiones ágiles y formatos seriados con hooks, re-hooks y cliffhangers honestos.',
+      'Producir personajes y escenarios consistentes con IA y divulgación transparente AIGC.',
+      'Dominar TikTok Studio (web y móvil), analítica de retención, demografía y monetización 2027 para México.',
+    ],
+    modules: [
+      { title: 'Estrategia Digital y Fundamentos del Contenido Viral', topics: ['Ecosistema, nicho y Creative Center'] },
+      { title: 'Storytelling, Guiones y Formatos de Contenido Viral', topics: ['Guion en tabla, series y formatos'] },
+      { title: 'Creatividad Visual con Inteligencia Artificial', topics: ['Personajes consistentes y prompts'] },
+      { title: 'Producción, Edición y Publicación de Contenido para Redes Sociales', topics: ['9:16, audio, SEO y accesibilidad'] },
+      { title: 'TikTok Studio, Analítica y Crecimiento de Audiencias', topics: ['Retención, audiencias y optimización'] },
+      { title: 'Monetización, Economía de Creadores y Negocios Digitales en 2027', topics: ['Programas México, Shop y SAT'] },
+    ],
+  },
+  {
+    id: 'lit-literatura-redaccion-ia',
+    code: 'AU-LR-101',
+    title: 'Literatura y Redacción Creativa con Inteligencia Artificial',
+    schoolId: 'education-human',
+    category: 'Humanidades, Literatura y Creatividad Digital',
+    durationWeeks: 6,
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende a leer con mirada crítica, analizar obras literarias y escribir cuentos, poesía, ensayos, crónicas y textos profesionales con voz propia y apoyo ético de IA.',
+    description:
+      'Programa oficial de 6 módulos (48 unidades desarrolladas) en Humanidades, Literatura y Creatividad Digital. Recorre géneros literarios, literatura universal, técnicas narrativas, poesía, ensayo, crónica, redacción académica y profesional, escritura asistida por IA con verificación documental, corrección de estilo, edición y publicación digital en EPUB y PDF.',
+    objectives: [
+      'Analizar obras literarias distinguiendo géneros, movimientos históricos, lenguaje figurado e intención comunicativa.',
+      'Redactar cuento breve, microficción, poesía, ensayo, crónica, reseña y textos profesionales con claridad y coherencia.',
+      'Utilizar la inteligencia artificial como caja de resonancia editorial sin perder voz autoral ni rigor fáctico.',
+      'Corregir, maquetar y publicar colecciones textuales digitales cumpliendo principios de ética y derechos de autor.',
+    ],
+    modules: [
+      { title: 'Fundamentos de la Literatura, el Lenguaje y la Expresión Escrita', topics: ['Historia literaria, géneros, gramática y ortografía'] },
+      { title: 'Análisis Literario, Interpretación y Cultura Escrita', topics: ['Narrativa, poesía, figuras retóricas y reseña'] },
+      { title: 'Escritura Creativa y Desarrollo de la Voz Propia', topics: ['Poesía, microficción, cuento, ensayo y crónica'] },
+      { title: 'Redacción Académica, Profesional y Comunicación Escrita', topics: ['Ensayo universitario, normas APA e informes'] },
+      { title: 'Inteligencia Artificial Aplicada a la Literatura y la Redacción', topics: ['Prompts editoriales, verificación y ética autoral'] },
+      { title: 'Edición, Producción Editorial y Publicación Digital', topics: ['Corrección ortotipográfica, PDF, publicación y portafolio'] },
     ],
   },
   {
@@ -1874,7 +1961,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
   {
     id: 'med-novelas-con-ia',
     code: 'NX-WR-101',
-    title: 'Creación de Novelas con Inteligencia Artificial',
+    title: 'Escritura de Novelas de Ficción con Inteligencia Artificial',
     schoolId: 'media-production',
     category: 'Escritura Creativa con IA',
     durationWeeks: 6,
@@ -1974,31 +2061,8 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
       { code: 'M6', title: 'Integración práctica y uso responsable de IA', topics: ['Diseño de un flujo práctico con IA', 'Documentación y validación del resultado'] },
     ],
   },
-  'edu-tecnicas-estudio': {
-    activeOrder: 2,
-    collectionCode: 'NX-ED-101',
-    code: 'AU-ED-101',
-    title: 'Técnicas de Estudio y Aprendizaje Efectivo',
-    schoolId: 'education-human',
-    category: 'Aprendizaje y Hábitos',
-    durationWeeks: 6,
-    durationLabel: '12 horas · 6 módulos',
-    totalHours: 12,
-    modality: 'A tu ritmo guiado',
-    publicationStatus: 'Publicado — Catálogo Inicial',
-    summary:
-      'Aplica estrategias respaldadas por evidencia como práctica de recuperación, repaso espaciado y organización semanal para aprender mejor.',
-    modules: [
-      { code: 'M1', title: 'Cómo funciona el aprendizaje y la memoria', topics: ['Atención y carga cognitiva', 'Memoria de trabajo y largo plazo', 'Mitos frecuentes'] },
-      { code: 'M2', title: 'Práctica de recuperación y repaso espaciado', topics: ['Autoevaluación activa', 'Calendarios de repaso', 'Intercalado de temas'] },
-      { code: 'M3', title: 'Elaboración, lectura y toma de apuntes', topics: ['Comprensión profunda', 'Método Cornell y mapas conceptuales', 'Lectura activa'] },
-      { code: 'M4', title: 'Organización del tiempo y enfoque', topics: ['Planificación semanal', 'Bloques de concentración', 'Manejo de distracciones'] },
-      { code: 'M5', title: 'Preparación para exámenes y metacognición', topics: ['Simulacros y detección de lagunas', 'Autorregulación', 'Manejo del estrés'] },
-      { code: 'M6', title: 'Plan personal de estudio y aplicación práctica', topics: ['Diseño de un plan semanal realista', 'Seguimiento y ajustes'] },
-    ],
-  },
   'des-intro-diseno-grafico': {
-    activeOrder: 3,
+    activeOrder: 2,
     collectionCode: 'NX-DS-101',
     code: 'AU-DS-101',
     title: 'Fundamentos del Diseño Gráfico desde Cero',
@@ -2021,7 +2085,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
     ],
   },
   'med-edicion-principiantes': {
-    activeOrder: 4,
+    activeOrder: 3,
     collectionCode: 'NX-MP-101',
     code: 'AU-MP-101',
     title: 'Creación de Videos Digitales desde Cero',
@@ -2044,7 +2108,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
     ],
   },
   'biz-marketing-principiantes': {
-    activeOrder: 5,
+    activeOrder: 4,
     collectionCode: 'NX-BI-103',
     code: 'AU-BI-103',
     title: 'Marketing Digital para Principiantes',
@@ -2067,7 +2131,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
     ],
   },
   'biz-emprendimiento-digital': {
-    activeOrder: 6,
+    activeOrder: 5,
     collectionCode: 'NX-BI-102',
     code: 'AU-BI-102',
     title: 'Emprendimiento Digital desde Cero',
@@ -2099,10 +2163,10 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
     ],
   },
   'med-novelas-con-ia': {
-    activeOrder: 7,
+    activeOrder: 6,
     collectionCode: 'NX-WR-101',
     code: 'AU-WR-101',
-    title: 'Creación de Novelas con Inteligencia Artificial',
+    title: 'Escritura de Novelas de Ficción con Inteligencia Artificial',
     schoolId: 'media-production',
     category: 'Escritura Creativa con IA',
     durationWeeks: 6,
@@ -2112,7 +2176,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
     publicationStatus: 'Publicado — Catálogo Inicial',
   },
   'med-videos-ia-cero': {
-    activeOrder: 8,
+    activeOrder: 7,
     collectionCode: 'NX-AV-101',
     code: 'AU-AV-101',
     title: 'Creación de Videos con Inteligencia Artificial',
@@ -2196,6 +2260,168 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
       },
     ],
   },
+  'ai-tiktok-ia': {
+    activeOrder: 8,
+    collectionCode: 'NX-TK-101',
+    code: 'AU-TK-101',
+    title: 'Creación de Contenido para TikTok con Inteligencia Artificial',
+    schoolId: 'ai-technology',
+    category: 'Creatividad Digital, Inteligencia Artificial y Economía de Creadores',
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'De la creatividad al crecimiento y la monetización digital: estrategia, storytelling, creatividad visual IA, TikTok Studio y monetización 2027 verificada en México.',
+    description:
+      'Especialización en Creatividad Digital, Inteligencia Artificial y Economía de Creadores (6 módulos, 40 unidades desarrolladas, 60 preguntas modulares y 10 de acreditación final). Enfocado en creación de formatos sociales, consistencia visual con IA, dominio integral de TikTok Studio y vías reales de monetización 2027 en México con cultura fiscal general ante el SAT. No incluye programación web ni minijuegos.',
+    objectives: [
+      'Definir nicho, pilares editoriales y calendario sostenible comprendiendo algoritmos y tendencias.',
+      'Escribir guiones ágiles y formatos seriados variados con hooks honestos y apoyo crítico de IA.',
+      'Diseñar personajes digitales y escenarios consistentes mediante prompts en 6 capas y divulgación AIGC.',
+      'Editar, sonorizar, subtitular y publicar piezas verticales 9:16 con licencias claras y TikTok SEO.',
+      'Operar TikTok Studio web y móvil para interpretar retención, tráfico de búsqueda, demografía y experimentos.',
+      'Planificar monetización 2027 para México distinguiendo programas oficiales, marcas, TikTok Shop/afiliados y modelos externos.',
+    ],
+    modules: [
+      {
+        code: 'M1',
+        title: 'Estrategia Digital y Fundamentos del Contenido Viral',
+        topics: [
+          'Ecosistema de redes, psicología de audiencias y distribución algorítmica',
+          'Identidad digital, nichos y pilares editoriales',
+          'Tendencias con TikTok Creative Center y calendario por lotes',
+        ],
+      },
+      {
+        code: 'M2',
+        title: 'Storytelling, Guiones y Formatos de Contenido Viral',
+        topics: [
+          'Storytelling comprimido y catálogo diverso de formatos',
+          'Guionización en tabla, hooks, re-hooks y cliffhangers éticos',
+          'Contenido seriado e IA aplicada a escritura con verificación humana',
+        ],
+      },
+      {
+        code: 'M3',
+        title: 'Creatividad Visual con Inteligencia Artificial',
+        topics: [
+          'Flujo modular de IA generativa, personajes y escenarios 9:16',
+          'Ingeniería de prompts en 6 capas, animación, lip-sync y voces',
+          'Control de calidad visual y divulgación transparente AIGC',
+        ],
+      },
+      {
+        code: 'M4',
+        title: 'Producción, Edición y Publicación de Contenido para Redes Sociales',
+        topics: [
+          'Estándar vertical 1080×1920, cortes limpios y subtítulos seguros',
+          'Mezcla de voz, licencias musicales comerciales y accesibilidad',
+          'Portadas, TikTok SEO, adaptación a Reels/Shorts y normas comunitarias',
+        ],
+      },
+      {
+        code: 'M5',
+        title: 'TikTok Studio, Analítica y Crecimiento de Audiencias',
+        topics: [
+          'TikTok Studio web vs. móvil, borradores, programación y comunidad',
+          'Curvas de retención, fuentes de tráfico, búsqueda y demografía real',
+          'Experimentación controlada y herramientas oficiales complementarias',
+        ],
+      },
+      {
+        code: 'M6',
+        title: 'Monetización, Economía de Creadores y Negocios Digitales en 2027',
+        topics: [
+          'Las 4 vías reales, Creator Rewards, LIVE, Series y TikTok One en México',
+          'TikTok Shop México, programa de afiliados y modelos externos',
+          'Administración financiera, cultura fiscal SAT, publicidad y plan 2027',
+        ],
+      },
+    ],
+  },
+  'lit-literatura-redaccion-ia': {
+    activeOrder: 9,
+    collectionCode: 'NX-LR-101',
+    code: 'AU-LR-101',
+    title: 'Literatura y Redacción Creativa con Inteligencia Artificial',
+    schoolId: 'education-human',
+    category: 'Humanidades, Literatura y Creatividad Digital',
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Aprende a leer con mirada crítica, analizar obras literarias y escribir poesía, cuento breve, microficción, ensayos, crónicas y textos profesionales con voz propia y apoyo ético de IA.',
+    description:
+      'Programa oficial en Humanidades, Literatura y Creatividad Digital (6 módulos, 48 unidades desarrolladas, 60 preguntas modulares y 10 de acreditación final). Desarrolla competencias de lectura crítica, análisis literario, escritura creativa multigenérica, redacción académica con normas APA, comunicación profesional, integración ética y verificable de IA, corrección de estilo y publicación digital.',
+    objectives: [
+      'Comprender los fundamentos de la literatura, la historia literaria, los géneros y las reglas de gramática, ortografía, puntuación y redacción clara.',
+      'Analizar obras narrativas, poéticas y argumentativas identificando figuras retóricas, corrientes literarias y redactando reseñas fundamentadas.',
+      'Crear textos originales en poesía, microficción, cuento breve, memoria reflexiva, ensayo, crónica y columna de opinión desarrollando una voz propia.',
+      'Redactar documentos académicos, profesionales y digitales con argumentación lógica, normas APA y prevención del plagio.',
+      'Integrar herramientas de inteligencia artificial de manera crítica, verificable y ética en ideación, corrección, análisis e investigación documental.',
+      'Ejecutar el ciclo editorial completo: corrección ortotipográfica y de estilo, diseño de PDF, publicación digital y portafolio de escritura.',
+    ],
+    modules: [
+      {
+        code: 'M1',
+        title: 'Fundamentos de la Literatura, el Lenguaje y la Expresión Escrita',
+        topics: [
+          'Literatura, evolución histórica universal y latinoamericana y géneros literarios',
+          'Fundamentos de redacción, gramática, ortografía y puntuación normativa',
+          'Lectura comprensiva, organización lógica del pensamiento y claridad escrita',
+        ],
+      },
+      {
+        code: 'M2',
+        title: 'Análisis Literario, Interpretación y Cultura Escrita',
+        topics: [
+          'Métodos de interpretación textual, análisis narrativo y análisis poético',
+          'Recursos literarios, figuras retóricas, corrientes y movimientos literarios',
+          'Literatura universal y latinoamericana, lectura crítica y reseña literaria',
+        ],
+      },
+      {
+        code: 'M3',
+        title: 'Escritura Creativa y Desarrollo de la Voz Propia',
+        topics: [
+          'Fundamentos de escritura creativa, poesía, microficción y cuento breve',
+          'Escritura personal, ensayo reflexivo, crónica y columna de opinión',
+          'Desarrollo de estilo propio, ritmo, tono y lectura en voz alta',
+        ],
+      },
+      {
+        code: 'M4',
+        title: 'Redacción Académica, Profesional y Comunicación Escrita',
+        topics: [
+          'Escritura académica, ensayos universitarios, resúmenes y síntesis',
+          'Investigación documental con normas APA 7.ª edición y prevención del plagio',
+          'Redacción profesional, comunicación digital, argumentación y control de versiones',
+        ],
+      },
+      {
+        code: 'M5',
+        title: 'Inteligencia Artificial Aplicada a la Literatura y la Redacción',
+        topics: [
+          'Modelos de lenguaje, ingeniería de prompts e ideación preservando voz propia',
+          'IA para corrección de estilo, análisis literario e investigación verificada',
+          'Ética, derechos de autor, detección de citas fantasma y ecosistema de herramientas',
+        ],
+      },
+      {
+        code: 'M6',
+        title: 'Edición, Producción Editorial y Publicación Digital',
+        topics: [
+          'Proceso editorial completo, corrección ortotipográfica y revisión por capas',
+          'Diseño tipográfico de documentos, preparación de PDF y publicación digital',
+          'Proyectos editoriales, sinopsis, difusión cultural y portafolio de escritura',
+        ],
+      },
+    ],
+  },
 };
 
 export const ALL_COURSES: Course[] = STARTER_SEEDS.map((seed) => {
@@ -2221,7 +2447,7 @@ export const ALL_COURSES: Course[] = STARTER_SEEDS.map((seed) => {
 });
 
 /**
- * Definitive public catalog: EXACTLY 8 active commercial programs ($250 MXN each).
+ * Definitive public catalog: EXACTLY 9 active commercial programs ($250 MXN each).
  */
 export const COURSES: Course[] = ALL_COURSES.filter(
   (c) => c.catalogStatus === 'active'
@@ -2427,14 +2653,14 @@ export const WORKSHOPS: WorkshopEvent[] = [
   {
     id: 'ws-nexus-open-day',
     code: 'AU-WS-08',
-    title: 'AULEVORA Open Session: Conoce las Cinco Áreas y los 8 Programas Oficiales',
+    title: 'AULEVORA Open Session: Conoce las Cinco Áreas y los 9 Programas Oficiales',
     format: 'Evento online',
     schoolId: 'business-innovation',
     scheduleLabel: 'Fecha por definir — Próxima convocatoria',
     durationLabel: '90 minutos',
     modality: 'Streaming interactivo',
     description:
-      'Presentación abierta del ecosistema AULEVORA — Academia Digital, recorrido por los 8 programas oficiales 100 % asíncronos ($250 MXN), muestra de AULEVORA Free Lab y espacio de preguntas.',
+      'Presentación abierta del ecosistema AULEVORA — Academia Digital, recorrido por los 9 programas oficiales 100 % asíncronos ($250 MXN), muestra de AULEVORA Free Lab y espacio de preguntas.',
     publicationStatus: 'Pre-registro de interés',
     audienceNote: 'Evento abierto de orientación académica',
   },
@@ -2514,12 +2740,12 @@ export const INSTITUTIONAL_FAQ = [
   {
     question: '¿Necesito conocimientos previos para empezar en AULEVORA — Academia Digital?',
     answer:
-      'No. Nuestros 8 programas oficiales están diseñados específicamente para público general sin experiencia previa, en modalidad 100 % asíncrona, priorizando explicaciones claras y práctica paso a paso.',
+      'No. Nuestros 9 programas oficiales están diseñados específicamente para público general sin experiencia previa, en modalidad 100 % asíncrona, priorizando explicaciones claras y práctica paso a paso.',
   },
   {
     question: '¿Cuál es el precio de los programas y cómo se realiza la compra?',
     answer:
-      'Cada uno de los 8 programas oficiales tiene un precio individual único de $250 MXN y se cursa 100 % a tu propio ritmo. Puedes adquirir tu programa mediante enlace de pago autorizado o coordinar atención directa por WhatsApp al +52 220 469 8077; una vez confirmado tu pago, el programa queda habilitado en tu AULEVORA CAMPUS.',
+      'Cada uno de los 9 programas oficiales tiene un precio individual único de $250 MXN y se cursa 100 % a tu propio ritmo. Puedes adquirir tu programa mediante enlace de pago autorizado o coordinar atención directa por WhatsApp al +52 220 469 8077; una vez confirmado tu pago, el programa queda habilitado en tu AULEVORA CAMPUS.',
   },
   {
     question: '¿Los programas cuentan con RVOE o acreditación universitaria oficial?',

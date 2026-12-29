@@ -15,7 +15,7 @@ interface WorkshopsPageProps {
 
 export function WorkshopsPage({ onNavigate }: WorkshopsPageProps) {
   const whatsappUrl = buildWhatsAppUrl(
-    'Hola, quiero recibir información sobre los 8 programas oficiales 100 % asíncronos de AULEVORA ($250 MXN).'
+    'Hola, quiero recibir información sobre los 9 programas oficiales 100 % asíncronos de AULEVORA ($250 MXN).'
   );
 
   return (
@@ -58,7 +58,7 @@ export function WorkshopsPage({ onNavigate }: WorkshopsPageProps) {
             Sin convocatorias ni formularios de talleres externos
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
-            Explora los 8 programas activos disponibles hoy
+            Explora los 9 programas activos disponibles hoy
           </h2>
           <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
             Cada programa incluye temario modular completo (5 a 6 módulos), ejemplos prácticos, actividades opcionales y evaluación final calificada por el servidor, con acceso directo en AULEVORA CAMPUS al confirmar tu pago de $250 MXN.
@@ -71,7 +71,7 @@ export function WorkshopsPage({ onNavigate }: WorkshopsPageProps) {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-sm font-semibold cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
-                Ver los 8 programas ($250 MXN)
+                Ver los 9 programas ($250 MXN)
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}

@@ -150,7 +150,7 @@ export function CatalogPage({
               No encontramos programas con ese criterio
             </p>
             <p className="text-sm text-[#C4CAD4]">
-              Prueba otra palabra clave o muestra los 8 programas oficiales de AULEVORA.
+              Prueba otra palabra clave o muestra los 9 programas oficiales de AULEVORA.
             </p>
             <button
               type="button"
@@ -160,7 +160,7 @@ export function CatalogPage({
               }}
               className="px-4 py-2 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
             >
-              Ver los 8 programas
+              Ver los 9 programas
             </button>
           </div>
         ) : (

@@ -1,0 +1,182 @@
+{
+  "editorial_status": "Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.",
+  "course_id": "nx-tk-101",
+  "course_code": "NX-TK-101",
+  "official_code": "AU-TK-101",
+  "title": "Creación de Contenido para TikTok con Inteligencia Artificial",
+  "subtitle": "De la creatividad al crecimiento y la monetización digital.",
+  "school": "AULEVORA AI & Technology",
+  "academic_area": "Creatividad Digital, Inteligencia Artificial y Economía de Creadores",
+  "level": "AULEVORA Oficial",
+  "modality": "Autogestiva y en línea",
+  "price_mxn": 250,
+  "requirements_last_reviewed": "2026-12-29",
+  "description": "Programa profesional de 12 horas (6 módulos, 40 unidades desarrolladas) orientado a concebir, guionar, producir visualmente con IA, editar, publicar, administrar en TikTok Studio y planificar la monetización responsable 2027 en México sin programación web ni minijuegos.",
+  "objectives": {
+    "general": "Formar estudiantes capaces de concebir, guionar, producir visualmente con inteligencia artificial, editar, publicar, administrar en TikTok Studio y planificar la monetización responsable de una cuenta o marca digital en TikTok para el entorno 2027, bajo criterios éticos, analíticos y verificables en México.",
+    "learning_outcomes": [
+      "Definir nicho, pilares editoriales y calendario sostenible comprendiendo psicología de audiencias, tendencias y distribución algorítmica.",
+      "Escribir guiones ágiles y formatos seriados variados con hooks honestos, re-hooks, cliffhangers y apoyo crítico de IA.",
+      "Producir personajes digitales y escenarios consistentes mediante prompts en 6 capas, control de calidad visual y divulgación AIGC.",
+      "Editar, sonorizar, subtitular y publicar piezas verticales 9:16 con licencias claras, accesibilidad y SEO nativo de TikTok.",
+      "Administrar y optimizar una cuenta mediante TikTok Studio (web y móvil), analítica de retención, demografía y herramientas oficiales complementarias.",
+      "Estructurar un plan realista de monetización 2027 para México distinguiendo programas oficiales, colaboraciones, TikTok Shop/afiliados y modelos externos con cultura fiscal SAT."
+    ]
+  },
+  "duration_hours": 12,
+  "prerequisites": [
+    "No se requieren conocimientos previos de edición, analítica, programación ni marketing.",
+    "Manejo básico de navegador web o teléfono inteligente y organización de archivos.",
+    "Comprensión lectora en español."
+  ],
+  "modules": [
+    {
+      "module_id": "m1",
+      "module_number": 1,
+      "title": "Estrategia Digital y Fundamentos del Contenido Viral",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "01_MODULO_1.md",
+      "objective": "Comprender la dinámica real del ecosistema vertical, la psicología de las audiencias y las señales generales algorítmicas para definir nicho, tendencias y calendario editorial sostenible.",
+      "description": "Ecosistema RRSS y rol de TikTok, psicología de audiencias, distribución algorítmica, identidad digital y nichos, tendencias con TikTok Creative Center y calendario editorial por lotes.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Diferenciar el rol de TikTok frente a Instagram Reels y YouTube Shorts.",
+        "Analizar motivaciones psicológicas y señales algorítmicas sin garantías de viralidad.",
+        "Definir nicho, pilares editoriales, uso de Creative Center y cadencia semanal realista."
+      ],
+      "references": [
+        "TikTok Support. (s. f.). How TikTok recommends videos. https://support.tiktok.com/",
+        "TikTok Creative Center. (s. f.). Trend discovery & Audio library. https://ads.tiktok.com/business/creativecenter/",
+        "TikTok Creator Academy. (s. f.). Foundations for content creators. https://www.tiktok.com/creator-academy"
+      ]
+    },
+    {
+      "module_id": "m2",
+      "module_number": 2,
+      "title": "Storytelling, Guiones y Formatos de Contenido Viral",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "02_MODULO_2.md",
+      "objective": "Dominar la narrativa vertical comprimida, explorar formatos populares variados y redactar guiones ágiles con hooks honestos, continuidad seriada y apoyo crítico de IA.",
+      "description": "Storytelling digital, catálogo diverso de formatos, guionización en tabla, hooks/re-hooks/cliffhangers/recompensa, contenido seriado e IA aplicada a escritura.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Estructurar historias breves en cuatro actos con causalidad narrativa.",
+        "Seleccionar formatos diversos (educativo, humor, drama, suspenso, objetos humanizados, frutinovelas y reseñas).",
+        "Escribir guiones listos para producción usando IA como copiloto editorial con verificación humana."
+      ],
+      "references": [
+        "OpenAI Documentation. (s. f.). Prompt engineering guide. https://platform.openai.com/docs/guides/prompt-engineering",
+        "Anthropic Documentation. (s. f.). Prompt engineering overview. https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+        "Adobe Learn. (s. f.). Storytelling and scriptwriting fundamentals. https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+      ]
+    },
+    {
+      "module_id": "m3",
+      "module_number": 3,
+      "title": "Creatividad Visual con Inteligencia Artificial",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "03_MODULO_3.md",
+      "objective": "Diseñar personajes digitales, escenarios y secuencias audiovisuales visualmente consistentes mediante prompts en 6 capas, control estético y divulgación ética AIGC.",
+      "description": "Fundamentos de IA generativa, diseño de personajes consistentes, escenarios 9:16, ingeniería de prompts en 6 capas, animación/lip-sync/voces/SFX y control de calidad y divulgación sintética.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Aplicar flujo modular de IA visual desde imagen aprobada hasta animación breve y audio.",
+        "Construir fichas visuales, paleta 60-30-10 y bloques ancla para consistencia.",
+        "Ejecutar control de calidad visual y etiquetar contenido sintético realista con transparencia."
+      ],
+      "references": [
+        "Google DeepMind. (s. f.). Imagen & Veo overview. https://deepmind.google/technologies/imagen/",
+        "Adobe Learn. (s. f.). Color theory and visual consistency basics. https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+        "TikTok Community Guidelines. (s. f.). Synthetic media labeling. https://www.tiktok.com/community-guidelines",
+        "UNESCO. (2021). Recommendation on the Ethics of Artificial Intelligence. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+      ]
+    },
+    {
+      "module_id": "m4",
+      "module_number": 4,
+      "title": "Producción, Edición y Publicación de Contenido para Redes Sociales",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "04_MODULO_4.md",
+      "objective": "Ensamblar, sonorizar, subtitular y empaquetar piezas verticales 9:16 con SEO nativo, accesibilidad, licencias claras y adaptación a Reels y Shorts.",
+      "description": "Estándares verticales 9:16, edición y subtítulos legibles, mezcla y licencias musicales, portadas/SEO/hashtags/CTA, adaptación multiplataforma y publicación profesional.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Exportar en estándar MP4 (H.264, 1080×1920, 30 fps, AAC 48 kHz).",
+        "Mezclar voz, SFX y música respetando licencias comerciales y zonas seguras de subtítulos.",
+        "Optimizar portadas, TikTok SEO, accesibilidad y revisión pre-publicación."
+      ],
+      "references": [
+        "Blackmagic Design. (s. f.). DaVinci Resolve Official Training. https://www.blackmagicdesign.com/products/davinciresolve/training",
+        "Audacity Team. (s. f.). Audacity Reference Manual. https://manual.audacityteam.org/",
+        "YouTube Help (Google). (s. f.). Recommended upload encoding settings. https://support.google.com/youtube/answer/1722171",
+        "W3C WAI. (s. f.). Making Audio and Video Media Accessible. https://www.w3.org/WAI/media/av/",
+        "Creative Commons. (s. f.). About CC Licenses. https://creativecommons.org/share-your-work/cclicenses/"
+      ]
+    },
+    {
+      "module_id": "m5",
+      "module_number": 5,
+      "title": "TikTok Studio, Analítica y Crecimiento de Audiencias",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "05_MODULO_5.md",
+      "objective": "Dominar TikTok Studio web y móvil para gestionar publicaciones, interpretar estadísticas completas, analizar audiencias y optimizar resultados con herramientas oficiales complementarias.",
+      "description": "TikTok Studio web vs. móvil, borradores/programación/comentarios, analítica y curvas de retención, demografía y horarios, experimentación controlada y herramientas oficiales complementarias.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Operar TikTok Studio web y móvil con respaldos maestros y moderación activa.",
+        "Diagnosticar curvas de retención, tráfico de búsqueda, guardados, compartidos y audiencias reales.",
+        "Aplicar experimentación semanal con una sola variable e integrar Creative Center, Creator Search Insights y Academia de Creadores."
+      ],
+      "references": [
+        "TikTok Studio. (s. f.). Creator management & analytics hub. https://www.tiktok.com/tiktokstudio",
+        "TikTok Support. (s. f.). Analytics overview. https://support.tiktok.com/",
+        "TikTok Creative Center. (s. f.). Trend discovery. https://ads.tiktok.com/business/creativecenter/",
+        "TikTok Creator Academy. (s. f.). Official creator education resources. https://www.tiktok.com/creator-academy"
+      ]
+    },
+    {
+      "module_id": "m6",
+      "module_number": 6,
+      "title": "Monetización, Economía de Creadores y Negocios Digitales en 2027",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "06_MODULO_6.md",
+      "objective": "Estructurar un plan realista de monetización 2027 para México diferenciando programas oficiales, colaboraciones, TikTok Shop/afiliados y modelos externos, con bases fiscales SAT y transparencia.",
+      "description": "Economía de creadores 2027, Creator Rewards México, TikTok LIVE, TikTok Series, TikTok One/Creator Marketplace, TikTok Shop México y afiliados, monetización externa, administración y SAT México, publicidad/derechos y plan 2027.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Separar las cuatro categorías de ingresos y verificar elegibilidad vigente al 2026-12-29.",
+        "Comprender el cálculo real de comisiones de TikTok Shop México y el rol de los modelos externos.",
+        "Aplicar control financiero básico, nociones generales fiscales del SAT y divulgación comercial/AIGC."
+      ],
+      "references": [
+        "TikTok Support. (s. f.). Creator Rewards, LIVE & Series eligibility. https://support.tiktok.com/",
+        "TikTok Newsroom. (2025). TikTok Shop Mexico launch & updates. https://newsroom.tiktok.com/",
+        "TikTok Creator Academy. (s. f.). Monetization guidelines. https://www.tiktok.com/creator-academy",
+        "SAT México. (s. f.). Regímenes fiscales y OrientaSAT. https://www.sat.gob.mx/",
+        "U.S. Copyright Office. (s. f.). Copyright and Artificial Intelligence. https://www.copyright.gov/ai/"
+      ]
+    }
+  ],
+  "assessments": [
+    { "assessment_id": "diag-01", "type": "diagnostic", "title": "Examen Diagnóstico Inicial", "question_count": 10, "file": "07_EVALUACIONES_Y_PROYECTO.md" },
+    { "assessment_id": "quiz-m1", "type": "module_quiz", "module_id": "m1", "title": "Evaluación del Módulo 1", "question_count": 10, "file": "01_MODULO_1.md" },
+    { "assessment_id": "quiz-m2", "type": "module_quiz", "module_id": "m2", "title": "Evaluación del Módulo 2", "question_count": 10, "file": "02_MODULO_2.md" },
+    { "assessment_id": "quiz-m3", "type": "module_quiz", "module_id": "m3", "title": "Evaluación del Módulo 3", "question_count": 10, "file": "03_MODULO_3.md" },
+    { "assessment_id": "quiz-m4", "type": "module_quiz", "module_id": "m4", "title": "Evaluación del Módulo 4", "question_count": 10, "file": "04_MODULO_4.md" },
+    { "assessment_id": "quiz-m5", "type": "module_quiz", "module_id": "m5", "title": "Evaluación del Módulo 5", "question_count": 10, "file": "05_MODULO_5.md" },
+    { "assessment_id": "quiz-m6", "type": "module_quiz", "module_id": "m6", "title": "Evaluación del Módulo 6", "question_count": 10, "file": "06_MODULO_6.md" },
+    { "assessment_id": "final-exam", "type": "final_exam", "title": "Examen Final de Referencia", "question_count": 20, "file": "07_EVALUACIONES_Y_PROYECTO.md" }
+  ],
+  "optional_projects": [
+    { "id": "opt-a", "title": "OPCIÓN A — Serie digital de 3 episodios con IA", "mandatory": false },
+    { "id": "opt-b", "title": "OPCIÓN B — Plan operativo de cuenta y analítica en TikTok Studio", "mandatory": false },
+    { "id": "opt-c", "title": "OPCIÓN C — Estrategia de monetización 2027 para México", "mandatory": false }
+  ],
+  "glossary_file": "08_GLOSARIO_Y_BIBLIOGRAFIA.md"
+}

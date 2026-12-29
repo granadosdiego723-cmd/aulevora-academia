@@ -681,7 +681,7 @@ export function CollectionPage({
             AULA DE ESTUDIO · $250 MXN POR PROGRAMA
           </span>
           <span>
-            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · 8 programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
+            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · 9 programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
           </span>
         </div>
 
@@ -703,7 +703,7 @@ export function CollectionPage({
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              Ver los 8 programas
+              Ver los 9 programas
             </button>
           )}
         </div>
@@ -716,7 +716,7 @@ export function CollectionPage({
               MODO PRUEBA DEL PROPIETARIO ACTIVO (SUPER_ADMIN)
             </p>
             <p className="text-xs sm:text-sm text-[#D6DEEC] leading-relaxed">
-              Tienes acceso completo a los <strong className="text-[#FFFFFF]">8 programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
+              Tienes acceso completo a los <strong className="text-[#FFFFFF]">9 programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
             </p>
           </div>
           {indexData && !selectedCourse && (
@@ -766,13 +766,13 @@ export function CollectionPage({
           <section className="space-y-6 pb-8 border-b border-[rgba(244,245,250,0.09)]">
             <div className="space-y-4 max-w-4xl">
               <p className="font-mono-tabular text-xs sm:text-sm nexus-neon-cyan tracking-wide">
-                AULEVORA — ACADEMIA DIGITAL · 8 PROGRAMAS · 100 % EN LÍNEA Y AUTOGESTIVO
+                AULEVORA — ACADEMIA DIGITAL · {indexData.totals.courses} PROGRAMAS · 100 % EN LÍNEA Y AUTOGESTIVO
               </p>
               <h1
                 className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06]"
                 style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)' }}
               >
-                Ocho programas prácticos diseñados para{' '}
+                {indexData.totals.courses} programas prácticos diseñados para{' '}
                 <span className="nexus-text-gradient">aprender a tu ritmo</span>
               </h1>
               <p className="text-base sm:text-lg text-[#9BA3BE] leading-relaxed max-w-3xl">
@@ -784,7 +784,7 @@ export function CollectionPage({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 max-w-3xl">
               {[
                 { label: 'Programas oficiales', value: String(indexData.totals.courses), accent: '#60A5FA' },
-                { label: 'Duración estimada', value: '10–12 h', accent: '#F4F5FA' },
+                { label: 'Duración estimada', value: '12 h', accent: '#F4F5FA' },
                 { label: 'Módulos prácticos', value: String(indexData.totals.modules), accent: '#3B82F6' },
                 { label: 'Lecciones paso a paso', value: String(indexData.totals.lessons), accent: '#F87171' },
               ].map((stat) => (
@@ -1879,18 +1879,21 @@ export function CollectionPage({
                         isValidCollectionCourseCode(selectedCourse.code) &&
                         /parte\s*e|evaluaci/i.test(
                           `${activeSubtopic.badge} ${activeSubtopic.fullTitle}`
-                        ) && (
-                          <ServerGradedQuizWidget
-                            courseCode={selectedCourse.code}
-                            quizId={activeArea as CollectionQuizId}
-                            title={`Evaluación ${getAreaShortLabel(activeArea)} (5 preguntas)`}
-                            questionCount={5}
-                            isSignedIn={Boolean(user)}
-                            savedScore={progress?.quizScores[activeArea]}
-                            onGoToSignIn={() => onNavigate('acceso')}
-                            onGraded={handleServerQuizGraded}
-                          />
-                        )}
+                        ) && (() => {
+                          const modQuizCount = selectedCourse.code === 'NX-LR-101' || selectedCourse.code === 'NX-TK-101' ? 10 : 5;
+                          return (
+                            <ServerGradedQuizWidget
+                              courseCode={selectedCourse.code}
+                              quizId={activeArea as CollectionQuizId}
+                              title={`Evaluación ${getAreaShortLabel(activeArea)} (${modQuizCount} preguntas)`}
+                              questionCount={modQuizCount}
+                              isSignedIn={Boolean(user)}
+                              savedScore={progress?.quizScores[activeArea]}
+                              onGoToSignIn={() => onNavigate('acceso')}
+                              onGraded={handleServerQuizGraded}
+                            />
+                          );
+                        })()}
 
                       {/* Subtopic completion toggle inside subtopics mode */}
                       {user && isModuleArea(activeArea) && (() => {
@@ -2096,7 +2099,7 @@ export function CollectionPage({
                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
-                      Volver a los 8 programas
+                      Volver a los 9 programas
                     </button>
                   )}
                 </div>

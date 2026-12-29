@@ -793,7 +793,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
               >
                 <span className="inline-flex items-center gap-2">
                   <BookOpen className="w-3.5 h-3.5" />
-                  Probar los 8 cursos
+                  Probar los {COURSES.length} cursos
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
@@ -1470,7 +1470,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 </div>
                 {managedCourses.length === 0 ? (
                   <div className="p-6 text-sm text-[#9BA3BE]">
-                    No has creado cursos adicionales en Firestore todavía. Los 8 programas activos ($250 MXN) permanecen publicados en el catálogo y los 33 programas anteriores se conservan en archivo histórico.
+                    No has creado cursos adicionales en Firestore todavía. Los 9 programas activos ($250 MXN) permanecen publicados en el catálogo y los 35 programas anteriores se conservan en archivo histórico.
                   </div>
                 ) : (
                   <div className="divide-y divide-[rgba(244,245,250,0.08)]">

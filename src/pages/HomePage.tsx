@@ -67,7 +67,7 @@ const HOME_FAQS = [
   },
   {
     q: '¿Cuánto cuesta cada programa y qué incluye?',
-    a: 'Cada uno de los 8 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, prácticas interactivas, evaluación final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.',
+    a: 'Cada uno de los 9 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, prácticas interactivas, evaluación final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.',
   },
   {
     q: '¿Qué métodos de pago se aceptan?',
@@ -356,13 +356,13 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 3. CATÁLOGO ÚNICO: PROGRAMAS ACADÉMICOS (8 PROGRAMAS AU-*) */}
+      {/* 3. CATÁLOGO ÚNICO: PROGRAMAS ACADÉMICOS (PROGRAMAS AU-*) */}
       <section id="programas-academicos" className="bg-transparent py-16 sm:py-22">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1E2942] pb-6">
             <div className="space-y-2 max-w-2xl">
               <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
-                Oferta Oficial · 8 Programas
+                Oferta Oficial · {COURSES.length} Programas
               </p>
               <MaskedEditorialHeading className="font-display text-3xl sm:text-4xl font-bold text-[#FFFFFF]">
                 PROGRAMAS ACADÉMICOS
@@ -547,7 +547,7 @@ export function HomePage({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { step: '01', title: 'Explorar programas', desc: 'Revisa los 8 programas oficiales ($250 MXN c/u) y sus temarios.' },
+              { step: '01', title: 'Explorar programas', desc: 'Revisa los 9 programas oficiales ($250 MXN c/u) y sus temarios.' },
               { step: '02', title: 'Elegir un curso', desc: 'Selecciona el programa que mejor se adapte a tus metas actuales.' },
               { step: '03', title: 'Iniciar sesión con Google', desc: 'Accede en un clic sin crear contraseñas ni formularios locales.' },
               { step: '04', title: 'Realizar el pago', desc: 'Paga con tarjeta o transferencia vía proveedor externo o WhatsApp.' },
@@ -648,7 +648,7 @@ export function HomePage({
               {ACADEMIC_TRANSPARENCY_NOTICE}
             </p>
             <div className="flex flex-wrap gap-2 shrink-0">
-              {SCHOOLS.map((s) => (
+              {SCHOOLS.filter((s) => COURSES.some((c) => c.schoolId === s.id)).map((s) => (
                 <button
                   key={s.id}
                   type="button"

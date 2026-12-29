@@ -9,13 +9,14 @@ export const COLLECTION_ROOT = path.resolve(__dirname, '../../docs/primera-colec
 
 export const ORDERED_COURSE_CODES = [
   'NX-AI-101',
-  'NX-ED-101',
   'NX-DS-101',
   'NX-MP-101',
   'NX-BI-103',
   'NX-BI-102',
   'NX-WR-101',
   'NX-AV-101',
+  'NX-TK-101',
+  'NX-LR-101',
 ] as const;
 
 export type CollectionCourseCode = (typeof ORDERED_COURSE_CODES)[number];
@@ -50,36 +51,47 @@ export type QuizOptionLetter = 'A' | 'B' | 'C' | 'D';
 
 export const COLLECTION_TO_CATALOG_ID: Record<CollectionCourseCode, string> = {
   'NX-AI-101': 'ai-intro-ia-cero',
-  'NX-ED-101': 'edu-tecnicas-estudio',
   'NX-DS-101': 'des-intro-diseno-grafico',
   'NX-MP-101': 'med-edicion-principiantes',
   'NX-BI-103': 'biz-marketing-principiantes',
   'NX-BI-102': 'biz-emprendimiento-digital',
   'NX-WR-101': 'med-novelas-con-ia',
   'NX-AV-101': 'med-videos-ia-cero',
+  'NX-TK-101': 'ai-tiktok-ia',
+  'NX-LR-101': 'lit-literatura-redaccion-ia',
 };
 
 export const COURSE_MODULE_COUNTS: Record<CollectionCourseCode, number> = {
   'NX-AI-101': 6,
-  'NX-ED-101': 6,
   'NX-DS-101': 6,
   'NX-MP-101': 6,
   'NX-BI-103': 6,
   'NX-BI-102': 6,
   'NX-WR-101': 6,
   'NX-AV-101': 6,
+  'NX-TK-101': 6,
+  'NX-LR-101': 6,
 };
 
 export const OFFICIAL_AU_CODES: Record<CollectionCourseCode, string> = {
   'NX-AI-101': 'AU-AI-101',
-  'NX-ED-101': 'AU-ED-101',
   'NX-DS-101': 'AU-DS-101',
   'NX-MP-101': 'AU-MP-101',
   'NX-BI-103': 'AU-BI-103',
   'NX-BI-102': 'AU-BI-102',
   'NX-WR-101': 'AU-WR-101',
   'NX-AV-101': 'AU-AV-101',
+  'NX-TK-101': 'AU-TK-101',
+  'NX-LR-101': 'AU-LR-101',
 };
+
+export function getExpectedQuizQuestionCount(
+  courseCode: CollectionCourseCode,
+  quizId: CollectionQuizId
+): number {
+  if (quizId === 'EXAMEN_FINAL') return 20;
+  return courseCode === 'NX-LR-101' || courseCode === 'NX-TK-101' ? 10 : 5;
+}
 
 export function resolveInternalCourseCode(raw: string): CollectionCourseCode | null {
   const upper = raw.trim().toUpperCase();
@@ -245,7 +257,7 @@ export function sanitizePublicCourseMarkdown(
       /^(\s*-\s*)Actividad pr[aá]ctica(?:\s+guiada)?\s*:\s*([^\n]+)$/gim,
       '$1Presentación académica del módulo (PDF descargable): $2'
     );
-    const dIdx = working.search(/^##\s+D\.\s*(?:actividad\s+pr[aá]ctica|pr[aá]ctica\s+guiada)/im);
+    const dIdx = working.search(/^##\s+D\.\s*(?:actividad\s+pr[aá]ctica|pr[aá]ctica\s+guiada|pr[aá]ctica\s+autogestiva)/im);
     if (dIdx >= 0) {
       const nextSecRel = working.slice(dIdx + 4).search(/^##\s+[EF]\./im);
       if (nextSecRel >= 0) {
@@ -293,7 +305,7 @@ export function extractQuizAnswerKey(
     const answers = [
       ...partE.matchAll(/respuesta correcta\s*:?\*?\*?\s*\*?\*?\s*([A-D])\b/gi),
     ].map((m) => m[1].toUpperCase() as QuizOptionLetter);
-    return answers.slice(0, 5);
+    return answers.slice(0, getExpectedQuizQuestionCount(courseCode, quizId));
   }
 
   // EXAMEN_FINAL (20 questions)
@@ -374,7 +386,7 @@ export function gradeQuizSubmission(
   submittedAnswers: unknown
 ): { ok: true; result: ServerQuizGradingResult } | { ok: false; error: string } {
   const answerKey = extractQuizAnswerKey(courseCode, quizId);
-  const expectedCount = quizId === 'EXAMEN_FINAL' ? 20 : 5;
+  const expectedCount = getExpectedQuizQuestionCount(courseCode, quizId);
 
   if (answerKey.length !== expectedCount) {
     return {

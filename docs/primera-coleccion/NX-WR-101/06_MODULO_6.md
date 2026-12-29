@@ -8,7 +8,7 @@
 
 ## A. Identificación
 
-- **Curso:** AU-WR-101 — Creación de Novelas con Inteligencia Artificial
+- **Curso:** AU-WR-101 — Escritura de Novelas de Ficción con Inteligencia Artificial
 - **Número y nombre del módulo:** Módulo 6 — Publicación, Derechos de Autor, Distribución y Presencia Literaria Digital
 - **Duración total:** 2 horas (120 minutos)
   - Lección 6.1: 35 minutos

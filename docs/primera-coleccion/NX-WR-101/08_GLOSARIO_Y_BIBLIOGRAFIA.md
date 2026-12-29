@@ -3,7 +3,7 @@
 ---
 
 # GLOSARIO Y BIBLIOGRAFÍA VERIFICADA
-## Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)
+## Escritura de Novelas de Ficción con Inteligencia Artificial (`AU-WR-101`)
 
 ---
 

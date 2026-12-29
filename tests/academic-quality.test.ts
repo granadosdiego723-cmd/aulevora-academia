@@ -60,22 +60,27 @@ function collectMarkdownFiles(dir: string): string[] {
   return results.sort();
 }
 
-test('1. All 8 official courses have EXACTLY 6 modules (48 modules total) across schemas, markdown files, and quiz engine', () => {
+test('1. All 9 official courses have EXACTLY 6 modules (54 modules total) across schemas, markdown files, and quiz engine', () => {
   const courseDirs = fs
     .readdirSync(DOCS_ROOT)
     .filter((entry) => fs.statSync(path.join(DOCS_ROOT, entry)).isDirectory())
     .sort();
 
-  assert.equal(courseDirs.length, 8, 'Expected 8 course folders in docs/primera-coleccion');
-  assert.equal(ORDERED_COURSE_CODES.length, 8);
+  assert.equal(courseDirs.length, 9, 'Expected 9 course folders in docs/primera-coleccion');
+  assert.equal(ORDERED_COURSE_CODES.length, 9);
+  assert.equal(courseDirs.includes('NX-ED-101'), false, 'NX-ED-101 must be removed');
 
   let totalModules = 0;
   for (const code of ORDERED_COURSE_CODES) {
     assert.equal(COURSE_MODULE_COUNTS[code], 6, `${code} must require 6 modules`);
     const schemaPath = path.join(DOCS_ROOT, code, 'nexus-campus-schema.json');
     const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+    assert.equal(/laboratorio/i.test(String(schema.title ?? '')), false, `${code} course title must not contain Laboratorio`);
     const modules: Array<{ module_id?: string; title?: string }> = schema.modules ?? [];
     assert.equal(modules.length, 6, `${code} schema must contain exactly 6 modules`);
+    for (const mod of modules) {
+      assert.equal(/laboratorio/i.test(String(mod.title ?? '')), false, `${code} module title must not contain Laboratorio`);
+    }
 
     for (let i = 1; i <= 6; i += 1) {
       totalModules += 1;
@@ -89,11 +94,11 @@ test('1. All 8 official courses have EXACTLY 6 modules (48 modules total) across
     }
   }
 
-  assert.equal(totalModules, 48);
+  assert.equal(totalModules, 54);
 });
 
-test('2. Every single one of the 48 modules maps 1:1 to a real, unique, multi-page PDF presentation (8-15 pages)', () => {
-  assert.equal(MODULE_PRESENTATIONS.length, 48, 'Expected exactly 48 PDF presentations');
+test('2. Every single one of the 54 modules maps 1:1 to a real, unique, multi-page PDF presentation (8-15 pages)', () => {
+  assert.equal(MODULE_PRESENTATIONS.length, 54, 'Expected exactly 54 PDF presentations');
 
   const seenFilenames = new Set<string>();
   const seenPublicPaths = new Set<string>();
@@ -130,7 +135,7 @@ test('2. Every single one of the 48 modules maps 1:1 to a real, unique, multi-pa
   }
 });
 
-test('3. All 48 ModulePresentationCard instances render cleanly with required heading, description, and PDF download CTA', () => {
+test('3. All 54 ModulePresentationCard instances render cleanly with required heading, description, and PDF download CTA', () => {
   for (const presentation of MODULE_PRESENTATIONS) {
     const html = renderToStaticMarkup(
       React.createElement(ModulePresentationCard, {
@@ -269,7 +274,7 @@ test('5. All 73 course Markdown documents render with ZERO leaked raw Markdown a
     }
   }
 
-  assert.equal(mdFiles.length, 73, `Expected 73 .md files under docs/primera-coleccion`);
+  assert.equal(mdFiles.length, 82, `Expected 82 .md files under docs/primera-coleccion`);
   assert.deepEqual(leaks, [], `Found leaked raw Markdown asterisks: ${JSON.stringify(leaks, null, 2)}`);
 });
 
@@ -349,7 +354,7 @@ test('7. Centralized General Payment Link enforces strict 3-tier priority and ne
   assert.equal(r1.requiresManualReconciliationNotice, false);
 
   // Priority 2: Active general link applies to all other AU-* courses without individual link
-  const r2 = resolveEffectiveCheckoutLink(baseStore, 'AU-ED-101');
+  const r2 = resolveEffectiveCheckoutLink(baseStore, 'AU-TK-101');
   assert.ok(r2);
   assert.equal(r2.source, 'general');
   assert.equal(r2.paymentUrl, 'https://pagos.ejemplo.mx/enlace-general-aulevora');
@@ -361,7 +366,7 @@ test('7. Centralized General Payment Link enforces strict 3-tier priority and ne
     basePaymentUrl: r2.paymentUrl,
     uid: 'uid-123',
     email: 'estudiante@ejemplo.com',
-    courseCode: 'AU-ED-101',
+    courseCode: 'AU-TK-101',
     supportsDynamicMetadata: r2.supportsDynamicMetadata,
   });
   assert.equal(builtStatic, 'https://pagos.ejemplo.mx/enlace-general-aulevora');
@@ -371,10 +376,10 @@ test('7. Centralized General Payment Link enforces strict 3-tier priority and ne
     basePaymentUrl: 'https://checkout.stripe.com/c/pay/test',
     uid: 'uid-123',
     email: 'estudiante@ejemplo.com',
-    courseCode: 'AU-ED-101',
+    courseCode: 'AU-TK-101',
     supportsDynamicMetadata: true,
   });
-  assert.ok(builtDynamic && builtDynamic.includes('external_reference=AU-ED-101_uid-123'));
+  assert.ok(builtDynamic && builtDynamic.includes('external_reference=AU-TK-101_uid-123'));
 
   // Priority 3: Neither individual nor general active -> disabled + WhatsApp fallback
   const r3 = resolveEffectiveCheckoutLink(

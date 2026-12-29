@@ -12,7 +12,7 @@ interface ServerGradedQuizWidgetProps {
   courseCode: CollectionCourseCode;
   quizId: CollectionQuizId;
   title: string;
-  questionCount: 5 | 20;
+  questionCount: 5 | 10 | 20;
   isSignedIn: boolean;
   savedScore?: number;
   onGoToSignIn: () => void;
@@ -118,7 +118,9 @@ export function ServerGradedQuizWidget({
             className={`grid gap-2.5 ${
               questionCount === 20
                 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-                : 'grid-cols-1 sm:grid-cols-5'
+                : questionCount === 10
+                  ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5'
+                  : 'grid-cols-1 sm:grid-cols-5'
             }`}
           >
             {answers.map((selected, idx) => {

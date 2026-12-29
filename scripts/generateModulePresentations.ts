@@ -1,8 +1,8 @@
 /**
  * Academic PDF Presentation Generator — AULEVORA Academia Digital
  *
- * Generates 48 authentic, multi-page (13-slide landscape A4) university-level
- * academic summary presentations — one for every module of all 8 official courses.
+ * Generates 54 authentic, multi-page (13-slide landscape A4) university-level
+ * academic summary presentations — one for every module of all 9 official courses.
  *
  * Typographic & Editorial Guarantees:
  *  - Embedded TrueType UTF-8 editorial typography (Liberation Serif Bold for display
@@ -11,11 +11,11 @@
  *  - Zero mid-sentence truncation: all prose uses sentence-boundary condensation and
  *    dynamic font-size / row-height auto-fitting so text never cuts off mid-word or
  *    overflows card boundaries.
- *  - Unified verified bibliography parser handling every schema format across all 8
+ *  - Unified verified bibliography parser handling every schema format across all 9
  *    courses, rendering complete citations and full clickable URLs.
  *
  * Output:
- *  - public/presentaciones/<AU-CODE>/<AU-CODE>_Modulo_<N>_<slug>.pdf (48 real PDF files)
+ *  - public/presentaciones/<AU-CODE>/<AU-CODE>_Modulo_<N>_<slug>.pdf (54 real PDF files)
  *  - src/data/modulePresentations.ts (typed manifest for server & frontend)
  */
 
@@ -38,13 +38,6 @@ const COURSES_CONFIG: CourseConfig[] = [
     title: 'Introducción a la Inteligencia Artificial desde Cero',
     school: 'AULEVORA AI & Technology',
     accentRgb: [37, 99, 235],
-  },
-  {
-    internalCode: 'NX-ED-101',
-    officialCode: 'AU-ED-101',
-    title: 'Técnicas de Estudio y Aprendizaje Efectivo',
-    school: 'AULEVORA Education & Human Development',
-    accentRgb: [79, 70, 229],
   },
   {
     internalCode: 'NX-DS-101',
@@ -77,7 +70,7 @@ const COURSES_CONFIG: CourseConfig[] = [
   {
     internalCode: 'NX-WR-101',
     officialCode: 'AU-WR-101',
-    title: 'Creación de Novelas con Inteligencia Artificial',
+    title: 'Escritura de Novelas de Ficción con Inteligencia Artificial',
     school: 'AULEVORA Media & Production',
     accentRgb: [126, 34, 206],
   },
@@ -87,6 +80,20 @@ const COURSES_CONFIG: CourseConfig[] = [
     title: 'Creación de Videos con Inteligencia Artificial',
     school: 'AULEVORA Media & Production · AI & Technology',
     accentRgb: [109, 40, 217],
+  },
+  {
+    internalCode: 'NX-TK-101',
+    officialCode: 'AU-TK-101',
+    title: 'Creación de Contenido para TikTok con Inteligencia Artificial',
+    school: 'AULEVORA AI & Technology · Economía de Creadores',
+    accentRgb: [236, 72, 153],
+  },
+  {
+    internalCode: 'NX-LR-101',
+    officialCode: 'AU-LR-101',
+    title: 'Literatura y Redacción Creativa con Inteligencia Artificial',
+    school: 'AULEVORA Education & Human Development · Humanidades',
+    accentRgb: [124, 58, 237],
   },
 ];
 
@@ -565,7 +572,9 @@ function parseLessonBlock(rawBlock: string, fallbackIndex: number): ParsedLesson
   );
 
   const commonErrors: Array<{ myth: string; reality: string }> = [];
-  for (const rawBullet of extractBullets(sec7)) {
+  const sec6Heading = rawBlock.match(/^####\s*6\.\s*([^\n]+)$/im)?.[1] ?? '';
+  const errorSectionText = /errores\s+frecuentes|confusiones|mitos/i.test(sec6Heading) ? sec6 : sec7;
+  for (const rawBullet of extractBullets(errorSectionText)) {
     const clean = rawBullet.replace(/^(?:Confusi[oó]n|Error(?:\s+frecuente)?|Mito)\s*\d*\s*:\s*/i, '');
     const splitMatch = clean.match(
       /^(.+?)(?:Realidad\s*:|En cambio\s*:|Criterio recomendado\s*:|Soluci[oó]n\s*:|Correcci[oó]n\s*:|Enfoque correcto\s*:)(.+)$/i
@@ -591,11 +600,15 @@ function parseLessonBlock(rawBlock: string, fallbackIndex: number): ParsedLesson
     }
   }
 
-  const examples = extractBullets(sec5)
+  const sec5NoCode = sec5.replace(
+    /```[\s\S]*?```/g,
+    'Incluye código HTML/CSS/JS funcional completo en la lección digital del campus.'
+  );
+  const examples = extractBullets(sec5NoCode)
     .map((e) => e.replace(/^\(Ejemplo did[aá]ctico\)\s*/i, '').trim())
     .filter((e) => e.length > 15);
   if (examples.length === 0) {
-    examples.push(...extractParagraphs(sec5).slice(0, 2));
+    examples.push(...extractParagraphs(sec5NoCode).slice(0, 2));
   }
 
   const applications = extractBullets(sec6).filter((e) => e.length > 15);
