@@ -104,6 +104,7 @@ export function HomePage({
   const scrollHintOpacity = useTransform(heroScrollProgress, [0, 0.25], [1, 0]);
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [selectedSchoolFilter, setSelectedSchoolFilter] = useState<SchoolId | 'all'>('all');
   const [storeConfig, setStoreConfig] = useState<PublicStoreConfig>({
     whatsappNumber: '',
     checkoutLinks: {},
@@ -120,6 +121,11 @@ export function HomePage({
     const el = document.getElementById('programas-academicos');
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  const filteredHomeCourses =
+    selectedSchoolFilter === 'all'
+      ? COURSES
+      : COURSES.filter((c) => c.schoolId === selectedSchoolFilter);
 
   const handleBuyCourse = (courseId: string) => {
     if (!user || !rbacSession) {
@@ -311,6 +317,33 @@ export function HomePage({
       </section>
       <AnimatedDividerLine />
 
+      {/* 1.5 INTERACTIVE EDITORIAL TICKER STRIP (9 OFFICIAL PROGRAMS) */}
+      <div className="relative bg-[#070B16] border-b border-[#1E2942] overflow-hidden py-3">
+        <motion.div
+          className="flex items-center gap-8 whitespace-nowrap w-max"
+          animate={prefersReduced ? undefined : { x: ['0%', '-50%'] }}
+          transition={
+            prefersReduced
+              ? undefined
+              : { duration: 38, repeat: Infinity, ease: 'linear' }
+          }
+        >
+          {[...COURSES, ...COURSES].map((c, i) => (
+            <button
+              key={`${c.id}-${i}`}
+              type="button"
+              onClick={() => onSelectCourse(c.id)}
+              className="group inline-flex items-center gap-2.5 text-xs font-mono-tabular text-[#9BA3BE] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] group-hover:bg-[#EF4444] transition-colors" />
+              <span className="text-[#60A5FA] font-semibold">{c.code}</span>
+              <span className="text-[#D1D8E8]">{c.title}</span>
+              <span className="text-[#F87171]/90">$250</span>
+            </button>
+          ))}
+        </motion.div>
+      </div>
+
       {/* 2. MODALIDAD EDUCATIVA: EDITORIAL ASYMMETRIC RAIL COMPOSITION (NOT REPEATED BOX CARDS) */}
       <section className="bg-[#080C17]/85 border-b border-[#1E2942] py-16 sm:py-20">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
@@ -382,8 +415,55 @@ export function HomePage({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-            {COURSES.map((course, idx) => {
+          {/* Interactive Area Filter Pills (smooth layoutId indicator) */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedSchoolFilter('all')}
+              className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                selectedSchoolFilter === 'all'
+                  ? 'text-[#FFFFFF]'
+                  : 'text-[#9BA3BE] hover:text-[#FFFFFF] bg-[#0D1322] border border-[#1E2942]'
+              }`}
+            >
+              {selectedSchoolFilter === 'all' && (
+                <motion.span
+                  layoutId="home-school-pill"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-xl bg-[#2563EB] -z-10"
+                />
+              )}
+              Todos ({COURSES.length})
+            </button>
+            {SCHOOLS.filter((s) => COURSES.some((c) => c.schoolId === s.id)).map((s) => {
+              const count = COURSES.filter((c) => c.schoolId === s.id).length;
+              const active = selectedSchoolFilter === s.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setSelectedSchoolFilter(s.id)}
+                  className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? 'text-[#FFFFFF]'
+                      : 'text-[#9BA3BE] hover:text-[#FFFFFF] bg-[#0D1322] border border-[#1E2942]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="home-school-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-[#2563EB] -z-10"
+                    />
+                  )}
+                  {s.shortName} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {filteredHomeCourses.map((course, idx) => {
               const school = SCHOOLS.find((s) => s.id === course.schoolId);
               const profile = getProgramProfile(course.code);
               const accentHex = profile?.accentVariant === 'red' ? '#EF4444' : '#3B82F6';

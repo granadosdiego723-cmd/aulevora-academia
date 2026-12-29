@@ -184,20 +184,29 @@ const AUDIT_STATS = {
 const OVERFLOW_DETAILS: string[] = [];
 
 function loadEmbeddedFonts(): EmbeddedFonts | null {
-  const paths = {
-    sansRegular: path.join(FONT_DIR, 'LiberationSans-Regular.ttf'),
-    sansBold: path.join(FONT_DIR, 'LiberationSans-Bold.ttf'),
-    sansItalic: path.join(FONT_DIR, 'LiberationSans-Italic.ttf'),
-    serifBold: path.join(FONT_DIR, 'LiberationSerif-Bold.ttf'),
-  };
-  if (!Object.values(paths).every((p) => fs.existsSync(p))) {
+  const candidates = [
+    {
+      sansRegular: path.join(FONT_DIR, 'LiberationSans-Regular.ttf'),
+      sansBold: path.join(FONT_DIR, 'LiberationSans-Bold.ttf'),
+      sansItalic: path.join(FONT_DIR, 'LiberationSans-Italic.ttf'),
+      serifBold: path.join(FONT_DIR, 'LiberationSerif-Bold.ttf'),
+    },
+    {
+      sansRegular: 'C:\\Windows\\Fonts\\arial.ttf',
+      sansBold: 'C:\\Windows\\Fonts\\arialbd.ttf',
+      sansItalic: 'C:\\Windows\\Fonts\\ariali.ttf',
+      serifBold: 'C:\\Windows\\Fonts\\georgiab.ttf',
+    },
+  ];
+  const matched = candidates.find((set) => Object.values(set).every((p) => fs.existsSync(p)));
+  if (!matched) {
     return null;
   }
   return {
-    sansRegular: fs.readFileSync(paths.sansRegular).toString('base64'),
-    sansBold: fs.readFileSync(paths.sansBold).toString('base64'),
-    sansItalic: fs.readFileSync(paths.sansItalic).toString('base64'),
-    serifBold: fs.readFileSync(paths.serifBold).toString('base64'),
+    sansRegular: fs.readFileSync(matched.sansRegular).toString('base64'),
+    sansBold: fs.readFileSync(matched.sansBold).toString('base64'),
+    sansItalic: fs.readFileSync(matched.sansItalic).toString('base64'),
+    serifBold: fs.readFileSync(matched.serifBold).toString('base64'),
   };
 }
 
@@ -236,12 +245,24 @@ function stripMarkdown(input: string): string {
  */
 function cleanText(input: string): string {
   return stripMarkdown(input)
-    .replace(/✓|✔|✅/g, '•')
-    .replace(/✗|✘|❌/g, '×')
+    .replace(/→|➜|➔|▸|▶|⇒/g, ' -> ')
+    .replace(/←|⇐/g, ' <- ')
+    .replace(/↔|⇔/g, ' <-> ')
+    .replace(/↓/g, ' v ')
+    .replace(/↑/g, ' ^ ')
+    .replace(/≠/g, ' no equivale a ')
+    .replace(/≥/g, '>=')
+    .replace(/≤/g, '<=')
+    .replace(/≈/g, '~')
+    .replace(/≡|☰/g, 'Menu')
+    .replace(/✓|✔|✅/g, '-')
+    .replace(/✗|✘|❌/g, 'x')
+    .replace(/∞/g, 'ilimitado')
     .replace(/[“”]/g, '"')
     .replace(/[‘’]/g, "'")
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
-    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}]/gu, '')
+    .replace(/\s+\(\s*\)/g, '')
     .replace(/\s+([,.;:?!])/g, '$1')
     .replace(/\.\.(?!\.)/g, '.')
     .replace(/\s+/g, ' ')
@@ -1455,15 +1476,15 @@ function buildModulePdf(
       x: M + 153.5,
       y: objY,
       maxW: 110,
-      maxH: Math.max(14, perObjSlotH - 3.5),
+      maxH: Math.max(12, Math.min(perObjSlotH - 4, objMaxY - objY - 2)),
       family: font.sans,
       style: 'normal',
-      startSize: 9.2,
-      minSize: 7.6,
+      startSize: 9.0,
+      minSize: 7.4,
       lineFactor: 1.42,
       color: COLORS.ink,
     });
-    objY += Math.max(res.heightUsed + 4.2, perObjSlotH);
+    objY += Math.max(res.heightUsed + 4.5, perObjSlotH);
   });
 
   // Bottom ribbon: Ruta curricular (6 módulos completos sin cortes)
@@ -2031,7 +2052,7 @@ function buildModulePdf(
         )
       );
       const maxCellH = Math.max(...cells.map((c) => c.height));
-      return { height: Math.max(15, maxCellH + 7), cells };
+      return { height: Math.max(16, maxCellH + 8.5), cells };
     });
     const sumH = measuredRows.reduce((s, r) => s + r.height, 0);
     if (sumH <= maxTableBodyH) break;
@@ -2382,7 +2403,7 @@ function buildModulePdf(
         'normal',
         1.38
       );
-      const rowH = Math.max(15, Math.max(tM.height, dM.height) + 6.2);
+      const rowH = Math.max(16, Math.max(tM.height, dM.height) + 7.5);
       return {
         termLines: tM.lines,
         termLh: tM.lh,
