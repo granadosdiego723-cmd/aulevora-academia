@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 6: SONORIZACIÓN, EXPORTACIÓN Y ADAPTACIÓN MULTIPLATAFORMA
-**Curso:** NX-MP-101 — Creación de Videos Digitales desde Cero | **Escuela:** NEXUS MEDIA & PRODUCTION | **Nivel:** NEXUS 01 STARTER
+**Curso:** AU-MP-101 — Creación de Videos Digitales desde Cero | **Escuela:** AULEVORA MEDIA & PRODUCTION | **Nivel:** AULEVORA 01 STARTER
 
 ---
 

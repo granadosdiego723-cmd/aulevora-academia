@@ -14,10 +14,10 @@ interface PortalGuardProps {
 }
 
 const PORTAL_LABELS: Record<PortalRoute, string> = {
-  control: 'NEXUS CONTROL',
-  admin: 'NEXUS ADMIN',
-  faculty: 'NEXUS FACULTY',
-  campus: 'NEXUS CAMPUS',
+  control: 'AULEVORA CONTROL',
+  admin: 'AULEVORA ADMIN',
+  faculty: 'AULEVORA FACULTY',
+  campus: 'AULEVORA CAMPUS',
 };
 
 const ROLE_LABELS: Record<UserRole, string> = {
@@ -68,7 +68,7 @@ export function PortalGuard({
     setServerVerified('checking');
     setDenyReason(null);
 
-    verifyPortalAccess(portal, true)
+    verifyPortalAccess(portal, false)
       .then((result) => {
         if (!active) return;
         if (result.authorized && allowedSet.has(result.role)) {
@@ -119,21 +119,21 @@ export function PortalGuard({
     return (
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-24">
         <div className="max-w-lg mx-auto bg-[#101426] hairline-border rounded-xl p-8 space-y-5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono-tabular text-[#00E5FF]">
+          <div className="inline-flex items-center gap-2 text-xs font-mono-tabular text-[#60A5FA]">
             <Lock className="w-4 h-4" />
             Acceso protegido · Autenticación requerida
           </div>
           <h1 className="font-display text-2xl font-semibold text-[#F4F5FA]">
             Inicia sesión para ingresar a {portalTitle}
           </h1>
-          <p className="text-sm text-[#9BA3BE] leading-relaxed">
+          <p className="text-sm text-[#C4CAD4] leading-relaxed">
             Este portal requiere una sesión autenticada y verificada por el servidor. Al iniciar sesión con Google, el sistema identificará tu rol y te redirigirá automáticamente a tu espacio autorizado.
           </p>
           <div className="pt-2 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={() => onNavigate('acceso')}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-sm font-medium text-[#F4F5FA] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg nexus-btn-primary text-sm font-medium transition-colors cursor-pointer"
             >
               Ir al acceso unificado
               <ArrowRight className="w-4 h-4" />
@@ -141,7 +141,7 @@ export function PortalGuard({
             <button
               type="button"
               onClick={() => onNavigate('inicio')}
-              className="inline-flex items-center px-5 py-3 rounded-lg bg-[#090B14] hover:bg-[#171E38] text-sm text-[#9BA3BE] hover:text-[#F4F5FA] hairline-border transition-colors cursor-pointer"
+              className="inline-flex items-center px-5 py-3 rounded-lg bg-[#090B14] hover:bg-[#171E38] text-sm text-[#C4CAD4] hover:text-[#F4F5FA] hairline-border transition-colors cursor-pointer"
             >
               Volver al inicio
             </button>
@@ -155,21 +155,21 @@ export function PortalGuard({
     return (
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-24">
         <div className="max-w-lg mx-auto bg-[#101426] hairline-border rounded-xl p-8 space-y-5">
-          <div className="inline-flex items-center gap-2 text-xs font-mono-tabular text-[#FF8A8A]">
+          <div className="inline-flex items-center gap-2 text-xs font-mono-tabular text-[#F87171]">
             <ShieldAlert className="w-4 h-4" />
             Error de verificación de sesión
           </div>
           <h1 className="font-display text-2xl font-semibold text-[#F4F5FA]">
             No se pudo confirmar tu rol en el servidor
           </h1>
-          <p className="text-sm text-[#9BA3BE] leading-relaxed">
+          <p className="text-sm text-[#C4CAD4] leading-relaxed">
             {sessionError ||
               'El servidor no pudo validar tu token de sesión en este momento. Reintenta la verificación.'}
           </p>
           <button
             type="button"
             onClick={() => void refreshSession()}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-sm font-medium text-[#F4F5FA] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg nexus-btn-primary text-sm font-medium transition-colors cursor-pointer"
           >
             Reintentar verificación
           </button>
@@ -217,19 +217,19 @@ export function PortalGuard({
             <h1 className="font-display text-2xl font-semibold text-[#F4F5FA]">
               No tienes autorización para ingresar a {portalTitle}
             </h1>
-            <p className="text-sm text-[#9BA3BE] leading-relaxed">
+            <p className="text-sm text-[#C4CAD4] leading-relaxed">
               {denyReason ||
-                'Este espacio está restringido por las políticas de control de acceso de NEXUS ACADEMY.'}
+                'Este espacio está restringido por las políticas de control de acceso de AULEVORA — Academia Digital.'}
             </p>
           </div>
           <div className="p-4 rounded-lg bg-[#090B14] hairline-border space-y-1.5 text-xs">
-            <p className="text-[#9BA3BE]">
+            <p className="text-[#C4CAD4]">
               Cuenta verificada:{' '}
               <span className="text-[#F4F5FA]">{rbacSession.email}</span>
             </p>
-            <p className="text-[#9BA3BE]">
+            <p className="text-[#C4CAD4]">
               Rol asignado:{' '}
-              <span className="font-mono-tabular text-[#00E5FF]">
+              <span className="font-mono-tabular text-[#60A5FA]">
                 {ROLE_LABELS[rbacSession.role]}
               </span>
             </p>
@@ -238,7 +238,7 @@ export function PortalGuard({
             <button
               type="button"
               onClick={() => onNavigate(targetPortal)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-sm font-medium text-[#F4F5FA] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg nexus-btn-primary text-sm font-medium transition-colors cursor-pointer"
             >
               Ir a mi portal ({PORTAL_LABELS[targetPortal]})
               <ArrowRight className="w-4 h-4" />

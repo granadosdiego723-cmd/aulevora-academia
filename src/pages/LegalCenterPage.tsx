@@ -410,7 +410,7 @@ export function LegalCenterPage({
               <span className="font-mono-tabular text-[#F4F5FA]">
                 {missingFieldsCount}/{MISSING_LEGAL_FIELDS_SPEC.length}
               </span>
-              . Los campos entre corchetes se completan exclusivamente desde NEXUS CONTROL.
+              . Los campos entre corchetes se completan exclusivamente desde AULEVORA CONTROL.
             </p>
           </div>
         </aside>
@@ -546,7 +546,7 @@ export function LegalCenterPage({
                     Registrar solicitud de Derechos ARCO o Privacidad
                   </h2>
                   <p className="text-xs text-[#9BA3BE] leading-relaxed">
-                    Tu solicitud queda aislada exclusivamente a tu cuenta y al responsable de NEXUS CONTROL, con folio y seguimiento de estado.
+                    Tu solicitud queda aislada exclusivamente a tu cuenta y al responsable de AULEVORA CONTROL, con folio y seguimiento de estado.
                   </p>
                 </div>
 

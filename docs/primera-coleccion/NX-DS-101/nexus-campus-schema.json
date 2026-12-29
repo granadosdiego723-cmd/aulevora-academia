@@ -1,10 +1,10 @@
 {
-  "editorial_status": "NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "editorial_status": "AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna sin RVOE, acreditación oficial ni reconocimiento externo.",
   "course_id": "nx-ds-101",
   "course_code": "NX-DS-101",
   "title": "Fundamentos del Diseño Gráfico desde Cero",
   "school": "NEXUS DESIGN & CREATIVE",
-  "level": "NEXUS 01 STARTER",
+  "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea",
   "description": "Curso introductorio autogestivo de 12 horas orientado a dominar los fundamentos universales del diseño gráfico y la comunicación visual —elementos básicos, composición, leyes de Gestalt, jerarquía visual, tipografía funcional, teoría del color y accesibilidad W3C WCAG 2.2, composición de imágenes, formatos técnicos de exportación e identidad visual básica— 100 % realizable con herramientas gratuitas y transferible entre Canva Free, Figma, Penpot, Inkscape, GIMP y Photopea.",
   "objectives": {
@@ -1191,6 +1191,6 @@
       "modular_and_final_assessments_percent": 30,
       "final_project_percent": 40
     },
-    "academic_notice": "Propuesta académica interna de NEXUS ACADEMY — Primera Colección Académica. Borrador académico pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+    "academic_notice": "Propuesta académica interna de AULEVORA — Academia Digital — Primera Colección Académica. Borrador académico pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
   }
 }

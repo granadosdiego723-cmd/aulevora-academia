@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Award, CreditCard, DollarSign, Loader2 } from 'lucide-react';
+import { Award, CreditCard, DollarSign, Download, Loader2 } from 'lucide-react';
 import { COURSES, SCHOOLS } from '../data/academyData';
+import { downloadCertificatePdf } from '../utils/certificatePdf';
 import {
   saveCertificateApi,
   saveMembershipApi,
@@ -48,7 +49,7 @@ export function AdminFinanceTabs({
 
   // Membership form
   const [memUserId, setMemUserId] = useState(students[0]?.uid || '');
-  const [memPlanName, setMemPlanName] = useState('NEXUS Starter Pass');
+  const [memPlanName, setMemPlanName] = useState('AULEVORA Starter Pass');
   const [memCycle, setMemCycle] = useState<'mensual' | 'trimestral' | 'anual'>('mensual');
   const [memAmount, setMemAmount] = useState('0');
   const [memStatus, setMemStatus] = useState<MembershipStatus>('active');
@@ -380,7 +381,7 @@ export function AdminFinanceTabs({
               LIBRO FINANCIERO PROTEGIDO · SOLO SUPER_ADMIN
             </p>
             <p className="text-xs text-[#9BA3BE]">
-              Los pagos confirmados alimentan directamente el KPI de Ingresos Reales en NEXUS CONTROL.
+              Los pagos confirmados alimentan directamente el KPI de Ingresos Reales en AULEVORA CONTROL.
             </p>
           </div>
           <div className="text-right">
@@ -735,14 +736,35 @@ export function AdminFinanceTabs({
                       </span>
                     </td>
                     <td className="py-3 px-5 text-right">
-                      <button
-                        type="button"
-                        disabled={busyId === c.id}
-                        onClick={() => void handleToggleCertificate(c)}
-                        className="px-3 py-1 rounded bg-[#090B14] text-xs text-[#F4F5FA] hairline-border cursor-pointer"
-                      >
-                        {c.status === 'issued' ? 'Revocar' : 'Reactivar'}
-                      </button>
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void downloadCertificatePdf({
+                              folio: c.verificationCode,
+                              studentName: c.studentName,
+                              courseTitle: c.courseTitle,
+                              courseCode: c.courseCode,
+                              modality: c.modality || 'Aprendizaje autogestivo en línea',
+                              issuedAt:
+                                c.issuedAtIso ||
+                                (c.createdAt ? c.createdAt.toISOString() : new Date().toISOString()),
+                            }).then(() => onFeedback(`Constancia ${c.verificationCode} descargada en PDF.`));
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#090B14] hover:bg-[#192345] text-xs text-[#60A5FA] hairline-border cursor-pointer"
+                        >
+                          <Download className="w-3 h-3" />
+                          PDF
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busyId === c.id}
+                          onClick={() => void handleToggleCertificate(c)}
+                          className="px-3 py-1 rounded bg-[#090B14] text-xs text-[#F4F5FA] hairline-border cursor-pointer"
+                        >
+                          {c.status === 'issued' ? 'Revocar' : 'Reactivar'}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

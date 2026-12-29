@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # GLOSARIO Y BIBLIOGRAFÍA VERIFICADA
-## Marketing Digital para Principiantes (`NX-BI-103`)
+## Marketing Digital para Principiantes (`AU-BI-103`)
 
 ---
 
@@ -70,7 +70,7 @@
 
 ## 3. Recomendaciones para continuar aprendiendo
 
-Una vez concluido **NX-BI-103: Marketing Digital para Principiantes**, puedes profundizar de forma gratuita y ordenada siguiendo esta ruta sugerida:
+Una vez concluido **AU-BI-103: Marketing Digital para Principiantes**, puedes profundizar de forma gratuita y ordenada siguiendo esta ruta sugerida:
 
 1. **Aplicar tu Plan Básico durante 60 días reales:** Antes de tomar cinco cursos nuevos, ejecuta tu proyecto integrador, registra tus primeros 4–5 KPIs reales y realiza al menos dos ciclos mensuales de ajuste.
 2. **Profundizar en estrategia integral gratuita:** Completa el *Curso de Certificación en Marketing Digital* de **HubSpot Academy** en español (`https://academy.hubspot.com/es/courses/digital-marketing`) o en inglés (`https://academy.hubspot.com/courses/digital-marketing`) para complementar el enfoque *inbound*.

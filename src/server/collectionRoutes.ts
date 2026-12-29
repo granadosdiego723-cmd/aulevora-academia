@@ -6,6 +6,7 @@ import {
   ALLOWED_DOC_KEYS,
   COLLECTION_ROOT,
   COLLECTION_TO_CATALOG_ID,
+  COURSE_MODULE_COUNTS,
   OFFICIAL_AU_CODES,
   ORDERED_COURSE_CODES,
   calculateCanonicalProgressPercent,
@@ -36,14 +37,14 @@ import {
 } from './firebaseAuthVerify.ts';
 
 const SCHOOL_ACCENTS: Record<CollectionCourseCode, { accentHex: string; schoolId: string }> = {
-  'NX-AI-101': { accentHex: '#00E5FF', schoolId: 'ai-technology' },
-  'NX-ED-101': { accentHex: '#A78BFA', schoolId: 'education-human' },
-  'NX-DS-101': { accentHex: '#C83DFF', schoolId: 'design-creative' },
+  'NX-AI-101': { accentHex: '#60A5FA', schoolId: 'ai-technology' },
+  'NX-ED-101': { accentHex: '#3B82F6', schoolId: 'education-human' },
+  'NX-DS-101': { accentHex: '#F87171', schoolId: 'design-creative' },
   'NX-MP-101': { accentHex: '#38BDF8', schoolId: 'media-production' },
   'NX-BI-103': { accentHex: '#34D399', schoolId: 'business-innovation' },
   'NX-BI-102': { accentHex: '#10B981', schoolId: 'business-innovation' },
-  'NX-WR-101': { accentHex: '#C83DFF', schoolId: 'media-production' },
-  'NX-AV-101': { accentHex: '#00E5FF', schoolId: 'media-production' },
+  'NX-WR-101': { accentHex: '#EF4444', schoolId: 'media-production' },
+  'NX-AV-101': { accentHex: '#60A5FA', schoolId: 'media-production' },
 };
 
 const DOC_LABELS: Record<CollectionDocKey, string> = {
@@ -212,7 +213,8 @@ async function defaultPersistQuizAttempt(params: {
       existingModules,
       nextScores,
       existingProjectNotes,
-      existingProjectUrl
+      existingProjectUrl,
+      COURSE_MODULE_COUNTS[params.courseCode]
     );
 
     const attemptHistoryEnabled = process.env.ENABLE_QUIZ_ATTEMPTS_HISTORY === 'true';

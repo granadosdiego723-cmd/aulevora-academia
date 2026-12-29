@@ -27,11 +27,12 @@ import {
   DEFAULT_WHATSAPP_MESSAGE,
   fetchPublicStoreConfig,
   OFFICIAL_WHATSAPP_DISPLAY,
+  resolveEffectiveCheckoutLink,
   savePendingPurchase,
   type PublicStoreConfig,
 } from '../config/aulevoraConfig';
 import { useAuth } from '../context/AuthContext';
-import aulevoraLogo from '../assets/aulevora-logo.jpg';
+import { AulevoraHeroMark } from '../components/AulevoraLogo';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -45,20 +46,20 @@ const ASYNC_FEATURES = [
   'Sin horarios fijos',
   'Sin sesiones obligatorias en tiempo real',
   'Acceso a los materiales disponibles en cualquier momento',
-  'Actividades prácticas e interactivas',
-  'Evaluaciones digitales con retroalimentación',
-  'Seguimiento del progreso individual',
-  'Aprendizaje desde computadora, tablet o celular',
+  'Actividades prácticas e interactivas opcionales',
+  'Cuestionario final automático con retroalimentación inmediata',
+  'Constancia institucional de finalización en PDF con folio verificable',
+  'Aprendizaje 100 % autogestivo desde computadora, tablet o celular',
 ];
 
 const HOME_FAQS = [
   {
-    q: '¿Cómo funciona la modalidad 100 % asíncrona?',
-    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios fijos, clases en vivo ni sesiones obligatorias en tiempo real: todos los módulos, actividades y evaluaciones están disponibles para que avances según tu agenda.',
+    q: '¿Cómo funciona la modalidad 100 % autogestiva en línea?',
+    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios fijos, clases en vivo, entregas obligatorias ni espera por revisión de un profesor: avanzas por tus módulos, realizas tu cuestionario final y obtienes tu constancia institucional automáticamente.',
   },
   {
     q: '¿Cuánto cuesta cada programa y qué incluye?',
-    a: 'Cada uno de los 8 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, actividades interactivas, evaluaciones con retroalimentación y proyecto integrador.',
+    a: 'Cada uno de los 8 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, prácticas interactivas, cuestionario final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.',
   },
   {
     q: '¿Qué métodos de pago se aceptan?',
@@ -88,6 +89,7 @@ export function HomePage({
   const [storeConfig, setStoreConfig] = useState<PublicStoreConfig>({
     whatsappNumber: '',
     checkoutLinks: {},
+    generalPaymentLink: null,
   });
 
   useEffect(() => {
@@ -101,24 +103,11 @@ export function HomePage({
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handleBuyCourse = (courseId: string, courseCode: string) => {
+  const handleBuyCourse = (courseId: string) => {
     if (!user || !rbacSession) {
       savePendingPurchase(courseId);
       onNavigate('acceso');
       return;
-    }
-    const link = storeConfig.checkoutLinks[courseCode];
-    if (link?.paymentUrl) {
-      const url = buildDirectCheckoutUrl({
-        basePaymentUrl: link.paymentUrl,
-        uid: rbacSession.uid,
-        email: rbacSession.email,
-        courseCode,
-      });
-      if (url) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-        return;
-      }
     }
     onSelectCourse(courseId);
   };
@@ -231,39 +220,26 @@ export function HomePage({
               </div>
             </div>
 
-            {/* Right Official Logo Futuristic Frame */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.14, ease: NEXUS_EASE }}
-              className="lg:col-span-5 relative z-10"
-            >
-              <div className="nexus-surface rounded-3xl p-6 sm:p-8 space-y-5">
-                <div className="rounded-2xl bg-[#060919] p-6 sm:p-8 flex items-center justify-center border border-[#3B82F6]/35 shadow-[0_0_40px_-14px_rgba(37,99,235,0.45)]">
-                  <img
-                    src={aulevoraLogo}
-                    alt="Logotipo oficial de AULEVORA — Academia Digital"
-                    className="w-full max-w-[300px] h-auto object-contain"
-                  />
+            {/* Right Official Architectural Hero Mark */}
+            <div className="lg:col-span-5 relative z-10 space-y-4">
+              <AulevoraHeroMark />
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="rounded-xl bg-[#0E1422] border border-[#243049] p-3.5 space-y-1">
+                  <div className="flex items-center gap-1.5 text-[#60A5FA] font-semibold">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>100 % Asíncrona</span>
+                  </div>
+                  <p className="text-[#C4CAD4]">Sin horarios ni clases en vivo.</p>
                 </div>
-                <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-xl bg-[#0E1422] border border-[#243049] p-3.5 space-y-1">
-                    <div className="flex items-center gap-1.5 text-[#60A5FA] font-semibold">
-                      <Clock className="w-3.5 h-3.5" />
-                      <span>100 % Asíncrona</span>
-                    </div>
-                    <p className="text-[#C4CAD4]">Sin horarios ni clases en vivo.</p>
+                <div className="rounded-xl bg-[#0E1422] border border-[#243049] p-3.5 space-y-1">
+                  <div className="flex items-center gap-1.5 text-[#F87171] font-semibold">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>Acceso Google</span>
                   </div>
-                  <div className="rounded-xl bg-[#0E1422] border border-[#243049] p-3.5 space-y-1">
-                    <div className="flex items-center gap-1.5 text-[#F87171] font-semibold">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>Acceso Google</span>
-                    </div>
-                    <p className="text-[#C4CAD4]">Progreso guardado en tu cuenta.</p>
-                  </div>
+                  <p className="text-[#C4CAD4]">Progreso guardado en tu cuenta.</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -336,6 +312,17 @@ export function HomePage({
                 buildCourseWhatsAppMessage(course.title),
                 storeConfig.whatsappNumber
               );
+              const resolvedLink = resolveEffectiveCheckoutLink(storeConfig, course.code);
+              const directCheckoutUrl =
+                user && rbacSession && resolvedLink?.paymentUrl
+                  ? buildDirectCheckoutUrl({
+                      basePaymentUrl: resolvedLink.paymentUrl,
+                      uid: rbacSession.uid,
+                      email: rbacSession.email,
+                      courseCode: course.code,
+                      supportsDynamicMetadata: resolvedLink.supportsDynamicMetadata,
+                    })
+                  : '';
               return (
                 <motion.article
                   key={course.id}
@@ -420,14 +407,26 @@ export function HomePage({
                         >
                           Ver programa
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => handleBuyCourse(course.id, course.code)}
-                          className="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
-                        >
-                          <ShoppingBag className="w-3.5 h-3.5" />
-                          Comprar ahora
-                        </button>
+                        {directCheckoutUrl ? (
+                          <a
+                            href={directCheckoutUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold"
+                          >
+                            <ShoppingBag className="w-3.5 h-3.5" />
+                            Comprar ahora
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleBuyCourse(course.id)}
+                            className="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
+                          >
+                            <ShoppingBag className="w-3.5 h-3.5" />
+                            Comprar ahora
+                          </button>
+                        )}
                       </div>
 
                         <a
@@ -471,7 +470,11 @@ export function HomePage({
               { step: '03', title: 'Iniciar sesión con Google', desc: 'Accede en un clic sin crear contraseñas ni formularios locales.' },
               { step: '04', title: 'Realizar el pago', desc: 'Paga con tarjeta o transferencia vía proveedor externo o WhatsApp.' },
               { step: '05', title: 'Recibir acceso', desc: 'Tras confirmar el pago, tu programa se habilita en tu cuenta.' },
-              { step: '06', title: 'Comenzar a aprender', desc: 'Avanza a tu ritmo 100 % asíncrono con progreso guardado.' },
+              {
+                step: '06',
+                title: 'Completar y obtener constancia',
+                desc: 'Avanza a tu ritmo 100 % autogestivo, aprueba el cuestionario final y descarga tu constancia PDF.',
+              },
             ].map((item, i) => (
               <motion.div
                 key={item.step}

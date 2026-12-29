@@ -60,7 +60,7 @@ const INTERNAL_DOC_TABS: Array<{ id: InternalDocTab; label: string; subtitle: st
   },
   {
     id: 'SCHEMA_JSON',
-    label: 'Esquema NEXUS CAMPUS (JSON)',
+    label: 'Esquema AULEVORA CAMPUS (JSON)',
     subtitle: 'Estructura de datos conceptual lista para revisión e integración',
   },
   {
@@ -230,7 +230,7 @@ export function AdminAcademicDocsTab() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono-tabular bg-[#7653D6]/20 text-[#D8B4FE] border border-[#7653D6]/40">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                USO INTERNO — NEXUS ADMIN
+                USO INTERNO — AULEVORA ADMIN
               </span>
               <span className="font-mono-tabular text-[11px] text-[#9BA3BE]">
                 Verificación documental: {collection.verificationDate}

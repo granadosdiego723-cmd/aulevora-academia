@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 5: Lanzamiento y proyecto final de emprendimiento
-**Curso:** Emprendimiento Digital desde Cero (`NX-BI-102`) | **Nivel:** NEXUS 01 STARTER | **Escuela:** NEXUS BUSINESS & INNOVATION
+**Curso:** Emprendimiento Digital desde Cero (`AU-BI-102`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA BUSINESS & INNOVATION
 
 ---
 

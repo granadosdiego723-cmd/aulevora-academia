@@ -1,4 +1,4 @@
-> **NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA**
+> **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
 > **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 # Módulo 3: Tipografía Funcional y Legibilidad
@@ -8,7 +8,7 @@
 ## A. Identificación
 
 - **Número y nombre del módulo:** Módulo 3 — Tipografía Funcional y Legibilidad
-- **Curso:** `NX-DS-101` — Fundamentos del Diseño Gráfico desde Cero
+- **Curso:** `AU-DS-101` — Fundamentos del Diseño Gráfico desde Cero
 - **Duración total:** 2 horas (120 minutos)
   - Estudio de las 3 lecciones: 60 minutos (20 minutos por lección)
   - Actividad práctica guiada: 40 minutos

@@ -20,10 +20,10 @@ interface AssistantPanelProps {
 }
 
 const STARTER_PROMPTS = [
-  'Preséntame NEXUS ACADEMY y sus 5 escuelas',
-  'Quiero empezar desde cero con IA y ChatGPT',
+  'Preséntame AULEVORA — Academia Digital y sus 8 programas',
+  'Quiero empezar desde cero con Inteligencia Artificial',
   '¿Qué programas iniciales hay en diseño o creación de video?',
-  '¿Cómo funciona el proceso de inscripción?',
+  '¿Cómo funciona la compra ($250 MXN) y el acceso 100 % asíncrono?',
 ];
 
 export function AssistantPanel({
@@ -42,7 +42,7 @@ export function AssistantPanel({
       id: 'welcome',
       role: 'assistant',
       content:
-        'Hola. Soy NEXUS AI Assistant. Puedo orientarte sobre nuestras cinco escuelas, recomendarte programas iniciales desde cero (NEXUS 01 — STARTER), explicarte NEXUS WORKSHOPS y resolver dudas sobre el registro de solicitudes.',
+        'Hola. Soy el Asistente de AULEVORA — Academia Digital. Puedo orientarte sobre nuestros 8 programas oficiales 100 % asíncronos ($250 MXN cada uno), nuestras cinco áreas de formación y el proceso de compra y acceso al Campus.',
       timestamp: 'Ahora',
     },
   ]);
@@ -111,7 +111,7 @@ export function AssistantPanel({
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : 'No se pudo obtener respuesta de NEXUS AI Assistant.'
+          : 'No se pudo obtener respuesta del Asistente AULEVORA.'
       );
     } finally {
       setSending(false);
@@ -148,7 +148,7 @@ export function AssistantPanel({
           <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#00E5FF]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>
-              NEXUS AI Assistant ·{' '}
+              Asistente AULEVORA ·{' '}
               {status?.configured
                 ? 'Orientación académica activa'
                 : 'Guía académica institucional'}
@@ -239,7 +239,7 @@ export function AssistantPanel({
               )}
 
               <span className="font-mono-tabular text-[11px] text-[#9BA3BE]/75 px-1">
-                {msg.role === 'user' ? 'Tú' : 'NEXUS AI'} · {msg.timestamp}
+                {msg.role === 'user' ? 'Tú' : 'Asistente AULEVORA'} · {msg.timestamp}
               </span>
             </div>
           ))}
@@ -289,8 +289,8 @@ export function AssistantPanel({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             maxLength={1200}
-            placeholder="Pregunta por escuelas, cursos, requisitos o inscripciones..."
-            aria-label="Escribe tu consulta para NEXUS AI Assistant"
+            placeholder="Pregunta por programas, temarios, precio ($250 MXN) o acceso..."
+            aria-label="Escribe tu consulta para el Asistente AULEVORA"
             className="flex-1 px-4 py-2.5 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] placeholder:text-[#9BA3BE]/70 hairline-border"
           />
           <button
@@ -306,7 +306,7 @@ export function AssistantPanel({
         {/* AI Legal Transparency & Sensitive Data Notice */}
         <div className="px-4 py-2.5 bg-[#090B14] border-t border-[rgba(244,245,250,0.08)] text-[11px] text-[#9BA3BE] leading-relaxed space-y-1">
           <p>
-            NEXUS AI es un sistema automatizado informativo y puede contener imprecisiones. No compartas datos sensibles, bancarios, contraseñas, CURP ni documentos de identidad.
+            El Asistente AULEVORA es un sistema automatizado informativo y puede contener imprecisiones. No compartas datos sensibles, bancarios, contraseñas, CURP ni documentos de identidad.
           </p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             {onOpenLegalDoc && (

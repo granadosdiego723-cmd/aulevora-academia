@@ -121,7 +121,7 @@ export function LegalAcceptanceBox({
           {value.ageDeclaration === 'minor_with_guardian' && (
             <div className="p-3.5 rounded-lg bg-[#101426] hairline-border space-y-3">
               <p className="text-xs text-[#C83DFF] leading-relaxed">
-                Conforme a las políticas de NEXUS ACADEMY, las personas menores de 18 años no pueden aceptar contratos ni realizar compras por sí mismas. Registra los datos y autorización de madre, padre o tutor legal:
+                Conforme a las políticas de AULEVORA — Academia Digital, las personas menores de 18 años no pueden aceptar contratos ni realizar compras por sí mismas. Registra los datos y autorización de madre, padre o tutor legal:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
@@ -266,7 +266,7 @@ export function LegalAcceptanceBox({
             className="mt-0.5 accent-[#C83DFF]"
           />
           <span>
-            <strong className="text-[#F4F5FA] font-medium">(Opcional)</strong> Autorizo recibir comunicaciones informativas sobre nuevos cursos, talleres y eventos de NEXUS ACADEMY (finalidades secundarias). Si no marcas esta casilla, no se registrará consentimiento promocional y podrás continuar normalmente.
+            <strong className="text-[#F4F5FA] font-medium">(Opcional)</strong> Autorizo recibir comunicaciones informativas sobre nuevos cursos, talleres y eventos de AULEVORA — Academia Digital (finalidades secundarias). Si no marcas esta casilla, no se registrará consentimiento promocional y podrás continuar normalmente.
           </span>
         </label>
       </div>

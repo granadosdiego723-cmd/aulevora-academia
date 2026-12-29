@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MANUAL GENERAL DEL CURSO
-## NX-AI-101 — Introducción a la Inteligencia Artificial desde Cero
+## AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 
 ---
 
@@ -12,13 +12,13 @@
 
 | Campo | Especificación |
 | :--- | :--- |
-| **Institución** | NEXUS ACADEMY |
+| **Institución** | AULEVORA — Academia Digital |
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
-| **Escuela** | NEXUS AI & TECHNOLOGY |
+| **Escuela** | AULEVORA & TECHNOLOGY |
 | **Colección** | Primera Colección Académica |
-| **Código del curso** | `NX-AI-101` |
+| **Código del curso** | `AU-AI-101` |
 | **Nombre del curso** | Introducción a la Inteligencia Artificial desde Cero |
-| **Nivel** | NEXUS 01 STARTER |
+| **Nivel** | AULEVORA 01 STARTER |
 | **Modalidad** | Autogestiva y en línea |
 | **Duración total** | 12 horas (6 módulos × 2 horas; 18 lecciones en total) |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
@@ -31,9 +31,9 @@
 
 ## 2. Presentación institucional
 
-**NEXUS ACADEMY** nace con la misión de *"Crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el lema **Aprende. Desarrolla. Transforma.**, la academia diseña materiales formativos accesibles, rigurosos y orientados a la práctica, pensados para personas que desean construir criterio tecnológico sólido desde el nivel inicial.
+**AULEVORA — Academia Digital** nace con la misión de *"Crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el lema **Aprende. Desarrolla. Transforma.**, la academia diseña materiales formativos accesibles, rigurosos y orientados a la práctica, pensados para personas que desean construir criterio tecnológico sólido desde el nivel inicial.
 
-Dentro de la escuela **NEXUS AI & TECHNOLOGY**, el curso **NX-AI-101: Introducción a la Inteligencia Artificial desde Cero** constituye la puerta de entrada a la alfabetización en inteligencia artificial (IA). Su enfoque educativo articula el método institucional **Aprender → Aplicar → Crear** con los marcos internacionales contemporáneos de competencias en IA (UNESCO, 2024; Microsoft Learn, s.f.), priorizando la comprensión clara y no antropomórfica de cómo funcionan los sistemas actuales, su uso responsable y la agencia humana en la toma de decisiones.
+Dentro de la escuela **AULEVORA & TECHNOLOGY**, el curso **AU-AI-101: Introducción a la Inteligencia Artificial desde Cero** constituye la puerta de entrada a la alfabetización en inteligencia artificial (IA). Su enfoque educativo articula el método institucional **Aprender → Aplicar → Crear** con los marcos internacionales contemporáneos de competencias en IA (UNESCO, 2024; Microsoft Learn, s.f.), priorizando la comprensión clara y no antropomórfica de cómo funcionan los sistemas actuales, su uso responsable y la agencia humana en la toma de decisiones.
 
 > **Nota editorial transparente:** Este manual forma parte de la *Primera Colección Académica* en calidad de **borrador académico sujeto a revisión y aprobación institucional**. Su propósito es ofrecer formación abierta, estructurada y verificable; no sustituye estudios formales con Reconocimiento de Validez Oficial de Estudios (RVOE) ni otorga certificaciones acreditadas por organismos externos.
 
@@ -41,7 +41,7 @@ Dentro de la escuela **NEXUS AI & TECHNOLOGY**, el curso **NX-AI-101: Introducci
 
 ## 3. Descripción del curso
 
-**Introducción a la Inteligencia Artificial desde Cero (`NX-AI-101`)** es un curso autogestivo de 12 horas diseñado para principiantes absolutos que desean comprender qué es realmente la inteligencia artificial, cómo opera a nivel conceptual, qué puede y qué no puede hacer, y cómo aprovecharla de manera crítica, productiva y ética en actividades académicas, personales y profesionales.
+**Introducción a la Inteligencia Artificial desde Cero (`AU-AI-101`)** es un curso autogestivo de 12 horas diseñado para principiantes absolutos que desean comprender qué es realmente la inteligencia artificial, cómo opera a nivel conceptual, qué puede y qué no puede hacer, y cómo aprovecharla de manera crítica, productiva y ética en actividades académicas, personales y profesionales.
 
 A lo largo de seis módulos progresivos (tres lecciones por módulo, 18 lecciones en total), el estudiante transita desde la diferenciación entre programación tradicional, automatización e inteligencia artificial hasta los fundamentos de datos, algoritmos, modelos, aprendizaje automático (*Machine Learning*), aprendizaje profundo (*Deep Learning*) e inteligencia artificial generativa. En la segunda mitad del curso, el participante desarrolla habilidades prácticas en ingeniería de instrucciones (*prompting*), analiza aplicaciones cotidianas reales, aprende a detectar limitaciones como las alucinaciones o confabulaciones (NIST, 2024) e incorpora principios internacionales de privacidad, ética y supervisión humana (UNESCO, 2021; OECD, 2019/2024; NIST, 2023).
 
@@ -57,7 +57,7 @@ Sin embargo, el acceso masivo a herramientas de IA sin una formación conceptual
 1. **Atribución errónea de capacidades humanas (antropomorfización):** asumir que un sistema de IA "piensa", "comprende" o "dice siempre la verdad", lo cual conduce a la sobredependencia y a la aceptación acrítica de información falsa o sesgada (Microsoft Learn, s.f.; NIST, 2024).
 2. **Desaprovechamiento o uso inseguro:** utilizar herramientas generativas con instrucciones ambiguas, compartir datos personales confidenciales en plataformas externas o desconocer derechos de autoría y transparencia (UNESCO, 2021; NIST, 2023).
 
-En respuesta a estas necesidades, `NX-AI-101` ofrece una formación autogestiva rigurosa, libre de tecnicismos innecesarios pero fiel a los fundamentos técnicos reales (Google for Developers, s.f.; University of Helsinki & MinnaLearn, s.f.). Así, prepara a los estudiantes del nivel **NEXUS 01 STARTER** tanto para el uso cotidiano consciente como para avanzar posteriormente hacia cursos técnicos o aplicados de mayor profundidad.
+En respuesta a estas necesidades, `AU-AI-101` ofrece una formación autogestiva rigurosa, libre de tecnicismos innecesarios pero fiel a los fundamentos técnicos reales (Google for Developers, s.f.; University of Helsinki & MinnaLearn, s.f.). Así, prepara a los estudiantes del nivel **AULEVORA 01 STARTER** tanto para el uso cotidiano consciente como para avanzar posteriormente hacia cursos técnicos o aplicados de mayor profundidad.
 
 ---
 
@@ -69,7 +69,7 @@ Al finalizar el curso, el estudiante comprenderá los fundamentos conceptuales y
 
 ## 6. Resultados de aprendizaje medibles
 
-Al concluir satisfactoriamente `NX-AI-101`, el estudiante será capaz de:
+Al concluir satisfactoriamente `AU-AI-101`, el estudiante será capaz de:
 
 1. **Explicar** qué es la inteligencia artificial utilizando lenguaje técnico accesible y no antropomórfico, diferenciándola con precisión de la programación tradicional y de la automatización basada en reglas fijas.
 2. **Describir** la relación funcional entre datos, algoritmos y modelos, identificando cómo la calidad de los datos, la generalización, el sobreajuste y los sesgos condicionan el desempeño de un sistema de IA.
@@ -98,7 +98,7 @@ El curso está dirigido a jóvenes, estudiantes de educación media o superior, 
 
 ## 8. Perfil de egreso
 
-Quien complete `NX-AI-101` egresará como un **usuario inicial alfabetizado y crítico en Inteligencia Artificial**, capaz de:
+Quien complete `AU-AI-101` egresará como un **usuario inicial alfabetizado y crítico en Inteligencia Artificial**, capaz de:
 - Interpretar con criterio noticias, herramientas y discursos sobre IA sin caer en exageraciones ni temores infundados.
 - Seleccionar cuándo conviene utilizar una herramienta de IA, cuándo basta con software tradicional y cuándo se requiere juicio exclusivamente humano.
 - Comunicarse con asistentes de IA generativa de forma estructurada, iterativa y orientada a objetivos concretos.
@@ -110,7 +110,7 @@ Quien complete `NX-AI-101` egresará como un **usuario inicial alfabetizado y cr
 
 ## 9. Requisitos técnicos
 
-Para cursar `NX-AI-101` sin barreras económicas se requiere únicamente:
+Para cursar `AU-AI-101` sin barreras económicas se requiere únicamente:
 - **Dispositivo:** computadora de escritorio, portátil, Chromebook, tableta o teléfono inteligente moderno (se recomienda computadora para mayor comodidad en las prácticas de redacción).
 - **Conexión a internet:** acceso básico para consultar lecturas en línea, verificar fuentes y utilizar versiones gratuitas web de asistentes de IA.
 - **Navegador web actualizado:** Chrome, Firefox, Edge o Safari.
@@ -144,7 +144,7 @@ Cada módulo tiene una duración total estimada de **2 horas (120 minutos)**, di
 
 ## 11. Sistema de evaluación unificado
 
-La evaluación de `NX-AI-101` es formativa, transparente y orientada a demostrar comprensión conceptual y aplicación práctica responsable.
+La evaluación de `AU-AI-101` es formativa, transparente y orientada a demostrar comprensión conceptual y aplicación práctica responsable.
 
 ### Ponderación oficial del curso
 
@@ -160,7 +160,7 @@ La evaluación de `NX-AI-101` es formativa, transparente y orientada a demostrar
 ### Criterio de aprobación propuesto
 - **Calificación mínima propuesta de aprobación:** **70 / 100 puntos**.
 - **Requisitos mínimos adicionales sugeridos:** completar las 6 actividades prácticas, responder los 6 cuestionarios de módulo y entregar el Proyecto Integrador con evidencia verificable de revisión humana.
-- **Aclaración institucional obligatoria:** Este sistema de evaluación constituye una **propuesta académica interna de NEXUS ACADEMY** para fines de formación autogestiva. La aprobación de este curso **no equivale a un grado académico, no cuenta con RVOE (Reconocimiento de Validez Oficial de Estudios) ni implica acreditación oficial o reconocimiento por instituciones externas**.
+- **Aclaración institucional obligatoria:** Este sistema de evaluación constituye una **propuesta académica interna de AULEVORA — Academia Digital** para fines de formación autogestiva. La aprobación de este curso **no equivale a un grado académico, no cuenta con RVOE (Reconocimiento de Validez Oficial de Estudios) ni implica acreditación oficial o reconocimiento por instituciones externas**.
 
 ---
 
@@ -207,6 +207,6 @@ Utiliza esta tabla para registrar tu avance autogestivo a lo largo de las 12 hor
 
 ## 14. Resumen académico del curso
 
-**NX-AI-101: Introducción a la Inteligencia Artificial desde Cero** es un programa introductorio autogestivo de 12 horas perteneciente a la escuela **NEXUS AI & TECHNOLOGY** (nivel **NEXUS 01 STARTER**). Estructurado en **6 módulos y 18 lecciones desarrolladas**, combina fundamentos técnicos claros y verificados con prácticas accesibles sin costo obligatorio.
+**AU-AI-101: Introducción a la Inteligencia Artificial desde Cero** es un programa introductorio autogestivo de 12 horas perteneciente a la escuela **AULEVORA & TECHNOLOGY** (nivel **AULEVORA 01 STARTER**). Estructurado en **6 módulos y 18 lecciones desarrolladas**, combina fundamentos técnicos claros y verificados con prácticas accesibles sin costo obligatorio.
 
 Su propuesta pedagógica avanza por el ciclo **Aprender → Aplicar → Crear**: primero construye modelos mentales precisos sobre qué es la IA, los datos, los algoritmos, el aprendizaje automático y los modelos generativos; luego entrena la formulación estructurada de *prompts* y su aplicación en tareas reales; y finalmente consolida hábitos de verificación, privacidad, ética y supervisión humana culminados en un proyecto práctico integrador. Todos sus contenidos se apoyan en fuentes primarias verificadas de organismos internacionales y centros de referencia tecnológica (UNESCO, OECD, NIST, Google, Microsoft, OpenAI, Anthropic y University of Helsinki / MinnaLearn), manteniendo total transparencia sobre su estatus actual de **borrador académico interno sin acreditación oficial**.

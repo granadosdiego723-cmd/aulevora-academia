@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **NEXUS ACADEMY** para el curso `NX-AV-101`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-AV-101`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
 
 ---
 
 # EVALUACIONES Y PROYECTO INTEGRADOR
-## Creación de Videos con Inteligencia Artificial (`NX-AV-101`)
+## Creación de Videos con Inteligencia Artificial (`AU-AV-101`)
 
 ---
 
@@ -94,7 +94,7 @@
 **Video Corto Terminado con Guion, Escenas, Sonido y Formato de Publicación**
 
 ### 2. Propósito formativo
-Integrar de forma práctica los aprendizajes de los cinco módulos del curso `NX-AV-101` mediante la metodología **Aprender → Aplicar → Crear**, produciendo una pieza audiovisual breve, original y coherente (30 a 60 segundos) desde la idea inicial hasta su exportación lista para publicar, sin requerir suscripciones de pago obligatorias.
+Integrar de forma práctica los aprendizajes de los cinco módulos del curso `AU-AV-101` mediante la metodología **Aprender → Aplicar → Crear**, produciendo una pieza audiovisual breve, original y coherente (30 a 60 segundos) desde la idea inicial hasta su exportación lista para publicar, sin requerir suscripciones de pago obligatorias.
 
 ### 3. Ponderación y alcance
 - **Peso en la calificación final:** **40 %** (evaluado sobre 100 puntos con la rúbrica de la Sección 3).
@@ -147,7 +147,7 @@ El estudiante entregará su proyecto integrado con los siguientes 6 elementos (u
 
 ## 4. Examen final integrador (20 preguntas)
 
-**Propósito:** Evaluar la comprensión y aplicación integrada de los 5 módulos del curso `NX-AV-101`. Todas las preguntas son únicas y distintas a las evaluaciones de módulo y al examen diagnóstico.
+**Propósito:** Evaluar la comprensión y aplicación integrada de los 5 módulos del curso `AU-AV-101`. Todas las preguntas son únicas y distintas a las evaluaciones de módulo y al examen diagnóstico.
 
 **Distribución curricular:** Módulo 1 (P1–P4) · Módulo 2 (P5–P8) · Módulo 3 (P9–P12) · Módulo 4 (P13–P16) · Módulo 5 (P17–P20).
 

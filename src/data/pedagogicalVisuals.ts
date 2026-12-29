@@ -1257,3 +1257,13 @@ export function getDecisionSimulation(code: string): DecisionSimulation | null {
   const normalized = (upper.startsWith('AU-') ? `NX-${upper.slice(3)}` : upper) as CollectionCourseCode;
   return COURSE_DECISION_SIMULATIONS[normalized] ?? null;
 }
+
+export {
+  ALL_MODULE_LABS,
+  auditModuleLabsUniqueness,
+  getLabsForCourse,
+  getModuleLab,
+  type ModuleLabConfig,
+  type ModuleLabAuditReport,
+} from './moduleLabs';
+

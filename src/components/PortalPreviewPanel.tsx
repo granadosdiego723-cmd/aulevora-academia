@@ -91,17 +91,17 @@ export function PortalPreviewPanel({
         {[
           {
             id: 'student' as PreviewView,
-            label: 'Vista de Estudiante (NEXUS CAMPUS)',
+            label: 'Vista de Estudiante (AULEVORA CAMPUS)',
             icon: GraduationCap,
           },
           {
             id: 'instructor' as PreviewView,
-            label: 'Vista de Docente (NEXUS FACULTY)',
+            label: 'Vista de Docente (AULEVORA FACULTY)',
             icon: BookOpen,
           },
           {
             id: 'admin' as PreviewView,
-            label: 'Vista Administrativa (NEXUS ADMIN)',
+            label: 'Vista Administrativa (AULEVORA ADMIN)',
             icon: Shield,
           },
         ].map((item) => {
@@ -147,7 +147,7 @@ export function PortalPreviewPanel({
               <div className="lg:col-span-3 bg-[#101426] hairline-border rounded-xl p-4 space-y-3">
                 <div className="pb-3 border-b border-[rgba(244,245,250,0.09)]">
                   <p className="font-mono-tabular text-[10px] text-[#00E5FF]">STUDENT (PREVIEW)</p>
-                  <p className="font-display text-sm font-semibold text-[#F4F5FA]">NEXUS CAMPUS</p>
+                  <p className="font-display text-sm font-semibold text-[#F4F5FA]">AULEVORA CAMPUS</p>
                 </div>
                 {['Cursos autorizados', 'Mis solicitudes', 'Workshops y consultas', 'Certificados y membresía', 'Mi perfil'].map(
                   (label, idx) => (
@@ -232,7 +232,7 @@ export function PortalPreviewPanel({
               <div className="lg:col-span-3 bg-[#101426] hairline-border rounded-xl p-4 space-y-3">
                 <div className="pb-3 border-b border-[rgba(244,245,250,0.09)]">
                   <p className="font-mono-tabular text-[10px] text-[#C83DFF]">INSTRUCTOR (PREVIEW)</p>
-                  <p className="font-display text-sm font-semibold text-[#F4F5FA]">NEXUS FACULTY</p>
+                  <p className="font-display text-sm font-semibold text-[#F4F5FA]">AULEVORA FACULTY</p>
                 </div>
                 <div className="px-3 py-2 rounded-lg text-xs bg-[#090B14] text-[#00E5FF] hairline-border">
                   Dashboard Docente
@@ -290,7 +290,7 @@ export function PortalPreviewPanel({
                     Herramientas docentes aisladas por curso asignado
                   </p>
                   <p className="text-xs text-[#9BA3BE] leading-relaxed">
-                    Cada docente solo puede consultar y editar contenido de los cursos presentes en su documento de asignación activa. No puede acceder a NEXUS CONTROL, NEXUS ADMIN ni a correos o datos personales privados de estudiantes.
+                    Cada docente solo puede consultar y editar contenido de los cursos presentes en su documento de asignación activa. No puede acceder a AULEVORA CONTROL, AULEVORA ADMIN ni a correos o datos personales privados de estudiantes.
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     {[
@@ -350,10 +350,10 @@ export function PortalPreviewPanel({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p className="font-display text-base font-semibold text-[#F4F5FA]">
-                      Módulos operativos disponibles en NEXUS ADMIN (11 áreas)
+                      Módulos operativos disponibles en AULEVORA ADMIN (11 áreas)
                     </p>
                     <p className="text-xs text-[#9BA3BE]">
-                      Esta es una vista previa de resumen. Para ejecutar cambios administrativos reales, abre el portal NEXUS ADMIN autenticado con tu sesión SUPER_ADMIN.
+                      Esta es una vista previa de resumen. Para ejecutar cambios administrativos reales, abre el portal AULEVORA ADMIN autenticado con tu sesión SUPER_ADMIN.
                     </p>
                   </div>
                   <button
@@ -361,7 +361,7 @@ export function PortalPreviewPanel({
                     onClick={() => onNavigate('admin')}
                     className="px-4 py-2 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-xs font-medium text-[#F4F5FA] transition-colors cursor-pointer shrink-0"
                   >
-                    Ir al portal real NEXUS ADMIN
+                    Ir al portal real AULEVORA ADMIN
                   </button>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs">

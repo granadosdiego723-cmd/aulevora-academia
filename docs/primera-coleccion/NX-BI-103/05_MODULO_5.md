@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 5: Publicidad Digital: Conceptos Básicos y Ecosistema de Pauta
-**Curso:** Marketing Digital para Principiantes (`NX-BI-103`) | **Nivel:** NEXUS 01 STARTER | **Escuela:** NEXUS BUSINESS & INNOVATION
+**Curso:** Marketing Digital para Principiantes (`AU-BI-103`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA BUSINESS & INNOVATION
 
 ---
 

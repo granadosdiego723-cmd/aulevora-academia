@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: nexus-academy
+    name: aulevora-academia
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
@@ -12,5 +12,17 @@ services:
         value: "8080"
       - key: SUPER_ADMIN_EMAIL
         value: granadosdiego723@gmail.com
+      - key: WHATSAPP_NUMBER
+        value: "522204698077"
+      - key: VITE_WHATSAPP_NUMBER
+        value: "522204698077"
+      - key: APP_URL
+        sync: false
       - key: GEMINI_API_KEY
+        sync: false
+      - key: PAYMENT_WEBHOOK_SECRET
+        sync: false
+      - key: QUIZ_SIGNING_SECRET
+        generateValue: true
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
         sync: false

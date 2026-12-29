@@ -79,6 +79,7 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
                 { route: 'catalogo' as PageRoute, label: 'Programas Académicos' },
                 { route: 'escuelas' as PageRoute, label: 'Áreas de Formación' },
                 { route: 'inscripciones' as PageRoute, label: 'Compra Directa' },
+                { route: 'verificar' as PageRoute, label: 'Verificar constancia' },
                 { route: 'acceso' as PageRoute, label: 'Acceso con Google' },
                 { route: 'contacto' as PageRoute, label: 'Contacto WhatsApp' },
               ].map((link) => (
@@ -141,7 +142,7 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
         </div>
 
         <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#AEB8C6]">
-          <p>© 2027 AULEVORA — Academia Digital · Aprende. Crea. Transforma.</p>
+          <p>© 2026 AULEVORA — Academia Digital · Aprende. Crea. Transforma.</p>
           <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"

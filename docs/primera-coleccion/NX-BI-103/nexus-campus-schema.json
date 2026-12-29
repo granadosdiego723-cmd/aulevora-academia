@@ -1,10 +1,10 @@
 {
-  "editorial_status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna de NEXUS ACADEMY sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "editorial_status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna de AULEVORA — Academia Digital sin RVOE, acreditación oficial ni reconocimiento externo.",
   "course_id": "nx-bi-103",
   "course_code": "NX-BI-103",
   "title": "Marketing Digital para Principiantes",
   "school": "NEXUS BUSINESS & INNOVATION",
-  "level": "NEXUS 01 STARTER",
+  "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea",
   "description": "Curso introductorio autogestivo en línea de 12 horas (6 módulos, 18 lecciones) que desarrolla bases sólidas de marketing digital: fundamentos del intercambio de valor, transición tradicional-digital, público objetivo, propuesta de valor, identidad digital, estrategia de contenidos, redes sociales, SEO inicial y local, email marketing con consentimiento bajo el marco mexicano (LFPDPPP y LFPC), conceptos básicos de publicidad digital, métricas/KPIs, análisis de resultados con GA4 y UTM, y diseño de un Plan Básico de Marketing Digital realizable sin herramientas de pago obligatorias.",
   "objectives": {
@@ -1187,6 +1187,6 @@
       "Completar las 6 evaluaciones de módulo y el examen final integrador de 20 reactivos.",
       "Entregar el Proyecto Integrador (Plan Básico de Marketing Digital en 9 apartados)."
     ],
-    "institutional_notice": "Propuesta académica interna de NEXUS ACADEMY en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+    "institutional_notice": "Propuesta académica interna de AULEVORA — Academia Digital en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
   }
 }

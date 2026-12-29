@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # GLOSARIO Y BIBLIOGRAFÍA VERIFICADA
-## Emprendimiento Digital desde Cero (`NX-BI-102`)
+## Emprendimiento Digital desde Cero (`AU-BI-102`)
 
 ---
 
@@ -61,9 +61,9 @@
 
 ## 3. Recomendaciones para continuar aprendiendo
 
-Al concluir **NX-BI-102: Emprendimiento Digital desde Cero**, puedes consolidar tu iniciativa dando estos cuatro pasos prácticos:
+Al concluir **AU-BI-102: Emprendimiento Digital desde Cero**, puedes consolidar tu iniciativa dando estos cuatro pasos prácticos:
 
 1. **Ejecuta tu Plan de 30 días antes de añadir complejidad:** Lanza tu PMV con tus primeros 5 a 15 clientes reales, registra cada peso en tu hoja de cálculo gratuita y completa al menos un ciclo mensual de aprendizaje validado.
-2. **Complementa tu formación dentro de NEXUS Business & Innovation:** Si deseas profundizar en atracción de audiencia, contenidos, SEO, email marketing y analítica, el curso **`NX-BI-103: Marketing Digital para Principiantes`** es el complemento natural de tu Dossier de Lanzamiento.
+2. **Complementa tu formación dentro de AULEVORA Business & Innovation:** Si deseas profundizar en atracción de audiencia, contenidos, SEO, email marketing y analítica, el curso **`AU-BI-103: Marketing Digital para Principiantes`** es el complemento natural de tu Dossier de Lanzamiento.
 3. **Consulta orientación oficial al formalizar tu operación:** Cuando tus ventas sean constantes, revisa directamente los portales oficiales de la **Secretaría de Economía** (`gob.mx/se`), **PROFECO** (`gob.mx/profeco`) y el **SAT** (`sat.gob.mx`), y apóyate en un profesional contable para elegir el régimen adecuado a tu actividad.
 4. **Actualiza tu Business Model Canvas cada trimestre:** Tu emprendimiento cambiará conforme escuches a tus compradores; revisar tus 9 bloques y tu punto de equilibrio cada 90 días mantiene el rumbo claro y financieramente sano.

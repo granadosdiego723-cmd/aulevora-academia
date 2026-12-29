@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 5: Edición y proyecto final
-**Curso:** Creación de Novelas con Inteligencia Artificial (`NX-WR-101`) | **Nivel:** NEXUS 01 STARTER | **Escuela:** NEXUS Media & Production
+**Curso:** Creación de Novelas con Inteligencia Artificial (`AU-WR-101`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA Media & Production
 
 ---
 
@@ -175,7 +175,7 @@ Incluir una breve nota al final del dossier del proyecto integrador es una buena
 > *"Declaración de autoría y uso de herramientas de apoyo: La premisa, los personajes, el universo narrativo, la escaleta, la redacción de los capítulos y la revisión final de esta obra son de autoría original mía. Durante el proceso utilicé [nombre de la herramienta gratuita] exclusivamente como apoyo puntual para explorar alternativas de obstáculos en el Capítulo 3 y revisar repeticiones léxicas y continuidad temporal, evaluando y reescribiendo manualmente todas las decisiones finales."*
 
 ##### Hoja de ruta de cierre hacia tu Proyecto Integrador
-Tu proyecto final de `NX-WR-101` —detallado por completo en `07_EVALUACIONES_Y_PROYECTO.md`— reúne de manera orgánica todo lo que construiste del Módulo 1 al Módulo 5:
+Tu proyecto final de `AU-WR-101` —detallado por completo en `07_EVALUACIONES_Y_PROYECTO.md`— reúne de manera orgánica todo lo que construiste del Módulo 1 al Módulo 5:
 - Ficha fundacional (premisa, género, tono y lector objetivo).
 - Dossier de personajes y biblia breve del mundo.
 - Escaleta completa de capítulos.

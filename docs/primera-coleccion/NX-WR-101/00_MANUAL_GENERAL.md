@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **NEXUS ACADEMY** dentro de su oferta de educación continua. Su estructura, escala de evaluación y propuesta formativa constituyen un documento académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
+> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **AULEVORA — Academia Digital** dentro de su oferta de educación continua. Su estructura, escala de evaluación y propuesta formativa constituyen un documento académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
 # MANUAL GENERAL DEL CURSO
-## Creación de Novelas con Inteligencia Artificial (`NX-WR-101`)
+## Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)
 
 ---
 
@@ -14,11 +14,11 @@
 
 | Campo | Detalle |
 | :--- | :--- |
-| **Institución** | NEXUS ACADEMY |
-| **Escuela** | NEXUS Media & Production |
-| **Código del curso** | `NX-WR-101` |
+| **Institución** | AULEVORA — Academia Digital |
+| **Escuela** | AULEVORA Media & Production |
+| **Código del curso** | `AU-WR-101` |
 | **Nombre del curso** | Creación de Novelas con Inteligencia Artificial |
-| **Nivel** | NEXUS 01 STARTER |
+| **Nivel** | AULEVORA 01 STARTER |
 | **Modalidad** | Autogestiva y en línea (a tu ritmo guiado) |
 | **Duración total** | 10 horas (5 módulos × 2 horas; 15 lecciones) |
 | **Cuota de acceso institucional** | $250 MXN (educación continua sin RVOE) |
@@ -34,19 +34,19 @@
 
 ## 2. Presentación institucional
 
-**NEXUS ACADEMY** impulsa una formación práctica y accesible orientada a desarrollar criterio propio frente a las herramientas digitales contemporáneas. Bajo el eslogan **Aprende. Desarrolla. Transforma.** y el método pedagógico **Aprender → Aplicar → Crear**, cada curso de la **Primera Colección Académica** acompaña al estudiante desde los fundamentos conceptuales hasta un proyecto real y evaluable:
+**AULEVORA — Academia Digital** impulsa una formación práctica y accesible orientada a desarrollar criterio propio frente a las herramientas digitales contemporáneas. Bajo el eslogan **Aprende. Desarrolla. Transforma.** y el método pedagógico **Aprender → Aplicar → Crear**, cada curso de la **Primera Colección Académica** acompaña al estudiante desde los fundamentos conceptuales hasta un proyecto real y evaluable:
 
 1. **Aprender:** Dominar los principios esenciales del oficio narrativo —premisa, personajes, mundo, estructura, ritmo y edición— respaldados por teoría literaria clásica y guías editoriales reconocidas.
 2. **Aplicar:** Poner en práctica cada técnica mediante ejercicios breves, comparaciones concretas y pruebas controladas con asistentes de inteligencia artificial de acceso gratuito.
 3. **Crear:** Construir un entregable original y completo —una **Novela Corta o Primer Manuscrito Organizado en Capítulos**— que conserve la sensibilidad, las decisiones y la voz literaria de quien escribe.
 
-Dentro de la escuela **NEXUS Media & Production**, el curso **NX-WR-101: Creación de Novelas con Inteligencia Artificial** abre la puerta del nivel **NEXUS 01 STARTER** a personas que sueñan con escribir su primera historia de largo aliento y desean integrar la inteligencia artificial con ética, disciplina narrativa y plena autoría humana.
+Dentro de la escuela **AULEVORA Media & Production**, el curso **AU-WR-101: Creación de Novelas con Inteligencia Artificial** abre la puerta del nivel **AULEVORA 01 STARTER** a personas que sueñan con escribir su primera historia de largo aliento y desean integrar la inteligencia artificial con ética, disciplina narrativa y plena autoría humana.
 
 ---
 
 ## 3. Descripción del curso
 
-**Creación de Novelas con Inteligencia Artificial (`NX-WR-101`)** es un curso de educación continua, autogestivo y en línea, de **10 horas** organizadas en **5 módulos** y **15 lecciones**, diseñado específicamente para principiantes sin experiencia previa en escritura literaria ni en herramientas de inteligencia artificial generativa.
+**Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)** es un curso de educación continua, autogestivo y en línea, de **10 horas** organizadas en **5 módulos** y **15 lecciones**, diseñado específicamente para principiantes sin experiencia previa en escritura literaria ni en herramientas de inteligencia artificial generativa.
 
 A lo largo del programa, el estudiante recorre el proceso completo de creación narrativa: desde transformar una idea suelta en una premisa con conflicto y lector definido, diseñar protagonistas, antagonistas, personajes secundarios y mundos verosímiles, y trazar una estructura sólida por actos y capítulos con buen ritmo y continuidad, hasta emplear la inteligencia artificial como asistente creativo para destrabar escenas, explorar alternativas y revisar borradores sin ceder el control de la obra. El recorrido cierra con técnicas de edición estructural, corrección de estilo, redacción de sinopsis y preparación del manuscrito final.
 
@@ -73,7 +73,7 @@ Al finalizar el curso, el estudiante será capaz de **desarrollar una novela cor
 
 ## 6. Resultados de aprendizaje medibles
 
-Al concluir satisfactoriamente el curso `NX-WR-101`, el estudiante demostrará que es capaz de:
+Al concluir satisfactoriamente el curso `AU-WR-101`, el estudiante demostrará que es capaz de:
 
 1. **Transformar** una idea narrativa inicial en una premisa clara con conflicto central, género literario definido y perfil específico de lector objetivo.
 2. **Construir** perfiles coherentes de protagonistas, antagonistas y personajes secundarios —articulando deseo, necesidad, motivaciones y contradicciones— dentro de un escenario o universo narrativo con reglas verosímiles.
@@ -85,7 +85,7 @@ Al concluir satisfactoriamente el curso `NX-WR-101`, el estudiante demostrará q
 
 ## 7. Perfil de ingreso
 
-Este curso corresponde al nivel **NEXUS 01 STARTER** y está dirigido a:
+Este curso corresponde al nivel **AULEVORA 01 STARTER** y está dirigido a:
 
 - Personas principiantes con el deseo de escribir su primera novela corta o proyecto narrativo largo, aunque nunca hayan cursado un taller literario.
 - Lectores aficionados, creadores de contenido, docentes o comunicadores que desean aprender a estructurar historias de ficción con método.
@@ -100,7 +100,7 @@ Este curso corresponde al nivel **NEXUS 01 STARTER** y está dirigido a:
 
 ## 8. Perfil de egreso
 
-El egresado de **Creación de Novelas con Inteligencia Artificial (`NX-WR-101`)** contará con las bases prácticas para:
+El egresado de **Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)** contará con las bases prácticas para:
 
 - Evaluar si una idea narrativa tiene suficiente conflicto para sostener una novela antes de invertir semanas en redactarla.
 - Diseñar fichas sólidas de personajes y biblias breves de mundo que eviten contradicciones a lo largo del manuscrito.
@@ -139,7 +139,7 @@ Cada módulo tiene una duración de **2 horas (120 minutos)**, distribuidas en *
 
 ## 11. Sistema de evaluación unificado
 
-> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de educación continua de NEXUS ACADEMY para orientar el aprendizaje autogestivo y la retroalimentación formativa. No implica certificación oficial, validez ante la Secretaría de Educación Pública (RVOE) ni acreditación externa.
+> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de educación continua de AULEVORA — Academia Digital para orientar el aprendizaje autogestivo y la retroalimentación formativa. No implica certificación oficial, validez ante la Secretaría de Educación Pública (RVOE) ni acreditación externa.
 
 ### Ponderación de calificación final (escala 0 a 100 puntos)
 
@@ -193,7 +193,7 @@ Utiliza esta tabla para registrar tu avance autogestivo durante las 10 horas del
 
 ## 14. Resumen académico del curso
 
-**Creación de Novelas con Inteligencia Artificial (`NX-WR-101`)** ofrece una ruta formativa de **10 horas** pensada para que cualquier persona principiante pueda pasar de tener una idea dispersa a sostener un primer manuscrito organizado en capítulos con sello propio. Su diseño curricular antepone siempre el aprendizaje del oficio literario —premisa, personajes, mundos, estructura y edición— al uso técnico de la inteligencia artificial. De este modo, cuando el estudiante incorpora asistentes de IA en el Módulo 4, ya cuenta con el criterio narrativo necesario para dirigir la herramienta con precisión, aprovecharla como caja de resonancia y proteger lo más valioso de cualquier novela: su mirada humana y su voz irrepetible.
+**Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)** ofrece una ruta formativa de **10 horas** pensada para que cualquier persona principiante pueda pasar de tener una idea dispersa a sostener un primer manuscrito organizado en capítulos con sello propio. Su diseño curricular antepone siempre el aprendizaje del oficio literario —premisa, personajes, mundos, estructura y edición— al uso técnico de la inteligencia artificial. De este modo, cuando el estudiante incorpora asistentes de IA en el Módulo 4, ya cuenta con el criterio narrativo necesario para dirigir la herramienta con precisión, aprovecharla como caja de resonancia y proteger lo más valioso de cualquier novela: su mirada humana y su voz irrepetible.
 
 ---
 

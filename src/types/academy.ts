@@ -5,7 +5,7 @@ export type SchoolId =
   | 'media-production'
   | 'business-innovation';
 
-export type CourseLevel = 'NEXUS 01 — STARTER';
+export type CourseLevel = 'AULEVORA 01 — STARTER';
 
 export type Modality =
   | 'En vivo síncrono'
@@ -43,6 +43,7 @@ export type PageRoute =
   | 'contacto'
   | 'acceso'
   | 'legal'
+  | 'verificar'
   | 'not-found'
   | PortalRoute;
 
@@ -102,7 +103,7 @@ export interface AdvancedPathway {
   code: string;
   title: string;
   schoolId: SchoolId;
-  targetLevel: 'NEXUS 02 — INTERMEDIATE' | 'NEXUS 03 — SPECIALIZATION';
+  targetLevel: 'AULEVORA 02 — INTERMEDIATE' | 'AULEVORA 03 — SPECIALIZATION';
   summary: string;
   focusAreas: string[];
   statusLabel: 'Ruta futura — No disponible para inscripción';
@@ -443,6 +444,11 @@ export interface CertificateRecord {
   verificationCode: string;
   status: 'issued' | 'revoked';
   issuedBy: string;
+  issuedAtIso?: string;
+  modality?: string;
+  quizScorePercent?: number;
+  quizCorrectCount?: number;
+  quizTotalQuestions?: number;
   createdAt?: Date | null;
   updatedAt?: Date | null;
 }

@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 1: Fundamentos del Marketing y Transición al Entorno Digital
-**Curso:** Marketing Digital para Principiantes (`NX-BI-103`) | **Nivel:** NEXUS 01 STARTER | **Escuela:** NEXUS BUSINESS & INNOVATION
+**Curso:** Marketing Digital para Principiantes (`AU-BI-103`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA BUSINESS & INNOVATION
 
 ---
 
@@ -32,7 +32,7 @@ Muchos proyectos inician abriendo perfiles en redes sociales o pagando anuncios 
 **Importancia del módulo:** Dominar estos fundamentos evita el error más costoso para un principiante: confundir herramientas digitales con estrategia. Antes de elegir plataformas o formatos, necesitas comprender cómo se crea valor y cómo deciden las personas.
 
 **Relación curricular:**
-- **Módulo anterior:** Ninguno (es el punto de partida del curso `NX-BI-103`).
+- **Módulo anterior:** Ninguno (es el punto de partida del curso `AU-BI-103`).
 - **Módulo siguiente:** En el **Módulo 2** transformarás estos fundamentos generales en decisiones concretas sobre a quién le hablas (*buyer persona*), qué te hace diferente (propuesta de valor) y cómo proyectas tu identidad digital.
 
 ---

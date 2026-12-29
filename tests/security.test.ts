@@ -32,6 +32,7 @@ import type {
 import { MemoryRateLimitStore, createRateLimitMiddleware } from '../src/server/rateLimiter.ts';
 import {
   calculateStudentProgressPercent,
+  getModuleCountForCourse,
   makeCanonicalUnitKey,
   mergeCourseProgressSafely,
 } from '../src/utils/progressMerge.ts';
@@ -565,10 +566,11 @@ test('Phase 2, 4 & 5: Firestore Rules, Storage Rules, and Firebase Client Privac
 });
 
 test('Phase 6 & 7: Production Server Security Headers, Structured JSON Errors, HTTP 404, and Separated Rate Limiting', async () => {
-  const srv = spawn('npx.cmd', ['tsx', 'server.ts'], {
+  const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+  const srv = spawn(npxCmd, ['tsx', 'server.ts'], {
     env: { ...process.env, NODE_ENV: 'production', PORT: '3458' },
     stdio: 'ignore',
-    shell: true,
+    shell: process.platform === 'win32',
   });
 
   const base = 'http://127.0.0.1:3458';
@@ -748,6 +750,27 @@ test('Phase 4 & Persistence: Idempotent progress merge preserves multi-device pr
       },
       'Reflexión completa de más de veinte caracteres.',
       'https://drive.google.com/ok'
+    ),
+    100
+  );
+  // 5-module courses (AU-BI-102, AU-WR-101, AU-AV-101) MUST reach 100% with 5 modules + 5 module quizzes + final exam + project
+  assert.equal(getModuleCountForCourse('NX-WR-101'), 5);
+  assert.equal(getModuleCountForCourse('AU-BI-102'), 5);
+  assert.equal(getModuleCountForCourse('AU-AV-101'), 5);
+  assert.equal(
+    calculateStudentProgressPercent(
+      ['01_MODULO_1', '02_MODULO_2', '03_MODULO_3', '04_MODULO_4', '05_MODULO_5'],
+      {
+        '01_MODULO_1': 100,
+        '02_MODULO_2': 100,
+        '03_MODULO_3': 100,
+        '04_MODULO_4': 100,
+        '05_MODULO_5': 100,
+        EXAMEN_FINAL: 100,
+      },
+      'Proyecto integrador completo de 5 módulos.',
+      'https://drive.google.com/ok5',
+      5
     ),
     100
   );
@@ -1096,6 +1119,18 @@ test('AULEVORA Scenarios A-G: Manual sales, payment verification, pending accoun
     assert.equal(storeJson.checkoutLinks['AU-WR-101']?.paymentUrl, 'https://mpago.la/test-nx-wr-101');
     assert.equal(storeJson.checkoutLinks['AU-WR-101']?.priceMxn, 250);
 
+    // Deleting a payment link MUST immediately clear it from public /api/store/config
+    const plJson = (await plRes.json()) as { id: string };
+    const delRes = await fetch(`${baseUrl}/api/admin/payment-links/${encodeURIComponent(plJson.id)}`, {
+      method: 'DELETE',
+      headers: adminHeaders,
+    });
+    assert.equal(delRes.status, 200);
+    const storeAfterDelete = (await (await fetch(`${baseUrl}/api/store/config`)).json()) as {
+      checkoutLinks: Record<string, unknown>;
+    };
+    assert.equal(storeAfterDelete.checkoutLinks['AU-WR-101'], undefined);
+
     // Verify unconfigured payment webhook returns 503 (never accepts unsigned browser payloads)
     const unsignedWebhook = await fetch(`${baseUrl}/api/webhooks/payments`, {
       method: 'POST',
@@ -1116,10 +1151,11 @@ test('AULEVORA Scenarios A-G: Manual sales, payment verification, pending accoun
   }
 });
 
-test('AULEVORA Payment Webhook: Enforces HMAC-SHA256 signature, rejects tampered/pending payments, and guarantees idempotency on duplicate events', async () => {
+test('AULEVORA Payment Webhook: Enforces HMAC-SHA256 signature, rejects tampered/pending payments, guarantees idempotency, and revokes on refund', async () => {
   const cryptoMod = await import('node:crypto');
   const webhookSecret = 'test_webhook_secret_32_bytes_minimum_value';
   const grantedCalls: Array<{ paymentId: string; studentUid: string; courseCode: string }> = [];
+  const revokedCalls: Array<{ paymentId: string; studentUid: string; courseCode: string }> = [];
 
   const app = express();
   app.use(express.json());
@@ -1127,6 +1163,13 @@ test('AULEVORA Payment Webhook: Enforces HMAC-SHA256 signature, rejects tampered
     webhookSecret,
     onWebhookGrantAccess: async (params) => {
       grantedCalls.push({
+        paymentId: params.paymentId,
+        studentUid: params.studentUid,
+        courseCode: params.courseCode,
+      });
+    },
+    onWebhookRevokeAccess: async (params) => {
+      revokedCalls.push({
         paymentId: params.paymentId,
         studentUid: params.studentUid,
         courseCode: params.courseCode,
@@ -1221,6 +1264,97 @@ test('AULEVORA Payment Webhook: Enforces HMAC-SHA256 signature, rejects tampered
     assert.equal(dupRes.status, 200);
     assert.equal(((await dupRes.json()) as { duplicate: boolean }).duplicate, true);
     assert.equal(grantedCalls.length, 1);
+
+    // 6. Refund webhook -> 200 revoked: true, invokes onWebhookRevokeAccess
+    const refundPayload = { ...validPayload, status: 'refunded' };
+    const refundRes = await fetch(`${baseUrl}/api/webhooks/payments`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Aulevora-Signature': signPayload(refundPayload),
+      },
+      body: JSON.stringify(refundPayload),
+    });
+    assert.equal(refundRes.status, 200);
+    assert.equal(((await refundRes.json()) as { revoked: boolean }).revoked, true);
+    assert.equal(revokedCalls.length, 1);
+    assert.equal(revokedCalls[0].courseCode, 'AU-AI-101');
+
+    // 7. Expired Stripe signature timestamp (>5 min old) MUST be rejected with 401
+    const oldTs = Math.floor(Date.now() / 1000) - 600;
+    const expiredBody = JSON.stringify({ ...validPayload, paymentId: 'stripe_expired_001' });
+    const expiredV1 = cryptoMod
+      .createHmac('sha256', webhookSecret)
+      .update(`${oldTs}.${expiredBody}`)
+      .digest('hex');
+    const expiredRes = await fetch(`${baseUrl}/api/webhooks/payments`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'stripe-signature': `t=${oldTs},v1=${expiredV1}`,
+      },
+      body: expiredBody,
+    });
+    assert.equal(expiredRes.status, 401);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('AULEVORA Admin Payment Links Hardening: blocks internal SSRF URLs, card PAN/CVV in notes, and general_default ID collision', async () => {
+  const app = express();
+  app.use(express.json());
+  const mockAuth = (req: Request, _res: Response, next: NextFunction) => {
+    (req as AuthenticatedRequest).rbac = TEST_USERS.super_admin;
+    next();
+  };
+  const mockSuperAdmin = (_req: Request, _res: Response, next: NextFunction) => next();
+  registerSalesRoutes(app, {
+    requireAuth: mockAuth,
+    requireSuperAdmin: mockSuperAdmin,
+    firestoreGet: async () => null,
+    firestoreCommit: async () => {},
+  });
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    const basePayload = {
+      providerName: 'Mercado Pago',
+      paymentUrl: 'https://mpago.la/ok',
+      courseId: 'ai-intro-ia-cero',
+      priceMxn: 250,
+      acceptedMethods: 'Tarjeta',
+      status: 'active',
+      notes: 'Enlace válido',
+    };
+
+    // 1. Internal/SSRF host rejected -> 400
+    const ssrfRes = await fetch(`${baseUrl}/api/admin/payment-links`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...basePayload, paymentUrl: 'https://169.254.169.254/latest/meta-data' }),
+    });
+    assert.equal(ssrfRes.status, 400);
+
+    // 2. Card PAN / CVV in notes rejected -> 400
+    const panRes = await fetch(`${baseUrl}/api/admin/payment-links`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...basePayload, notes: 'CVV 123 tarjeta 4111 1111 1111 1111' }),
+    });
+    assert.equal(panRes.status, 400);
+
+    // 3. Reserved general_default ID collision rejected -> 400
+    const reservedRes = await fetch(`${baseUrl}/api/admin/payment-links`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...basePayload, id: 'general_default' }),
+    });
+    assert.equal(reservedRes.status, 400);
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }

@@ -120,7 +120,7 @@ export function AdminSalesTab({
   const platformUrl =
     typeof window !== 'undefined' && window.location.origin
       ? window.location.origin
-      : 'https://nexus-academy-ceik.onrender.com';
+      : 'https://aulevora.com';
 
   const defaultTemplates = useMemo(
     () => ({

@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { ChevronDown, ChevronUp, Eye, EyeOff } from 'lucide-react';
 
 export interface HeadingAnchor {
@@ -33,7 +35,13 @@ function estimateMinutes(text: string): number {
 }
 
 function cleanTitleText(raw: string): string {
-  return raw.replace(/\*\*/g, '').replace(/\*/g, '').replace(/`/g, '').trim();
+  return raw
+    .replace(/\\([*_`[\]])/g, '$1')
+    .replace(/\*\*\*([^*]+)\*\*\*/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`/g, '')
+    .trim();
 }
 
 function deriveShortBadgeAndTitle(rawHeading: string, body: string): {
@@ -49,7 +57,6 @@ function deriveShortBadgeAndTitle(rawHeading: string, body: string): {
     const code = lessonMatch[1];
     let title = lessonMatch[2]?.trim() || '';
     if (!title) {
-      // Fallback: grab the line after "#### 1. Título"
       const tMatch = body.match(/####\s+1\.\s*T[ií]tulo[^\r\n]*\r?\n+([^\r\n#]+)/i);
       if (tMatch) title = cleanTitleText(tMatch[1]);
     }
@@ -74,7 +81,7 @@ function deriveShortBadgeAndTitle(rawHeading: string, body: string): {
   }
 
   // Numbered manual/evaluation sections: "1. Ficha técnica", "Sección 1: Examen Diagnóstico", etc.
-  const numMatch = clean.match(/^(?:Secci[oó]n\s+)?(\d+)[\.:]\s*(.+)$/i);
+  const numMatch = clean.match(/^(?:Secci[oó]n\s+)?(\d+)[.:]\s*(.+)$/i);
   if (numMatch) {
     const num = numMatch[1];
     const rest = numMatch[2].trim();
@@ -119,10 +126,8 @@ export function splitMarkdownIntoSubtopics(markdown: string): MarkdownSubtopic[]
 
   for (const block of h2Blocks) {
     const bodyText = block.bodyLines.join('\n').trim();
-    // Skip empty decorative subtitle H2s (e.g. module subtitle line right before "## A. Identificación")
     if (bodyText.length < 20) continue;
 
-    // Check if this H2 contains "### Lección" chunks — if so, split into one subtopic per lesson!
     const hasLessons = /^###\s+Lecci[oó]n\s+\d/mi.test(bodyText);
     if (hasLessons) {
       const lessonParts = bodyText.split(/(?=^###\s+Lecci[oó]n\s+)/mi);
@@ -156,7 +161,6 @@ export function splitMarkdownIntoSubtopics(markdown: string): MarkdownSubtopic[]
     });
   }
 
-  // Fallback if document has no H2 sections
   if (subtopics.length === 0 && markdown.trim()) {
     subtopics.push({
       id: 'documento-completo',
@@ -197,235 +201,48 @@ export function extractMarkdownHeadings(markdown: string): HeadingAnchor[] {
   return result;
 }
 
-function isSafeHttpUrl(url: string): boolean {
-  return /^https?:\/\/[^\s<>"]+$/i.test(url.trim());
+function isSafeHttpUrl(url: string | undefined): url is string {
+  return typeof url === 'string' && /^https?:\/\/[^\s<>"]+$/i.test(url.trim());
 }
 
-function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
-  if (/<br\s*\/?>/i.test(text)) {
-    const parts = text.split(/<br\s*\/?>/i);
-    const out: React.ReactNode[] = [];
-    parts.forEach((part, pIdx) => {
-      if (pIdx > 0) {
-        out.push(<br key={`${keyPrefix}-br-${pIdx}`} />);
+/**
+ * Minimal, XSS-safe Remark plugin:
+ * Converts ONLY literal `<br>`, `<br/>`, `<br />` HTML AST nodes (used inside GFM syllabus tables)
+ * into native mdast `break` nodes. All other HTML remains completely disabled/unrendered.
+ */
+interface MdastNode {
+  type: string;
+  value?: string;
+  children?: MdastNode[];
+}
+
+function remarkSafeLineBreak() {
+  const visit = (node: MdastNode) => {
+    if (!node.children || !Array.isArray(node.children)) return;
+    for (let i = 0; i < node.children.length; i++) {
+      const child = node.children[i];
+      if (child.type === 'html' && typeof child.value === 'string' && /^<br\s*\/?>$/i.test(child.value.trim())) {
+        node.children[i] = { type: 'break' };
+      } else {
+        visit(child);
       }
-      out.push(...renderInline(part, `${keyPrefix}-p${pIdx}`));
-    });
-    return out;
+    }
+  };
+  return (tree: MdastNode) => {
+    visit(tree);
+  };
+}
+
+function extractPlainText(node: React.ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(extractPlainText).join('');
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return extractPlainText(node.props.children);
   }
-
-  const pattern =
-    /(\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|(https?:\/\/[^\s)>,;]+))/g;
-  const nodes: React.ReactNode[] = [];
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-  let idx = 0;
-
-  while ((match = pattern.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      nodes.push(text.slice(lastIndex, match.index));
-    }
-
-    if (match[2] && match[3] && isSafeHttpUrl(match[3])) {
-      nodes.push(
-        <a
-          key={`${keyPrefix}-lnk-${idx++}`}
-          href={match[3]}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#22F3FF] underline decoration-[#22F3FF]/40 underline-offset-2 hover:decoration-[#22F3FF] break-words"
-        >
-          {match[2]}
-        </a>
-      );
-    } else if (match[4]) {
-      nodes.push(
-        <code
-          key={`${keyPrefix}-code-${idx++}`}
-          className="px-1.5 py-0.5 rounded bg-[#161C33] text-[#22F3FF] font-mono-tabular text-[0.86em] border border-[rgba(244,245,250,0.08)]"
-        >
-          {match[4]}
-        </code>
-      );
-    } else if (match[5]) {
-      nodes.push(
-        <strong key={`${keyPrefix}-b-${idx++}`} className="font-semibold text-[#F4F5FA]">
-          {renderInline(match[5], `${keyPrefix}-b-${idx}`)}
-        </strong>
-      );
-    } else if (match[6]) {
-      nodes.push(
-        <em key={`${keyPrefix}-i-${idx++}`} className="italic text-[#D8DDF0]">
-          {match[6]}
-        </em>
-      );
-    } else if (match[7] && isSafeHttpUrl(match[7])) {
-      nodes.push(
-        <a
-          key={`${keyPrefix}-url-${idx++}`}
-          href={match[7]}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#22F3FF] underline decoration-[#22F3FF]/40 underline-offset-2 hover:decoration-[#22F3FF] break-all"
-        >
-          {match[7]}
-        </a>
-      );
-    } else {
-      nodes.push(match[0]);
-    }
-
-    lastIndex = pattern.lastIndex;
-  }
-
-  if (lastIndex < text.length) {
-    nodes.push(text.slice(lastIndex));
-  }
-  return nodes;
+  return '';
 }
 
-type Block =
-  | { type: 'heading'; level: number; text: string; id?: string }
-  | { type: 'paragraph'; text: string }
-  | { type: 'hr' }
-  | { type: 'code'; lang: string; code: string }
-  | { type: 'blockquote'; lines: string[] }
-  | { type: 'ul'; items: string[] }
-  | { type: 'ol'; items: string[] }
-  | { type: 'table'; headers: string[]; rows: string[][] };
-
-function splitTableRow(line: string): string[] {
-  return line
-    .trim()
-    .replace(/^\|/, '')
-    .replace(/\|$/, '')
-    .split('|')
-    .map((cell) => cell.trim());
-}
-
-function isTableSeparator(line: string): boolean {
-  const trimmed = line.trim();
-  if (!trimmed.includes('|')) return false;
-  const cells = splitTableRow(trimmed);
-  return cells.length > 0 && cells.every((c) => /^:?-{3,}:?$/.test(c));
-}
-
-function parseMarkdownBlocks(markdown: string): Block[] {
-  const lines = markdown.split(/\r?\n/);
-  const blocks: Block[] = [];
-  const seenHeadingIds = new Map<string, number>();
-
-  let i = 0;
-  while (i < lines.length) {
-    const line = lines[i];
-
-    if (!line.trim()) {
-      i++;
-      continue;
-    }
-
-    const fenceMatch = line.match(/^\s*```(\w*)\s*$/);
-    if (fenceMatch) {
-      const lang = fenceMatch[1] || '';
-      const codeLines: string[] = [];
-      i++;
-      while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) {
-        codeLines.push(lines[i]);
-        i++;
-      }
-      if (i < lines.length) i++;
-      blocks.push({ type: 'code', lang, code: codeLines.join('\n') });
-      continue;
-    }
-
-    if (/^\s*(?:---+|___+|\*\*\*+)\s*$/.test(line)) {
-      blocks.push({ type: 'hr' });
-      i++;
-      continue;
-    }
-
-    const headingMatch = line.match(/^(#{1,4})\s+(.+)$/);
-    if (headingMatch) {
-      const level = headingMatch[1].length;
-      const text = headingMatch[2].trim();
-      let id: string | undefined;
-      if (level === 2 || level === 3) {
-        const clean = cleanTitleText(text);
-        const baseId = slugifyHeading(clean) || `sec-${blocks.length + 1}`;
-        const count = seenHeadingIds.get(baseId) ?? 0;
-        seenHeadingIds.set(baseId, count + 1);
-        id = count === 0 ? baseId : `${baseId}-${count + 1}`;
-      }
-      blocks.push({ type: 'heading', level, text, id });
-      i++;
-      continue;
-    }
-
-    if (line.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
-      const headers = splitTableRow(line);
-      i += 2;
-      const rows: string[][] = [];
-      while (i < lines.length && lines[i].trim() && lines[i].includes('|')) {
-        rows.push(splitTableRow(lines[i]));
-        i++;
-      }
-      blocks.push({ type: 'table', headers, rows });
-      continue;
-    }
-
-    if (/^\s*>\s?/.test(line)) {
-      const quoteLines: string[] = [];
-      while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
-        quoteLines.push(lines[i].replace(/^\s*>\s?/, ''));
-        i++;
-      }
-      blocks.push({ type: 'blockquote', lines: quoteLines });
-      continue;
-    }
-
-    if (/^\s*[-*•]\s+/.test(line)) {
-      const items: string[] = [];
-      while (i < lines.length && /^\s*[-*•]\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^\s*[-*•]\s+/, '').trim());
-        i++;
-      }
-      blocks.push({ type: 'ul', items });
-      continue;
-    }
-
-    if (/^\s*\d+\.\s+/.test(line)) {
-      const items: string[] = [];
-      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^\s*\d+\.\s+/, '').trim());
-        i++;
-      }
-      blocks.push({ type: 'ol', items });
-      continue;
-    }
-
-    const paraLines: string[] = [line.trim()];
-    i++;
-    while (
-      i < lines.length &&
-      lines[i].trim() &&
-      !/^(#{1,4})\s+/.test(lines[i]) &&
-      !/^\s*```/.test(lines[i]) &&
-      !/^\s*(?:---+|___+|\*\*\*+)\s*$/.test(lines[i]) &&
-      !/^\s*>\s?/.test(lines[i]) &&
-      !/^\s*[-*•]\s+/.test(lines[i]) &&
-      !/^\s*\d+\.\s+/.test(lines[i]) &&
-      !(lines[i].includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
-    ) {
-      paraLines.push(lines[i].trim());
-      i++;
-    }
-    blocks.push({ type: 'paragraph', text: paraLines.join(' ') });
-  }
-
-  return blocks;
-}
-
-function CollapsibleAnswerBox({ lines, keyPrefix }: { lines: string[]; keyPrefix: string }) {
+function CollapsibleAnswerBox({ children }: { children: React.ReactNode }) {
   const [revealed, setRevealed] = useState(false);
 
   return (
@@ -443,244 +260,72 @@ function CollapsibleAnswerBox({ lines, keyPrefix }: { lines: string[]; keyPrefix
       </button>
       {revealed && (
         <div className="px-5 pb-4 pt-2 border-t border-[#22F3FF]/15 space-y-2 text-sm text-[#DCEBF2]">
-          {lines
-            .filter((l) => l.trim().length > 0)
-            .map((qLine, qIdx) => (
-              <p key={`${keyPrefix}-ans-${qIdx}`} className="leading-relaxed">
-                {renderInline(qLine.replace(/^\s*[-*]\s+/, '• '), `${keyPrefix}-ans-${qIdx}`)}
-              </p>
-            ))}
+          {children}
         </div>
       )}
     </div>
   );
 }
 
-function renderBlock(block: Block, key: string, accentHex: string): React.ReactNode {
-  if (block.type === 'hr') {
-    return <hr key={key} className="my-6 border-0 h-px bg-[rgba(244,245,250,0.09)]" />;
-  }
-
-  if (block.type === 'heading') {
-    if (block.level === 1) {
-      return (
-        <h1
-          key={key}
-          className="font-display font-bold text-2xl sm:text-3xl text-[#F4F5FA] tracking-tight pt-1 pb-3 border-b border-[rgba(244,245,250,0.1)]"
-        >
-          {renderInline(block.text, key)}
-        </h1>
-      );
-    }
-    if (block.level === 2) {
-      return (
-        <h2
-          key={key}
-          id={block.id}
-          className="scroll-mt-24 font-display font-semibold text-xl sm:text-2xl text-[#F4F5FA] tracking-tight pt-4 pb-2 border-b border-[rgba(244,245,250,0.08)]"
-        >
-          {renderInline(block.text, key)}
-        </h2>
-      );
-    }
-    if (block.level === 3) {
-      return (
-        <h3
-          key={key}
-          id={block.id}
-          className="scroll-mt-24 font-display font-semibold text-lg sm:text-xl pt-3"
-          style={{ color: accentHex }}
-        >
-          {renderInline(block.text, key)}
-        </h3>
-      );
-    }
-    return (
-      <h4 key={key} className="font-accent font-semibold text-base text-[#F4F5FA] pt-2">
-        {renderInline(block.text, key)}
-      </h4>
-    );
-  }
-
-  if (block.type === 'paragraph') {
-    return (
-      <p key={key} className="text-[#CBD2E8] leading-[1.82] max-w-[72ch]">
-        {renderInline(block.text, key)}
-      </p>
-    );
-  }
-
-  if (block.type === 'blockquote') {
-    const combined = block.lines.join('\n');
-    const isAnswerKey = /respuesta correcta/i.test(combined);
-    if (isAnswerKey) {
-      return <CollapsibleAnswerBox key={key} lines={block.lines} keyPrefix={key} />;
-    }
-    return (
-      <blockquote
-        key={key}
-        className="rounded-xl px-5 py-4 border-l-2 bg-[#12172B]/80 border-[#7653D6] text-[#C8CEE3] space-y-2 text-sm sm:text-[15px] max-w-[72ch]"
-      >
-        {block.lines
-          .filter((l) => l.trim().length > 0)
-          .map((qLine, qIdx) => (
-            <p key={`${key}-q-${qIdx}`} className="leading-relaxed">
-              {renderInline(qLine.replace(/^\s*[-*]\s+/, '• '), `${key}-q-${qIdx}`)}
-            </p>
-          ))}
-      </blockquote>
-    );
-  }
-
-  if (block.type === 'ul') {
-    if (
-      block.items.length > 0 &&
-      /^(?:\*\*)?respuesta correcta\s*:/i.test(block.items[0].trim())
-    ) {
-      return <CollapsibleAnswerBox key={key} lines={block.items} keyPrefix={key} />;
-    }
-    return (
-      <ul key={key} className="space-y-2.5 pl-5 list-disc marker:text-[#7653D6] max-w-[72ch]">
-        {block.items.map((item, itemIdx) => {
-          const checkboxMatch = item.match(/^\[([ xX])\]\s+(.+)$/);
-          if (checkboxMatch) {
-            const checked = checkboxMatch[1].toLowerCase() === 'x';
-            return (
-              <li key={`${key}-li-${itemIdx}`} className="list-none -ml-5 flex items-start gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className={`mt-1 inline-flex items-center justify-center w-4 h-4 rounded border text-[10px] shrink-0 ${
-                    checked
-                      ? 'bg-[#22F3FF]/20 border-[#22F3FF] text-[#22F3FF]'
-                      : 'border-[rgba(244,245,250,0.28)] bg-[#0C1020]'
-                  }`}
-                >
-                  {checked ? '✓' : ''}
-                </span>
-                <span>{renderInline(checkboxMatch[2], `${key}-li-${itemIdx}`)}</span>
-              </li>
-            );
-          }
-          return (
-            <li key={`${key}-li-${itemIdx}`} className="leading-relaxed text-[#CBD2E8]">
-              {renderInline(item, `${key}-li-${itemIdx}`)}
-            </li>
-          );
-        })}
-      </ul>
-    );
-  }
-
-  if (block.type === 'ol') {
-    return (
-      <ol
-        key={key}
-        className="space-y-2.5 pl-6 list-decimal marker:text-[#22F3FF] marker:font-mono-tabular max-w-[72ch]"
-      >
-        {block.items.map((item, itemIdx) => (
-          <li key={`${key}-ol-${itemIdx}`} className="leading-relaxed text-[#CBD2E8] pl-1">
-            {renderInline(item, `${key}-ol-${itemIdx}`)}
-          </li>
-        ))}
-      </ol>
-    );
-  }
-
-  if (block.type === 'code') {
-    return (
-      <pre
-        key={key}
-        className="rounded-xl bg-[#070911] border border-[rgba(244,245,250,0.1)] p-4 overflow-x-auto text-xs sm:text-sm font-mono-tabular text-[#D8E2FF] leading-relaxed"
-      >
-        <code>{block.code}</code>
-      </pre>
-    );
-  }
-
-  if (block.type === 'table') {
-    return (
-      <div
-        key={key}
-        className="my-5 overflow-x-auto rounded-xl border border-[rgba(244,245,250,0.1)] bg-[#0B1020]/85"
-      >
-        <table className="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr className="bg-[#131932] border-b border-[rgba(244,245,250,0.1)]">
-              {block.headers.map((header, hIdx) => (
-                <th
-                  key={`${key}-th-${hIdx}`}
-                  className="px-4 py-3 font-semibold text-[#F4F5FA] whitespace-nowrap"
-                >
-                  {renderInline(header, `${key}-th-${hIdx}`)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[rgba(244,245,250,0.07)]">
-            {block.rows.map((row, rIdx) => (
-              <tr key={`${key}-tr-${rIdx}`} className="hover:bg-[#141A33]/60 transition-colors">
-                {block.headers.map((_h, cIdx) => (
-                  <td
-                    key={`${key}-td-${rIdx}-${cIdx}`}
-                    className="px-4 py-3 text-[#C8CEE3] align-top leading-relaxed"
-                  >
-                    {renderInline(row[cIdx] || '', `${key}-td-${rIdx}-${cIdx}`)}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    );
-  }
-
-  return null;
-}
-
-interface SubCardGroup {
+interface MarkdownSubCard {
   heading: string | null;
-  blocks: Block[];
+  markdown: string;
   variant: 'default' | 'objective' | 'examples' | 'warning' | 'summary' | 'references';
 }
 
-function classifySubCard(heading: string): SubCardGroup['variant'] {
+function classifySubCard(heading: string): MarkdownSubCard['variant'] {
   const h = heading.toLowerCase();
   if (h.includes('objetivo') || h.includes('propósito') || h.includes('proposito')) return 'objective';
-  if (h.includes('ejemplo') || h.includes('aplicacion') || h.includes('solución') || h.includes('solucion'))
+  if (h.includes('ejemplo') || h.includes('aplicacion') || h.includes('solución') || h.includes('solucion')) {
     return 'examples';
+  }
   if (h.includes('error') || h.includes('confusi') || h.includes('cuidado')) return 'warning';
-  if (h.includes('resumen') || h.includes('síntesis') || h.includes('sintesis') || h.includes('clave'))
+  if (h.includes('resumen') || h.includes('síntesis') || h.includes('sintesis') || h.includes('clave')) {
     return 'summary';
+  }
   if (h.includes('referencia') || h.includes('bibliograf')) return 'references';
   return 'default';
 }
 
-function groupIntoSubCards(blocks: Block[]): SubCardGroup[] {
-  const groups: SubCardGroup[] = [];
-  let current: SubCardGroup = { heading: null, blocks: [], variant: 'default' };
+function splitMarkdownIntoSubCards(markdown: string): MarkdownSubCard[] {
+  const lines = markdown.split(/\r?\n/);
+  const cards: MarkdownSubCard[] = [];
+  let inFence = false;
+  let currentHeading: string | null = null;
+  let currentLines: string[] = [];
 
-  for (const b of blocks) {
-    if (b.type === 'heading' && b.level === 4) {
-      if (current.heading || current.blocks.length > 0) {
-        groups.push(current);
-      }
-      current = {
-        heading: b.text,
-        blocks: [],
-        variant: classifySubCard(b.text),
-      };
+  const flush = () => {
+    const body = currentLines.join('\n').trim();
+    if (currentHeading !== null || body.length > 0) {
+      cards.push({
+        heading: currentHeading,
+        markdown: body,
+        variant: currentHeading ? classifySubCard(currentHeading) : 'default',
+      });
+    }
+  };
+
+  for (const line of lines) {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      currentLines.push(line);
+      continue;
+    }
+    const h4Match = !inFence ? line.match(/^####\s+(.+)$/) : null;
+    if (h4Match) {
+      flush();
+      currentHeading = h4Match[1].trim();
+      currentLines = [];
     } else {
-      current.blocks.push(b);
+      currentLines.push(line);
     }
   }
-  if (current.heading || current.blocks.length > 0) {
-    groups.push(current);
-  }
-  return groups;
+  flush();
+
+  return cards;
 }
 
-const SUBCARD_STYLES: Record<SubCardGroup['variant'], { container: string; title: string }> = {
+const SUBCARD_STYLES: Record<MarkdownSubCard['variant'], { container: string; title: string }> = {
   default: {
     container:
       'rounded-xl border border-[rgba(244,245,250,0.08)] bg-[#0C1124]/65 p-5 sm:p-6 space-y-4',
@@ -693,13 +338,13 @@ const SUBCARD_STYLES: Record<SubCardGroup['variant'], { container: string; title
   },
   examples: {
     container:
-      'rounded-xl border border-[#A855F7]/25 bg-gradient-to-br from-[#171230]/80 to-[#0C1124]/70 p-5 sm:p-6 space-y-4',
-    title: 'text-[#D8B4FE]',
+      'rounded-xl border border-[#3B82F6]/30 bg-gradient-to-br from-[#101A36]/85 to-[#0C1124]/75 p-5 sm:p-6 space-y-4',
+    title: 'text-[#93C5FD]',
   },
   warning: {
     container:
-      'rounded-xl border border-[#FF5CA8]/25 bg-gradient-to-br from-[#261124]/75 to-[#0C1124]/70 p-5 sm:p-6 space-y-4',
-    title: 'text-[#FF7EB3]',
+      'rounded-xl border border-[#EF4444]/30 bg-gradient-to-br from-[#28121B]/75 to-[#0C1124]/75 p-5 sm:p-6 space-y-4',
+    title: 'text-[#FCA5A5]',
   },
   summary: {
     container:
@@ -708,20 +353,195 @@ const SUBCARD_STYLES: Record<SubCardGroup['variant'], { container: string; title
   },
   references: {
     container:
-      'rounded-xl border border-[rgba(244,245,250,0.07)] bg-[#090D1B]/80 p-4 sm:p-5 space-y-3 text-sm opacity-90',
+      'rounded-xl border border-[rgba(244,245,250,0.07)] bg-[#090D1B]/80 p-4 sm:p-5 space-y-3 text-sm opacity-95',
     title: 'text-[#9BA3BE]',
   },
 };
 
+function createMarkdownComponents(accentHex: string): Components {
+  const seenHeadingIds = new Map<string, number>();
+
+  const nextHeadingId = (children: React.ReactNode): string => {
+    const base = slugifyHeading(cleanTitleText(extractPlainText(children))) || 'seccion';
+    const count = seenHeadingIds.get(base) ?? 0;
+    seenHeadingIds.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count + 1}`;
+  };
+
+  return {
+    h1: ({ children }) => (
+      <h1 className="font-display font-bold text-2xl sm:text-3xl text-[#F4F5FA] tracking-tight pt-1 pb-3 border-b border-[rgba(244,245,250,0.1)]">
+        {children}
+      </h1>
+    ),
+    h2: ({ children }) => (
+      <h2
+        id={nextHeadingId(children)}
+        className="scroll-mt-24 font-display font-semibold text-xl sm:text-2xl text-[#F4F5FA] tracking-tight pt-4 pb-2 border-b border-[rgba(244,245,250,0.08)]"
+      >
+        {children}
+      </h2>
+    ),
+    h3: ({ children }) => (
+      <h3
+        id={nextHeadingId(children)}
+        className="scroll-mt-24 font-display font-semibold text-lg sm:text-xl pt-3"
+        style={{ color: accentHex }}
+      >
+        {children}
+      </h3>
+    ),
+    h4: ({ children }) => (
+      <h4 className="font-accent font-semibold text-base text-[#F4F5FA] pt-2">{children}</h4>
+    ),
+    h5: ({ children }) => (
+      <h5 className="font-accent font-semibold text-sm text-[#93C5FD] pt-2 uppercase tracking-wide">
+        {children}
+      </h5>
+    ),
+    h6: ({ children }) => (
+      <h6 className="font-mono-tabular text-xs font-semibold text-[#9BA3BE] pt-1 uppercase">
+        {children}
+      </h6>
+    ),
+    p: ({ children }) => (
+      <p className="text-[#CBD2E8] leading-[1.82] max-w-[74ch]">{children}</p>
+    ),
+    strong: ({ children }) => <strong className="font-semibold text-[#F4F5FA]">{children}</strong>,
+    em: ({ children }) => <em className="italic text-[#DCE3F7]">{children}</em>,
+    del: ({ children }) => <del className="line-through text-[#9BA3BE]">{children}</del>,
+    hr: () => <hr className="my-6 border-0 h-px bg-[rgba(244,245,250,0.09)]" />,
+    a: ({ href, children }) => {
+      if (!isSafeHttpUrl(href)) {
+        return <span className="text-[#D2D7EA]">{children}</span>;
+      }
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#60A5FA] underline decoration-[#60A5FA]/45 underline-offset-2 hover:text-[#93C5FD] hover:decoration-[#93C5FD] break-words"
+        >
+          {children}
+        </a>
+      );
+    },
+    blockquote: ({ children }) => {
+      const plain = extractPlainText(children);
+      if (/respuesta correcta/i.test(plain)) {
+        return <CollapsibleAnswerBox>{children}</CollapsibleAnswerBox>;
+      }
+      return (
+        <blockquote className="rounded-xl px-5 py-4 border-l-2 bg-[#12172B]/85 border-[#3B82F6] text-[#CBD2E8] space-y-2 text-sm sm:text-[15px] max-w-[74ch]">
+          {children}
+        </blockquote>
+      );
+    },
+    ul: ({ children, className }) => {
+      const plain = extractPlainText(children).trim();
+      if (/^respuesta correcta\s*:/i.test(plain)) {
+        return <CollapsibleAnswerBox>{children}</CollapsibleAnswerBox>;
+      }
+      const isTaskList = typeof className === 'string' && className.includes('contains-task-list');
+      return (
+        <ul
+          className={`space-y-2.5 max-w-[74ch] ${
+            isTaskList ? 'pl-1 list-none' : 'pl-5 list-disc marker:text-[#60A5FA]'
+          }`}
+        >
+          {children}
+        </ul>
+      );
+    },
+    ol: ({ children }) => (
+      <ol className="space-y-2.5 pl-6 list-decimal marker:text-[#60A5FA] marker:font-mono-tabular max-w-[74ch]">
+        {children}
+      </ol>
+    ),
+    li: ({ children, className }) => {
+      const isTask = typeof className === 'string' && className.includes('task-list-item');
+      return (
+        <li
+          className={`leading-relaxed text-[#CBD2E8] ${
+            isTask ? 'list-none flex items-start gap-2.5' : 'pl-0.5'
+          }`}
+        >
+          {children}
+        </li>
+      );
+    },
+    input: ({ type, checked }) => {
+      if (type !== 'checkbox') return null;
+      return (
+        <span
+          aria-hidden="true"
+          className={`mt-1 inline-flex items-center justify-center w-4 h-4 rounded border text-[10px] shrink-0 ${
+            checked
+              ? 'bg-[#22F3FF]/20 border-[#22F3FF] text-[#22F3FF]'
+              : 'border-[rgba(244,245,250,0.3)] bg-[#0C1020]'
+          }`}
+        >
+          {checked ? '✓' : ''}
+        </span>
+      );
+    },
+    pre: ({ children }) => (
+      <pre className="rounded-xl bg-[#070911] border border-[rgba(244,245,250,0.12)] p-4 overflow-x-auto text-xs sm:text-sm font-mono-tabular text-[#D8E2FF] leading-relaxed">
+        {children}
+      </pre>
+    ),
+    code: ({ className, children }) => {
+      const isBlock = typeof className === 'string' && className.includes('language-');
+      if (isBlock) {
+        return <code className="font-mono-tabular text-[#D8E2FF]">{children}</code>;
+      }
+      return (
+        <code className="px-1.5 py-0.5 rounded bg-[#161C33] text-[#93C5FD] font-mono-tabular text-[0.86em] border border-[rgba(244,245,250,0.08)]">
+          {children}
+        </code>
+      );
+    },
+    table: ({ children }) => (
+      <div className="my-5 overflow-x-auto rounded-xl border border-[rgba(244,245,250,0.12)] bg-[#0B1020]/90">
+        <table className="w-full text-left border-collapse text-xs sm:text-sm">{children}</table>
+      </div>
+    ),
+    thead: ({ children }) => (
+      <thead className="bg-[#131932] border-b border-[rgba(244,245,250,0.12)]">{children}</thead>
+    ),
+    tbody: ({ children }) => (
+      <tbody className="divide-y divide-[rgba(244,245,250,0.07)]">{children}</tbody>
+    ),
+    tr: ({ children }) => (
+      <tr className="hover:bg-[#141A33]/60 transition-colors">{children}</tr>
+    ),
+    th: ({ children }) => (
+      <th className="px-4 py-3 font-semibold text-[#F4F5FA] whitespace-nowrap">{children}</th>
+    ),
+    td: ({ children }) => (
+      <td className="px-4 py-3 text-[#CBD2E8] align-top leading-relaxed">{children}</td>
+    ),
+  };
+}
+
+function MarkdownBody({ markdown, accentHex }: { markdown: string; accentHex: string }) {
+  const components = useMemo(() => createMarkdownComponents(accentHex), [accentHex]);
+  return (
+    <div className="space-y-4">
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkSafeLineBreak]} components={components}>
+        {markdown}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
 function CollapsibleReferencesCard({
   heading,
-  blocks,
-  groupKey,
+  markdown,
   accentHex,
 }: {
   heading: string;
-  blocks: Block[];
-  groupKey: string;
+  markdown: string;
   accentHex: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -733,8 +553,8 @@ function CollapsibleReferencesCard({
         onClick={() => setOpen((p) => !p)}
         className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
       >
-        <span className="font-mono-tabular text-xs uppercase tracking-wider text-[#9BA3BE]">
-          {cleanTitleText(heading)} ({blocks.length > 0 ? 'ver fuentes' : 'fuentes'})
+        <span className="font-mono-tabular text-xs uppercase tracking-wider text-[#C4CAD4]">
+          {cleanTitleText(heading)} ({open ? 'ocultar fuentes' : 'ver fuentes'})
         </span>
         {open ? (
           <ChevronUp className="w-4 h-4 text-[#9BA3BE]" />
@@ -743,8 +563,8 @@ function CollapsibleReferencesCard({
         )}
       </button>
       {open && (
-        <div className="pt-2 border-t border-[rgba(244,245,250,0.07)] space-y-3">
-          {blocks.map((b, bIdx) => renderBlock(b, `${groupKey}-r-${bIdx}`, accentHex))}
+        <div className="pt-2 border-t border-[rgba(244,245,250,0.07)]">
+          <MarkdownBody markdown={markdown} accentHex={accentHex} />
         </div>
       )}
     </div>
@@ -759,39 +579,31 @@ interface MarkdownArticleProps {
 
 export function MarkdownArticle({
   markdown,
-  accentHex = '#00E5FF',
+  accentHex = '#60A5FA',
   chunkSubcards = false,
 }: MarkdownArticleProps) {
-  const blocks = useMemo(() => parseMarkdownBlocks(markdown), [markdown]);
   const subcards = useMemo(
-    () => (chunkSubcards ? groupIntoSubCards(blocks) : null),
-    [blocks, chunkSubcards]
+    () => (chunkSubcards ? splitMarkdownIntoSubCards(markdown) : null),
+    [markdown, chunkSubcards]
   );
 
-  // When rendering a focused lesson/subtopic, group H4 subsections into clean, airy visual cards
   if (subcards && subcards.some((g) => g.heading !== null)) {
     return (
       <article className="space-y-5 text-[#D2D7EA] leading-[1.8] text-[15px] sm:text-base">
         {subcards.map((group, gIdx) => {
           const gKey = `sc-${gIdx}`;
-          // Skip redundant "1. Título" tiny card when the subtopic banner already displays the lesson title
           if (group.heading && /^1\.\s*T[ií]tulo$/i.test(cleanTitleText(group.heading))) {
             return null;
           }
           if (!group.heading) {
-            return (
-              <div key={gKey} className="space-y-4">
-                {group.blocks.map((b, bIdx) => renderBlock(b, `${gKey}-b-${bIdx}`, accentHex))}
-              </div>
-            );
+            return <MarkdownBody key={gKey} markdown={group.markdown} accentHex={accentHex} />;
           }
           if (group.variant === 'references') {
             return (
               <CollapsibleReferencesCard
                 key={gKey}
                 heading={group.heading}
-                blocks={group.blocks}
-                groupKey={gKey}
+                markdown={group.markdown}
                 accentHex={accentHex}
               />
             );
@@ -800,11 +612,9 @@ export function MarkdownArticle({
           return (
             <section key={gKey} className={style.container}>
               <h4 className={`font-display font-semibold text-base sm:text-lg ${style.title}`}>
-                {renderInline(group.heading, `${gKey}-h`)}
+                {cleanTitleText(group.heading)}
               </h4>
-              <div className="space-y-4">
-                {group.blocks.map((b, bIdx) => renderBlock(b, `${gKey}-b-${bIdx}`, accentHex))}
-              </div>
+              <MarkdownBody markdown={group.markdown} accentHex={accentHex} />
             </section>
           );
         })}
@@ -814,7 +624,7 @@ export function MarkdownArticle({
 
   return (
     <article className="space-y-5 text-[#D2D7EA] leading-[1.8] text-[15px] sm:text-base">
-      {blocks.map((block, idx) => renderBlock(block, `blk-${idx}`, accentHex))}
+      <MarkdownBody markdown={markdown} accentHex={accentHex} />
     </article>
   );
 }

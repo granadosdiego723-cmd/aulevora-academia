@@ -104,10 +104,10 @@ export function PageTransition({ routeKey, children }: PageTransitionProps) {
   return (
     <motion.div
       key={routeKey}
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-      transition={{ duration: 0.28, ease: NEXUS_EASE }}
+      exit={{ opacity: 0, y: -4 }}
+      transition={{ duration: 0.2, ease: NEXUS_EASE }}
     >
       {children}
     </motion.div>
@@ -129,10 +129,10 @@ export function RevealBlock({ children, className = '', delay = 0 }: RevealBlock
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.55, delay, ease: NEXUS_EASE }}
+      transition={{ duration: 0.35, delay, ease: NEXUS_EASE }}
       className={className}
     >
       {children}
@@ -192,7 +192,7 @@ export function EditorialImageFrame({
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}
         onError={() => setFailed(true)}
-        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
       />
       <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${scrimClass}`} />
     </div>
@@ -249,7 +249,7 @@ export function CourseVisualBanner({
           loading="lazy"
           onError={() => setFailed(true)}
           style={{ objectPosition: `${focalX}% ${focalY}%` }}
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] opacity-85 group-hover:opacity-95"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] opacity-85 group-hover:opacity-95"
         />
       ) : (
         <div

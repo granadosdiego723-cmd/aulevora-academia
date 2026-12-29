@@ -25,7 +25,7 @@ export const SCHOOLS: School[] = [
     accentHex: '#7653D6',
     accentLabel: 'Violeta',
     imageUrl: '/src/assets/images/school_ai_tech_1798320293818.jpg',
-    imageAlt: 'Prisma óptico computacional en obsidiana y titanio cepillado representando NEXUS AI & Technology',
+    imageAlt: 'Prisma óptico computacional en obsidiana y titanio cepillado representando AULEVORA AI & Technology',
     competencies: [
       'Uso práctico de herramientas de IA desde cero',
       'Comunicación efectiva mediante prompts estructurados',
@@ -45,7 +45,7 @@ export const SCHOOLS: School[] = [
     accentHex: '#C83DFF',
     accentLabel: 'Magenta neón',
     imageUrl: '/src/assets/images/school_media_production_1798320294784.jpg',
-    imageAlt: 'Lente anamórfica de cine y rig de control de movimiento en estudio oscuro representando NEXUS Media & Production',
+    imageAlt: 'Lente anamórfica de cine y rig de control de movimiento en estudio oscuro representando AULEVORA Media & Production',
     competencies: [
       'Creación de video, imagen y personajes con herramientas IA',
       'Edición audiovisual y guion para formatos cortos',
@@ -65,7 +65,7 @@ export const SCHOOLS: School[] = [
     accentHex: '#00E5FF',
     accentLabel: 'Cian eléctrico',
     imageUrl: '/src/assets/images/school_design_creative_1798320293359.jpg',
-    imageAlt: 'Composición escultórica de aluminio anodizado, vidrio ahumado y lentes cian representando NEXUS Design & Creative',
+    imageAlt: 'Composición escultórica de aluminio anodizado, vidrio ahumado y lentes cian representando AULEVORA Design & Creative',
     competencies: [
       'Fundamentos de diseño gráfico, identidad y presentaciones',
       'Creación práctica en Canva, ilustración y redes sociales',
@@ -85,7 +85,7 @@ export const SCHOOLS: School[] = [
     accentHex: '#8FA7FF',
     accentLabel: 'Índigo claro',
     imageUrl: '/src/assets/images/school_education_human_1798320292869.jpg',
-    imageAlt: 'Pabellón arquitectónico contemporáneo en pizarra oscura al atardecer representando NEXUS Education & Human Development',
+    imageAlt: 'Pabellón arquitectónico contemporáneo en pizarra oscura al atardecer representando AULEVORA Education & Human Development',
     competencies: [
       'Métodos de estudio, aprendizaje activo e IA educativa',
       'Inteligencia emocional, comunicación asertiva y liderazgo',
@@ -105,7 +105,7 @@ export const SCHOOLS: School[] = [
     accentHex: '#A78BFA',
     accentLabel: 'Lavanda',
     imageUrl: '/src/assets/images/school_business_innovation_1798320294820.jpg',
-    imageAlt: 'Sede arquitectónica monolítica de vidrio oscuro y concreto al crepúsculo representando NEXUS Business & Innovation',
+    imageAlt: 'Sede arquitectónica monolítica de vidrio oscuro y concreto al crepúsculo representando AULEVORA Business & Innovation',
     competencies: [
       'Emprendimiento digital, comercio electrónico y marca personal',
       'Marketing digital y redes sociales para negocios desde cero',
@@ -144,7 +144,7 @@ function buildStarterCourse(seed: StarterCourseSeed): Course {
     title: seed.title,
     schoolId: seed.schoolId,
     category: seed.category,
-    level: 'NEXUS 01 — STARTER',
+    level: 'AULEVORA 01 — STARTER',
     durationWeeks: seed.durationWeeks,
     durationLabel: `${seed.totalHours} horas · ${seed.modules.length} módulos`,
     totalHours: seed.totalHours,
@@ -2226,10 +2226,10 @@ export function isActiveCourseId(courseId: string): boolean {
 export const ADVANCED_PATHWAYS: AdvancedPathway[] = [
   {
     id: 'adv-ai-systems',
-    code: 'NX-ADV-AI',
+    code: 'AU-ADV-AI',
     title: 'Ingeniería de Sistemas con IA Aplicada y Arquitecturas Agénticas',
     schoolId: 'ai-technology',
-    targetLevel: 'NEXUS 03 — SPECIALIZATION',
+    targetLevel: 'AULEVORA 03 — SPECIALIZATION',
     summary:
       'Diseño de servicios backend con modelos fundacionales, recuperación de contexto (RAG), evaluación sistemática y observabilidad en producción.',
     focusAreas: ['APIs seguras', 'Evaluación de modelos', 'Orquestación de agentes'],
@@ -2237,10 +2237,10 @@ export const ADVANCED_PATHWAYS: AdvancedPathway[] = [
   },
   {
     id: 'adv-fullstack-web',
-    code: 'NX-ADV-FS',
+    code: 'AU-ADV-FS',
     title: 'Arquitectura Web Full-Stack Moderna y Seguridad Cloud',
     schoolId: 'ai-technology',
-    targetLevel: 'NEXUS 02 — INTERMEDIATE',
+    targetLevel: 'AULEVORA 02 — INTERMEDIATE',
     summary:
       'Ingeniería de aplicaciones escalables en TypeScript, modelado de datos en la nube, reglas de seguridad y despliegue continuo.',
     focusAreas: ['TypeScript avanzado', 'Arquitectura cloud', 'Seguridad de datos'],
@@ -2248,10 +2248,10 @@ export const ADVANCED_PATHWAYS: AdvancedPathway[] = [
   },
   {
     id: 'adv-webgl-3d',
-    code: 'NX-ADV-3D',
+    code: 'AU-ADV-3D',
     title: 'Creative Coding, WebGL y Gráficos 3D Interactivos',
     schoolId: 'ai-technology',
-    targetLevel: 'NEXUS 03 — SPECIALIZATION',
+    targetLevel: 'AULEVORA 03 — SPECIALIZATION',
     summary:
       'Creación de escenas 3D procedurales, iluminación física PBR, shaders y optimización gráfica en tiempo real para la web.',
     focusAreas: ['Three.js / WebGL', 'Materiales PBR', 'Optimización GPU'],
@@ -2259,10 +2259,10 @@ export const ADVANCED_PATHWAYS: AdvancedPathway[] = [
   },
   {
     id: 'adv-realtime-vfx',
-    code: 'NX-ADV-MD',
+    code: 'AU-ADV-MD',
     title: 'Postproducción Avanzada, VFX y Entornos en Tiempo Real',
     schoolId: 'media-production',
-    targetLevel: 'NEXUS 03 — SPECIALIZATION',
+    targetLevel: 'AULEVORA 03 — SPECIALIZATION',
     summary:
       'Pipelines profesionales de composición multicapa, dirección cinematográfica digital, diseño sonoro espacial y motores en tiempo real.',
     focusAreas: ['Composición VFX', 'Color cinematográfico', 'Motores en tiempo real'],
@@ -2270,10 +2270,10 @@ export const ADVANCED_PATHWAYS: AdvancedPathway[] = [
   },
   {
     id: 'adv-design-systems',
-    code: 'NX-ADV-DS',
+    code: 'AU-ADV-DS',
     title: 'Sistemas de Diseño Digital y Motion Design Avanzado',
     schoolId: 'design-creative',
-    targetLevel: 'NEXUS 02 — INTERMEDIATE',
+    targetLevel: 'AULEVORA 02 — INTERMEDIATE',
     summary:
       'Arquitectura de design systems con tokens semánticos, accesibilidad WCAG avanzada y coreografía de interacción web.',
     focusAreas: ['Design Systems', 'Tokens y escalas', 'Motion interactivo'],
@@ -2281,10 +2281,10 @@ export const ADVANCED_PATHWAYS: AdvancedPathway[] = [
   },
   {
     id: 'adv-lxd-pedagogy',
-    code: 'NX-ADV-ED',
+    code: 'AU-ADV-ED',
     title: 'Arquitectura Curricular Digital y Diseño de Experiencias de Aprendizaje (LXD)',
     schoolId: 'education-human',
-    targetLevel: 'NEXUS 02 — INTERMEDIATE',
+    targetLevel: 'AULEVORA 02 — INTERMEDIATE',
     summary:
       'Diseño instruccional sistémico para instituciones educativas y equipos de formación que integran tecnología con criterio pedagógico.',
     focusAreas: ['Diseño LXD', 'Evaluación auténtica', 'Estrategia educativa'],
@@ -2292,10 +2292,10 @@ export const ADVANCED_PATHWAYS: AdvancedPathway[] = [
   },
   {
     id: 'adv-product-transformation',
-    code: 'NX-ADV-BI',
+    code: 'AU-ADV-BI',
     title: 'Dirección de Productos Digitales y Transformación Organizacional con IA',
     schoolId: 'business-innovation',
-    targetLevel: 'NEXUS 03 — SPECIALIZATION',
+    targetLevel: 'AULEVORA 03 — SPECIALIZATION',
     summary:
       'Estrategia avanzada de producto, gobernanza de datos, modelos operativos escalables y adopción tecnológica organizacional.',
     focusAreas: ['Product Strategy', 'Gobernanza IA', 'Escalabilidad operativa'],
@@ -2405,15 +2405,15 @@ export const WORKSHOPS: WorkshopEvent[] = [
   },
   {
     id: 'ws-nexus-open-day',
-    code: 'NX-WS-08',
-    title: 'NEXUS Open Session: Conoce las Cinco Escuelas y el Nivel Starter',
+    code: 'AU-WS-08',
+    title: 'AULEVORA Open Session: Conoce las Cinco Áreas y los 8 Programas Oficiales',
     format: 'Evento online',
     schoolId: 'business-innovation',
     scheduleLabel: 'Fecha por definir — Próxima convocatoria',
     durationLabel: '90 minutos',
     modality: 'Streaming interactivo',
     description:
-      'Presentación abierta del ecosistema NEXUS ACADEMY, recorrido por los 8 programas activos de nivel NEXUS 01 — STARTER, muestra de NEXUS Free Lab y espacio de preguntas.',
+      'Presentación abierta del ecosistema AULEVORA — Academia Digital, recorrido por los 8 programas oficiales 100 % asíncronos ($250 MXN), muestra de AULEVORA Free Lab y espacio de preguntas.',
     publicationStatus: 'Pre-registro de interés',
     audienceNote: 'Evento abierto de orientación académica',
   },
@@ -2484,26 +2484,26 @@ export const METHODOLOGY_STAGES: MethodologyStage[] = [
     step: '04',
     title: 'Progresión continua',
     summary:
-      'Consolidas bases sólidas en nivel NEXUS 01 — STARTER para luego avanzar hacia rutas más profundas cuando lo decidas.',
+      'Consolidas bases sólidas en los programas oficiales de AULEVORA para luego avanzar hacia rutas más profundas cuando lo decidas.',
     deliverable: 'Portafolio inicial y siguiente ruta',
   },
 ];
 
 export const INSTITUTIONAL_FAQ = [
   {
-    question: '¿Necesito conocimientos previos para empezar en NEXUS ACADEMY?',
+    question: '¿Necesito conocimientos previos para empezar en AULEVORA — Academia Digital?',
     answer:
-      'No. Todo nuestro catálogo inicial pertenece al nivel NEXUS 01 — STARTER y está diseñado específicamente para público general sin experiencia previa, priorizando explicaciones claras y práctica paso a paso.',
+      'No. Nuestros 8 programas oficiales están diseñados específicamente para público general sin experiencia previa, en modalidad 100 % asíncrona, priorizando explicaciones claras y práctica paso a paso.',
   },
   {
-    question: '¿Cuál es el precio de los programas y cómo se realiza la inscripción?',
+    question: '¿Cuál es el precio de los programas y cómo se realiza la compra?',
     answer:
-      'Cada uno de los 8 programas activos tiene un precio individual único de $250 MXN. Actualmente el registro se realiza mediante solicitud de inscripción con tu cuenta de Google, sin cargos automáticos en línea; nuestro equipo confirma tu acceso al NEXUS CAMPUS una vez validada tu solicitud.',
+      'Cada uno de los 8 programas oficiales tiene un precio individual único de $250 MXN y se cursa 100 % a tu propio ritmo. Puedes adquirir tu programa mediante enlace de pago autorizado o coordinar atención directa por WhatsApp al +52 220 469 8077; una vez confirmado tu pago, el programa queda habilitado en tu AULEVORA CAMPUS.',
   },
   {
     question: '¿Los programas cuentan con RVOE o acreditación universitaria oficial?',
     answer:
-      'No. Los programas de NEXUS ACADEMY corresponden a formación continua práctica en habilidades digitales y tecnológicas, y no cuentan con RVOE ni reconocimiento oficial externo.',
+      'No. Los programas de AULEVORA — Academia Digital corresponden a formación continua práctica en habilidades digitales y tecnológicas, y no cuentan con RVOE ni reconocimiento oficial externo.',
   },
   {
     question: '¿Cómo funciona el guardado de progreso al estudiar?',

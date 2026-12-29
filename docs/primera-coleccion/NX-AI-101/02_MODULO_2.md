@@ -1,4 +1,4 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
@@ -9,7 +9,7 @@
 
 ## A. Identificación
 
-- **Curso:** NX-AI-101 — Introducción a la Inteligencia Artificial desde Cero
+- **Curso:** AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 - **Número y nombre del módulo:** Módulo 2 — Datos, Algoritmos y Modelos: El Motor Técnico de la IA
 - **Duración total:** 2 horas (120 minutos)
   - Lección 2.1: 30 minutos

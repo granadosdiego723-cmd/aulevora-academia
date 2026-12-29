@@ -36,7 +36,7 @@ export async function sendAssistantMessage(
 
   const data = (await res.json()) as AssistantChatResponse & { error?: string };
   if (!res.ok) {
-    throw new Error(data.error || 'Ocurrió un error al consultar a NEXUS AI Assistant.');
+    throw new Error(data.error || 'Ocurrió un error al consultar el Asistente AULEVORA.');
   }
   return data;
 }

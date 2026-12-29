@@ -1,0 +1,31 @@
+{
+  "name": "AULEVORA — Academia Digital",
+  "short_name": "AULEVORA",
+  "description": "Academia digital 100 % asíncrona con 8 programas académicos oficiales. Aprende. Crea. Transforma.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#060913",
+  "theme_color": "#060913",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "/aulevora-favicon-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/aulevora-apple-touch-v2.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/aulevora-icon-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

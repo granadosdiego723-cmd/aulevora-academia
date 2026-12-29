@@ -1,4 +1,4 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
@@ -9,7 +9,7 @@
 
 ## A. Identificación
 
-- **Curso:** NX-AI-101 — Introducción a la Inteligencia Artificial desde Cero
+- **Curso:** AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 - **Número y nombre del módulo:** Módulo 5 — Ingeniería de Instrucciones (Prompts) y Aplicaciones Prácticas
 - **Duración total:** 2 horas (120 minutos)
   - Lección 5.1: 30 minutos
@@ -72,7 +72,7 @@ Las guías oficiales de diseño de *prompts* (Google AI for Developers, s.f.; Op
     > **Formato:** Una lista numerada de 4 pasos seguida de 2 preguntas rápidas para comprobar si lo comprendí.
 - *(Ejemplo didáctico)* **Uso de delimitadores para revisar redacción:**
   > *"Revisa la claridad y ortografía del borrador delimitado entre etiquetas `<borrador>`. Mantén mi tono cordial y enumera al final 3 cambios principales que hiciste.*
-  > `<borrador>`Estimado comité, escribo para confirmar que el día jueves podremos entregar la propuesta actualizada del proyecto vecinal de reciclaje.`</borrador>`"*
+  > *`<borrador>`Estimado comité, escribo para confirmar que el día jueves podremos entregar la propuesta actualizada del proyecto vecinal de reciclaje.`</borrador>`"*
 
 #### 6. Aplicaciones en situaciones reales
 - **Preparación de exámenes y lecturas:** pedir guías estructuradas por conceptos clave, definiciones sencillas y autoevaluaciones enfocadas en tu temario real.

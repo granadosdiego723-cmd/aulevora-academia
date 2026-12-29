@@ -1,10 +1,10 @@
 {
-  "editorial_status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna de educación continua de NEXUS ACADEMY sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "editorial_status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna de educación continua de AULEVORA — Academia Digital sin RVOE, acreditación oficial ni reconocimiento externo.",
   "course_id": "nx-bi-102",
   "course_code": "NX-BI-102",
   "title": "Emprendimiento Digital desde Cero",
   "school": "NEXUS BUSINESS & INNOVATION",
-  "level": "NEXUS 01 STARTER",
+  "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea (Educación continua sin RVOE)",
   "price_mxn": 250,
   "description": "Curso introductorio autogestivo de educación continua en línea de 10 horas (5 módulos, 15 lecciones) orientado a transformar una idea o habilidad en un emprendimiento digital viable: detección y validación de problemas reales, Lienzo de Propuesta de Valor y Business Model Canvas, costos fijos y variables, precios, margen de contribución, punto de equilibrio y flujo de efectivo básico, diseño de Producto Mínimo Viable (PMV) con canales digitales gratuitos y plan de lanzamiento de 30 días integrado en un Dossier de Lanzamiento.",
@@ -892,6 +892,6 @@
       "Completar las 5 evaluaciones de módulo y el examen final integrador de 20 reactivos.",
       "Entregar el Proyecto Integrador (Dossier de Lanzamiento de un Emprendimiento Digital en 8 apartados)."
     ],
-    "institutional_notice": "Propuesta académica interna de educación continua de NEXUS ACADEMY en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+    "institutional_notice": "Propuesta académica interna de educación continua de AULEVORA — Academia Digital en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
   }
 }

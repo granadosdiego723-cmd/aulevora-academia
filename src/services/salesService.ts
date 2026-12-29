@@ -6,6 +6,7 @@ import {
   limit,
   query,
   Timestamp,
+  where,
 } from 'firebase/firestore';
 import { auth, db, handleFirestoreError, OperationType } from './firebase';
 import type {
@@ -102,43 +103,58 @@ export async function getTransferInstructions(): Promise<TransferInstructionsRec
   }
 }
 
+function mapSalesRequestDoc(id: string, data: Record<string, unknown>): SalesRequestRecord {
+  return {
+    id,
+    studentName: String(data.studentName ?? ''),
+    studentEmail: String(data.studentEmail ?? ''),
+    linkedStudentUid:
+      typeof data.linkedStudentUid === 'string' && data.linkedStudentUid
+        ? data.linkedStudentUid
+        : undefined,
+    courseId: String(data.courseId ?? ''),
+    courseCode: String(data.courseCode ?? ''),
+    courseTitle: String(data.courseTitle ?? ''),
+    agreedPriceMxn: toNum(data.agreedPriceMxn, 250),
+    currency: 'MXN' as const,
+    paymentMethod: (data.paymentMethod as SalesPaymentMethod) || 'Tarjeta (enlace externo)',
+    paymentReference: String(data.paymentReference ?? ''),
+    paymentStatus: (data.paymentStatus as SalesPaymentStatus) || 'pending',
+    accessStatus: (data.accessStatus as SalesAccessStatus) || 'solicitud_recibida',
+    exemptionAuthorized: Boolean(data.exemptionAuthorized),
+    notes: String(data.notes ?? ''),
+    createdBy: String(data.createdBy ?? ''),
+    reviewedBy: typeof data.reviewedBy === 'string' ? data.reviewedBy : undefined,
+    reviewedAt: toDate(data.reviewedAt),
+    grantedBy: typeof data.grantedBy === 'string' ? data.grantedBy : undefined,
+    grantedAt: toDate(data.grantedAt),
+    revokedBy: typeof data.revokedBy === 'string' ? data.revokedBy : undefined,
+    revokedAt: toDate(data.revokedAt),
+    createdAt: toDate(data.createdAt),
+    updatedAt: toDate(data.updatedAt),
+  };
+}
+
 export async function listSalesRequests(): Promise<SalesRequestRecord[]> {
   const path = 'salesRequests';
   try {
     const snap = await getDocs(query(collection(db, path), limit(300)));
     return snap.docs
-      .map((d) => {
-        const data = d.data();
-        return {
-          id: d.id,
-          studentName: String(data.studentName ?? ''),
-          studentEmail: String(data.studentEmail ?? ''),
-          linkedStudentUid:
-            typeof data.linkedStudentUid === 'string' && data.linkedStudentUid
-              ? data.linkedStudentUid
-              : undefined,
-          courseId: String(data.courseId ?? ''),
-          courseCode: String(data.courseCode ?? ''),
-          courseTitle: String(data.courseTitle ?? ''),
-          agreedPriceMxn: toNum(data.agreedPriceMxn, 250),
-          currency: 'MXN' as const,
-          paymentMethod: (data.paymentMethod as SalesPaymentMethod) || 'Tarjeta (enlace externo)',
-          paymentReference: String(data.paymentReference ?? ''),
-          paymentStatus: (data.paymentStatus as SalesPaymentStatus) || 'pending',
-          accessStatus: (data.accessStatus as SalesAccessStatus) || 'solicitud_recibida',
-          exemptionAuthorized: Boolean(data.exemptionAuthorized),
-          notes: String(data.notes ?? ''),
-          createdBy: String(data.createdBy ?? ''),
-          reviewedBy: typeof data.reviewedBy === 'string' ? data.reviewedBy : undefined,
-          reviewedAt: toDate(data.reviewedAt),
-          grantedBy: typeof data.grantedBy === 'string' ? data.grantedBy : undefined,
-          grantedAt: toDate(data.grantedAt),
-          revokedBy: typeof data.revokedBy === 'string' ? data.revokedBy : undefined,
-          revokedAt: toDate(data.revokedAt),
-          createdAt: toDate(data.createdAt),
-          updatedAt: toDate(data.updatedAt),
-        };
-      })
+      .map((d) => mapSalesRequestDoc(d.id, d.data() as Record<string, unknown>))
+      .sort((a, b) => (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
+export async function listUserSalesRequests(uid: string): Promise<SalesRequestRecord[]> {
+  const path = 'salesRequests';
+  try {
+    const snap = await getDocs(
+      query(collection(db, path), where('linkedStudentUid', '==', uid), limit(100))
+    );
+    return snap.docs
+      .map((d) => mapSalesRequestDoc(d.id, d.data() as Record<string, unknown>))
       .sort((a, b) => (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
@@ -148,6 +164,47 @@ export async function listSalesRequests(): Promise<SalesRequestRecord[]> {
 // =========================================================================
 // BACKEND RBAC API MUTATIONS (SUPER_ADMIN)
 // =========================================================================
+
+export interface GeneralPaymentLinkAdminRecord {
+  providerName: string;
+  paymentUrl: string;
+  priceMxn: number;
+  currency: 'MXN';
+  acceptedMethods: string;
+  status: PaymentLinkStatus;
+  supportsDynamicMetadata: boolean;
+  description: string;
+  updatedBy?: string;
+}
+
+export async function getGeneralPaymentLinkAdminApi(): Promise<{
+  generalPaymentLink: GeneralPaymentLinkAdminRecord | null;
+}> {
+  const headers = await getBearerHeaders();
+  const res = await fetch('/api/admin/general-payment-link', {
+    method: 'GET',
+    headers,
+  });
+  return parseJson(res);
+}
+
+export async function saveGeneralPaymentLinkApi(payload: {
+  providerName: string;
+  paymentUrl: string;
+  priceMxn: number;
+  acceptedMethods: string;
+  status: PaymentLinkStatus;
+  supportsDynamicMetadata: boolean;
+  description: string;
+}): Promise<{ ok: true; generalPaymentLink: GeneralPaymentLinkAdminRecord }> {
+  const headers = await getBearerHeaders();
+  const res = await fetch('/api/admin/general-payment-link', {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify(payload),
+  });
+  return parseJson(res);
+}
 
 export async function savePaymentLinkApi(payload: {
   id?: string;
@@ -277,6 +334,21 @@ export async function saveStoreConfigApi(payload: {
     method: 'PUT',
     headers,
     body: JSON.stringify(payload),
+  });
+  return parseJson(res);
+}
+
+export async function checkPaymentLinkUrlApi(url: string): Promise<{
+  ok: true;
+  reachable: boolean;
+  statusCode: number;
+  checkedAt: string;
+}> {
+  const headers = await getBearerHeaders();
+  const res = await fetch('/api/admin/payment-links/check-url', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ url }),
   });
   return parseJson(res);
 }

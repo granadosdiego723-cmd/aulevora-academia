@@ -1,10 +1,10 @@
 {
-  "editorial_status": "NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA | Estado editorial: BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "editorial_status": "AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA | Estado editorial: BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Sin RVOE, acreditación oficial ni reconocimiento externo.",
   "course_id": "nx-ed-101",
   "course_code": "NX-ED-101",
   "title": "Técnicas de Estudio y Aprendizaje Efectivo",
   "school": "NEXUS EDUCATION & HUMAN DEVELOPMENT",
-  "level": "NEXUS 01 STARTER",
+  "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea",
   "description": "Curso introductorio, autogestivo y en línea de 12 horas basado en el método Aprender → Aplicar → Crear. Enseña cómo funciona el aprendizaje y la memoria, diferenciando de forma explícita entre recomendaciones respaldadas por evidencia (práctica de recuperación, aprendizaje espaciado, intercalado, autoexplicación, codificación dual y monitoreo metacognitivo), estrategias útiles según el contexto (sistema Cornell, bloques cronometrados tipo Pomodoro, mapas conceptuales y resúmenes con criterio) y consejos generales de organización, culminando en un Plan Personal de Estudio ejecutable sin herramientas de pago.",
   "objectives": {
@@ -1187,6 +1187,6 @@
       "final_project_percent": 40
     },
     "recommended_completion": "Completar el Proyecto Integrador y al menos el 80% de las actividades prácticas y evaluaciones de módulo, además de utilizar el examen diagnóstico (0%) y el examen final integrador (20 preguntas) como comprobación global.",
-    "institutional_disclaimer": "Propuesta académica interna de NEXUS ACADEMY (BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL). Este curso no cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+    "institutional_disclaimer": "Propuesta académica interna de AULEVORA — Academia Digital (BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL). Este curso no cuenta con RVOE, acreditación oficial ni reconocimiento externo."
   }
 }

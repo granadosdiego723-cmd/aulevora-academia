@@ -31,7 +31,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen bg-[#090B14] text-[#F4F5FA] flex items-center justify-center px-6">
           <div className="max-w-lg w-full bg-[#101426] hairline-border rounded-xl p-8 space-y-5">
-            <p className="text-xs font-mono-tabular text-[#00E5FF]">NEXUS ACADEMY · Recuperación</p>
+            <p className="text-xs font-mono-tabular text-[#00E5FF]">AULEVORA — Academia Digital · Recuperación</p>
             <h1 className="text-2xl font-display font-semibold">
               Se interrumpió esta vista
             </h1>

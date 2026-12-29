@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **NEXUS ACADEMY**. Su estructura, escala de evaluación y propuesta formativa constituyen un documento académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
+> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **AULEVORA — Academia Digital**. Su estructura, escala de evaluación y propuesta formativa constituyen un documento académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
 # MANUAL GENERAL DEL CURSO
-## Marketing Digital para Principiantes (`NX-BI-103`)
+## Marketing Digital para Principiantes (`AU-BI-103`)
 
 ---
 
@@ -14,11 +14,11 @@
 
 | Campo | Detalle |
 | :--- | :--- |
-| **Institución** | NEXUS ACADEMY |
-| **Escuela** | NEXUS BUSINESS & INNOVATION |
-| **Código del curso** | `NX-BI-103` |
+| **Institución** | AULEVORA — Academia Digital |
+| **Escuela** | AULEVORA BUSINESS & INNOVATION |
+| **Código del curso** | `AU-BI-103` |
 | **Nombre del curso** | Marketing Digital para Principiantes |
-| **Nivel** | NEXUS 01 STARTER |
+| **Nivel** | AULEVORA 01 STARTER |
 | **Modalidad** | Autogestiva y en línea |
 | **Duración total** | 12 horas (6 módulos × 2 horas; 18 lecciones) |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
@@ -32,19 +32,19 @@
 
 ## 2. Presentación institucional
 
-**NEXUS ACADEMY** nace con la misión de *"crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el principio rector **Aprende. Desarrolla. Transforma.**, cada curso de la **Primera Colección Académica** sigue el método pedagógico **Aprender → Aplicar → Crear**:
+**AULEVORA — Academia Digital** nace con la misión de *"crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el principio rector **Aprende. Desarrolla. Transforma.**, cada curso de la **Primera Colección Académica** sigue el método pedagógico **Aprender → Aplicar → Crear**:
 
 1. **Aprender:** Comprender fundamentos sólidos respaldados por documentación oficial y fuentes primarias verificadas, diferenciando con rigor entre teoría, ejemplos didácticos y recomendaciones prácticas.
 2. **Aplicar:** Trasladar los conceptos a ejercicios concretos con herramientas accesibles y sin barreras económicas obligatorias.
 3. **Crear:** Integrar los aprendizajes en un entregable original —el **Plan Básico de Marketing Digital**— aplicable a un emprendimiento, proyecto personal o negocio local.
 
-Dentro de la escuela **NEXUS BUSINESS & INNOVATION**, el curso **NX-BI-103: Marketing Digital para Principiantes** constituye la puerta de entrada estructurada al nivel **NEXUS 01 STARTER** para personas que desean comprender cómo crear, comunicar y medir propuestas de valor en entornos digitales con ética, claridad metodológica y sentido práctico.
+Dentro de la escuela **AULEVORA BUSINESS & INNOVATION**, el curso **AU-BI-103: Marketing Digital para Principiantes** constituye la puerta de entrada estructurada al nivel **AULEVORA 01 STARTER** para personas que desean comprender cómo crear, comunicar y medir propuestas de valor en entornos digitales con ética, claridad metodológica y sentido práctico.
 
 ---
 
 ## 3. Descripción del curso
 
-**Marketing Digital para Principiantes (`NX-BI-103`)** es un curso autogestivo en línea de **12 horas** diseñado para personas sin formación previa en mercadotecnia o publicidad digital. A lo largo de **6 módulos** y **18 lecciones**, el estudiante recorre de manera progresiva el ciclo completo del marketing digital: desde los fundamentos del intercambio de valor y el análisis del público objetivo, hasta la estrategia de contenidos, el uso intencional de redes sociales, los principios de posicionamiento en buscadores (SEO), la introducción al email marketing con consentimiento, los conceptos básicos de la publicidad digital y la interpretación de métricas e indicadores clave de desempeño (KPIs).
+**Marketing Digital para Principiantes (`AU-BI-103`)** es un curso autogestivo en línea de **12 horas** diseñado para personas sin formación previa en mercadotecnia o publicidad digital. A lo largo de **6 módulos** y **18 lecciones**, el estudiante recorre de manera progresiva el ciclo completo del marketing digital: desde los fundamentos del intercambio de valor y el análisis del público objetivo, hasta la estrategia de contenidos, el uso intencional de redes sociales, los principios de posicionamiento en buscadores (SEO), la introducción al email marketing con consentimiento, los conceptos básicos de la publicidad digital y la interpretación de métricas e indicadores clave de desempeño (KPIs).
 
 El programa se construye sobre fuentes oficiales verificadas —como la American Marketing Association (AMA), HubSpot Academy, Google Search Central, Google Analytics Help, Google Ads Help, Meta Business Help Center, Content Marketing Institute, Mailchimp, Brevo y el marco normativo mexicano aplicable a datos personales y protección al consumidor (LFPDPPP y LFPC)— e incorpora ejemplos didácticos inspirados en pequeños negocios y emprendimientos mexicanos (cafeterías de barrio, talleres artesanales, panaderías, estudios locales y tiendas de productos naturales), claramente identificados como casos ilustrativos. Todas las actividades y el proyecto integrador pueden completarse **sin contratar herramientas de pago ni invertir dinero en anuncios**.
 
@@ -69,7 +69,7 @@ Al finalizar el curso, el estudiante será capaz de **diseñar un plan básico e
 
 ## 6. Resultados de aprendizaje medibles
 
-Al concluir satisfactoriamente el curso `NX-BI-103`, el estudiante demostrará que es capaz de:
+Al concluir satisfactoriamente el curso `AU-BI-103`, el estudiante demostrará que es capaz de:
 
 1. **Explicar** los fundamentos del marketing, sus elementos básicos (4P) y las diferencias y complementariedades entre el marketing tradicional y el marketing digital a lo largo del recorrido del cliente (*buyer's journey*).
 2. **Definir** un público objetivo específico mediante la elaboración de un *buyer persona* documentado y redactar una propuesta de valor clara, verificable y diferenciada.
@@ -83,7 +83,7 @@ Al concluir satisfactoriamente el curso `NX-BI-103`, el estudiante demostrará q
 
 ## 7. Perfil de ingreso
 
-Este curso pertenece al nivel **NEXUS 01 STARTER** y está dirigido a:
+Este curso pertenece al nivel **AULEVORA 01 STARTER** y está dirigido a:
 
 - Emprendedores, dueños de pequeños negocios locales y profesionistas independientes que desean ordenar su presencia digital desde cero.
 - Estudiantes universitarios, recién egresados o personas en transición laboral interesadas en adquirir bases formales de marketing digital.
@@ -98,7 +98,7 @@ Este curso pertenece al nivel **NEXUS 01 STARTER** y está dirigido a:
 
 ## 8. Perfil de egreso
 
-El egresado de **Marketing Digital para Principiantes (`NX-BI-103`)** cuenta con las bases conceptuales y operativas para:
+El egresado de **Marketing Digital para Principiantes (`AU-BI-103`)** cuenta con las bases conceptuales y operativas para:
 
 - Diagnosticar el estado inicial de la presencia digital de un pequeño negocio o proyecto propio.
 - Construir una estrategia digital básica coherente entre audiencia, propuesta de valor, canales y objetivos.
@@ -140,7 +140,7 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 
 ## 11. Sistema de evaluación unificado
 
-> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de NEXUS ACADEMY para orientar el aprendizaje autogestivo y la retroalimentación formativa. No implica certificación oficial, validez ante la Secretaría de Educación Pública (RVOE) ni acreditación externa.
+> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de AULEVORA — Academia Digital para orientar el aprendizaje autogestivo y la retroalimentación formativa. No implica certificación oficial, validez ante la Secretaría de Educación Pública (RVOE) ni acreditación externa.
 
 ### Ponderación de calificación final (escala 0 a 100 puntos)
 
@@ -196,7 +196,7 @@ Utiliza esta lista de verificación para registrar tu avance autogestivo:
 
 ## 14. Resumen académico del curso
 
-**Marketing Digital para Principiantes (`NX-BI-103`)** ofrece una ruta formativa de **12 horas**, rigurosa y completamente autogestiva, pensada para transformar la intuición en método. Partiendo de definiciones verificadas de organismos y plataformas líderes, el estudiante avanza desde los fundamentos del marketing y el conocimiento profundo de su audiencia hasta el dominio conceptual y práctico inicial de contenidos, redes sociales, SEO, email marketing ético, publicidad digital y medición de resultados. Al concluir, no solo habrá comprendido el vocabulario técnico esencial sin mitos ni cifras inventadas, sino que habrá construido un **Plan Básico de Marketing Digital** listo para ponerse en marcha con recursos accesibles y medibles.
+**Marketing Digital para Principiantes (`AU-BI-103`)** ofrece una ruta formativa de **12 horas**, rigurosa y completamente autogestiva, pensada para transformar la intuición en método. Partiendo de definiciones verificadas de organismos y plataformas líderes, el estudiante avanza desde los fundamentos del marketing y el conocimiento profundo de su audiencia hasta el dominio conceptual y práctico inicial de contenidos, redes sociales, SEO, email marketing ético, publicidad digital y medición de resultados. Al concluir, no solo habrá comprendido el vocabulario técnico esencial sin mitos ni cifras inventadas, sino que habrá construido un **Plan Básico de Marketing Digital** listo para ponerse en marcha con recursos accesibles y medibles.
 
 ---
 

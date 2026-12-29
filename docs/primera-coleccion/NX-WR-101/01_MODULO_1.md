@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 1: El nacimiento de una historia
-**Curso:** Creación de Novelas con Inteligencia Artificial (`NX-WR-101`) | **Nivel:** NEXUS 01 STARTER | **Escuela:** NEXUS Media & Production
+**Curso:** Creación de Novelas con Inteligencia Artificial (`AU-WR-101`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA Media & Production
 
 ---
 
@@ -32,7 +32,7 @@ Casi todas las personas que desean escribir una novela han sentido ese chispazo 
 En este primer módulo aprenderás a **dar forma a la semilla de tu novela antes de redactar capítulos**. Veremos cómo distinguir una idea suelta de un concepto narrativo con tensión, cómo los géneros literarios actúan como un pacto implícito con el lector y cómo redactar una premisa concreta que te servirá de brújula durante todo el curso. Además, estableceremos desde el inicio una regla de oro: **toda historia nace de tu curiosidad, tu mirada y tu experiencia humana**; la inteligencia artificial, que exploraremos a fondo en el Módulo 4, solo te servirá más adelante para cuestionar o ampliar lo que tú ya decidiste contar.
 
 **Relación curricular:**
-- **Módulo anterior:** Ninguno (es el punto de partida del curso `NX-WR-101`).
+- **Módulo anterior:** Ninguno (es el punto de partida del curso `AU-WR-101`).
 - **Módulo siguiente:** En el **Módulo 2** darás vida a las personas y escenarios que habitarán la premisa que definas hoy.
 
 ---
@@ -270,7 +270,7 @@ En la creación de una novela, ¿cuál es la función principal del **género li
 - **Justificación:** Visualizar un lector objetivo definido ayuda a mantener coherencia en tono, vocabulario, ritmo y tipo de conflictos sin perder identidad autoral.
 
 ### Pregunta 5
-De acuerdo con el principio rector del curso `NX-WR-101`, ¿qué papel debe ocupar la inteligencia artificial en el nacimiento de tu historia?
+De acuerdo con el principio rector del curso `AU-WR-101`, ¿qué papel debe ocupar la inteligencia artificial en el nacimiento de tu historia?
 - A) Inventar la novela completa de principio a fin mientras el estudiante solo elige el título.
 - B) Servir únicamente como herramienta de apoyo posterior (por ejemplo, para cuestionar ideas o explorar variantes), sin sustituir la chispa, el criterio ni la decisión creativa del autor humano.
 - C) Reemplazar el estudio de los géneros literarios y de la premisa porque la IA ya conoce todas las tramas.

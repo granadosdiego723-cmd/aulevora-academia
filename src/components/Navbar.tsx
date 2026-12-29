@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { BookOpen, Menu, X } from 'lucide-react';
 import type { PageRoute, PortalRoute } from '../types/academy';
 import { useAuth } from '../context/AuthContext';
 import { NEXUS_EASE } from './MotionPrimitives';
@@ -22,6 +22,7 @@ const PRIMARY_LINKS: Array<{ route: PageRoute; label: string }> = [
   { route: 'catalogo', label: 'Programas Académicos' },
   { route: 'escuelas', label: 'Áreas' },
   { route: 'inscripciones', label: 'Comprar' },
+  { route: 'verificar', label: 'Verificar constancia' },
   { route: 'contacto', label: 'WhatsApp' },
 ];
 
@@ -37,7 +38,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   const [waUrl, setWaUrl] = useState<string | null>(() =>
     buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)
   );
-  const { user, rbacSession, signOut } = useAuth();
+  const { user, rbacSession, switchGoogleAccount, signOut } = useAuth();
 
   useEffect(() => {
     void fetchPublicStoreConfig().then((cfg) => {
@@ -135,6 +136,21 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             </button>
           )}
 
+          {user && rbacSession?.role === 'SUPER_ADMIN' && (
+            <button
+              type="button"
+              onClick={() => handleNav('coleccion')}
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                currentRoute === 'coleccion'
+                  ? 'bg-[#1D4ED8]/30 text-[#FFFFFF] border border-[#60A5FA]'
+                  : 'nexus-btn-secondary text-[#93C5FD]'
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[#60A5FA]" />
+              Probar cursos (8)
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => handleNav(primaryAction.route)}
@@ -193,6 +209,16 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               <div className="my-2 border-t border-[#243049] pt-3 space-y-2">
                 {user && rbacSession ? (
                   <>
+                    {rbacSession.role === 'SUPER_ADMIN' && (
+                      <button
+                        type="button"
+                        onClick={() => handleNav('coleccion')}
+                        className="w-full flex items-center gap-2 text-left px-3.5 py-3 rounded-xl text-base font-semibold text-[#FFFFFF] bg-[#DC2626]/20 border border-[#EF4444]/45 min-h-[44px]"
+                      >
+                        <BookOpen className="w-4 h-4 text-[#F87171]" />
+                        Probar los 8 cursos (Vista completa)
+                      </button>
+                    )}
                     {rbacSession.allowedPortals.map((portal) => (
                       <button
                         key={portal}
@@ -203,6 +229,20 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                         {PORTAL_CTA[portal].label}
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        void switchGoogleAccount().then((res) => {
+                          if (res?.session.status === 'active') {
+                            onNavigate(res.session.defaultPortal);
+                          }
+                        });
+                      }}
+                      className="w-full text-left px-3.5 py-3 rounded-xl text-sm text-[#93C5FD] hover:text-[#FFFFFF] min-h-[44px]"
+                    >
+                      Cambiar cuenta de Google
+                    </button>
                     <button
                       type="button"
                       onClick={() => {

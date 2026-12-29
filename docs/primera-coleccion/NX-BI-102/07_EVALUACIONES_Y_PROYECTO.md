@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **NEXUS ACADEMY** para el curso `NX-BI-102`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-BI-102`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
 
 ---
 
 # EVALUACIONES Y PROYECTO INTEGRADOR
-## Emprendimiento Digital desde Cero (`NX-BI-102`)
+## Emprendimiento Digital desde Cero (`AU-BI-102`)
 
 ---
 
@@ -124,7 +124,7 @@ Al vender por canales digitales en México, ¿qué práctica refleja transparenc
 **Dossier de Lanzamiento de un Emprendimiento Digital**
 
 ### 2. Propósito formativo
-Integrar en un solo documento claro, coherente y listo para ejecutarse los aprendizajes de los cinco módulos del curso `NX-BI-102`, aplicando el método **Aprender → Aplicar → Crear** sobre una iniciativa real propia, un negocio familiar en proceso de digitalización o uno de los casos didácticos del curso (*Cocina Práctica Guadalajara*, *Taller Raíz y Papel*, *ProfeMate en Línea*, *Salsas Don Aurelio* o *ArreglaTech Barrio*).
+Integrar en un solo documento claro, coherente y listo para ejecutarse los aprendizajes de los cinco módulos del curso `AU-BI-102`, aplicando el método **Aprender → Aplicar → Crear** sobre una iniciativa real propia, un negocio familiar en proceso de digitalización o uno de los casos didácticos del curso (*Cocina Práctica Guadalajara*, *Taller Raíz y Papel*, *ProfeMate en Línea*, *Salsas Don Aurelio* o *ArreglaTech Barrio*).
 
 ### 3. Ponderación y alcance
 - **Peso en la calificación final:** **40 %** (evaluado sobre 100 puntos con la rúbrica de la Sección 3).
@@ -174,7 +174,7 @@ El entregable debe presentar de manera ordenada y coherente los siguientes **8 a
 
 ## 4. Examen final integrador (20 preguntas)
 
-**Propósito:** Evaluar la comprensión y aplicación integrada de los cinco módulos del curso `NX-BI-102`. Todos los reactivos son distintos a los de las evaluaciones de módulo y el examen diagnóstico.
+**Propósito:** Evaluar la comprensión y aplicación integrada de los cinco módulos del curso `AU-BI-102`. Todos los reactivos son distintos a los de las evaluaciones de módulo y el examen diagnóstico.
 
 **Distribución curricular:** Módulo 1 (P1–P4) · Módulo 2 (P5–P8) · Módulo 3 (P9–P12) · Módulo 4 (P13–P16) · Módulo 5 (P17–P20).
 

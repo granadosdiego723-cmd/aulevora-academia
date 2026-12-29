@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # GLOSARIO Y BIBLIOGRAFÍA VERIFICADA
-## Creación de Novelas con Inteligencia Artificial (`NX-WR-101`)
+## Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)
 
 ---
 

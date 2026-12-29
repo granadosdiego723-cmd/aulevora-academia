@@ -251,7 +251,7 @@ export function sanitizePublicCourseMarkdown(
 
     const sanitizedPartE =
       stripInlineAnswerBlocks(partE) +
-      '\n\n> **Evaluación en servidor:** Selecciona tus respuestas (A, B, C o D) en el formulario de evaluación interactiva al final de esta sección para calificar tu intento en el servidor de NEXUS ACADEMY.\n\n';
+      '\n\n> **Evaluación en servidor:** Selecciona tus respuestas (A, B, C o D) en el formulario de evaluación interactiva al final de esta sección para calificar tu intento en el servidor de AULEVORA — Academia Digital.\n\n';
 
     return `${beforeE}${sanitizedPartE}${fromF}`;
   }
@@ -450,9 +450,12 @@ export function signQuizAttemptRecord(payload: {
 export function calculateCanonicalProgressPercent(
   completedModules: string[],
   quizScores: Record<string, number>,
-  projectNotes: string,
-  projectSubmissionUrl: string
+  _projectNotes = '',
+  _projectSubmissionUrl = '',
+  totalModules = 6
 ): number {
+  const modTotal = Math.max(1, Math.min(6, Math.round(totalModules)));
+
   const validModKeys = new Set([
     '01_MODULO_1',
     '02_MODULO_2',
@@ -462,21 +465,12 @@ export function calculateCanonicalProgressPercent(
     '06_MODULO_6',
   ]);
   const uniqueMods = new Set(completedModules.filter((m) => validModKeys.has(m)));
-  const modulesPart = Math.min(6, uniqueMods.size) * 10;
+  const modulesPart = (Math.min(modTotal, uniqueMods.size) / modTotal) * 80;
 
-  const validScores = Object.entries(quizScores).filter(
-    ([k, v]) =>
-      isAllowedQuizId(k) &&
-      typeof v === 'number' &&
-      Number.isFinite(v) &&
-      v >= 0 &&
-      v <= 100
-  );
-  const quizzesPart = Math.min(25, Math.round((Math.min(7, validScores.length) / 7) * 25));
+  const finalScore = quizScores.EXAMEN_FINAL;
+  const finalQuizPassed =
+    typeof finalScore === 'number' && Number.isFinite(finalScore) && finalScore >= 70;
+  const finalQuizPart = finalQuizPassed ? 20 : 0;
 
-  const hasProject =
-    projectNotes.trim().length >= 20 || /^https:\/\/[^\s]+$/i.test(projectSubmissionUrl.trim());
-  const projectPart = hasProject ? 15 : 0;
-
-  return Math.max(0, Math.min(100, Math.round(modulesPart + quizzesPart + projectPart)));
+  return Math.max(0, Math.min(100, Math.round(modulesPart + finalQuizPart)));
 }

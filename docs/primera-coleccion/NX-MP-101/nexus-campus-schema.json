@@ -1,15 +1,15 @@
 {
   "editorial_status": {
-    "collection": "NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA",
+    "collection": "AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA",
     "status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.",
-    "accreditation_notice": "Propuesta formativa interna de NEXUS ACADEMY; no cuenta con RVOE, acreditación oficial ni reconocimiento externo.",
+    "accreditation_notice": "Propuesta formativa interna de AULEVORA — Academia Digital; no cuenta con RVOE, acreditación oficial ni reconocimiento externo.",
     "consultation_date": "2026-12-26"
   },
   "course_id": "nx-mp-101",
   "course_code": "NX-MP-101",
   "title": "Creación de Videos Digitales desde Cero",
   "school": "NEXUS MEDIA & PRODUCTION",
-  "level": "NEXUS 01 STARTER",
+  "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea",
   "description": "Curso introductorio, autogestivo y en línea de 12 horas diseñado para aprender a planificar, grabar, organizar, editar, sonorizar, exportar y adaptar videos digitales breves desde cero mediante dispositivos cotidianos y editores de video gratuitos transferibles, bajo el método Aprender -> Aplicar -> Crear.",
   "objectives": {
@@ -1250,6 +1250,6 @@
     },
     "minimum_passing_score": 70,
     "mandatory_final_project": true,
-    "internal_proposal_disclaimer": "Criterios de acreditación interna en estado de borrador académico para NEXUS ACADEMY; no constituyen RVOE, título oficial ni reconocimiento externo."
+    "internal_proposal_disclaimer": "Criterios de acreditación interna en estado de borrador académico para AULEVORA — Academia Digital; no constituyen RVOE, título oficial ni reconocimiento externo."
   }
 }

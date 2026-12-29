@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # EVALUACIONES Y PROYECTO INTEGRADOR
-## NX-AI-101 — Introducción a la Inteligencia Artificial desde Cero
+## AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 
 > **Nota académica:** Este documento reúne el **Examen Diagnóstico** (formativo, sin peso en calificación), el **Proyecto Integrador** (40% de la calificación final), su **Rúbrica analítica (100 puntos)**, el **Examen Final integrador** (20 reactivos inéditos, 15% de la calificación final) y la **Clave de respuestas separada para el equipo docente**. Todo el sistema constituye una propuesta interna de educación continua y no cuenta con RVOE ni acreditación oficial externa.
 
@@ -117,7 +117,7 @@ En la vida estudiantil, personal o laboral cotidiana enfrentamos tareas recurren
 Tu reto consiste en **diseñar, ejecutar, verificar y documentar un flujo de trabajo completo asistido por IA** que resuelva una necesidad real elegida por ti, utilizando únicamente **recursos gratuitos**, aplicando las técnicas de *prompting* del curso y demostrando verificación rigurosa y uso ético responsable.
 
 ### 3. Objetivo
-Integrar los aprendizajes de los seis módulos de `NX-AI-101` mediante la creación de un flujo de trabajo replicable y ético asistido por herramientas gratuitas de IA, evidenciando claridad en la definición del problema, diseño iterativo de *prompts*, verificación externa de resultados, protección de privacidad y criterio humano en el producto final.
+Integrar los aprendizajes de los seis módulos de `AU-AI-101` mediante la creación de un flujo de trabajo replicable y ético asistido por herramientas gratuitas de IA, evidenciando claridad en la definición del problema, diseño iterativo de *prompts*, verificación externa de resultados, protección de privacidad y criterio humano en el producto final.
 
 ### 4. Instrucciones paso a paso
 1. **Elige una necesidad real y acotada** (selecciona una opción o propón otra equivalente de tu entorno):
@@ -383,7 +383,7 @@ Recibes una nota de voz con la voz muy parecida a la de un familiar solicitando 
 
 ## 5. Clave de respuestas separada para el equipo docente
 
-Esta sección consolida las respuestas correctas de todos los instrumentos de opción múltiple del curso `NX-AI-101` (60 reactivos en total) para facilitar la revisión académica y la carga en plataforma.
+Esta sección consolida las respuestas correctas de todos los instrumentos de opción múltiple del curso `AU-AI-101` (60 reactivos en total) para facilitar la revisión académica y la carga en plataforma.
 
 ### 5.1 Examen diagnóstico (10 reactivos — 0% calificación)
 

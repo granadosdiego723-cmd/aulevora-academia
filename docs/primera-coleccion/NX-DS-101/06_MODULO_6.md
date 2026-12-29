@@ -1,4 +1,4 @@
-> **NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA**
+> **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
 > **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 # Módulo 6: Creación de Piezas Gráficas e Identidad Visual Básica
@@ -8,7 +8,7 @@
 ## A. Identificación
 
 - **Número y nombre del módulo:** Módulo 6 — Creación de Piezas Gráficas e Identidad Visual Básica
-- **Curso:** `NX-DS-101` — Fundamentos del Diseño Gráfico desde Cero
+- **Curso:** `AU-DS-101` — Fundamentos del Diseño Gráfico desde Cero
 - **Duración total:** 2 horas (120 minutos)
   - Estudio de las 3 lecciones: 60 minutos (20 minutos por lección)
   - Actividad práctica guiada: 40 minutos
@@ -157,7 +157,7 @@ Aplicar una lista de verificación integral de calidad previa a la publicación 
 #### 3. Explicación conceptual completa
 Incluso diseñadores con años de experiencia cometen errores tipográficos, desalineaciones de 3 píxeles o fallos de contraste cuando llevan horas mirando el mismo archivo. Por eso, la última etapa de todo proceso gráfico riguroso no es "exportar de inmediato", sino ejecutar una **revisión de calidad estructurada** (control previo o *preflight*) que examine la pieza con ojos frescos y criterios objetivos.
 
-Al mismo tiempo, un principio central de NEXUS ACADEMY es la **independencia tecnológica**: las aplicaciones evolucionan, cambian precios o añaden restricciones, pero los principios del diseño gráfico son permanentes. Conocer cómo se mapea cada concepto del curso entre distintas herramientas gratuitas garantiza que puedas resolver cualquier proyecto sin depender de una sola suscripción comercial.
+Al mismo tiempo, un principio central de AULEVORA — Academia Digital es la **independencia tecnológica**: las aplicaciones evolucionan, cambian precios o añaden restricciones, pero los principios del diseño gráfico son permanentes. Conocer cómo se mapea cada concepto del curso entre distintas herramientas gratuitas garantiza que puedas resolver cualquier proyecto sin depender de una sola suscripción comercial.
 
 #### 4. Desarrollo de los conceptos principales
 - **Lista de verificación de control de calidad de 8 puntos (antes de entregar o publicar):**
@@ -319,7 +319,7 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
 ## F. Cierre
 
 ### Síntesis del módulo
-En el Módulo 6 integraste todo lo aprendido en `NX-DS-101` en una visión sistémica del diseño gráfico. Comprendiste cómo articular los componentes de una identidad visual básica, cómo adaptar una misma campaña a múltiples canales respetando retículas y zonas seguras, cómo auditar tus entregas con una lista de control de calidad de 8 puntos y cómo moverte con libertad entre herramientas gratuitas y de código abierto sin depender de licencias de pago.
+En el Módulo 6 integraste todo lo aprendido en `AU-DS-101` en una visión sistémica del diseño gráfico. Comprendiste cómo articular los componentes de una identidad visual básica, cómo adaptar una misma campaña a múltiples canales respetando retículas y zonas seguras, cómo auditar tus entregas con una lista de control de calidad de 8 puntos y cómo moverte con libertad entre herramientas gratuitas y de código abierto sin depender de licencias de pago.
 
 ### Conceptos clave
 - Identidad visual básica vs. logotipo aislado

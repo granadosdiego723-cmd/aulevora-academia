@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
+  BarChart3,
   BookOpen,
   BookUser,
   Building2,
@@ -28,6 +29,7 @@ import {
 import { COURSES, SCHOOLS, WORKSHOPS } from '../data/academyData';
 import { AdminFinanceTabs } from '../components/AdminFinanceTabs';
 import { AdminAcademicDocsTab } from '../components/AdminAcademicDocsTab';
+import { AdminAcademicProgressTab } from '../components/AdminAcademicProgressTab';
 import { AdminBackupTab } from '../components/AdminBackupTab';
 import { AdminPaymentLinksTab } from '../components/AdminPaymentLinksTab';
 import { AdminSalesTab } from '../components/AdminSalesTab';
@@ -106,6 +108,7 @@ type AdminTab =
   | 'enrollments'
   | 'schools'
   | 'courses'
+  | 'academic_progress'
   | 'academic_docs'
   | 'workshops'
   | 'assessments'
@@ -196,10 +199,10 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
   const [courseCode, setCourseCode] = useState('');
   const [courseTitle, setCourseTitle] = useState('');
   const [courseSchool, setCourseSchool] = useState<SchoolId>('ai-technology');
-  const [courseLevel, setCourseLevel] = useState('NEXUS 01 — STARTER');
+  const [courseLevel, setCourseLevel] = useState('AULEVORA 01 — STARTER');
   const [courseDuration, setCourseDuration] = useState('4 semanas');
-  const [courseHours, setCourseHours] = useState('16');
-  const [courseModality, setCourseModality] = useState<Modality>('En vivo síncrono');
+  const [courseHours, setCourseHours] = useState('12');
+  const [courseModality, setCourseModality] = useState<Modality>('A tu ritmo guiado');
   const [coursePubStatus, setCoursePubStatus] = useState<'draft' | 'published' | 'archived'>('draft');
   const [courseSummary, setCourseSummary] = useState('');
   const [courseDesc, setCourseDesc] = useState('');
@@ -287,7 +290,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       setPaymentLinks(pLinks);
       setTransferInstructions(tInst);
     } catch {
-      setErrorMsg('No fue posible cargar los registros operativos de NEXUS ADMIN.');
+      setErrorMsg('No fue posible cargar los registros operativos de AULEVORA ADMIN.');
     } finally {
       setLoading(false);
     }
@@ -356,7 +359,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       });
       setFeedbackMsg(
         decision === 'aprobada'
-          ? `Solicitud aprobada para ${enrollment.fullName}. Curso "${enrollment.programTitle}" habilitado en NEXUS CAMPUS.`
+          ? `Solicitud aprobada para ${enrollment.fullName}. Curso "${enrollment.programTitle}" habilitado en AULEVORA CAMPUS.`
           : `Solicitud marcada como no aprobada para ${enrollment.fullName}.`
       );
       await loadData();
@@ -420,7 +423,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         courseId: selectedStudentCourseId,
         status: 'active',
       });
-      setFeedbackMsg('Curso autorizado en NEXUS CAMPUS y registrado en auditoría.');
+      setFeedbackMsg('Curso autorizado en AULEVORA CAMPUS y registrado en auditoría.');
       await loadSelectedStudentAuths(selectedStudentUid);
       await loadData();
     } catch (err) {
@@ -696,6 +699,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     {
       group: 'Gestión Académica',
       items: [
+        { id: 'academic_progress', label: 'Progreso y constancias', icon: BarChart3 },
         { id: 'schools', label: 'Escuelas', icon: Building2 },
         { id: 'courses', label: 'Cursos', icon: BookOpen },
         { id: 'academic_docs', label: 'Documentación académica', icon: FileCheck2 },
@@ -721,7 +725,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     students: 'Gestión de estudiantes y autorizaciones de Campus',
     instructors: 'Gestión de docentes y asignación de cursos',
     enrollments: 'Revisión y confirmación de inscripciones',
-    schools: 'Las cinco escuelas académicas de NEXUS ACADEMY',
+    academic_progress: 'Seguimiento académico autogestivo, cuestionarios finales y constancias',
+    schools: 'Las cinco áreas académicas de AULEVORA — Academia Digital',
     courses: 'Catálogo académico y creación de cursos',
     academic_docs: 'Documentación académica interna completa (Primera Colección)',
     workshops: 'Gestión de talleres, pre-registros y consultas',
@@ -751,7 +756,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
               <p className="text-xs text-[#9BA3BE] truncate">{rbacSession?.email}</p>
             </div>
 
-            <nav aria-label="Módulos NEXUS ADMIN" className="space-y-4">
+            <nav aria-label="Módulos AULEVORA ADMIN" className="space-y-4">
               {navGroups.map((group) => (
                 <div key={group.group} className="space-y-1">
                   <p className="font-mono-tabular text-[10px] uppercase tracking-wider text-[#9BA3BE] px-2">
@@ -767,8 +772,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                         onClick={() => setActiveTab(item.id)}
                         className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer text-left ${
                           active
-                            ? 'bg-[#090B14] text-[#00E5FF] hairline-border border-[#7653D6]/50 shadow-[inset_2px_0_0_#7653D6]'
-                            : 'text-[#9BA3BE] hover:text-[#F4F5FA] hover:bg-[#090B14]/50'
+                            ? 'bg-[#090B14] text-[#60A5FA] hairline-border border-[#3B82F6]/60 shadow-[inset_2px_0_0_#3B82F6]'
+                            : 'text-[#C4CAD4] hover:text-[#F4F5FA] hover:bg-[#090B14]/50'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -783,11 +788,22 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             <div className="pt-4 border-t border-[rgba(244,245,250,0.09)] space-y-2">
               <button
                 type="button"
+                onClick={() => onNavigate('coleccion')}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  Probar los 8 cursos
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
                 onClick={() => onNavigate('control')}
                 className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl nexus-btn-secondary text-xs font-medium cursor-pointer"
               >
-                <span>Volver a NEXUS CONTROL</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#00E5FF]" />
+                <span>Volver a AULEVORA CONTROL</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#60A5FA]" />
               </button>
               <button
                 type="button"
@@ -842,7 +858,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
             {loading ? (
               <div className="nexus-surface rounded-2xl p-12 flex items-center justify-center">
-                <NexusLoader label="Cargando módulos operativos de NEXUS ADMIN..." />
+                <NexusLoader label="Cargando módulos operativos de AULEVORA ADMIN..." />
               </div>
             ) : activeTab === 'enrollments' ? (
               <section className="nexus-surface rounded-2xl overflow-hidden">
@@ -957,7 +973,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     Autorizar curso directamente a un estudiante
                   </h3>
                   <p className="text-xs text-[#9BA3BE]">
-                    Habilita o revoca acceso a programas en NEXUS CAMPUS con registro en auditoría.
+                    Habilita o revoca acceso a programas en AULEVORA CAMPUS con registro en auditoría.
                   </p>
                 </div>
                 {students.length === 0 ? (
@@ -1126,7 +1142,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       Asignar curso a un docente
                     </h3>
                     <p className="text-xs text-[#9BA3BE]">
-                      Para invitar nuevos docentes o suspender cuentas, utiliza Gestión de Docentes en NEXUS CONTROL.
+                      Para invitar nuevos docentes o suspender cuentas, utiliza Gestión de Docentes en AULEVORA CONTROL.
                     </p>
                   </div>
                   <button
@@ -1313,7 +1329,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       maxLength={32}
                       value={courseCode}
                       onChange={(e) => setCourseCode(e.target.value)}
-                      placeholder="NX-AI-109"
+                      placeholder="AU-AI-109"
                       className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border font-mono-tabular"
                     />
                   </div>
@@ -1448,8 +1464,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                   <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
                     Cursos gestionados en Firestore ({managedCourses.length})
                   </h3>
-                  <span className="font-mono-tabular text-xs text-[#9BA3BE]">
-                    + {COURSES.length} cursos base NEXUS 01 — STARTER activos
+                  <span className="font-mono-tabular text-xs text-[#C4CAD4]">
+                    + {COURSES.length} programas oficiales AULEVORA activos ($250 MXN)
                   </span>
                 </div>
                 {managedCourses.length === 0 ? (
@@ -1514,7 +1530,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 className="bg-[#101426] hairline-border rounded-xl p-6 space-y-4"
               >
                 <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
-                  Crear o publicar taller en NEXUS WORKSHOPS
+                  Archivo interno de talleres AULEVORA (inactivos en catálogo público)
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                   <div className="md:col-span-3 space-y-1.5">
@@ -1526,7 +1542,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       maxLength={32}
                       value={wsCode}
                       onChange={(e) => setWsCode(e.target.value)}
-                      placeholder="NX-WS-09"
+                      placeholder="AU-WS-09"
                       className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border font-mono-tabular"
                     />
                   </div>
@@ -1652,8 +1668,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                   <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
                     Talleres gestionados ({managedWorkshops.length})
                   </h3>
-                  <span className="font-mono-tabular text-xs text-[#9BA3BE]">
-                    + {WORKSHOPS.length} talleres base en NEXUS WORKSHOPS
+                  <span className="font-mono-tabular text-xs text-[#C4CAD4]">
+                    + {WORKSHOPS.length} registros históricos en archivo
                   </span>
                 </div>
                 {managedWorkshops.length === 0 ? (
@@ -2052,11 +2068,25 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 setErrorMsg(msg);
               }}
             />
+          ) : activeTab === 'academic_progress' ? (
+            <AdminAcademicProgressTab
+              onFeedback={(msg) => {
+                setErrorMsg(null);
+                setFeedbackMsg(msg);
+              }}
+              onError={(msg) => {
+                setFeedbackMsg(null);
+                setErrorMsg(msg);
+              }}
+            />
           ) : activeTab === 'academic_docs' ? (
             <AdminAcademicDocsTab />
           ) : activeTab === 'backup' ? (
             <AdminBackupTab
               users={users}
+              salesRequests={salesRequests}
+              paymentLinks={paymentLinks}
+              transferInstructions={transferInstructions}
               enrollments={enrollments}
               assignments={assignments}
               workshopRegs={workshopRegs}

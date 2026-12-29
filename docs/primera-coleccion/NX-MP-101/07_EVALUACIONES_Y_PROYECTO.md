@@ -1,13 +1,13 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # EVALUACIONES Y PROYECTO INTEGRADOR FINAL
-## NX-MP-101 — Creación de Videos Digitales desde Cero
-**Escuela:** NEXUS MEDIA & PRODUCTION | **Nivel:** NEXUS 01 STARTER | **Modalidad:** Autogestiva y en línea
+## AU-MP-101 — Creación de Videos Digitales desde Cero
+**Escuela:** AULEVORA MEDIA & PRODUCTION | **Nivel:** AULEVORA 01 STARTER | **Modalidad:** Autogestiva y en línea
 
-> **Nota académica:** Los instrumentos de este documento forman parte de la propuesta interna de evaluación de NEXUS ACADEMY (30% actividades de módulo, 30% evaluaciones de conocimiento, 40% proyecto integrador; calificación mínima aprobatoria sugerida: 70/100). Esta evaluación es de carácter estrictamente formativo e interno y no implica RVOE ni acreditación oficial externa.
+> **Nota académica:** Los instrumentos de este documento forman parte de la propuesta interna de evaluación de AULEVORA — Academia Digital (30% actividades de módulo, 30% evaluaciones de conocimiento, 40% proyecto integrador; calificación mínima aprobatoria sugerida: 70/100). Esta evaluación es de carácter estrictamente formativo e interno y no implica RVOE ni acreditación oficial externa.
 
 ---
 
@@ -105,7 +105,7 @@ Si grabas una explicación junto a una ventana con mucha luz natural diurna, ¿c
 **Microcápsula Audiovisual Digital desde Cero (60 a 90 segundos)**
 
 ### 2. Propósito
-Integrar de forma práctica y verificable todos los aprendizajes de los seis módulos de **NX-MP-101** (método *Aprender → Aplicar → Crear*) mediante la planificación, grabación, organización, edición, sonorización ética, exportación estándar y adaptación accesible de una pieza audiovisual original breve, producida íntegramente con un dispositivo disponible y software gratuito.
+Integrar de forma práctica y verificable todos los aprendizajes de los seis módulos de **AU-MP-101** (método *Aprender → Aplicar → Crear*) mediante la planificación, grabación, organización, edición, sonorización ética, exportación estándar y adaptación accesible de una pieza audiovisual original breve, producida íntegramente con un dispositivo disponible y software gratuito.
 
 ### 3. Contexto o escenario
 Imagina que formas parte del equipo de comunicación o eres creador independiente para una iniciativa educativa, cultural, comunitaria o de emprendimiento, y te encargan producir una **microcápsula digital de 60 a 90 segundos** que explique una idea práctica, enseñe un procedimiento sencillo o presente un proyecto real a una audiencia digital general. No cuentas con presupuesto para alquilar estudio ni licencias comerciales: debes lograr claridad comunicativa y solvencia técnica utilizando un teléfono inteligente (o cámara básica), luz natural o doméstica y un editor gratuito transferible.
@@ -146,7 +146,7 @@ El estudiante entregará una carpeta comprimida o conjunto organizado llamado `N
 - **Control de calidad:** VLC Media Player o reproductor nativo del sistema operativo + audífonos convencionales.
 
 ### 9. Relación con los resultados de aprendizaje del curso
-Este proyecto evidencia integradamente los **8 resultados de aprendizaje de NX-MP-101**: análisis y construcción narrativa (RA1), carpeta de preproducción (RA2), encuadre y composición (RA3), iluminación y sonido con dispositivos disponibles (RA4), organización y respaldo de archivos (RA5), montaje multipista en editor gratuito (RA6), uso ético de licencias y mezcla básica (RA7) y exportación estándar con adaptación accesible (RA8).
+Este proyecto evidencia integradamente los **8 resultados de aprendizaje de AU-MP-101**: análisis y construcción narrativa (RA1), carpeta de preproducción (RA2), encuadre y composición (RA3), iluminación y sonido con dispositivos disponibles (RA4), organización y respaldo de archivos (RA5), montaje multipista en editor gratuito (RA6), uso ético de licencias y mezcla básica (RA7) y exportación estándar con adaptación accesible (RA8).
 
 ---
 

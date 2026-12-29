@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 1: Fundamentos del video con IA
-**Curso:** Creación de Videos con Inteligencia Artificial (`NX-AV-101`) | **Nivel:** NEXUS 01 STARTER | **Escuela:** NEXUS Media & Production · AI & Technology
+**Curso:** Creación de Videos con Inteligencia Artificial (`AU-AV-101`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA Media & Production · AI & Technology
 
 ---
 
@@ -34,7 +34,7 @@ En este primer módulo sentarás las bases para trabajar con expectativas realis
 **Importancia del módulo:** Comprender los límites y el formato desde el primer día ahorra horas de frustración. Un creador que planifica pensando en clips cortos y montaje posterior logra resultados mucho más sólidos que quien intenta resolver todo en una sola instrucción improvisada.
 
 **Relación curricular:**
-- **Módulo anterior:** Ninguno (es el punto de partida del curso `NX-AV-101`).
+- **Módulo anterior:** Ninguno (es el punto de partida del curso `AU-AV-101`).
 - **Módulo siguiente:** En el **Módulo 2** transformarás tu concepto inicial en un guion audiovisual breve, un desglose de escenas y un storyboard con continuidad visual.
 
 ---

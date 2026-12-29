@@ -1,4 +1,4 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
@@ -9,7 +9,7 @@
 
 ## A. Identificación
 
-- **Curso:** NX-AI-101 — Introducción a la Inteligencia Artificial desde Cero
+- **Curso:** AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 - **Número y nombre del módulo:** Módulo 4 — Inteligencia Artificial Generativa y Modelos de Lenguaje
 - **Duración total:** 2 horas (120 minutos)
   - Lección 4.1: 30 minutos

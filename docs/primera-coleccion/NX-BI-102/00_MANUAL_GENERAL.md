@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **NEXUS ACADEMY** en modalidad de educación continua. Su estructura, escala de evaluación y propuesta formativa constituyen un documento académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
+> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **AULEVORA — Academia Digital** en modalidad de educación continua. Su estructura, escala de evaluación y propuesta formativa constituyen un documento académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
 # MANUAL GENERAL DEL CURSO
-## Emprendimiento Digital desde Cero (`NX-BI-102`)
+## Emprendimiento Digital desde Cero (`AU-BI-102`)
 
 ---
 
@@ -14,11 +14,11 @@
 
 | Campo | Detalle |
 | :--- | :--- |
-| **Institución** | NEXUS ACADEMY |
-| **Escuela** | NEXUS BUSINESS & INNOVATION |
-| **Código del curso** | `NX-BI-102` |
+| **Institución** | AULEVORA — Academia Digital |
+| **Escuela** | AULEVORA BUSINESS & INNOVATION |
+| **Código del curso** | `AU-BI-102` |
 | **Nombre del curso** | Emprendimiento Digital desde Cero |
-| **Nivel** | NEXUS 01 STARTER |
+| **Nivel** | AULEVORA 01 STARTER |
 | **Tipo de programa** | Educación continua (sin RVOE ni validez oficial) |
 | **Modalidad** | Autogestiva y en línea |
 | **Duración total** | 10 horas (5 módulos × 2 horas; 15 lecciones) |
@@ -34,19 +34,19 @@
 
 ## 2. Presentación institucional
 
-**NEXUS ACADEMY** nace con la misión de *"crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el principio rector **Aprende. Desarrolla. Transforma.**, cada curso de la **Primera Colección Académica** sigue el método pedagógico **Aprender → Aplicar → Crear**:
+**AULEVORA — Academia Digital** nace con la misión de *"crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el principio rector **Aprende. Desarrolla. Transforma.**, cada curso de la **Primera Colección Académica** sigue el método pedagógico **Aprender → Aplicar → Crear**:
 
 1. **Aprender:** Comprender fundamentos sólidos de emprendimiento, modelos de negocio, finanzas básicas y validación digital respaldados por bibliografía primaria reconocida y organismos oficiales, distinguiendo siempre entre teoría, ejemplos didácticos y recomendaciones prácticas.
 2. **Aplicar:** Trasladar cada concepto a ejercicios concretos —entrevistas de validación, lienzo Canvas, cálculo de costos y punto de equilibrio, diseño de producto mínimo viable y plan de 30 días— utilizando herramientas gratuitas sin gastos obligatorios adicionales.
 3. **Crear:** Integrar todo el aprendizaje en un entregable original y listo para ejecutarse: el **Dossier de Lanzamiento de un Emprendimiento Digital**, aplicable a una idea propia, un negocio familiar en digitalización o uno de los casos didácticos del curso.
 
-Dentro de la escuela **NEXUS BUSINESS & INNOVATION**, el curso **NX-BI-102: Emprendimiento Digital desde Cero** representa la puerta de entrada estructurada al nivel **NEXUS 01 STARTER** para quienes desean transformar una idea o habilidad en una iniciativa digital viable, ordenada y ética.
+Dentro de la escuela **AULEVORA BUSINESS & INNOVATION**, el curso **AU-BI-102: Emprendimiento Digital desde Cero** representa la puerta de entrada estructurada al nivel **AULEVORA 01 STARTER** para quienes desean transformar una idea o habilidad en una iniciativa digital viable, ordenada y ética.
 
 ---
 
 ## 3. Descripción del curso
 
-**Emprendimiento Digital desde Cero (`NX-BI-102`)** es un curso de educación continua, autogestivo y en línea, de **10 horas** (5 módulos y 15 lecciones), diseñado para personas sin experiencia empresarial previa que desean estructurar y lanzar su primer emprendimiento aprovechando canales y herramientas digitales.
+**Emprendimiento Digital desde Cero (`AU-BI-102`)** es un curso de educación continua, autogestivo y en línea, de **10 horas** (5 módulos y 15 lecciones), diseñado para personas sin experiencia empresarial previa que desean estructurar y lanzar su primer emprendimiento aprovechando canales y herramientas digitales.
 
 A lo largo del programa, el estudiante recorre paso a paso el ciclo inicial de creación de un proyecto sostenible: desde identificar un problema real y validarlo mediante entrevistas y experimentos de bajo costo, hasta construir su Propuesta de Valor y su *Business Model Canvas*, calcular costos fijos, costos variables, precios y punto de equilibrio en moneda local, diseñar un Producto Mínimo Viable (PMV) conectado con canales digitales gratuitos y estructurar un plan de lanzamiento de 30 días con métricas accionables.
 
@@ -75,7 +75,7 @@ Al finalizar el curso, el estudiante será capaz de **estructurar, validar y pla
 
 ## 6. Resultados de aprendizaje medibles
 
-Al concluir satisfactoriamente el curso `NX-BI-102`, el estudiante demostrará que es capaz de:
+Al concluir satisfactoriamente el curso `AU-BI-102`, el estudiante demostrará que es capaz de:
 
 1. **Distinguir** una ocurrencia no comprobada de un problema real con potencial de negocio, formulando hipótesis verificables y diseñando entrevistas y experimentos de validación sin inversión monetaria obligatoria.
 2. **Construir** una Propuesta de Valor centrada en tareas, frustraciones y alegrías del cliente, y articularla dentro de los nueve bloques del *Business Model Canvas* junto con un modelo de ingresos coherente.
@@ -87,7 +87,7 @@ Al concluir satisfactoriamente el curso `NX-BI-102`, el estudiante demostrará q
 
 ## 7. Perfil de ingreso
 
-Este curso pertenece al nivel **NEXUS 01 STARTER** y está dirigido a:
+Este curso pertenece al nivel **AULEVORA 01 STARTER** y está dirigido a:
 
 - Personas con una idea de negocio, oficio, talento o proyecto propio que desean darle estructura profesional y llevarlo al entorno digital.
 - Dueños de pequeños negocios locales o familiares que buscan ordenar sus números y abrir canales digitales de venta o atención.
@@ -102,7 +102,7 @@ Este curso pertenece al nivel **NEXUS 01 STARTER** y está dirigido a:
 
 ## 8. Perfil de egreso
 
-El egresado de **Emprendimiento Digital desde Cero (`NX-BI-102`)** cuenta con las competencias introductorias necesarias para:
+El egresado de **Emprendimiento Digital desde Cero (`AU-BI-102`)** cuenta con las competencias introductorias necesarias para:
 
 - Evaluar la viabilidad inicial de una idea antes de comprometer ahorros o endeudarse.
 - Explicar y documentar su modelo de negocio en una sola página mediante el *Business Model Canvas*.
@@ -143,7 +143,7 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 
 ## 11. Sistema de evaluación unificado
 
-> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de NEXUS ACADEMY para orientar el aprendizaje autogestivo en educación continua. No implica certificación oficial, validez ante la Secretaría de Educación Pública (RVOE) ni acreditación externa.
+> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de AULEVORA — Academia Digital para orientar el aprendizaje autogestivo en educación continua. No implica certificación oficial, validez ante la Secretaría de Educación Pública (RVOE) ni acreditación externa.
 
 ### Ponderación de calificación final (escala 0 a 100 puntos)
 
@@ -165,7 +165,7 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 
 ## 12. Lista de competencias adquiridas
 
-Al concluir el curso `NX-BI-102`, el estudiante desarrolla las siguientes competencias introductorias:
+Al concluir el curso `AU-BI-102`, el estudiante desarrolla las siguientes competencias introductorias:
 
 1. **Detección y validación de problemas reales:** Distingue suposiciones no comprobadas de necesidades reales mediante entrevistas abiertas y experimentos de bajo costo.
 2. **Diseño de propuesta de valor centrada en el cliente:** Articula soluciones claras que alivian frustraciones y generan beneficios concretos y verificables.
@@ -198,7 +198,7 @@ Utiliza esta tabla para registrar tu progreso a lo largo de las 10 horas del cur
 
 ## 14. Resumen académico del curso
 
-**Emprendimiento Digital desde Cero (`NX-BI-102`)** ofrece un recorrido formativo autogestivo de **10 horas** (5 módulos, 15 lecciones) orientado a convertir la intención de emprender en decisiones ordenadas, medibles y realistas. En lugar de prometer atajos irreales, el programa equipa al estudiante con metodologías probadas —validación de problemas, Propuesta de Valor, *Business Model Canvas*, finanzas unitarias y punto de equilibrio, Producto Mínimo Viable y lanzamiento iterativo— adaptadas a la realidad de pequeños negocios y proyectos digitales de México y América Latina. Al finalizar, el estudiante contará con un **Dossier de Lanzamiento de un Emprendimiento Digital** completo, ejecutable con herramientas gratuitas y listo para dar sus primeros pasos con clientes reales.
+**Emprendimiento Digital desde Cero (`AU-BI-102`)** ofrece un recorrido formativo autogestivo de **10 horas** (5 módulos, 15 lecciones) orientado a convertir la intención de emprender en decisiones ordenadas, medibles y realistas. En lugar de prometer atajos irreales, el programa equipa al estudiante con metodologías probadas —validación de problemas, Propuesta de Valor, *Business Model Canvas*, finanzas unitarias y punto de equilibrio, Producto Mínimo Viable y lanzamiento iterativo— adaptadas a la realidad de pequeños negocios y proyectos digitales de México y América Latina. Al finalizar, el estudiante contará con un **Dossier de Lanzamiento de un Emprendimiento Digital** completo, ejecutable con herramientas gratuitas y listo para dar sus primeros pasos con clientes reales.
 
 ---
 

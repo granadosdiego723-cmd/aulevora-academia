@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { ADVANCED_PATHWAYS, COURSES, SCHOOLS } from '../data/academyData';
+import { COURSES, SCHOOLS } from '../data/academyData';
 import type { SchoolId } from '../types/academy';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { RevealBlock } from '../components/MotionPrimitives';
@@ -52,7 +52,7 @@ export function SchoolsPage({
             className="font-display font-bold tracking-tight nexus-neon-heading max-w-4xl leading-[1.06] text-[clamp(2.35rem,4.4vw,3.85rem)]"
           />
           <p className="text-sm sm:text-base text-[#9BA3BE] max-w-3xl leading-relaxed">
-            Nuestra oferta reúne {COURSES.length} programas seleccionados de nivel NEXUS 01 — STARTER distribuidos en cinco escuelas multidisciplinarias, con precio individual de $250 MXN por programa y aprendizaje práctico paso a paso.
+            Nuestra oferta reúne {COURSES.length} programas oficiales 100 % asíncronos de AULEVORA distribuidos en cinco áreas de formación, con precio individual de $250 MXN por programa y aprendizaje práctico paso a paso.
           </p>
 
           {/* Quick School Anchor Strip */}
@@ -86,7 +86,6 @@ export function SchoolsPage({
         <div className="space-y-28">
           {SCHOOLS.map((school, idx) => {
             const schoolCourses = COURSES.filter((c) => c.schoolId === school.id);
-            const futureRoutesCount = ADVANCED_PATHWAYS.filter((p) => p.schoolId === school.id).length;
             const isReversed = idx % 2 === 1;
             const isCinematicBanner = school.layoutVariant === 'cinematic-full';
 
@@ -194,11 +193,8 @@ export function SchoolsPage({
                   {/* 8 Initial Starter Programs per School */}
                   <div className="space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-4">
-                      <p className="text-xs font-mono-tabular text-[#9BA3BE]">
-                        {schoolCourses.length} programas NEXUS 01 — STARTER en {school.shortName}
-                        {futureRoutesCount > 0
-                          ? ` · ${futureRoutesCount} ruta${futureRoutesCount > 1 ? 's' : ''} futura${futureRoutesCount > 1 ? 's' : ''} en NEXUS ADVANCED PATHWAYS`
-                          : ''}
+                      <p className="text-xs font-mono-tabular text-[#C4CAD4]">
+                        {schoolCourses.length} programa{schoolCourses.length === 1 ? '' : 's'} oficial{schoolCourses.length === 1 ? '' : 'es'} en {school.shortName} · $250 MXN · 100 % Asíncrono
                       </p>
                       <button
                         type="button"

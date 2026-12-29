@@ -244,7 +244,7 @@ export function FacultyCourseTools({
         feedback: gradeFeedback.trim(),
       });
       setGradeFeedback('');
-      onFeedback('Calificación y seguimiento académico guardados. Visible para el estudiante en NEXUS CAMPUS.');
+      onFeedback('Calificación y seguimiento académico guardados. Visible para el estudiante en AULEVORA CAMPUS.');
       await onReload();
     } catch (err) {
       onError(err instanceof Error ? err.message : 'Error guardando calificación.');

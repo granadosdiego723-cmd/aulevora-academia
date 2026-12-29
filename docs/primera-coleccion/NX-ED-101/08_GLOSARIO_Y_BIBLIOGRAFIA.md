@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # GLOSARIO Y BIBLIOGRAFÍA VERIFICADA
-## NX-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
+## AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
 
 ---
 
@@ -69,7 +69,7 @@ Definiciones redactadas con claridad para estudiantes principiantes y alineadas 
 
 ## 3. Recomendaciones para continuar aprendiendo
 
-Para seguir fortaleciendo tus habilidades de estudio y autonomía intelectual después de concluir **NX-ED-101**, te sugerimos cuatro pasos prácticos sin costo adicional:
+Para seguir fortaleciendo tus habilidades de estudio y autonomía intelectual después de concluir **AU-ED-101**, te sugerimos cuatro pasos prácticos sin costo adicional:
 
 1. **Ejecuta tu Plan Personal de Estudio durante 4 semanas reales antes de buscar nuevas técnicas:** La mayor mejora no proviene de leer veinte libros sobre productividad, sino de sostener durante un mes la recuperación activa, el espaciamiento y las revisiones semanales sobre una materia concreta.
 2. **Consulta directamente las guías abiertas y gratuitas verificadas en este curso:**

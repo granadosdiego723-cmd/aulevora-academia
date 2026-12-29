@@ -1,11 +1,11 @@
-> **NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA**
+> **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
 > **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
-> **Nota de validez:** Propuesta académica interna de evaluación y proyecto integrador para `NX-DS-101`. Sin RVOE, acreditación oficial ni reconocimiento externo.
+> **Nota de validez:** Propuesta académica interna de evaluación y proyecto integrador para `AU-DS-101`. Sin RVOE, acreditación oficial ni reconocimiento externo.
 
-# Evaluaciones y Proyecto Integrador — `NX-DS-101`
+# Evaluaciones y Proyecto Integrador — `AU-DS-101`
 
 **Curso:** Fundamentos del Diseño Gráfico desde Cero  
-**Escuela:** NEXUS DESIGN & CREATIVE | **Nivel:** NEXUS 01 STARTER  
+**Escuela:** AULEVORA DESIGN & CREATIVE | **Nivel:** AULEVORA 01 STARTER  
 **Esquema de ponderación:** Actividades prácticas modulares (30 %) · Evaluaciones modulares y examen final (30 %) · Proyecto integrador (40 %) · Calificación mínima aprobatoria propuesta: **70 / 100**.
 
 ---
@@ -101,7 +101,7 @@
 ### 1. Título y contexto
 **Proyecto Integrador: Identidad Visual Básica y Kit de Piezas Gráficas para un Proyecto o Emprendimiento**
 
-Este proyecto culmina el método **Aprender → Aplicar → Crear** de `NX-DS-101`. En lugar de entregas aisladas, construirás un sistema visual real y coherente desde la planificación comunicativa hasta la exportación multiformato, utilizando exclusivamente herramientas gratuitas y documentando cada decisión con criterios objetivos.
+Este proyecto culmina el método **Aprender → Aplicar → Crear** de `AU-DS-101`. En lugar de entregas aisladas, construirás un sistema visual real y coherente desde la planificación comunicativa hasta la exportación multiformato, utilizando exclusivamente herramientas gratuitas y documentando cada decisión con criterios objetivos.
 
 ### 2. Propósito integrador
 Demostrar el dominio integrado de los seis módulos del curso —comunicación visual, composición y jerarquía, tipografía funcional, color armónico y accesible (WCAG 2.2), composición fotográfica, formatos técnicos de exportación e identidad visual coherente— mediante un caso práctico completo apto para portafolio inicial.

@@ -2,19 +2,20 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowRight,
   Award,
+  BarChart3,
   BookOpen,
   Calendar,
   CheckCircle2,
+  Download,
   ExternalLink,
   FileText,
   GraduationCap,
   Layers,
-  Loader2,
   LogOut,
   RefreshCw,
+  ShoppingBag,
   UserCheck,
   UserCircle,
-  Video,
   XCircle,
 } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
@@ -25,10 +26,21 @@ import {
   getBridgeByCatalogCourseId,
   type CollectionCourseCode,
 } from '../data/collectionBridge';
+import { getModuleCountForCourse } from '../utils/progressMerge';
 import {
   listAllStudentCourseProgress,
   type StudentCourseProgressRecord,
 } from '../services/studentProgressService';
+import {
+  fetchMyCertificatesApi,
+  type InstitutionalCertificateDTO,
+} from '../services/certificationService';
+import {
+  CERTIFICATE_INSTITUTIONAL_DISCLAIMER,
+  downloadCertificatePdf,
+} from '../utils/certificatePdf';
+import { InstitutionalCertificateCard } from '../components/InstitutionalCertificateCard';
+import { listUserSalesRequests } from '../services/salesService';
 import {
   CourseVisualBanner,
   EDITORIAL_IMAGES,
@@ -41,13 +53,11 @@ import {
   listStudentAuthorizedCourses,
   listUserContactInquiries,
   listUserEnrollments,
-  listUserWorkshopRegistrations,
 } from '../services/firebase';
 import {
   listCourseAssessments,
   listCourseGrades,
   listCourseLessons,
-  listCourseLiveSessions,
   listPendingInvitationsForEmail,
   listUserCertificates,
   listUserMemberships,
@@ -61,24 +71,24 @@ import type {
   CourseAuthorizationRecord,
   CourseGradeRecord,
   CourseLessonRecord,
-  CourseLiveSessionRecord,
   EnrollmentRecord,
   FacultyResourceRecord,
   InstructorInvitationRecord,
   MembershipRecord,
   PageRoute,
   PaymentRecord,
-  WorkshopRegistrationRecord,
+  SalesRequestRecord,
 } from '../types/academy';
 
 interface CampusPageProps {
   onNavigate: (route: PageRoute) => void;
   onSelectCourse: (courseId: string) => void;
   onOpenCollectionCourse?: (code: CollectionCourseCode) => void;
+  onVerifyFolio?: (folio: string) => void;
 }
 
-type CampusTab = 'courses' | 'applications' | 'activity' | 'credentials' | 'profile';
-type CourseViewTab = 'lessons' | 'resources' | 'assessments' | 'live';
+type CampusTab = 'courses' | 'progress' | 'applications' | 'activity' | 'credentials' | 'profile';
+type CourseViewTab = 'lessons' | 'resources' | 'assessments';
 
 function formatDate(date: Date | null | undefined): string {
   if (!date) return '—';
@@ -89,6 +99,7 @@ export function CampusPage({
   onNavigate,
   onSelectCourse,
   onOpenCollectionCourse,
+  onVerifyFolio,
 }: CampusPageProps) {
   const { user, rbacSession, signOut, refreshSession } = useAuth();
   const [activeTab, setActiveTab] = useState<CampusTab>('courses');
@@ -96,10 +107,11 @@ export function CampusPage({
 
   const [authorizedCourses, setAuthorizedCourses] = useState<CourseAuthorizationRecord[]>([]);
   const [collectionProgress, setCollectionProgress] = useState<StudentCourseProgressRecord[]>([]);
+  const [salesRequests, setSalesRequests] = useState<SalesRequestRecord[]>([]);
   const [enrollments, setEnrollments] = useState<EnrollmentRecord[]>([]);
-  const [workshops, setWorkshops] = useState<WorkshopRegistrationRecord[]>([]);
   const [inquiries, setInquiries] = useState<ContactInquiryRecord[]>([]);
   const [certificates, setCertificates] = useState<CertificateRecord[]>([]);
+  const [institutionalCerts, setInstitutionalCerts] = useState<InstitutionalCertificateDTO[]>([]);
   const [memberships, setMemberships] = useState<MembershipRecord[]>([]);
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [pendingInvites, setPendingInvites] = useState<InstructorInvitationRecord[]>([]);
@@ -110,7 +122,6 @@ export function CampusPage({
   const [courseResources, setCourseResources] = useState<FacultyResourceRecord[]>([]);
   const [courseAssessments, setCourseAssessments] = useState<CourseAssessmentRecord[]>([]);
   const [courseGrades, setCourseGrades] = useState<CourseGradeRecord[]>([]);
-  const [courseLiveSessions, setCourseLiveSessions] = useState<CourseLiveSessionRecord[]>([]);
   const [loadingCourseContent, setLoadingCourseContent] = useState(false);
 
   const [loading, setLoading] = useState(true);
@@ -118,31 +129,78 @@ export function CampusPage({
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
   const [cancelingId, setCancelingId] = useState<string | null>(null);
   const [acceptingInviteId, setAcceptingInviteId] = useState<string | null>(null);
+  const [downloadingFolio, setDownloadingFolio] = useState<string | null>(null);
 
   const loadCampusData = useCallback(async () => {
     if (!user) return;
     setLoading(true);
     setErrorMsg(null);
     try {
-      const [authList, enrList, wsList, inqList, certList, memList, payList, invList, progList] =
-        await Promise.all([
-          listStudentAuthorizedCourses(user.uid),
-          listUserEnrollments(user.uid),
-          listUserWorkshopRegistrations(user.uid),
-          listUserContactInquiries(user.uid),
-          listUserCertificates(user.uid),
-          listUserMemberships(user.uid),
-          listUserPayments(user.uid),
-          user.email ? listPendingInvitationsForEmail(user.email) : Promise.resolve([]),
-          listAllStudentCourseProgress(user.uid),
-        ]);
+      const [
+        authList,
+        salesList,
+        enrList,
+        inqList,
+        certList,
+        apiCerts,
+        memList,
+        payList,
+        invList,
+        progList,
+      ] = await Promise.all([
+        listStudentAuthorizedCourses(user.uid),
+        listUserSalesRequests(user.uid).catch(() => []),
+        listUserEnrollments(user.uid),
+        listUserContactInquiries(user.uid),
+        listUserCertificates(user.uid).catch(() => []),
+        fetchMyCertificatesApi().catch(() => []),
+        listUserMemberships(user.uid),
+        listUserPayments(user.uid),
+        user.email ? listPendingInvitationsForEmail(user.email) : Promise.resolve([]),
+        listAllStudentCourseProgress(user.uid),
+      ]);
       const activeAuth = authList.filter((item) => item.status === 'active');
       setAuthorizedCourses(activeAuth);
+      setSalesRequests(salesList);
       setCollectionProgress(progList);
       setEnrollments(enrList);
-      setWorkshops(wsList);
       setInquiries(inqList);
       setCertificates(certList);
+      // Merge API certificates with any Firestore certificates (deduping by verificationCode/folio)
+      const byFolio = new Map<string, InstitutionalCertificateDTO>();
+      for (const c of apiCerts) {
+        const key = (c.folio || c.verificationCode || c.id).toUpperCase();
+        byFolio.set(key, c);
+      }
+      for (const legacy of certList) {
+        const key = (legacy.verificationCode || legacy.id).toUpperCase();
+        if (!byFolio.has(key)) {
+          byFolio.set(key, {
+            id: legacy.id,
+            folio: legacy.verificationCode,
+            verificationCode: legacy.verificationCode,
+            userId: legacy.userId,
+            studentName: legacy.studentName,
+            courseId: legacy.courseId,
+            courseCode: legacy.courseCode,
+            collectionCode: legacy.courseCode,
+            courseTitle: legacy.courseTitle,
+            schoolId: legacy.schoolId,
+            modality: legacy.modality || 'Aprendizaje autogestivo en línea',
+            quizCorrectCount: legacy.quizCorrectCount ?? 10,
+            quizTotalQuestions: legacy.quizTotalQuestions ?? 10,
+            quizScorePercent: legacy.quizScorePercent ?? 100,
+            quizVersion: 'legacy',
+            status: legacy.status,
+            issuedAt:
+              legacy.issuedAtIso ||
+              (legacy.createdAt ? legacy.createdAt.toISOString() : new Date().toISOString()),
+            issuedBy: legacy.issuedBy,
+            disclaimer: CERTIFICATE_INSTITUTIONAL_DISCLAIMER,
+          });
+        }
+      }
+      setInstitutionalCerts(Array.from(byFolio.values()));
       setMemberships(memList);
       setPayments(payList);
       setPendingInvites(invList);
@@ -150,7 +208,7 @@ export function CampusPage({
         activeAuth.some((c) => c.courseId === prev) ? prev : activeAuth[0]?.courseId || ''
       );
     } catch {
-      setErrorMsg('No fue posible cargar tus datos personales de NEXUS CAMPUS.');
+      setErrorMsg('No fue posible cargar tus datos personales de AULEVORA CAMPUS.');
     } finally {
       setLoading(false);
     }
@@ -166,7 +224,6 @@ export function CampusPage({
       setCourseResources([]);
       setCourseAssessments([]);
       setCourseGrades([]);
-      setCourseLiveSessions([]);
       return;
     }
     setLoadingCourseContent(true);
@@ -175,14 +232,12 @@ export function CampusPage({
       listCourseResources(selectedCourseId).catch(() => []),
       listCourseAssessments(selectedCourseId, true).catch(() => []),
       listCourseGrades(selectedCourseId, user.uid).catch(() => []),
-      listCourseLiveSessions(selectedCourseId).catch(() => []),
     ])
-      .then(([les, res, ass, grd, liv]) => {
+      .then(([les, res, ass, grd]) => {
         setCourseLessons(les);
         setCourseResources(res);
         setCourseAssessments(ass);
         setCourseGrades(grd);
-        setCourseLiveSessions(liv);
       })
       .finally(() => setLoadingCourseContent(false));
   }, [selectedCourseId, user]);
@@ -207,7 +262,7 @@ export function CampusPage({
     try {
       await acceptInstructorInviteApi(invite.id);
       await refreshSession();
-      setFeedbackMsg('Invitación docente aceptada. Redirigiendo a NEXUS FACULTY...');
+      setFeedbackMsg('Invitación docente aceptada. Redirigiendo a AULEVORA FACULTY...');
       onNavigate('faculty');
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'No fue posible aceptar la invitación.');
@@ -218,6 +273,22 @@ export function CampusPage({
 
   const selectedCourse = selectedCourseId ? getCourseById(selectedCourseId) : undefined;
   const selectedSchool = selectedCourse ? getSchoolById(selectedCourse.schoolId) : undefined;
+
+  const activeAuthorizedIds = new Set(
+    authorizedCourses.filter((a) => a.status === 'active').map((a) => a.courseId)
+  );
+  const activeAuthorizedBridges = COLLECTION_COURSE_BRIDGES.filter((b) =>
+    activeAuthorizedIds.has(b.catalogCourseId)
+  );
+  const campusOverallAvg =
+    activeAuthorizedBridges.length > 0
+      ? Math.round(
+          activeAuthorizedBridges.reduce((sum, b) => {
+            const saved = collectionProgress.find((p) => p.courseCode === b.collectionCode);
+            return sum + (saved?.progressPercent ?? 0);
+          }, 0) / activeAuthorizedBridges.length
+        )
+      : 0;
 
   return (
     <div className="nexus-portal-campus min-h-[calc(100vh-4rem)]">
@@ -237,10 +308,11 @@ export function CampusPage({
               </p>
             </div>
 
-            <nav aria-label="Navegación NEXUS CAMPUS" className="space-y-1">
+            <nav aria-label="Navegación AULEVORA CAMPUS" className="space-y-1">
               {[
                 { id: 'courses' as CampusTab, label: 'Mis programas', icon: BookOpen },
-                { id: 'applications' as CampusTab, label: 'Historial de compras', icon: FileText },
+                { id: 'progress' as CampusTab, label: 'Mi progreso', icon: BarChart3 },
+                { id: 'applications' as CampusTab, label: 'Historial de compras', icon: ShoppingBag },
                 { id: 'activity' as CampusTab, label: 'Actividad', icon: Calendar },
                 { id: 'credentials' as CampusTab, label: 'Constancias', icon: Award },
                 { id: 'profile' as CampusTab, label: 'Mi perfil', icon: UserCircle },
@@ -254,8 +326,8 @@ export function CampusPage({
                     onClick={() => setActiveTab(item.id)}
                     className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer text-left ${
                       active
-                        ? 'bg-[#090B14] text-[#00E5FF] hairline-border border-[#00E5FF]/40 shadow-[inset_2px_0_0_#00E5FF]'
-                        : 'text-[#9BA3BE] hover:text-[#F4F5FA] hover:bg-[#090B14]/50'
+                        ? 'bg-[#090B14] text-[#60A5FA] hairline-border border-[#3B82F6]/45 shadow-[inset_2px_0_0_#3B82F6]'
+                        : 'text-[#AEB8C6] hover:text-[#FFFFFF] hover:bg-[#090B14]/50'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -303,18 +375,18 @@ export function CampusPage({
           <div className="flex-1 min-w-0 w-full space-y-6">
             {/* Pending Instructor Invitation Banner (Issued exclusively by SUPER_ADMIN) */}
             {pendingInvites.length > 0 && (
-              <div className="nexus-surface border-[#C83DFF]/50 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="nexus-surface border-[#3B82F6]/50 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <UserCheck className="w-5 h-5 text-[#C83DFF] shrink-0 mt-0.5" />
+                  <UserCheck className="w-5 h-5 text-[#60A5FA] shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <p className="font-mono-tabular text-xs text-[#C83DFF] uppercase">
-                      Invitación oficial a NEXUS FACULTY
+                    <p className="font-mono-tabular text-xs text-[#60A5FA] uppercase">
+                      Invitación oficial a AULEVORA FACULTY
                     </p>
-                    <p className="text-sm font-medium text-[#F4F5FA]">
-                      El propietario de NEXUS ACADEMY te ha invitado como docente ({pendingInvites[0].specialty}).
+                    <p className="text-sm font-medium text-[#FFFFFF]">
+                      El propietario de AULEVORA — Academia Digital te ha invitado como docente ({pendingInvites[0].specialty}).
                     </p>
-                    <p className="text-xs text-[#9BA3BE]">
-                      Al aceptar, tu cuenta pasará de forma verificada al rol INSTRUCTOR con acceso a NEXUS FACULTY.
+                    <p className="text-xs text-[#C4CAD4]">
+                      Al aceptar, tu cuenta pasará de forma verificada al rol INSTRUCTOR con acceso a AULEVORA FACULTY.
                     </p>
                   </div>
                 </div>
@@ -333,12 +405,14 @@ export function CampusPage({
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[rgba(244,245,250,0.09)]">
               <div className="space-y-1">
-                <p className="font-mono-tabular text-xs text-[#00E5FF]">
-                  Espacio personal aislado · Datos protegidos por cuenta
+                <p className="font-mono-tabular text-xs text-[#60A5FA]">
+                  Espacio personal aislado · Modalidad 100 % asíncrona
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FFFFFF]">
                   {activeTab === 'courses'
                     ? 'MIS PROGRAMAS'
+                    : activeTab === 'progress'
+                    ? 'Mi progreso académico'
                     : activeTab === 'applications'
                     ? 'Historial de compras y accesos'
                     : activeTab === 'activity'
@@ -354,7 +428,7 @@ export function CampusPage({
                 disabled={loading}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs cursor-pointer self-start sm:self-auto"
               >
-                <RefreshCw className={`w-3.5 h-3.5 text-[#00E5FF] ${loading ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 text-[#60A5FA] ${loading ? 'animate-spin' : ''}`} />
                 Actualizar
               </button>
             </div>
@@ -362,33 +436,33 @@ export function CampusPage({
             {/* 4-Metric Strip */}
             <div className="grid grid-cols-2 md:grid-cols-4 nexus-surface rounded-2xl divide-y md:divide-y-0 md:divide-x divide-[rgba(244,245,250,0.09)] overflow-hidden">
               <div className="p-5 space-y-1.5">
-                <p className="text-xs text-[#9BA3BE]">Cursos autorizados</p>
-                <p className="font-accent font-mono-tabular text-2xl sm:text-[1.75rem] font-semibold text-[#00E5FF]">
+                <p className="text-xs text-[#AEB8C6]">Programas autorizados</p>
+                <p className="font-accent font-mono-tabular text-2xl sm:text-[1.75rem] font-semibold text-[#60A5FA]">
                   {authorizedCourses.length}
                 </p>
               </div>
               <div className="p-5 space-y-1.5">
-                <p className="text-xs text-[#9BA3BE]">Solicitudes</p>
-                <p className="font-accent font-mono-tabular text-2xl sm:text-[1.75rem] font-semibold text-[#F4F5FA]">
-                  {enrollments.length}
+                <p className="text-xs text-[#AEB8C6]">Avance promedio</p>
+                <p className="font-accent font-mono-tabular text-2xl sm:text-[1.75rem] font-semibold text-[#FFFFFF]">
+                  {campusOverallAvg}%
                 </p>
               </div>
               <div className="p-5 space-y-1.5">
-                <p className="text-xs text-[#9BA3BE]">Workshops</p>
-                <p className="font-accent font-mono-tabular text-2xl sm:text-[1.75rem] font-semibold text-[#C83DFF]">
-                  {workshops.length}
+                <p className="text-xs text-[#AEB8C6]">Compras MXN</p>
+                <p className="font-accent font-mono-tabular text-2xl sm:text-[1.75rem] font-semibold text-[#F87171]">
+                  {salesRequests.length}
                 </p>
               </div>
               <div className="p-5 space-y-1.5">
-                <p className="text-xs text-[#9BA3BE]">Certificados</p>
-                <p className="font-accent font-mono-tabular text-2xl sm:text-[1.75rem] font-semibold text-[#00E5FF]">
+                <p className="text-xs text-[#AEB8C6]">Constancias</p>
+                <p className="font-accent font-mono-tabular text-2xl sm:text-[1.75rem] font-semibold text-[#60A5FA]">
                   {certificates.filter((c) => c.status === 'issued').length}
                 </p>
               </div>
             </div>
 
             {errorMsg && (
-              <div role="alert" className="p-4 rounded-xl nexus-surface border-[#FF8A8A]/40 text-sm text-[#FF8A8A]">
+              <div role="alert" className="p-4 rounded-xl nexus-surface border-[#EF4444]/40 text-sm text-[#FCA5A5]">
                 {errorMsg}
               </div>
             )}
@@ -396,7 +470,7 @@ export function CampusPage({
             {feedbackMsg && (
               <div
                 role="status"
-                className="p-4 rounded-xl nexus-surface border-[#00E5FF]/40 flex items-center gap-2.5 text-sm text-[#00E5FF]"
+                className="p-4 rounded-xl nexus-surface border-[#3B82F6]/40 flex items-center gap-2.5 text-sm text-[#93C5FD]"
               >
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{feedbackMsg}</span>
@@ -405,7 +479,7 @@ export function CampusPage({
 
             {loading ? (
               <div className="nexus-surface rounded-2xl p-12 flex items-center justify-center">
-                <NexusLoader label="Cargando tu NEXUS CAMPUS..." />
+                <NexusLoader label="Cargando tu AULEVORA CAMPUS..." />
               </div>
             ) : activeTab === 'courses' ? (
               <div className="space-y-6">
@@ -433,7 +507,9 @@ export function CampusPage({
                       Object.keys(p.quizScores).length > 0
                   );
                   const completedCourses = startedCourses.filter(
-                    (p) => p.completedModules.length >= 5 && p.progressPercent >= 100
+                    (p) =>
+                      p.completedModules.length >= getModuleCountForCourse(p.courseCode) &&
+                      p.progressPercent >= 100
                   );
                   const inProgressCourses = startedCourses.filter(
                     (p) => p.progressPercent < 100
@@ -590,7 +666,7 @@ export function CampusPage({
                               : `Tus ${authorizedBridges.length} programas habilitados`}
                           </h3>
                           <p className="text-xs text-[#9BA3BE]">
-                            Solo se muestran los cursos confirmados y asignados a tu cuenta. Cada módulo completado, práctica y proyecto se sincroniza automáticamente.
+                            Solo se muestran los cursos confirmados y asignados a tu cuenta. Estudia los módulos a tu ritmo, aprueba el cuestionario final automático y descarga tu constancia institucional.
                           </p>
                         </div>
                       </div>
@@ -600,13 +676,17 @@ export function CampusPage({
                           const saved = collectionProgress.find(
                             (p) => p.courseCode === bridge.collectionCode
                           );
+                          const totalMods = getModuleCountForCourse(bridge.collectionCode);
                           const percent = saved?.progressPercent ?? 0;
                           const modsDone = saved?.completedModules.length ?? 0;
-                          const quizzesDone = saved ? Object.keys(saved.quizScores).length : 0;
-                          const hasProject = Boolean(
-                            saved &&
-                              (saved.projectNotes.trim().length >= 20 ||
-                                saved.projectSubmissionUrl.trim().length > 0)
+                          const finalScore = saved?.quizScores.EXAMEN_FINAL;
+                          const finalPassed = typeof finalScore === 'number' && finalScore >= 70;
+                          const earnedCert = institutionalCerts.find(
+                            (c) =>
+                              c.status === 'issued' &&
+                              (c.courseId === bridge.catalogCourseId ||
+                                c.courseCode === bridge.officialCode ||
+                                c.collectionCode === bridge.collectionCode)
                           );
 
                           return (
@@ -644,27 +724,62 @@ export function CampusPage({
                                   />
                                 </div>
 
-                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#9BA3BE]">
-                                  <span>Módulos: {modsDone}</span>
+                                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#AEB8C6]">
+                                  <span>
+                                    Módulos: {modsDone}/{totalMods}
+                                  </span>
                                   <span>·</span>
-                                  <span>Prácticas: {quizzesDone}</span>
-                                  <span>·</span>
-                                  <span>Proyecto: {hasProject ? 'Guardado' : 'Pendiente'}</span>
+                                  <span className={finalPassed ? 'text-emerald-400 font-medium' : ''}>
+                                    {finalPassed
+                                      ? `Cuestionario: ${finalScore}%`
+                                      : modsDone >= totalMods
+                                      ? 'Cuestionario desbloqueado'
+                                      : 'Cuestionario pendiente'}
+                                  </span>
                                 </div>
                               </div>
 
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  onOpenCollectionCourse
-                                    ? onOpenCollectionCourse(bridge.collectionCode)
-                                    : onNavigate('coleccion')
-                                }
-                                className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg nexus-btn-secondary text-xs font-medium cursor-pointer"
-                              >
-                                {percent > 0 ? 'Continuar curso' : 'Abrir curso'}
-                                <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
-                              </button>
+                              <div className="space-y-2">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    onOpenCollectionCourse
+                                      ? onOpenCollectionCourse(bridge.collectionCode)
+                                      : onNavigate('coleccion')
+                                  }
+                                  className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg nexus-btn-secondary text-xs font-medium cursor-pointer"
+                                >
+                                  {percent >= 100
+                                    ? 'Revisar programa'
+                                    : percent > 0
+                                    ? 'Continuar curso'
+                                    : 'Abrir curso'}
+                                  <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
+                                </button>
+                                {earnedCert && (
+                                  <button
+                                    type="button"
+                                    disabled={downloadingFolio === earnedCert.folio}
+                                    onClick={() => {
+                                      setDownloadingFolio(earnedCert.folio);
+                                      void downloadCertificatePdf({
+                                        folio: earnedCert.folio,
+                                        studentName: earnedCert.studentName,
+                                        courseTitle: earnedCert.courseTitle,
+                                        courseCode: earnedCert.courseCode,
+                                        modality: earnedCert.modality,
+                                        issuedAt: earnedCert.issuedAt,
+                                      }).finally(() => setDownloadingFolio(null));
+                                    }}
+                                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-medium cursor-pointer disabled:opacity-50"
+                                  >
+                                    <Download className="w-3.5 h-3.5" />
+                                    {downloadingFolio === earnedCert.folio
+                                      ? 'Generando PDF...'
+                                      : 'Descargar constancia PDF'}
+                                  </button>
+                                )}
+                              </div>
                             </div>
                           );
                         })}
@@ -678,7 +793,7 @@ export function CampusPage({
                   <div className="relative h-44 sm:h-52 overflow-hidden border-b border-[rgba(244,245,250,0.08)]">
                     <img
                       src={EDITORIAL_IMAGES.campusAtrium}
-                      alt="Atrio digital de NEXUS CAMPUS"
+                      alt="Atrio digital de AULEVORA CAMPUS"
                       className="w-full h-full object-cover"
                     />
                     <div
@@ -784,7 +899,7 @@ export function CampusPage({
                                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg nexus-btn-primary text-xs font-medium cursor-pointer"
                                     >
                                       <BookOpen className="w-3.5 h-3.5" />
-                                      Abrir 6 módulos ({bridge.collectionCode})
+                                      Abrir {getModuleCountForCourse(bridge.collectionCode)} módulos ({bridge.officialCode})
                                     </button>
                                   );
                                 })()}
@@ -849,8 +964,8 @@ export function CampusPage({
                             >
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div>
-                                  <p className="font-mono-tabular text-[11px] text-[#22F3FF]">
-                                    SEGUIMIENTO REAL EN NEXUS CAMPUS
+                                  <p className="font-mono-tabular text-[11px] text-[#60A5FA]">
+                                    SEGUIMIENTO REAL EN AULEVORA CAMPUS
                                   </p>
                                   <p className="text-xs text-[#9BA3BE]">
                                     Datos calculados exclusivamente a partir de los registros reales de tu curso.
@@ -929,7 +1044,6 @@ export function CampusPage({
                             { id: 'lessons' as CourseViewTab, label: `Temario y Lecciones (${courseLessons.length})`, icon: Layers },
                             { id: 'resources' as CourseViewTab, label: `Materiales (${courseResources.length})`, icon: FileText },
                             { id: 'assessments' as CourseViewTab, label: `Evaluaciones y Notas (${courseAssessments.length})`, icon: Award },
-                            { id: 'live' as CourseViewTab, label: `Calendario LIVE (${courseLiveSessions.length})`, icon: Video },
                           ].map((t) => {
                             const Icon = t.icon;
                             return (
@@ -1021,7 +1135,7 @@ export function CampusPage({
                             </div>
                           )}
                         </section>
-                      ) : courseViewTab === 'assessments' ? (
+                      ) : (
                         <div className="space-y-4">
                           <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
                             <div className="p-4 border-b border-[rgba(244,245,250,0.09)]">
@@ -1030,8 +1144,8 @@ export function CampusPage({
                               </h4>
                             </div>
                             {courseAssessments.length === 0 ? (
-                              <div className="p-6 text-xs text-[#9BA3BE]">
-                                No hay evaluaciones publicadas en este curso todavía.
+                              <div className="p-6 text-xs text-[#AEB8C6]">
+                                No hay evaluaciones adicionales del docente en este curso; las prácticas formativas y el examen integrador están integrados en cada módulo asíncrono.
                               </div>
                             ) : (
                               <div className="divide-y divide-[rgba(244,245,250,0.08)]">
@@ -1041,24 +1155,24 @@ export function CampusPage({
                                     <div key={a.id} className="p-5 space-y-2">
                                       <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div>
-                                          <p className="font-mono-tabular text-[11px] text-[#C83DFF]">
+                                          <p className="font-mono-tabular text-[11px] text-[#60A5FA]">
                                             {a.assessmentType} · Máx {a.maxScore} pts · Entrega: {a.dueDateLabel}
                                           </p>
                                           <p className="text-sm font-semibold text-[#F4F5FA]">{a.title}</p>
                                         </div>
                                         {myGrade ? (
-                                          <span className="font-mono-tabular text-xs text-[#00E5FF]">
+                                          <span className="font-mono-tabular text-xs text-[#60A5FA]">
                                             Calificación: {myGrade.score}/{myGrade.maxScore} ({myGrade.progressPercent}%)
                                           </span>
                                         ) : (
-                                          <span className="font-mono-tabular text-xs text-[#9BA3BE]">
+                                          <span className="font-mono-tabular text-xs text-[#AEB8C6]">
                                             Pendiente de calificación
                                           </span>
                                         )}
                                       </div>
-                                      <p className="text-xs text-[#9BA3BE]">{a.instructions}</p>
+                                      <p className="text-xs text-[#C4CAD4]">{a.instructions}</p>
                                       {myGrade?.feedback && (
-                                        <p className="text-xs text-[#00E5FF] bg-[#090B14] p-3 rounded-lg hairline-border">
+                                        <p className="text-xs text-[#93C5FD] bg-[#090B14] p-3 rounded-lg hairline-border">
                                           Retroalimentación ({myGrade.gradedByName}): {myGrade.feedback}
                                         </p>
                                       )}
@@ -1069,40 +1183,6 @@ export function CampusPage({
                             )}
                           </section>
                         </div>
-                      ) : (
-                        <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
-                          {courseLiveSessions.length === 0 ? (
-                            <div className="p-6 text-sm text-[#9BA3BE]">
-                              Tu docente aún no ha programado clases ni sesiones LIVE.
-                            </div>
-                          ) : (
-                            <div className="divide-y divide-[rgba(244,245,250,0.08)]">
-                              {courseLiveSessions.map((s) => (
-                                <div key={s.id} className="p-5 space-y-1.5">
-                                  <p className="font-mono-tabular text-[11px] text-[#00E5FF]">
-                                    {s.scheduledDate} · {s.startTime} ({s.durationMinutes} min) · {s.sessionType} ·{' '}
-                                    <span className="uppercase">{s.status}</span>
-                                  </p>
-                                  <p className="font-display text-sm font-semibold text-[#F4F5FA]">
-                                    {s.title}
-                                  </p>
-                                  {s.notes && <p className="text-xs text-[#9BA3BE]">{s.notes}</p>}
-                                  {s.meetingUrl && s.meetingUrl.startsWith('https://') && (
-                                    <a
-                                      href={s.meetingUrl}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1 text-xs text-[#00E5FF] hover:underline pt-1"
-                                    >
-                                      Entrar a la sesión LIVE
-                                      <ExternalLink className="w-3 h-3" />
-                                    </a>
-                                  )}
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                        </section>
                       )}
                     </>
                   )}
@@ -1110,130 +1190,418 @@ export function CampusPage({
               </div>
             )}
             </div>
-          ) : activeTab === 'applications' ? (
-            <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
-              {enrollments.length === 0 ? (
-                <div className="p-8 space-y-4">
-                  <p className="text-sm text-[#9BA3BE]">
-                    No tienes solicitudes de inscripción registradas con esta cuenta.
+          ) : activeTab === 'progress' ? (
+            <div className="space-y-5">
+              {activeAuthorizedBridges.length === 0 ? (
+                <section className="nexus-surface rounded-2xl p-8 space-y-4">
+                  <h3 className="font-display text-lg font-bold text-[#FFFFFF]">
+                    Aún no tienes progreso registrado
+                  </h3>
+                  <p className="text-sm text-[#C4CAD4]">
+                    Cuando tengas al menos un programa oficial habilitado en tu cuenta, verás aquí tu avance por módulo, estado de tu cuestionario final y acceso directo a tus constancias institucionales en PDF.
                   </p>
                   <button
                     type="button"
-                    onClick={() => onNavigate('inscripciones')}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-xs font-medium text-[#F4F5FA] cursor-pointer"
+                    onClick={() => onNavigate('catalogo')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                   >
-                    Registrar una solicitud
+                    Explorar los 8 programas ($250 MXN)
+                    <ArrowRight className="w-4 h-4" />
                   </button>
-                </div>
+                </section>
               ) : (
-                <div className="divide-y divide-[rgba(244,245,250,0.08)]">
-                  {enrollments.map((item) => {
-                    const statusLabel =
-                      item.status === 'aprobada'
-                        ? 'Aprobada'
-                        : item.status === 'rechazada'
-                        ? 'No aprobada'
-                        : item.status === 'cancelada'
-                        ? 'Cancelada'
-                        : 'En revisión';
-                    const statusColor =
-                      item.status === 'aprobada'
-                        ? 'text-[#00E5FF]'
-                        : item.status === 'rechazada'
-                        ? 'text-[#FF8A8A]'
-                        : item.status === 'cancelada'
-                        ? 'text-[#9BA3BE]'
-                        : 'text-[#C83DFF]';
+                <div className="space-y-4">
+                  {activeAuthorizedBridges.map((bridge) => {
+                    const saved = collectionProgress.find((p) => p.courseCode === bridge.collectionCode);
+                    const totalMods = getModuleCountForCourse(bridge.collectionCode);
+                    const modsDone = saved?.completedModules.length ?? 0;
+                    const modsPending = Math.max(0, totalMods - modsDone);
+                    const percent = saved?.progressPercent ?? 0;
+                    const finalScore = saved?.quizScores.EXAMEN_FINAL;
+                    const finalPassed = typeof finalScore === 'number' && finalScore >= 70;
+                    const quizReady = modsDone >= totalMods;
+                    const earnedCert = institutionalCerts.find(
+                      (c) =>
+                        c.status === 'issued' &&
+                        (c.courseId === bridge.catalogCourseId ||
+                          c.courseCode === bridge.officialCode ||
+                          c.collectionCode === bridge.collectionCode)
+                    );
                     return (
-                      <div key={item.id} className="p-5 space-y-2">
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <p className="font-display text-sm font-semibold text-[#F4F5FA]">
-                              {item.programTitle}
-                            </p>
-                            <p className="text-xs text-[#9BA3BE]">
-                              {item.modality} · {item.country} · {formatDate(item.createdAt)}
-                            </p>
+                      <section
+                        key={bridge.collectionCode}
+                        className="nexus-surface rounded-2xl p-6 space-y-4"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="space-y-1">
+                            <span className="font-mono-tabular text-xs font-semibold text-[#60A5FA]">
+                              {bridge.officialCode} · 100 % en línea y autogestivo
+                            </span>
+                            <h3 className="font-display text-lg font-bold text-[#FFFFFF]">
+                              {bridge.title}
+                            </h3>
                           </div>
-                          <span className={`font-mono-tabular text-xs shrink-0 ${statusColor}`}>
-                            {statusLabel}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <span className="font-mono-tabular text-xl font-bold text-[#60A5FA]">
+                              {percent}%
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onOpenCollectionCourse
+                                  ? onOpenCollectionCourse(bridge.collectionCode)
+                                  : onNavigate('coleccion')
+                              }
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
+                            >
+                              {finalPassed
+                                ? 'Repasar programa'
+                                : quizReady
+                                ? 'Ir al cuestionario final'
+                                : percent > 0
+                                ? 'Continuar'
+                                : 'Comenzar'}
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         </div>
-                        <p className="font-mono-tabular text-[11px] text-[#9BA3BE]/80">
-                          Folio: {item.id}
-                        </p>
-                        {item.reviewNote && (
-                          <p className="text-xs text-[#9BA3BE]">
-                            Nota de admisiones: {item.reviewNote}
-                          </p>
+
+                        <div className="h-2 w-full rounded-full bg-[#090B14] overflow-hidden">
+                          <div
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{
+                              width: `${percent}%`,
+                              background: 'linear-gradient(90deg, #2563EB 0%, #3B82F6 60%, #10B981 100%)',
+                            }}
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                          <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                            <span className="text-[#AEB8C6] block">Módulos completados</span>
+                            <span className="font-mono-tabular font-semibold text-[#FFFFFF] mt-0.5 block">
+                              {modsDone} de {totalMods}
+                            </span>
+                          </div>
+                          <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                            <span className="text-[#AEB8C6] block">Módulos pendientes</span>
+                            <span className="font-mono-tabular font-semibold text-[#FFFFFF] mt-0.5 block">
+                              {modsPending === 0 ? 'Ninguno (listo)' : `${modsPending} pendientes`}
+                            </span>
+                          </div>
+                          <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                            <span className="text-[#AEB8C6] block">Cuestionario final</span>
+                            <span
+                              className={`font-mono-tabular font-semibold mt-0.5 block ${
+                                finalPassed
+                                  ? 'text-emerald-400'
+                                  : quizReady
+                                  ? 'text-[#60A5FA]'
+                                  : 'text-[#AEB8C6]'
+                              }`}
+                            >
+                              {finalPassed
+                                ? `Aprobado (${finalScore}%)`
+                                : quizReady
+                                ? typeof finalScore === 'number'
+                                  ? `Último intento: ${finalScore}%`
+                                  : 'Disponible ahora'
+                                : 'Bloqueado'}
+                            </span>
+                          </div>
+                          <div className="rounded-xl bg-[#090B14] hairline-border p-3">
+                            <span className="text-[#AEB8C6] block">Constancia institucional</span>
+                            <span
+                              className={`font-mono-tabular font-semibold mt-0.5 block ${
+                                earnedCert ? 'text-emerald-400' : 'text-[#AEB8C6]'
+                              }`}
+                            >
+                              {earnedCert ? 'Emitida' : 'Al aprobar (mín. 7/10)'}
+                            </span>
+                          </div>
+                        </div>
+
+                        {earnedCert && (
+                          <div className="pt-3 border-t border-[rgba(244,245,250,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="text-xs">
+                              <span className="text-[#AEB8C6]">Folio institucional: </span>
+                              <span className="font-mono-tabular font-semibold text-emerald-300">
+                                {earnedCert.folio}
+                              </span>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                              <button
+                                type="button"
+                                disabled={downloadingFolio === earnedCert.folio}
+                                onClick={() => {
+                                  setDownloadingFolio(earnedCert.folio);
+                                  void downloadCertificatePdf({
+                                    folio: earnedCert.folio,
+                                    studentName: earnedCert.studentName,
+                                    courseTitle: earnedCert.courseTitle,
+                                    courseCode: earnedCert.courseCode,
+                                    modality: earnedCert.modality,
+                                    issuedAt: earnedCert.issuedAt,
+                                  }).finally(() => setDownloadingFolio(null));
+                                }}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                              >
+                                <Download className="w-3.5 h-3.5" />
+                                {downloadingFolio === earnedCert.folio
+                                  ? 'Generando PDF...'
+                                  : 'Descargar constancia en PDF'}
+                              </button>
+                              {onVerifyFolio && (
+                                <button
+                                  type="button"
+                                  onClick={() => onVerifyFolio(earnedCert.folio)}
+                                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg nexus-btn-secondary text-xs font-medium cursor-pointer"
+                                >
+                                  Verificar folio
+                                </button>
+                              )}
+                            </div>
+                          </div>
                         )}
-                        {item.status === 'recibida' && (
-                          <button
-                            type="button"
-                            disabled={cancelingId === item.id}
-                            onClick={() => void handleCancelEnrollment(item.id)}
-                            className="inline-flex items-center gap-1.5 text-xs text-[#9BA3BE] hover:text-[#FF8A8A] pt-1 cursor-pointer"
-                          >
-                            <XCircle className="w-3.5 h-3.5" />
-                            {cancelingId === item.id ? 'Cancelando...' : 'Cancelar solicitud'}
-                          </button>
-                        )}
-                      </div>
+                      </section>
                     );
                   })}
                 </div>
               )}
-            </section>
-          ) : activeTab === 'activity' ? (
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-              <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
-                <div className="p-5 border-b border-[rgba(244,245,250,0.09)]">
-                  <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
-                    Mis pre-registros de Workshops ({workshops.length})
-                  </h3>
+            </div>
+          ) : activeTab === 'applications' ? (
+            <div className="space-y-6">
+              <section className="nexus-surface rounded-2xl overflow-hidden">
+                <div className="p-5 border-b border-[rgba(244,245,250,0.09)] flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="font-display text-base font-bold text-[#FFFFFF]">
+                      Compras y activaciones de acceso ({salesRequests.length})
+                    </h3>
+                    <p className="text-xs text-[#AEB8C6]">
+                      Registro verificado de tus compras en pesos mexicanos ($250 MXN por programa).
+                    </p>
+                  </div>
                 </div>
-                {workshops.length === 0 ? (
-                  <div className="p-6 text-sm text-[#9BA3BE]">
-                    No te has pre-registrado en sesiones de NEXUS WORKSHOPS.
+                {salesRequests.length === 0 ? (
+                  <div className="p-8 space-y-4">
+                    <p className="text-sm text-[#C4CAD4]">
+                      Aún no tienes compras registradas asociadas a esta cuenta de Google.
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('catalogo')}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
+                      >
+                        Explorar los 8 programas ($250 MXN)
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                      <a
+                        href={buildWhatsAppUrl(buildSupportWhatsAppMessage('compras'))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-primary text-xs font-semibold"
+                      >
+                        <WhatsAppIcon className="w-3.5 h-3.5" />
+                        Validar pago por WhatsApp
+                      </a>
+                    </div>
                   </div>
                 ) : (
                   <div className="divide-y divide-[rgba(244,245,250,0.08)]">
-                    {workshops.map((w) => (
-                      <div key={w.id} className="p-4 flex items-center justify-between gap-3">
-                        <div>
-                          <p className="text-sm font-medium text-[#F4F5FA]">{w.workshopTitle}</p>
-                          <p className="font-mono-tabular text-[11px] text-[#9BA3BE]">
-                            {formatDate(w.createdAt)}
-                          </p>
+                    {salesRequests.map((sr) => {
+                      const paymentLabel =
+                        sr.paymentStatus === 'confirmed'
+                          ? sr.exemptionAuthorized
+                            ? 'Exención autorizada'
+                            : 'Pago confirmado'
+                          : sr.paymentStatus === 'rejected'
+                          ? 'Pago rechazado'
+                          : sr.paymentStatus === 'refunded'
+                          ? 'Reembolsado'
+                          : sr.paymentStatus === 'in_review'
+                          ? 'En validación'
+                          : 'Pendiente';
+                      const accessLabel =
+                        sr.accessStatus === 'acceso_concedido'
+                          ? 'Acceso habilitado'
+                          : sr.accessStatus === 'acceso_revocado'
+                          ? 'Acceso revocado'
+                          : sr.accessStatus === 'reembolso_registrado'
+                          ? 'Reembolso registrado'
+                          : sr.accessStatus === 'pago_confirmado'
+                          ? 'Pago confirmado'
+                          : sr.accessStatus === 'acceso_pendiente_cuenta'
+                          ? 'Pendiente de vinculación'
+                          : 'En proceso';
+                      return (
+                        <div key={sr.id} className="p-5 space-y-2">
+                          <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                              <p className="font-mono-tabular text-[11px] text-[#60A5FA]">
+                                {sr.courseCode} · ${sr.agreedPriceMxn} MXN · {sr.paymentMethod}
+                              </p>
+                              <p className="font-display text-sm font-semibold text-[#FFFFFF]">
+                                {sr.courseTitle}
+                              </p>
+                              <p className="text-xs text-[#AEB8C6]">
+                                Fecha: {formatDate(sr.createdAt)}
+                                {sr.paymentReference ? ` · Ref: ${sr.paymentReference}` : ''}
+                              </p>
+                            </div>
+                            <div className="text-right space-y-1">
+                              <span
+                                className={`inline-block px-2.5 py-0.5 rounded-full font-mono-tabular text-[11px] font-semibold ${
+                                  sr.accessStatus === 'acceso_concedido'
+                                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
+                                    : sr.accessStatus === 'acceso_revocado' ||
+                                      sr.accessStatus === 'reembolso_registrado'
+                                    ? 'bg-rose-500/15 text-rose-300 border border-rose-500/35'
+                                    : 'bg-blue-500/15 text-[#93C5FD] border border-blue-500/35'
+                                }`}
+                              >
+                                {accessLabel}
+                              </span>
+                              <p className="font-mono-tabular text-[11px] text-[#AEB8C6]">
+                                {paymentLabel}
+                              </p>
+                            </div>
+                          </div>
                         </div>
-                        <span className="font-mono-tabular text-xs text-[#00E5FF]">{w.status}</span>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </section>
 
-              <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
+              {enrollments.length > 0 && (
+                <section className="nexus-surface rounded-2xl overflow-hidden">
+                  <div className="p-5 border-b border-[rgba(244,245,250,0.09)]">
+                    <h3 className="font-display text-sm font-bold text-[#FFFFFF]">
+                      Solicitudes de admisión registradas ({enrollments.length})
+                    </h3>
+                  </div>
+                  <div className="divide-y divide-[rgba(244,245,250,0.08)]">
+                    {enrollments.map((item) => {
+                      const statusLabel =
+                        item.status === 'aprobada'
+                          ? 'Aprobada'
+                          : item.status === 'rechazada'
+                          ? 'No aprobada'
+                          : item.status === 'cancelada'
+                          ? 'Cancelada'
+                          : 'En revisión';
+                      const statusColor =
+                        item.status === 'aprobada'
+                          ? 'text-[#34D399]'
+                          : item.status === 'rechazada'
+                          ? 'text-[#F87171]'
+                          : item.status === 'cancelada'
+                          ? 'text-[#AEB8C6]'
+                          : 'text-[#60A5FA]';
+                      return (
+                        <div key={item.id} className="p-5 space-y-2">
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <p className="font-display text-sm font-semibold text-[#F4F5FA]">
+                                {item.programTitle}
+                              </p>
+                              <p className="text-xs text-[#AEB8C6]">
+                                {item.modality} · {item.country} · {formatDate(item.createdAt)}
+                              </p>
+                            </div>
+                            <span className={`font-mono-tabular text-xs shrink-0 ${statusColor}`}>
+                              {statusLabel}
+                            </span>
+                          </div>
+                          <p className="font-mono-tabular text-[11px] text-[#AEB8C6]/80">
+                            Folio: {item.id}
+                          </p>
+                          {item.reviewNote && (
+                            <p className="text-xs text-[#C4CAD4]">
+                              Nota administrativa: {item.reviewNote}
+                            </p>
+                          )}
+                          {item.status === 'recibida' && (
+                            <button
+                              type="button"
+                              disabled={cancelingId === item.id}
+                              onClick={() => void handleCancelEnrollment(item.id)}
+                              className="inline-flex items-center gap-1.5 text-xs text-[#AEB8C6] hover:text-[#F87171] pt-1 cursor-pointer"
+                            >
+                              <XCircle className="w-3.5 h-3.5" />
+                              {cancelingId === item.id ? 'Cancelando...' : 'Cancelar solicitud'}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+            </div>
+          ) : activeTab === 'activity' ? (
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+              <section className="nexus-surface rounded-2xl overflow-hidden">
                 <div className="p-5 border-b border-[rgba(244,245,250,0.09)]">
-                  <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
+                  <h3 className="font-display text-base font-semibold text-[#FFFFFF]">
+                    Actividad reciente de estudio ({collectionProgress.length})
+                  </h3>
+                </div>
+                {collectionProgress.length === 0 ? (
+                  <div className="p-6 text-sm text-[#AEB8C6]">
+                    Cuando inicies tus módulos asíncronos verás aquí tu registro de sesiones de estudio guardadas.
+                  </div>
+                ) : (
+                  <div className="divide-y divide-[rgba(244,245,250,0.08)]">
+                    {[...collectionProgress]
+                      .sort((a, b) => (b.updatedAt?.getTime() ?? 0) - (a.updatedAt?.getTime() ?? 0))
+                      .map((p) => {
+                        const bridge = COLLECTION_COURSE_BRIDGES.find(
+                          (b) => b.collectionCode === p.courseCode
+                        );
+                        return (
+                          <div key={p.courseCode} className="p-4 flex items-center justify-between gap-3">
+                            <div>
+                              <p className="text-sm font-medium text-[#FFFFFF]">
+                                {bridge ? `${bridge.officialCode} — ${bridge.title}` : p.courseCode}
+                              </p>
+                              <p className="font-mono-tabular text-[11px] text-[#AEB8C6]">
+                                Última actualización: {formatDate(p.updatedAt)} · Módulos:{' '}
+                                {p.completedModules.length}/{getModuleCountForCourse(p.courseCode)}
+                              </p>
+                            </div>
+                            <span className="font-mono-tabular text-xs font-semibold text-[#60A5FA]">
+                              {p.progressPercent}%
+                            </span>
+                          </div>
+                        );
+                      })}
+                  </div>
+                )}
+              </section>
+
+              <section className="nexus-surface rounded-2xl overflow-hidden">
+                <div className="p-5 border-b border-[rgba(244,245,250,0.09)]">
+                  <h3 className="font-display text-base font-semibold text-[#FFFFFF]">
                     Mis consultas enviadas ({inquiries.length})
                   </h3>
                 </div>
                 {inquiries.length === 0 ? (
-                  <div className="p-6 text-sm text-[#9BA3BE]">
-                    Todavía no has enviado consultas desde la sección de Contacto.
+                  <div className="p-6 text-sm text-[#AEB8C6]">
+                    Todavía no has enviado consultas desde la sección de Contacto. Para atención inmediata, usa nuestro WhatsApp oficial (+52 220 469 8077).
                   </div>
                 ) : (
                   <div className="divide-y divide-[rgba(244,245,250,0.08)]">
                     {inquiries.map((inq) => (
                       <div key={inq.id} className="p-4 space-y-1">
                         <div className="flex justify-between gap-2">
-                          <p className="font-mono-tabular text-xs text-[#00E5FF]">{inq.topic}</p>
-                          <span className="font-mono-tabular text-[11px] text-[#9BA3BE]">
+                          <p className="font-mono-tabular text-xs text-[#60A5FA]">{inq.topic}</p>
+                          <span className="font-mono-tabular text-[11px] text-[#AEB8C6]">
                             {formatDate(inq.createdAt)}
                           </span>
                         </div>
-                        <p className="text-xs text-[#9BA3BE]">{inq.message}</p>
+                        <p className="text-xs text-[#C4CAD4]">{inq.message}</p>
                       </div>
                     ))}
                   </div>
@@ -1242,32 +1610,34 @@ export function CampusPage({
             </div>
           ) : activeTab === 'credentials' ? (
             <div className="space-y-6">
-              <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
-                <div className="p-5 border-b border-[rgba(244,245,250,0.09)]">
-                  <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
-                    Mis certificados emitidos ({certificates.length})
-                  </h3>
+              <section className="space-y-4">
+                <div className="bg-[#101426] hairline-border rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
+                      Mis constancias institucionales ({institutionalCerts.length})
+                    </h3>
+                    <p className="text-xs text-[#AEB8C6] mt-0.5">
+                      Se emiten automáticamente al completar todos los módulos y aprobar el cuestionario final (mínimo 7/10). Puedes volver a descargarlas en PDF cuando desees.
+                    </p>
+                  </div>
                 </div>
-                {certificates.length === 0 ? (
-                  <div className="p-6 text-sm text-[#9BA3BE]">
-                    Aún no tienes certificados emitidos en tu cuenta.
+                {institutionalCerts.length === 0 ? (
+                  <div className="bg-[#101426] hairline-border rounded-xl p-6 space-y-3">
+                    <p className="text-sm text-[#C4CAD4]">
+                      Aún no tienes constancias institucionales emitidas en tu cuenta.
+                    </p>
+                    <p className="text-xs text-[#9BA3BE] leading-relaxed">
+                      Completa los módulos de tu programa a tu propio ritmo y aprueba el cuestionario final de 10 reactivos (mínimo 7/10) para generarla automáticamente con folio único verificable.
+                    </p>
                   </div>
                 ) : (
-                  <div className="divide-y divide-[rgba(244,245,250,0.08)]">
-                    {certificates.map((c) => (
-                      <div key={c.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                          <p className="font-mono-tabular text-xs text-[#00E5FF]">
-                            Código de verificación: {c.verificationCode}
-                          </p>
-                          <p className="text-sm font-medium text-[#F4F5FA]">
-                            {c.courseCode} — {c.courseTitle}
-                          </p>
-                        </div>
-                        <span className="font-mono-tabular text-xs text-[#C83DFF]">
-                          {c.status === 'issued' ? 'Emitido' : 'Revocado'}
-                        </span>
-                      </div>
+                  <div className="space-y-5">
+                    {institutionalCerts.map((cert) => (
+                      <InstitutionalCertificateCard
+                        key={cert.id}
+                        certificate={cert}
+                        onVerifyFolio={onVerifyFolio}
+                      />
                     ))}
                   </div>
                 )}
@@ -1380,8 +1750,8 @@ export function CampusPage({
                 </button>
               </div>
 
-              <p className="text-xs text-[#9BA3BE] leading-relaxed">
-                Tus solicitudes, certificados, pagos, registros de workshops y cursos autorizados están estrictamente aislados a tu cuenta y verificados en cada consulta por el servidor y las reglas de seguridad de la base de datos.
+              <p className="text-xs text-[#AEB8C6] leading-relaxed">
+                Tus compras, progreso académico, constancias, consultas y programas autorizados están estrictamente aislados a tu cuenta y verificados en cada consulta por el servidor y las reglas de seguridad de la base de datos.
               </p>
             </section>
           )}

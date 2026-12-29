@@ -79,7 +79,7 @@ function LiteNexusMonogram({ reducedMotion }: { reducedMotion: boolean }) {
         setPointer({ x: nx, y: ny });
       }}
       onPointerLeave={() => setPointer({ x: 0, y: 0 })}
-      aria-label="Monograma N neón minimalista de NEXUS ACADEMY"
+      aria-label="Emblema interactivo minimalista de AULEVORA — Academia Digital"
     >
       <svg
         viewBox="0 0 420 420"
@@ -526,7 +526,7 @@ export function HeroScene3D({ forceLite = false }: HeroScene3DProps) {
     <div
       ref={mountRef}
       className="w-full h-full bg-transparent cursor-grab active:cursor-grabbing"
-      aria-label="Monograma 3D neón de NEXUS ACADEMY con anillo orbital"
+      aria-label="Emblema 3D interactivo de AULEVORA — Academia Digital con anillo orbital"
     />
   );
 }

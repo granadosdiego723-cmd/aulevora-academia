@@ -1,11 +1,11 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # GLOSARIO, BIBLIOGRAFÍA VERIFICADA Y RUTA DE CONTINUIDAD
-## NX-MP-101 — Creación de Videos Digitales desde Cero
-**Escuela:** NEXUS MEDIA & PRODUCTION | **Nivel:** NEXUS 01 STARTER
+## AU-MP-101 — Creación de Videos Digitales desde Cero
+**Escuela:** AULEVORA MEDIA & PRODUCTION | **Nivel:** AULEVORA 01 STARTER
 
 ---
 
@@ -80,12 +80,12 @@
 
 ## 3. Recomendaciones para continuar aprendiendo
 
-Una vez que concluyas **NX-MP-101: Creación de Videos Digitales desde Cero**, consolida tus habilidades con una progresión deliberada y sin gastos innecesarios:
+Una vez que concluyas **AU-MP-101: Creación de Videos Digitales desde Cero**, consolida tus habilidades con una progresión deliberada y sin gastos innecesarios:
 
 1. **Práctica sostenida de piezas cortas (hábito creador):** produce al menos una microcápsula de 60 segundos cada dos semanas variando el formato (un tutorial de manos en plano cenital, una microentrevista en interiores con luz de ventana y una cápsula informativa con voz en off y *B-roll*). La repetición consciente consolida mucho más que acumular teoría.
 2. **Profundiza en el manual oficial de tu editor gratuito favorito:**
    - Si elegiste **Kdenlive**, explora su manual oficial (`https://docs.kdenlive.org/`) para aprender fotogramas clave (*keyframes*), corrección básica de color y mezcla multipista.
    - Si elegiste **Shotcut**, sigue las guías en `https://www.shotcut.org/tutorials/` sobre filtros de audio (compresor, ecualización sencilla) y texto.
    - Si elegiste **DaVinci Resolve (versión gratuita)**, practica el paso del módulo *Edit* al módulo *Color* (equilibrio de blancos y contraste) y al módulo *Fairlight* (limpieza y nivelación de diálogo).
-3. **Explora la ruta formativa siguiente dentro de NEXUS MEDIA & PRODUCTION:** los fundamentos de este nivel **NEXUS 01 STARTER** preparan el terreno para futuros cursos intermedios en corrección de color básica, diseño sonoro y mezcla de voz, guionización documental/educativa avanzada, animación de títulos (*motion graphics* introductorios) y estrategia de distribución digital accesible.
+3. **Explora la ruta formativa siguiente dentro de AULEVORA MEDIA & PRODUCTION:** los fundamentos de este nivel **AULEVORA 01 STARTER** preparan el terreno para futuros cursos intermedios en corrección de color básica, diseño sonoro y mezcla de voz, guionización documental/educativa avanzada, animación de títulos (*motion graphics* introductorios) y estrategia de distribución digital accesible.
 4. **Crea tu biblioteca personal ética de recursos:** mantén organizada una carpeta permanente con tus plantillas de guion de dos columnas, listas de chequeo de rodaje y canciones verificadas `CC0`/`CC BY` o de YouTube Audio Library junto con sus textos de atribución TASL listos para usar.

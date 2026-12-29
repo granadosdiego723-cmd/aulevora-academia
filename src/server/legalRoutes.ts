@@ -356,7 +356,7 @@ export function registerLegalRoutes(app: Express): void {
       const body = req.body ?? {};
 
       const entityName = cleanText(body.entityName, 200);
-      const commercialName = cleanText(body.commercialName, 120) || 'NEXUS ACADEMY';
+      const commercialName = cleanText(body.commercialName, 120) || 'AULEVORA — Academia Digital';
       const rfc = cleanText(body.rfc, 24).toUpperCase();
       const address = cleanText(body.address, 320);
       const privacyEmail = cleanText(body.privacyEmail, 160);

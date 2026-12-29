@@ -28,7 +28,7 @@ export function NotFoundPage({ invalidPath, onNavigate }: NotFoundPageProps) {
             className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.05]"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}
           >
-            Esta página no existe en NEXUS ACADEMY
+            Esta página no existe en AULEVORA — Academia Digital
           </h1>
           <p className="text-sm sm:text-base text-[#9BA3BE] leading-relaxed max-w-xl mx-auto">
             La dirección solicitada no corresponde a ninguna sección pública ni portal autorizado de la plataforma. Verifica el enlace o continúa desde alguna de las áreas principales.
@@ -51,19 +51,19 @@ export function NotFoundPage({ invalidPath, onNavigate }: NotFoundPageProps) {
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('coleccion')}
+            onClick={() => onNavigate('catalogo')}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl nexus-btn-secondary text-sm font-medium cursor-pointer"
           >
             <BookOpen className="w-4 h-4 text-[#00E5FF]" />
-            Primera Colección (5 Cursos)
+            Programas Académicos (8)
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('catalogo')}
+            onClick={() => onNavigate('inscripciones')}
             className="inline-flex items-center gap-2 px-5 py-3 rounded-xl nexus-btn-secondary text-sm cursor-pointer"
           >
             <Compass className="w-4 h-4 text-[#C83DFF]" />
-            Catálogo Inicial
+            Comprar ($250 MXN)
           </button>
           <button
             type="button"

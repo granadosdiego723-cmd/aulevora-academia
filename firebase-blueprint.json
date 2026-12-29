@@ -308,22 +308,47 @@
     },
     "Certificate": {
       "title": "Certificate",
-      "description": "Certificado de finalización emitido por SUPER_ADMIN para un estudiante y curso.",
+      "description": "Constancia institucional de finalización emitida automáticamente tras completar módulos y aprobar el cuestionario final (mín. 7/10) o por SUPER_ADMIN.",
       "type": "object",
       "properties": {
         "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
         "courseId": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "courseCode": { "type": "string", "minLength": 3, "maxLength": 24 },
-        "courseTitle": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "collectionCode": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "courseTitle": { "type": "string", "minLength": 3, "maxLength": 160 },
         "schoolId": { "type": "string", "enum": ["ai-technology", "education-human", "design-creative", "media-production", "business-innovation"] },
         "verificationCode": { "type": "string", "minLength": 6, "maxLength": 48, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "status": { "type": "string", "enum": ["issued", "revoked"] },
         "issuedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "modality": { "type": "string", "maxLength": 80 },
+        "quizScorePercent": { "type": "number" },
+        "quizCorrectCount": { "type": "number" },
+        "quizTotalQuestions": { "type": "number" },
+        "quizVersion": { "type": "string", "maxLength": 40 },
+        "issuedAtIso": { "type": "string", "maxLength": 40 },
+        "serverSignature": { "type": "string", "minLength": 32, "maxLength": 128 },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "studentName", "courseId", "courseCode", "courseTitle", "schoolId", "verificationCode", "status", "issuedBy", "createdAt", "updatedAt"]
+    },
+    "CertificateRegistry": {
+      "title": "CertificateRegistry",
+      "description": "Registro público sin PII (sin correo ni UID) indexado por folio institucional AUL-2026-... para verificación individual de autenticidad.",
+      "type": "object",
+      "properties": {
+        "folio": { "type": "string", "pattern": "^AUL-[0-9]{4}-[A-Z0-9]{4,8}-[A-F0-9]{8}$" },
+        "certificateId": { "type": "string", "minLength": 6, "maxLength": 160 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "courseCode": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "courseTitle": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "modality": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["issued", "revoked"] },
+        "issuedAtIso": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["folio", "certificateId", "studentName", "courseCode", "courseTitle", "modality", "status", "issuedAtIso", "createdAt"]
     },
     "AuditLog": {
       "title": "AuditLog",
@@ -510,6 +535,18 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "fullName", "email", "requestType", "details", "status", "createdAt", "updatedAt"]
+    },
+    "PublicStoreConfig": {
+      "title": "PublicStoreConfig",
+      "description": "Configuración pública de tienda AULEVORA (WhatsApp oficial y mapa sanitizado de enlaces activos https://) escrita exclusivamente por SUPER_ADMIN.",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": { "type": "string", "maxLength": 18, "pattern": "^[0-9]{0,18}$" },
+        "checkoutLinksJson": { "type": "string", "maxLength": 16000 },
+        "updatedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["whatsappNumber", "checkoutLinksJson", "updatedBy", "updatedAt"]
     }
   },
   "firestore": {
@@ -519,7 +556,7 @@
     },
     "/users/{userId}/authorizedCourses/{courseId}": {
       "schema": { "$ref": "#/entities/CourseAuthorization" },
-      "description": "Cursos autorizados del estudiante visibles en NEXUS CAMPUS; escritura exclusiva de SUPER_ADMIN."
+      "description": "Cursos autorizados del estudiante visibles en AULEVORA CAMPUS; escritura exclusiva de SUPER_ADMIN."
     },
     "/courses/{courseId}/authorizations/{studentUid}": {
       "schema": { "$ref": "#/entities/CourseAuthorization" },
@@ -543,7 +580,7 @@
     },
     "/courses/{courseId}/liveSessions/{sessionId}": {
       "schema": { "$ref": "#/entities/CourseLiveSession" },
-      "description": "Calendario de clases y sesiones LIVE de {courseId}."
+      "description": "Sesiones complementarias registradas en {courseId}."
     },
     "/instructorAssignments/{assignmentId}": {
       "schema": { "$ref": "#/entities/InstructorAssignment" },
@@ -555,11 +592,11 @@
     },
     "/managedCourses/{courseId}": {
       "schema": { "$ref": "#/entities/ManagedCourse" },
-      "description": "Cursos creados y publicados por SUPER_ADMIN en NEXUS ADMIN."
+      "description": "Cursos gestionados por SUPER_ADMIN en AULEVORA ADMIN."
     },
     "/managedWorkshops/{workshopId}": {
       "schema": { "$ref": "#/entities/ManagedWorkshop" },
-      "description": "Talleres creados y publicados por SUPER_ADMIN en NEXUS ADMIN."
+      "description": "Talleres históricos gestionados por SUPER_ADMIN."
     },
     "/memberships/{membershipId}": {
       "schema": { "$ref": "#/entities/Membership" },
@@ -571,7 +608,11 @@
     },
     "/certificates/{certificateId}": {
       "schema": { "$ref": "#/entities/Certificate" },
-      "description": "Certificados emitidos por SUPER_ADMIN visibles al titular y SUPER_ADMIN."
+      "description": "Constancias institucionales emitidas automáticamente tras completar módulos y aprobar cuestionario final o por SUPER_ADMIN; visibles solo al titular y SUPER_ADMIN."
+    },
+    "/certificateRegistry/{folio}": {
+      "schema": { "$ref": "#/entities/CertificateRegistry" },
+      "description": "Registro público de verificación individual por folio (get único sin list público y sin correo/UID)."
     },
     "/enrollments/{enrollmentId}": {
       "schema": { "$ref": "#/entities/EnrollmentApplication" },
@@ -579,7 +620,7 @@
     },
     "/workshopRegistrations/{registrationId}": {
       "schema": { "$ref": "#/entities/WorkshopRegistration" },
-      "description": "Pre-registros en NEXUS WORKSHOPS aislados por usuario y consultables por SUPER_ADMIN."
+      "description": "Pre-registros históricos aislados por usuario y consultables por SUPER_ADMIN."
     },
     "/contactInquiries/{inquiryId}": {
       "schema": { "$ref": "#/entities/ContactInquiry" },
@@ -591,11 +632,15 @@
     },
     "/platformSettings/{settingId}": {
       "schema": { "$ref": "#/entities/PlatformSettings" },
-      "description": "Controles de gobernanza privados exclusivos de SUPER_ADMIN en NEXUS CONTROL."
+      "description": "Controles de gobernanza privados exclusivos de SUPER_ADMIN en AULEVORA CONTROL."
+    },
+    "/paymentSettings/publicStore": {
+      "schema": { "$ref": "#/entities/PublicStoreConfig" },
+      "description": "Configuración pública de tienda AULEVORA (WhatsApp y enlaces activos de compra); lectura pública sin PII y escritura exclusiva de SUPER_ADMIN."
     },
     "/legalDocuments/{docSlug}": {
       "schema": { "$ref": "#/entities/LegalDocument" },
-      "description": "Documentos legales y políticas públicas de NEXUS ACADEMY (lectura pública sin PII; edición y publicación exclusiva de SUPER_ADMIN)."
+      "description": "Documentos legales y políticas públicas de AULEVORA — Academia Digital (lectura pública sin PII; edición y publicación exclusiva de SUPER_ADMIN)."
     },
     "/legalDocuments/{docSlug}/versions/{versionId}": {
       "schema": { "$ref": "#/entities/LegalDocumentVersion" },

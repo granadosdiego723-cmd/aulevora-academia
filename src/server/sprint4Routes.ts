@@ -305,7 +305,7 @@ export function registerSprint4Routes(app: Express): void {
         const level =
           typeof req.body?.level === 'string'
             ? req.body.level.trim().slice(0, 48)
-            : 'NEXUS 01 — STARTER';
+            : 'AULEVORA 01 — STARTER';
         const durationLabel =
           typeof req.body?.durationLabel === 'string'
             ? req.body.durationLabel.trim().slice(0, 64)
@@ -768,7 +768,7 @@ export function registerSprint4Routes(app: Express): void {
         const referenceCode =
           typeof req.body?.referenceCode === 'string' && req.body.referenceCode.trim()
             ? req.body.referenceCode.trim().slice(0, 64)
-            : `NX-PAY-${Date.now().toString().slice(-6)}`;
+            : `AU-PAY-${Date.now().toString().slice(-6)}`;
 
         if (!SAFE_ID_REGEX.test(userId) || concept.length < 3) {
           res.status(400).json({ error: 'Selecciona estudiante y concepto de pago válido.' });
@@ -911,7 +911,7 @@ export function registerSprint4Routes(app: Express): void {
 
         const studentName = readFsString(userDoc, 'displayName') || 'Estudiante';
         const certId = `cert_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
-        const verificationCode = `NX-CERT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+        const verificationCode = `AU-CERT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
 
         const writes: FirestoreCommitWrite[] = [
           {

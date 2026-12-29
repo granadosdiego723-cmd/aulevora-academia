@@ -1,8 +1,10 @@
 import { initializeApp } from 'firebase/app';
 import {
+  browserLocalPersistence,
   getAuth,
   getRedirectResult,
   GoogleAuthProvider,
+  setPersistence,
   signInWithPopup,
   signInWithRedirect,
   signOut,
@@ -48,8 +50,15 @@ import type {
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: 'select_account' });
+export const persistenceReady = setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+function createGoogleProvider(forceSelectAccount = false): GoogleAuthProvider {
+  const provider = new GoogleAuthProvider();
+  if (forceSelectAccount) {
+    provider.setCustomParameters({ prompt: 'select_account' });
+  }
+  return provider;
+}
 
 // Used solely to align initial profile document creation with Firestore Rules.
 // Authoritative SUPER_ADMIN enforcement lives in Cloud Firestore Rules and Express JWT verification.
@@ -103,7 +112,7 @@ export function handleFirestoreError(
   };
 
   // Minimized diagnostic log: strictly zero emails, zero UIDs, zero tokens, zero identity metadata
-  console.error('[NEXUS Data Error]', JSON.stringify(minimizedLog));
+  console.error('[AULEVORA Data Error]', JSON.stringify(minimizedLog));
 
   const friendlyMessage =
     errorCode === 'permission-denied'
@@ -141,9 +150,13 @@ function normalizeUserRole(val: unknown): UserRole {
   return 'STUDENT';
 }
 
-export async function signInWithGoogle(): Promise<User | null> {
+export async function signInWithGoogle(options?: {
+  forceSelectAccount?: boolean;
+}): Promise<User | null> {
+  await persistenceReady;
+  const provider = createGoogleProvider(Boolean(options?.forceSelectAccount));
   try {
-    const credential = await signInWithPopup(auth, googleProvider);
+    const credential = await signInWithPopup(auth, provider);
     return credential.user;
   } catch (err) {
     const code =
@@ -152,27 +165,40 @@ export async function signInWithGoogle(): Promise<User | null> {
         : '';
     // Automatic graceful fallback to redirect when popups are blocked (common on mobile browsers)
     if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-      await signInWithRedirect(auth, googleProvider);
+      await signInWithRedirect(auth, provider);
       return null;
     }
     throw err;
   }
 }
 
-export async function completeGoogleRedirectSignIn(): Promise<User | null> {
+export async function switchGoogleAccount(): Promise<User | null> {
+  return signInWithGoogle({ forceSelectAccount: true });
+}
+
+export async function completeGoogleRedirectSignIn(): Promise<{
+  user: User | null;
+  errorCode?: string;
+}> {
   try {
     const result = await getRedirectResult(auth);
-    return result?.user ?? null;
-  } catch {
-    return null;
+    return { user: result?.user ?? null };
+  } catch (err) {
+    const errorCode =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : 'auth/redirect-failed';
+    return { user: null, errorCode };
   }
 }
 
 export async function signOutUser(): Promise<void> {
+  syncedProfileSignatures.clear();
   await signOut(auth);
 }
 
 const inFlightProfileSyncs = new Map<string, Promise<void>>();
+const syncedProfileSignatures = new Map<string, string>();
 
 async function performUserProfileSync(user: User): Promise<void> {
   if (!user.uid || !user.email) return;
@@ -203,6 +229,13 @@ async function performUserProfileSync(user: User): Promise<void> {
         updatedAt: serverTimestamp(),
       });
     } else if (typeof existingData.role === 'string' && typeof existingData.status === 'string') {
+      const unchanged =
+        existingData.displayName === displayName &&
+        existingData.email === email &&
+        (existingData.photoURL ?? '') === photoURL;
+      if (unchanged) {
+        return;
+      }
       await updateDoc(ref, {
         displayName,
         email,
@@ -254,13 +287,21 @@ async function performUserProfileSync(user: User): Promise<void> {
 
 export async function syncUserProfile(user: User): Promise<void> {
   if (!user.uid || !user.email) return;
+  const signature = `${user.uid}|${user.displayName || ''}|${user.email}|${user.photoURL || ''}`;
+  if (syncedProfileSignatures.get(user.uid) === signature) {
+    return;
+  }
   const existingPromise = inFlightProfileSyncs.get(user.uid);
   if (existingPromise) {
     return existingPromise;
   }
-  const syncPromise = performUserProfileSync(user).finally(() => {
-    inFlightProfileSyncs.delete(user.uid);
-  });
+  const syncPromise = performUserProfileSync(user)
+    .then(() => {
+      syncedProfileSignatures.set(user.uid, signature);
+    })
+    .finally(() => {
+      inFlightProfileSyncs.delete(user.uid);
+    });
   inFlightProfileSyncs.set(user.uid, syncPromise);
   return syncPromise;
 }
@@ -656,7 +697,7 @@ export async function getPlatformSettings(): Promise<PlatformSettingsRecord> {
         admissionsOpen: true,
         facultyPublishingEnabled: true,
         governanceNotice:
-          'Catálogo inicial NEXUS 01 — STARTER activo con acceso controlado por rol.',
+          'Catálogo oficial AULEVORA (8 programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.',
         updatedBy: 'Sin modificar aún',
         updatedAt: null,
       };

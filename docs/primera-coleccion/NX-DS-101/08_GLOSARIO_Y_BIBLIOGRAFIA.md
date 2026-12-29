@@ -1,10 +1,10 @@
-> **NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA**
+> **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
 > **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-# Glosario y Bibliografía Verificada — `NX-DS-101`
+# Glosario y Bibliografía Verificada — `AU-DS-101`
 
 **Curso:** Fundamentos del Diseño Gráfico desde Cero  
-**Escuela:** NEXUS DESIGN & CREATIVE | **Nivel:** NEXUS 01 STARTER  
+**Escuela:** AULEVORA DESIGN & CREATIVE | **Nivel:** AULEVORA 01 STARTER  
 **Fecha de verificación documental:** `2026-12-26`
 
 ---
@@ -86,7 +86,7 @@ Todas las referencias y herramientas incluidas a continuación fueron verificada
 
 ## 3. Recomendaciones para Continuar Aprendiendo
 
-Una vez concluido `NX-DS-101`, puedes fortalecer y expandir tus competencias siguiendo esta ruta práctica progresiva:
+Una vez concluido `AU-DS-101`, puedes fortalecer y expandir tus competencias siguiendo esta ruta práctica progresiva:
 
 1. **Práctica deliberada de rediseño semanal:** Selecciona una pieza cotidiana que encuentres en la calle o en redes (un menú, un aviso vecinal, un volante) y rediséñala en 30 minutos aplicando retícula, jerarquía, tipografía limpia y contraste WCAG 2.2. Compara el "antes" y el "después".
 2. **Profundización tipográfica gratuita:** Explora los módulos *Choosing Type*, *Using Type* y *Readability & Accessibility* de **Google Fonts Knowledge** (`https://fonts.google.com/knowledge`) y experimenta con fuentes variables y escalas editoriales.
@@ -95,4 +95,4 @@ Una vez concluido `NX-DS-101`, puedes fortalecer y expandir tus competencias sig
    - **Diseño de interfaces digitales (UI/UX):** Continúa hacia sistemas de diseño, componentes reutilizables, prototipado interactivo y pruebas de usabilidad en Figma o Penpot.
    - **Diseño editorial e identidad avanzada:** Profundiza en sistemas de retículas modulares complejas, libros, revistas y manuales de marca con *Graphic Design: The New Basics* (Lupton & Phillips, 2015) y *Thinking with Type* (Lupton, 2024).
    - **Accesibilidad digital avanzada:** Estudia las guías de comprensión oficial del W3C WCAG 2.2 (`https://www.w3.org/TR/WCAG22/`) aplicadas a documentos PDF accesibles, infografías y diseño web inclusivo.
-5. **Construcción de portafolio:** Publica 2 o 3 proyectos breves (empezando por tu Proyecto Integrador de `NX-DS-101`) explicando no solo la imagen final, sino el **problema comunicativo inicial**, tus **decisiones de color/tipografía/accesibilidad** y el **resultado final en contexto**.
+5. **Construcción de portafolio:** Publica 2 o 3 proyectos breves (empezando por tu Proyecto Integrador de `AU-DS-101`) explicando no solo la imagen final, sino el **problema comunicativo inicial**, tus **decisiones de color/tipografía/accesibilidad** y el **resultado final en contexto**.

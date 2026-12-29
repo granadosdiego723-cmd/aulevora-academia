@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 4: Inteligencia artificial como herramienta creativa
-**Curso:** Creación de Novelas con Inteligencia Artificial (`NX-WR-101`) | **Nivel:** NEXUS 01 STARTER | **Escuela:** NEXUS Media & Production
+**Curso:** Creación de Novelas con Inteligencia Artificial (`AU-WR-101`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA Media & Production
 
 ---
 
@@ -31,7 +31,7 @@ Has llegado al Módulo 4 después de hacer algo fundamental: **pensar, decidir y
 
 En cambio, cuando ya sabes qué historia quieres contar, quiénes son tus personajes y qué necesita lograr cada capítulo, la inteligencia artificial cambia por completo de lugar: deja de ser un "escritor fantasma automático" y se convierte en **una mesa de trabajo interactiva** —similar a un cuaderno inteligente, un interlocutor de lluvia de ideas o un primer lector crítico disponible a cualquier hora—.
 
-En este módulo practicarás un principio irrenunciable de `NX-WR-101`: **la IA es una herramienta de apoyo creativo y editorial; nunca sustituye tu creatividad, tu criterio, tu sensibilidad ni tu revisión humana**. Tú diriges, preguntas, descartas, eliges y reescribes con tu propia voz.
+En este módulo practicarás un principio irrenunciable de `AU-WR-101`: **la IA es una herramienta de apoyo creativo y editorial; nunca sustituye tu creatividad, tu criterio, tu sensibilidad ni tu revisión humana**. Tú diriges, preguntas, descartas, eliges y reescribes con tu propia voz.
 
 **Relación curricular:**
 - **Módulo anterior:** En el **Módulo 3** construiste el mapa de tres actos y tu escaleta de capítulos.

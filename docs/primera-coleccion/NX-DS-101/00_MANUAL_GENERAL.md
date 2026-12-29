@@ -1,10 +1,10 @@
-> **NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA**
+> **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
 > **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 > **Nota de validez:** Este documento corresponde a una propuesta académica interna de formación continua y desarrollo de habilidades digitales. No cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
-# Manual General del Curso: Fundamentos del Diseño Gráfico desde Cero (`NX-DS-101`)
+# Manual General del Curso: Fundamentos del Diseño Gráfico desde Cero (`AU-DS-101`)
 
-**Escuela:** NEXUS DESIGN & CREATIVE  
+**Escuela:** AULEVORA DESIGN & CREATIVE  
 **Eslogan institucional:** *Aprende. Desarrolla. Transforma.*  
 **Método pedagógico:** Aprender → Aplicar → Crear  
 **Misión institucional:** *"Crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI."*
@@ -15,11 +15,11 @@
 
 | Campo | Especificación |
 | :--- | :--- |
-| **Institución** | NEXUS ACADEMY |
-| **Escuela** | NEXUS DESIGN & CREATIVE |
-| **Código del curso** | `NX-DS-101` |
+| **Institución** | AULEVORA — Academia Digital |
+| **Escuela** | AULEVORA DESIGN & CREATIVE |
+| **Código del curso** | `AU-DS-101` |
 | **Nombre oficial** | Fundamentos del Diseño Gráfico desde Cero |
-| **Nivel académico interno** | NEXUS 01 STARTER (Nivel inicial, sin prerrequisitos previos de diseño) |
+| **Nivel académico interno** | AULEVORA 01 STARTER (Nivel inicial, sin prerrequisitos previos de diseño) |
 | **Modalidad** | Autogestiva y en línea |
 | **Duración total estimada** | 12 horas (6 módulos × 2 horas por módulo) |
 | **Estructura didáctica** | 6 módulos, 18 lecciones (3 lecciones por módulo), 6 actividades prácticas, 6 evaluaciones modulares, 1 examen diagnóstico, 1 proyecto integrador y 1 examen final |
@@ -35,7 +35,7 @@
 
 En un entorno digital y productivo donde cada proyecto educativo, comunitario, profesional o emprendedor se comunica mediante interfaces, presentaciones, redes sociales, documentos e impresos, saber diseñar con criterio ya no es una competencia exclusiva de especialistas. Comprender cómo funciona la comunicación visual permite ordenar información compleja, reducir la ambigüedad y transmitir mensajes claros, accesibles y coherentes.
 
-Desde la escuela **NEXUS DESIGN & CREATIVE**, **NEXUS ACADEMY** presenta el curso **Fundamentos del Diseño Gráfico desde Cero (`NX-DS-101`)** como puerta de entrada formativa al ecosistema creativo de nivel **NEXUS 01 STARTER**. En alineación con nuestra misión —*"Crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*— y nuestro lema *Aprende. Desarrolla. Transforma.*, este programa está estructurado para que cualquier estudiante sin experiencia previa construya bases sólidas y transferibles, evitando depender de plantillas repetitivas o de una sola plataforma comercial.
+Desde la escuela **AULEVORA DESIGN & CREATIVE**, **AULEVORA — Academia Digital** presenta el curso **Fundamentos del Diseño Gráfico desde Cero (`AU-DS-101`)** como puerta de entrada formativa al ecosistema creativo de nivel **AULEVORA 01 STARTER**. En alineación con nuestra misión —*"Crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*— y nuestro lema *Aprende. Desarrolla. Transforma.*, este programa está estructurado para que cualquier estudiante sin experiencia previa construya bases sólidas y transferibles, evitando depender de plantillas repetitivas o de una sola plataforma comercial.
 
 A través del método **Aprender → Aplicar → Crear**, el estudiantado primero comprende las reglas que explican por qué una pieza gráfica comunica bien o fracasa (Aprender), después ejercita cada principio mediante prácticas acotadas y verificables (Aplicar), y finalmente integra todo el proceso en el desarrollo de una identidad visual básica y un kit de piezas gráficas funcionales (Crear).
 
@@ -43,7 +43,7 @@ A través del método **Aprender → Aplicar → Crear**, el estudiantado primer
 
 ## 3. Descripción del curso
 
-**Fundamentos del Diseño Gráfico desde Cero (`NX-DS-101`)** es un curso autogestivo de 12 horas diseñado para introducir paso a paso los conceptos, principios, criterios técnicos y flujos de trabajo esenciales del diseño gráfico contemporáneo.
+**Fundamentos del Diseño Gráfico desde Cero (`AU-DS-101`)** es un curso autogestivo de 12 horas diseñado para introducir paso a paso los conceptos, principios, criterios técnicos y flujos de trabajo esenciales del diseño gráfico contemporáneo.
 
 A lo largo de seis módulos progresivos, la persona estudiante recorre el ciclo completo de producción gráfica inicial: desde comprender qué es el diseño gráfico y cómo opera la comunicación visual mediante los elementos básicos (punto, línea, forma, textura, espacio y color), hasta dominar principios de composición, percepción de Gestalt, jerarquía visual, tipografía funcional, teoría del color y accesibilidad de contraste basada en las Pautas de Accesibilidad para el Contenido Web del W3C (W3C, 2023). Posteriormente, el curso aborda la composición de imágenes, la diferencia técnica entre mapas de bits y gráficos vectoriales, los modelos de color RGB y CMYK, la resolución y los formatos de exportación (PNG, JPG, SVG y PDF), para culminar en el diseño coherente de piezas gráficas y un sistema básico de identidad visual.
 
@@ -71,7 +71,7 @@ Al finalizar el curso, el estudiante diseñará piezas gráficas funcionales y u
 
 ## 6. Resultados de aprendizaje medibles
 
-Al concluir satisfactoriamente `NX-DS-101`, la persona estudiante será capaz de:
+Al concluir satisfactoriamente `AU-DS-101`, la persona estudiante será capaz de:
 
 1. **Diferenciar** el diseño gráfico como disciplina de comunicación visual orientada a objetivos frente a la expresión artística libre o la decoración, identificando los elementos básicos (punto, línea, forma, textura, espacio y color) presentes en piezas reales.
 2. **Estructurar** composiciones visuales equilibradas y escaneables aplicando los principios de contraste, alineación, repetición, proximidad, equilibrio, espacio negativo, leyes de Gestalt y retículas básicas para guiar el recorrido de lectura.
@@ -95,7 +95,7 @@ Este curso está dirigido a estudiantes, emprendedores, docentes, comunicadores,
 
 ## 8. Perfil de egreso
 
-La persona egresada de `NX-DS-101` cuenta con criterio visual introductorio y autonomía operativa para:
+La persona egresada de `AU-DS-101` cuenta con criterio visual introductorio y autonomía operativa para:
 
 - Analizar y diagnosticar problemas de legibilidad, desorden compositivo, contraste deficiente o inconsistencia visual en piezas propias y ajenas.
 - Diseñar publicaciones digitales, encabezados, volantes informativos, presentaciones y materiales promocionales claros y visualmente ordenados sin depender de plantillas sin criterio.
@@ -140,7 +140,7 @@ Cada módulo tiene una duración estimada de **2 horas (120 minutos)** distribui
 
 ## 11. Sistema de evaluación unificado
 
-La evaluación en `NX-DS-101` es formativa y sumativa, orientada a verificar tanto la comprensión conceptual como la capacidad de producir piezas gráficas reales y técnicamente correctas.
+La evaluación en `AU-DS-101` es formativa y sumativa, orientada a verificar tanto la comprensión conceptual como la capacidad de producir piezas gráficas reales y técnicamente correctas.
 
 | Componente evaluativo | Instrumentos incluidos | Peso sobre la calificación final |
 | :--- | :--- | :---: |
@@ -151,7 +151,7 @@ La evaluación en `NX-DS-101` es formativa y sumativa, orientada a verificar tan
 
 - **Evaluación diagnóstica (0 %):** Se realiza antes de iniciar el Módulo 1 para que la persona estudiante identifique su punto de partida. No afecta la calificación final.
 - **Calificación mínima aprobatoria propuesta:** **70 / 100 puntos** (requisito sugerido adicional: obtener al menos 60 % en el proyecto integrador para asegurar la evidencia práctica de competencias).
-- **Naturaleza de la constancia y validez:** Este esquema constituye una **propuesta académica interna** de NEXUS ACADEMY para el seguimiento del aprendizaje dentro de su Primera Colección Académica. No sustituye estudios formales ni otorga RVOE, cédula, acreditación oficial ni reconocimiento externo.
+- **Naturaleza de la constancia y validez:** Este esquema constituye una **propuesta académica interna** de AULEVORA — Academia Digital para el seguimiento del aprendizaje dentro de su Primera Colección Académica. No sustituye estudios formales ni otorga RVOE, cédula, acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -189,7 +189,7 @@ Marca cada casilla a medida que avances de forma autogestiva por el curso y regi
 
 ## 14. Resumen académico del curso
 
-`NX-DS-101: Fundamentos del Diseño Gráfico desde Cero` establece las bases conceptuales, estéticas, accesibles y técnicas de la comunicación visual moderna en un formato autogestivo de 12 horas. Sus contenidos se apoyan en fuentes primarias y bibliografía de referencia verificada (`2026-12-26`), incluyendo el marco de Canva Design School y Canva Help Center, la especificación oficial W3C WCAG 2.2, Google Fonts Knowledge, documentación técnica de Adobe y MDN Web Docs, materiales de la Interaction Design Foundation (IxDF) y textos clásicos de Ellen Lupton, Jennifer Cole Phillips y Robin Williams. Al priorizar principios universales y herramientas gratuitas o de código abierto, el curso equipa al estudiante con competencias duraderas y un primer proyecto de identidad visual básica listo para su portafolio inicial.
+`AU-DS-101: Fundamentos del Diseño Gráfico desde Cero` establece las bases conceptuales, estéticas, accesibles y técnicas de la comunicación visual moderna en un formato autogestivo de 12 horas. Sus contenidos se apoyan en fuentes primarias y bibliografía de referencia verificada (`2026-12-26`), incluyendo el marco de Canva Design School y Canva Help Center, la especificación oficial W3C WCAG 2.2, Google Fonts Knowledge, documentación técnica de Adobe y MDN Web Docs, materiales de la Interaction Design Foundation (IxDF) y textos clásicos de Ellen Lupton, Jennifer Cole Phillips y Robin Williams. Al priorizar principios universales y herramientas gratuitas o de código abierto, el curso equipa al estudiante con competencias duraderas y un primer proyecto de identidad visual básica listo para su portafolio inicial.
 
 ### Referencias clave del manual
 - Adobe. (2026). *Color models and color spaces* (`https://helpx.adobe.com/support/color-models-and-color-spaces.html`); *Raster vs. Vector* (`https://www.adobe.com/creativecloud/file-types/image/comparison/raster-vs-vector.html`); *Image file types* (`https://www.adobe.com/express/discover/tips/image-file-types`). Consultado el `2026-12-26`.

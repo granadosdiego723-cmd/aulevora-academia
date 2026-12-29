@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* AULEVORA — Academia Digital Typography */
-  --font-display: "Space Grotesk", "Sora", sans-serif;
-  --font-accent: "Sora", "Space Grotesk", sans-serif;
-  --font-editorial: "Sora", "Space Grotesk", sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* AULEVORA — Editorial Academic Typography (Archivo + Source Sans 3 + IBM Plex Mono) */
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-accent: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* AULEVORA Dark Futuristic Premium Palette (Deep Black + Graphite + Charcoal + Electric Blue + Intense Red) */
   --color-au-bg: #060913;
@@ -67,7 +67,7 @@
     color: var(--au-text-primary);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -82,7 +82,7 @@
     font-family: var(--font-display);
     color: #FFFFFF;
     text-wrap: balance;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   a {
@@ -142,6 +142,10 @@
 .font-mono-tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.au-prose-measure {
+  max-width: 72ch;
 }
 
 .hairline-border {
@@ -231,12 +235,12 @@
 .nexus-btn-primary {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 60%, #1E40AF 100%);
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 65%, #1E3A8A 100%);
   color: #FFFFFF !important;
-  border: 1px solid rgba(96, 165, 250, 0.45);
+  border: 1px solid rgba(96, 165, 250, 0.5);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 12px 28px -12px rgba(37, 99, 235, 0.72);
+    0 12px 28px -12px rgba(29, 78, 216, 0.72);
   transition:
     transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 220ms ease,
@@ -263,9 +267,9 @@
 .au-btn-red {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #EF4444 0%, #DC2626 65%, #B91C1C 100%);
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 60%, #991B1B 100%);
   color: #FFFFFF !important;
-  border: 1px solid rgba(248, 113, 113, 0.45);
+  border: 1px solid rgba(248, 113, 113, 0.5);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 12px 28px -12px rgba(220, 38, 38, 0.65);
@@ -413,64 +417,66 @@
   color: #1D4ED8 !important;
 }
 
-/* Harmonize legacy light badges/cards into crisp dark-mode high-contrast surfaces */
-.bg-white,
-.bg-\[\#F6F8FC\],
-.bg-\[\#F8FAFC\] {
-  background-color: var(--surface-elevated) !important;
-  color: var(--text-on-dark) !important;
-}
+/* Harmonize legacy light badges/cards into crisp dark-mode high-contrast surfaces on screen only */
+@media screen {
+  .bg-white,
+  .bg-\[\#F6F8FC\],
+  .bg-\[\#F8FAFC\] {
+    background-color: var(--surface-elevated) !important;
+    color: var(--text-on-dark) !important;
+  }
 
-.bg-emerald-50 {
-  background-color: rgba(16, 185, 129, 0.16) !important;
-  color: #A7F3D0 !important;
-}
+  .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.16) !important;
+    color: #A7F3D0 !important;
+  }
 
-.bg-rose-50 {
-  background-color: rgba(239, 68, 68, 0.16) !important;
-  color: #FECACA !important;
-}
+  .bg-rose-50 {
+    background-color: rgba(239, 68, 68, 0.16) !important;
+    color: #FECACA !important;
+  }
 
-.text-emerald-700 {
-  color: #6EE7B7 !important;
-}
+  .text-emerald-700 {
+    color: #6EE7B7 !important;
+  }
 
-.text-rose-700 {
-  color: #FCA5A5 !important;
-}
+  .text-rose-700 {
+    color: #FCA5A5 !important;
+  }
 
-.text-\[\#0F172A\],
-.text-slate-900,
-.text-gray-900,
-.text-black {
-  color: #F5F7FA !important;
-}
+  .text-\[\#0F172A\],
+  .text-slate-900,
+  .text-gray-900,
+  .text-black {
+    color: #F5F7FA !important;
+  }
 
-.text-\[\#475569\],
-.text-slate-600,
-.text-slate-700,
-.text-gray-600 {
-  color: #C4CAD4 !important;
-}
+  .text-\[\#475569\],
+  .text-slate-600,
+  .text-slate-700,
+  .text-gray-600 {
+    color: #C4CAD4 !important;
+  }
 
-.text-\[\#64748B\],
-.text-slate-500,
-.text-gray-500 {
-  color: #AEB8C6 !important;
-}
+  .text-\[\#64748B\],
+  .text-slate-500,
+  .text-gray-500 {
+    color: #AEB8C6 !important;
+  }
 
-.text-\[\#9BA3BE\] {
-  color: #C4CAD4 !important;
-}
+  .text-\[\#9BA3BE\] {
+    color: #C4CAD4 !important;
+  }
 
-.text-\[\#00E5FF\],
-.text-\[\#22F3FF\] {
-  color: #60A5FA !important;
-}
+  .text-\[\#00E5FF\],
+  .text-\[\#22F3FF\] {
+    color: #60A5FA !important;
+  }
 
-.border-slate-200,
-.border-slate-100 {
-  border-color: #243049 !important;
+  .border-slate-200,
+  .border-slate-100 {
+    border-color: #243049 !important;
+  }
 }
 
 /* Explicit Light-Surface Official Google OAuth Button (Dark Navy text on Pure White) */
@@ -500,25 +506,7 @@
 }
 
 .animate-au-drift {
-  animation: au-ambient-drift 14s ease-in-out infinite;
-}
-
-@keyframes nexus-orbit-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes nexus-orbit-counter {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-.animate-nexus-orbit {
-  animation: nexus-orbit-spin 2.4s linear infinite;
-}
-
-.animate-nexus-orbit-reverse {
-  animation: nexus-orbit-counter 3.6s linear infinite;
+  animation: au-ambient-drift 18s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

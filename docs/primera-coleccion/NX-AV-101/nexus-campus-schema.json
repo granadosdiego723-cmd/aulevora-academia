@@ -1,11 +1,11 @@
 {
-  "editorial_status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna de educación continua de NEXUS ACADEMY sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "editorial_status": "BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta académica interna de educación continua de AULEVORA — Academia Digital sin RVOE, acreditación oficial ni reconocimiento externo.",
   "course_id": "nx-av-101",
   "course_code": "NX-AV-101",
   "title": "Creación de Videos con Inteligencia Artificial",
   "school": "NEXUS Media & Production",
-  "co_school": "NEXUS AI & Technology",
-  "level": "NEXUS 01 STARTER",
+  "co_school": "AULEVORA — Inteligencia Artificial y Tecnología",
+  "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea",
   "price_mxn": 250,
   "description": "Curso introductorio autogestivo en línea de 10 horas (5 módulos, 15 lecciones) enfocado en principios transferibles de dirección audiovisual y producción asistida por inteligencia artificial: fundamentos y límites reales de la generación audiovisual con IA, tipos de herramientas y uso ético, formatos 9:16 y 16:9, guion a dos columnas y storyboard, diseño de personajes y dirección artística con fotogramas clave, dirección de movimiento de cámara y control de artefactos, montaje audiovisual, mezcla sonora, subtítulos accesibles y exportación estándar sin herramientas de pago obligatorias.",
@@ -908,6 +908,6 @@
       "Completar las 5 evaluaciones de módulo y el examen final integrador de 20 reactivos.",
       "Entregar el Proyecto Integrador (Video Corto Terminado en MP4 con guion, storyboard, dirección de arte, bitácora y nota ética)."
     ],
-    "institutional_notice": "Propuesta académica interna de educación continua de NEXUS ACADEMY en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+    "institutional_notice": "Propuesta académica interna de educación continua de AULEVORA — Academia Digital en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
   }
 }

@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **NEXUS ACADEMY**. Su estructura, escala de evaluación y propuesta formativa constituyen un programa de educación continua de carácter académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
+> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **AULEVORA — Academia Digital**. Su estructura, escala de evaluación y propuesta formativa constituyen un programa de educación continua de carácter académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
 # MANUAL GENERAL DEL CURSO
-## Creación de Videos con Inteligencia Artificial (`NX-AV-101`)
+## Creación de Videos con Inteligencia Artificial (`AU-AV-101`)
 
 ---
 
@@ -14,11 +14,11 @@
 
 | Campo | Detalle |
 | :--- | :--- |
-| **Institución** | NEXUS ACADEMY |
-| **Escuela** | NEXUS Media & Production · AI & Technology |
-| **Código del curso** | `NX-AV-101` |
+| **Institución** | AULEVORA — Academia Digital |
+| **Escuela** | AULEVORA Media & Production · AI & Technology |
+| **Código del curso** | `AU-AV-101` |
 | **Nombre del curso** | Creación de Videos con Inteligencia Artificial |
-| **Nivel** | NEXUS 01 STARTER |
+| **Nivel** | AULEVORA 01 STARTER |
 | **Modalidad** | Autogestiva y en línea (educación continua sin RVOE) |
 | **Duración total** | 10 horas (5 módulos × 2 horas; 15 lecciones) |
 | **Cuota de referencia institucional** | $250 MXN (educación continua) |
@@ -33,19 +33,19 @@
 
 ## 2. Presentación institucional
 
-**NEXUS ACADEMY** nace con la misión de *"crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el principio rector **Aprende. Desarrolla. Transforma.**, cada curso de la **Primera Colección Académica** sigue el método pedagógico **Aprender → Aplicar → Crear**:
+**AULEVORA — Academia Digital** nace con la misión de *"crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el principio rector **Aprende. Desarrolla. Transforma.**, cada curso de la **Primera Colección Académica** sigue el método pedagógico **Aprender → Aplicar → Crear**:
 
 1. **Aprender:** Comprender fundamentos sólidos de lenguaje audiovisual, dirección creativa y generación multimedia asistida por inteligencia artificial, separando capacidades reales de mitos o promesas exageradas.
 2. **Aplicar:** Trasladar los principios a ejercicios estructurados de guion, storyboard, diseño de personajes, generación controlada de clips y edición básica utilizando herramientas accesibles.
 3. **Crear:** Integrar los aprendizajes en un entregable tangible y original: un **Video Corto Terminado** (30 a 60 segundos) respaldado por su guion, escenas, diseño sonoro, subtítulos accesibles y exportación lista para publicación en formato vertical (9:16) u horizontal (16:9).
 
-Articulado de manera interdisciplinaria entre **NEXUS Media & Production** y **NEXUS AI & Technology**, el curso **NX-AV-101: Creación de Videos con Inteligencia Artificial** abre la ruta **NEXUS 01 STARTER** para personas que desean producir piezas audiovisuales claras, coherentes y éticas combinando criterio humano con herramientas generativas modernas.
+Articulado de manera interdisciplinaria entre **AULEVORA Media & Production** y **AULEVORA & Technology**, el curso **AU-AV-101: Creación de Videos con Inteligencia Artificial** abre la ruta **AULEVORA 01 STARTER** para personas que desean producir piezas audiovisuales claras, coherentes y éticas combinando criterio humano con herramientas generativas modernas.
 
 ---
 
 ## 3. Descripción del curso
 
-**Creación de Videos con Inteligencia Artificial (`NX-AV-101`)** es un curso autogestivo en línea de **10 horas** diseñado para principiantes sin experiencia previa en cine, edición profesional ni herramientas de inteligencia artificial. A lo largo de **5 módulos** y **15 lecciones**, el estudiante recorre de forma ordenada todo el flujo de producción audiovisual asistida por IA: desde comprender cómo funcionan los sistemas generativos de imagen y video —incluyendo sus alcances y limitaciones reales—, hasta escribir un guion breve, dibujar un storyboard funcional, diseñar personajes y escenarios con coherencia visual, dirigir secuencias en movimiento, detectar artefactos visuales, montar los clips en un editor tradicional, integrar voz, música y subtítulos accesibles, y exportar el video en el formato adecuado para su canal de publicación.
+**Creación de Videos con Inteligencia Artificial (`AU-AV-101`)** es un curso autogestivo en línea de **10 horas** diseñado para principiantes sin experiencia previa en cine, edición profesional ni herramientas de inteligencia artificial. A lo largo de **5 módulos** y **15 lecciones**, el estudiante recorre de forma ordenada todo el flujo de producción audiovisual asistida por IA: desde comprender cómo funcionan los sistemas generativos de imagen y video —incluyendo sus alcances y limitaciones reales—, hasta escribir un guion breve, dibujar un storyboard funcional, diseñar personajes y escenarios con coherencia visual, dirigir secuencias en movimiento, detectar artefactos visuales, montar los clips en un editor tradicional, integrar voz, música y subtítulos accesibles, y exportar el video en el formato adecuado para su canal de publicación.
 
 A diferencia de tutoriales centrados en trucos pasajeros de una sola aplicación, este curso enseña **principios transferibles de dirección audiovisual y producción asistida por IA**. Las plataformas cambian de interfaz, funciones y condiciones de acceso con rapidez; por ello, el programa distingue de forma neutral entre capas gratuitas y planes de pago sin prometer cuotas fijas ni funciones inexistentes, y entrena el criterio humano para planificar, revisar continuidad, editar con ritmo y publicar con responsabilidad.
 
@@ -59,7 +59,7 @@ La generación audiovisual mediante modelos de inteligencia artificial ha reduci
 2. **Falta de lenguaje audiovisual y continuidad:** Al desconocer conceptos básicos como encuadre, guion técnico, dirección de arte, raccord o montaje, los resultados se perciben desconectados, confusos o carentes de ritmo narrativo.
 3. **Descuido del sonido, la accesibilidad y la ética:** Muchas piezas generadas con IA omiten mezcla sonora, subtítulos legibles (estándares W3C WCAG), verificación de licencias de música o transparencia frente a la audiencia (UNESCO, 2021).
 
-`NX-AV-101` atiende esta brecha formando creadores iniciales con pensamiento audiovisual completo: la inteligencia artificial actúa como asistente de generación visual y sonora, mientras que la idea, la continuidad, el montaje y la responsabilidad editorial permanecen siempre bajo dirección humana.
+`AU-AV-101` atiende esta brecha formando creadores iniciales con pensamiento audiovisual completo: la inteligencia artificial actúa como asistente de generación visual y sonora, mientras que la idea, la continuidad, el montaje y la responsabilidad editorial permanecen siempre bajo dirección humana.
 
 ---
 
@@ -71,7 +71,7 @@ Al finalizar el curso, el estudiante será capaz de **planificar, producir, edit
 
 ## 6. Resultados de aprendizaje medibles
 
-Al concluir satisfactoriamente el curso `NX-AV-101`, el estudiante demostrará que es capaz de:
+Al concluir satisfactoriamente el curso `AU-AV-101`, el estudiante demostrará que es capaz de:
 
 1. **Explicar** el funcionamiento general, las capacidades reales y las limitaciones técnicas actuales de la generación audiovisual con IA (duración corta de clips, artefactos visuales y necesidad de edición humana), diferenciando tipos de herramientas y modalidades de acceso.
 2. **Seleccionar** formatos, relaciones de aspecto (9:16 y 16:9), resoluciones y conceptos creativos acordes con el objetivo comunicativo y la plataforma de destino antes de producir material visual.
@@ -84,7 +84,7 @@ Al concluir satisfactoriamente el curso `NX-AV-101`, el estudiante demostrará q
 
 ## 7. Perfil de ingreso
 
-Este curso pertenece al nivel **NEXUS 01 STARTER** y está dirigido a:
+Este curso pertenece al nivel **AULEVORA 01 STARTER** y está dirigido a:
 
 - Principiantes, estudiantes, creadores de contenido, docentes y emprendedores que desean producir videos breves con apoyo de IA desde cero.
 - Personas interesadas en comunicación visual, divulgación, narrativa corta o presentación de proyectos que buscan un método ordenado y realista.
@@ -99,7 +99,7 @@ Este curso pertenece al nivel **NEXUS 01 STARTER** y está dirigido a:
 
 ## 8. Perfil de egreso
 
-El egresado de **Creación de Videos con Inteligencia Artificial (`NX-AV-101`)** cuenta con las bases prácticas para:
+El egresado de **Creación de Videos con Inteligencia Artificial (`AU-AV-101`)** cuenta con las bases prácticas para:
 
 - Traducir una idea o mensaje en un guion audiovisual breve, un desglose de escenas y un storyboard claro.
 - Construir propuestas visuales coherentes (personajes, escenarios y paleta) adaptables a distintas herramientas generativas presentes y futuras.
@@ -122,7 +122,7 @@ El curso está diseñado para que los principios y entregables puedan completars
   - **Música y efectos libres de derechos:** Bibliotecas con licencias abiertas claras (como YouTube Audio Library o repositorios con licencias Creative Commons verificadas).
 - **Herramientas de generación de imagen, video y voz con IA (distinción neutral):**
   - Existen múltiples servicios en el mercado bajo modelo **freemium** (capa gratuita con límites diarios/mensuales, colas de espera, resolución reducida o marca de agua) y **planes de pago** (mayor volumen, mayor resolución o funciones avanzadas).
-  - *Política editorial de NEXUS ACADEMY:* No prometemos precios, cuotas de créditos ni funciones específicas de plataformas externas porque cambian con frecuencia. Verifica siempre las condiciones vigentes y derechos de uso en el portal oficial de la herramienta que decidas utilizar. Si en algún momento una capa gratuita limita la generación de video en movimiento, el curso enseña cómo mantener el flujo completo animando tus fotogramas clave (*keyframes*) dentro del editor de video.
+  - *Política editorial de AULEVORA — Academia Digital:* No prometemos precios, cuotas de créditos ni funciones específicas de plataformas externas porque cambian con frecuencia. Verifica siempre las condiciones vigentes y derechos de uso en el portal oficial de la herramienta que decidas utilizar. Si en algún momento una capa gratuita limita la generación de video en movimiento, el curso enseña cómo mantener el flujo completo animando tus fotogramas clave (*keyframes*) dentro del editor de video.
 
 ---
 
@@ -143,7 +143,7 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 
 ## 11. Sistema de evaluación unificado
 
-> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de NEXUS ACADEMY para guiar el aprendizaje autogestivo en modalidad de educación continua. No implica acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de AULEVORA — Academia Digital para guiar el aprendizaje autogestivo en modalidad de educación continua. No implica acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
 
 ### Ponderación de calificación final (escala 0 a 100 puntos)
 
@@ -197,7 +197,7 @@ Utiliza esta lista de verificación para registrar tu avance autogestivo:
 
 ## 14. Resumen académico del curso
 
-**Creación de Videos con Inteligencia Artificial (`NX-AV-101`)** ofrece una formación introductoria de **10 horas**, clara y transferible, que coloca el criterio audiovisual humano en el centro de la producción asistida por IA. A lo largo de sus cinco módulos, el estudiante avanza desde la comprensión honesta de qué pueden y qué no pueden hacer las herramientas generativas actuales, hasta la escritura de guiones breves, la creación de storyboards, la consistencia de personajes y escenarios, la dirección de secuencias en movimiento, la revisión de artefactos, el montaje con sonido y subtítulos accesibles, y la exportación final en formato vertical u horizontal. Al concluir, el estudiante no solo habrá evitado depender de modas tecnológicas efímeras, sino que habrá producido un **video corto terminado** con método profesional y criterio ético.
+**Creación de Videos con Inteligencia Artificial (`AU-AV-101`)** ofrece una formación introductoria de **10 horas**, clara y transferible, que coloca el criterio audiovisual humano en el centro de la producción asistida por IA. A lo largo de sus cinco módulos, el estudiante avanza desde la comprensión honesta de qué pueden y qué no pueden hacer las herramientas generativas actuales, hasta la escritura de guiones breves, la creación de storyboards, la consistencia de personajes y escenarios, la dirección de secuencias en movimiento, la revisión de artefactos, el montaje con sonido y subtítulos accesibles, y la exportación final en formato vertical u horizontal. Al concluir, el estudiante no solo habrá evitado depender de modas tecnológicas efímeras, sino que habrá producido un **video corto terminado** con método profesional y criterio ético.
 
 ---
 

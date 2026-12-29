@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **NEXUS ACADEMY** para el curso `NX-WR-101`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-WR-101`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
 
 ---
 
 # EVALUACIONES Y PROYECTO INTEGRADOR
-## Creación de Novelas con Inteligencia Artificial (`NX-WR-101`)
+## Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)
 
 ---
 
@@ -63,7 +63,7 @@
    - B) Sustituir por completo la revisión humana y la voz literaria del autor.
    - C) Actuar estrictamente como herramienta de apoyo creativo y editorial (lluvia de ideas, alternativas y revisión preliminar) bajo criterio humano.
    - D) Prohibir que el escritor utilice sus propias experiencias o imaginación.
-   - *Respuesta correcta:* **C**. *Retroalimentación:* En `NX-WR-101`, la creatividad, la autoría, la voz y la revisión final pertenecen siempre al autor humano (Módulo 4).
+   - *Respuesta correcta:* **C**. *Retroalimentación:* En `AU-WR-101`, la creatividad, la autoría, la voz y la revisión final pertenecen siempre al autor humano (Módulo 4).
 
 8. **¿Qué riesgo principal existe al pedirle a una IA que "reescriba todo el capítulo para que suene más literario"?**
    - A) Que el texto pierda tu voz literaria propia y se llene de clichés y frases genéricas.
@@ -94,7 +94,7 @@
 **Novela Corta o Primer Manuscrito Organizado en Capítulos**
 
 ### 2. Propósito formativo
-Integrar en una obra narrativa original y verificable todos los aprendizajes de los cinco módulos del curso `NX-WR-101`, demostrando dominio inicial de la premisa, diseño de personajes y mundo, estructura por actos y capítulos, ritmo, uso ético y acotado de herramientas de IA como apoyo creativo, edición integral y presentación editorial limpia.
+Integrar en una obra narrativa original y verificable todos los aprendizajes de los cinco módulos del curso `AU-WR-101`, demostrando dominio inicial de la premisa, diseño de personajes y mundo, estructura por actos y capítulos, ritmo, uso ético y acotado de herramientas de IA como apoyo creativo, edición integral y presentación editorial limpia.
 
 ### 3. Ponderación y alcance
 - **Peso en la calificación final:** **40 %** (evaluado sobre 100 puntos con la rúbrica de la Sección 3).
@@ -154,7 +154,7 @@ El estudiante puede elegir una de dos modalidades equivalentes según su tiempo 
 
 ## 4. Examen final integrador (20 preguntas)
 
-**Propósito:** Evaluar la comprensión y aplicación integrada de los cinco módulos del curso `NX-WR-101`. Todas las preguntas son distintas a las evaluaciones de módulo y al examen diagnóstico.
+**Propósito:** Evaluar la comprensión y aplicación integrada de los cinco módulos del curso `AU-WR-101`. Todas las preguntas son distintas a las evaluaciones de módulo y al examen diagnóstico.
 
 **Distribución curricular:** Módulo 1 (P1–P4) · Módulo 2 (P5–P8) · Módulo 3 (P9–P12) · Módulo 4 (P13–P16) · Módulo 5 (P17–P20).
 
@@ -250,7 +250,7 @@ El estudiante puede elegir una de dos modalidades equivalentes según su tiempo 
     - C) Reemplaza observaciones concretas por fórmulas grandilocuentes repetidas (*"un torbellino de emociones"*, *"un tapiz de secretos"*) y cierra con una moraleja obvia.
     - D) Emplea correctamente la raya de diálogo y párrafos de longitud variada.
 
-16. *(Módulo 4)* ¿Cuál de las siguientes prácticas refleja el principio ético y autoral central de `NX-WR-101` respecto a la inteligencia artificial?
+16. *(Módulo 4)* ¿Cuál de las siguientes prácticas refleja el principio ético y autoral central de `AU-WR-101` respecto a la inteligencia artificial?
     - A) Mantener siempre la concepción, la redacción final, la verificación de datos y la revisión literaria en manos del autor humano, usando la IA solo como apoyo puntual y transparente.
     - B) Ocultar deliberadamente que se delegó la redacción entera de los capítulos a un generador automático.
     - C) Sustituir la lectura humana del manuscrito por la aprobación automática de un chatbot.
@@ -318,7 +318,7 @@ El estudiante puede elegir una de dos modalidades equivalentes según su tiempo 
 | 13 | **D** | M4 | La regla de las tres puertas explora alternativas acotadas para destrabar el criterio humano, dejando la elección y redacción al autor. |
 | 14 | **B** | M4 | En el marco C-O-R-E, las Restricciones fijan límites claros para que la IA apoye sin usurpar la redacción ni distorsionar la obra. |
 | 15 | **C** | M4 | Las metáforas cliché grandilocuentes y los cierres moralizantes son señales características de aplanamiento estilístico por texto generado. |
-| 16 | **A** | M4 | Resume el principio rector de `NX-WR-101` y los lineamientos éticos de supervisión y transparencia humana (UNESCO, 2023). |
+| 16 | **A** | M4 | Resume el principio rector de `AU-WR-101` y los lineamientos éticos de supervisión y transparencia humana (UNESCO, 2023). |
 | 17 | **C** | M5 | La escaleta inversa mapea lo que realmente quedó escrito para auditar estructura, ritmo y continuidad entre capítulos. |
 | 18 | **A** | M5 | Cumple la convención de RAE y FundéuRAE: raya (`—`) pegada a la intervención, encerrando el inciso verbal y punto tras la raya de cierre. |
 | 19 | **D** | M5 | La contraportada (*blurb*) busca atraer al lector sin revelar el clímax ni el desenlace (a diferencia de la sinopsis editorial). |

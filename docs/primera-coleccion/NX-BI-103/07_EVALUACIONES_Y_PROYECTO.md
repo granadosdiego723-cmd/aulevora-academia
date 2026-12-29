@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de **NEXUS ACADEMY** para el curso `NX-BI-103`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de **AULEVORA — Academia Digital** para el curso `AU-BI-103`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
 
 ---
 
 # EVALUACIONES Y PROYECTO INTEGRADOR
-## Marketing Digital para Principiantes (`NX-BI-103`)
+## Marketing Digital para Principiantes (`AU-BI-103`)
 
 ---
 
@@ -94,7 +94,7 @@
 **Plan Básico de Marketing Digital para un Emprendimiento o Negocio Local**
 
 ### 2. Propósito formativo
-Integrar en un documento práctico, coherente y realizable los aprendizajes de los seis módulos del curso `NX-BI-103`, aplicando el método **Aprender → Aplicar → Crear** sobre un emprendimiento real del estudiante, un proyecto profesional independiente o uno de los casos didácticos mexicanos del curso (*Café del Callejón*, *Barro y Mano*, *Horno de Masa Madre Tapatío*, *Estudio Movimiento Regio* o *Botánica Urbana CDMX*).
+Integrar en un documento práctico, coherente y realizable los aprendizajes de los seis módulos del curso `AU-BI-103`, aplicando el método **Aprender → Aplicar → Crear** sobre un emprendimiento real del estudiante, un proyecto profesional independiente o uno de los casos didácticos mexicanos del curso (*Café del Callejón*, *Barro y Mano*, *Horno de Masa Madre Tapatío*, *Estudio Movimiento Regio* o *Botánica Urbana CDMX*).
 
 ### 3. Ponderación y alcance
 - **Peso en la calificación final:** **40 %** (evaluado sobre 100 puntos mediante la rúbrica de la Sección 3).

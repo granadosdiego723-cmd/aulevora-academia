@@ -1,4 +1,4 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
@@ -11,8 +11,8 @@
 ## A. Identificación
 
 - **Módulo:** Módulo 6 — Autorregulación, Metacognición y Diseño del Plan Personal de Estudio
-- **Curso:** NX-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
-- **Escuela:** NEXUS EDUCATION & HUMAN DEVELOPMENT | **Nivel:** NEXUS 01 STARTER
+- **Curso:** AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
+- **Escuela:** AULEVORA EDUCATION & HUMAN DEVELOPMENT | **Nivel:** AULEVORA 01 STARTER
 - **Duración total:** 2 horas (120 minutos)
   - Lección 6.1: 25 minutos
   - Lección 6.2: 25 minutos
@@ -179,7 +179,7 @@ Integración en un Plan Personal de Estudio sostenible y basado en evidencia
 Integrar todos los principios y estrategias del curso en una arquitectura coherente para diseñar un Plan Personal de Estudio realista, medible y ejecutable sin herramientas de pago.
 
 #### 3. Explicación conceptual completa
-A lo largo de **NX-ED-101** has recorrido el método **Aprender → Aplicar → Crear**. Ahora llega el momento de **Crear**: sintetizar todo lo aprendido en un **Plan Personal de Estudio Basado en Evidencia** diseñado específicamente para una meta real de tu vida académica, técnica o profesional.
+A lo largo de **AU-ED-101** has recorrido el método **Aprender → Aplicar → Crear**. Ahora llega el momento de **Crear**: sintetizar todo lo aprendido en un **Plan Personal de Estudio Basado en Evidencia** diseñado específicamente para una meta real de tu vida académica, técnica o profesional.
 
 Un error frecuente al diseñar un plan de estudio es intentar meter **todas las técnicas a la vez** en cada sesión hasta volver el sistema inmanejable. Un buen plan personal no es el más complejo ni el que usa aplicaciones costosas, sino aquel que:
 1. **Coloca en el centro estrategias respaldadas por evidencia (Nivel 1):** práctica de recuperación, aprendizaje espaciado, intercalado cuando corresponde, elaboración/autoexplicación con ejemplos concretos y monitoreo metacognitivo con juicios diferidos (Pashler et al., 2007; Dunlosky et al., 2013; AERO, 2021; EEF, 2018).

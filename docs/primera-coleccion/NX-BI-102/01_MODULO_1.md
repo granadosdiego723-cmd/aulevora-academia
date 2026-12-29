@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 1: Idea, problema real y validación inicial
-**Curso:** Emprendimiento Digital desde Cero (`NX-BI-102`) | **Nivel:** NEXUS 01 STARTER | **Escuela:** NEXUS BUSINESS & INNOVATION
+**Curso:** Emprendimiento Digital desde Cero (`AU-BI-102`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA BUSINESS & INNOVATION
 
 ---
 
@@ -32,7 +32,7 @@ Uno de los mitos más dañinos al emprender es creer que el éxito depende de "t
 **Importancia del módulo:** Aprender a validar antes de gastar protege tus ahorros, tu tiempo y tu energía. En el entorno digital puedes descubrir en pocos días —y con costo cero— si tu idea despierta interés genuino o si necesita ajustes profundos antes de construirla.
 
 **Relación curricular:**
-- **Módulo anterior:** Ninguno (es el inicio del curso `NX-BI-102`).
+- **Módulo anterior:** Ninguno (es el inicio del curso `AU-BI-102`).
 - **Módulo siguiente:** Con el problema y el perfil inicial del cliente validados aquí, en el **Módulo 2** diseñarás tu Propuesta de Valor y organizarás toda la lógica de tu negocio en el *Business Model Canvas*.
 
 ---

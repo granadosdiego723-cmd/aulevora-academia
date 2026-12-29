@@ -1,0 +1,830 @@
+# IMPLEMENTACIÓN FINAL — AULEVORA
+## Talleres prácticos, navegación inteligente, pagos centralizados, Firebase optimizado e identidad visual premium
+
+Actúa como un equipo senior de desarrollo tecnológico, diseño UX/UI, diseño instruccional, arquitectura de software y producción de contenidos académicos.
+
+Trabaja directamente sobre el proyecto existente de AULEVORA.
+
+Quiero implementar estas mejoras de manera integral, aprovechando los componentes y sistemas que ya existen.
+
+**No reconstruyas la plataforma, no elimines contenido y no dupliques funciones.**
+
+El resultado debe ser una academia digital profesional, práctica, agradable de utilizar y sencilla de administrar.
+
+---
+
+# 1. INCORPORAR UN TALLER PRÁCTICO GUIADO EN CADA PROGRAMA
+
+Esta es una de las mejoras académicas más importantes.
+
+Quiero que cada uno de los ocho cursos tenga al menos un apartado dedicado a aprender haciendo.
+
+No quiero solamente explicaciones teóricas, cuestionarios o actividades de selección.
+
+Quiero que el estudiante pueda desarrollar un producto, resolver un problema o completar un ejercicio profesional siguiendo instrucciones paso a paso.
+
+El apartado deberá llamarse:
+
+**TALLER PRÁCTICO — APRENDE HACIENDO**
+
+Puede incorporarse como un módulo práctico específico o como una unidad destacada dentro del módulo más apropiado, de acuerdo con la estructura académica existente.
+
+No alteres artificialmente el número oficial de módulos. Conserva la organización curricular real y señala correctamente si se trata de un módulo, una unidad o un proyecto integrador.
+
+## Estructura obligatoria del taller
+
+Cada taller debe incluir:
+
+1. Nombre del proyecto.
+2. Qué se va a realizar.
+3. Objetivo práctico.
+4. Resultado final esperado.
+5. Materiales y herramientas necesarias.
+6. Requisitos previos.
+7. Procedimiento detallado paso a paso.
+8. Ejemplo visual de cada etapa importante.
+9. Instrucciones de aplicación.
+10. Errores frecuentes y cómo solucionarlos.
+11. Lista de comprobación.
+12. Entrega o producto final.
+13. Criterios de evaluación.
+14. Reflexión sobre lo aprendido.
+
+Cada paso debe explicar claramente qué hacer, cómo hacerlo y qué resultado comprobar antes de continuar.
+
+No escribas instrucciones genéricas como "realiza tu proyecto" o "aplica lo aprendido". Explica las acciones concretas.
+
+Incluye plantillas, ejemplos y materiales descargables cuando aporten valor.
+
+## Talleres específicos para los ocho programas
+
+### AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
+
+**Taller: Construye un flujo de trabajo profesional utilizando IA.**
+
+El estudiante realizará un proyecto desde cero:
+
+1. Identificar una tarea o problema real.
+2. Definir el resultado que necesita.
+3. Elegir una herramienta de IA apropiada.
+4. Construir un prompt con contexto, objetivo y formato.
+5. Probar la instrucción.
+6. Analizar la respuesta.
+7. Detectar errores, omisiones o información inventada.
+8. Mejorar el prompt.
+9. Comprobar nuevamente el resultado.
+10. Documentar el flujo de trabajo final.
+
+Producto final: un conjunto de instrucciones y un flujo de trabajo documentado que resuelva una tarea concreta.
+
+Incluye un ejemplo de prompt inicial, su mejora y la comparación de resultados.
+
+### AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
+
+**Taller: Diseña tu propio sistema de aprendizaje de siete días.**
+
+Pasos:
+
+1. Seleccionar un objetivo académico.
+2. Dividirlo en contenidos pequeños.
+3. Estimar el tiempo disponible.
+4. Crear un calendario.
+5. Distribuir las sesiones de estudio.
+6. Incorporar recuperación activa.
+7. Programar repasos espaciados.
+8. Diseñar preguntas de autoevaluación.
+9. Registrar resultados.
+10. Ajustar el plan.
+
+Producto final: un plan de estudio de siete días con actividades, tiempos y revisiones.
+
+Incluye una plantilla editable y un ejemplo resuelto.
+
+### AU-DS-101 — Fundamentos del Diseño Gráfico desde Cero
+
+**Taller: Diseña una pieza gráfica promocional desde cero.**
+
+Pasos:
+
+1. Definir el objetivo de comunicación.
+2. Identificar al público.
+3. Redactar el mensaje principal.
+4. Seleccionar un formato.
+5. Crear una paleta de colores.
+6. Elegir tipografías.
+7. Construir la jerarquía visual.
+8. Organizar los elementos.
+9. Revisar contraste y legibilidad.
+10. Exportar la pieza en los formatos adecuados.
+
+Producto final: una pieza gráfica promocional terminada y justificada.
+
+Incluye ejemplos de una composición incorrecta y una composición mejorada.
+
+### AU-MP-101 — Creación de Videos Digitales desde Cero
+
+**Taller: Produce un video digital de principio a fin.**
+
+Pasos:
+
+1. Definir la idea.
+2. Establecer el objetivo del video.
+3. Crear un guion breve.
+4. Organizar las escenas.
+5. Diseñar un storyboard.
+6. Elaborar una lista de planos.
+7. Planificar imagen y sonido.
+8. Grabar o reunir el material visual.
+9. Editar las secuencias.
+10. Añadir audio y subtítulos.
+11. Exportar el video.
+12. Revisar su calidad final.
+
+Producto final: un video corto terminado y una documentación básica de producción.
+
+Incluye ejemplos de guion, storyboard y montaje.
+
+### AU-BI-103 — Marketing Digital para Principiantes
+
+**Taller: Crea una campaña de marketing digital completa.**
+
+Pasos:
+
+1. Seleccionar un producto o servicio.
+2. Definir el objetivo de campaña.
+3. Crear el perfil del público objetivo.
+4. Identificar una necesidad.
+5. Construir el mensaje principal.
+6. Elegir canales de comunicación.
+7. Diseñar publicaciones.
+8. Crear un calendario de contenidos.
+9. Definir indicadores.
+10. Interpretar resultados de ejemplo.
+11. Preparar una propuesta de mejora.
+
+Producto final: un plan de campaña con publicaciones, calendario y métricas.
+
+Incluye una campaña de ejemplo y un ejercicio de interpretación de resultados.
+
+### AU-BI-102 — Emprendimiento Digital desde Cero
+
+**Taller: Construye y valida una idea de negocio digital.**
+
+Pasos:
+
+1. Identificar un problema.
+2. Proponer una solución.
+3. Definir el cliente potencial.
+4. Investigar alternativas existentes.
+5. Formular la propuesta de valor.
+6. Identificar recursos y actividades.
+7. Calcular costos básicos.
+8. Proponer un precio.
+9. Construir un modelo de negocio.
+10. Diseñar una prueba inicial de interés.
+11. Analizar los resultados.
+12. Presentar la idea.
+
+Producto final: un modelo de negocio inicial acompañado de una propuesta de validación.
+
+Incluye una plantilla de Canvas, ejemplo de costos y ejercicio de precio.
+
+### AU-WR-101 — Creación de Novelas con Inteligencia Artificial
+
+**Taller: Escribe y desarrolla una escena completa de una novela.**
+
+Pasos:
+
+1. Elegir género y premisa.
+2. Definir protagonista.
+3. Establecer qué desea el personaje.
+4. Identificar un conflicto.
+5. Definir el escenario.
+6. Determinar el punto de vista narrativo.
+7. Crear una secuencia de acontecimientos.
+8. Redactar un primer borrador.
+9. Utilizar IA como apoyo de revisión.
+10. Detectar inconsistencias.
+11. Mejorar diálogos y descripciones.
+12. Preparar la versión final.
+
+Producto final: una escena narrativa revisada y coherente con el proyecto de novela.
+
+Incluye una plantilla de personaje, un esquema de escena y un ejemplo de revisión editorial.
+
+### AU-AV-101 — Creación de Videos con Inteligencia Artificial
+
+**Taller: Produce una secuencia audiovisual utilizando IA.**
+
+Pasos:
+
+1. Definir la idea audiovisual.
+2. Crear una breve estructura narrativa.
+3. Diseñar personajes y escenarios.
+4. Elaborar una ficha de continuidad visual.
+5. Redactar prompts por escena.
+6. Definir encuadres y movimientos.
+7. Generar imágenes de referencia.
+8. Crear los clips necesarios.
+9. Comprobar la continuidad.
+10. Montar la secuencia.
+11. Integrar audio.
+12. Realizar revisión final.
+
+Producto final: una secuencia audiovisual breve con documentación de producción.
+
+Incluye ejemplos de prompts, fichas visuales, storyboard y evaluación de continuidad.
+
+## Reglas de calidad de los talleres
+
+- No repitas el mismo ejercicio en los ocho cursos.
+- No sustituyas el trabajo práctico por un cuestionario.
+- No inventes resultados ni afirmes que el estudiante creó un proyecto si no lo realizó.
+- Prioriza herramientas gratuitas o con alternativas gratuitas.
+- Identifica claramente las funciones que requieren suscripción.
+- Comprueba la vigencia de las herramientas y procedimientos.
+- Diseña actividades que un principiante pueda completar sin ayuda presencial.
+- Permite guardar el avance de cada etapa.
+- Permite consultar y repetir los pasos anteriores.
+- No marques automáticamente un proyecto como terminado.
+
+---
+
+# 2. CAMBIAR LA NAVEGACIÓN ENTRE MÓDULOS
+
+Actualmente, al cambiar de módulo, el estudiante tiene que regresar a la parte superior de la página para encontrar la pestaña de navegación.
+
+Esto resulta incómodo cuando está estudiando y tiene que repetir el movimiento varias veces.
+
+Quiero cambiar la estructura de navegación para que los módulos estén siempre accesibles.
+
+## Escritorio
+
+Implementa un menú lateral de módulos:
+
+- Fijo o sticky dentro del área de aprendizaje.
+- Siempre visible mientras el estudiante recorre el contenido.
+- Con desplazamiento independiente cuando la lista sea extensa.
+- Con indicación del módulo activo.
+- Con porcentaje o estado de avance.
+- Con acceso directo a cada módulo.
+- Con opción de contraer el menú para ampliar el área de lectura.
+
+El contenido principal debe mostrarse en un panel independiente.
+
+El estudiante debe poder cambiar de módulo sin tener que regresar arriba.
+
+## Celular y tablet
+
+Crea una navegación compacta y persistente.
+
+Puede utilizar:
+
+- Selector de módulo sticky.
+- Barra de navegación inferior.
+- Menú desplegable fijo debajo del encabezado.
+- Botones de módulo anterior y siguiente.
+
+Debe ser fácil cambiar de módulo con una sola interacción.
+
+No utilices menús que tapen las lecciones ni controles flotantes que obstruyan el contenido.
+
+Respeta las áreas seguras de los dispositivos móviles.
+
+## Navegación anterior y siguiente
+
+Añade controles claros:
+
+- Módulo anterior.
+- Módulo siguiente.
+- Lección anterior.
+- Lección siguiente.
+- Volver al índice del programa.
+
+El estudiante debe poder navegar sin volver al comienzo de la página.
+
+## Comportamiento al cambiar de módulo
+
+Cuando se seleccione otro módulo:
+
+1. Actualiza el contenido dentro del área de aprendizaje.
+2. Conserva visible la navegación.
+3. Mantén el estado de progreso.
+4. Muestra una transición breve y suave.
+5. Sitúa el comienzo del nuevo contenido dentro de su propio panel.
+6. No muevas innecesariamente toda la página.
+7. No obligues al estudiante a volver a desplazarse para encontrar la navegación.
+
+Utiliza referencias de contenedor o scroll independiente cuando sea apropiado.
+
+No utilices `window.scrollTo({ top: 0 })` para cada cambio interno de módulo.
+
+Conserva el desplazamiento global cuando sea apropiado y desplaza únicamente el panel de contenido al comienzo del módulo nuevo, si es necesario.
+
+## Reducir efectos que marean
+
+Revisa las animaciones actuales.
+
+Quiero una navegación profesional, no una transición excesivamente animada.
+
+Utiliza:
+
+- Fundidos breves.
+- Desplazamientos pequeños.
+- Transiciones de opacidad.
+- Respuesta visual del módulo seleccionado.
+
+Evita:
+
+- Zoom excesivo.
+- Giros.
+- Rebotes.
+- Desplazamientos grandes.
+- Cambios bruscos de escala.
+- Animaciones largas.
+- Efectos que hagan perder la orientación.
+
+Respeta `prefers-reduced-motion`.
+
+El estudiante debe sentir continuidad al cambiar de módulo, no la sensación de estar entrando en otra página cada vez.
+
+---
+
+# 3. ADMINISTRACIÓN DE UN ENLACE GENERAL DE PAGO PARA LOS OCHO CURSOS
+
+Quiero que el administrador pueda configurar un enlace general de pago desde el panel de AULEVORA.
+
+No quiero editar código para cambiar un enlace.
+
+Revisa la infraestructura que ya existe:
+
+- `src/components/AdminPaymentLinksTab.tsx`
+- `src/services/salesService.ts`
+- `src/server/salesRoutes.ts`
+- `src/config/aulevoraConfig.ts`
+- `src/pages/AdminPage.tsx`
+
+No crees un segundo sistema de pagos.
+
+## Nueva sección administrativa
+
+Dentro de:
+
+**ADMINISTRACIÓN → ENLACES DE PAGO**
+
+Añade un apartado destacado:
+
+**ENLACE GENERAL DE PAGO**
+
+Descripción:
+
+"Configura un único enlace de pago para utilizarlo como enlace predeterminado de los ocho programas académicos de AULEVORA."
+
+## Campos de configuración
+
+Permite al administrador introducir:
+
+- Nombre del proveedor.
+- URL general de pago.
+- Importe esperado: $250 MXN por programa.
+- Moneda: MXN.
+- Métodos aceptados.
+- Estado: activo o pausado.
+- Descripción interna.
+
+Añade los siguientes controles:
+
+- Guardar configuración.
+- Activar enlace general.
+- Pausar enlace.
+- Probar enlace.
+- Copiar enlace.
+- Ver los programas que utilizan el enlace general.
+
+La URL debe validarse como HTTPS.
+
+No aceptes enlaces vacíos ni direcciones malformadas.
+
+## Cómo debe utilizarse el enlace general
+
+Cuando el administrador active el enlace general:
+
+- Los ocho cursos podrán utilizarlo como enlace predeterminado.
+- El botón Comprar ahora de cada curso deberá dirigir al proceso de compra correspondiente.
+- El enlace individual de un curso podrá tener prioridad sobre el enlace general cuando se configure.
+- El administrador podrá cambiar el enlace general desde el panel sin modificar código.
+
+Implementa esta prioridad:
+
+1. Enlace individual activo del programa, si existe.
+2. Enlace general activo, si el programa no tiene un enlace individual.
+3. Si ninguno existe, deshabilitar la compra y mostrar una opción para contactar por WhatsApp.
+
+## IMPORTANTE: identificación del curso comprado
+
+No supongas que un enlace de pago genérico permite identificar automáticamente qué curso se está comprando.
+
+Antes de habilitar la autorización automática, verifica las capacidades reales del proveedor.
+
+Utiliza una de estas dos estrategias según lo que soporte:
+
+**Estrategia A — Proveedor con carrito, selección de productos o metadatos dinámicos**
+
+Permite que el usuario seleccione el programa correspondiente en el proceso de pago y asocia la orden con:
+
+- Código AU.
+- UID de Firebase.
+- Correo de Google.
+- Identificador de pedido.
+- Importe.
+- Moneda MXN.
+
+El proveedor debe devolver esos datos mediante un mecanismo verificable o una sesión de checkout segura.
+
+**Estrategia B — Enlace general estático sin metadatos dinámicos**
+
+Si el proveedor no permite asociar de manera confiable el curso y el comprador a la transacción, utiliza el enlace general como medio de pago, pero deja la operación pendiente de conciliación administrativa.
+
+No otorgues acceso automático basándote únicamente en un pago genérico que no permita identificar el curso adquirido.
+
+No inventes parámetros de URL ni supongas que el proveedor acepta `external_reference`, `prefilled_email` u otros campos sin comprobar su documentación.
+
+## Configuración paso a paso para el administrador
+
+Crea una ayuda visible llamada:
+
+**¿Cómo agrego mi enlace general de pago?**
+
+Debe explicar:
+
+1. Entrar al panel administrativo.
+2. Abrir Enlaces de pago.
+3. Seleccionar Enlace general.
+4. Entrar al panel del proveedor de pagos.
+5. Copiar el enlace de pago real.
+6. Volver a AULEVORA.
+7. Pegar el enlace en el campo URL.
+8. Comprobar el importe en pesos mexicanos.
+9. Configurar los métodos de pago que realmente acepta el proveedor.
+10. Pulsar Probar enlace.
+11. Comprobar que el proceso abre correctamente.
+12. Guardar y activar el enlace.
+13. Verificar que los ocho programas lo utilicen cuando no tengan un enlace individual.
+
+Incluye una advertencia de que activar el enlace no equivale a confirmar pagos ni a autorizar estudiantes.
+
+## Experiencia del estudiante
+
+El usuario debe:
+
+1. Elegir un programa.
+2. Identificarse con Google cuando sea necesario.
+3. Pulsar Comprar ahora.
+4. Continuar al proceso de pago.
+5. Pagar mediante el proveedor.
+6. Recibir acceso únicamente después de la validación correspondiente.
+
+No introduzcas formularios de inscripción propios ni solicitudes innecesarias.
+
+El contacto continúa siendo exclusivamente WhatsApp: +52 220 469 8077.
+
+## Seguridad
+
+- Los estudiantes no pueden modificar los enlaces.
+- Solo SUPER_ADMIN puede configurarlos.
+- Las claves privadas permanecen en el backend y las variables de entorno protegidas.
+- Los webhooks deben validar su autenticidad.
+- Los eventos duplicados no deben duplicar compras.
+- Los importes y las monedas deben comprobarse.
+- Los pagos pendientes nunca deben conceder acceso.
+- Los reembolsos deben actualizar el estado de acceso conforme a las reglas establecidas.
+
+Conserva los enlaces individuales existentes y permite utilizarlos como excepciones al enlace general.
+
+---
+
+# 4. CONFIGURACIÓN Y OPTIMIZACIÓN DE FIREBASE AUTHENTICATION
+
+Revisa el sistema de autenticación existente.
+
+Archivos prioritarios:
+
+- `src/services/firebase.ts`
+- `src/context/AuthContext.tsx`
+- `src/services/rbacService.ts`
+- `firebase-applet-config.json`
+
+Quiero que iniciar sesión con Google sea sencillo, rápido y persistente.
+
+## Experiencia del usuario
+
+El usuario solamente debe encontrar:
+
+**CONTINUAR CON GOOGLE**
+
+No quiero formularios de registro, contraseñas propias ni campos innecesarios.
+
+Al iniciar sesión:
+
+1. Google identifica al usuario.
+2. Firebase autentica su cuenta.
+3. Se crea o sincroniza su perfil automáticamente.
+4. Se recupera su sesión.
+5. Se verifica su rol.
+6. Se consultan sus programas autorizados.
+7. Se muestra su campus.
+
+No solicites manualmente datos que ya estén disponibles mediante Google, salvo que exista una necesidad real.
+
+## Evitar el selector de Google repetido
+
+Revisa especialmente la configuración actual de `GoogleAuthProvider`.
+
+No fuerces `prompt: 'select_account'` en cada inicio de sesión.
+
+Permite reutilizar una sesión de Google y una sesión válida de Firebase cuando sea posible.
+
+El selector de cuenta debe aparecer cuando el usuario elija cambiar de cuenta o cuando el proceso de autenticación realmente lo requiera.
+
+Agrega una opción:
+
+**Cambiar cuenta de Google**
+
+No elimines la posibilidad de cerrar sesión.
+
+## Persistencia de Firebase
+
+Configura persistencia local de autenticación cuando corresponda y sea compatible con la arquitectura actual.
+
+Comprueba:
+
+- Que la sesión se conserve al recargar.
+- Que no se solicite Google nuevamente en cada visita.
+- Que cerrar sesión elimine la sesión correctamente.
+- Que los tokens se renueven cuando corresponda.
+- Que la sesión se recupere correctamente después de una redirección.
+
+## Acelerar la carga
+
+Inspecciona verificaciones repetidas de:
+
+- `onAuthStateChanged`.
+- `resolveAuthoritativeSession`.
+- `signInAndResolveSession`.
+- `fetchRbacSession`.
+- `syncUserProfile`.
+- `reloadUser`.
+- `getIdToken`.
+
+Evita llamadas redundantes y sincronizaciones repetidas.
+
+El estado del campus debe poder mostrarse sin bloquear toda la interfaz por recursos secundarios.
+
+Mantén la verificación de roles y accesos en backend.
+
+Nunca permitas que el frontend otorgue permisos administrativos por sí solo.
+
+## Guía de configuración para el propietario
+
+Prepara una guía clara que explique cómo activar Google desde Firebase Console.
+
+Incluye:
+
+1. Entrar al proyecto Firebase correcto.
+2. Abrir Authentication.
+3. Seleccionar Sign-in method.
+4. Habilitar Google.
+5. Configurar el correo de asistencia del proveedor.
+6. Abrir Settings.
+7. Ir a Authorized domains.
+8. Agregar el dominio real de Render.
+9. Agregar el dominio de vista previa de AI Studio cuando sea necesario.
+10. Verificar el funcionamiento en producción y pruebas.
+
+Los dominios deben escribirse sin `https://` ni rutas.
+
+No vuelvas a utilizar el dominio antiguo de NEXUS si el servicio ya tiene una dirección nueva.
+
+No cambies el identificador técnico del proyecto Firebase solo por la actualización de marca.
+
+Si falta alguna configuración externa, indícala expresamente. No inventes valores, dominios o credenciales.
+
+---
+
+# 5. REDISEÑO DEL LOGOTIPO ANIMADO DE LA PÁGINA PRINCIPAL
+
+Quiero que el logotipo de AULEVORA tenga mayor protagonismo en la página de inicio.
+
+Actualmente quiero evitar que se vea como un logo estático colocado dentro de una tarjeta genérica.
+
+Utiliza el archivo oficial del logotipo que ya existe.
+
+No redibujes el logo ni modifiques sus elementos originales.
+
+## Presentación visual
+
+Diseña una presentación especial:
+
+- Aparición inicial cinematográfica.
+- Entrada suave del logotipo.
+- Resplandor azul y rojo discreto.
+- Movimiento de profundidad sutil.
+- Halo ambiental.
+- Animación de aparición del nombre AULEVORA.
+- Eslogan integrado visualmente.
+- Transición elegante hacia el contenido principal.
+
+La animación debe transmitir identidad y personalidad.
+
+No quiero un efecto genérico de tres círculos girando ni el típico logo flotante con partículas aleatorias.
+
+Crea una composición propia, inspirada en el lenguaje gráfico del logo original.
+
+La marca debe ser reconocible incluso cuando la animación esté desactivada.
+
+## Interacciones
+
+- Animación inicial breve.
+- Efecto hover moderado.
+- Respuesta visual al hacer clic en el logotipo.
+- Transición suave hacia Inicio.
+- Versión reducida para el encabezado.
+
+Evita que las animaciones retrasen la carga o molesten al estudiante.
+
+Respeta `prefers-reduced-motion`.
+
+---
+
+# 6. TIPOGRAFÍA CON PERSONALIDAD EDITORIAL
+
+La tipografía actual debe revisarse para evitar la apariencia genérica de una plantilla automática de IA.
+
+Quiero una combinación más editorial, profesional y distintiva.
+
+Evalúa esta dirección:
+
+- **Archivo:** títulos principales y encabezados de secciones.
+- **Source Sans 3:** párrafos, explicaciones, descripciones y contenido académico.
+- **IBM Plex Mono:** códigos de cursos, datos técnicos, etiquetas y pequeños detalles.
+
+Utiliza solamente los pesos necesarios.
+
+Evita:
+
+- Títulos excesivamente futuristas.
+- Tipografías geométricas repetidas en toda la plataforma.
+- Letras demasiado anchas.
+- Mayúsculas en todos los párrafos.
+- Espaciados exagerados.
+- Textos muy delgados.
+- Encabezados gigantes que dificulten la lectura.
+
+Crea una jerarquía tipográfica consistente entre:
+
+- Portada.
+- Catálogo.
+- Fichas de programas.
+- Campus.
+- Lecciones.
+- Laboratorios.
+- Evaluaciones.
+- Panel administrativo.
+
+El contenido académico debe resultar cómodo para leer durante periodos prolongados.
+
+No cambies únicamente la fuente: ajusta tamaños, pesos, interlineado, anchura de lectura y espacios.
+
+---
+
+# 7. NAVEGACIÓN Y DISEÑO COHERENTES
+
+Integra las nuevas mejoras con la identidad que ya tiene AULEVORA:
+
+- Fondo oscuro.
+- Azul y rojo como acentos.
+- Textos de alto contraste.
+- Tarjetas ordenadas.
+- Animaciones discretas.
+- Componentes consistentes.
+- Navegación intuitiva.
+
+No introduzcas formularios de contacto.
+
+Conserva WhatsApp como único canal de contacto.
+
+No cambies la modalidad: los ocho programas continúan siendo 100 % asíncronos.
+
+No alteres el precio establecido sin autorización.
+
+---
+
+# 8. PRUEBAS FUNCIONALES
+
+Antes de finalizar, comprueba lo siguiente:
+
+## Talleres prácticos
+- Cada programa tiene su propio taller.
+- Cada taller contiene instrucciones paso a paso.
+- Los proyectos son distintos.
+- Existen ejemplos y materiales.
+- Las actividades funcionan.
+- Se puede guardar el avance.
+- Se puede retomar el taller.
+
+## Navegación
+- El selector de módulos permanece accesible.
+- Cambiar de módulo no obliga a volver arriba.
+- La navegación funciona en escritorio.
+- La navegación funciona en móviles.
+- Los botones anterior y siguiente funcionan.
+- No existen saltos visuales innecesarios.
+- Las animaciones no marean.
+
+## Pagos
+- SUPER_ADMIN puede configurar el enlace general.
+- El enlace general se utiliza como predeterminado.
+- Los enlaces individuales pueden sustituirlo.
+- Los enlaces pausados no se ofrecen.
+- La guía de configuración aparece en el panel.
+- Los pagos se validan antes de conceder acceso.
+- Se conserva la conciliación manual cuando el proveedor no permite identificar el curso.
+
+## Firebase
+- Google Authentication funciona.
+- La sesión persiste.
+- El selector no aparece innecesariamente.
+- Cambiar de cuenta funciona.
+- Cerrar sesión funciona.
+- Los permisos se verifican correctamente.
+- No existen consultas redundantes evitables.
+
+## Identidad
+- El logotipo se visualiza correctamente.
+- La animación se ejecuta con fluidez.
+- La tipografía es consistente.
+- El contenido es legible.
+- El diseño se adapta a móviles.
+
+---
+
+# 9. FORMA DE IMPLEMENTACIÓN Y ENTREGA
+
+Trabaja de manera ordenada:
+
+1. Inspecciona los componentes existentes.
+2. Identifica dependencias.
+3. Corrige la arquitectura de navegación.
+4. Desarrolla los talleres prácticos.
+5. Implementa el enlace general de pago.
+6. Optimiza Firebase.
+7. Mejora la presentación del logotipo.
+8. Actualiza la tipografía.
+9. Ejecuta las pruebas.
+10. Corrige errores.
+
+No dupliques componentes o sistemas existentes.
+
+No elimines información histórica.
+
+No cambies las reglas de seguridad para acelerar el desarrollo.
+
+No hagas merge ni despliegues en producción sin autorización.
+
+Conserva el trabajo en una rama independiente.
+
+Entrega un informe con:
+
+- Talleres prácticos creados.
+- Cursos y módulos afectados.
+- Mejoras de navegación.
+- Cambios en el sistema de pagos.
+- Estado del enlace general.
+- Cambios en Firebase Authentication.
+- Cambios del logotipo.
+- Fuentes implementadas.
+- Pruebas realizadas.
+- Configuraciones externas pendientes.
+
+No afirmes que una integración está terminada si faltan credenciales o pruebas reales.
+
+# RESULTADO FINAL ESPERADO
+
+Quiero que AULEVORA ofrezca una experiencia educativa en la que los estudiantes:
+
+- Comprendan la teoría.
+- Vean ejemplos.
+- Practiquen.
+- Sigan instrucciones paso a paso.
+- Construyan proyectos.
+- Reciban retroalimentación.
+- Guarden su progreso.
+- Naveguen cómodamente entre módulos.
+
+Además, el administrador debe poder configurar un enlace general para los ocho cursos, gestionar excepciones individuales y mantener una autenticación Google rápida y segura.
+
+La página de inicio debe transmitir una identidad visual propia mediante un logotipo animado, una tipografía editorial y un diseño cuidado.
+
+**No quiero más elementos decorativos sin propósito. Quiero una academia que enseñe a hacer, que sea cómoda de utilizar y que esté realmente preparada para funcionar.**
+
+INSPECCIONA, IMPLEMENTA, PRUEBA Y ENTREGA.

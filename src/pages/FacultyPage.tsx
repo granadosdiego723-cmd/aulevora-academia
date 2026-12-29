@@ -228,7 +228,7 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
       setSummary('');
       setResourceUrl('');
       setFeedbackMsg(
-        'Material publicado. Los estudiantes autorizados en este curso ya pueden consultarlo en NEXUS CAMPUS.'
+        'Material publicado. Los estudiantes autorizados en este curso ya pueden consultarlo en AULEVORA CAMPUS.'
       );
       await loadCourseWorkspace(selectedCourseId);
     } catch (err) {
@@ -267,7 +267,7 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
                   INSTRUCTOR
                 </span>
               </div>
-              <h1 className="font-display text-lg font-bold tracking-tight text-[#F4F5FA]">NEXUS FACULTY</h1>
+              <h1 className="font-display text-lg font-bold tracking-tight text-[#F4F5FA]">AULEVORA FACULTY</h1>
               <p className="text-xs text-[#9BA3BE] truncate">{rbacSession?.displayName}</p>
             </div>
 
@@ -348,10 +348,10 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
                   Portal docente · Acceso restringido a cursos asignados
                 </p>
                 <h2 className="font-display text-2xl font-bold tracking-tight text-[#F4F5FA]">
-                  Aún no tienes cursos asignados en NEXUS FACULTY
+                  Aún no tienes cursos asignados en AULEVORA FACULTY
                 </h2>
                 <p className="text-sm text-[#9BA3BE] leading-relaxed max-w-2xl">
-                  Tu cuenta está verificada con rol docente. En cuanto el propietario te asigne programas desde NEXUS CONTROL o NEXUS ADMIN, aparecerán aquí automáticamente con sus herramientas de lecciones, materiales, evaluaciones, calificaciones y sesiones LIVE.
+                  Tu cuenta está verificada con rol docente. En cuanto el propietario te asigne programas desde AULEVORA CONTROL o AULEVORA ADMIN, aparecerán aquí automáticamente con sus herramientas de lecciones, materiales, evaluaciones, calificaciones y sesiones LIVE.
                 </p>
               </div>
             ) : selectedCourseId === 'dashboard' ? (
@@ -469,7 +469,7 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[rgba(244,245,250,0.09)]">
                   <div className="space-y-1">
                     <p className="font-mono-tabular text-xs text-[#00E5FF]">
-                      {selectedAssignment.courseCode} · {selectedSchool?.name || 'NEXUS ACADEMY'}
+                      {selectedAssignment.courseCode} · {selectedSchool?.name || 'AULEVORA — Academia Digital'}
                     </p>
                     <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F5FA]">
                       {selectedAssignment.courseTitle}

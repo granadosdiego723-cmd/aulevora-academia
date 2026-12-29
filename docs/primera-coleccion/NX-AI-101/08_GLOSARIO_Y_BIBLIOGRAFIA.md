@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # GLOSARIO Y BIBLIOGRAFÍA VERIFICADA
-## NX-AI-101 — Introducción a la Inteligencia Artificial desde Cero
+## AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 
 ---
 
@@ -62,7 +62,7 @@ Todas las fuentes listadas a continuación fueron consultadas y verificadas docu
 
 ## 3. Recomendaciones para continuar aprendiendo
 
-Una vez concluido **NX-AI-101**, te sugerimos las siguientes rutas gratuitas y abiertas para consolidar tu crecimiento paso a paso sin asumir costos obligatorios:
+Una vez concluido **AU-AI-101**, te sugerimos las siguientes rutas gratuitas y abiertas para consolidar tu crecimiento paso a paso sin asumir costos obligatorios:
 
 1. **Refuerza tus fundamentos conceptuales sin programación:**
    - Explora los seis capítulos gratuitos de *Elements of AI (Part 1)* de la University of Helsinki & MinnaLearn (`https://www.elementsofai.com/`), ideal para profundizar en resolución de problemas, probabilidad intuitiva e implicaciones sociales.
@@ -74,5 +74,5 @@ Una vez concluido **NX-AI-101**, te sugerimos las siguientes rutas gratuitas y a
    - Si deseas explorar cómo se construyen modelos de aprendizaje automático con gráficas interactivas y ejercicios guiados, avanza al *Machine Learning Crash Course* de Google for Developers (`https://developers.google.com/machine-learning/crash-course`).
 4. **Mantén una mirada ética y actualizada:**
    - Revisa las publicaciones abiertas de la **UNESCO** (`https://www.unesco.org/en/articles/ai-competency-framework-students`), el **Observatorio OECD.AI** (`https://oecd.ai/`) y el **NIST AI Resource Center** (`https://airc.nist.gov/`) para mantenerte al día sobre estándares de IA responsable, derechos digitales y riesgos emergentes.
-5. **Próximo paso sugerido dentro de NEXUS ACADEMY:**
-   - Practica tu flujo del Proyecto Integrador durante dos semanas en tareas reales, documenta tus mejoras y prepárate para los siguientes cursos de la escuela **NEXUS AI & TECHNOLOGY** dentro de la *Primera Colección Académica*.
+5. **Próximo paso sugerido dentro de AULEVORA — Academia Digital:**
+   - Practica tu flujo del Proyecto Integrador durante dos semanas en tareas reales, documenta tus mejoras y prepárate para los siguientes cursos de la escuela **AULEVORA & TECHNOLOGY** dentro de la *Primera Colección Académica*.

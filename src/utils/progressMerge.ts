@@ -7,6 +7,8 @@ export type ProgressSyncStatus =
 
 export type ReadingModePreference = 'subtopics' | 'full';
 
+export type ModuleStudyState = 'not_started' | 'in_progress' | 'completed';
+
 export const VALID_MODULE_KEYS = new Set([
   '01_MODULO_1',
   '02_MODULO_2',
@@ -85,36 +87,80 @@ export function sanitizeQuizScoresMap(raw: unknown): Record<string, number> {
   return quizScores;
 }
 
+export function sanitizeModuleCompletedAtMap(raw: unknown): Record<string, string> {
+  const result: Record<string, string> = {};
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+      if (!VALID_MODULE_KEYS.has(k)) continue;
+      if (typeof v === 'string' && v.trim().length >= 10 && v.trim().length <= 40) {
+        const parsed = new Date(v.trim());
+        if (!Number.isNaN(parsed.getTime())) {
+          result[k] = parsed.toISOString();
+        }
+      }
+    }
+  }
+  return result;
+}
+
+const FIVE_MODULE_CODES = new Set([
+  'NX-BI-102',
+  'AU-BI-102',
+  'NX-WR-101',
+  'AU-WR-101',
+  'NX-AV-101',
+  'AU-AV-101',
+]);
+
+export function getModuleCountForCourse(courseCode?: string | null): number {
+  if (!courseCode) return 6;
+  return FIVE_MODULE_CODES.has(courseCode.trim().toUpperCase()) ? 5 : 6;
+}
+
+export function getModuleStudyState(
+  moduleKey: string,
+  completedModules: string[],
+  completedUnits: string[],
+  visitedUnits: string[]
+): ModuleStudyState {
+  if (completedModules.includes(moduleKey)) return 'completed';
+  const prefix = `${moduleKey}::`;
+  const hasActivity =
+    completedUnits.some((u) => u.startsWith(prefix)) ||
+    visitedUnits.some((u) => u.startsWith(prefix));
+  return hasActivity ? 'in_progress' : 'not_started';
+}
+
+/**
+ * Modelo 100 % autogestivo AULEVORA (sin proyecto final obligatorio):
+ * - 80 % por módulos completados explícitamente por el estudiante.
+ * - 20 % al aprobar el Cuestionario final con mínimo 7/10 (70 %).
+ */
 export function calculateStudentProgressPercent(
   completedModules: string[],
   quizScores: Record<string, number>,
-  projectNotes: string,
-  projectSubmissionUrl: string
+  _projectNotes = '',
+  _projectSubmissionUrl = '',
+  totalModules = 6
 ): number {
+  const modTotal = Math.max(1, Math.min(6, Math.round(totalModules)));
+
   const uniqueMods = new Set(completedModules.filter((m) => VALID_MODULE_KEYS.has(m)));
-  const modulesPart = Math.min(6, uniqueMods.size) * 10; // up to 60%
+  const modulesPart = (Math.min(modTotal, uniqueMods.size) / modTotal) * 80;
 
-  const validScores = Object.entries(quizScores).filter(
-    ([k, s]) =>
-      VALID_QUIZ_KEYS.has(k) &&
-      typeof s === 'number' &&
-      Number.isFinite(s) &&
-      s >= 0 &&
-      s <= 100
-  );
-  const quizzesPart = Math.min(25, Math.round((Math.min(7, validScores.length) / 7) * 25)); // up to 25%
+  const finalScore = quizScores.EXAMEN_FINAL;
+  const finalPassed =
+    typeof finalScore === 'number' && Number.isFinite(finalScore) && finalScore >= 70;
+  const finalQuizPart = finalPassed ? 20 : 0;
 
-  const hasProject =
-    projectNotes.trim().length >= 20 || /^https:\/\/[^\s]+$/i.test(projectSubmissionUrl.trim());
-  const projectPart = hasProject ? 15 : 0; // 15%
-
-  return Math.max(0, Math.min(100, Math.round(modulesPart + quizzesPart + projectPart)));
+  return Math.max(0, Math.min(100, Math.round(modulesPart + finalQuizPart)));
 }
 
 export interface MergeableProgressSnapshot {
   completedUnits: string[];
   visitedUnits: string[];
   completedModules: string[];
+  moduleCompletedAt?: Record<string, string>;
   quizScores: Record<string, number>;
   lastArea: string;
   lastSubtopicIndex: number;
@@ -127,15 +173,15 @@ export interface MergeableProgressSnapshot {
 /**
  * Conflict-safe, idempotent merge between a cloud Firestore record and a local pending
  * offline snapshot (or multi-device update):
- * - Unions visitedUnits, completedUnits, and completedModules (never loses progress from another device, never duplicates).
- * - Preserves authoritative cloud quizScores (fills only missing keys if any).
- * - Uses timestamp ordering for scalar fields (lastArea, lastSubtopicIndex, readingMode, projectNotes, projectSubmissionUrl)
- *   so an older offline cache NEVER overwrites newer cloud work.
+ * - Unions visitedUnits, completedUnits, completedModules, and moduleCompletedAt timestamps.
+ * - Preserves authoritative cloud quizScores.
+ * - Uses timestamp ordering for scalar fields so an older offline cache NEVER overwrites newer cloud work.
  */
 export function mergeCourseProgressSafely(
   cloud: MergeableProgressSnapshot | null,
-  pending: MergeableProgressSnapshot
-): MergeableProgressSnapshot & { progressPercent: number } {
+  pending: MergeableProgressSnapshot,
+  totalModules = 6
+): MergeableProgressSnapshot & { progressPercent: number; moduleCompletedAt: Record<string, string> } {
   if (!cloud) {
     const completedUnits = dedupeCanonicalUnits(pending.completedUnits);
     const visitedUnits = dedupeCanonicalUnits([
@@ -143,6 +189,7 @@ export function mergeCourseProgressSafely(
       ...completedUnits,
     ]);
     const completedModules = dedupeModuleKeys(pending.completedModules);
+    const moduleCompletedAt = sanitizeModuleCompletedAtMap(pending.moduleCompletedAt);
     const quizScores = sanitizeQuizScoresMap(pending.quizScores);
     const projectNotes = pending.projectNotes.trim().slice(0, 4000);
     const projectSubmissionUrl = isValidHttpsSubmissionUrl(pending.projectSubmissionUrl)
@@ -152,6 +199,7 @@ export function mergeCourseProgressSafely(
       completedUnits,
       visitedUnits,
       completedModules,
+      moduleCompletedAt,
       quizScores,
       lastArea: VALID_AREAS.has(pending.lastArea) ? pending.lastArea : 'OVERVIEW',
       lastSubtopicIndex: Math.max(0, Math.min(20, Math.floor(pending.lastSubtopicIndex || 0))),
@@ -163,7 +211,8 @@ export function mergeCourseProgressSafely(
         completedModules,
         quizScores,
         projectNotes,
-        projectSubmissionUrl
+        projectSubmissionUrl,
+        totalModules
       ),
     };
   }
@@ -182,6 +231,10 @@ export function mergeCourseProgressSafely(
     ...cloud.completedModules,
     ...pending.completedModules,
   ]);
+  const moduleCompletedAt: Record<string, string> = {
+    ...sanitizeModuleCompletedAtMap(pending.moduleCompletedAt),
+    ...sanitizeModuleCompletedAtMap(cloud.moduleCompletedAt),
+  };
 
   // Always preserve cloud quizScores as authoritative
   const quizScores = sanitizeQuizScoresMap(cloud.quizScores);
@@ -205,13 +258,15 @@ export function mergeCourseProgressSafely(
     completedModules,
     quizScores,
     chosenNotes,
-    chosenUrl
+    chosenUrl,
+    totalModules
   );
 
   return {
     completedUnits,
     visitedUnits,
     completedModules,
+    moduleCompletedAt,
     quizScores,
     lastArea: VALID_AREAS.has(chosenLastArea) ? chosenLastArea : 'OVERVIEW',
     lastSubtopicIndex: Math.max(0, Math.min(20, Math.floor(chosenSubIdx || 0))),

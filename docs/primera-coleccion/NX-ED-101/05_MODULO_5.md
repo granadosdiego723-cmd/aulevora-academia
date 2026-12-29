@@ -1,4 +1,4 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
@@ -11,8 +11,8 @@
 ## A. Identificación
 
 - **Módulo:** Módulo 5 — Estrategias de Preparación y Desempeño en Exámenes
-- **Curso:** NX-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
-- **Escuela:** NEXUS EDUCATION & HUMAN DEVELOPMENT | **Nivel:** NEXUS 01 STARTER
+- **Curso:** AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
+- **Escuela:** AULEVORA EDUCATION & HUMAN DEVELOPMENT | **Nivel:** AULEVORA 01 STARTER
 - **Duración total:** 2 horas (120 minutos)
   - Lección 5.1: 25 minutos
   - Lección 5.2: 25 minutos
@@ -242,7 +242,7 @@ Diseñar un cronograma realista de preparación hacia un examen próximo (real o
 
 ### Materiales necesarios (gratuitos)
 - Una hoja de cuaderno o plantilla en documento/hoja de cálculo gratuita.
-- El temario de un examen real próximo que tengas, **o bien** los 6 módulos de este curso **NX-ED-101** como preparación para el Examen Final.
+- El temario de un examen real próximo que tengas, **o bien** los 6 módulos de este curso **AU-ED-101** como preparación para el Examen Final.
 
 ### Instrucciones paso a paso
 1. **Define la evaluación objetivo:** Indica materia/curso, fecha objetivo (a 14 días vista), duración y formato estimado (opción múltiple, preguntas abiertas, ejercicios prácticos).
@@ -268,7 +268,7 @@ Un plan estructurado (1 a 2 páginas) con: (1) ficha del examen y semáforo de d
 - La tabla de análisis de errores distingue claramente la causa modificable y define una acción de verificación posterior (no solo «leer de nuevo»).
 
 ### Solución orientativa (ejemplo de referencia)
-- *Semáforo (ejemplo sobre NX-ED-101):* M1 Verde (expliqué carga cognitiva e ilusión de competencia); M2 Verde (expliqué recuperación y espaciamiento); M3 Ámbar (dudé en diferencias entre interrogación elaborativa y autoexplicación); M4 Rojo (olvidé los 5 pasos de Cornell y el hallazgo de Urry et al., 2021).
+- *Semáforo (ejemplo sobre AU-ED-101):* M1 Verde (expliqué carga cognitiva e ilusión de competencia); M2 Verde (expliqué recuperación y espaciamiento); M3 Ámbar (dudé en diferencias entre interrogación elaborativa y autoexplicación); M4 Rojo (olvidé los 5 pasos de Cornell y el hallazgo de Urry et al., 2021).
 - *Fila de análisis de errores:* `M4-P2 (Apuntes papel vs. laptop)` | `Comprensión` | `Creí que el teclado siempre empeoraba la comprensión` | `Relacionar Mueller & Oppenheimer (2014) con Urry et al. (2021) en 3 líneas propias y autoevaluarme en 2 días`.
 
 ---

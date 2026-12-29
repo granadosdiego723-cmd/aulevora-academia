@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación y rúbricas de este documento forman parte de la propuesta académica interna de NEXUS ACADEMY para el curso **NX-ED-101: Técnicas de Estudio y Aprendizaje Efectivo**. Este curso no cuenta con RVOE, acreditación oficial ni reconocimiento externo.
+> **Aviso institucional:** Los instrumentos de evaluación y rúbricas de este documento forman parte de la propuesta académica interna de AULEVORA — Academia Digital para el curso **AU-ED-101: Técnicas de Estudio y Aprendizaje Efectivo**. Este curso no cuenta con RVOE, acreditación oficial ni reconocimiento externo.
 
 ---
 
 # EVALUACIONES Y PROYECTO INTEGRADOR
-## NX-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
+## AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
 
 Este documento concentra cuatro componentes clave del curso:
 1. **Examen diagnóstico inicial** (10 preguntas A–D, formativo, 0%).
@@ -202,7 +202,7 @@ Cada criterio se evalúa en cuatro niveles de desempeño. La suma máxima exacta
 
 ## 4. Examen final integrador (20 preguntas)
 
-**Instrucciones para el estudiante:** Este examen evalúa de manera integradora los 6 módulos de **NX-ED-101** sin repetir preguntas de los cuestionarios de módulo. Responde las 20 preguntas a libro cerrado seleccionando una única opción (A, B, C o D). La clave de respuestas y justificaciones se encuentra al final en sección separada para uso del equipo docente o autoverificación posterior.
+**Instrucciones para el estudiante:** Este examen evalúa de manera integradora los 6 módulos de **AU-ED-101** sin repetir preguntas de los cuestionarios de módulo. Responde las 20 preguntas a libro cerrado seleccionando una única opción (A, B, C o D). La clave de respuestas y justificaciones se encuentra al final en sección separada para uso del equipo docente o autoverificación posterior.
 
 ### Bloque Módulo 1 (Preguntas 1 a 3)
 
@@ -350,7 +350,7 @@ Una estudiante se pregunta durante su sesión de estudio: *«¿De verdad estoy e
 - D) Aumentar la rigidez del horario para estudiar sin descansar ningún día.
 
 **Pregunta 20**
-Si un compañero te pide evaluar un nuevo «método milagroso de estudio» que promete aprender cualquier materia en una noche usando audios subliminales y pruebas de estilos de aprendizaje, ¿qué criterio aprendido en **NX-ED-101** ofrece la respuesta más rigurosa?
+Si un compañero te pide evaluar un nuevo «método milagroso de estudio» que promete aprender cualquier materia en una noche usando audios subliminales y pruebas de estilos de aprendizaje, ¿qué criterio aprendido en **AU-ED-101** ofrece la respuesta más rigurosa?
 - A) Aceptarlo sin cuestionarlo si tiene muchos testimonios en redes sociales.
 - B) Evaluar honestamente su nivel de respaldo empírico: desconfiar de promesas sin evidencia (como estilos de aprendizaje o aprendizaje pasivo en una noche) y priorizar estrategias verificadas como recuperación activa, espaciamiento, elaboración, descanso adecuado y autorregulación.
 - C) Rechazar cualquier herramienta digital gratuita y estudiar únicamente subrayando libros impresos.

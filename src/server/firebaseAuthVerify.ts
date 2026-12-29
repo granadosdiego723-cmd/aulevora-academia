@@ -233,6 +233,120 @@ export function readFsBool(
   return undefined;
 }
 
+export function readFsNumber(
+  doc: FirestoreRestDocument | null,
+  field: string
+): number | undefined {
+  const entry = doc?.fields?.[field];
+  if (!entry) return undefined;
+  if ('integerValue' in entry) {
+    const n = Number(entry.integerValue);
+    return Number.isFinite(n) ? n : undefined;
+  }
+  if ('doubleValue' in entry) {
+    return Number.isFinite(entry.doubleValue) ? entry.doubleValue : undefined;
+  }
+  return undefined;
+}
+
+export async function firestoreRestGetPublic(
+  relativePath: string
+): Promise<FirestoreRestDocument | null> {
+  const url = `https://firestore.googleapis.com/v1/${firestoreDocName(relativePath)}`;
+  const res = await fetch(url);
+  if (res.status === 404 || res.status === 403) {
+    return null;
+  }
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Firestore public GET error (${res.status}): ${errText.slice(0, 200)}`);
+  }
+  return (await res.json()) as FirestoreRestDocument;
+}
+
+export async function firestoreRestList(
+  collectionPath: string,
+  bearerToken: string,
+  pageSize = 100
+): Promise<FirestoreRestDocument[]> {
+  const clean = collectionPath.replace(/^\/+/, '');
+  const url = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/${FIRESTORE_DATABASE_ID}/documents/${clean}?pageSize=${Math.min(Math.max(1, pageSize), 300)}`;
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${bearerToken}` },
+  });
+  if (res.status === 404) return [];
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Firestore LIST error (${res.status}): ${errText.slice(0, 200)}`);
+  }
+  const data = (await res.json()) as { documents?: FirestoreRestDocument[] };
+  return Array.isArray(data.documents) ? data.documents : [];
+}
+
+let cachedSaToken: { token: string; expiresAtMs: number } | null = null;
+
+export function hasServiceAccountConfigured(): boolean {
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+  return Boolean(raw && raw.startsWith('{') && raw.includes('private_key'));
+}
+
+export async function getServiceAccountAccessToken(): Promise<string | null> {
+  if (!hasServiceAccountConfigured()) return null;
+  const now = Date.now();
+  if (cachedSaToken && now < cachedSaToken.expiresAtMs - 60_000) {
+    return cachedSaToken.token;
+  }
+
+  const parsed = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON!.trim()) as {
+    client_email?: string;
+    private_key?: string;
+    token_uri?: string;
+  };
+  if (!parsed.client_email || !parsed.private_key) {
+    return null;
+  }
+
+  const tokenUri = parsed.token_uri || 'https://oauth2.googleapis.com/token';
+  const iat = Math.floor(now / 1000);
+  const exp = iat + 3600;
+  const headerB64 = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
+  const claimB64 = Buffer.from(
+    JSON.stringify({
+      iss: parsed.client_email,
+      scope: 'https://www.googleapis.com/auth/datastore',
+      aud: tokenUri,
+      iat,
+      exp,
+    })
+  ).toString('base64url');
+  const signingInput = `${headerB64}.${claimB64}`;
+  const sig = crypto
+    .sign('RSA-SHA256', Buffer.from(signingInput, 'utf-8'), parsed.private_key)
+    .toString('base64url');
+  const assertion = `${signingInput}.${sig}`;
+
+  const tokenRes = await fetch(tokenUri, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion,
+    }),
+  });
+  if (!tokenRes.ok) {
+    throw new Error(`No se pudo obtener token OAuth de cuenta de servicio (${tokenRes.status}).`);
+  }
+  const tokenJson = (await tokenRes.json()) as { access_token?: string; expires_in?: number };
+  if (!tokenJson.access_token) {
+    throw new Error('Respuesta OAuth de cuenta de servicio sin access_token.');
+  }
+  cachedSaToken = {
+    token: tokenJson.access_token,
+    expiresAtMs: now + (tokenJson.expires_in ?? 3600) * 1000,
+  };
+  return cachedSaToken.token;
+}
+
 export async function firestoreRestGet(
   relativePath: string,
   bearerToken: string

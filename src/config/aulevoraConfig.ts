@@ -27,9 +27,30 @@ export interface PublicCheckoutLink {
   acceptedMethods: string;
 }
 
+export interface PublicGeneralPaymentLink {
+  providerName: string;
+  paymentUrl: string;
+  priceMxn: number;
+  currency: 'MXN';
+  acceptedMethods: string;
+  supportsDynamicMetadata: boolean;
+  description: string;
+}
+
 export interface PublicStoreConfig {
   whatsappNumber: string;
   checkoutLinks: Record<string, PublicCheckoutLink>;
+  generalPaymentLink: PublicGeneralPaymentLink | null;
+}
+
+export interface ResolvedCheckoutTarget {
+  paymentUrl: string;
+  providerName: string;
+  priceMxn: number;
+  acceptedMethods: string;
+  source: 'individual' | 'general';
+  supportsDynamicMetadata: boolean;
+  requiresManualReconciliationNotice: boolean;
 }
 
 export function normalizeWhatsAppDigits(raw: string | undefined | null): string {
@@ -91,22 +112,66 @@ export async function fetchPublicStoreConfig(forceRefresh = false): Promise<Publ
   inflightStoreConfig = fetch('/api/store/config')
     .then(async (res) => {
       if (!res.ok) {
-        return { whatsappNumber: ENV_WHATSAPP_DIGITS, checkoutLinks: {} };
+        return { whatsappNumber: ENV_WHATSAPP_DIGITS, checkoutLinks: {}, generalPaymentLink: null };
       }
       const data = (await res.json()) as Partial<PublicStoreConfig>;
       const merged: PublicStoreConfig = {
         whatsappNumber: normalizeWhatsAppDigits(data.whatsappNumber) || ENV_WHATSAPP_DIGITS,
         checkoutLinks: data.checkoutLinks && typeof data.checkoutLinks === 'object' ? data.checkoutLinks : {},
+        generalPaymentLink:
+          data.generalPaymentLink &&
+          typeof data.generalPaymentLink === 'object' &&
+          typeof data.generalPaymentLink.paymentUrl === 'string'
+            ? data.generalPaymentLink
+            : null,
       };
       cachedStoreConfig = merged;
       return merged;
     })
-    .catch(() => ({ whatsappNumber: ENV_WHATSAPP_DIGITS, checkoutLinks: {} }))
+    .catch(() => ({ whatsappNumber: ENV_WHATSAPP_DIGITS, checkoutLinks: {}, generalPaymentLink: null }))
     .finally(() => {
       inflightStoreConfig = null;
     });
 
   return inflightStoreConfig;
+}
+
+/**
+ * Strict 3-tier checkout resolution priority:
+ * 1) Active individual course link
+ * 2) Active centralized general payment link
+ * 3) null (direct purchase disabled -> fallback to WhatsApp +52 220 469 8077)
+ */
+export function resolveEffectiveCheckoutLink(
+  storeConfig: PublicStoreConfig | null | undefined,
+  courseCode: string
+): ResolvedCheckoutTarget | null {
+  if (!storeConfig) return null;
+  const individual = storeConfig.checkoutLinks?.[courseCode];
+  if (individual && /^https:\/\/[^\s]+$/i.test(individual.paymentUrl)) {
+    return {
+      paymentUrl: individual.paymentUrl,
+      providerName: individual.providerName,
+      priceMxn: individual.priceMxn || 250,
+      acceptedMethods: individual.acceptedMethods || 'Tarjeta y Transferencia',
+      source: 'individual',
+      supportsDynamicMetadata: true,
+      requiresManualReconciliationNotice: false,
+    };
+  }
+  const general = storeConfig.generalPaymentLink;
+  if (general && /^https:\/\/[^\s]+$/i.test(general.paymentUrl)) {
+    return {
+      paymentUrl: general.paymentUrl,
+      providerName: general.providerName,
+      priceMxn: general.priceMxn || 250,
+      acceptedMethods: general.acceptedMethods || 'Tarjeta y Transferencia',
+      source: 'general',
+      supportsDynamicMetadata: Boolean(general.supportsDynamicMetadata),
+      requiresManualReconciliationNotice: !general.supportsDynamicMetadata,
+    };
+  }
+  return null;
 }
 
 export function savePendingPurchase(courseId: string): void {
@@ -136,18 +201,24 @@ export function consumePendingPurchase(): string | null {
 }
 
 /**
- * Builds an external checkout URL attaching non-sensitive reference metadata
- * (Firebase UID + Google email + AU course code) when supported by the provider URL.
+ * Builds an external checkout URL.
+ * Strategy A (supportsDynamicMetadata = true): attaches external_reference & prefilled_email.
+ * Strategy B (static general link, supportsDynamicMetadata = false): opens exact configured HTTPS URL
+ * WITHOUT inventing unsupported query parameters; access requires manual verification/reconciliation.
  */
 export function buildDirectCheckoutUrl(params: {
   basePaymentUrl: string;
   uid: string;
   email: string;
   courseCode: string;
+  supportsDynamicMetadata?: boolean;
 }): string | null {
   try {
     const url = new URL(params.basePaymentUrl);
     if (url.protocol !== 'https:') return null;
+    if (params.supportsDynamicMetadata === false) {
+      return url.toString();
+    }
     const orderRef = `${params.courseCode}_${params.uid}`;
     if (!url.searchParams.has('external_reference')) {
       url.searchParams.set('external_reference', orderRef);

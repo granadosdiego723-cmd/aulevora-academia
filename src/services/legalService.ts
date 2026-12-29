@@ -120,7 +120,7 @@ export async function getLegalEntityConfig(): Promise<LegalEntityConfigRecord> {
     return {
       id: snap.id,
       entityName: String(data.entityName ?? ''),
-      commercialName: String(data.commercialName ?? 'NEXUS ACADEMY'),
+      commercialName: String(data.commercialName ?? 'AULEVORA — Academia Digital'),
       rfc: String(data.rfc ?? ''),
       address: String(data.address ?? ''),
       privacyEmail: String(data.privacyEmail ?? ''),

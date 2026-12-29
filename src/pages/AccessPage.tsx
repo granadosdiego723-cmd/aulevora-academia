@@ -4,8 +4,8 @@ import {
   GraduationCap,
   KeyRound,
   Loader2,
-  LogIn,
   LogOut,
+  RefreshCw,
   ShieldCheck,
   Users,
 } from 'lucide-react';
@@ -59,6 +59,7 @@ export function AccessPage({
     sessionLoading,
     sessionError,
     signInAndResolveSession,
+    switchGoogleAccount,
     signOut,
     refreshSession,
     clearAuthError,
@@ -82,10 +83,12 @@ export function AccessPage({
     onNavigate(rbacSession.defaultPortal);
   }, [authReady, sessionLoading, rbacSession, onNavigate, onResumePendingPurchase]);
 
-  const handleUnifiedSignIn = async () => {
+  const handleUnifiedSignIn = async (forceSwitch = false) => {
     clearAuthError();
     redirectedRef.current = false;
-    const result = await signInAndResolveSession();
+    const result = forceSwitch
+      ? await switchGoogleAccount()
+      : await signInAndResolveSession();
     if (result && result.session.status === 'active') {
       redirectedRef.current = true;
       const savedCourse = consumePendingPurchase();
@@ -104,7 +107,7 @@ export function AccessPage({
         className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[820px] h-[420px] opacity-22 blur-[140px]"
         style={{
           background:
-            'radial-gradient(ellipse, rgba(118,83,214,0.68) 0%, rgba(0,229,255,0.28) 55%, transparent 78%)',
+            'radial-gradient(ellipse, rgba(37,99,235,0.65) 0%, rgba(239,68,68,0.26) 55%, transparent 78%)',
         }}
       />
 
@@ -113,60 +116,60 @@ export function AccessPage({
           {/* Left editorial identity & portal overview */}
           <section className="lg:col-span-6 space-y-6">
             <AulevoraLogo size="md" showText showSlogan />
-            <p className="font-mono-tabular text-xs nexus-neon-cyan">
+            <p className="font-mono-tabular text-xs text-[#60A5FA]">
               Acceso unificado · Modalidad 100 % Asíncrona
             </p>
             <KineticWordReveal
               as="h1"
               text="Inicia sesión en AULEVORA — Academia Digital"
-              highlightWords={['NEXUS']}
+              highlightWords={['AULEVORA']}
               className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06] text-[clamp(2.25rem,4.2vw,3.6rem)]"
             />
-            <p className="text-sm sm:text-base text-[#9BA3BE] leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed max-w-xl">
               Inicia sesión una sola vez con tu cuenta de Google. El servidor valida tu identidad y tu rol asignado de forma automática, redirigiéndote directamente al portal autorizado para tu perfil.
             </p>
 
             <div className="group rounded-2xl overflow-hidden hairline-border">
               <EditorialImageFrame
                 src={EDITORIAL_IMAGES.campusAtrium}
-                alt="Acceso digital institucional de NEXUS ACADEMY"
-                title="NEXUS ACADEMY"
-                accentHex="#00E5FF"
+                alt="Acceso digital institucional de AULEVORA — Academia Digital"
+                title="AULEVORA — Academia Digital"
+                accentHex="#3B82F6"
                 className="h-44 sm:h-52 w-full"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="nexus-surface rounded-xl p-5 space-y-2">
-                <div className="flex items-center gap-2 text-[#00E5FF]">
+                <div className="flex items-center gap-2 text-[#60A5FA]">
                   <GraduationCap className="w-4 h-4" />
                   <span className="font-mono-tabular text-xs">STUDENT</span>
                 </div>
                 <p className="font-display text-sm font-semibold text-[#F4F5FA]">
-                  NEXUS CAMPUS
+                  AULEVORA CAMPUS
                 </p>
-                <p className="text-xs text-[#9BA3BE] leading-relaxed">
-                  Tus cursos autorizados, materiales docentes de tus programas y el estado real de tus solicitudes.
+                <p className="text-xs text-[#C4CAD4] leading-relaxed">
+                  Tus programas autorizados, materiales 100 % asíncronos, tu progreso real y el seguimiento de tus compras.
                 </p>
               </div>
 
               <div className="nexus-surface rounded-xl p-5 space-y-2">
-                <div className="flex items-center gap-2 text-[#C83DFF]">
+                <div className="flex items-center gap-2 text-[#F87171]">
                   <Users className="w-4 h-4" />
                   <span className="font-mono-tabular text-xs">INSTRUCTOR</span>
                 </div>
                 <p className="font-display text-sm font-semibold text-[#F4F5FA]">
-                  NEXUS FACULTY
+                  AULEVORA FACULTY
                 </p>
-                <p className="text-xs text-[#9BA3BE] leading-relaxed">
-                  Portal independiente reservado para docentes autorizados con acceso exclusivo a los cursos que tienen asignados.
+                <p className="text-xs text-[#C4CAD4] leading-relaxed">
+                  Portal independiente reservado para docentes autorizados con acceso exclusivo a los programas que tienen asignados.
                 </p>
               </div>
             </div>
 
             <div className="nexus-surface rounded-xl p-5 flex items-start gap-3">
-              <ShieldCheck className="w-4 h-4 text-[#7653D6] shrink-0 mt-0.5" />
-              <p className="text-xs text-[#9BA3BE] leading-relaxed">
+              <ShieldCheck className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
+              <p className="text-xs text-[#C4CAD4] leading-relaxed">
                 Las cuentas nuevas ingresan automáticamente como estudiantes. La asignación de roles docentes y la gestión administrativa se verifican en el servidor y en las reglas de seguridad de la base de datos.
               </p>
             </div>
@@ -176,7 +179,7 @@ export function AccessPage({
           <section className="lg:col-span-6 lg:sticky lg:top-24">
             <div className="nexus-surface rounded-2xl p-7 sm:p-10 space-y-6">
               <div className="space-y-1.5 pb-5 border-b border-[rgba(244,245,250,0.09)]">
-                <div className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[#00E5FF]">
+                <div className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[#60A5FA]">
                   <KeyRound className="w-3.5 h-3.5" />
                   Autenticación institucional
                 </div>
@@ -201,20 +204,20 @@ export function AccessPage({
               ) : user && rbacSession ? (
                 <div className="space-y-6">
                   <div className="p-5 rounded-xl bg-[#090B14] hairline-border space-y-2">
-                    <p className="font-mono-tabular text-xs text-[#00E5FF]">
+                    <p className="font-mono-tabular text-xs text-[#60A5FA]">
                       Sesión verificada en servidor · Rol {rbacSession.role}
                     </p>
                     <p className="font-display text-base font-semibold text-[#F4F5FA]">
                       {rbacSession.displayName}
                     </p>
-                    <p className="text-xs text-[#9BA3BE]">{rbacSession.email}</p>
-                    <p className="font-mono-tabular text-[11px] text-[#9BA3BE]/75 break-all">
+                    <p className="text-xs text-[#C4CAD4]">{rbacSession.email}</p>
+                    <p className="font-mono-tabular text-[11px] text-[#AEB8C6] break-all">
                       UID: {rbacSession.uid}
                     </p>
                   </div>
 
                   <div className="space-y-3">
-                    <p className="text-xs font-mono-tabular text-[#9BA3BE]">
+                    <p className="text-xs font-mono-tabular text-[#C4CAD4]">
                       Portales autorizados para tu cuenta
                     </p>
                     {rbacSession.allowedPortals.map((portal) => (
@@ -222,22 +225,22 @@ export function AccessPage({
                         key={portal}
                         type="button"
                         onClick={() => onNavigate(portal)}
-                        className="w-full flex items-center justify-between gap-4 p-4 rounded-xl bg-[#090B14] hover:bg-[#171E38] hairline-border hover:border-[#00E5FF]/35 text-left transition-all cursor-pointer group"
+                        className="w-full flex items-center justify-between gap-4 p-4 rounded-xl bg-[#090B14] hover:bg-[#171E38] hairline-border hover:border-[#3B82F6]/50 text-left transition-all cursor-pointer group"
                       >
                         <div>
-                          <p className="font-display text-sm font-semibold text-[#F4F5FA] group-hover:text-[#00E5FF] transition-colors">
+                          <p className="font-display text-sm font-semibold text-[#F4F5FA] group-hover:text-[#60A5FA] transition-colors">
                             {PORTAL_META[portal].title}
                           </p>
-                          <p className="text-xs text-[#9BA3BE]">
+                          <p className="text-xs text-[#C4CAD4]">
                             {PORTAL_META[portal].subtitle}
                           </p>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#00E5FF] shrink-0 transition-transform group-hover:translate-x-1" />
+                        <ArrowRight className="w-4 h-4 text-[#60A5FA] shrink-0 transition-transform group-hover:translate-x-1" />
                       </button>
                     ))}
                   </div>
 
-                  <div className="pt-3 border-t border-[rgba(244,245,250,0.09)] flex flex-wrap items-center justify-between gap-4">
+                  <div className="pt-3 border-t border-[rgba(244,245,250,0.09)] flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => {
@@ -250,22 +253,33 @@ export function AccessPage({
                         });
                       }}
                       disabled={authBusy}
-                      className="text-xs text-[#00E5FF] hover:underline cursor-pointer"
+                      className="text-xs text-[#60A5FA] hover:underline cursor-pointer"
                     >
                       Renovar token y revalidar rol
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        redirectedRef.current = false;
-                        void signOut();
-                      }}
-                      disabled={authBusy}
-                      className="inline-flex items-center gap-2 text-xs text-[#9BA3BE] hover:text-[#F4F5FA] transition-colors cursor-pointer"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      Cerrar sesión y cambiar de cuenta
-                    </button>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <button
+                        type="button"
+                        onClick={() => void handleUnifiedSignIn(true)}
+                        disabled={authBusy}
+                        className="inline-flex items-center gap-1.5 text-xs text-[#93C5FD] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        Cambiar cuenta de Google
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          redirectedRef.current = false;
+                          void signOut();
+                        }}
+                        disabled={authBusy}
+                        className="inline-flex items-center gap-1.5 text-xs text-[#9BA3BE] hover:text-[#F4F5FA] transition-colors cursor-pointer"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        Cerrar sesión
+                      </button>
+                    </div>
                   </div>
                 </div>
               ) : user && sessionError ? (
@@ -298,7 +312,7 @@ export function AccessPage({
 
                   <button
                     type="button"
-                    onClick={() => void handleUnifiedSignIn()}
+                    onClick={() => void handleUnifiedSignIn(false)}
                     disabled={authBusy}
                     className="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl au-google-btn disabled:opacity-60 text-sm sm:text-base font-semibold shadow-md transition-transform hover:-translate-y-0.5 cursor-pointer"
                   >
@@ -327,6 +341,18 @@ export function AccessPage({
                     {authBusy ? 'Conectando con Google...' : 'CONTINUAR CON GOOGLE'}
                   </button>
 
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => void handleUnifiedSignIn(true)}
+                      disabled={authBusy}
+                      className="inline-flex items-center gap-1.5 text-xs text-[#93C5FD] hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      Cambiar cuenta de Google
+                    </button>
+                  </div>
+
                   {authError && (
                     <p role="alert" className="text-xs text-[#F87171]">
                       {authError}
@@ -341,7 +367,7 @@ export function AccessPage({
                         href="https://accounts.google.com/signin/recovery"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#00E5FF] hover:underline"
+                        className="text-[#60A5FA] hover:underline"
                       >
                         Recuperación de cuenta de Google
                       </a>
@@ -352,7 +378,7 @@ export function AccessPage({
                       <button
                         type="button"
                         onClick={() => onOpenLegalDoc('aviso-privacidad-simplificado')}
-                        className="text-[#00E5FF] hover:underline cursor-pointer"
+                        className="text-[#60A5FA] hover:underline cursor-pointer"
                       >
                         Aviso de Privacidad Simplificado
                       </button>
@@ -360,7 +386,7 @@ export function AccessPage({
                       <button
                         type="button"
                         onClick={() => onOpenLegalDoc('aviso-privacidad-integral')}
-                        className="text-[#00E5FF] hover:underline cursor-pointer"
+                        className="text-[#60A5FA] hover:underline cursor-pointer"
                       >
                         Aviso de Privacidad Integral
                       </button>{' '}
@@ -368,25 +394,25 @@ export function AccessPage({
                       <button
                         type="button"
                         onClick={() => onOpenLegalDoc('terminos-condiciones')}
-                        className="text-[#00E5FF] hover:underline cursor-pointer"
+                        className="text-[#60A5FA] hover:underline cursor-pointer"
                       >
                         Términos y Condiciones
-                      </button>{' '}
-                      (borradores sujetos a revisión jurídica).
+                      </button>
+                      .
                     </p>
-                    <p className="text-[11px] text-[#9BA3BE]/85">
-                      Protección a menores: si tienes menos de 18 años, el registro y cualquier solicitud educativa requieren participación y autorización de madre, padre o tutor legal.
+                    <p className="text-[11px] text-[#AEB8C6]">
+                      Protección a menores: si tienes menos de 18 años, el registro y cualquier contratación educativa requieren participación y autorización de madre, padre o tutor legal.
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[rgba(244,245,250,0.09)] flex items-center justify-between text-xs text-[#9BA3BE]">
+                  <div className="pt-4 border-t border-[rgba(244,245,250,0.09)] flex items-center justify-between text-xs text-[#C4CAD4]">
                     <span>¿Aún no eliges programa?</span>
                     <button
                       type="button"
                       onClick={() => onNavigate('catalogo')}
-                      className="text-[#00E5FF] hover:underline cursor-pointer"
+                      className="text-[#60A5FA] hover:underline cursor-pointer"
                     >
-                      Explorar catálogo inicial
+                      Explorar los 8 programas
                     </button>
                   </div>
                 </div>

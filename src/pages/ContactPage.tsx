@@ -130,7 +130,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </a>
                 ) : (
                   <span className="text-xs font-mono-tabular text-[#AEB8C6]">
-                    Disponible al configurar [NUMERO_WHATSAPP_OFICIAL]
+                    WhatsApp oficial: {OFFICIAL_WHATSAPP_DISPLAY}
                   </span>
                 )}
               </div>

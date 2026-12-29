@@ -1,12 +1,12 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso académico institucional:** El presente documento constituye un borrador académico interno diseñado para la Primera Colección Académica de NEXUS ACADEMY. Este curso **no cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo**; los criterios de evaluación y acreditación interna aquí descritos representan una propuesta académica institucional sujeta a revisión y aprobación.
+> **Aviso académico institucional:** El presente documento constituye un borrador académico interno diseñado para la Primera Colección Académica de AULEVORA — Academia Digital. Este curso **no cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo**; los criterios de evaluación y acreditación interna aquí descritos representan una propuesta académica institucional sujeta a revisión y aprobación.
 
 ---
 
 # MANUAL GENERAL DEL CURSO
-## NX-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
+## AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
 
 ---
 
@@ -14,12 +14,12 @@
 
 | Campo | Especificación |
 | :--- | :--- |
-| **Institución** | NEXUS ACADEMY |
+| **Institución** | AULEVORA — Academia Digital |
 | **Eslogan institucional** | *Aprende. Desarrolla. Transforma.* |
-| **Escuela** | NEXUS EDUCATION & HUMAN DEVELOPMENT |
-| **Código del curso** | `NX-ED-101` |
+| **Escuela** | AULEVORA EDUCATION & HUMAN DEVELOPMENT |
+| **Código del curso** | `AU-ED-101` |
 | **Nombre del curso** | Técnicas de Estudio y Aprendizaje Efectivo |
-| **Nivel formativo** | NEXUS 01 STARTER |
+| **Nivel formativo** | AULEVORA 01 STARTER |
 | **Modalidad** | Autogestiva y en línea (asincrónica, sin docente en vivo) |
 | **Duración total** | 12 horas (6 módulos × 2 horas cada uno; 18 lecciones) |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
@@ -32,21 +32,21 @@
 
 ## 2. Presentación institucional
 
-**NEXUS ACADEMY** nace con la misión de *"crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el lema **Aprende. Desarrolla. Transforma.**, nuestra oferta formativa se articula alrededor del método pedagógico **Aprender → Aplicar → Crear**, orientado a que cada estudiante adquiera fundamentos rigurosos, los ejercite en situaciones realistas y construya un producto tangible de valor personal o profesional.
+**AULEVORA — Academia Digital** nace con la misión de *"crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el lema **Aprende. Desarrolla. Transforma.**, nuestra oferta formativa se articula alrededor del método pedagógico **Aprender → Aplicar → Crear**, orientado a que cada estudiante adquiera fundamentos rigurosos, los ejercite en situaciones realistas y construya un producto tangible de valor personal o profesional.
 
-Dentro de la escuela **NEXUS EDUCATION & HUMAN DEVELOPMENT**, el curso **NX-ED-101: Técnicas de Estudio y Aprendizaje Efectivo** ocupa un lugar fundacional en el nivel **NEXUS 01 STARTER**. Antes de dominar disciplinas técnicas, científicas o profesionales complejas, toda persona necesita aprender a gestionar su atención, su memoria y sus estrategias de estudio con criterio. Este curso ofrece una guía rigurosa, accesible y transparente para estudiar mejor sin caer en modas pedagógicas sin sustento.
+Dentro de la escuela **AULEVORA EDUCATION & HUMAN DEVELOPMENT**, el curso **AU-ED-101: Técnicas de Estudio y Aprendizaje Efectivo** ocupa un lugar fundacional en el nivel **AULEVORA 01 STARTER**. Antes de dominar disciplinas técnicas, científicas o profesionales complejas, toda persona necesita aprender a gestionar su atención, su memoria y sus estrategias de estudio con criterio. Este curso ofrece una guía rigurosa, accesible y transparente para estudiar mejor sin caer en modas pedagógicas sin sustento.
 
 ---
 
 ## 3. Descripción del curso
 
-**Técnicas de Estudio y Aprendizaje Efectivo (NX-ED-101)** es un curso introductorio, autogestivo y en línea de 12 horas diseñado para ayudar a estudiantes, autodidactas y personas en formación continua a transformar la manera en que aprenden, comprenden y retienen conocimientos.
+**Técnicas de Estudio y Aprendizaje Efectivo (AU-ED-101)** es un curso introductorio, autogestivo y en línea de 12 horas diseñado para ayudar a estudiantes, autodidactas y personas en formación continua a transformar la manera en que aprenden, comprenden y retienen conocimientos.
 
 A lo largo de seis módulos secuenciales (18 lecciones en total), el curso recorre desde el funcionamiento básico de la memoria de trabajo y la memoria a largo plazo hasta la autorregulación y la metacognición. Se abordan estrategias con sólido respaldo empírico —como la práctica de recuperación (*retrieval practice*), el aprendizaje espaciado (*spaced practice*), el intercalado (*interleaving*) y la autoexplicación—, junto con métodos prácticos de organización y procesamiento como la lectura activa, el sistema de apuntes Cornell, la preparación estructurada para exámenes y la gestión realista del tiempo.
 
 ### Compromiso epistemológico del curso
 
-Una característica central de **NX-ED-101** es su **honestidad científica**. No todas las recomendaciones populares para estudiar tienen el mismo nivel de respaldo empírico. Por ello, en todas las lecciones de este curso se distingue de manera explícita y consistente entre tres categorías:
+Una característica central de **AU-ED-101** es su **honestidad científica**. No todas las recomendaciones populares para estudiar tienen el mismo nivel de respaldo empírico. Por ello, en todas las lecciones de este curso se distingue de manera explícita y consistente entre tres categorías:
 
 1. **Recomendaciones respaldadas por evidencia:** Estrategias cuya eficacia para mejorar la retención a largo plazo o la comprensión profunda cuenta con amplia evidencia en psicología cognitiva y ciencia educativa (por ejemplo, práctica de recuperación, práctica espaciada, intercalado, autoexplicación e interrogación elaborativa, integración de ejemplos concretos con principios abstractos y monitoreo metacognitivo con juicios diferidos) (Pashler et al., 2007; Dunlosky et al., 2013; AERO, 2021; EEF, 2018).
 2. **Estrategias útiles según el contexto:** Métodos y estructuras que pueden resultar muy provechosos dependiendo del tipo de materia, la tarea y la habilidad con que se ejecuten, aunque su evidencia sea más acotada, mixta o dependiente de la calidad de implementación (por ejemplo, el sistema Cornell de toma de apuntes, los mapas conceptuales, los bloques cronometrados tipo Pomodoro o la elaboración de resúmenes bien estructurados) (Cornell LSC; Dunlosky et al., 2013; Biwer et al., 2023; Urry et al., 2021).
@@ -74,7 +74,7 @@ Desarrollar hábitos y estrategias de estudio efectivos, autorregulados y difere
 
 ## 6. Resultados de aprendizaje medibles
 
-Al finalizar el curso **NX-ED-101**, el estudiante será capaz de:
+Al finalizar el curso **AU-ED-101**, el estudiante será capaz de:
 
 1. **Explicar** el funcionamiento básico de la memoria de trabajo, la memoria a largo plazo y la carga cognitiva, diferenciando la sensación de familiaridad del aprendizaje duradero.
 2. **Clasificar** técnicas y hábitos de estudio según su nivel de respaldo empírico (recomendaciones respaldadas por evidencia, estrategias útiles según el contexto y consejos generales de organización), evitando prácticas pasivas de baja utilidad y mitos sin sustento.
@@ -114,7 +114,7 @@ Al concluir el curso, el egresado contará con criterio práctico y fundamentos 
 
 ## 9. Requisitos técnicos
 
-Para cursar **NX-ED-101** con aprovechamiento completo se requiere únicamente:
+Para cursar **AU-ED-101** con aprovechamiento completo se requiere únicamente:
 
 - **Dispositivo:** Computadora, tableta o teléfono móvil con acceso a internet para consultar los materiales del curso.
 - **Software gratuito o analógico:** Cuaderno, hojas de papel y bolígrafo, **o bien** cualquier procesador de texto, hoja de cálculo y calendario gratuitos (por ejemplo, LibreOffice, Google Docs/Sheets/Calendar o aplicaciones de notas sin costo).
@@ -144,7 +144,7 @@ Cada módulo tiene una duración estimada de **2 horas (120 minutos)**, distribu
 
 ## 11. Sistema de evaluación unificado
 
-La evaluación de **NX-ED-101** es continua, formativa y orientada a la aplicación práctica. Su ponderación unificada se distribuye de la siguiente manera:
+La evaluación de **AU-ED-101** es continua, formativa y orientada a la aplicación práctica. Su ponderación unificada se distribuye de la siguiente manera:
 
 | Componente de evaluación | Descripción | Ponderación |
 | :--- | :--- | :---: |
@@ -161,7 +161,7 @@ La evaluación de **NX-ED-101** es continua, formativa y orientada a la aplicaci
 ### Criterio propuesto de aprobación interna
 
 - **Calificación mínima aprobatoria propuesta:** **70 / 100 puntos** en el promedio ponderado final, con la recomendación pedagógica de completar el Proyecto Integrador y al menos el 80% de las actividades y evaluaciones de módulo.
-- **Nota de transparencia institucional:** Este esquema constituye una **propuesta académica interna de NEXUS ACADEMY** para fines formativos y de seguimiento en plataforma. Su aprobación **no equivale a RVOE, acreditación oficial, certificación gubernamental ni validez curricular externa**.
+- **Nota de transparencia institucional:** Este esquema constituye una **propuesta académica interna de AULEVORA — Academia Digital** para fines formativos y de seguimiento en plataforma. Su aprobación **no equivale a RVOE, acreditación oficial, certificación gubernamental ni validez curricular externa**.
 
 ---
 
@@ -199,4 +199,4 @@ El estudiante puede copiar esta tabla en su cuaderno o archivo personal para reg
 
 ## 14. Resumen académico del curso
 
-**NX-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo** ofrece en 12 horas una base sólida, práctica y científicamente honesta sobre cómo estudiar mejor en entornos digitales y presenciales. Organizado en seis módulos progresivos (18 lecciones, 6 actividades prácticas, 6 evaluaciones, diagnóstico inicial, examen final y un proyecto integrador sin herramientas de pago), el curso traduce la investigación educativa y cognitiva verificada —incluyendo guías del Institute of Education Sciences (IES/WWC), la Australian Education Research Organisation (AERO), el Eberly Center de Carnegie Mellon University, la Education Endowment Foundation (EEF), el Learning Strategies Center de Cornell University y estudios revisados por pares— en acciones cotidianas claras. Al concluir, el estudiante no solo comprende por qué fallan los métodos pasivos más comunes, sino que cuenta con un **Plan Personal de Estudio** diseñado a su medida para seguir aprendiendo con autonomía a lo largo de la vida.
+**AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo** ofrece en 12 horas una base sólida, práctica y científicamente honesta sobre cómo estudiar mejor en entornos digitales y presenciales. Organizado en seis módulos progresivos (18 lecciones, 6 actividades prácticas, 6 evaluaciones, diagnóstico inicial, examen final y un proyecto integrador sin herramientas de pago), el curso traduce la investigación educativa y cognitiva verificada —incluyendo guías del Institute of Education Sciences (IES/WWC), la Australian Education Research Organisation (AERO), el Eberly Center de Carnegie Mellon University, la Education Endowment Foundation (EEF), el Learning Strategies Center de Cornell University y estudios revisados por pares— en acciones cotidianas claras. Al concluir, el estudiante no solo comprende por qué fallan los métodos pasivos más comunes, sino que cuenta con un **Plan Personal de Estudio** diseñado a su medida para seguir aprendiendo con autonomía a lo largo de la vida.

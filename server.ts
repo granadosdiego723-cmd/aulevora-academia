@@ -7,13 +7,10 @@ import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import {
   ACADEMIC_TRANSPARENCY_NOTICE,
-  ADVANCED_PATHWAYS,
   COURSES,
   INSTITUTIONAL_FAQ,
   METHODOLOGY_STAGES,
-  MODALITIES,
   SCHOOLS,
-  WORKSHOPS,
   getCourseById,
 } from './src/data/academyData.ts';
 import type { PortalRoute } from './src/types/academy.ts';
@@ -23,12 +20,15 @@ import {
   firestoreRestCommit,
   firestoreRestDelete,
   firestoreRestGet,
+  getServiceAccountAccessToken,
+  hasServiceAccountConfigured,
   isAuthorizedOwnerEmail,
   makeAuditLogWrite,
   readFsString,
   requireAuth,
   requireRoles,
   toFsBool,
+  toFsNumber,
   toFsString,
   type AuthenticatedRequest,
   type FirestoreCommitWrite,
@@ -36,6 +36,7 @@ import {
 import { registerSprint4Routes } from './src/server/sprint4Routes.ts';
 import { registerLegalRoutes } from './src/server/legalRoutes.ts';
 import { registerCollectionRoutes } from './src/server/collectionRoutes.ts';
+import { registerFinalCertificationRoutes } from './src/server/finalCertificationRoutes.ts';
 import { registerSalesRoutes } from './src/server/salesRoutes.ts';
 import {
   createDefaultRateLimitStore,
@@ -71,20 +72,6 @@ function buildSystemInstruction(): string {
       `- [${c.id}] ${c.code} | ${c.title} | Escuela: ${c.schoolId} | Nivel: ${c.level} | Duración propuesta: ${c.durationLabel} (${c.totalHours}h) | Modalidad: ${c.modality} | Estado de publicación: ${c.publicationStatus} | Resumen: ${c.summary}`
   ).join('\n');
 
-  const advancedText = ADVANCED_PATHWAYS.map(
-    (p) =>
-      `- ${p.code} | ${p.title} | Escuela: ${p.schoolId} | Etapa futura: ${p.targetLevel} | Estado: ${p.statusLabel} | Resumen: ${p.summary}`
-  ).join('\n');
-
-  const workshopsText = WORKSHOPS.map(
-    (w) =>
-      `- ${w.code} | ${w.title} (${w.format}) | Calendario: ${w.scheduleLabel} | Duración: ${w.durationLabel} | Modalidad: ${w.modality} | Estado: ${w.publicationStatus}`
-  ).join('\n');
-
-  const modalitiesText = MODALITIES.map(
-    (m) => `- ${m.name}: ${m.description} (${m.cadence})`
-  ).join('\n');
-
   const methodologyText = METHODOLOGY_STAGES.map(
     (m) => `${m.step}. ${m.title}: ${m.summary}`
   ).join('\n');
@@ -95,31 +82,25 @@ function buildSystemInstruction(): string {
 
   return [
     'Eres el asistente oficial de orientación académica de AULEVORA — Academia Digital (eslogan: "Aprende. Crea. Transforma.").',
-    'La academia ofrece exactamente 8 programas académicos oficiales en modalidad 100 % asíncrona (sin horarios fijos ni clases en vivo), con un precio individual único de $250 MXN por programa.',
+    'La academia ofrece exclusivamente 8 programas académicos oficiales en modalidad 100 % asíncrona (sin horarios fijos ni clases en vivo), con un precio individual único de $250 MXN por programa.',
     'Responde siempre en español con tono editorial, cercano, claro y profesional. Sé conciso (máximo 2-3 párrafos cortos o una lista breve fácil de leer).',
     'REGLAS ESTRICTAS DE VERACIDAD Y TRANSPARENCIA:',
     '1. Usa exclusivamente la información real del catálogo oficial de los 8 programas proporcionado abajo.',
-    '2. PROHIBIDO inventar certificaciones o acreditaciones oficiales (RVOE), clases en vivo, tutorías síncronas, descuentos o mensualidades.',
+    '2. PROHIBIDO inventar certificaciones o acreditaciones oficiales (RVOE), clases en vivo, talleres síncronos, rutas inexistentes, descuentos o mensualidades.',
     `3. Recuerda con claridad cuando corresponda: ${ACADEMIC_TRANSPARENCY_NOTICE}`,
-    '4. El precio único de cada programa es $250 MXN (precio individual por programa).',
+    '4. El precio único de cada programa es $250 MXN (precio individual por programa). Canal oficial de atención: WhatsApp +52 220 469 8077.',
     '5. Cuando recomiendes programas activos, incluye su código oficial exacto (AU-AI-101, AU-ED-101, AU-DS-101, AU-MP-101, AU-BI-103, AU-BI-102, AU-WR-101 o AU-AV-101).',
     '',
     'CINCO ESCUELAS:',
     schoolsText,
     '',
-    'CATÁLOGO ACTIVO — 8 PROGRAMAS NEXUS 01 — STARTER ($250 MXN CADA UNO):',
+    'CATÁLOGO ACTIVO — 8 PROGRAMAS OFICIALES AULEVORA ($250 MXN CADA UNO, 100 % ASÍNCRONOS):',
     coursesText,
     '',
-    'NEXUS ADVANCED PATHWAYS (SOLO REFERENCIA FUTURA — NO DISPONIBLES PARA INSCRIPCIÓN):',
-    advancedText,
+    'MODALIDAD ÚNICA:',
+    '- 100 % En línea y 100 % Autogestiva: acceso individual por programa sin horarios fijos, sin clases en vivo y sin proyectos finales obligatorios ni espera de revisión docente. Al completar todos los módulos, el estudiante presenta un cuestionario final de 10 preguntas (aprobación con mínimo 7/10, intentos ilimitados gratuitos) y obtiene automáticamente su constancia institucional descargable en PDF.',
     '',
-    'NEXUS WORKSHOPS (SECCIÓN INDEPENDIENTE DE TALLERES Y SESIONES CORTAS):',
-    workshopsText,
-    '',
-    'MODALIDADES:',
-    modalitiesText,
-    '',
-    'METODOLOGÍA NEXUS:',
+    'METODOLOGÍA AULEVORA:',
     methodologyText,
     '',
     'PREGUNTAS FRECUENTES:',
@@ -148,7 +129,7 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('inscrip') || q.includes('admisi') || q.includes('precio') || q.includes('pago') || q.includes('costo')) {
     return {
       reply:
-        'Cada uno de los 8 programas activos de NEXUS ACADEMY tiene un precio individual único de $250 MXN. Para inscribirte, ingresa a la sección Inscripciones, elige tu programa e inicia sesión con tu cuenta de Google para registrar tu solicitud oficial.',
+        'Cada uno de los 8 programas oficiales de AULEVORA — Academia Digital tiene un precio individual único de $250 MXN y se cursa en modalidad 100 % asíncrona (a tu propio ritmo). Puedes adquirir el programa desde la sección Comprar o escribirnos por WhatsApp oficial al +52 220 469 8077.',
       recommendedCourseIds: ['ai-intro-ia-cero', 'biz-emprendimiento-digital', 'med-novelas-con-ia'],
     };
   }
@@ -156,7 +137,7 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('novela') || q.includes('escritur') || q.includes('historia') || q.includes('libro')) {
     return {
       reply:
-        'Nuestro programa Creación de Novelas con Inteligencia Artificial (NX-WR-101, $250 MXN) te guía en 5 módulos desde la premisa, personajes y estructura narrativa hasta la edición de tu primer manuscrito, utilizando la IA como apoyo creativo sin sustituir tu voz literaria.',
+        'Nuestro programa Creación de Novelas con Inteligencia Artificial (AU-WR-101, $250 MXN, 100 % asíncrono) te guía desde la premisa, personajes y estructura narrativa hasta la edición de tu primer manuscrito, usando la IA como apoyo creativo sin sustituir tu voz literaria.',
       recommendedCourseIds: ['med-novelas-con-ia'],
     };
   }
@@ -164,7 +145,7 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('media') || q.includes('video') || q.includes('edici') || q.includes('reel') || q.includes('youtube') || q.includes('guion')) {
     return {
       reply:
-        'En NEXUS Media & Production dispones de dos programas ($250 MXN cada uno): Creación de Videos Digitales desde Cero (NX-MP-101) para dominar lenguaje audiovisual, grabación y montaje, y Creación de Videos con Inteligencia Artificial (NX-AV-101) para producir escenas y videos cortos con herramientas de IA.',
+        'En el área de Producción Audiovisual y Medios de AULEVORA dispones de dos programas 100 % asíncronos ($250 MXN cada uno): Creación de Videos Digitales desde Cero (AU-MP-101) y Creación de Videos con Inteligencia Artificial (AU-AV-101).',
       recommendedCourseIds: ['med-edicion-principiantes', 'med-videos-ia-cero'],
     };
   }
@@ -172,7 +153,7 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('diseñ') || q.includes('canva') || q.includes('gráfic') || q.includes('grafic') || q.includes('marca')) {
     return {
       reply:
-        'En NEXUS Design & Creative puedes empezar sin experiencia previa con Fundamentos del Diseño Gráfico desde Cero (NX-DS-101, $250 MXN), donde aprenderás composición, jerarquía visual, tipografía, color y proyecto de identidad visual.',
+        'En el área de Diseño y Creatividad de AULEVORA puedes empezar sin experiencia previa con Fundamentos del Diseño Gráfico desde Cero (AU-DS-101, $250 MXN, 100 % asíncrono), donde aprenderás composición, jerarquía visual, tipografía, color y proyecto de identidad visual.',
       recommendedCourseIds: ['des-intro-diseno-grafico'],
     };
   }
@@ -180,7 +161,7 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('educa') || q.includes('estudio') || q.includes('memoria') || q.includes('aprender')) {
     return {
       reply:
-        'NEXUS Education & Human Development ofrece Técnicas de Estudio y Aprendizaje Efectivo (NX-ED-101, $250 MXN), con estrategias basadas en evidencia como práctica de recuperación, repaso espaciado y organización semanal.',
+        'El área de Educación y Aprendizaje de AULEVORA ofrece Técnicas de Estudio y Aprendizaje Efectivo (AU-ED-101, $250 MXN, 100 % asíncrono), con estrategias basadas en evidencia como práctica de recuperación, repaso espaciado y organización semanal.',
       recommendedCourseIds: ['edu-tecnicas-estudio'],
     };
   }
@@ -188,7 +169,7 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('negocio') || q.includes('business') || q.includes('emprend') || q.includes('marketing') || q.includes('redes')) {
     return {
       reply:
-        'En NEXUS Business & Innovation dispones de Marketing Digital para Principiantes (NX-BI-103) y Emprendimiento Digital desde Cero (NX-BI-102), ambos a $250 MXN por programa y orientados a proyectos reales paso a paso.',
+        'En el área de Negocios e Innovación de AULEVORA dispones de Marketing Digital para Principiantes (AU-BI-103) y Emprendimiento Digital desde Cero (AU-BI-102), ambos a $250 MXN por programa y en modalidad 100 % asíncrona.',
       recommendedCourseIds: ['biz-marketing-principiantes', 'biz-emprendimiento-digital'],
     };
   }
@@ -196,14 +177,14 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('ia') || q.includes('inteligencia') || q.includes('prompt')) {
     return {
       reply:
-        'Para comenzar con inteligencia artificial desde cero te recomendamos Introducción a la Inteligencia Artificial desde Cero (NX-AI-101), Creación de Videos con Inteligencia Artificial (NX-AV-101) y Creación de Novelas con Inteligencia Artificial (NX-WR-101), cada uno por $250 MXN.',
+        'Para comenzar con inteligencia artificial desde cero en AULEVORA te recomendamos Introducción a la Inteligencia Artificial desde Cero (AU-AI-101), Creación de Videos con Inteligencia Artificial (AU-AV-101) y Creación de Novelas con Inteligencia Artificial (AU-WR-101), cada uno por $250 MXN en modalidad 100 % asíncrona.',
       recommendedCourseIds: ['ai-intro-ia-cero', 'med-videos-ia-cero', 'med-novelas-con-ia'],
     };
   }
 
   return {
     reply:
-      'NEXUS ACADEMY ofrece 8 programas activos distribuidos en 5 escuelas por un precio único de $250 MXN por programa: Inteligencia Artificial (NX-AI-101), Técnicas de Estudio (NX-ED-101), Diseño Gráfico (NX-DS-101), Videos Digitales (NX-MP-101), Marketing Digital (NX-BI-103), Emprendimiento Digital (NX-BI-102), Novelas con IA (NX-WR-101) y Videos con IA (NX-AV-101). Cuéntame qué tema te interesa para recomendarte tu punto de partida.',
+      'AULEVORA — Academia Digital (Aprende. Crea. Transforma.) ofrece 8 programas oficiales 100 % asíncronos por un precio único de $250 MXN cada uno: Inteligencia Artificial (AU-AI-101), Técnicas de Estudio (AU-ED-101), Diseño Gráfico (AU-DS-101), Videos Digitales (AU-MP-101), Marketing Digital (AU-BI-103), Emprendimiento Digital (AU-BI-102), Novelas con IA (AU-WR-101) y Videos con IA (AU-AV-101). También puedes escribirnos por WhatsApp al +52 220 469 8077.',
     recommendedCourseIds: ['ai-intro-ia-cero', 'med-novelas-con-ia', 'med-videos-ia-cero'],
   };
 }
@@ -212,14 +193,20 @@ async function startServer() {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '1mb' }));
+  app.use(
+    express.json({
+      limit: '1mb',
+      verify: (req, _res, buf) => {
+        (req as express.Request & { rawBody?: Buffer }).rawBody = buf;
+      },
+    })
+  );
 
   const isProd = process.env.NODE_ENV === 'production';
 
-  // Production-grade HTTP security headers (preserves Firebase Google OAuth popup & Firestore/Fonts)
+  // Production-grade HTTP security headers (preserves Firebase Google OAuth popup & Firestore/Fonts; allows dev preview iframe outside production)
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
@@ -230,6 +217,7 @@ async function startServer() {
     }
 
     if (isProd) {
+      res.setHeader('X-Frame-Options', 'DENY');
       res.setHeader(
         'Content-Security-Policy',
         [
@@ -250,7 +238,7 @@ async function startServer() {
     } else {
       res.setHeader(
         'Content-Security-Policy',
-        "base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+        "base-uri 'self'; object-src 'none'"
       );
     }
     next();
@@ -280,6 +268,26 @@ async function startServer() {
     })
   );
   app.use(
+    '/api/programs/:courseCode/final-quiz/submit',
+    createRateLimitMiddleware({
+      store: rateLimitStore,
+      bucket: 'final_quiz_submit',
+      maxRequests: 25,
+      windowMs: 60_000,
+      methods: ['POST'],
+    })
+  );
+  app.use(
+    '/api/certificates/verify',
+    createRateLimitMiddleware({
+      store: rateLimitStore,
+      bucket: 'certificate_verify',
+      maxRequests: 40,
+      windowMs: 60_000,
+      methods: ['GET'],
+    })
+  );
+  app.use(
     '/api',
     createRateLimitMiddleware({
       store: rateLimitStore,
@@ -301,33 +309,76 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  // SEO: robots.txt & sitemap.xml for Google Search Console indexing
-  const publicBaseUrl = (
-    process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL'
-      ? process.env.APP_URL
-      : 'https://nexus-academy-ceik.onrender.com'
-  ).replace(/\/+$/, '');
+  // Centralized public URL resolver: uses verified APP_URL when configured (rejecting legacy domain),
+  // otherwise derives the real active origin from the incoming HTTP/HTTPS request without inventing subdomains.
+  const resolvePublicBaseUrl = (req: express.Request): string => {
+    const configured = process.env.APP_URL?.trim();
+    if (configured && configured !== 'MY_APP_URL') {
+      try {
+        const parsed = new URL(configured);
+        const isHttp = parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        const isLegacyDomain = parsed.hostname.toLowerCase() === 'nexus-academy-ceik.onrender.com';
+        if (isHttp && !isLegacyDomain) {
+          return `${parsed.protocol}//${parsed.host}`.replace(/\/+$/, '');
+        }
+      } catch {
+        // Fallback to live request origin below
+      }
+    }
 
-  app.get('/robots.txt', (_req, res) => {
+    const rawProto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https')
+      .split(',')[0]
+      .trim()
+      .toLowerCase();
+    const proto = rawProto === 'http' || rawProto === 'https' ? rawProto : 'https';
+    const rawHost = String(req.headers['x-forwarded-host'] || req.get('host') || `localhost:${PORT}`)
+      .split(',')[0]
+      .trim();
+    const safeHost = rawHost.replace(/[^a-zA-Z0-9.:-]/g, '') || `localhost:${PORT}`;
+    return `${proto}://${safeHost}`.replace(/\/+$/, '');
+  };
+
+  const injectPublicBaseUrlIntoHtml = (html: string, baseUrl: string): string => {
+    const safeBase = baseUrl.replace(/["<>]/g, '');
+    return html
+      .replace('<!-- AULEVORA_CANONICAL_TAG -->', `<link rel="canonical" href="${safeBase}/" />`)
+      .replace('<meta property="og:url" content="" />', `<meta property="og:url" content="${safeBase}/" />`)
+      .replace(
+        '<meta property="og:image" content="/aulevora-og-v2.jpg" />',
+        `<meta property="og:image" content="${safeBase}/aulevora-og-v2.jpg" />`
+      )
+      .replace(
+        '<meta name="twitter:image" content="/aulevora-og-v2.jpg" />',
+        `<meta name="twitter:image" content="${safeBase}/aulevora-og-v2.jpg" />`
+      )
+      .replace('"url": "/"', `"url": "${safeBase}/"`)
+      .replace('"logo": "/aulevora-icon-512-v2.png"', `"logo": "${safeBase}/aulevora-icon-512-v2.png"`)
+      .replace('"image": "/aulevora-og-v2.jpg"', `"image": "${safeBase}/aulevora-og-v2.jpg"`);
+  };
+
+  // SEO: robots.txt & sitemap.xml for Google Search Console indexing
+  app.get('/robots.txt', (req, res) => {
+    const baseUrl = resolvePublicBaseUrl(req);
     res.type('text/plain; charset=utf-8').send(
       [
         'User-agent: *',
         'Allow: /',
         'Disallow: /api/',
-        `Sitemap: ${publicBaseUrl}/sitemap.xml`,
+        `Sitemap: ${baseUrl}/sitemap.xml`,
         '',
       ].join('\n')
     );
   });
 
-  app.get('/sitemap.xml', (_req, res) => {
-    const today = '2026-12-26';
+  app.get('/sitemap.xml', (req, res) => {
+    const baseUrl = resolvePublicBaseUrl(req);
+    const today = '2026-12-28';
     res.type('application/xml; charset=utf-8').send(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         '  <url>',
-        `    <loc>${publicBaseUrl}/</loc>`,
+        `    <loc>${baseUrl}/</loc>`,
         `    <lastmod>${today}</lastmod>`,
         '    <changefreq>weekly</changefreq>',
         '    <priority>1.0</priority>',
@@ -379,7 +430,7 @@ async function startServer() {
         authorized: false,
         role: rbac.role,
         redirectPortal: rbac.defaultPortal,
-        error: `Acceso denegado a NEXUS ${portal.toUpperCase()}. Tu rol (${rbac.role}) solo tiene acceso autorizado a ${rbac.allowedPortals.map((p) => `NEXUS ${p.toUpperCase()}`).join(' y ')}.`,
+        error: `Acceso denegado a AULEVORA ${portal.toUpperCase()}. Tu rol (${rbac.role}) solo tiene acceso autorizado a ${rbac.allowedPortals.map((p) => `AULEVORA ${p.toUpperCase()}`).join(' y ')}.`,
       });
       return;
     }
@@ -556,7 +607,7 @@ async function startServer() {
 
         if (!SAFE_ID_REGEX.test(studentUid) || !course) {
           res.status(400).json({
-            error: 'La solicitud no corresponde a un programa activo del catálogo NEXUS 01 — STARTER.',
+            error: 'La solicitud no corresponde a un programa activo del catálogo oficial de AULEVORA.',
           });
           return;
         }
@@ -700,7 +751,7 @@ async function startServer() {
         }
         const course = getCourseById(courseId);
         if (!course) {
-          res.status(400).json({ error: 'El curso no pertenece al catálogo NEXUS 01 — STARTER.' });
+          res.status(400).json({ error: 'El curso no pertenece al catálogo oficial de AULEVORA.' });
           return;
         }
         if (status !== 'active' && status !== 'revoked') {
@@ -1051,10 +1102,244 @@ async function startServer() {
   registerSprint4Routes(app);
   // Mount Legal & Compliance Center routes
   registerLegalRoutes(app);
-  // Mount AULEVORA Manual Sales, External Payment Links & Access Workflow routes
-  registerSalesRoutes(app);
+  // Mount AULEVORA Sales, Persistent Payment Links & Verified Webhook routes
+  const webhookPersistenceDeps = hasServiceAccountConfigured()
+    ? {
+        onWebhookGrantAccess: async (params: {
+          paymentId: string;
+          studentUid: string;
+          studentEmail: string;
+          courseId: string;
+          courseCode: string;
+          amountMxn: number;
+          provider: string;
+        }) => {
+          const saToken = await getServiceAccountAccessToken();
+          if (!saToken) {
+            throw new Error('Cuenta de servicio no disponible para registrar pago.');
+          }
+          const saleDocId = `wh_${params.paymentId.slice(0, 120)}`;
+          const existingSale = await firestoreRestGet(`salesRequests/${saleDocId}`, saToken);
+          if (existingSale) {
+            return { duplicate: true };
+          }
+          const course = getCourseById(params.courseId);
+          if (!course) {
+            throw new Error('Curso inválido en webhook.');
+          }
+          const userDoc = await firestoreRestGet(`users/${params.studentUid}`, saToken);
+          if (!userDoc) {
+            throw new Error('Cuenta de estudiante no registrada para el UID indicado en webhook.');
+          }
+          const registeredEmail = (readFsString(userDoc, 'email') || '').trim().toLowerCase();
+          if (!registeredEmail || registeredEmail !== params.studentEmail.trim().toLowerCase()) {
+            throw new Error('El correo del pago no coincide con la cuenta Google registrada.');
+          }
+          const studentName =
+            readFsString(userDoc, 'displayName') || params.studentEmail.split('@')[0] || 'Estudiante';
+          const existingAuth = await firestoreRestGet(
+            `users/${params.studentUid}/authorizedCourses/${course.id}`,
+            saToken
+          );
+          const authUpdateFields = {
+            studentName: toFsString(studentName.slice(0, 120)),
+            status: toFsString('active'),
+            source: toFsString('manual_sale'),
+            grantedBy: toFsString(`webhook:${params.provider}`),
+            salesRequestId: toFsString(saleDocId),
+            paymentReference: toFsString(params.paymentId.slice(0, 80)),
+          };
+          const authCreateFields = {
+            studentUid: toFsString(params.studentUid),
+            courseId: toFsString(course.id),
+            courseCode: toFsString(course.code),
+            courseTitle: toFsString(course.title.slice(0, 140)),
+            schoolId: toFsString(course.schoolId),
+            ...authUpdateFields,
+          };
+          const authUpdateMask = {
+            fieldPaths: [
+              'studentName',
+              'status',
+              'source',
+              'grantedBy',
+              'salesRequestId',
+              'paymentReference',
+            ],
+          };
+          const writes: FirestoreCommitWrite[] = [
+            {
+              currentDocument: { exists: false },
+              update: {
+                name: firestoreDocName(`salesRequests/${saleDocId}`),
+                fields: {
+                  studentName: toFsString(studentName.slice(0, 120)),
+                  studentEmail: toFsString(params.studentEmail),
+                  linkedStudentUid: toFsString(params.studentUid),
+                  courseId: toFsString(course.id),
+                  courseCode: toFsString(course.code),
+                  courseTitle: toFsString(course.title.slice(0, 140)),
+                  agreedPriceMxn: toFsNumber(Math.round(params.amountMxn)),
+                  currency: toFsString('MXN'),
+                  paymentMethod: toFsString('Tarjeta (enlace externo)'),
+                  paymentReference: toFsString(params.paymentId.slice(0, 80)),
+                  paymentStatus: toFsString('confirmed'),
+                  accessStatus: toFsString('acceso_concedido'),
+                  exemptionAuthorized: toFsBool(false),
+                  notes: toFsString(`Confirmado automáticamente vía webhook (${params.provider})`),
+                  createdBy: toFsString(`webhook:${params.provider}`),
+                  reviewedBy: toFsString(`webhook:${params.provider}`),
+                  grantedBy: toFsString(`webhook:${params.provider}`),
+                },
+              },
+              updateTransforms: [
+                { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+                { fieldPath: 'reviewedAt', setToServerValue: 'REQUEST_TIME' },
+                { fieldPath: 'grantedAt', setToServerValue: 'REQUEST_TIME' },
+                { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+              ],
+            },
+            existingAuth
+              ? {
+                  currentDocument: { exists: true },
+                  update: {
+                    name: firestoreDocName(`users/${params.studentUid}/authorizedCourses/${course.id}`),
+                    fields: authUpdateFields,
+                  },
+                  updateMask: authUpdateMask,
+                  updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+                }
+              : {
+                  currentDocument: { exists: false },
+                  update: {
+                    name: firestoreDocName(`users/${params.studentUid}/authorizedCourses/${course.id}`),
+                    fields: authCreateFields,
+                  },
+                  updateTransforms: [
+                    { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+                    { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+                  ],
+                },
+            existingAuth
+              ? {
+                  currentDocument: { exists: true },
+                  update: {
+                    name: firestoreDocName(`courses/${course.id}/authorizations/${params.studentUid}`),
+                    fields: authUpdateFields,
+                  },
+                  updateMask: authUpdateMask,
+                  updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+                }
+              : {
+                  currentDocument: { exists: false },
+                  update: {
+                    name: firestoreDocName(`courses/${course.id}/authorizations/${params.studentUid}`),
+                    fields: authCreateFields,
+                  },
+                  updateTransforms: [
+                    { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+                    { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+                  ],
+                },
+            makeAuditLogWrite({
+              actorUid: 'system_webhook',
+              actorEmail: `webhook@${params.provider.toLowerCase().replace(/[^a-z0-9]/g, '') || 'aulevora'}.internal`,
+              action: 'SALES_ACCESS_GRANTED',
+              targetCollection: 'salesRequests',
+              targetId: saleDocId,
+              summary: `Acceso automático por pago ${params.paymentId} ($${Math.round(params.amountMxn)} MXN) para ${params.studentEmail} en ${course.code}`,
+            }),
+          ];
+          await firestoreRestCommit(writes, saToken);
+          return { duplicate: false };
+        },
+        onWebhookRevokeAccess: async (params: {
+          paymentId: string;
+          studentUid: string;
+          studentEmail: string;
+          courseId: string;
+          courseCode: string;
+          reason: string;
+          provider: string;
+        }) => {
+          const saToken = await getServiceAccountAccessToken();
+          if (!saToken) {
+            throw new Error('Cuenta de servicio no disponible para revocar pago.');
+          }
+          const saleDocId = `wh_${params.paymentId.slice(0, 120)}`;
+          const existingAuth = await firestoreRestGet(
+            `users/${params.studentUid}/authorizedCourses/${params.courseId}`,
+            saToken
+          );
+          const writes: FirestoreCommitWrite[] = [];
+          const existingSale = await firestoreRestGet(`salesRequests/${saleDocId}`, saToken);
+          if (existingSale) {
+            writes.push({
+              currentDocument: { exists: true },
+              update: {
+                name: firestoreDocName(`salesRequests/${saleDocId}`),
+                fields: {
+                  paymentStatus: toFsString('refunded'),
+                  accessStatus: toFsString('reembolso_registrado'),
+                  revokedBy: toFsString(`webhook:${params.provider}`),
+                  notes: toFsString(`Revocación automática por ${params.reason}`.slice(0, 600)),
+                },
+              },
+              updateMask: { fieldPaths: ['paymentStatus', 'accessStatus', 'revokedBy', 'notes'] },
+              updateTransforms: [
+                { fieldPath: 'revokedAt', setToServerValue: 'REQUEST_TIME' },
+                { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+              ],
+            });
+          }
+          if (existingAuth) {
+            writes.push(
+              {
+                currentDocument: { exists: true },
+                update: {
+                  name: firestoreDocName(`users/${params.studentUid}/authorizedCourses/${params.courseId}`),
+                  fields: {
+                    status: toFsString('revoked'),
+                    grantedBy: toFsString(`webhook:${params.provider}`),
+                  },
+                },
+                updateMask: { fieldPaths: ['status', 'grantedBy'] },
+                updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+              },
+              {
+                currentDocument: { exists: true },
+                update: {
+                  name: firestoreDocName(`courses/${params.courseId}/authorizations/${params.studentUid}`),
+                  fields: {
+                    status: toFsString('revoked'),
+                    grantedBy: toFsString(`webhook:${params.provider}`),
+                  },
+                },
+                updateMask: { fieldPaths: ['status', 'grantedBy'] },
+                updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+              }
+            );
+          }
+          writes.push(
+            makeAuditLogWrite({
+              actorUid: 'system_webhook',
+              actorEmail: `webhook@${params.provider.toLowerCase().replace(/[^a-z0-9]/g, '') || 'aulevora'}.internal`,
+              action: 'SALES_ACCESS_REVOKED',
+              targetCollection: 'salesRequests',
+              targetId: saleDocId,
+              summary: `Acceso revocado automáticamente (${params.reason}) para ${params.studentEmail} en ${params.courseCode}`,
+            })
+          );
+          await firestoreRestCommit(writes, saToken);
+        },
+      }
+    : {};
+
+  registerSalesRoutes(app, webhookPersistenceDeps);
   // Mount Course Collection & Server Quiz Grading routes (strict per-course authorization)
   registerCollectionRoutes(app);
+  // Mount Self-Paced Final Quiz, Automatic Institutional Certification & Folio Verification routes
+  registerFinalCertificationRoutes(app);
 
   // =========================================================================
   // NEXUS AI ASSISTANT ROUTES
@@ -1109,7 +1394,7 @@ async function startServer() {
 
       const conversationContext = sanitizedHistory
         .map((turn: { role: 'user' | 'assistant'; content: string }) =>
-          `${turn.role === 'user' ? 'Usuario' : 'NEXUS AI Assistant'}: ${turn.content}`
+          `${turn.role === 'user' ? 'Usuario' : 'Asistente AULEVORA'}: ${turn.content}`
         )
         .join('\n');
 
@@ -1136,7 +1421,7 @@ async function startServer() {
       });
     } catch (error) {
       const errMessage = error instanceof Error ? error.message : 'Error desconocido en Gemini API';
-      console.error('[NEXUS AI Assistant] Error:', errMessage);
+      console.error('[AULEVORA Assistant] Error:', errMessage);
       res.status(502).json({
         error:
           'No se pudo completar la consulta con Gemini API en este momento. Verifica la configuración del servicio o intenta nuevamente.',
@@ -1189,7 +1474,7 @@ async function startServer() {
           : 500;
 
       console.error(
-        `[NEXUS Server Error] requestId=${requestId} method=${req.method} path=${req.path} status=${status}`
+        `[AULEVORA Server Error] requestId=${requestId} method=${req.method} path=${req.path} status=${status}`
       );
 
       if (req.path.startsWith('/api/')) {
@@ -1221,22 +1506,50 @@ async function startServer() {
       },
       appType: 'spa',
     });
+
+    app.get(['/', '/index.html', '/verificar', '/verificar/:folio'], async (req, res, next) => {
+      try {
+        const rawHtml = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        const hydrated = injectPublicBaseUrlIntoHtml(transformed, resolvePublicBaseUrl(req));
+        res.status(200).type('text/html; charset=utf-8').send(hydrated);
+      } catch (err) {
+        next(err);
+      }
+    });
+
     app.use(vite.middlewares);
   } else if (fs.existsSync(distPath)) {
-    app.use(express.static(distPath));
+    const prodIndexPath = path.join(distPath, 'index.html');
+    const prodHtmlTemplate = fs.existsSync(prodIndexPath)
+      ? fs.readFileSync(prodIndexPath, 'utf8')
+      : '';
+
+    app.use(express.static(distPath, { index: false }));
     app.get('*', (req, res) => {
       const normalizedPath = req.path.replace(/\/+$/, '') || '/';
-      const isRootEntry = normalizedPath === '/' || normalizedPath === '/index.html';
-      res.status(isRootEntry ? 200 : 404).sendFile(path.join(distPath, 'index.html'));
+      const isKnownEntry =
+        normalizedPath === '/' ||
+        normalizedPath === '/index.html' ||
+        normalizedPath === '/verificar' ||
+        normalizedPath.startsWith('/verificar/');
+      const hydrated = prodHtmlTemplate
+        ? injectPublicBaseUrlIntoHtml(prodHtmlTemplate, resolvePublicBaseUrl(req))
+        : '';
+      if (hydrated) {
+        res.status(isKnownEntry ? 200 : 404).type('text/html; charset=utf-8').send(hydrated);
+        return;
+      }
+      res.status(isKnownEntry ? 200 : 404).sendFile(prodIndexPath);
     });
   }
 
   const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`NEXUS ACADEMY server running at http://0.0.0.0:${PORT}`);
+    console.log(`AULEVORA — Academia Digital server running at http://0.0.0.0:${PORT}`);
   });
 
   const gracefulShutdown = (signal: string) => {
-    console.log(`Received ${signal}. Closing NEXUS ACADEMY server gracefully...`);
+    console.log(`Received ${signal}. Closing AULEVORA server gracefully...`);
     server.close(() => {
       process.exit(0);
     });

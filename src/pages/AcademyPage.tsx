@@ -4,7 +4,6 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import {
   INSTITUTIONAL_FAQ,
   METHODOLOGY_STAGES,
-  MODALITIES,
 } from '../data/academyData';
 import type { PageRoute } from '../types/academy';
 import {
@@ -29,7 +28,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-6">
             <p className="font-mono-tabular text-xs text-[#00E5FF]">
-              Nosotros · NEXUS ACADEMY
+              Nosotros · AULEVORA — Academia Digital
             </p>
             <h1
               className="font-display font-bold tracking-tight text-[#F4F5FA] leading-[1.06]"
@@ -40,10 +39,10 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
           </div>
           <div className="lg:col-span-5 space-y-5 lg:pt-10">
             <p className="text-base text-[#9BA3BE] leading-relaxed">
-              NEXUS ACADEMY surgió con una premisa directa: los desafíos contemporáneos no caben dentro de una sola disciplina. Quien construye tecnología necesita sensibilidad estética y ética; quien diseña o lidera necesita comprender los sistemas técnicos que sostienen su trabajo.
+              AULEVORA — Academia Digital surgió con una premisa directa: los desafíos contemporáneos no caben dentro de una sola disciplina. Quien construye tecnología necesita sensibilidad estética y ética; quien diseña o lidera necesita comprender los sistemas técnicos que sostienen su trabajo.
             </p>
             <p className="text-sm text-[#9BA3BE] leading-relaxed">
-              Por eso organizamos nuestra propuesta en cinco escuelas complementarias, laboratorios abiertos (NEXUS Free Lab) y una metodología iterativa orientada a proyectos verificables.
+              Por eso organizamos nuestra propuesta en cinco áreas complementarias, 8 programas oficiales 100 % asíncronos ($250 MXN cada uno) y una metodología iterativa orientada a proyectos verificables.
             </p>
           </div>
         </div>
@@ -51,18 +50,18 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
         <div className="group rounded-2xl overflow-hidden hairline-border relative">
           <EditorialImageFrame
             src={EDITORIAL_IMAGES.campusAtrium}
-            alt="Arquitectura digital contemporánea de NEXUS ACADEMY"
-            title="NEXUS ACADEMY — Aprende. Desarrolla. Transforma."
+            alt="Arquitectura digital contemporánea de AULEVORA — Academia Digital"
+            title="AULEVORA — Academia Digital · Aprende. Crea. Transforma."
             accentHex="#7653D6"
             priority
             className="h-64 sm:h-80 lg:h-[400px] w-full"
           />
           <div className="pointer-events-none absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
             <p className="font-accent text-lg sm:text-xl font-medium text-[#F4F5FA]">
-              Aprende. Desarrolla. Transforma.
+              Aprende. Crea. Transforma.
             </p>
             <p className="font-mono-tabular text-xs text-[#00E5FF]">
-              NEXUS ACADEMY · Arquitectura Multidisciplinaria
+              AULEVORA — Academia Digital · Arquitectura Multidisciplinaria
             </p>
           </div>
         </div>
@@ -84,21 +83,21 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
             {[
               {
                 label: '01 · Misión',
-                accent: '#00E5FF',
+                accent: '#60A5FA',
                 headline: 'Elevar la capacidad técnica y creativa mediante práctica real',
                 text: 'Diseñar programas y laboratorios digitales que sustituyan el consumo pasivo de contenidos por comprensión profunda, experimentación guiada y entregas con estándar profesional.',
               },
               {
                 label: '02 · Visión',
-                accent: '#7653D6',
-                headline: 'Referente internacional de formación multidisciplinaria',
-                text: 'Impulsar una red global de aprendices, ingenieros, diseñadores, educadores y creadores que colaboren más allá de fronteras disciplinarias y geográficas.',
+                accent: '#3B82F6',
+                headline: 'Referente digital de formación multidisciplinaria 100 % asíncrona',
+                text: 'Impulsar una comunidad de aprendices, creadores y emprendedores que dominen herramientas digitales actuales a su propio ritmo, sin barreras de horarios.',
               },
               {
                 label: '03 · Propósito',
-                accent: '#C83DFF',
-                headline: 'Aprende. Desarrolla. Transforma.',
-                text: 'Demostrar que la innovación tecnológica alcanza su máximo valor cuando amplifica la dignidad, la lucidez y el potencial creativo de las personas.',
+                accent: '#F87171',
+                headline: 'Aprende. Crea. Transforma.',
+                text: 'Demostrar que la innovación tecnológica alcanza su máximo valor cuando amplifica la claridad, la autonomía y el potencial creativo de las personas.',
               },
             ].map((item) => (
               <div
@@ -111,51 +110,50 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                 <h3 className="font-display text-xl font-semibold text-[#F4F5FA] leading-snug">
                   {item.headline}
                 </h3>
-                <p className="text-sm text-[#9BA3BE] leading-relaxed">{item.text}</p>
+                <p className="text-sm text-[#C4CAD4] leading-relaxed">{item.text}</p>
               </div>
             ))}
           </div>
         </section>
       </RevealBlock>
 
-      {/* Modalidades */}
+      {/* Modalidad única 100 % Asíncrona */}
       <RevealBlock>
         <section className="space-y-10 pb-16 border-b border-[rgba(244,245,250,0.09)]">
           <div className="max-w-2xl space-y-2">
-            <p className="font-mono-tabular text-xs text-[#9BA3BE]">Modalidades</p>
+            <p className="font-mono-tabular text-xs text-[#60A5FA]">Modalidad Oficial</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#F4F5FA]">
-              Formatos académicos pensados para distintos contextos
+              100 % Asíncrona: sin clases en vivo ni horarios fijos
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {MODALITIES.map((mod, idx) => (
-              <div
-                key={mod.id}
-                className="nexus-surface-interactive rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs font-mono-tabular text-[#9BA3BE]">
-                    <span>Modalidad 0{idx + 1}</span>
-                    <span className="text-[#00E5FF]">{mod.cadence}</span>
-                  </div>
-                  <h3 className="font-display text-2xl font-semibold text-[#F4F5FA]">
-                    {mod.name}
-                  </h3>
-                  <p className="text-sm text-[#9BA3BE] leading-relaxed">
-                    {mod.description}
-                  </p>
-                  <p className="text-xs text-[#F4F5FA]/80 pt-1">
-                    Ideal para: {mod.idealFor}
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-[rgba(244,245,250,0.08)] flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#9BA3BE]">
-                  {mod.features.map((feat) => (
-                    <span key={feat}>· {feat}</span>
-                  ))}
-                </div>
+          <div className="nexus-surface-interactive rounded-2xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono-tabular">
+                <span className="px-2.5 py-1 rounded-md bg-[#2563EB]/20 text-[#60A5FA] border border-[#3B82F6]/40">
+                  MODALIDAD ÚNICA AULEVORA
+                </span>
+                <span className="text-[#F87171] font-semibold">$250 MXN por programa</span>
               </div>
-            ))}
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#FFFFFF]">
+                Estudia a tu ritmo con los 8 programas oficiales
+              </h3>
+              <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
+                Todos los programas de AULEVORA — Academia Digital operan exclusivamente en modalidad 100 % asíncrona. No existen sesiones obligatorias en vivo: accedes al temario modular, ejercicios guiados, cuestionarios calificados en servidor y proyecto integrador cuando mejor se adapte a tu agenda.
+              </p>
+            </div>
+            <div className="lg:col-span-5 space-y-3 bg-[#0E1422] rounded-xl p-5 border border-[#243049] text-sm text-[#E5E7EB]">
+              <p className="font-mono-tabular text-xs text-[#60A5FA] uppercase">
+                Incluye en cada programa ($250 MXN)
+              </p>
+              <ul className="space-y-2 text-xs sm:text-sm text-[#C4CAD4]">
+                <li>· 5 a 6 módulos prácticos estructurados paso a paso</li>
+                <li>· Cuestionarios interactivos calificados en servidor</li>
+                <li>· Proyecto integrador y evaluación final</li>
+                <li>· Progreso sincronizado con tu cuenta de Google en AULEVORA CAMPUS</li>
+                <li>· Atención directa por WhatsApp oficial (+52 220 469 8077)</li>
+              </ul>
+            </div>
           </div>
         </section>
       </RevealBlock>
@@ -164,9 +162,9 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
       <RevealBlock>
         <section className="space-y-10 pb-16 border-b border-[rgba(244,245,250,0.09)]">
           <div className="max-w-2xl space-y-2">
-            <p className="font-mono-tabular text-xs text-[#C83DFF]">Metodología</p>
+            <p className="font-mono-tabular text-xs text-[#F87171]">Metodología</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#F4F5FA]">
-              El ciclo de aprendizaje NEXUS en cuatro fases
+              El ciclo de aprendizaje AULEVORA en cuatro fases
             </h2>
           </div>
 
@@ -181,11 +179,11 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                     onClick={() => setSelectedStage(index)}
                     className={`text-left p-5 rounded-xl transition-all cursor-pointer ${
                       active
-                        ? 'nexus-surface border-[#00E5FF]/50'
+                        ? 'nexus-surface border-[#3B82F6]/60'
                         : 'bg-[#0D1122] hairline-border hover:border-[rgba(244,245,250,0.22)]'
                     }`}
                   >
-                    <p className="font-mono-tabular text-xs text-[#00E5FF]">
+                    <p className="font-mono-tabular text-xs text-[#60A5FA]">
                       Fase {stage.step}
                     </p>
                     <p className="font-display text-lg font-semibold text-[#F4F5FA] mt-1">
@@ -197,7 +195,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
             </div>
 
             <div className="lg:col-span-7 nexus-surface rounded-2xl p-8 sm:p-10 space-y-6">
-              <p className="font-mono-tabular text-xs text-[#C83DFF]">
+              <p className="font-mono-tabular text-xs text-[#F87171]">
                 Detalle metodológico · Fase {METHODOLOGY_STAGES[selectedStage].step}
               </p>
               <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#F4F5FA]">
@@ -238,7 +236,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
               Preguntas frecuentes
             </h2>
             <p className="text-sm text-[#9BA3BE] leading-relaxed">
-              Información transparente sobre nuestro catálogo inicial NEXUS 01 — STARTER para público general, la separación de NEXUS ADVANCED PATHWAYS, el registro real en Firebase y los laboratorios abiertos.
+              Información transparente sobre nuestros 8 programas oficiales 100 % asíncronos ($250 MXN cada uno), el acceso al Campus con Google y el contacto oficial por WhatsApp (+52 220 469 8077).
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <button

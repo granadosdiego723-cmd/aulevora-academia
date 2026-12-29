@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   Database,
@@ -7,6 +7,12 @@ import {
   ShieldAlert,
   Upload,
 } from 'lucide-react';
+import {
+  getLegalEntityConfig,
+  listAllLegalConsents,
+  listAllPrivacyRequests,
+  listMergedLegalDocuments,
+} from '../services/legalService';
 import type {
   CertificateRecord,
   ContactInquiryRecord,
@@ -15,16 +21,26 @@ import type {
   EnrollmentRecord,
   FacultyResourceRecord,
   InstructorAssignmentRecord,
+  LegalConsentRecord,
+  LegalDocumentRecord,
+  LegalEntityConfigRecord,
   ManagedCourseRecord,
   ManagedWorkshopRecord,
   MembershipRecord,
+  PaymentLinkRecord,
   PaymentRecord,
+  PrivacyRequestRecord,
+  SalesRequestRecord,
+  TransferInstructionsRecord,
   UserProfileRecord,
   WorkshopRegistrationRecord,
 } from '../types/academy';
 
 interface AdminBackupTabProps {
   users: UserProfileRecord[];
+  salesRequests: SalesRequestRecord[];
+  paymentLinks: PaymentLinkRecord[];
+  transferInstructions: TransferInstructionsRecord | null;
   enrollments: EnrollmentRecord[];
   assignments: InstructorAssignmentRecord[];
   workshopRegs: WorkshopRegistrationRecord[];
@@ -40,9 +56,9 @@ interface AdminBackupTabProps {
 }
 
 interface BackupPayload {
-  schemaVersion: 'nexus-backup-v1';
+  schemaVersion: 'aulevora-backup-v2' | 'nexus-backup-v1';
   exportedAt: string;
-  platform: 'NEXUS ACADEMY';
+  platform: 'AULEVORA — Academia Digital';
   tierNotice: string;
   counts: Record<string, number>;
   collections: Record<string, unknown[]>;
@@ -71,6 +87,10 @@ function serializeDates<T>(items: T[]): unknown[] {
 
 export function AdminBackupTab(props: AdminBackupTabProps) {
   const [exporting, setExporting] = useState(false);
+  const [legalDocuments, setLegalDocuments] = useState<LegalDocumentRecord[]>([]);
+  const [legalConsents, setLegalConsents] = useState<LegalConsentRecord[]>([]);
+  const [privacyRequests, setPrivacyRequests] = useState<PrivacyRequestRecord[]>([]);
+  const [legalEntityConfig, setLegalEntityConfig] = useState<LegalEntityConfigRecord | null>(null);
   const [lastExportInfo, setLastExportInfo] = useState<{
     filename: string;
     checksum: string;
@@ -84,6 +104,20 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
     exportedAt?: string;
   } | null>(null);
 
+  useEffect(() => {
+    void Promise.all([
+      listMergedLegalDocuments(true).catch(() => []),
+      listAllLegalConsents().catch(() => []),
+      listAllPrivacyRequests().catch(() => []),
+      getLegalEntityConfig().catch(() => null),
+    ]).then(([docs, consents, privReqs, entityCfg]) => {
+      setLegalDocuments(docs);
+      setLegalConsents(consents);
+      setPrivacyRequests(privReqs);
+      setLegalEntityConfig(entityCfg);
+    });
+  }, []);
+
   const sanitizedUsers = props.users.map((u) => ({
     uid: u.uid,
     displayName: u.displayName,
@@ -96,18 +130,27 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
 
   const datasetMap: Record<string, unknown[]> = {
     users: serializeDates(sanitizedUsers),
+    salesRequests: serializeDates(props.salesRequests),
+    paymentLinks: serializeDates(props.paymentLinks),
+    paymentSettings: serializeDates(
+      props.transferInstructions ? [props.transferInstructions] : []
+    ),
+    courseAuthorizations: serializeDates(props.allAuthorizations),
     enrollments: serializeDates(props.enrollments),
     instructorAssignments: serializeDates(props.assignments),
     workshopRegistrations: serializeDates(props.workshopRegs),
     contactInquiries: serializeDates(props.inquiries),
     managedCourses: serializeDates(props.managedCourses),
     managedWorkshops: serializeDates(props.managedWorkshops),
-    courseAuthorizations: serializeDates(props.allAuthorizations),
     assessments: serializeDates(props.allAssessments),
     resources: serializeDates(props.allResources),
     memberships: serializeDates(props.memberships),
     payments: serializeDates(props.payments),
     certificates: serializeDates(props.certificates),
+    legalDocuments: serializeDates(legalDocuments),
+    legalSettings: serializeDates(legalEntityConfig ? [legalEntityConfig] : []),
+    legalConsents: serializeDates(legalConsents),
+    privacyRequests: serializeDates(privacyRequests),
   };
 
   const counts: Record<string, number> = Object.fromEntries(
@@ -120,11 +163,11 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
     try {
       const exportedAt = new Date().toISOString();
       const payload: BackupPayload = {
-        schemaVersion: 'nexus-backup-v1',
+        schemaVersion: 'aulevora-backup-v2',
         exportedAt,
-        platform: 'NEXUS ACADEMY',
+        platform: 'AULEVORA — Academia Digital',
         tierNotice:
-          'Respaldo manual exportado desde NEXUS ADMIN (Firebase Starter Tier). No incluye contraseñas, tokens ni secretos.',
+          'Respaldo manual completo exportado desde AULEVORA ADMIN (incluye ventas MXN, enlaces de pago, autorizaciones y registros legales). No incluye contraseñas, tokens ni secretos.',
         counts,
         collections: datasetMap,
       };
@@ -132,7 +175,7 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
       const sha256Checksum = await computeSha256Hex(canonical);
       const envelope: SignedBackupEnvelope = { ...payload, sha256Checksum };
 
-      const filename = `nexus-academy-backup-${exportedAt.slice(0, 10)}.json`;
+      const filename = `aulevora-backup-${exportedAt.slice(0, 10)}.json`;
       const blob = new Blob([JSON.stringify(envelope, null, 2)], {
         type: 'application/json;charset=utf-8',
       });
@@ -158,7 +201,8 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
       const text = await file.text();
       const parsed = JSON.parse(text) as Partial<SignedBackupEnvelope>;
       if (
-        parsed.schemaVersion !== 'nexus-backup-v1' ||
+        (parsed.schemaVersion !== 'aulevora-backup-v2' &&
+          parsed.schemaVersion !== 'nexus-backup-v1') ||
         !parsed.collections ||
         typeof parsed.collections !== 'object' ||
         typeof parsed.sha256Checksum !== 'string'
@@ -166,7 +210,7 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
         setVerifyStatus({
           valid: false,
           message:
-            'El archivo JSON no coincide con el esquema oficial nexus-backup-v1 o le falta la suma de verificación SHA-256.',
+            'El archivo JSON no coincide con el esquema oficial de respaldo AULEVORA o le falta la suma de verificación SHA-256.',
         });
         return;
       }
@@ -188,7 +232,7 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
       }
       setVerifyStatus({
         valid: true,
-        message: `Respaldo íntegro y legible (SHA-256 verificado: ${sha256Checksum.slice(0, 16)}…).`,
+        message: `Respaldo íntegro y legible (${parsed.schemaVersion} · SHA-256 verificado: ${sha256Checksum.slice(0, 16)}…).`,
         counts: verifiedCounts,
         exportedAt: parsed.exportedAt,
       });
@@ -207,22 +251,22 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
       <section className="nexus-surface rounded-2xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[rgba(244,245,250,0.09)]">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[#00E5FF]">
+            <div className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[#60A5FA]">
               <Database className="w-4 h-4" />
-              RESPALDO MANUAL Y VERIFICACIÓN DE DATOS (STARTER TIER)
+              RESPALDO MANUAL Y VERIFICACIÓN DE DATOS (AULEVORA-BACKUP-V2)
             </div>
-            <h3 className="font-display text-lg font-bold text-[#F4F5FA]">
-              Exportación segura de colecciones operativas (JSON + SHA-256)
+            <h3 className="font-display text-lg font-bold text-[#FFFFFF]">
+              Exportación completa de colecciones operativas (JSON + SHA-256)
             </h3>
-            <p className="text-xs text-[#9BA3BE] leading-relaxed max-w-2xl">
-              Descarga una instantánea legible de las colecciones administrativas sin contraseñas, tokens ni secretos. En el plan gratuito de Firebase no existen respaldos automáticos programados; se recomienda exportar semanalmente antes de cualquier cambio mayor.
+            <p className="text-xs text-[#C4CAD4] leading-relaxed max-w-2xl">
+              Descarga una instantánea legible de todas las colecciones administrativas (incluyendo enlaces de pago, solicitudes de venta MXN, autorizaciones, documentos legales y consentimientos) sin contraseñas, tokens ni secretos.
             </p>
           </div>
           <button
             type="button"
             disabled={exporting}
             onClick={() => void handleDownloadSnapshot()}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-xs font-medium shrink-0 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl nexus-btn-primary text-xs font-semibold shrink-0 cursor-pointer disabled:opacity-50"
           >
             <Download className="w-4 h-4" />
             {exporting ? 'Generando JSON...' : `Exportar respaldo (${totalRecords} registros)`}
@@ -232,10 +276,10 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
           {Object.entries(counts).map(([name, count]) => (
             <div key={name} className="rounded-xl bg-[#090B14] hairline-border p-3">
-              <span className="font-mono-tabular text-[10px] text-[#9BA3BE] block truncate">
+              <span className="font-mono-tabular text-[10px] text-[#AEB8C6] block truncate">
                 {name}
               </span>
-              <span className="font-mono-tabular text-base font-semibold text-[#F4F5FA]">
+              <span className="font-mono-tabular text-base font-semibold text-[#FFFFFF]">
                 {count}
               </span>
             </div>
@@ -261,21 +305,21 @@ export function AdminBackupTab(props: AdminBackupTabProps) {
 
       <section className="nexus-surface rounded-2xl p-6 space-y-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[#C83DFF]">
+          <div className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[#F87171]">
             <FileCheck2 className="w-4 h-4" />
             VERIFICADOR DE INTEGRIDAD (SOLO LECTURA)
           </div>
-          <h3 className="font-display text-base font-bold text-[#F4F5FA]">
+          <h3 className="font-display text-base font-bold text-[#FFFFFF]">
             Comprobar un archivo de respaldo previamente exportado
           </h3>
-          <p className="text-xs text-[#9BA3BE]">
+          <p className="text-xs text-[#C4CAD4]">
             Valida localmente que el JSON sea legible y que su suma SHA-256 coincida sin modificar ningún dato en Firestore.
           </p>
         </div>
 
         <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs font-medium cursor-pointer">
-          <Upload className="w-4 h-4 text-[#00E5FF]" />
-          Seleccionar archivo nexus-academy-backup-*.json
+          <Upload className="w-4 h-4 text-[#60A5FA]" />
+          Seleccionar archivo aulevora-backup-*.json
           <input
             type="file"
             accept="application/json,.json"

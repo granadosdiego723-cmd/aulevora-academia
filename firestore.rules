@@ -484,21 +484,51 @@ service cloud.firestore {
           'createdAt', 'updatedAt'
         ])
         && data.keys().hasOnly([
-          'userId', 'studentName', 'courseId', 'courseCode', 'courseTitle',
-          'schoolId', 'verificationCode', 'status', 'issuedBy',
+          'userId', 'studentName', 'courseId', 'courseCode', 'collectionCode',
+          'courseTitle', 'schoolId', 'verificationCode', 'status', 'issuedBy',
+          'modality', 'quizScorePercent', 'quizCorrectCount', 'quizTotalQuestions',
+          'quizVersion', 'issuedAtIso', 'serverSignature',
           'createdAt', 'updatedAt'
         ])
         && isValidId(data.userId)
         && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
         && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
         && data.courseCode is string && data.courseCode.size() >= 3 && data.courseCode.size() <= 24
-        && data.courseTitle is string && data.courseTitle.size() >= 3 && data.courseTitle.size() <= 140
+        && (!('collectionCode' in data) || isValidCollectionCode(data.collectionCode))
+        && data.courseTitle is string && data.courseTitle.size() >= 3 && data.courseTitle.size() <= 160
         && isValidSchoolId(data.schoolId)
         && data.verificationCode is string && data.verificationCode.size() >= 6 && data.verificationCode.size() <= 48 && data.verificationCode.matches('^[a-zA-Z0-9_\\-]+$')
         && data.status is string && data.status in ['issued', 'revoked']
         && data.issuedBy is string && data.issuedBy.size() >= 3 && data.issuedBy.size() <= 160
+        && (!('modality' in data) || (data.modality is string && data.modality.size() >= 3 && data.modality.size() <= 80))
+        && (!('quizScorePercent' in data) || (data.quizScorePercent is int && data.quizScorePercent >= 0 && data.quizScorePercent <= 100))
+        && (!('quizCorrectCount' in data) || (data.quizCorrectCount is int && data.quizCorrectCount >= 0 && data.quizCorrectCount <= 20))
+        && (!('quizTotalQuestions' in data) || (data.quizTotalQuestions is int && data.quizTotalQuestions in [5, 10, 20]))
+        && (!('quizVersion' in data) || (data.quizVersion is string && data.quizVersion.size() >= 2 && data.quizVersion.size() <= 40))
+        && (!('issuedAtIso' in data) || (data.issuedAtIso is string && data.issuedAtIso.size() >= 10 && data.issuedAtIso.size() <= 40))
+        && (!('serverSignature' in data) || (data.serverSignature is string && data.serverSignature.size() >= 32 && data.serverSignature.size() <= 128))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    function isValidCertificateRegistry(data) {
+      return data.keys().hasAll([
+          'folio', 'certificateId', 'studentName', 'courseCode',
+          'courseTitle', 'modality', 'status', 'issuedAtIso', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'folio', 'certificateId', 'studentName', 'courseCode',
+          'courseTitle', 'modality', 'status', 'issuedAtIso', 'createdAt'
+        ])
+        && data.folio is string && data.folio.matches('^AUL-[0-9]{4}-[A-Z0-9]{4,8}-[A-F0-9]{8}$')
+        && isValidId(data.certificateId) && data.certificateId.size() >= 6 && data.certificateId.size() <= 160
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
+        && data.courseCode is string && data.courseCode.size() >= 3 && data.courseCode.size() <= 24
+        && data.courseTitle is string && data.courseTitle.size() >= 3 && data.courseTitle.size() <= 160
+        && data.modality is string && data.modality.size() >= 3 && data.modality.size() <= 80
+        && data.status is string && data.status in ['issued', 'revoked']
+        && data.issuedAtIso is string && data.issuedAtIso.size() >= 10 && data.issuedAtIso.size() <= 40
+        && data.createdAt is timestamp;
     }
 
     function isValidAuditLog(data) {
@@ -786,6 +816,17 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    // Collection: paymentSettings/publicStore (Public read-only storefront links & WhatsApp; SUPER_ADMIN write-only)
+    function isValidPublicStoreConfig(data) {
+      return data.keys().hasAll(['whatsappNumber', 'checkoutLinksJson', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['whatsappNumber', 'checkoutLinksJson', 'updatedBy', 'updatedAt'])
+        && data.whatsappNumber is string && data.whatsappNumber.size() <= 18
+        && data.whatsappNumber.matches('^[0-9]{0,18}$')
+        && data.checkoutLinksJson is string && data.checkoutLinksJson.size() <= 16000
+        && data.updatedBy is string && data.updatedBy.size() >= 3 && data.updatedBy.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
     // Collection: salesRequests/{requestId} (SUPER_ADMIN manages; linked student may read own record)
     function isValidSalesRequest(data) {
       return data.keys().hasAll([
@@ -943,6 +984,33 @@ service cloud.firestore {
         ]);
     }
 
+    function requiredModulesForCollectionCode(code) {
+      return code in ['NX-BI-102', 'NX-WR-101', 'NX-AV-101'] ? 5 : 6;
+    }
+
+    function isValidModuleCompletedAtEntry(dates, key) {
+      return !(key in dates)
+        || (dates[key] is string && dates[key].size() >= 10 && dates[key].size() <= 40);
+    }
+
+    function isValidModuleCompletedAtMap(dates) {
+      return dates is map
+        && dates.keys().hasOnly([
+          '01_MODULO_1',
+          '02_MODULO_2',
+          '03_MODULO_3',
+          '04_MODULO_4',
+          '05_MODULO_5',
+          '06_MODULO_6'
+        ])
+        && isValidModuleCompletedAtEntry(dates, '01_MODULO_1')
+        && isValidModuleCompletedAtEntry(dates, '02_MODULO_2')
+        && isValidModuleCompletedAtEntry(dates, '03_MODULO_3')
+        && isValidModuleCompletedAtEntry(dates, '04_MODULO_4')
+        && isValidModuleCompletedAtEntry(dates, '05_MODULO_5')
+        && isValidModuleCompletedAtEntry(dates, '06_MODULO_6');
+    }
+
     function isValidStudentCourseProgress(data) {
       return data.keys().hasOnly([
           'userId',
@@ -951,6 +1019,7 @@ service cloud.firestore {
           'completedUnits',
           'visitedUnits',
           'completedModules',
+          'moduleCompletedAt',
           'quizScores',
           'lastArea',
           'lastSubtopicIndex',
@@ -981,6 +1050,7 @@ service cloud.firestore {
         && data.catalogCourseId.size() <= 64
         && isValidCompletedUnitsList(data.completedUnits)
         && (!('visitedUnits' in data) || isValidCompletedUnitsList(data.visitedUnits))
+        && (!('moduleCompletedAt' in data) || isValidModuleCompletedAtMap(data.moduleCompletedAt))
         && (!('readingMode' in data) || data.readingMode in ['subtopics', 'full'])
         && data.completedModules is list
         && data.completedModules.size() <= 6
@@ -1008,7 +1078,7 @@ service cloud.firestore {
     }
 
     // Assumed Data Model — Collection: users/{userId}/quizAttempts/{attemptId}
-    // Immutable formative self-assessment attempt history (separate from official grades/certificates)
+    // Immutable formative & final self-paced quiz attempt history
     function isValidStudentQuizAttempt(data) {
       return data.keys().hasOnly([
           'userId',
@@ -1021,6 +1091,7 @@ service cloud.firestore {
           'attemptNumber',
           'passed',
           'verifiedByServer',
+          'quizVersion',
           'createdAt'
         ])
         && data.keys().hasAll([
@@ -1044,7 +1115,7 @@ service cloud.firestore {
         && data.scorePercent is int
         && data.scorePercent >= 0
         && data.scorePercent <= 100
-        && data.totalQuestions in [5, 20]
+        && data.totalQuestions in [5, 10, 20]
         && data.correctCount is int
         && data.correctCount >= 0
         && data.correctCount <= data.totalQuestions
@@ -1056,6 +1127,7 @@ service cloud.firestore {
         && data.verifiedByServer is string
         && data.verifiedByServer.size() >= 16
         && data.verifiedByServer.size() <= 64
+        && (!('quizVersion' in data) || (data.quizVersion is string && data.quizVersion.size() >= 2 && data.quizVersion.size() <= 40))
         && data.createdAt is timestamp;
     }
 
@@ -1190,6 +1262,7 @@ service cloud.firestore {
             'completedUnits',
             'visitedUnits',
             'completedModules',
+            'moduleCompletedAt',
             'quizScores',
             'lastArea',
             'lastSubtopicIndex',
@@ -1575,11 +1648,33 @@ service cloud.firestore {
     match /certificates/{certificateId} {
       allow get: if isSignedIn() && isValidId(certificateId) && (isSuperAdmin() || existing().userId == request.auth.uid);
       allow list: if isSignedIn() && (isSuperAdmin() || existing().userId == request.auth.uid);
-      allow create: if isSuperAdmin()
-        && isValidId(certificateId)
+      allow create: if isValidId(certificateId)
         && isValidCertificate(incoming())
         && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
+        && incoming().updatedAt == request.time
+        && (
+          isSuperAdmin()
+          || (
+            isVerifiedUser()
+            && incoming().userId == request.auth.uid
+            && incoming().status == 'issued'
+            && 'collectionCode' in incoming()
+            && isValidCollectionCode(incoming().collectionCode)
+            && isAuthorizedStudentForCourse(incoming().courseId)
+            && certificateId.matches('^aulevora_' + request.auth.uid + '_AU[A-Z0-9]{4,8}$')
+            && incoming().verificationCode.matches('^AUL-[0-9]{4}-[A-Z0-9]{4,8}-[A-F0-9]{8}$')
+            && 'quizScorePercent' in incoming()
+            && incoming().quizScorePercent >= 70
+            && incoming().quizScorePercent <= 100
+            && 'serverSignature' in incoming()
+            && incoming().serverSignature is string
+            && incoming().serverSignature.size() >= 32
+            && incoming().serverSignature.size() <= 128
+            && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/courseProgress/$(incoming().collectionCode)).data.quizScores.EXAMEN_FINAL >= 70
+            && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/courseProgress/$(incoming().collectionCode)).data.completedModules.size() >= requiredModulesForCollectionCode(incoming().collectionCode)
+            && existsAfter(/databases/$(database)/documents/certificateRegistry/$(incoming().verificationCode))
+          )
+        );
       allow update: if isSuperAdmin()
         && isValidId(certificateId)
         && isValidCertificate(incoming())
@@ -1589,6 +1684,31 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'issuedBy', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Public single-document folio verification registry (zero PII: no email/UID; no public list/scraping)
+    match /certificateRegistry/{folio} {
+      allow get: if folio.matches('^AUL-[0-9]{4}-[A-Z0-9]{4,8}-[A-F0-9]{8}$');
+      allow list: if isSuperAdmin();
+      allow create: if isVerifiedUser()
+        && folio.matches('^AUL-[0-9]{4}-[A-Z0-9]{4,8}-[A-F0-9]{8}$')
+        && isValidCertificateRegistry(incoming())
+        && incoming().folio == folio
+        && incoming().status == 'issued'
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/certificates/$(incoming().certificateId))
+        && (
+          isSuperAdmin()
+          || getAfter(/databases/$(database)/documents/certificates/$(incoming().certificateId)).data.userId == request.auth.uid
+        );
+      allow update: if isSuperAdmin()
+        && folio.matches('^AUL-[0-9]{4}-[A-Z0-9]{4,8}-[A-F0-9]{8}$')
+        && isValidCertificateRegistry(incoming())
+        && incoming().folio == existing().folio
+        && incoming().certificateId == existing().certificateId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
       allow delete: if false;
     }
 
@@ -1855,20 +1975,29 @@ service cloud.firestore {
     }
 
     match /paymentSettings/{settingId} {
-      allow get: if isSuperAdmin() && isValidId(settingId);
+      allow get: if isValidId(settingId) && (settingId == 'publicStore' || isSuperAdmin());
       allow list: if isSuperAdmin();
       allow create: if isSuperAdmin()
-        && settingId == 'transferInstructions'
-        && isValidTransferInstructions(incoming())
-        && incoming().updatedAt == request.time;
-      allow update: if isSuperAdmin()
-        && settingId == 'transferInstructions'
-        && isValidTransferInstructions(incoming())
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'enabled', 'beneficiaryLabel', 'bankName', 'clabeOrAccount',
-          'contactChannel', 'instructions', 'updatedBy', 'updatedAt'
-        ]);
+        && (
+          (settingId == 'transferInstructions' && isValidTransferInstructions(incoming()))
+          || (settingId == 'publicStore' && isValidPublicStoreConfig(incoming()))
+        );
+      allow update: if isSuperAdmin()
+        && incoming().updatedAt == request.time
+        && (
+          (settingId == 'transferInstructions'
+            && isValidTransferInstructions(incoming())
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'enabled', 'beneficiaryLabel', 'bankName', 'clabeOrAccount',
+              'contactChannel', 'instructions', 'updatedBy', 'updatedAt'
+            ]))
+          || (settingId == 'publicStore'
+            && isValidPublicStoreConfig(incoming())
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'whatsappNumber', 'checkoutLinksJson', 'updatedBy', 'updatedAt'
+            ]))
+        );
       allow delete: if false;
     }
 

@@ -1,4 +1,4 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
@@ -9,7 +9,7 @@
 
 ## A. Identificación
 
-- **Curso:** NX-AI-101 — Introducción a la Inteligencia Artificial desde Cero
+- **Curso:** AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 - **Número y nombre del módulo:** Módulo 1 — Fundamentos de la Inteligencia Artificial y su Entorno
 - **Duración total:** 2 horas (120 minutos)
   - Lección 1.1: 30 minutos
@@ -173,7 +173,7 @@ Ante esta presencia generalizada, la **UNESCO (2024)** publicó el *AI Competenc
 3. **Técnicas y aplicaciones de la IA:** comprender conceptualmente cómo funcionan los datos, los algoritmos, el aprendizaje automático y la IA generativa.
 4. **Diseño de sistemas de IA:** aprender a formular problemas y diseñar soluciones inclusivas y sostenibles asistidas por IA (UNESCO, 2024).
 
-Asimismo, la UNESCO (2024) propone una progresión en tres niveles —**Comprender, Aplicar y Crear**— que dialoga directamente con el método de NEXUS ACADEMY (**Aprender → Aplicar → Crear**).
+Asimismo, la UNESCO (2024) propone una progresión en tres niveles —**Comprender, Aplicar y Crear**— que dialoga directamente con el método de AULEVORA — Academia Digital (**Aprender → Aplicar → Crear**).
 
 #### 4. Desarrollo de los conceptos principales
 - **IA visible vs. IA invisible:**

@@ -27,6 +27,7 @@ export function CatalogPage({
   const [storeConfig, setStoreConfig] = useState<PublicStoreConfig>({
     whatsappNumber: '',
     checkoutLinks: {},
+    generalPaymentLink: null,
   });
 
   useEffect(() => {

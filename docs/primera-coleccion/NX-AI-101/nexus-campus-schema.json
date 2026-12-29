@@ -1,10 +1,10 @@
 {
-  "editorial_status": "NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA | Estado editorial: BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta formativa interna sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "editorial_status": "AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA | Estado editorial: BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta formativa interna sin RVOE, acreditación oficial ni reconocimiento externo.",
   "course_id": "nx-ai-101",
   "course_code": "NX-AI-101",
   "title": "Introducción a la Inteligencia Artificial desde Cero",
-  "school": "NEXUS AI & TECHNOLOGY",
-  "level": "NEXUS 01 STARTER",
+  "school": "AULEVORA — Inteligencia Artificial y Tecnología",
+  "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea",
   "description": "Curso introductorio autogestivo de 12 horas diseñado para principiantes absolutos sin requisitos de programación ni matemáticas avanzadas. Recorre los fundamentos de la inteligencia artificial, diferencias con la automatización y la programación tradicional, datos, algoritmos, modelos, aprendizaje automático, aprendizaje profundo, IA generativa, modelos grandes de lenguaje, ingeniería de instrucciones (prompts), aplicaciones prácticas, limitaciones y alucinaciones, privacidad, ética y uso responsable, culminando en un proyecto práctico realizable sin herramientas de pago obligatorias.",
   "objectives": [

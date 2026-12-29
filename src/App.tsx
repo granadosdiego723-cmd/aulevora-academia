@@ -70,6 +70,9 @@ const CampusPage = lazy(() =>
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
+const VerifyCertificatePage = lazy(() =>
+  import('./pages/VerifyCertificatePage').then((m) => ({ default: m.VerifyCertificatePage }))
+);
 
 const VALID_ROUTES: PageRoute[] = [
   'inicio',
@@ -85,6 +88,7 @@ const VALID_ROUTES: PageRoute[] = [
   'contacto',
   'acceso',
   'legal',
+  'verificar',
   'control',
   'admin',
   'faculty',
@@ -98,12 +102,19 @@ function parseHashRoute(): { route: PageRoute; param: string | null; invalidPath
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
 
   if (pathname !== '/' && pathname !== '/index.html' && !raw) {
+    const pathMatch = pathname.match(/^\/verificar(?:\/([A-Za-z0-9-]+))?$/i);
+    if (pathMatch) {
+      return {
+        route: 'verificar',
+        param: pathMatch[1] ? decodeURIComponent(pathMatch[1]).toUpperCase() : null,
+      };
+    }
     return { route: 'not-found', param: null, invalidPath: pathname };
   }
   if (!raw) return { route: 'inicio', param: null };
   const [segment, param] = raw.split('/');
   if (VALID_ROUTES.includes(segment as PageRoute)) {
-    return { route: segment as PageRoute, param: param || null };
+    return { route: segment as PageRoute, param: param ? decodeURIComponent(param) : null };
   }
   return { route: 'not-found', param: null, invalidPath: `#/${raw}` };
 }
@@ -132,6 +143,9 @@ function NexusAppShell() {
       LEGAL_DOC_SLUGS.includes(initial.param as LegalDocSlug)
       ? (initial.param as LegalDocSlug)
       : 'aviso-privacidad-integral'
+  );
+  const [verifyFolio, setVerifyFolio] = useState<string | null>(
+    initial.route === 'verificar' && initial.param ? initial.param.toUpperCase() : null
   );
   const [focusedSchoolId, setFocusedSchoolId] = useState<SchoolId | null>(null);
   const [catalogSchoolFilter, setCatalogSchoolFilter] = useState<SchoolId | 'all'>('all');
@@ -171,6 +185,9 @@ function NexusAppShell() {
         LEGAL_DOC_SLUGS.includes(parsed.param as LegalDocSlug)
       ) {
         setSelectedLegalSlug(parsed.param as LegalDocSlug);
+      }
+      if (parsed.route === 'verificar') {
+        setVerifyFolio(parsed.param ? parsed.param.toUpperCase() : null);
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -219,6 +236,15 @@ function NexusAppShell() {
     setAssistantOpen(true);
   };
 
+  const handleVerifyFolio = useCallback(
+    (folio: string) => {
+      const clean = folio.trim().toUpperCase();
+      setVerifyFolio(clean || null);
+      navigate('verificar', clean || null);
+    },
+    [navigate]
+  );
+
   const isPortalRoute = PORTAL_ROUTES.includes(route);
   const routeKey =
     route === 'curso'
@@ -227,6 +253,8 @@ function NexusAppShell() {
       ? `coleccion-${selectedCollectionCode ?? 'index'}`
       : route === 'legal'
       ? `legal-${selectedLegalSlug}`
+      : route === 'verificar'
+      ? `verificar-${verifyFolio ?? 'search'}`
       : route;
 
   return (
@@ -291,6 +319,7 @@ function NexusAppShell() {
                   navigate('coleccion', code);
                 }}
                 onNavigate={navigate}
+                onVerifyFolio={handleVerifyFolio}
               />
             )}
 
@@ -305,7 +334,7 @@ function NexusAppShell() {
             )}
 
             {route === 'talleres' && (
-              <WorkshopsPage onOpenLegalDoc={handleOpenLegalDoc} />
+              <WorkshopsPage onOpenLegalDoc={handleOpenLegalDoc} onNavigate={navigate} />
             )}
 
             {route === 'freelab' && (
@@ -356,7 +385,7 @@ function NexusAppShell() {
             {route === 'control' && (
               <PortalGuard
                 portal="control"
-                portalTitle="NEXUS CONTROL"
+                portalTitle="AULEVORA CONTROL"
                 allowedRoles={['SUPER_ADMIN']}
                 onNavigate={navigate}
               >
@@ -367,7 +396,7 @@ function NexusAppShell() {
             {route === 'admin' && (
               <PortalGuard
                 portal="admin"
-                portalTitle="NEXUS ADMIN"
+                portalTitle="AULEVORA ADMIN"
                 allowedRoles={['SUPER_ADMIN']}
                 onNavigate={navigate}
               >
@@ -378,7 +407,7 @@ function NexusAppShell() {
             {route === 'faculty' && (
               <PortalGuard
                 portal="faculty"
-                portalTitle="NEXUS FACULTY"
+                portalTitle="AULEVORA FACULTY"
                 allowedRoles={['INSTRUCTOR']}
                 onNavigate={navigate}
               >
@@ -386,10 +415,17 @@ function NexusAppShell() {
               </PortalGuard>
             )}
 
+            {route === 'verificar' && (
+              <VerifyCertificatePage
+                initialFolio={verifyFolio}
+                onNavigate={navigate}
+              />
+            )}
+
             {route === 'campus' && (
               <PortalGuard
                 portal="campus"
-                portalTitle="NEXUS CAMPUS"
+                portalTitle="AULEVORA CAMPUS"
                 allowedRoles={['STUDENT']}
                 onNavigate={navigate}
               >
@@ -397,6 +433,7 @@ function NexusAppShell() {
                   onNavigate={navigate}
                   onSelectCourse={handleSelectCourse}
                   onOpenCollectionCourse={handleOpenCollectionCourse}
+                  onVerifyFolio={handleVerifyFolio}
                 />
               </PortalGuard>
             )}
@@ -415,9 +452,9 @@ function NexusAppShell() {
         onOpenLegalDoc={handleOpenLegalDoc}
       />
 
-      {/* Persistent NEXUS AI Assistant Launcher (hidden in private RBAC portals & dedicated page) */}
+      {/* Persistent AULEVORA AI Assistant Launcher (stacked cleanly above WhatsApp to avoid any overlap) */}
       {!isPortalRoute && route !== 'asistente' && !assistantOpen && (
-        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
+        <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-5 z-40 no-print">
           <MagneticButton>
             <motion.button
               type="button"
@@ -425,20 +462,20 @@ function NexusAppShell() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, ease: NEXUS_EASE }}
               onClick={() => setAssistantOpen(true)}
-              aria-label="Abrir NEXUS AI Assistant"
-              className="inline-flex items-center gap-2 px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl nexus-surface-interactive border border-[#00E5FF]/30 text-[#F4F5FA] shadow-[0_0_28px_-8px_rgba(0,229,255,0.45)] cursor-pointer whitespace-nowrap"
+              aria-label="Abrir Asistente AULEVORA"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full nexus-surface-interactive border border-[#3B82F6]/50 text-[#F4F5FA] shadow-[0_12px_28px_-10px_rgba(37,99,235,0.55)] cursor-pointer whitespace-nowrap"
             >
-              <Sparkles className="w-4 h-4 text-[#22F3FF]" />
-              <span className="font-accent text-xs sm:text-sm font-medium tracking-wide nexus-neon-cyan">
-                <span className="sm:hidden">AI</span>
-                <span className="hidden sm:inline">NEXUS AI</span>
+              <Sparkles className="w-4 h-4 text-[#60A5FA]" />
+              <span className="font-accent text-xs sm:text-sm font-semibold tracking-wide text-[#FFFFFF]">
+                <span className="sm:hidden">IA</span>
+                <span className="hidden sm:inline">Asistente AULEVORA</span>
               </span>
             </motion.button>
           </MagneticButton>
         </div>
       )}
 
-      {/* Slide-Over NEXUS AI Assistant Drawer */}
+      {/* Slide-Over AULEVORA AI Assistant Drawer */}
       <AnimatePresence>
         {assistantOpen && !isPortalRoute && route !== 'asistente' && (
           <motion.div
@@ -449,7 +486,7 @@ function NexusAppShell() {
             className="fixed inset-0 z-50 flex justify-end bg-black/65"
             role="dialog"
             aria-modal="true"
-            aria-label="NEXUS AI Assistant"
+            aria-label="Asistente AULEVORA"
           >
             <div
               className="flex-1"
@@ -485,7 +522,7 @@ function NexusAppShell() {
           </motion.div>
         )}
       </AnimatePresence>
-      {!isPortalRoute && <WhatsAppFloatingButton onNavigate={navigate} />}
+      {!isPortalRoute && !assistantOpen && <WhatsAppFloatingButton onNavigate={navigate} />}
     </div>
   );
 }

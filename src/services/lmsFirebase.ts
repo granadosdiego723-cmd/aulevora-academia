@@ -128,7 +128,7 @@ export async function listManagedCourses(): Promise<ManagedCourseRecord[]> {
           code: String(data.code ?? ''),
           title: String(data.title ?? ''),
           schoolId: (data.schoolId as SchoolId) || 'ai-technology',
-          level: String(data.level ?? 'NEXUS 01 — STARTER'),
+          level: String(data.level ?? 'AULEVORA 01 — STARTER'),
           durationLabel: String(data.durationLabel ?? ''),
           totalHours: toNum(data.totalHours, 20),
           modality: (data.modality as Modality) || 'En vivo síncrono',

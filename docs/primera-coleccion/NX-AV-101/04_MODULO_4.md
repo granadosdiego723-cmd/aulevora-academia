@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MÓDULO 4: Generación de video
-**Curso:** Creación de Videos con Inteligencia Artificial (`NX-AV-101`) | **Nivel:** NEXUS 01 STARTER | **Escuela:** NEXUS Media & Production · AI & Technology
+**Curso:** Creación de Videos con Inteligencia Artificial (`AU-AV-101`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA Media & Production · AI & Technology
 
 ---
 

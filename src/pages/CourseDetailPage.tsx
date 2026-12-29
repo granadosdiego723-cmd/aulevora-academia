@@ -329,20 +329,25 @@ export function CourseDetailPage({
             </div>
 
             <div className="nexus-surface rounded-2xl p-6 sm:p-7 space-y-4">
-              <h2 className="font-display text-lg font-semibold text-[#F4F5FA]">
-                Solicitud de inscripción
-              </h2>
-              <p className="text-sm text-[#9BA3BE] leading-relaxed">
-                Puedes registrar tu interés y solicitud con tu cuenta de Google en Cloud Firestore sin pagos en línea. Recibirás un folio confirmado por el servidor para dar seguimiento a la próxima convocatoria.
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 className="font-display text-lg font-semibold text-[#FFFFFF]">
+                  Adquirir programa
+                </h2>
+                <span className="font-mono-tabular text-sm font-bold text-[#60A5FA]">
+                  $250 MXN
+                </span>
+              </div>
+              <p className="text-sm text-[#C4CAD4] leading-relaxed">
+                Modalidad 100 % asíncrona, sin clases en vivo ni horarios fijos. Inicia sesión con Google para pagar mediante enlace oficial y activar tu acceso en AULEVORA CAMPUS.
               </p>
               <button
                 type="button"
                 onClick={() => onStartEnrollment(course.id)}
-                className="w-full py-3.5 px-4 text-sm font-medium rounded-lg nexus-btn-primary cursor-pointer"
+                className="w-full py-3.5 px-4 text-sm font-semibold rounded-lg nexus-btn-primary cursor-pointer"
               >
-                Iniciar solicitud para este programa
+                Comprar programa ($250 MXN)
               </button>
-              <p className="text-xs text-[#9BA3BE]/80 leading-relaxed pt-3 border-t border-[rgba(244,245,250,0.08)]">
+              <p className="text-xs text-[#AEB8C6] leading-relaxed pt-3 border-t border-[rgba(244,245,250,0.08)]">
                 {course.academicNotice}
               </p>
             </div>

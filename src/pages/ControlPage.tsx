@@ -344,7 +344,7 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
       counts.set(e.schoolId, (counts.get(e.schoolId) ?? 0) + 1);
     });
     return SCHOOLS.map((s) => ({
-      escuela: s.shortName.replace('NEXUS ', ''),
+      escuela: s.shortName.replace(/^(AULEVORA|NEXUS)\s+/, ''),
       inscripciones: counts.get(s.id) ?? 0,
     }));
   }, [enrollments]);
@@ -496,7 +496,7 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
       setInviteSpecialty('');
       setInviteNotes('');
       setFeedbackMsg(
-        'Invitación docente creada y registrada en auditoría. Cuando la persona inicie sesión con ese correo de Google verificado, podrá aceptar la invitación de forma atómica desde NEXUS CAMPUS.'
+        'Invitación docente creada y registrada en auditoría. Cuando la persona inicie sesión con ese correo de Google verificado, podrá aceptar la invitación de forma atómica desde AULEVORA CAMPUS.'
       );
       await loadData();
     } catch (err) {
@@ -651,12 +651,12 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
                 </span>
               </div>
               <h1 className="font-display text-lg font-bold tracking-tight text-[#F4F5FA]">
-                NEXUS CONTROL
+                AULEVORA CONTROL
               </h1>
               <p className="text-xs text-[#9BA3BE] truncate">{rbacSession?.email}</p>
             </div>
 
-            <nav aria-label="Navegación NEXUS CONTROL" className="space-y-1">
+            <nav aria-label="Navegación AULEVORA CONTROL" className="space-y-1">
               {[
                 { id: 'overview' as ControlTab, label: 'Resumen Ejecutivo', icon: BarChart3 },
                 { id: 'instructors' as ControlTab, label: 'Gestión de Docentes', icon: UserCheck },
@@ -689,10 +689,21 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
             <div className="pt-4 border-t border-[rgba(244,245,250,0.09)] space-y-2">
               <button
                 type="button"
+                onClick={() => onNavigate('coleccion')}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl nexus-btn-secondary text-xs font-semibold text-[#93C5FD] cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <BookOpen className="w-3.5 h-3.5 text-[#60A5FA]" />
+                  Probar los 8 cursos
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#60A5FA]" />
+              </button>
+              <button
+                type="button"
                 onClick={() => onNavigate('admin')}
                 className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl nexus-btn-primary text-xs font-medium cursor-pointer"
               >
-                <span>Abrir NEXUS ADMIN</span>
+                <span>Abrir AULEVORA ADMIN</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
               <button
@@ -749,7 +760,7 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
 
             {loading ? (
               <div className="nexus-surface rounded-2xl p-12 flex items-center justify-center">
-                <NexusLoader label="Consultando indicadores reales de NEXUS CONTROL desde Firebase..." />
+                <NexusLoader label="Consultando indicadores reales de AULEVORA CONTROL desde Firebase..." />
               </div>
             ) : activeTab === 'overview' ? (
               <div className="space-y-6">
@@ -864,7 +875,7 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
                         Inscripciones por escuela
                       </h3>
                       <p className="text-xs text-[#9BA3BE]">
-                        Distribución de solicitudes en las 5 escuelas NEXUS
+                        Distribución de solicitudes en las 5 escuelas de AULEVORA
                       </p>
                     </div>
                     {enrollments.length === 0 ? (
@@ -893,7 +904,7 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
                         Distribución de estudiantes por curso
                       </h3>
                       <p className="text-xs text-[#9BA3BE]">
-                        Cursos con autorizaciones activas en NEXUS CAMPUS
+                        Cursos con autorizaciones activas en AULEVORA CAMPUS
                       </p>
                     </div>
                     {studentsByCourseData.length === 0 ? (
@@ -1487,7 +1498,7 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
                         Admisiones habilitadas para el catálogo inicial
                       </p>
                       <p className="text-xs text-[#9BA3BE]">
-                        Controla el estado institucional de recepción de solicitudes para programas NEXUS 01 — STARTER.
+                        Controla el estado institucional de recepción de solicitudes para programas AULEVORA 01 — STARTER.
                       </p>
                     </div>
                     <input
@@ -1501,7 +1512,7 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
                   <label className="flex items-start justify-between gap-4 p-4 rounded-lg bg-[#090B14] hairline-border cursor-pointer">
                     <div className="space-y-1">
                       <p className="text-sm font-medium text-[#F4F5FA]">
-                        Publicación de materiales en NEXUS FACULTY
+                        Publicación de materiales en AULEVORA FACULTY
                       </p>
                       <p className="text-xs text-[#9BA3BE]">
                         Permite que los docentes asignados publiquen lecciones, guías, evaluaciones y avisos en sus cursos autorizados.

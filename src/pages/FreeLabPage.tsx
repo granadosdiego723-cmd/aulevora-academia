@@ -53,7 +53,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
   const [motionDuration, setMotionDuration] = useState(240);
   const [motionDistance, setMotionDistance] = useState(28);
   const [motionCurve, setMotionCurve] = useState<'expo' | 'standard' | 'crisp'>('expo');
-  const [motionAccent, setMotionAccent] = useState<'#00E5FF' | '#7653D6' | '#C83DFF'>('#00E5FF');
+  const [motionAccent, setMotionAccent] = useState<'#60A5FA' | '#3B82F6' | '#EF4444'>('#60A5FA');
   const [motionTrigger, setMotionTrigger] = useState(false);
 
   const curveCssMap = {
@@ -62,25 +62,29 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
     crisp: 'cubic-bezier(0.25, 1, 0.5, 1)',
   };
 
-  // Lab 3: Starter Learning Pathway Simulator
+  // Lab 3: Starter Learning Pathway Simulator (anchored to the 8 official AULEVORA courses)
   const [targetSchool, setTargetSchool] = useState<SchoolId>('ai-technology');
   const [learningGoal, setLearningGoal] = useState<LearningGoal>('Fundamentos esenciales');
   const [weeklyHours, setWeeklyHours] = useState(4);
 
   const recommendedPathway = useMemo(() => {
     const schoolCourses = COURSES.filter((c) => c.schoolId === targetSchool);
-    let selected = schoolCourses.slice(0, 2);
+    const otherCourses = COURSES.filter((c) => c.schoolId !== targetSchool);
+    const orderedPool = [...schoolCourses, ...otherCourses];
 
+    let selected = orderedPool.slice(0, 2);
     if (learningGoal === 'Fundamentos esenciales') {
-      selected = schoolCourses.slice(0, 2);
+      selected = orderedPool.slice(0, 2);
     } else if (learningGoal === 'Aplicación inmediata') {
-      selected = schoolCourses.slice(2, 5);
+      selected = [schoolCourses[0], orderedPool[1], orderedPool[2]].filter(Boolean);
     } else {
-      selected = [schoolCourses[0], schoolCourses[5], schoolCourses[7]].filter(Boolean);
+      selected = [schoolCourses[0], orderedPool[1], orderedPool[3], orderedPool[4]]
+        .filter((c, idx, arr) => Boolean(c) && arr.findIndex((x) => x.id === c.id) === idx)
+        .slice(0, 3);
     }
 
     const totalHours = selected.reduce((acc, c) => acc + c.totalHours, 0);
-    const estimatedWeeks = Math.ceil(totalHours / Math.max(weeklyHours, 2));
+    const estimatedWeeks = Math.max(1, Math.ceil(totalHours / Math.max(weeklyHours, 2)));
     return { selected, totalHours, estimatedWeeks };
   }, [targetSchool, learningGoal, weeklyHours]);
 
@@ -101,8 +105,8 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
         <div className="relative rounded-2xl overflow-hidden hairline-border group">
           <EditorialImageFrame
             src={EDITORIAL_IMAGES.freeLabStudio}
-            alt="Laboratorio abierto de experimentación digital NEXUS Free Lab"
-            title="NEXUS Free Lab"
+            alt="Laboratorio abierto de experimentación digital AULEVORA Free Lab"
+            title="AULEVORA Free Lab"
             accentHex="#00E5FF"
             priority
             scrimVariant="left"
@@ -111,7 +115,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
           <div className="absolute inset-0 flex items-end p-6 sm:p-10">
             <div className="space-y-3 max-w-2xl">
               <p className="font-mono-tabular text-xs text-[#00E5FF]">
-                NEXUS Free Lab · Laboratorios abiertos sin requisitos previos
+                AULEVORA Free Lab · Laboratorios abiertos sin requisitos previos
               </p>
               <h1
                 className="font-display font-bold tracking-tight text-[#F4F5FA] leading-[1.06]"
@@ -120,7 +124,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                 Experimenta nuestra forma de aprender en tiempo real
               </h1>
               <p className="text-sm sm:text-base text-[#F4F5FA]/82 leading-relaxed">
-                Tres espacios interactivos abiertos a cualquier visitante. Ajusta parámetros, observa resultados al instante y descubre los programas iniciales de NEXUS 01 — STARTER conectados.
+                Tres espacios interactivos abiertos a cualquier visitante. Ajusta parámetros, observa resultados al instante y descubre los 8 programas oficiales de AULEVORA conectados.
               </p>
             </div>
           </div>
@@ -253,8 +257,8 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                     onClick={() => setPromptFormat(fmt)}
                     className={`px-3 py-1.5 text-xs rounded-md transition-colors cursor-pointer ${
                       promptFormat === fmt
-                        ? 'bg-[#7653D6] text-[#F4F5FA]'
-                        : 'bg-[#090B14] text-[#9BA3BE] hairline-border'
+                        ? 'nexus-btn-primary'
+                        : 'bg-[#090B14] text-[#C4CAD4] hairline-border'
                     }`}
                   >
                     {fmt}
@@ -276,10 +280,10 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
             <div className="pt-4 border-t border-[rgba(244,245,250,0.08)]">
               <button
                 type="button"
-                onClick={() => onSelectCourse('ai-ingenieria-prompts')}
+                onClick={() => onSelectCourse('ai-intro-ia-cero')}
                 className="inline-flex items-center gap-2 text-xs font-medium text-[#00E5FF] hover:text-[#F4F5FA] cursor-pointer"
               >
-                Explorar el programa Ingeniería de Prompts (NX-AI-0103)
+                Explorar Introducción a la IA desde Cero (AU-AI-101)
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -305,7 +309,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                 <button
                   type="button"
                   onClick={() => setMotionTrigger((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-[#F4F5FA] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg nexus-btn-primary cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5" />
                   Alternar estado
@@ -341,7 +345,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                   {motionDuration} ms · {motionCurve}
                 </p>
                 <p className="font-display text-base font-semibold text-[#F4F5FA]">
-                  Tarjeta interactiva NEXUS
+                  Tarjeta interactiva AULEVORA
                 </p>
                 <p className="text-xs text-[#9BA3BE]">
                   Ejemplo visual de cómo el tiempo y el color comunican respuesta en una interfaz digital.
@@ -350,7 +354,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
             </div>
 
             <pre className="p-4 rounded-lg bg-[#090B14] hairline-border font-mono-tabular text-xs text-[#9BA3BE] overflow-x-auto">
-              {`transition: transform ${motionDuration}ms ${curveCssMap[motionCurve]};\n--nexus-accent: ${motionAccent};\n--nexus-shift-x: ${motionDistance}px;`}
+              {`transition: transform ${motionDuration}ms ${curveCssMap[motionCurve]};\n--aulevora-accent: ${motionAccent};\n--aulevora-shift-x: ${motionDistance}px;`}
             </pre>
           </div>
 
@@ -414,8 +418,8 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                     onClick={() => setMotionCurve(c.id)}
                     className={`px-3 py-1.5 text-xs rounded-md cursor-pointer ${
                       motionCurve === c.id
-                        ? 'bg-[#7653D6] text-[#F4F5FA]'
-                        : 'bg-[#090B14] text-[#9BA3BE] hairline-border'
+                        ? 'nexus-btn-primary'
+                        : 'bg-[#090B14] text-[#C4CAD4] hairline-border'
                     }`}
                   >
                     {c.label}
@@ -425,15 +429,15 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs text-[#9BA3BE]">Acento cromático NEXUS</p>
+              <p className="text-xs text-[#C4CAD4]">Acento cromático AULEVORA</p>
               <div className="flex items-center gap-3">
-                {(['#00E5FF', '#7653D6', '#C83DFF'] as const).map((hex) => (
+                {(['#60A5FA', '#3B82F6', '#EF4444'] as const).map((hex) => (
                   <button
                     key={hex}
                     type="button"
                     onClick={() => setMotionAccent(hex)}
                     className={`px-3 py-2 text-xs font-mono-tabular rounded-lg hairline-border cursor-pointer ${
-                      motionAccent === hex ? 'bg-[#171E38] text-[#F4F5FA]' : 'bg-[#090B14] text-[#9BA3BE]'
+                      motionAccent === hex ? 'bg-[#171E38] text-[#F4F5FA]' : 'bg-[#090B14] text-[#C4CAD4]'
                     }`}
                     style={{ borderColor: motionAccent === hex ? hex : undefined }}
                   >
@@ -446,10 +450,10 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
             <div className="pt-4 border-t border-[rgba(244,245,250,0.08)]">
               <button
                 type="button"
-                onClick={() => onSelectCourse('des-intro-ux-ui')}
+                onClick={() => onSelectCourse('des-intro-diseno-grafico')}
                 className="inline-flex items-center gap-2 text-xs font-medium text-[#00E5FF] hover:text-[#F4F5FA] cursor-pointer"
               >
-                Ver programa Introducción al UX/UI (NX-DS-0105)
+                Ver programa Fundamentos del Diseño Gráfico (AU-DS-101)
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -463,7 +467,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
           {/* Controls */}
           <div className="lg:col-span-5 bg-[#101426] hairline-border rounded-xl p-6 sm:p-8 space-y-6">
             <h2 className="font-display text-lg font-semibold text-[#F4F5FA]">
-              Arma tu secuencia inicial NEXUS 01 — STARTER
+              Arma tu secuencia inicial AULEVORA
             </h2>
 
             <div className="space-y-2">
@@ -500,8 +504,8 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                     onClick={() => setLearningGoal(goal)}
                     className={`px-3.5 py-2 text-xs rounded-lg cursor-pointer ${
                       learningGoal === goal
-                        ? 'bg-[#7653D6] text-[#F4F5FA]'
-                        : 'bg-[#090B14] text-[#9BA3BE] hairline-border'
+                        ? 'nexus-btn-primary'
+                        : 'bg-[#090B14] text-[#C4CAD4] hairline-border'
                     }`}
                   >
                     {goal}
@@ -512,7 +516,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
 
             <div className="space-y-2">
               <div className="flex justify-between text-xs">
-                <label htmlFor="path-hours" className="text-[#9BA3BE]">
+                <label htmlFor="path-hours" className="text-[#C4CAD4]">
                   Dedicación semanal disponible
                 </label>
                 <span className="font-mono-tabular text-[#F4F5FA]">
@@ -527,7 +531,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                 step={1}
                 value={weeklyHours}
                 onChange={(e) => setWeeklyHours(Number(e.target.value))}
-                className="w-full accent-[#00E5FF]"
+                className="w-full accent-[#3B82F6]"
               />
             </div>
           </div>
@@ -536,14 +540,14 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
           <div className="lg:col-span-7 bg-[#101426] hairline-border rounded-xl p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[rgba(244,245,250,0.09)]">
               <div>
-                <p className="font-mono-tabular text-xs text-[#00E5FF]">
-                  Secuencia sugerida · Catálogo Inicial NEXUS 01 — STARTER
+                <p className="font-mono-tabular text-xs text-[#60A5FA]">
+                  Secuencia sugerida · Catálogo Oficial AULEVORA ($250 MXN c/u)
                 </p>
                 <h3 className="font-display text-xl font-semibold text-[#F4F5FA] mt-1">
-                  Ritmo estimado: {recommendedPathway.estimatedWeeks} semanas
+                  Ritmo estimado: {recommendedPathway.estimatedWeeks} semana{recommendedPathway.estimatedWeeks === 1 ? '' : 's'}
                 </h3>
               </div>
-              <p className="font-mono-tabular text-xs text-[#9BA3BE]">
+              <p className="font-mono-tabular text-xs text-[#C4CAD4]">
                 {recommendedPathway.totalHours} h prácticas · {weeklyHours} h/sem
               </p>
             </div>
@@ -555,13 +559,13 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                   className="p-5 rounded-xl bg-[#090B14] hairline-border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
-                    <p className="font-mono-tabular text-xs text-[#9BA3BE]">
-                      Paso 0{idx + 1} · {course.code} · {course.durationLabel} · {course.totalHours} h
+                    <p className="font-mono-tabular text-xs text-[#C4CAD4]">
+                      Paso 0{idx + 1} · {course.code} · {course.durationLabel} · $250 MXN
                     </p>
                     <h4 className="font-display text-lg font-semibold text-[#F4F5FA]">
                       {course.title}
                     </h4>
-                    <p className="text-xs text-[#9BA3BE]">{course.summary}</p>
+                    <p className="text-xs text-[#C4CAD4]">{course.summary}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
@@ -574,9 +578,9 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                     <button
                       type="button"
                       onClick={() => onStartEnrollment(course.id)}
-                      className="px-3.5 py-2 text-xs font-medium rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-[#F4F5FA] whitespace-nowrap cursor-pointer"
+                      className="px-3.5 py-2 text-xs font-medium rounded-lg nexus-btn-primary whitespace-nowrap cursor-pointer"
                     >
-                      Solicitar
+                      Comprar ($250 MXN)
                     </button>
                   </div>
                 </div>

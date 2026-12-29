@@ -1,5 +1,5 @@
 # =============================================================================
-# NEXUS ACADEMY — Production Multi-Stage Dockerfile (Google Cloud Run)
+# AULEVORA — Academia Digital — Production Multi-Stage Dockerfile
 # =============================================================================
 
 # Stage 1: Install dependencies & build Vite frontend
@@ -11,6 +11,7 @@ COPY package.json ./
 RUN npm install --legacy-peer-deps && npm install --no-save --legacy-peer-deps react-is@19.3.1
 
 COPY tsconfig.json vite.config.ts index.html firebase-applet-config.json ./
+COPY public ./public
 COPY src ./src
 COPY server.ts ./server.ts
 
@@ -33,6 +34,7 @@ COPY --from=builder --chown=node:node /app/firebase-applet-config.json ./firebas
 COPY --from=builder --chown=node:node /app/src/server ./src/server
 COPY --from=builder --chown=node:node /app/src/data ./src/data
 COPY --from=builder --chown=node:node /app/src/types ./src/types
+COPY --from=builder --chown=node:node /app/src/utils ./src/utils
 
 # Copy First Academic Collection (read-only public docs + JSON schemas)
 COPY --chown=node:node docs/primera-coleccion ./docs/primera-coleccion

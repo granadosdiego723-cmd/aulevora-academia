@@ -1,10 +1,10 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # MANUAL GENERAL DEL CURSO
-## NX-MP-101 — Creación de Videos Digitales desde Cero
+## AU-MP-101 — Creación de Videos Digitales desde Cero
 
 ---
 
@@ -12,29 +12,29 @@
 
 | Campo | Especificación |
 | :--- | :--- |
-| **Institución** | NEXUS ACADEMY |
+| **Institución** | AULEVORA — Academia Digital |
 | **Colección** | Primera Colección Académica |
-| **Escuela** | NEXUS MEDIA & PRODUCTION |
-| **Código del curso** | NX-MP-101 |
+| **Escuela** | AULEVORA MEDIA & PRODUCTION |
+| **Código del curso** | AU-MP-101 |
 | **Nombre del curso** | Creación de Videos Digitales desde Cero |
-| **Nivel** | NEXUS 01 STARTER |
+| **Nivel** | AULEVORA 01 STARTER |
 | **Modalidad** | Autogestiva y en línea |
 | **Duración total** | 12 horas (6 módulos × 2 horas por módulo; 18 lecciones) |
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
 | **Idioma** | Español |
 | **Estado editorial** | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL |
-| **Naturaleza del reconocimiento** | Propuesta formativa interna de NEXUS ACADEMY; no cuenta con RVOE, acreditación oficial ni reconocimiento externo. |
+| **Naturaleza del reconocimiento** | Propuesta formativa interna de AULEVORA — Academia Digital; no cuenta con RVOE, acreditación oficial ni reconocimiento externo. |
 
 ---
 
 ## 2. Presentación institucional
 
-**NEXUS ACADEMY** nace con la misión de *"Crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el lema **Aprende. Desarrolla. Transforma.**, la institución articula experiencias de aprendizaje estructuradas, claras y accesibles que permiten a cualquier estudiante transitar desde los fundamentos conceptuales hasta la producción de resultados tangibles.
+**AULEVORA — Academia Digital** nace con la misión de *"Crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el lema **Aprende. Desarrolla. Transforma.**, la institución articula experiencias de aprendizaje estructuradas, claras y accesibles que permiten a cualquier estudiante transitar desde los fundamentos conceptuales hasta la producción de resultados tangibles.
 
-Dentro de esta arquitectura formativa, la escuela **NEXUS MEDIA & PRODUCTION** impulsa el desarrollo de capacidades en comunicación digital, narrativa y producción audiovisual contemporánea. Su enfoque privilegia la comprensión profunda de los principios del oficio por encima de la dependencia de una sola herramienta comercial: el estudiante aprende fundamentos universales que puede aplicar de inmediato con dispositivos cotidianos y software gratuito, y que posteriormente se transfieren con naturalidad a entornos profesionales de la industria.
+Dentro de esta arquitectura formativa, la escuela **AULEVORA MEDIA & PRODUCTION** impulsa el desarrollo de capacidades en comunicación digital, narrativa y producción audiovisual contemporánea. Su enfoque privilegia la comprensión profunda de los principios del oficio por encima de la dependencia de una sola herramienta comercial: el estudiante aprende fundamentos universales que puede aplicar de inmediato con dispositivos cotidianos y software gratuito, y que posteriormente se transfieren con naturalidad a entornos profesionales de la industria.
 
-El curso **NX-MP-101: Creación de Videos Digitales desde Cero**, perteneciente al nivel **NEXUS 01 STARTER**, aplica de manera integral el método **Aprender → Aplicar → Crear**:
+El curso **AU-MP-101: Creación de Videos Digitales desde Cero**, perteneciente al nivel **AULEVORA 01 STARTER**, aplica de manera integral el método **Aprender → Aplicar → Crear**:
 - **Aprender:** asimilar principios conceptuales y técnicos verificados sobre lenguaje audiovisual, preproducción, captura, edición, derechos de autor, exportación y accesibilidad.
 - **Aplicar:** ejecutar prácticas guiadas de complejidad progresiva al cierre de cada módulo utilizando recursos accesibles.
 - **Crear:** integrar todos los aprendizajes en una microcápsula audiovisual digital original, exportada y adaptada para plataformas digitales reales.
@@ -45,7 +45,7 @@ El curso **NX-MP-101: Creación de Videos Digitales desde Cero**, perteneciente 
 
 ## 3. Descripción del curso
 
-**Creación de Videos Digitales desde Cero (NX-MP-101)** es un curso introductorio, autogestivo y en línea de 12 horas diseñado para personas sin experiencia previa en producción audiovisual que desean planificar, grabar, editar, sonorizar y publicar videos digitales con criterio comunicativo y solvencia técnica.
+**Creación de Videos Digitales desde Cero (AU-MP-101)** es un curso introductorio, autogestivo y en línea de 12 horas diseñado para personas sin experiencia previa en producción audiovisual que desean planificar, grabar, editar, sonorizar y publicar videos digitales con criterio comunicativo y solvencia técnica.
 
 A lo largo de seis módulos secuenciales, el estudiante recorre el ciclo completo de una producción audiovisual contemporánea: desde la comprensión del lenguaje audiovisual y la formulación de una idea en un guion práctico, hasta el dominio de encuadres, composición, iluminación básica y captura de sonido limpio con un teléfono inteligente o cámara básica. Posteriormente, aprende a organizar su material, editar en línea de tiempo con fluidez narrativa, incorporar música y efectos respetando licencias y derechos de autor, exportar con especificaciones técnicas adecuadas (MP4/H.264/AAC) y adaptar sus piezas a plataformas digitales contemplando estándares de accesibilidad como subtítulos revisados.
 
@@ -57,7 +57,7 @@ Todo el recorrido está diseñado para ser **independiente de software de pago**
 
 En el ecosistema comunicativo y laboral del siglo XXI, el video digital se ha consolidado como un formato central para la educación, el emprendimiento, la divulgación, el trabajo colaborativo y la comunicación institucional. Sin embargo, disponer de una cámara en el bolsillo no garantiza comunicar con claridad: es frecuente encontrar piezas con encuadres descuidados, audio deficiente, desorden narrativo, infracciones involuntarias de derechos de autor o exportaciones incompatibles con las plataformas de destino.
 
-Desde la perspectiva pedagógica de **NEXUS MEDIA & PRODUCTION**, abordar la creación de video desde cero exige superar la enseñanza meramente instrumental basada en "hacer clic en botones". La formación sólida requiere articular tres dimensiones inseparables:
+Desde la perspectiva pedagógica de **AULEVORA MEDIA & PRODUCTION**, abordar la creación de video desde cero exige superar la enseñanza meramente instrumental basada en "hacer clic en botones". La formación sólida requiere articular tres dimensiones inseparables:
 1. **Dimensión comunicativa y narrativa:** saber qué se quiere decir, a quién se dirige y cómo estructurar imagen y sonido para sostener la atención con propósito.
 2. **Dimensión técnica y operativa:** aplicar principios universales de preproducción, encuadre, luz, sonido, organización de archivos, montaje y codificación respaldados por estándares documentados (Adobe Learn, 2026; YouTube Help, 2026).
 3. **Dimensión ética y de accesibilidad:** gestionar licencias de música y material audiovisual de manera responsable (Creative Commons, 2026) y producir contenidos inclusivos mediante subtítulos y transcripciones adecuadas (W3C WAI, 2026).
@@ -68,7 +68,7 @@ De este modo, el curso proporciona una base rigurosa y transferible que empodera
 
 ## 5. Objetivo general
 
-Al concluir el curso **NX-MP-101: Creación de Videos Digitales desde Cero**, el estudiante será capaz de **planificar, grabar, organizar, editar, sonorizar, exportar y adaptar un video digital breve desde cero**, aplicando principios de lenguaje audiovisual, preproducción, composición, iluminación, sonido, gestión ética de licencias y accesibilidad, mediante el uso de dispositivos disponibles y herramientas de edición gratuitas y transferibles.
+Al concluir el curso **AU-MP-101: Creación de Videos Digitales desde Cero**, el estudiante será capaz de **planificar, grabar, organizar, editar, sonorizar, exportar y adaptar un video digital breve desde cero**, aplicando principios de lenguaje audiovisual, preproducción, composición, iluminación, sonido, gestión ética de licencias y accesibilidad, mediante el uso de dispositivos disponibles y herramientas de edición gratuitas y transferibles.
 
 ---
 
@@ -99,7 +99,7 @@ El curso está dirigido a estudiantes, creadores emergentes, docentes, emprended
 
 ## 8. Perfil de egreso
 
-Quien complete satisfactoriamente **NX-MP-101** contará con bases operativas y creativas para:
+Quien complete satisfactoriamente **AU-MP-101** contará con bases operativas y creativas para:
 - Diseñar y ejecutar de forma autónoma producciones audiovisuales digitales breves (educativas, informativas, de presentación de proyectos o divulgación).
 - Diagnosticar y corregir problemas comunes de encuadre, iluminación, sonido, continuidad y exportación antes de publicar.
 - Desenvolverse en cualquier editor de video no lineal contemporáneo gracias al dominio de conceptos transferibles (secuencias, pistas, cortes, *B-roll*, mezcla básica y exportación).
@@ -152,7 +152,7 @@ Cada módulo tiene una duración estimada de **2 horas (120 minutos)**, estructu
 
 ## 11. Sistema de evaluación unificado
 
-La evaluación en **NEXUS ACADEMY** tiene un enfoque formativo y orientado a evidencias verificables. Se propone el siguiente esquema interno de ponderación:
+La evaluación en **AULEVORA — Academia Digital** tiene un enfoque formativo y orientado a evidencias verificables. Se propone el siguiente esquema interno de ponderación:
 
 | Componente evaluativo | Peso ponderado | Instrumentos incluidos |
 | :--- | :---: | :--- |
@@ -164,7 +164,7 @@ La evaluación en **NEXUS ACADEMY** tiene un enfoque formativo y orientado a evi
 ### Criterios operativos y nota de validez interna
 - **Evaluación diagnóstica (0%):** Al inicio del curso se aplica un examen diagnóstico de 10 preguntas sin peso en la calificación, destinado exclusivamente a identificar conocimientos previos del estudiante.
 - **Calificación mínima aprobatoria propuesta:** **70 / 100 puntos**, habiendo entregado obligatoriamente el Proyecto Integrador Final.
-- **Alcance académico:** Este sistema constituye una **propuesta académica interna de NEXUS ACADEMY en fase de borrador editorial**. Su acreditación no constituye RVOE, título oficial ni reconocimiento gubernamental o externo.
+- **Alcance académico:** Este sistema constituye una **propuesta académica interna de AULEVORA — Academia Digital en fase de borrador editorial**. Su acreditación no constituye RVOE, título oficial ni reconocimiento gubernamental o externo.
 
 ---
 
@@ -203,7 +203,7 @@ El estudiante puede utilizar esta lista de control autogestiva para monitorear s
 
 ## 14. Resumen académico del curso
 
-**NX-MP-101: Creación de Videos Digitales desde Cero** inaugura la ruta formativa de la escuela **NEXUS MEDIA & PRODUCTION** en el nivel **NEXUS 01 STARTER**. En 12 horas autogestivas, ofrece un programa riguroso, práctico y libre de barreras económicas que cubre todo el proceso audiovisual: comunicación y lenguaje, preproducción, composición, iluminación y sonido con dispositivos disponibles, organización y montaje no lineal en editores gratuitos, derechos de autor musicales, exportación estándar y adaptación accesible a plataformas digitales.
+**AU-MP-101: Creación de Videos Digitales desde Cero** inaugura la ruta formativa de la escuela **AULEVORA MEDIA & PRODUCTION** en el nivel **AULEVORA 01 STARTER**. En 12 horas autogestivas, ofrece un programa riguroso, práctico y libre de barreras económicas que cubre todo el proceso audiovisual: comunicación y lenguaje, preproducción, composición, iluminación y sonido con dispositivos disponibles, organización y montaje no lineal en editores gratuitos, derechos de autor musicales, exportación estándar y adaptación accesible a plataformas digitales.
 
 Al articular teoría verificada, ejemplos didácticos claros y práctica incremental (**Aprender → Aplicar → Crear**), el curso prepara al estudiante para producir piezas audiovisuales coherentes, éticas y técnicamente sólidas, culminando en una microcápsula audiovisual original evaluada mediante criterios transparentes.
 

@@ -7,6 +7,7 @@ import {
   buildDirectCheckoutUrl,
   buildWhatsAppUrl,
   fetchPublicStoreConfig,
+  resolveEffectiveCheckoutLink,
   savePendingPurchase,
   type PublicStoreConfig,
 } from '../config/aulevoraConfig';
@@ -38,6 +39,7 @@ export function AdmissionsPage({
   const [storeConfig, setStoreConfig] = useState<PublicStoreConfig>({
     whatsappNumber: '',
     checkoutLinks: {},
+    generalPaymentLink: null,
   });
 
   useEffect(() => {
@@ -51,28 +53,26 @@ export function AdmissionsPage({
   }, []);
 
   const course = getCourseById(selectedCourseId) ?? COURSES[0];
-  const checkoutLink = course ? storeConfig.checkoutLinks[course.code] : undefined;
+  const resolvedCheckout = course ? resolveEffectiveCheckoutLink(storeConfig, course.code) : null;
   const waUrl = course
     ? buildWhatsAppUrl(buildCourseWhatsAppMessage(course.title), storeConfig.whatsappNumber)
     : null;
 
-  const handleBuyNow = () => {
+  const directCheckoutUrl =
+    course && user && rbacSession && resolvedCheckout?.paymentUrl
+      ? buildDirectCheckoutUrl({
+          basePaymentUrl: resolvedCheckout.paymentUrl,
+          uid: rbacSession.uid,
+          email: rbacSession.email,
+          courseCode: course.code,
+          supportsDynamicMetadata: resolvedCheckout.supportsDynamicMetadata,
+        })
+      : null;
+
+  const handleLoginToBuy = () => {
     if (!course) return;
-    if (!user || !rbacSession) {
-      savePendingPurchase(course.id);
-      onNavigate('acceso');
-      return;
-    }
-    if (!checkoutLink?.paymentUrl) return;
-    const directUrl = buildDirectCheckoutUrl({
-      basePaymentUrl: checkoutLink.paymentUrl,
-      uid: rbacSession.uid,
-      email: rbacSession.email,
-      courseCode: course.code,
-    });
-    if (directUrl) {
-      window.open(directUrl, '_blank', 'noopener,noreferrer');
-    }
+    savePendingPurchase(course.id);
+    onNavigate('acceso');
   };
 
   return (
@@ -100,7 +100,7 @@ export function AdmissionsPage({
             <div className="space-y-2">
               {COURSES.map((item) => {
                 const active = item.id === course?.id;
-                const hasLink = Boolean(storeConfig.checkoutLinks[item.code]?.paymentUrl);
+                const itemTarget = resolveEffectiveCheckoutLink(storeConfig, item.code);
                 return (
                   <button
                     key={item.id}
@@ -123,7 +123,11 @@ export function AdmissionsPage({
                     <p className="text-sm font-semibold text-[#FFFFFF] mt-1">{item.title}</p>
                     <p className="text-[11px] text-[#AEB8C6] mt-0.5">
                       {item.modules.length} módulos · 100 % Asíncrona ·{' '}
-                      {hasLink ? 'Pago directo activo' : 'Disponible vía WhatsApp'}
+                      {itemTarget
+                        ? itemTarget.source === 'individual'
+                          ? 'Pago directo activo'
+                          : 'Pago general activo'
+                        : 'Disponible vía WhatsApp'}
                     </p>
                   </button>
                 );
@@ -185,28 +189,49 @@ export function AdmissionsPage({
               {/* Option A: Direct Purchase */}
               <div className="space-y-3">
                 <p className="text-xs font-mono-tabular uppercase text-[#AEB8C6]">
-                  Opción A — Compra directa
+                  Opción A — Compra directa ({resolvedCheckout?.source === 'general' ? 'Enlace general oficial' : 'Enlace del programa'})
                 </p>
-                {checkoutLink?.paymentUrl ? (
-                  <button
-                    type="button"
-                    onClick={handleBuyNow}
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl au-btn-red text-sm sm:text-base font-semibold cursor-pointer"
-                  >
-                    <ShoppingBag className="w-4 h-4" />
-                    {user
-                      ? `Comprar ahora con ${checkoutLink.providerName} ($250 MXN)`
-                      : 'Continuar con Google para Comprar ahora ($250 MXN)'}
-                    <ExternalLink className="w-4 h-4" />
-                  </button>
+                {resolvedCheckout?.paymentUrl ? (
+                  <>
+                    {directCheckoutUrl ? (
+                      <a
+                        href={directCheckoutUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl au-btn-red text-sm sm:text-base font-semibold"
+                      >
+                        <ShoppingBag className="w-4 h-4" />
+                        {`Comprar ahora con ${resolvedCheckout.providerName} ($${resolvedCheckout.priceMxn} MXN)`}
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleLoginToBuy}
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl au-btn-red text-sm sm:text-base font-semibold cursor-pointer"
+                      >
+                        <ShoppingBag className="w-4 h-4" />
+                        Continuar con Google para Comprar ahora (${resolvedCheckout.priceMxn} MXN)
+                        <ExternalLink className="w-4 h-4" />
+                      </button>
+                    )}
+                    {resolvedCheckout.requiresManualReconciliationNotice && (
+                      <p className="rounded-xl bg-[#0E1422] border border-[#3B82F6]/30 px-4 py-3 text-xs text-[#C4CAD4] leading-relaxed">
+                        <strong className="text-[#93C5FD]">Conciliación segura de acceso:</strong>{' '}
+                        Al completar tu pago en el enlace general, comparte tu comprobante por WhatsApp (+52 220 469 8077) indicando el código{' '}
+                        <strong className="text-white">{course.code}</strong> y tu correo de Google para verificar el depósito y habilitar tu programa.
+                      </p>
+                    )}
+                  </>
                 ) : (
                   <div className="rounded-xl bg-[#0E1422] border border-[#243049] p-4 text-xs text-[#C4CAD4] space-y-1">
                     <p className="font-semibold text-[#FFFFFF]">
-                      Enlace de pago directo pendiente de configuración para {course.code}
+                      Compra directa no configurada actualmente para {course.code}
                     </p>
                     <p>
-                      Por seguridad no mostramos enlaces vacíos. Puedes completar tu compra
-                      directamente por WhatsApp o el administrador puede configurar el enlace en{' '}
+                      Por seguridad no mostramos enlaces vacíos ni inventados. Puedes completar tu
+                      inscripción directamente por WhatsApp (+52 220 469 8077) o el administrador
+                      puede activar el enlace individual o general en{' '}
                       <strong>AULEVORA ADMIN → Enlaces de pago</strong>.
                     </p>
                   </div>

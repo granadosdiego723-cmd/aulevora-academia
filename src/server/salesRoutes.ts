@@ -6,8 +6,11 @@ import {
   firestoreRestCommit,
   firestoreRestDelete,
   firestoreRestGet,
+  firestoreRestGetPublic,
+  firestoreRestList,
   makeAuditLogWrite,
   readFsBool,
+  readFsNumber,
   readFsString,
   requireAuth as defaultRequireAuth,
   requireRoles as defaultRequireRoles,
@@ -48,6 +51,8 @@ export interface SalesRouteDeps {
   requireAuth?: RequestHandler;
   requireSuperAdmin?: RequestHandler;
   firestoreGet?: (relativePath: string, bearerToken: string) => Promise<FirestoreRestDocument | null>;
+  firestoreGetPublic?: (relativePath: string) => Promise<FirestoreRestDocument | null>;
+  firestoreList?: (collectionPath: string, bearerToken: string) => Promise<FirestoreRestDocument[]>;
   firestoreCommit?: (writes: FirestoreCommitWrite[], bearerToken: string) => Promise<void>;
   firestoreDelete?: (relativePath: string, bearerToken: string) => Promise<void>;
   webhookSecret?: string;
@@ -58,6 +63,15 @@ export interface SalesRouteDeps {
     courseId: string;
     courseCode: string;
     amountMxn: number;
+    provider: string;
+  }) => Promise<{ duplicate?: boolean } | void>;
+  onWebhookRevokeAccess?: (params: {
+    paymentId: string;
+    studentUid: string;
+    studentEmail: string;
+    courseId: string;
+    courseCode: string;
+    reason: string;
     provider: string;
   }) => Promise<void>;
 }
@@ -70,6 +84,143 @@ interface RuntimeCheckoutLink {
   paymentUrl: string;
   priceMxn: number;
   acceptedMethods: string;
+}
+
+interface RuntimeGeneralPaymentLink {
+  providerName: string;
+  paymentUrl: string;
+  priceMxn: number;
+  currency: 'MXN';
+  acceptedMethods: string;
+  status: 'active' | 'paused';
+  supportsDynamicMetadata: boolean;
+  description: string;
+  updatedBy?: string;
+}
+
+const GENERAL_PAYMENT_LINK_DOC_ID = 'general_default';
+const GENERAL_PAYMENT_LINK_COURSE_CODE = 'ALL_AU_8';
+const GENERAL_PAYMENT_LINK_STORE_KEY = '__GENERAL__';
+
+function encodeGeneralNotes(supportsDynamicMetadata: boolean, description: string): string {
+  const prefix = supportsDynamicMetadata ? '[STRATEGY:A]' : '[STRATEGY:B]';
+  const cleanDesc = description.trim();
+  return `${prefix} ${cleanDesc}`.trim().slice(0, 400);
+}
+
+function decodeGeneralNotes(rawNotes: string | undefined): {
+  supportsDynamicMetadata: boolean;
+  description: string;
+} {
+  const text = (rawNotes || '').trim();
+  if (text.startsWith('[STRATEGY:A]')) {
+    return { supportsDynamicMetadata: true, description: text.slice(12).trim() };
+  }
+  if (text.startsWith('[STRATEGY:B]')) {
+    return { supportsDynamicMetadata: false, description: text.slice(12).trim() };
+  }
+  return { supportsDynamicMetadata: false, description: text };
+}
+
+function isBlockedSsrfHost(hostname: string): boolean {
+  const host = hostname.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  if (!host) return true;
+  if (
+    host === 'localhost' ||
+    host === '0.0.0.0' ||
+    host === '::1' ||
+    host.endsWith('.localhost') ||
+    host.endsWith('.local') ||
+    host.endsWith('.internal')
+  ) {
+    return true;
+  }
+  const ipv4 = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (ipv4) {
+    const [a, b] = [Number(ipv4[1]), Number(ipv4[2])];
+    if (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      (a === 100 && b >= 64 && b <= 127)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function verifyWebhookSignature(
+  headers: Record<string, string | string[] | undefined>,
+  rawPayload: Buffer | string,
+  secret: string
+): { valid: boolean; reason?: string } {
+  const payloadBuf = Buffer.isBuffer(rawPayload) ? rawPayload : Buffer.from(rawPayload, 'utf8');
+
+  // 1. Custom AULEVORA HMAC-SHA256 header
+  const aulevoraSig = String(headers['x-aulevora-signature'] || '').trim();
+  if (aulevoraSig) {
+    const expected = crypto.createHmac('sha256', secret).update(payloadBuf).digest('hex');
+    const a = Buffer.from(aulevoraSig, 'utf8');
+    const b = Buffer.from(expected, 'utf8');
+    if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
+      return { valid: true };
+    }
+    return { valid: false, reason: 'INVALID_SIGNATURE' };
+  }
+
+  // 2. Stripe standard header (t=timestamp,v1=hex)
+  const stripeSig = String(headers['stripe-signature'] || '').trim();
+  if (stripeSig) {
+    const parts = Object.fromEntries(
+      stripeSig.split(',').map((kv) => {
+        const [k, v] = kv.split('=');
+        return [k?.trim(), v?.trim()];
+      })
+    );
+    if (!parts.t || !parts.v1) {
+      return { valid: false, reason: 'INVALID_SIGNATURE' };
+    }
+    const tsSec = Number(parts.t);
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (!Number.isInteger(tsSec) || tsSec <= 0 || Math.abs(nowSec - tsSec) > 300) {
+      return { valid: false, reason: 'EXPIRED_SIGNATURE' };
+    }
+    const signedPayload = `${parts.t}.${payloadBuf.toString('utf8')}`;
+    const expected = crypto.createHmac('sha256', secret).update(signedPayload).digest('hex');
+    const a = Buffer.from(parts.v1, 'utf8');
+    const b = Buffer.from(expected, 'utf8');
+    if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
+      return { valid: true };
+    }
+    return { valid: false, reason: 'INVALID_SIGNATURE' };
+  }
+
+  // 3. Mercado Pago standard header (ts=...,v1=...)
+  const mpSig = String(headers['x-signature'] || '').trim();
+  if (mpSig) {
+    const parts = Object.fromEntries(
+      mpSig.split(',').map((kv) => {
+        const [k, v] = kv.split('=');
+        return [k?.trim(), v?.trim()];
+      })
+    );
+    if (!parts.v1) {
+      return { valid: false, reason: 'INVALID_SIGNATURE' };
+    }
+    const expected = crypto.createHmac('sha256', secret).update(payloadBuf).digest('hex');
+    const a = Buffer.from(parts.v1, 'utf8');
+    const b = Buffer.from(expected, 'utf8');
+    if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
+      return { valid: true };
+    }
+    return { valid: false, reason: 'INVALID_SIGNATURE' };
+  }
+
+  return { valid: false, reason: 'MISSING_SIGNATURE' };
 }
 
 function makeDocId(prefix: string): string {
@@ -98,31 +249,396 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
   const requireAuth = deps.requireAuth ?? defaultRequireAuth;
   const requireSuperAdmin = deps.requireSuperAdmin ?? defaultRequireRoles('SUPER_ADMIN');
   const fsGet = deps.firestoreGet ?? firestoreRestGet;
+  const fsGetPublic = deps.firestoreGetPublic ?? firestoreRestGetPublic;
+  const fsList = deps.firestoreList ?? firestoreRestList;
   const fsCommit = deps.firestoreCommit ?? firestoreRestCommit;
   const fsDelete = deps.firestoreDelete ?? firestoreRestDelete;
 
-  // Runtime store config cache (centralized official AULEVORA WhatsApp + active checkout links)
+  // Runtime store config cache hydrated from Firestore `paymentSettings/publicStore`
   let runtimeWhatsAppNumber = (
     process.env.WHATSAPP_NUMBER ||
     process.env.VITE_WHATSAPP_NUMBER ||
     '522204698077'
   ).replace(/\D+/g, '');
   const runtimeCheckoutLinks = new Map<string, RuntimeCheckoutLink>();
+  let runtimeGeneralPaymentLink: RuntimeGeneralPaymentLink | null = null;
   const processedWebhookIds = new Set<string>();
+  let lastHydratedAtMs = 0;
+  const STORE_CACHE_TTL_MS = 60_000;
 
-  // Public read-only store config (WhatsApp number + active https:// checkout links only)
-  app.get('/api/store/config', (_req, res) => {
+  function serializeRuntimeCheckoutLinks(): string {
+    const out: Record<string, unknown> = {};
+    for (const [code, item] of runtimeCheckoutLinks.entries()) {
+      out[code] = item;
+    }
+    if (runtimeGeneralPaymentLink && runtimeGeneralPaymentLink.status === 'active') {
+      out[GENERAL_PAYMENT_LINK_STORE_KEY] = {
+        providerName: runtimeGeneralPaymentLink.providerName,
+        paymentUrl: runtimeGeneralPaymentLink.paymentUrl,
+        priceMxn: runtimeGeneralPaymentLink.priceMxn,
+        currency: 'MXN',
+        acceptedMethods: runtimeGeneralPaymentLink.acceptedMethods,
+        supportsDynamicMetadata: runtimeGeneralPaymentLink.supportsDynamicMetadata,
+        description: runtimeGeneralPaymentLink.description,
+      };
+    }
+    return JSON.stringify(out).slice(0, 16000);
+  }
+
+  function applyPublicStoreDoc(doc: FirestoreRestDocument | null): void {
+    if (!doc) return;
+    const savedWa = readFsString(doc, 'whatsappNumber');
+    if (savedWa !== undefined && /^[0-9]{10,18}$/.test(savedWa)) {
+      runtimeWhatsAppNumber = savedWa;
+    }
+    const rawLinksJson = readFsString(doc, 'checkoutLinksJson');
+    if (rawLinksJson) {
+      try {
+        const parsed = JSON.parse(rawLinksJson) as Record<string, Record<string, unknown>>;
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          runtimeCheckoutLinks.clear();
+          runtimeGeneralPaymentLink = null;
+          for (const [code, entry] of Object.entries(parsed)) {
+            if (!entry || typeof entry.paymentUrl !== 'string' || !VALID_HTTPS_URL_REGEX.test(entry.paymentUrl)) {
+              continue;
+            }
+            if (code === GENERAL_PAYMENT_LINK_STORE_KEY) {
+              runtimeGeneralPaymentLink = {
+                providerName: String(entry.providerName || ''),
+                paymentUrl: String(entry.paymentUrl),
+                priceMxn: Number(entry.priceMxn) || 250,
+                currency: 'MXN',
+                acceptedMethods: String(entry.acceptedMethods || 'Tarjeta y Transferencia'),
+                status: 'active',
+                supportsDynamicMetadata: Boolean(entry.supportsDynamicMetadata),
+                description: String(entry.description || ''),
+              };
+              continue;
+            }
+            if (typeof entry.courseCode === 'string' && entry.courseCode !== GENERAL_PAYMENT_LINK_COURSE_CODE) {
+              runtimeCheckoutLinks.set(code, {
+                courseId: String(entry.courseId || ''),
+                courseCode: String(entry.courseCode || code),
+                courseTitle: String(entry.courseTitle || ''),
+                providerName: String(entry.providerName || ''),
+                paymentUrl: String(entry.paymentUrl),
+                priceMxn: Number(entry.priceMxn) || 250,
+                acceptedMethods: String(entry.acceptedMethods || 'Tarjeta y Transferencia'),
+              });
+            }
+          }
+        }
+      } catch {
+        // Keep current cache if stored JSON is malformed
+      }
+    }
+  }
+
+  async function hydratePublicStoreFromFirestore(force = false): Promise<void> {
+    const now = Date.now();
+    if (!force && lastHydratedAtMs > 0 && now - lastHydratedAtMs < STORE_CACHE_TTL_MS) {
+      return;
+    }
+    try {
+      const doc = await fsGetPublic('paymentSettings/publicStore');
+      applyPublicStoreDoc(doc);
+      lastHydratedAtMs = now;
+    } catch {
+      // Non-fatal in offline/test contexts: retain existing runtime cache
+    }
+  }
+
+  async function rebuildPublicStoreFromAdminLinks(
+    bearerToken: string,
+    override?: {
+      upsert?: RuntimeCheckoutLink & { active: boolean };
+      upsertGeneral?: RuntimeGeneralPaymentLink | null;
+      deleteCourseCode?: string;
+      skipId?: string;
+    }
+  ): Promise<void> {
+    try {
+      const docs = await fsList('paymentLinks', bearerToken);
+      const rebuilt = new Map<string, RuntimeCheckoutLink>();
+      let foundGeneral: RuntimeGeneralPaymentLink | null = null;
+      for (const doc of docs) {
+        const docId = (doc.name || '').split('/').pop() || '';
+        if (override?.skipId && docId === override.skipId) continue;
+        const st = readFsString(doc, 'status');
+        const cCode = readFsString(doc, 'courseCode');
+        const pUrl = readFsString(doc, 'paymentUrl');
+        if (!pUrl || !VALID_HTTPS_URL_REGEX.test(pUrl)) continue;
+        if (docId === GENERAL_PAYMENT_LINK_DOC_ID || cCode === GENERAL_PAYMENT_LINK_COURSE_CODE) {
+          const decoded = decodeGeneralNotes(readFsString(doc, 'notes'));
+          foundGeneral = {
+            providerName: readFsString(doc, 'providerName') || '',
+            paymentUrl: pUrl,
+            priceMxn: readFsNumber(doc, 'priceMxn') ?? 250,
+            currency: 'MXN',
+            acceptedMethods: readFsString(doc, 'acceptedMethods') || 'Tarjeta y Transferencia',
+            status: st === 'paused' ? 'paused' : 'active',
+            supportsDynamicMetadata: decoded.supportsDynamicMetadata,
+            description: decoded.description,
+            updatedBy: readFsString(doc, 'updatedBy') || '',
+          };
+          continue;
+        }
+        if (st !== 'active' || !cCode) continue;
+        rebuilt.set(cCode, {
+          courseId: readFsString(doc, 'courseId') || '',
+          courseCode: cCode,
+          courseTitle: readFsString(doc, 'courseTitle') || '',
+          providerName: readFsString(doc, 'providerName') || '',
+          paymentUrl: pUrl,
+          priceMxn: readFsNumber(doc, 'priceMxn') ?? 250,
+          acceptedMethods: readFsString(doc, 'acceptedMethods') || 'Tarjeta y Transferencia',
+        });
+      }
+      runtimeCheckoutLinks.clear();
+      for (const [k, v] of rebuilt.entries()) {
+        runtimeCheckoutLinks.set(k, v);
+      }
+      if (foundGeneral !== null || override?.upsertGeneral === undefined) {
+        runtimeGeneralPaymentLink = foundGeneral;
+      }
+    } catch {
+      // In unit tests with mocked fsList/no network, apply incremental mutation to runtime caches
+      if (override?.deleteCourseCode) {
+        if (override.deleteCourseCode === GENERAL_PAYMENT_LINK_COURSE_CODE) {
+          runtimeGeneralPaymentLink = null;
+        } else {
+          runtimeCheckoutLinks.delete(override.deleteCourseCode);
+        }
+      }
+    }
+    if (override?.upsert) {
+      if (override.upsert.active) {
+        const { active: _active, ...item } = override.upsert;
+        runtimeCheckoutLinks.set(item.courseCode, item);
+      } else {
+        runtimeCheckoutLinks.delete(override.upsert.courseCode);
+      }
+    }
+    if (override && 'upsertGeneral' in override) {
+      runtimeGeneralPaymentLink = override.upsertGeneral ?? null;
+    }
+  }
+
+  function makePublicStoreWrite(actorEmail: string): FirestoreCommitWrite {
+    return {
+      update: {
+        name: firestoreDocName('paymentSettings/publicStore'),
+        fields: {
+          whatsappNumber: toFsString(runtimeWhatsAppNumber),
+          checkoutLinksJson: toFsString(serializeRuntimeCheckoutLinks()),
+          updatedBy: toFsString(actorEmail.slice(0, 160)),
+        },
+      },
+      updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+    };
+  }
+
+  // Public read-only store config (WhatsApp + active individual links + active general link)
+  app.get('/api/store/config', async (_req, res) => {
+    await hydratePublicStoreFromFirestore(false);
     const checkoutLinks: Record<string, RuntimeCheckoutLink> = {};
     for (const [code, item] of runtimeCheckoutLinks.entries()) {
       checkoutLinks[code] = item;
     }
+    const activeGeneral =
+      runtimeGeneralPaymentLink && runtimeGeneralPaymentLink.status === 'active'
+        ? {
+            providerName: runtimeGeneralPaymentLink.providerName,
+            paymentUrl: runtimeGeneralPaymentLink.paymentUrl,
+            priceMxn: runtimeGeneralPaymentLink.priceMxn,
+            currency: 'MXN' as const,
+            acceptedMethods: runtimeGeneralPaymentLink.acceptedMethods,
+            supportsDynamicMetadata: runtimeGeneralPaymentLink.supportsDynamicMetadata,
+            description: runtimeGeneralPaymentLink.description,
+          }
+        : null;
     res.json({
       whatsappNumber: runtimeWhatsAppNumber,
       checkoutLinks,
+      generalPaymentLink: activeGeneral,
     });
   });
 
-  // Admin: update official WhatsApp number (SUPER_ADMIN exclusive)
+  // Admin: read general payment link config (including paused state)
+  app.get(
+    '/api/admin/general-payment-link',
+    requireAuth,
+    requireSuperAdmin,
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const doc = await fsGet(`paymentLinks/${GENERAL_PAYMENT_LINK_DOC_ID}`, rbac.bearerToken);
+        if (doc) {
+          const pUrl = readFsString(doc, 'paymentUrl') || '';
+          const decoded = decodeGeneralNotes(readFsString(doc, 'notes'));
+          runtimeGeneralPaymentLink = {
+            providerName: readFsString(doc, 'providerName') || '',
+            paymentUrl: pUrl,
+            priceMxn: readFsNumber(doc, 'priceMxn') ?? 250,
+            currency: 'MXN',
+            acceptedMethods: readFsString(doc, 'acceptedMethods') || 'Tarjeta y Transferencia',
+            status: readFsString(doc, 'status') === 'paused' ? 'paused' : 'active',
+            supportsDynamicMetadata: decoded.supportsDynamicMetadata,
+            description: decoded.description,
+            updatedBy: readFsString(doc, 'updatedBy') || '',
+          };
+        }
+        res.json({ generalPaymentLink: runtimeGeneralPaymentLink });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'No se pudo cargar el enlace general.';
+        res.status(500).json({ error: msg });
+      }
+    }
+  );
+
+  // Admin: create / update / pause / activate centralized General Payment Link (SUPER_ADMIN exclusive)
+  app.put(
+    '/api/admin/general-payment-link',
+    requireAuth,
+    requireSuperAdmin,
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const providerName =
+          typeof req.body?.providerName === 'string' ? req.body.providerName.trim().slice(0, 80) : '';
+        const paymentUrl =
+          typeof req.body?.paymentUrl === 'string' ? req.body.paymentUrl.trim().slice(0, 500) : '';
+        const priceMxn = Number(req.body?.priceMxn ?? 250);
+        const acceptedMethods =
+          typeof req.body?.acceptedMethods === 'string'
+            ? req.body.acceptedMethods.trim().slice(0, 120)
+            : 'Tarjeta y Transferencia';
+        const status = req.body?.status === 'paused' ? 'paused' : 'active';
+        const supportsDynamicMetadata = Boolean(req.body?.supportsDynamicMetadata);
+        const description =
+          typeof req.body?.description === 'string' ? req.body.description.trim().slice(0, 360) : '';
+
+        if (providerName.length < 2) {
+          res.status(400).json({
+            error: 'Indica el nombre del proveedor del enlace general (ej. Mercado Pago, Stripe, Clip).',
+          });
+          return;
+        }
+        if (!VALID_HTTPS_URL_REGEX.test(paymentUrl)) {
+          res.status(400).json({
+            error: 'La URL general de pago debe iniciar con https:// y no contener espacios.',
+          });
+          return;
+        }
+        let parsedUrl: URL;
+        try {
+          parsedUrl = new URL(paymentUrl);
+        } catch {
+          res.status(400).json({ error: 'La URL general de pago no tiene un formato válido.' });
+          return;
+        }
+        if (parsedUrl.protocol !== 'https:' || isBlockedSsrfHost(parsedUrl.hostname)) {
+          res.status(400).json({ error: 'La URL general de pago debe apuntar a un dominio HTTPS público.' });
+          return;
+        }
+        if (!Number.isFinite(priceMxn) || priceMxn < 0 || priceMxn > 100000) {
+          res.status(400).json({ error: 'El importe esperado en MXN debe ser un número válido.' });
+          return;
+        }
+        if (acceptedMethods.length < 2) {
+          res.status(400).json({ error: 'Indica los métodos de pago aceptados.' });
+          return;
+        }
+        if (CARD_PAN_PATTERN.test(description) || /\bcvv\b|\bcvc\b/i.test(description)) {
+          res.status(400).json({
+            error: 'No guardes números de tarjeta ni códigos CVV en la descripción interna.',
+          });
+          return;
+        }
+
+        const existing = await fsGet(`paymentLinks/${GENERAL_PAYMENT_LINK_DOC_ID}`, rbac.bearerToken);
+        const encodedNotes = encodeGeneralNotes(supportsDynamicMetadata, description);
+        const fields = {
+          providerName: toFsString(providerName),
+          paymentUrl: toFsString(paymentUrl),
+          courseId: toFsString(GENERAL_PAYMENT_LINK_DOC_ID),
+          courseCode: toFsString(GENERAL_PAYMENT_LINK_COURSE_CODE),
+          courseTitle: toFsString('Enlace General de Pago (8 programas AU)'),
+          priceMxn: toFsNumber(Math.round(priceMxn)),
+          acceptedMethods: toFsString(acceptedMethods),
+          status: toFsString(status),
+          notes: toFsString(encodedNotes),
+          updatedBy: toFsString(rbac.email),
+        };
+
+        const generalRecord: RuntimeGeneralPaymentLink = {
+          providerName,
+          paymentUrl,
+          priceMxn: Math.round(priceMxn),
+          currency: 'MXN',
+          acceptedMethods,
+          status,
+          supportsDynamicMetadata,
+          description,
+          updatedBy: rbac.email,
+        };
+
+        await rebuildPublicStoreFromAdminLinks(rbac.bearerToken, {
+          skipId: GENERAL_PAYMENT_LINK_DOC_ID,
+          upsertGeneral: generalRecord,
+        });
+
+        const writes: FirestoreCommitWrite[] = [
+          existing
+            ? {
+                currentDocument: { exists: true },
+                update: { name: firestoreDocName(`paymentLinks/${GENERAL_PAYMENT_LINK_DOC_ID}`), fields },
+                updateMask: {
+                  fieldPaths: [
+                    'providerName',
+                    'paymentUrl',
+                    'courseId',
+                    'courseCode',
+                    'courseTitle',
+                    'priceMxn',
+                    'acceptedMethods',
+                    'status',
+                    'notes',
+                    'updatedBy',
+                  ],
+                },
+                updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+              }
+            : {
+                currentDocument: { exists: false },
+                update: { name: firestoreDocName(`paymentLinks/${GENERAL_PAYMENT_LINK_DOC_ID}`), fields },
+                updateTransforms: [
+                  { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+                  { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+                ],
+              },
+          makePublicStoreWrite(rbac.email),
+          makeAuditLogWrite({
+            actorUid: rbac.uid,
+            actorEmail: rbac.email,
+            action: 'PAYMENT_LINK_SAVED',
+            targetCollection: 'paymentLinks',
+            targetId: GENERAL_PAYMENT_LINK_DOC_ID,
+            summary: `Enlace general de pago ${status} (${providerName}, estrategia ${supportsDynamicMetadata ? 'A-metadatos' : 'B-conciliacion-manual'}) — $${Math.round(priceMxn)} MXN`,
+          }),
+        ];
+
+        await fsCommit(writes, rbac.bearerToken);
+        lastHydratedAtMs = Date.now();
+        res.json({ ok: true, generalPaymentLink: generalRecord });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'No se pudo guardar el enlace general de pago.';
+        res.status(500).json({ error: msg });
+      }
+    }
+  );
+
+  // Admin: update official WhatsApp number (SUPER_ADMIN exclusive, persisted to Firestore + audited)
   app.put(
     '/api/admin/store-config',
     requireAuth,
@@ -134,11 +650,27 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
         const digits = rawNumber.replace(/\D+/g, '').slice(0, 18);
         if (digits.length > 0 && digits.length < 10) {
           res.status(400).json({
-            error: 'El número de WhatsApp debe incluir lada internacional (mínimo 10 dígitos, ej. 521XXXXXXXXXX).',
+            error: 'El número de WhatsApp debe incluir lada internacional (mínimo 10 dígitos, ej. 522204698077).',
           });
           return;
         }
-        runtimeWhatsAppNumber = digits;
+        await hydratePublicStoreFromFirestore(false);
+        runtimeWhatsAppNumber = digits || '522204698077';
+        await fsCommit(
+          [
+            makePublicStoreWrite(rbac.email),
+            makeAuditLogWrite({
+              actorUid: rbac.uid,
+              actorEmail: rbac.email,
+              action: 'SETTINGS_UPDATED',
+              targetCollection: 'paymentSettings',
+              targetId: 'publicStore',
+              summary: `WhatsApp oficial actualizado a +${runtimeWhatsAppNumber}`,
+            }),
+          ],
+          rbac.bearerToken
+        );
+        lastHydratedAtMs = Date.now();
         res.json({ ok: true, whatsappNumber: runtimeWhatsAppNumber });
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'No se pudo actualizar la configuración.';
@@ -147,7 +679,74 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
     }
   );
 
-  // Secure Payment Webhook (HMAC-SHA256 verified + strict idempotency + MXN amount/status validation)
+  // Admin: verify reachability of an external https:// payment link (SSRF-protected)
+  app.post(
+    '/api/admin/payment-links/check-url',
+    requireAuth,
+    requireSuperAdmin,
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rawUrl = typeof req.body?.url === 'string' ? req.body.url.trim().slice(0, 500) : '';
+        if (!VALID_HTTPS_URL_REGEX.test(rawUrl)) {
+          res.status(400).json({ error: 'Proporciona una URL válida que inicie con https://.' });
+          return;
+        }
+        let parsed: URL;
+        try {
+          parsed = new URL(rawUrl);
+        } catch {
+          res.status(400).json({ error: 'La URL no tiene un formato válido.' });
+          return;
+        }
+        if (parsed.protocol !== 'https:' || isBlockedSsrfHost(parsed.hostname)) {
+          res.status(400).json({
+            error: 'Solo se permiten destinos HTTPS públicos externos.',
+          });
+          return;
+        }
+
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 5000);
+        try {
+          let probe = await fetch(parsed.toString(), {
+            method: 'HEAD',
+            redirect: 'manual',
+            signal: controller.signal,
+            headers: { 'User-Agent': 'AULEVORA-LinkVerifier/1.0' },
+          });
+          if (probe.status === 405 || probe.status === 501) {
+            probe = await fetch(parsed.toString(), {
+              method: 'GET',
+              redirect: 'manual',
+              signal: controller.signal,
+              headers: { 'User-Agent': 'AULEVORA-LinkVerifier/1.0' },
+            });
+          }
+          const reachable = probe.status >= 200 && probe.status < 400;
+          res.json({
+            ok: true,
+            reachable,
+            statusCode: probe.status,
+            checkedAt: new Date().toISOString(),
+          });
+        } catch {
+          res.json({
+            ok: true,
+            reachable: false,
+            statusCode: 0,
+            checkedAt: new Date().toISOString(),
+          });
+        } finally {
+          clearTimeout(timeout);
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'No se pudo comprobar la URL.';
+        res.status(500).json({ error: msg });
+      }
+    }
+  );
+
+  // Secure Payment Webhook (raw-body HMAC/Stripe/Mercado Pago verified + persistent idempotency + refund revocation)
   app.post('/api/webhooks/payments', async (req, res) => {
     try {
       const secret = deps.webhookSecret ?? process.env.PAYMENT_WEBHOOK_SECRET ?? '';
@@ -160,22 +759,18 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
         return;
       }
 
-      const providedSig = String(req.headers['x-aulevora-signature'] || '').trim();
-      if (!providedSig) {
-        res.status(401).json({ error: 'Firma de webhook ausente.', code: 'MISSING_SIGNATURE' });
-        return;
-      }
-
-      const rawPayload = JSON.stringify(req.body ?? {});
-      const expectedSig = crypto
-        .createHmac('sha256', secret)
-        .update(rawPayload)
-        .digest('hex');
-
-      const sigBuf = Buffer.from(providedSig, 'utf8');
-      const expBuf = Buffer.from(expectedSig, 'utf8');
-      if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
-        res.status(401).json({ error: 'Firma de webhook inválida.', code: 'INVALID_SIGNATURE' });
+      const rawBody =
+        (req as unknown as { rawBody?: Buffer }).rawBody ??
+        Buffer.from(JSON.stringify(req.body ?? {}), 'utf8');
+      const sigResult = verifyWebhookSignature(req.headers, rawBody, secret);
+      if (!sigResult.valid) {
+        res.status(401).json({
+          error:
+            sigResult.reason === 'MISSING_SIGNATURE'
+              ? 'Firma de webhook ausente.'
+              : 'Firma de webhook inválida.',
+          code: sigResult.reason || 'INVALID_SIGNATURE',
+        });
         return;
       }
 
@@ -193,7 +788,42 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
         return;
       }
 
-      // Idempotency guard: never process the same payment twice
+      // Refund / chargeback handling: revoke active course access while preserving historical progress
+      if (status === 'refunded' || status === 'chargeback' || status === 'cancelled') {
+        const course = getCourseById(courseId);
+        if (!course || !SAFE_ID_REGEX.test(studentUid) || !VALID_EMAIL_REGEX.test(studentEmail)) {
+          res.status(400).json({ error: 'Datos de curso o identidad de estudiante inválidos.' });
+          return;
+        }
+        if (!deps.onWebhookRevokeAccess) {
+          res.status(503).json({
+            error:
+              'Persistencia de revocación por reembolso no configurada (define FIREBASE_SERVICE_ACCOUNT_JSON).',
+            code: 'WEBHOOK_PERSISTENCE_UNCONFIGURED',
+          });
+          return;
+        }
+        await deps.onWebhookRevokeAccess({
+          paymentId,
+          studentUid,
+          studentEmail,
+          courseId: course.id,
+          courseCode: course.code,
+          reason: `Evento externo: ${status}`,
+          provider,
+        });
+        res.status(200).json({
+          ok: true,
+          revoked: true,
+          status,
+          paymentId,
+          studentUid,
+          courseCode: course.code,
+        });
+        return;
+      }
+
+      // Fast-path idempotency guard (backed by persistent Firestore idempotency in onWebhookGrantAccess)
       if (processedWebhookIds.has(paymentId)) {
         res.status(200).json({ ok: true, duplicate: true, paymentId });
         return;
@@ -220,19 +850,38 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
         return;
       }
 
-      if (deps.onWebhookGrantAccess) {
-        await deps.onWebhookGrantAccess({
-          paymentId,
-          studentUid,
-          studentEmail,
-          courseId: course.id,
-          courseCode: course.code,
-          amountMxn,
-          provider,
+      // NEVER return granted: true without an active persistence handler
+      if (!deps.onWebhookGrantAccess) {
+        res.status(503).json({
+          error:
+            'Persistencia automática de webhook no configurada (define FIREBASE_SERVICE_ACCOUNT_JSON para registrar ventas y conceder accesos automáticamente).',
+          code: 'WEBHOOK_PERSISTENCE_UNCONFIGURED',
         });
+        return;
       }
 
+      const grantOutcome = await deps.onWebhookGrantAccess({
+        paymentId,
+        studentUid,
+        studentEmail,
+        courseId: course.id,
+        courseCode: course.code,
+        amountMxn,
+        provider,
+      });
+
+      if (processedWebhookIds.size >= 5000) {
+        const oldestKey = processedWebhookIds.values().next().value;
+        if (oldestKey !== undefined) {
+          processedWebhookIds.delete(oldestKey);
+        }
+      }
       processedWebhookIds.add(paymentId);
+      if (grantOutcome && grantOutcome.duplicate) {
+        res.status(200).json({ ok: true, duplicate: true, paymentId });
+        return;
+      }
+
       res.status(200).json({
         ok: true,
         granted: true,
@@ -280,6 +929,17 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
           res.status(400).json({ error: 'El enlace de pago debe iniciar con https:// y no contener espacios.' });
           return;
         }
+        let parsedUrl: URL;
+        try {
+          parsedUrl = new URL(paymentUrl);
+        } catch {
+          res.status(400).json({ error: 'El enlace de pago no tiene un formato de URL válido.' });
+          return;
+        }
+        if (parsedUrl.protocol !== 'https:' || isBlockedSsrfHost(parsedUrl.hostname)) {
+          res.status(400).json({ error: 'El enlace de pago debe apuntar a un dominio HTTPS público.' });
+          return;
+        }
         const course = getCourseById(courseId);
         if (!course) {
           res.status(400).json({ error: 'Selecciona un programa válido del catálogo activo.' });
@@ -291,6 +951,18 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
         }
         if (acceptedMethods.length < 2) {
           res.status(400).json({ error: 'Indica los métodos de pago admitidos.' });
+          return;
+        }
+        if (CARD_PAN_PATTERN.test(notes) || /\bcvv\b|\bcvc\b/i.test(notes)) {
+          res.status(400).json({
+            error: 'No guardes números de tarjeta ni códigos CVV en las observaciones.',
+          });
+          return;
+        }
+        if (idRaw === GENERAL_PAYMENT_LINK_DOC_ID) {
+          res.status(400).json({
+            error: 'Usa el endpoint dedicado para gestionar el enlace general de pago.',
+          });
           return;
         }
 
@@ -350,9 +1022,9 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
           }),
         ];
 
-        await fsCommit(writes, rbac.bearerToken);
-        if (status === 'active') {
-          runtimeCheckoutLinks.set(course.code, {
+        await rebuildPublicStoreFromAdminLinks(rbac.bearerToken, {
+          skipId: linkId,
+          upsert: {
             courseId: course.id,
             courseCode: course.code,
             courseTitle: course.title,
@@ -360,10 +1032,13 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
             paymentUrl,
             priceMxn: Math.round(priceMxn),
             acceptedMethods,
-          });
-        } else {
-          runtimeCheckoutLinks.delete(course.code);
-        }
+            active: status === 'active',
+          },
+        });
+        writes.push(makePublicStoreWrite(rbac.email));
+
+        await fsCommit(writes, rbac.bearerToken);
+        lastHydratedAtMs = Date.now();
         res.json({ ok: true, id: linkId, courseCode: course.code, status });
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'No se pudo guardar el enlace de pago.';
@@ -384,20 +1059,29 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
           res.status(400).json({ error: 'Identificador de enlace inválido.' });
           return;
         }
+        const existing = await fsGet(`paymentLinks/${linkId}`, rbac.bearerToken);
+        const existingCourseCode = readFsString(existing, 'courseCode');
+
         await fsDelete(`paymentLinks/${linkId}`, rbac.bearerToken);
+        await rebuildPublicStoreFromAdminLinks(rbac.bearerToken, {
+          skipId: linkId,
+          deleteCourseCode: existingCourseCode,
+        });
         await fsCommit(
           [
+            makePublicStoreWrite(rbac.email),
             makeAuditLogWrite({
               actorUid: rbac.uid,
               actorEmail: rbac.email,
               action: 'PAYMENT_LINK_DELETED',
               targetCollection: 'paymentLinks',
               targetId: linkId,
-              summary: `Enlace de pago eliminado (${linkId})`,
+              summary: `Enlace de pago eliminado (${linkId}${existingCourseCode ? ` — ${existingCourseCode}` : ''})`,
             }),
           ],
           rbac.bearerToken
         );
+        lastHydratedAtMs = Date.now();
         res.json({ ok: true, id: linkId });
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'No se pudo eliminar el enlace de pago.';

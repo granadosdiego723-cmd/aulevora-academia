@@ -1,4 +1,4 @@
-# NEXUS ACADEMY — PRIMERA COLECCIÓN ACADÉMICA
+# AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
@@ -11,8 +11,8 @@
 ## A. Identificación
 
 - **Módulo:** Módulo 3 — Elaboración, Comprensión Profunda y Conexión de Ideas
-- **Curso:** NX-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
-- **Escuela:** NEXUS EDUCATION & HUMAN DEVELOPMENT | **Nivel:** NEXUS 01 STARTER
+- **Curso:** AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
+- **Escuela:** AULEVORA EDUCATION & HUMAN DEVELOPMENT | **Nivel:** AULEVORA 01 STARTER
 - **Duración total:** 2 horas (120 minutos)
   - Lección 3.1: 25 minutos
   - Lección 3.2: 25 minutos
