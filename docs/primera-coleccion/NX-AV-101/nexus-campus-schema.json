@@ -8,19 +8,19 @@
   "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea",
   "price_mxn": 250,
-  "description": "Curso introductorio autogestivo en línea de 10 horas (5 módulos, 15 lecciones) enfocado en principios transferibles de dirección audiovisual y producción asistida por inteligencia artificial: fundamentos y límites reales de la generación audiovisual con IA, tipos de herramientas y uso ético, formatos 9:16 y 16:9, guion a dos columnas y storyboard, diseño de personajes y dirección artística con fotogramas clave, dirección de movimiento de cámara y control de artefactos, montaje audiovisual, mezcla sonora, subtítulos accesibles y exportación estándar sin herramientas de pago obligatorias.",
+  "description": "Curso introductorio autogestivo en línea de 12 horas (6 módulos, 18 lecciones) enfocado en principios transferibles de dirección audiovisual y producción asistida por inteligencia artificial: fundamentos y límites reales de la generación audiovisual con IA, formatos 9:16 y 16:9, guion a dos columnas y storyboard, diseño de personajes y dirección artística con fotogramas clave, dirección de movimiento de cámara y control de artefactos, montaje audiovisual, mezcla sonora, subtítulos accesibles, distribución multiplataforma, analítica de retención y flujo profesional ético.",
   "objectives": {
-    "general": "Planificar, producir, editar y exportar un video corto terminado (30 a 60 segundos) asistido por herramientas de inteligencia artificial, aplicando principios transferibles de guion, storyboard, dirección de arte, control de movimiento, revisión de artefactos, montaje audiovisual, diseño sonoro, subtítulos accesibles y publicación ética en formato vertical (9:16) u horizontal (16:9).",
+    "general": "Planificar, producir, editar, distribuir y optimizar videos cortos asistidos por herramientas de inteligencia artificial, aplicando principios transferibles de guion, storyboard, dirección de arte, control de movimiento, revisión de artefactos, montaje audiovisual, diseño sonoro, subtítulos accesibles, lectura de retención de audiencia y transparencia ética en medios sintéticos.",
     "learning_outcomes": [
       "Explicar el funcionamiento general, las capacidades reales y las limitaciones técnicas actuales de la generación audiovisual con IA, diferenciando tipos de herramientas y modalidades de acceso.",
       "Seleccionar formatos, relaciones de aspecto (9:16 y 16:9), resoluciones y conceptos creativos acordes con el objetivo comunicativo y la plataforma de destino antes de producir material visual.",
       "Elaborar un guion audiovisual breve a dos columnas y un storyboard básico que organicen escenas, tipos de plano y criterios de continuidad visual.",
       "Diseñar personajes, escenarios y fotogramas clave (keyframes) coherentes mediante descripciones estructuradas y referencias visuales, aplicando criterios básicos de dirección artística.",
       "Dirigir y evaluar clips de video generados con IA utilizando instrucciones claras de movimiento de cámara, acción de personajes, iluminación y composición, descartando artefactos críticos y organizando archivos de forma profesional.",
-      "Ensamblar, sonorizar y exportar un video corto completo en un editor audiovisual, integrando ritmo de montaje, narración o voz, música libre de derechos, subtítulos accesibles y criterios básicos de transparencia y ética digital."
+      "Ensamblar, sonorizar, distribuir y mejorar videos cortos en 9:16 y 16:9 aplicando accesibilidad (W3C WAI), analítica básica de retención, verificación de licencias Creative Commons y divulgación transparente de contenido sintético."
     ]
   },
-  "duration_hours": 10,
+  "duration_hours": 12,
   "prerequisites": [
     "No se requieren conocimientos previos de edición de video, cine, inteligencia artificial ni programación.",
     "Manejo básico de computadora o teléfono inteligente, navegación web y organización de carpetas y archivos.",
@@ -203,6 +203,42 @@
         "Creative Commons. (s. f.). About CC Licenses. https://creativecommons.org/share-your-work/cclicenses/",
         "W3C Web Accessibility Initiative (WAI). (s. f.). Making Audio and Video Media Accessible. https://www.w3.org/WAI/media/av/",
         "YouTube Help. (s. f.). Recommended upload encoding settings. https://support.google.com/youtube/answer/1722171"
+      ]
+    },
+    {
+      "module_id": "m6",
+      "module_number": 6,
+      "title": "Distribución multiplataforma, analítica de retención y flujo profesional con IA",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "06_MODULO_6.md",
+      "objective": "Optimizar la publicación multiplataforma de videos asistidos por inteligencia artificial, interpretar métricas clave de retención para iterar creativamente sobre evidencia real, y consolidar un flujo de trabajo profesional sustentado en cumplimiento de licencias, transparencia en medios sintéticos y organización de portafolio audiovisual.",
+      "lesson_ids": [
+        "m6-l1",
+        "m6-l2",
+        "m6-l3"
+      ],
+      "assessment_id": "quiz-m6",
+      "description": "Distribución multiplataforma 9:16 y 16:9, empaquetado audiovisual, lectura de curvas de retención de audiencia, iteración creativa, licencias Creative Commons, transparencia en medios sintéticos y archivo maestro profesional.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Adaptar estratégicamente una pieza audiovisual maestra a distintos formatos y plataformas (9:16 y 16:9) cuidando empaquetado visual, metadatos y accesibilidad.",
+        "Leer indicadores de retención de audiencia y retroalimentación cualitativa para diagnosticar mejoras concretas en gancho, ritmo de montaje y claridad sonora.",
+        "Aplicar estándares actuales de licencias abiertas, divulgación transparente de contenido sintético y archivo profesional de recursos para sostener una producción continua y ética."
+      ],
+      "lessons": [
+        "m6-l1",
+        "m6-l2",
+        "m6-l3"
+      ],
+      "quiz": "quiz-m6",
+      "references": [
+        "Adobe Learn. (s. f.). Video editing, reframing, and publishing fundamentals. https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+        "Creative Commons. (s. f.). About CC Licenses. https://creativecommons.org/share-your-work/cclicenses/",
+        "Google DeepMind. (s. f.). Veo — Generative video model overview and safety principles. https://deepmind.google/technologies/veo/",
+        "UNESCO. (2021). Recommendation on the Ethics of Artificial Intelligence. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+        "W3C Web Accessibility Initiative (WAI). (s. f.). Making Audio and Video Media Accessible. https://www.w3.org/WAI/media/av/",
+        "YouTube Help (Google). (s. f.). Audience retention & Disclosing altered or synthetic content. https://support.google.com/youtube/answer/14328491"
       ]
     }
   ],
@@ -539,6 +575,74 @@
         "YouTube Help. (s. f.). Recommended upload encoding settings. https://support.google.com/youtube/answer/1722171",
         "UNESCO. (2021). Recommendation on the Ethics of Artificial Intelligence. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
       ]
+    },
+    {
+      "lesson_id": "m6-l1",
+      "module_id": "m6",
+      "order": 16,
+      "title": "Estrategia de distribución multiplataforma y empaquetado audiovisual",
+      "duration_minutes": 35,
+      "objective": "Planificar la adaptación intencional de un video maestro a distintos entornos digitales (9:16 y 16:9) cuidando empaquetado, metadatos y accesibilidad.",
+      "file": "06_MODULO_6.md",
+      "content": "Explica cómo derivar versiones vertical 9:16 y horizontal 16:9 desde una pieza maestra sin recortes accidentales, diseñar miniaturas legibles, títulos veraces, metadatos útiles y subtítulos accesibles revisados (W3C WAI). Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Derivación multiplataforma de 'Cómo nace el café de altura' y corrección de empaquetado de una cápsula educativa."
+      ],
+      "key_concepts": [
+        "Pieza maestra y derivación planificada 9:16 / 16:9.",
+        "Empaquetado honesto: miniatura de alto contraste, título veraz y descripción útil.",
+        "Accesibilidad extendida con archivos .srt y subtítulos verificados."
+      ],
+      "references": [
+        "Adobe Learn. Video reframing and publishing fundamentals.",
+        "W3C WAI. Making Audio and Video Media Accessible.",
+        "YouTube Help. Recommended upload encoding settings."
+      ]
+    },
+    {
+      "lesson_id": "m6-l2",
+      "module_id": "m6",
+      "order": 17,
+      "title": "Lectura de métricas de retención e iteración creativa basada en evidencia",
+      "duration_minutes": 35,
+      "objective": "Interpretar curvas de retención de audiencia y retroalimentación cualitativa para diagnosticar y mejorar gancho, ritmo y sonido en siguientes producciones.",
+      "file": "06_MODULO_6.md",
+      "content": "Enseña a leer la curva de retención de audiencia (caídas iniciales, descensos intermedios y cierre), combinarla con comentarios cualitativos y aplicar la regla de ajustar una variable por iteración. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Diagnóstico de caída en el segundo 6 y segundo 22 en una cápsula educativa de 45 segundos."
+      ],
+      "key_concepts": [
+        "Curva de retención de audiencia como herramienta editorial.",
+        "Ciclo Planificar → Producir → Publicar → Diagnosticar → Ajustar.",
+        "Regla de una variable por iteración y escucha cualitativa."
+      ],
+      "references": [
+        "YouTube Help. Audience retention & YouTube Analytics basics.",
+        "Blackmagic Design. DaVinci Resolve Training."
+      ]
+    },
+    {
+      "lesson_id": "m6-l3",
+      "module_id": "m6",
+      "order": 18,
+      "title": "Propiedad intelectual, transparencia en medios sintéticos y flujo profesional sostenible",
+      "duration_minutes": 35,
+      "objective": "Aplicar estándares de licencias Creative Commons, derechos de imagen y divulgación de contenido sintético, y organizar un archivo maestro y portafolio audiovisual.",
+      "file": "06_MODULO_6.md",
+      "content": "Presenta la Auditoría Final de 5 Puntos (licencias BY/NC/CC0, consentimiento de imagen/voz, divulgación de contenido sintético según UNESCO y YouTube, verificación técnica y archivo maestro reutilizable) junto con criterios de portafolio profesional. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Ficha ética de 'Ritual de lectura nocturna' y reemplazo preventivo de pista CC BY-NC en un video comercial."
+      ],
+      "key_concepts": [
+        "Divulgación transparente de contenido alterado o sintético.",
+        "Verificación estricta de licencias Creative Commons y consentimiento.",
+        "Archivo maestro estructurado y portafolio audiovisual transparente."
+      ],
+      "references": [
+        "Creative Commons. About CC Licenses.",
+        "UNESCO (2021). Recommendation on the Ethics of AI.",
+        "YouTube Help. Disclosing use of altered or synthetic content."
+      ]
     }
   ],
   "activities": [
@@ -652,6 +756,17 @@
       "format": "multiple_choice_a_d",
       "weight_percent": 3,
       "file": "05_MODULO_5.md"
+    },
+    {
+      "assessment_id": "quiz-m6",
+      "type": "module_quiz",
+      "module_id": "m6",
+      "title": "Evaluación del Módulo 6",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "06_MODULO_6.md"
     },
     {
       "assessment_id": "final-exam",

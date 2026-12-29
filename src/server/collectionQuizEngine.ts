@@ -65,9 +65,9 @@ export const COURSE_MODULE_COUNTS: Record<CollectionCourseCode, number> = {
   'NX-DS-101': 6,
   'NX-MP-101': 6,
   'NX-BI-103': 6,
-  'NX-BI-102': 5,
-  'NX-WR-101': 5,
-  'NX-AV-101': 5,
+  'NX-BI-102': 6,
+  'NX-WR-101': 6,
+  'NX-AV-101': 6,
 };
 
 export const OFFICIAL_AU_CODES: Record<CollectionCourseCode, string> = {
@@ -239,15 +239,29 @@ export function sanitizePublicCourseMarkdown(
   }
 
   if (/^0[1-6]_MODULO_\d$/.test(docKey)) {
-    // Strip answer-key blocks inside Parte E (Evaluación del módulo) ONLY; keep all lesson content intact
-    const eIdx = rawMarkdown.search(/^##\s+E\./im);
-    if (eIdx < 0) return rawMarkdown;
-    const fRelIdx = rawMarkdown.slice(eIdx).search(/^##\s+F\./im);
-    const fIdx = fRelIdx >= 0 ? eIdx + fRelIdx : rawMarkdown.length;
+    // 1. Remove Section D (Práctica guiada / Actividad práctica) from student-facing view
+    //    while keeping ALL academic lessons (A, B, C), evaluation (E), and closure (F) 100% intact.
+    let working = rawMarkdown.replace(
+      /^(\s*-\s*)Actividad pr[aá]ctica(?:\s+guiada)?\s*:\s*([^\n]+)$/gim,
+      '$1Presentación académica del módulo (PDF descargable): $2'
+    );
+    const dIdx = working.search(/^##\s+D\.\s*(?:actividad\s+pr[aá]ctica|pr[aá]ctica\s+guiada)/im);
+    if (dIdx >= 0) {
+      const nextSecRel = working.slice(dIdx + 4).search(/^##\s+[EF]\./im);
+      if (nextSecRel >= 0) {
+        working = `${working.slice(0, dIdx).trimEnd()}\n\n---\n\n${working.slice(dIdx + 4 + nextSecRel)}`;
+      }
+    }
 
-    const beforeE = rawMarkdown.slice(0, eIdx);
-    const partE = rawMarkdown.slice(eIdx, fIdx);
-    const fromF = rawMarkdown.slice(fIdx);
+    // 2. Strip answer-key blocks inside Parte E (Evaluación del módulo) ONLY; keep all lesson content intact
+    const eIdx = working.search(/^##\s+E\./im);
+    if (eIdx < 0) return working;
+    const fRelIdx = working.slice(eIdx).search(/^##\s+F\./im);
+    const fIdx = fRelIdx >= 0 ? eIdx + fRelIdx : working.length;
+
+    const beforeE = working.slice(0, eIdx);
+    const partE = working.slice(eIdx, fIdx);
+    const fromF = working.slice(fIdx);
 
     const sanitizedPartE =
       stripInlineAnswerBlocks(partE) +

@@ -221,12 +221,8 @@ interface ScrollScaleMediaProps {
   className?: string;
 }
 
-/**
- * Scroll-linked scale reveal for visual frames and artwork (desktop only; static on reduced motion).
- */
-export function ScrollScaleMedia({ children, className = '' }: ScrollScaleMediaProps) {
+function ScrollScaleMediaActive({ children, className = '' }: ScrollScaleMediaProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'center center'],
@@ -234,12 +230,8 @@ export function ScrollScaleMedia({ children, className = '' }: ScrollScaleMediaP
   const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
   const opacity = useTransform(scrollYProgress, [0, 0.45], [0.65, 1]);
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={`relative ${className}`.trim()}>
       <motion.div style={{ scale, opacity, willChange: 'transform, opacity' }}>
         {children}
       </motion.div>
@@ -247,10 +239,42 @@ export function ScrollScaleMedia({ children, className = '' }: ScrollScaleMediaP
   );
 }
 
+/**
+ * Scroll-linked scale reveal for visual frames and artwork (desktop only; static on reduced motion).
+ */
+export function ScrollScaleMedia({ children, className = '' }: ScrollScaleMediaProps) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return <ScrollScaleMediaActive className={className}>{children}</ScrollScaleMediaActive>;
+}
+
 interface ScrollParallaxLayerProps {
   children: ReactNode;
   offset?: number;
   className?: string;
+}
+
+function ScrollParallaxLayerActive({
+  children,
+  offset = 28,
+  className = '',
+}: ScrollParallaxLayerProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
+
+  return (
+    <div ref={ref} className={`relative ${className}`.trim()}>
+      <motion.div style={{ y, willChange: 'transform' }}>{children}</motion.div>
+    </div>
+  );
 }
 
 /**
@@ -262,7 +286,6 @@ export function ScrollParallaxLayer({
   offset = 28,
   className = '',
 }: ScrollParallaxLayerProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
   const prefersReduced = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -275,20 +298,14 @@ export function ScrollParallaxLayer({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
-
   if (prefersReduced || !isDesktop) {
     return <div className={className}>{children}</div>;
   }
 
   return (
-    <div ref={ref} className={className}>
-      <motion.div style={{ y, willChange: 'transform' }}>{children}</motion.div>
-    </div>
+    <ScrollParallaxLayerActive offset={offset} className={className}>
+      {children}
+    </ScrollParallaxLayerActive>
   );
 }
 

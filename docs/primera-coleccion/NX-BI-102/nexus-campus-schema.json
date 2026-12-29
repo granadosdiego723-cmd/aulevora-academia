@@ -7,18 +7,19 @@
   "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea (Educación continua sin RVOE)",
   "price_mxn": 250,
-  "description": "Curso introductorio autogestivo de educación continua en línea de 10 horas (5 módulos, 15 lecciones) orientado a transformar una idea o habilidad en un emprendimiento digital viable: detección y validación de problemas reales, Lienzo de Propuesta de Valor y Business Model Canvas, costos fijos y variables, precios, margen de contribución, punto de equilibrio y flujo de efectivo básico, diseño de Producto Mínimo Viable (PMV) con canales digitales gratuitos y plan de lanzamiento de 30 días integrado en un Dossier de Lanzamiento.",
+  "description": "Curso introductorio autogestivo de educación continua en línea de 12 horas (6 módulos, 18 lecciones) orientado a transformar una idea o habilidad en un emprendimiento digital viable: detección y validación de problemas reales, Lienzo de Propuesta de Valor y Business Model Canvas, costos fijos y variables, precios, margen de contribución, punto de equilibrio y flujo de efectivo básico, diseño de Producto Mínimo Viable (PMV) con canales digitales gratuitos, plan de lanzamiento de 30 días y operación sostenible con retención de clientes, estandarización y escalamiento responsable.",
   "objectives": {
-    "general": "Estructurar, validar y planificar el lanzamiento de un emprendimiento digital viable mediante la elaboración de un Dossier de Lanzamiento, integrando diagnóstico de problema real, propuesta de valor, Business Model Canvas, análisis de costos, precio y punto de equilibrio, diseño de un Producto Mínimo Viable (PMV), selección de canales digitales gratuitos y un plan operativo de lanzamiento a 30 días con métricas de aprendizaje.",
+    "general": "Estructurar, validar, lanzar y operar de manera sostenible un emprendimiento digital viable, integrando diagnóstico de problema real, propuesta de valor, Business Model Canvas, análisis de costos, precio y punto de equilibrio, diseño de un Producto Mínimo Viable (PMV), canales digitales gratuitos, plan de lanzamiento a 30 días, retención ética de clientes y criterios financieros de escalamiento responsable.",
     "learning_outcomes": [
       "Distinguir una ocurrencia no comprobada de un problema real con potencial de negocio, formulando hipótesis verificables y diseñando entrevistas y experimentos de validación sin inversión monetaria obligatoria.",
       "Construir una Propuesta de Valor centrada en tareas, frustraciones y alegrías del cliente, y articularla dentro de los nueve bloques del Business Model Canvas junto con un modelo de ingresos coherente.",
       "Calcular costos fijos, costos variables unitarios, margen de contribución, precio de venta sostenible, punto de equilibrio y un flujo de efectivo proyectado a 3 meses utilizando hojas de cálculo gratuitas.",
       "Diseñar un Producto Mínimo Viable (PMV) realista y un flujo de atención y pedido en canales digitales gratuitos (como WhatsApp Business, redes sociales o Google Business Profile), integrando transparencia comercial y respeto a los datos del cliente.",
-      "Elaborar un plan de lanzamiento de 30 días, un discurso de presentación breve (elevator pitch) y un tablero elemental de métricas accionables para decidir si mantener, ajustar o pivotar su emprendimiento."
+      "Elaborar un plan de lanzamiento de 30 días, un discurso de presentación breve (elevator pitch) y un tablero elemental de métricas accionables para decidir si mantener, ajustar o pivotar su emprendimiento.",
+      "Consolidar la operación continua mediante retención ética de clientes, estandarización con herramientas gratuitas, control administrativo semanal y escalamiento responsable basado en liquidez y márgenes reales."
     ]
   },
-  "duration_hours": 10,
+  "duration_hours": 12,
   "prerequisites": [
     "No se requiere experiencia empresarial previa, título en administración ni conocimientos de programación.",
     "Manejo básico de navegador web, correo electrónico y procesador de textos u hojas de cálculo.",
@@ -209,6 +210,43 @@
         "Ries, E. (2011). The Lean Startup. Crown Business. https://theleanstartup.com/",
         "Secretaría de Economía. (s. f.). Recursos para MIPYMES y emprendedores. https://www.gob.mx/se",
         "U.S. Small Business Administration (SBA). (s. f.). Launch and Manage Your Business. https://www.sba.gov/business-guide"
+      ]
+    },
+    {
+      "module_id": "m6",
+      "module_number": 6,
+      "title": "Operación sostenible, retención de clientes y escalamiento digital",
+      "description": "Consolidar la operación cotidiana de un emprendimiento digital tras su lanzamiento inicial mediante retención ética de clientes, estandarización de procesos con herramientas gratuitas y criterios financieros prudentes de escalamiento.",
+      "duration": "2 horas (120 minutos)",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "06_MODULO_6.md",
+      "objective": "Consolidar la operación cotidiana de un emprendimiento digital tras su lanzamiento inicial, aplicando estrategias éticas de retención y recompra de clientes, estandarización de procesos con herramientas gratuitas y criterios financieros prudentes para escalar de manera sostenible.",
+      "lesson_ids": [
+        "m6-l1",
+        "m6-l2",
+        "m6-l3"
+      ],
+      "assessment_id": "quiz-m6",
+      "learning_objectives": [
+        "Diseñar un ciclo de seguimiento posventa, gestión constructiva de quejas y recomendación orgánica que aumente la recompra.",
+        "Estandarizar los procesos clave del negocio mediante listas de verificación, plantillas reutilizables y respaldos periódicos usando herramientas digitales gratuitas.",
+        "Evaluar cuándo y cómo escalar un emprendimiento digital sin comprometer la liquidez, la calidad del servicio ni el cumplimiento normativo básico en México."
+      ],
+      "lessons": [
+        "m6-l1",
+        "m6-l2",
+        "m6-l3"
+      ],
+      "quiz": "quiz-m6",
+      "references": [
+        "Comisión Nacional para la Protección y Defensa de los Usuarios de Servicios Financieros (CONDUSEF). (s. f.). Educación financiera y presupuesto. https://www.condusef.gob.mx/",
+        "Diario Oficial de la Federación (DOF). (s. f.). Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP). https://www.dof.gob.mx/",
+        "Meta Business Help Center. (s. f.). About WhatsApp Business App and Catalogs. https://www.facebook.com/business/help",
+        "Osterwalder, A., & Pigneur, Y. (2010). Business Model Generation. John Wiley & Sons. https://www.strategyzer.com/",
+        "Procuraduría Federal del Consumidor (PROFECO). (s. f.). Ley Federal de Protección al Consumidor (LFPC). https://www.gob.mx/profeco",
+        "Ries, E. (2011). The Lean Startup. Crown Business. https://theleanstartup.com/",
+        "U.S. Small Business Administration (SBA). (s. f.). Manage and Grow Your Business. https://www.sba.gov/business-guide"
       ]
     }
   ],
@@ -506,6 +544,63 @@
         "Sostenibilidad, límites saludables y ética comercial."
       ],
       "activity": "act-m5"
+    },
+    {
+      "lesson_id": "m6-l1",
+      "module_id": "m6",
+      "order": 16,
+      "title": "Retención, recompra y relación duradera con clientes en negocios digitales",
+      "duration_minutes": 35,
+      "objective": "Aplicar prácticas estructuradas de seguimiento posventa, fidelización ética y manejo profesional de incidencias para transformar compradores únicos en clientes recurrentes.",
+      "file": "06_MODULO_6.md",
+      "content": "Explica la rentabilidad de la retención de clientes, el valor del cliente en el tiempo, el seguimiento posventa con consentimiento, las reseñas auténticas y el protocolo de atención constructiva a incidencias conforme a PROFECO y LFPDPPP. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Cocina Práctica Guadalajara (ejemplo didáctico): renovación semanal por seguimiento posventa respetuoso.",
+        "ArreglaTech Barrio (ejemplo didáctico): resolución ágil de incidencia con protocolo 3R que fortaleció la reputación."
+      ],
+      "key_concepts": [
+        "Retención y recompra frente al costo de adquisición.",
+        "Protocolo 3R de atención a quejas y reseñas verificables.",
+        "Comunicación recurrente con consentimiento y respeto a datos personales."
+      ]
+    },
+    {
+      "lesson_id": "m6-l2",
+      "module_id": "m6",
+      "order": 17,
+      "title": "Estandarización operativa, automatización básica gratuita y control administrativo",
+      "duration_minutes": 35,
+      "objective": "Documentar procesos esenciales mediante checklists reutilizables, aplicar automatizaciones ligeras gratuitas y sostener una rutina semanal de control administrativo y respaldos.",
+      "file": "06_MODULO_6.md",
+      "content": "Presenta Procedimientos Operativos Estándar breves (checklists de pedido, entrega y cierre semanal), automatización ligera con WhatsApp Business, Google Forms/Sheets y calendarios, higiene digital y orden documental básico ante el SAT. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "Taller Raíz y Papel (ejemplo didáctico): transición a formulario y hoja de seguimiento que redujo errores administrativos.",
+        "Salsas Don Aurelio (ejemplo didáctico): checklist de 8 puntos de calidad por lote."
+      ],
+      "key_concepts": [
+        "Estandarización mediante checklists breves antes de automatizar.",
+        "Automatización ligera gratuita con WhatsApp Business y Google Workspace gratuito.",
+        "Respaldos periódicos, verificación en dos pasos y disciplina financiera semanal."
+      ]
+    },
+    {
+      "lesson_id": "m6-l3",
+      "module_id": "m6",
+      "order": 18,
+      "title": "Escalamiento responsable, diversificación progresiva y gestión de riesgos",
+      "duration_minutes": 35,
+      "objective": "Establecer criterios objetivos para decidir cuándo escalar un emprendimiento digital, diversificar ingresos con riesgo controlado y revisar trimestralmente el modelo de negocio.",
+      "file": "06_MODULO_6.md",
+      "content": "Distingue crecimiento lineal de escalamiento eficiente, establece cinco indicadores previos para evitar el escalamiento prematuro, analiza rutas prudentes (paquetes, formatos grupales/digitales, alianzas y reinversión gradual) y la revisión trimestral del Business Model Canvas. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "ProfeMate en Línea (ejemplo didáctico): grupos reducidos estructurados para aumentar ingreso por hora sin sobrecarga.",
+        "Salsas Don Aurelio (ejemplo didáctico): alianza local documentada y fondo de reserva del 25 % de utilidades."
+      ],
+      "key_concepts": [
+        "Escalamiento responsable vs. escalamiento prematuro.",
+        "Cinco indicadores de preparación financiera y operativa.",
+        "Fondo de reserva, diversificación gradual y revisión trimestral del Canvas."
+      ]
     }
   ],
   "activities": [
@@ -619,6 +714,17 @@
       "format": "multiple_choice_a_d",
       "weight_percent": 3,
       "file": "05_MODULO_5.md"
+    },
+    {
+      "assessment_id": "quiz-m6",
+      "type": "module_quiz",
+      "module_id": "m6",
+      "title": "Evaluación del Módulo 6",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "06_MODULO_6.md"
     },
     {
       "assessment_id": "final-exam",

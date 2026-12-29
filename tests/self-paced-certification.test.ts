@@ -336,15 +336,17 @@ test('Scenario 3: Module completion states, timestamps, reload/merge persistence
   assert.equal(merged.moduleCompletedAt['02_MODULO_2'], '2026-08-11T11:00:00.000Z');
   assert.deepEqual(merged.quizScores, {}); // Cloud quizScores preserved
 
-  // 80% for all modules completed (no final quiz passed yet), 100% once EXAMEN_FINAL >= 70
-  const all6 = getRequiredModuleKeys('NX-AI-101');
-  const all5 = getRequiredModuleKeys('NX-WR-101');
-  assert.equal(calculateStudentProgressPercent(all6, {}, '', '', 6), 80);
-  assert.equal(calculateStudentProgressPercent(all6, { EXAMEN_FINAL: 60 }, '', '', 6), 80);
-  assert.equal(calculateStudentProgressPercent(all6, { EXAMEN_FINAL: 70 }, '', '', 6), 100);
-  assert.equal(calculateStudentProgressPercent(all5, {}, '', '', 5), 80);
-  assert.equal(calculateStudentProgressPercent(all5, { EXAMEN_FINAL: 70 }, '', '', 5), 100);
-  assert.equal(calculateCanonicalProgressPercent(all5, { EXAMEN_FINAL: 70 }, '', '', 5), 100);
+  // 80% for all 6 modules completed (no final quiz passed yet), 100% once EXAMEN_FINAL >= 70
+  const all6Ai = getRequiredModuleKeys('NX-AI-101');
+  const all6Wr = getRequiredModuleKeys('NX-WR-101');
+  assert.equal(all6Ai.length, 6);
+  assert.equal(all6Wr.length, 6);
+  assert.equal(calculateStudentProgressPercent(all6Ai, {}, '', '', 6), 80);
+  assert.equal(calculateStudentProgressPercent(all6Ai, { EXAMEN_FINAL: 60 }, '', '', 6), 80);
+  assert.equal(calculateStudentProgressPercent(all6Ai, { EXAMEN_FINAL: 70 }, '', '', 6), 100);
+  assert.equal(calculateStudentProgressPercent(all6Wr, {}, '', '', 6), 80);
+  assert.equal(calculateStudentProgressPercent(all6Wr, { EXAMEN_FINAL: 70 }, '', '', 6), 100);
+  assert.equal(calculateCanonicalProgressPercent(all6Wr, { EXAMEN_FINAL: 70 }, '', '', 6), 100);
 });
 
 // ===========================================================================

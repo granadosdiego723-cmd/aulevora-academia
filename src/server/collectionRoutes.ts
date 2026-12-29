@@ -35,6 +35,11 @@ import {
   type FirestoreRestDocument,
   type FirestoreRestValue,
 } from './firebaseAuthVerify.ts';
+import { getModulePresentation } from '../data/modulePresentations.ts';
+
+const PRESENTATIONS_ROOT = fs.existsSync(path.resolve(process.cwd(), 'public', 'presentaciones'))
+  ? path.resolve(process.cwd(), 'public', 'presentaciones')
+  : path.resolve(process.cwd(), 'dist', 'presentaciones');
 
 const SCHOOL_ACCENTS: Record<CollectionCourseCode, { accentHex: string; schoolId: string }> = {
   'NX-AI-101': { accentHex: '#60A5FA', schoolId: 'ai-technology' },
@@ -412,14 +417,25 @@ export function registerCollectionRoutes(
           priceMxn: 250,
           priceLabel: '$250 MXN',
           editorialStatus: 'Disponible · Modalidad 100 % Asíncrona',
-          modules: modulesRaw.map((m, idx) => ({
-            moduleId: String(m.module_id || `${code.toLowerCase()}-m${idx + 1}`),
-            number: idx + 1,
-            title: String(m.title || `Módulo ${idx + 1}`),
-            description: String(m.description || ''),
-            duration: String(m.duration || '2 horas'),
-            docKey: `0${idx + 1}_MODULO_${idx + 1}`,
-          })),
+          modules: modulesRaw.map((m, idx) => {
+            const docKey = `0${idx + 1}_MODULO_${idx + 1}`;
+            const presentation = getModulePresentation(code, docKey);
+            return {
+              moduleId: String(m.module_id || `${code.toLowerCase()}-m${idx + 1}`),
+              number: idx + 1,
+              title: String(m.title || `Módulo ${idx + 1}`),
+              description: String(m.description || ''),
+              duration: String(m.duration || '2 horas'),
+              docKey,
+              presentationPdf: presentation
+                ? {
+                    filename: presentation.filename,
+                    pageCount: presentation.pageCount,
+                    fileSizeKb: presentation.fileSizeKb,
+                  }
+                : null,
+            };
+          }),
           docs,
         };
       }).filter((item): item is NonNullable<typeof item> => Boolean(item));
@@ -505,6 +521,82 @@ export function registerCollectionRoutes(
         });
       } catch {
         res.status(500).json({ error: 'No se pudo cargar el documento del curso en este momento.' });
+      }
+    }
+  );
+
+  // Protected module academic summary presentation PDF download endpoint
+  app.get(
+    '/api/collection/:code/presentation/:docKey',
+    requireAuth,
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac;
+        if (!rbac || !rbac.uid) {
+          res.status(401).json({
+            error: 'Debes iniciar sesión con tu cuenta autorizada para descargar la presentación del módulo.',
+          });
+          return;
+        }
+        if (rbac.status === 'suspended') {
+          res.status(403).json({ error: 'Tu cuenta se encuentra suspendida.' });
+          return;
+        }
+
+        const code = resolveInternalCourseCode(String(req.params.code || ''));
+        const docKey = String(req.params.docKey || '').trim().toUpperCase();
+
+        if (!code) {
+          res.status(404).json({ error: 'Curso no encontrado en el catálogo activo.' });
+          return;
+        }
+        if (!/^0[1-6]_MODULO_[1-6]$/.test(docKey)) {
+          res.status(404).json({ error: 'Presentación de módulo no válida.' });
+          return;
+        }
+
+        const hasAccess = await verifyCourseContentAccess(rbac, code);
+        if (!hasAccess) {
+          res.status(403).json({
+            code: 'COURSE_NOT_AUTHORIZED',
+            error:
+              'Acceso restringido: solo los estudiantes con acceso habilitado a este programa pueden descargar sus presentaciones PDF.',
+          });
+          return;
+        }
+
+        const presentation = getModulePresentation(code, docKey);
+        if (!presentation) {
+          res.status(404).json({ error: 'Presentación académica no encontrada para este módulo.' });
+          return;
+        }
+
+        const resolvedPdfPath = path.resolve(
+          PRESENTATIONS_ROOT,
+          presentation.officialCode,
+          presentation.filename
+        );
+        if (
+          !resolvedPdfPath.startsWith(PRESENTATIONS_ROOT + path.sep) ||
+          !fs.existsSync(resolvedPdfPath)
+        ) {
+          res.status(404).json({ error: 'Archivo PDF de la presentación no disponible.' });
+          return;
+        }
+
+        const pdfBuffer = fs.readFileSync(resolvedPdfPath);
+        const safeFilename = presentation.filename.replace(/[^A-Za-z0-9._-]/g, '_');
+
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', `attachment; filename="${safeFilename}"`);
+        res.setHeader('Content-Length', String(pdfBuffer.length));
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.setHeader('Cache-Control', 'private, max-age=3600');
+        res.status(200).send(pdfBuffer);
+      } catch {
+        res.status(500).json({
+          error: 'No se pudo descargar la presentación PDF en este momento.',
+        });
       }
     }
   );

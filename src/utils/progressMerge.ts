@@ -103,18 +103,8 @@ export function sanitizeModuleCompletedAtMap(raw: unknown): Record<string, strin
   return result;
 }
 
-const FIVE_MODULE_CODES = new Set([
-  'NX-BI-102',
-  'AU-BI-102',
-  'NX-WR-101',
-  'AU-WR-101',
-  'NX-AV-101',
-  'AU-AV-101',
-]);
-
-export function getModuleCountForCourse(courseCode?: string | null): number {
-  if (!courseCode) return 6;
-  return FIVE_MODULE_CODES.has(courseCode.trim().toUpperCase()) ? 5 : 6;
+export function getModuleCountForCourse(_courseCode?: string | null): number {
+  return 6;
 }
 
 export function getModuleStudyState(

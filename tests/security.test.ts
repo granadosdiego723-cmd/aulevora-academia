@@ -753,24 +753,25 @@ test('Phase 4 & Persistence: Idempotent progress merge preserves multi-device pr
     ),
     100
   );
-  // 5-module courses (AU-BI-102, AU-WR-101, AU-AV-101) MUST reach 100% with 5 modules + 5 module quizzes + final exam + project
-  assert.equal(getModuleCountForCourse('NX-WR-101'), 5);
-  assert.equal(getModuleCountForCourse('AU-BI-102'), 5);
-  assert.equal(getModuleCountForCourse('AU-AV-101'), 5);
+  // All 8 official courses (including AU-BI-102, AU-WR-101, AU-AV-101) now have exactly 6 modules
+  assert.equal(getModuleCountForCourse('NX-WR-101'), 6);
+  assert.equal(getModuleCountForCourse('AU-BI-102'), 6);
+  assert.equal(getModuleCountForCourse('AU-AV-101'), 6);
   assert.equal(
     calculateStudentProgressPercent(
-      ['01_MODULO_1', '02_MODULO_2', '03_MODULO_3', '04_MODULO_4', '05_MODULO_5'],
+      ['01_MODULO_1', '02_MODULO_2', '03_MODULO_3', '04_MODULO_4', '05_MODULO_5', '06_MODULO_6'],
       {
         '01_MODULO_1': 100,
         '02_MODULO_2': 100,
         '03_MODULO_3': 100,
         '04_MODULO_4': 100,
         '05_MODULO_5': 100,
+        '06_MODULO_6': 100,
         EXAMEN_FINAL: 100,
       },
-      'Proyecto integrador completo de 5 módulos.',
-      'https://drive.google.com/ok5',
-      5
+      '',
+      '',
+      6
     ),
     100
   );
@@ -1359,3 +1360,71 @@ test('AULEVORA Admin Payment Links Hardening: blocks internal SSRF URLs, card PA
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
 });
+
+test('AULEVORA Module Presentation PDF Endpoint: enforces auth, per-course authorization, path safety, and serves real %PDF- attachments across all 8×6 modules', async () => {
+  const { app } = createTestCollectionServer();
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    // 1. Unauthenticated -> 401
+    const unauth = await fetch(`${baseUrl}/api/collection/AU-WR-101/presentation/06_MODULO_6`);
+    assert.equal(unauth.status, 401);
+
+    // 2. Authenticated student B WITHOUT course access -> 403 COURSE_NOT_AUTHORIZED
+    const forbidden = await fetch(`${baseUrl}/api/collection/AU-AI-101/presentation/01_MODULO_1`, {
+      headers: { Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}` },
+    });
+    assert.equal(forbidden.status, 403);
+    const forbiddenBody = (await forbidden.json()) as { code?: string };
+    assert.equal(forbiddenBody.code, 'COURSE_NOT_AUTHORIZED');
+
+    // 3. Invalid docKey / traversal attempt -> 404
+    const badDoc = await fetch(`${baseUrl}/api/collection/AU-WR-101/presentation/07_MODULO_7`, {
+      headers: { Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}` },
+    });
+    assert.equal(badDoc.status, 404);
+
+    // 4. Authorized student A downloads newly added Module 6 PDF -> 200 application/pdf starting with %PDF-
+    const okRes = await fetch(`${baseUrl}/api/collection/AU-WR-101/presentation/06_MODULO_6`, {
+      headers: { Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}` },
+    });
+    assert.equal(okRes.status, 200);
+    assert.equal(okRes.headers.get('content-type'), 'application/pdf');
+    assert.match(
+      okRes.headers.get('content-disposition') ?? '',
+      /^attachment; filename="AU-WR-101_Modulo_6_.*\.pdf"$/
+    );
+    const bytes = Buffer.from(await okRes.arrayBuffer());
+    assert.equal(bytes.slice(0, 5).toString('ascii'), '%PDF-');
+    assert.ok(bytes.length > 50_000, 'PDF buffer must be a full multi-page presentation');
+
+    // 5. Public index exposes exactly 8 courses × 6 modules = 48 modules with presentationPdf metadata
+    const indexRes = await fetch(`${baseUrl}/api/collection`);
+    assert.equal(indexRes.status, 200);
+    const indexPayload = (await indexRes.json()) as {
+      totals: { courses: number; modules: number };
+      courses: Array<{
+        code: string;
+        modulesCount: number;
+        modules: Array<{ docKey: string; presentationPdf: { filename: string; pageCount: number } | null }>;
+      }>;
+    };
+    assert.equal(indexPayload.totals.courses, 8);
+    assert.equal(indexPayload.totals.modules, 48);
+    for (const c of indexPayload.courses) {
+      assert.equal(c.modulesCount, 6, `${c.code} must expose exactly 6 modules`);
+      assert.equal(c.modules.length, 6);
+      for (const m of c.modules) {
+        assert.ok(m.presentationPdf, `Missing presentationPdf metadata on ${c.code} ${m.docKey}`);
+        assert.ok(m.presentationPdf.pageCount >= 8 && m.presentationPdf.pageCount <= 15);
+      }
+    }
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+

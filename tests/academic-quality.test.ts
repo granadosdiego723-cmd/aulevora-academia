@@ -5,21 +5,20 @@ import test from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
-  ALL_MODULE_LABS,
-  auditModuleLabsUniqueness,
-  getModuleLab,
-} from '../src/data/moduleLabs';
-import { LessonVisualKit } from '../src/components/LessonVisualKit';
-import {
   MarkdownArticle,
   splitMarkdownIntoSubtopics,
 } from '../src/components/MarkdownArticle';
+import { ModulePresentationCard } from '../src/components/ModulePresentationCard';
 import {
-  ALL_PRACTICAL_WORKSHOPS,
-  auditPracticalWorkshops,
-  getPracticalWorkshop,
-} from '../src/data/practicalWorkshops';
-import { PracticalWorkshopView } from '../src/components/PracticalWorkshopView';
+  MODULE_PRESENTATIONS,
+  getModulePresentation,
+} from '../src/data/modulePresentations';
+import {
+  COURSE_MODULE_COUNTS,
+  ORDERED_COURSE_CODES,
+  sanitizePublicCourseMarkdown,
+  type CollectionDocKey,
+} from '../src/server/collectionQuizEngine';
 import {
   buildDirectCheckoutUrl,
   resolveEffectiveCheckoutLink,
@@ -27,6 +26,7 @@ import {
 } from '../src/config/aulevoraConfig';
 
 const DOCS_ROOT = path.resolve(process.cwd(), 'docs/primera-coleccion');
+const PRESENTATIONS_ROOT = path.resolve(process.cwd(), 'public/presentaciones');
 
 function stripCodeBlocksFromHtml(html: string): string {
   return html
@@ -60,91 +60,98 @@ function collectMarkdownFiles(dir: string): string[] {
   return results.sort();
 }
 
-test('1. Uniqueness audit across all 8 programs and 45 modules passes with 0 duplicates', () => {
-  const report = auditModuleLabsUniqueness();
-  assert.equal(report.coursesCovered, 8, 'Expected exactly 8 courses');
-  assert.equal(report.totalLabs, 45, 'Expected exactly 45 module labs');
-  assert.deepEqual(report.duplicateIds, []);
-  assert.deepEqual(report.duplicateActivityIds, []);
-  assert.deepEqual(report.duplicateDiagramTitles, []);
-  assert.deepEqual(report.duplicateAnalogies, []);
-  assert.deepEqual(report.duplicateComparisons, []);
-  assert.deepEqual(report.duplicateActivityTitles, []);
-  assert.deepEqual(report.duplicatePromptsOrItems, []);
-  assert.deepEqual(report.adjacentSameMechanic, []);
-  assert.equal(report.passed, true);
-});
-
-test('2. Every real module in all 8 course schemas maps 1:1 to a unique ModuleLabConfig', () => {
+test('1. All 8 official courses have EXACTLY 6 modules (48 modules total) across schemas, markdown files, and quiz engine', () => {
   const courseDirs = fs
     .readdirSync(DOCS_ROOT)
     .filter((entry) => fs.statSync(path.join(DOCS_ROOT, entry)).isDirectory())
     .sort();
 
   assert.equal(courseDirs.length, 8, 'Expected 8 course folders in docs/primera-coleccion');
+  assert.equal(ORDERED_COURSE_CODES.length, 8);
 
-  const seenLabIds = new Set<string>();
-  let totalModulesChecked = 0;
-
-  for (const dir of courseDirs) {
-    const schemaPath = path.join(DOCS_ROOT, dir, 'nexus-campus-schema.json');
+  let totalModules = 0;
+  for (const code of ORDERED_COURSE_CODES) {
+    assert.equal(COURSE_MODULE_COUNTS[code], 6, `${code} must require 6 modules`);
+    const schemaPath = path.join(DOCS_ROOT, code, 'nexus-campus-schema.json');
     const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
-    const nxCode: string = schema.course_code ?? dir;
-    const auCode = nxCode.replace(/^NX-/, 'AU-');
-
     const modules: Array<{ module_id?: string; title?: string }> = schema.modules ?? [];
-    for (let i = 0; i < modules.length; i += 1) {
-      const modNum = i + 1;
-      totalModulesChecked += 1;
-      const docKey = `0${modNum}_MODULO_${modNum}`;
-      const labByNx = getModuleLab(nxCode, docKey);
-      const labByAu = getModuleLab(auCode, docKey);
+    assert.equal(modules.length, 6, `${code} schema must contain exactly 6 modules`);
 
-      assert.ok(labByNx, `Missing lab for ${nxCode} ${docKey}`);
-      assert.ok(labByAu, `Missing lab for ${auCode} ${docKey}`);
-      assert.equal(labByNx.id, labByAu.id);
-      assert.equal(labByNx.moduleNumber, modNum);
-      assert.equal(seenLabIds.has(labByNx.id), false, `Duplicate lab ID ${labByNx.id}`);
-      seenLabIds.add(labByNx.id);
-
-      // Verify single deterministic lab target subtopic inside each module file
-      const mdPath = path.join(DOCS_ROOT, dir, `${docKey}.md`);
-      const md = fs.readFileSync(mdPath, 'utf8');
-      const subtopics = splitMarkdownIntoSubtopics(md);
-      assert.ok(subtopics.length > 0, `Expected subtopics for ${nxCode} ${docKey}`);
-
-      const partDIdx = subtopics.findIndex((sub) =>
-        /parte\s*d|actividad\s*pr[aá]ctica|taller/i.test(`${sub.badge} ${sub.fullTitle}`)
-      );
-      assert.ok(
-        partDIdx >= 0,
-        `Expected deterministic Parte D subtopic slot in ${nxCode} ${docKey}`
-      );
+    for (let i = 1; i <= 6; i += 1) {
+      totalModules += 1;
+      const docKey = `0${i}_MODULO_${i}` as CollectionDocKey;
+      const mdPath = path.join(DOCS_ROOT, code, `${docKey}.md`);
+      assert.equal(fs.existsSync(mdPath), true, `Missing module markdown ${code}/${docKey}.md`);
+      const raw = fs.readFileSync(mdPath, 'utf8');
+      const sanitized = sanitizePublicCourseMarkdown(docKey, raw);
+      const subtopics = splitMarkdownIntoSubtopics(sanitized);
+      assert.ok(subtopics.length >= 3, `Expected structured subtopics in ${code}/${docKey}.md`);
     }
   }
 
-  assert.equal(totalModulesChecked, 45);
-  assert.equal(seenLabIds.size, 45);
+  assert.equal(totalModules, 48);
 });
 
-test('3. All 45 LessonVisualKit instances render cleanly with distinct IDs and interactive content', () => {
-  for (const lab of ALL_MODULE_LABS) {
+test('2. Every single one of the 48 modules maps 1:1 to a real, unique, multi-page PDF presentation (8-15 pages)', () => {
+  assert.equal(MODULE_PRESENTATIONS.length, 48, 'Expected exactly 48 PDF presentations');
+
+  const seenFilenames = new Set<string>();
+  const seenPublicPaths = new Set<string>();
+
+  for (const code of ORDERED_COURSE_CODES) {
+    const auCode = code.replace(/^NX-/, 'AU-');
+    for (let i = 1; i <= 6; i += 1) {
+      const docKey = `0${i}_MODULO_${i}`;
+      const presByNx = getModulePresentation(code, docKey);
+      const presByAu = getModulePresentation(auCode, docKey);
+
+      assert.ok(presByNx, `Missing presentation metadata for ${code} ${docKey}`);
+      assert.ok(presByAu, `Missing presentation metadata for ${auCode} ${docKey}`);
+      assert.equal(presByNx.filename, presByAu.filename);
+      assert.equal(presByNx.moduleNumber, i);
+      assert.equal(seenFilenames.has(presByNx.filename), false, `Duplicate filename ${presByNx.filename}`);
+      assert.equal(seenPublicPaths.has(presByNx.publicPath), false, `Duplicate publicPath ${presByNx.publicPath}`);
+      seenFilenames.add(presByNx.filename);
+      seenPublicPaths.add(presByNx.publicPath);
+
+      const pdfPath = path.join(PRESENTATIONS_ROOT, presByNx.officialCode, presByNx.filename);
+      assert.equal(fs.existsSync(pdfPath), true, `Missing physical PDF file at ${pdfPath}`);
+      const buf = fs.readFileSync(pdfPath);
+      assert.equal(buf.slice(0, 5).toString('ascii'), '%PDF-', `Invalid PDF header in ${presByNx.filename}`);
+      assert.ok(buf.length > 50_000, `PDF file unexpectedly small: ${presByNx.filename} (${buf.length} bytes)`);
+
+      const pageMatches = buf.toString('latin1').match(/\/Type\s*\/Page\b/g) || [];
+      assert.ok(
+        pageMatches.length >= 8 && pageMatches.length <= 15,
+        `Expected 8-15 pages in ${presByNx.filename}, got ${pageMatches.length}`
+      );
+      assert.equal(pageMatches.length, presByNx.pageCount);
+    }
+  }
+});
+
+test('3. All 48 ModulePresentationCard instances render cleanly with required heading, description, and PDF download CTA', () => {
+  for (const presentation of MODULE_PRESENTATIONS) {
     const html = renderToStaticMarkup(
-      React.createElement(LessonVisualKit, { lab, accentHex: '#22F3FF' })
+      React.createElement(ModulePresentationCard, {
+        courseCode: presentation.courseCode,
+        presentation,
+        accentHex: '#60A5FA',
+        user: null,
+      })
     );
-    assert.ok(html.includes(`data-module-lab-id="${lab.id}"`), `Missing lab id ${lab.id}`);
+    assert.ok(html.includes('PRESENTACIÓN DEL MÓDULO'), `Missing required heading in ${presentation.filename}`);
     assert.ok(
-      html.includes(`data-activity-id="${lab.activity.activityId}"`),
-      `Missing activity id ${lab.activity.activityId}`
+      html.includes(
+        'Repasa los conceptos fundamentales de este módulo mediante una presentación académica resumida.'
+      ),
+      `Missing required description in ${presentation.filename}`
     );
-    assert.ok(html.includes(lab.visualSchema.title), `Missing visual schema title in ${lab.id}`);
-    assert.ok(html.includes(lab.analogy.title), `Missing analogy title in ${lab.id}`);
-    assert.ok(html.includes(lab.guidedCase.title), `Missing comparison title in ${lab.id}`);
-    assert.ok(html.includes(lab.activity.title), `Missing activity title in ${lab.id}`);
     assert.ok(
-      html.includes('Práctica formativa'),
-      `Missing formative-vs-graded notice in ${lab.id}`
+      html.includes('Descargar presentación PDF'),
+      `Missing download button label in ${presentation.filename}`
     );
+    assert.ok(html.includes(presentation.officialCode), `Missing official code in ${presentation.filename}`);
   }
 });
 
@@ -227,7 +234,7 @@ test('4. MarkdownArticle passes all 12 mandatory Markdown formatting & security 
   assert.equal(/href="javascript:/i.test(html), false);
 });
 
-test('5. All 70 course Markdown documents render with ZERO leaked raw Markdown asterisks outside code', () => {
+test('5. All 73 course Markdown documents render with ZERO leaked raw Markdown asterisks outside code', () => {
   const mdFiles = collectMarkdownFiles(DOCS_ROOT);
   const leaks: Array<{ file: string; snippet: string }> = [];
 
@@ -262,43 +269,50 @@ test('5. All 70 course Markdown documents render with ZERO leaked raw Markdown a
     }
   }
 
-  assert.equal(mdFiles.length, 70, `Expected 70 .md files under docs/primera-coleccion`);
+  assert.equal(mdFiles.length, 73, `Expected 73 .md files under docs/primera-coleccion`);
   assert.deepEqual(leaks, [], `Found leaked raw Markdown asterisks: ${JSON.stringify(leaks, null, 2)}`);
 });
 
-test('6. Practical Workshops (Aprende Haciendo) exist for all 8 AU-* programs with 10-12 steps, 14 sections, and clean SSR', () => {
-  const report = auditPracticalWorkshops();
-  assert.equal(report.totalWorkshops, 8);
-  assert.deepEqual(report.duplicateIds, []);
-  assert.deepEqual(report.duplicateProjectNames, []);
-  assert.deepEqual(report.missingMandatoryFields, []);
-  assert.equal(report.passed, true);
+test('6. Guided Practice («Práctica guiada» / «Taller práctico guiado») is completely removed from student views and sanitized module docs', () => {
+  const collectionPageSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/pages/CollectionPage.tsx'),
+    'utf8'
+  );
+  assert.equal(/pr[aá]ctica\s+guiada/i.test(collectionPageSrc), false);
+  assert.equal(/taller\s+pr[aá]ctico\s+guiado/i.test(collectionPageSrc), false);
+  assert.equal(collectionPageSrc.includes('PracticalWorkshopView'), false);
+  assert.equal(collectionPageSrc.includes('LessonVisualKit'), false);
+  assert.equal(collectionPageSrc.includes("'WORKSHOP'"), false);
+  assert.equal(collectionPageSrc.includes('ModulePresentationCard'), true);
 
-  for (const workshop of ALL_PRACTICAL_WORKSHOPS) {
-    assert.ok(workshop.steps.length >= 10 && workshop.steps.length <= 12);
-    const byAu = getPracticalWorkshop(workshop.officialAuCode);
-    const byNx = getPracticalWorkshop(workshop.courseCode);
-    assert.ok(byAu && byNx && byAu.officialAuCode === byNx.officialAuCode);
+  const academyDataSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/data/academyData.ts'),
+    'utf8'
+  );
+  assert.equal(/pr[aá]ctica\s+guiada/i.test(academyDataSrc), false);
 
-    const html = renderToStaticMarkup(
-      React.createElement(PracticalWorkshopView, {
-        workshop,
-        accentHex: '#3B82F6',
-      })
-    );
-    assert.ok(html.includes(workshop.projectName), `Missing projectName in SSR for ${workshop.officialAuCode}`);
-    assert.ok(
-      html.includes('TALLER PRÁCTICO — APRENDE HACIENDO'),
-      `Missing header badge for ${workshop.officialAuCode}`
-    );
-    assert.ok(
-      html.includes(workshop.featuredArtifacts[0].title),
-      `Missing featured artifact for ${workshop.officialAuCode}`
-    );
-    assert.ok(
-      html.includes('Descargar .md'),
-      `Missing downloadable template button for ${workshop.officialAuCode}`
-    );
+  // Verify sanitized student module markdown strips Parte D guided practice while preserving lessons & evaluation
+  for (const code of ORDERED_COURSE_CODES) {
+    for (let i = 1; i <= 6; i += 1) {
+      const docKey = `0${i}_MODULO_${i}` as CollectionDocKey;
+      const raw = fs.readFileSync(path.join(DOCS_ROOT, code, `${docKey}.md`), 'utf8');
+      const sanitized = sanitizePublicCourseMarkdown(docKey, raw);
+      assert.equal(
+        /^##\s*(?:Parte\s+)?D\.\s+/im.test(sanitized),
+        false,
+        `Parte D guided practice section was not stripped in ${code}/${docKey}.md`
+      );
+      assert.equal(
+        /###\s+Lecci[oó]n\s+\d+\.1/i.test(sanitized),
+        true,
+        `Lessons must be preserved in ${code}/${docKey}.md`
+      );
+      assert.equal(
+        /^##\s*(?:Parte\s+)?E\.\s+/im.test(sanitized),
+        true,
+        `Module evaluation Parte E must be preserved in ${code}/${docKey}.md`
+      );
+    }
   }
 });
 

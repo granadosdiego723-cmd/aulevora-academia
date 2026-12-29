@@ -394,8 +394,7 @@ interface ScrollOpacityTextProps {
   className?: string;
 }
 
-export function ScrollOpacityText({ text, className = '' }: ScrollOpacityTextProps) {
-  const prefersReduced = useReducedMotion();
+function ScrollOpacityTextActive({ text, className = '' }: ScrollOpacityTextProps) {
   const ref = useRef<HTMLParagraphElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -405,15 +404,21 @@ export function ScrollOpacityText({ text, className = '' }: ScrollOpacityTextPro
   const opacity = useTransform(scrollYProgress, [0, 1], [0.42, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [16, 0]);
 
+  return (
+    <motion.p ref={ref} style={{ opacity, y }} className={`relative ${className}`.trim()}>
+      {text}
+    </motion.p>
+  );
+}
+
+export function ScrollOpacityText({ text, className = '' }: ScrollOpacityTextProps) {
+  const prefersReduced = useReducedMotion();
+
   if (prefersReduced) {
     return <p className={className}>{text}</p>;
   }
 
-  return (
-    <motion.p ref={ref} style={{ opacity, y }} className={className}>
-      {text}
-    </motion.p>
-  );
+  return <ScrollOpacityTextActive text={text} className={className} />;
 }
 
 /* ============================================================================

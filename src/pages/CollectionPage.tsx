@@ -12,9 +12,7 @@ import {
   CloudOff,
   Compass,
   FileText,
-  FlaskConical,
   GraduationCap,
-  Hammer,
   Layers,
   LayoutGrid,
   List,
@@ -56,10 +54,8 @@ import {
 } from '../services/studentProgressService';
 import { ServerGradedQuizWidget } from '../components/ServerGradedQuizWidget';
 import { FinalQuizExperience } from '../components/FinalQuizExperience';
-import { LessonVisualKit } from '../components/LessonVisualKit';
-import { PracticalWorkshopView } from '../components/PracticalWorkshopView';
-import { getModuleLab } from '../data/moduleLabs';
-import { getPracticalWorkshop } from '../data/practicalWorkshops';
+import { ModulePresentationCard } from '../components/ModulePresentationCard';
+import { getModulePresentation } from '../data/modulePresentations';
 import { extractStudentManualSections } from '../utils/courseDocParser';
 import type { PageRoute } from '../types/academy';
 
@@ -137,7 +133,6 @@ type StudentViewArea =
   | '04_MODULO_4'
   | '05_MODULO_5'
   | '06_MODULO_6'
-  | 'WORKSHOP'
   | 'PROJECT_EVAL'
   | 'RESOURCES';
 
@@ -149,7 +144,6 @@ const MODULE_AREA_ORDER: StudentViewArea[] = [
   '04_MODULO_4',
   '05_MODULO_5',
   '06_MODULO_6',
-  'WORKSHOP',
   'PROJECT_EVAL',
   'RESOURCES',
 ];
@@ -512,7 +506,7 @@ export function CollectionPage({
   }, [indexData, selectedCode]);
 
   const backendDocKey = useMemo(() => {
-    if (activeArea === 'OVERVIEW' || activeArea === 'WORKSHOP' || activeArea === 'PROJECT_EVAL') {
+    if (activeArea === 'OVERVIEW' || activeArea === 'PROJECT_EVAL') {
       return '00_MANUAL_GENERAL';
     }
     if (activeArea === 'RESOURCES') return '08_GLOSARIO_Y_BIBLIOGRAFIA';
@@ -591,18 +585,12 @@ export function CollectionPage({
     if (
       !docMarkdown ||
       activeArea === 'OVERVIEW' ||
-      activeArea === 'PROJECT_EVAL' ||
-      activeArea === 'WORKSHOP'
+      activeArea === 'PROJECT_EVAL'
     ) {
       return [];
     }
     return splitMarkdownIntoSubtopics(docMarkdown);
   }, [activeArea, docMarkdown]);
-
-  const activeWorkshop = useMemo(() => {
-    if (!selectedCourse) return null;
-    return getPracticalWorkshop(selectedCourse.code);
-  }, [selectedCourse]);
 
   const safeOverviewIdx =
     studentOverviewSections.length > 0
@@ -621,25 +609,11 @@ export function CollectionPage({
 
   const finalQuizPassed = (progress?.quizScores.EXAMEN_FINAL ?? 0) >= 70;
 
-  // Unique module-specific lab keyed by (courseCode, moduleDocKey) — never reused across modules
-  const activeModuleLab = useMemo(() => {
+  // Academic summary presentation PDF keyed by (courseCode, moduleDocKey)
+  const activeModulePresentation = useMemo(() => {
     if (!selectedCourse || !isModuleArea(activeArea)) return null;
-    return getModuleLab(selectedCourse.code, activeArea);
+    return getModulePresentation(selectedCourse.code, activeArea);
   }, [selectedCourse, activeArea]);
-
-  // Single-insertion guard: bind the module lab to EXACTLY ONE deterministic subtopic per module
-  const labTargetSubtopicIdx = useMemo(() => {
-    if (!activeModuleLab || moduleSubtopics.length === 0) return -1;
-    const partDIdx = moduleSubtopics.findIndex((sub) =>
-      /parte\s*d|actividad\s*pr[aá]ctica|taller/i.test(`${sub.badge} ${sub.fullTitle}`)
-    );
-    if (partDIdx >= 0) return partDIdx;
-    const evalIdx = moduleSubtopics.findIndex((sub) =>
-      /parte\s*e|evaluaci[oó]n/i.test(`${sub.badge} ${sub.fullTitle}`)
-    );
-    if (evalIdx > 0) return evalIdx - 1;
-    return moduleSubtopics.length - 1;
-  }, [activeModuleLab, moduleSubtopics]);
 
   const handleOpenCourse = useCallback(
     (code: string, area: StudentViewArea = 'OVERVIEW') => {
@@ -691,7 +665,6 @@ export function CollectionPage({
 
   const getAreaShortLabel = (area: StudentViewArea): string => {
     if (area === 'OVERVIEW') return 'Ficha del curso';
-    if (area === 'WORKSHOP') return 'Taller práctico (opcional)';
     if (area === 'PROJECT_EVAL') return 'Evaluación final y Constancia';
     if (area === 'RESOURCES') return 'Bibliografía y recursos';
     const m = area.match(/^0([1-6])_MODULO_\d$/);
@@ -743,7 +716,7 @@ export function CollectionPage({
               MODO PRUEBA DEL PROPIETARIO ACTIVO (SUPER_ADMIN)
             </p>
             <p className="text-xs sm:text-sm text-[#D6DEEC] leading-relaxed">
-              Tienes acceso completo a los <strong className="text-[#FFFFFF]">8 programas</strong>, todos sus módulos, lecciones, kits visuales, simuladores interactivos, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
+              Tienes acceso completo a los <strong className="text-[#FFFFFF]">8 programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
             </p>
           </div>
           {indexData && !selectedCourse && (
@@ -1246,7 +1219,6 @@ export function CollectionPage({
                   </option>
                 );
               })}
-              <option value="WORKSHOP">Taller práctico guiado (opcional)</option>
               <option value="PROJECT_EVAL">
                 {finalQuizPassed
                   ? '✓ Evaluación final y Constancia'
@@ -1405,7 +1377,7 @@ export function CollectionPage({
 
                     <div className="pt-2 pb-1 px-2">
                       <p className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE]/80">
-                        Evaluación final y práctica
+                        Evaluación final y recursos
                       </p>
                     </div>
                     <button
@@ -1443,27 +1415,6 @@ export function CollectionPage({
                             : `Bloqueado (${progress?.completedModules.length ?? 0}/${selectedCourse.modulesCount} mód.)`}
                         </span>
                         Evaluación final y Constancia
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleSelectArea('WORKSHOP')}
-                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
-                        activeArea === 'WORKSHOP'
-                          ? 'bg-[#162348] text-[#F8FAFC] border border-[#3B82F6]/60 font-medium'
-                          : 'text-[#D6DEEC] hover:bg-[#141D38] hover:text-white border border-[#3B82F6]/20 bg-[#0D152C]/70'
-                      }`}
-                    >
-                      <Hammer
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: activeArea === 'WORKSHOP' ? '#60A5FA' : '#F87171' }}
-                      />
-                      <span className="leading-snug">
-                        <span className="font-mono-tabular text-[10px] text-[#93C5FD] block">
-                          Práctica libre opcional · Sin entrega
-                        </span>
-                        Taller práctico guiado
                       </span>
                     </button>
 
@@ -1781,17 +1732,6 @@ export function CollectionPage({
                     </button>
                   </div>
                 </div>
-              ) : activeArea === 'WORKSHOP' && activeWorkshop ? (
-                <div className="space-y-4">
-                  <div className="rounded-xl border border-[#3B82F6]/30 bg-[#0C1428] px-4 py-3 text-xs text-[#C4CAD4]">
-                    <strong className="text-[#FFFFFF]">Práctica opcional autogestiva:</strong> este taller te ayuda a reforzar lo aprendido en clase. No requiere entregar archivos ni revisión de un docente para obtener tu constancia.
-                  </div>
-                  <PracticalWorkshopView
-                    workshop={activeWorkshop}
-                    userUid={user?.uid}
-                    accentHex={selectedCourse.accentHex}
-                  />
-                </div>
               ) : activeArea === 'PROJECT_EVAL' ? (
                 <FinalQuizExperience
                   courseCode={selectedCourse.code}
@@ -1830,20 +1770,6 @@ export function CollectionPage({
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
-                          {activeModuleLab &&
-                            readingMode === 'subtopics' &&
-                            labTargetSubtopicIdx >= 0 &&
-                            safeSubtopicIdx !== labTargetSubtopicIdx && (
-                              <button
-                                type="button"
-                                onClick={() => setActiveSubtopicIdx(labTargetSubtopicIdx)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#121D3A] text-[#22F3FF] border border-[#22F3FF]/35 hover:bg-[#192850] transition-colors cursor-pointer"
-                              >
-                                <FlaskConical className="w-3.5 h-3.5" />
-                                Ir al Laboratorio M{activeModuleLab.moduleNumber}
-                              </button>
-                            )}
-
                           <div className="inline-flex items-center rounded-lg bg-[#090D1B] border border-[rgba(244,245,250,0.1)] p-1 text-xs">
                             <button
                               type="button"
@@ -1889,7 +1815,6 @@ export function CollectionPage({
                         <div className="flex flex-wrap gap-2 pt-1">
                           {moduleSubtopics.map((sub, idx) => {
                             const isCurrent = idx === safeSubtopicIdx;
-                            const isLabSlot = idx === labTargetSubtopicIdx;
                             return (
                               <button
                                 key={sub.id}
@@ -1908,17 +1833,22 @@ export function CollectionPage({
                                   {sub.badge}
                                 </span>
                                 <span className="hidden sm:inline">{sub.shortTitle}</span>
-                                {isLabSlot && (
-                                  <span className="ml-1.5 inline-flex items-center px-1.5 py-0.2 rounded bg-[#0F1F3D] text-[#22F3FF] border border-[#22F3FF]/35 font-mono-tabular text-[10px]">
-                                    Lab
-                                  </span>
-                                )}
                               </button>
                             );
                           })}
                         </div>
                       )}
                     </div>
+                  )}
+
+                  {/* Academic Summary Presentation PDF Card (Replaces Guided Practice in every module) */}
+                  {isModuleArea(activeArea) && activeModulePresentation && (
+                    <ModulePresentationCard
+                      courseCode={selectedCourse.code}
+                      presentation={activeModulePresentation}
+                      accentHex={selectedCourse.accentHex}
+                      user={user}
+                    />
                   )}
 
                   {readingMode === 'subtopics' && activeSubtopic ? (
@@ -1943,17 +1873,6 @@ export function CollectionPage({
                         accentHex={selectedCourse.accentHex}
                         chunkSubcards
                       />
-
-                      {/* Exclusive Module Didactic Lab — rendered ONCE per module on its single designated subtopic */}
-                      {isModuleArea(activeArea) &&
-                        activeModuleLab &&
-                        safeSubtopicIdx === labTargetSubtopicIdx && (
-                          <LessonVisualKit
-                            key={activeModuleLab.id}
-                            lab={activeModuleLab}
-                            accentHex={selectedCourse.accentHex}
-                          />
-                        )}
 
                       {/* Server-Graded Module Quiz Form (Parte E) */}
                       {isModuleArea(activeArea) &&
@@ -2007,14 +1926,6 @@ export function CollectionPage({
                         accentHex={selectedCourse.accentHex}
                         chunkSubcards
                       />
-                      {/* In continuous reading mode, the exclusive module lab still renders strictly ONCE */}
-                      {isModuleArea(activeArea) && activeModuleLab && (
-                        <LessonVisualKit
-                          key={activeModuleLab.id}
-                          lab={activeModuleLab}
-                          accentHex={selectedCourse.accentHex}
-                        />
-                      )}
                     </div>
                   )}
 

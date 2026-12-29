@@ -985,7 +985,7 @@ service cloud.firestore {
     }
 
     function requiredModulesForCollectionCode(code) {
-      return code in ['NX-BI-102', 'NX-WR-101', 'NX-AV-101'] ? 5 : 6;
+      return isValidCollectionCode(code) ? 6 : 6;
     }
 
     function isValidModuleCompletedAtEntry(dates, key) {

@@ -86,9 +86,8 @@ export function StudentWorkspaceTab({ uid, onOpenCourseCode }: StudentWorkspaceT
 
         {workspace.creations.length === 0 ? (
           <div className="rounded-xl bg-[#050814] border border-white/[0.08] p-6 text-xs sm:text-sm text-[#9BA3BE]">
-            Aún no has guardado resultados personales. Abre cualquier módulo de tus programas,
-            prueba el editor guiado breve de <strong>Smart Learning Labs</strong> y pulsa{' '}
-            <em>«Guardar en Mi espacio de trabajo»</em>.
+            Aún no has guardado resultados personales en tu historial. Aquí se conservan las
+            creaciones y versiones previas guardadas en tu cuenta para consulta y descarga.
           </div>
         ) : (
           <div className="space-y-3">

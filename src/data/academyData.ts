@@ -245,7 +245,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
         ],
       },
       {
-        title: 'Práctica guiada con plantillas reutilizables',
+        title: 'Aplicación con plantillas reutilizables',
         topics: [
           'Construcción de una biblioteca personal de instrucciones',
           'Verificación de datos y control de estilo propio',
@@ -1470,7 +1470,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
       {
         title: 'Aprendizaje activo asistido por IA',
         topics: [
-          'Diálogo socrático, analogías y práctica guiada',
+          'Diálogo socrático, analogías y estudio activo',
           'Cómo evitar respuestas superficiales o memorización vacía',
         ],
       },
@@ -1877,23 +1877,24 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
     title: 'Creación de Novelas con Inteligencia Artificial',
     schoolId: 'media-production',
     category: 'Escritura Creativa con IA',
-    durationWeeks: 5,
-    totalHours: 10,
+    durationWeeks: 6,
+    totalHours: 12,
     modality: 'A tu ritmo guiado',
     publicationStatus: 'Publicado — Catálogo Inicial',
     summary:
       'Aprende a desarrollar una historia desde la idea inicial hasta un manuscrito estructurado por capítulos, utilizando la IA como herramienta de apoyo creativo.',
     description:
-      'Aprende a desarrollar una historia desde la idea inicial hasta la construcción de una novela, utilizando herramientas de inteligencia artificial como apoyo creativo. Diseña personajes, universos, conflictos y tramas, y desarrolla un manuscrito con identidad narrativa propia. La IA se utiliza como apoyo, nunca como sustituta de tu creatividad, criterio ni revisión literaria.',
+      'Aprende a desarrollar una historia desde la idea inicial hasta la construcción y publicación de una novela, utilizando herramientas de inteligencia artificial como apoyo creativo. Diseña personajes, universos, conflictos y tramas, y desarrolla un manuscrito con identidad narrativa propia. La IA se utiliza como apoyo, nunca como sustituta de tu creatividad, criterio ni revisión literaria.',
     objectives: [
       'Definir una premisa narrativa clara, género literario y lector objetivo para tu obra.',
       'Construir protagonistas, antagonistas, personajes secundarios y universos narrativos coherentes.',
       'Organizar la estructura de una novela en actos y capítulos manteniendo ritmo, tensión y continuidad.',
       'Utilizar instrucciones precisas de IA para explorar escenas y revisar borradores conservando una voz literaria propia.',
+      'Proteger derechos de autor, maquetar en formatos EPUB/PDF y planificar la publicación y difusión ética de la obra.',
     ],
     modules: [
       {
-        title: 'El nacimiento de una historia',
+        title: 'Módulo 1 · El nacimiento de una historia',
         topics: [
           'Ideas y conceptos narrativos',
           'Géneros literarios',
@@ -1902,7 +1903,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
         ],
       },
       {
-        title: 'Creación de personajes y mundos',
+        title: 'Módulo 2 · Creación de personajes y mundos',
         topics: [
           'Construcción de protagonistas',
           'Antagonistas y personajes secundarios',
@@ -1911,7 +1912,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
         ],
       },
       {
-        title: 'Construcción de la novela',
+        title: 'Módulo 3 · Construcción de la novela',
         topics: [
           'Estructuras narrativas (inicio, desarrollo y desenlace)',
           'Organización de capítulos',
@@ -1919,7 +1920,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
         ],
       },
       {
-        title: 'Inteligencia artificial como herramienta creativa',
+        title: 'Módulo 4 · Inteligencia artificial como herramienta creativa',
         topics: [
           'Cómo formular instrucciones útiles',
           'Desarrollo de escenas y búsqueda de alternativas narrativas',
@@ -1927,11 +1928,19 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
         ],
       },
       {
-        title: 'Edición y cierre editorial',
+        title: 'Módulo 5 · Edición y cierre editorial',
         topics: [
           'Revisión integral del manuscrito y coherencia entre capítulos',
           'Sinopsis y descripción de la obra',
-          'Actividad práctica opcional: organización de primer manuscrito en capítulos',
+          'Organización del primer manuscrito en capítulos',
+        ],
+      },
+      {
+        title: 'Módulo 6 · Publicación, derechos de autor, distribución y presencia literaria digital',
+        topics: [
+          'Derechos de autor, autoría humana y transparencia editorial con IA',
+          'Maquetación profesional en formatos EPUB y PDF, metadatos e ISBN',
+          'Rutas de publicación y construcción ética de comunidad lectora',
         ],
       },
     ],
@@ -2064,27 +2073,29 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
     title: 'Emprendimiento Digital desde Cero',
     schoolId: 'business-innovation',
     category: 'Emprendimiento Digital',
-    durationWeeks: 5,
-    durationLabel: '10 horas · 5 módulos',
-    totalHours: 10,
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
     modality: 'A tu ritmo guiado',
     publicationStatus: 'Publicado — Catálogo Inicial',
     summary:
-      'Convierte una idea en un proyecto digital viable paso a paso: validación de problemas, modelo Canvas, costos, primeras ventas y lanzamiento.',
+      'Convierte una idea en un proyecto digital viable paso a paso: validación de problemas, modelo Canvas, costos, lanzamiento y escalamiento sostenible.',
     description:
-      'Guía práctica diseñada para personas que desean emprender un proyecto digital con bases realistas y sin inversión excesiva. Aprenderás a detectar necesidades concretas, diseñar una propuesta de valor clara, calcular costos y márgenes, construir tu presencia digital mínima viable y validar tus primeras ventas.',
+      'Guía práctica diseñada para personas que desean emprender un proyecto digital con bases realistas y sin inversión excesiva. Aprenderás a detectar necesidades concretas, diseñar una propuesta de valor clara, calcular costos y márgenes, construir tu presencia digital mínima viable, validar tus primeras ventas y consolidar una operación sostenible.',
     objectives: [
       'Identificar oportunidades reales y validar hipótesis con clientes potenciales antes de invertir.',
       'Estructurar un modelo de negocio digital claro utilizando el Lienzo Canvas y el Mapa de Propuesta de Valor.',
       'Calcular costos fijos, costos variables, punto de equilibrio y precios sostenibles.',
       'Lanzar una versión mínima viable y organizar un plan de acción para las primeras ventas.',
+      'Consolidar retención ética de clientes, procesos estandarizados y escalamiento financiero responsable.',
     ],
     modules: [
       { code: 'M1', title: 'Idea, problema real y validación inicial', topics: ['Detección de necesidades cotidianas', 'Entrevistas de descubrimiento', 'Errores comunes al emprender'] },
       { code: 'M2', title: 'Propuesta de valor y Modelo Canvas', topics: ['Los 9 bloques del Canvas', 'Diferenciación clara', 'Segmentos de clientes'] },
       { code: 'M3', title: 'Costos, precios y viabilidad financiera', topics: ['Costos fijos y variables', 'Cálculo de margen y punto de equilibrio', 'Precios transparentes'] },
       { code: 'M4', title: 'Producto mínimo viable y canales digitales', topics: ['Diseño de MVP accesible', 'Presencia digital profesional', 'Atención al cliente y confianza'] },
-      { code: 'M5', title: 'Lanzamiento y estrategia de primeros 90 días', topics: ['Plan de 30 días para primeras ventas', 'Métricas de aprendizaje', 'Actividad práctica opcional: dossier estratégico de emprendimiento'] },
+      { code: 'M5', title: 'Lanzamiento y estrategia de primeros 90 días', topics: ['Plan de 30 días para primeras ventas', 'Métricas de aprendizaje', 'Integración del dossier estratégico de emprendimiento'] },
+      { code: 'M6', title: 'Operación sostenible, retención de clientes y escalamiento digital', topics: ['Retención, recompra y seguimiento posventa ético', 'Estandarización operativa y automatización básica gratuita', 'Escalamiento responsable y gestión de riesgos'] },
     ],
   },
   'med-novelas-con-ia': {
@@ -2094,9 +2105,9 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
     title: 'Creación de Novelas con Inteligencia Artificial',
     schoolId: 'media-production',
     category: 'Escritura Creativa con IA',
-    durationWeeks: 5,
-    durationLabel: '10 horas · 5 módulos',
-    totalHours: 10,
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
     modality: 'A tu ritmo guiado',
     publicationStatus: 'Publicado — Catálogo Inicial',
   },
@@ -2107,20 +2118,21 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
     title: 'Creación de Videos con Inteligencia Artificial',
     schoolId: 'media-production',
     category: 'Video con Inteligencia Artificial',
-    durationWeeks: 5,
-    durationLabel: '10 horas · 5 módulos',
-    totalHours: 10,
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
     modality: 'A tu ritmo guiado',
     publicationStatus: 'Publicado — Catálogo Inicial',
     summary:
-      'Aprende a crear videos digitales utilizando herramientas de inteligencia artificial: guiones, storyboards, personajes consistentes, clips y montaje final.',
+      'Aprende a crear videos digitales utilizando herramientas de inteligencia artificial: guiones, storyboards, personajes consistentes, clips, montaje y distribución profesional.',
     description:
-      'Aprende a crear videos digitales utilizando herramientas de inteligencia artificial. Desarrolla ideas, guiones, escenas, imágenes, secuencias audiovisuales y proyectos terminados para redes sociales y otros formatos digitales, trabajando con expectativas realistas sobre las capacidades actuales de las herramientas.',
+      'Aprende a crear videos digitales utilizando herramientas de inteligencia artificial. Desarrolla ideas, guiones, escenas, imágenes, secuencias audiovisuales y piezas terminadas para redes sociales y otros formatos digitales, trabajando con expectativas realistas, analítica de retención y estándares éticos.',
     objectives: [
       'Comprender qué es la generación audiovisual con IA, sus tipos de herramientas, formatos y límites actuales.',
       'Desarrollar guiones, storyboards y planes de escenas con continuidad visual.',
       'Diseñar personajes, ambientes y referencias visuales consistentes entre escenas.',
       'Generar secuencias de video con dirección de cámara e iluminación, y editar un video corto listo para publicar.',
+      'Optimizar la distribución multiplataforma, analizar retención de audiencia y cumplir licencias y transparencia en medios sintéticos.',
     ],
     modules: [
       {
@@ -2170,7 +2182,16 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
           'Montaje audiovisual y ritmo',
           'Música, sonido, narración y subtítulos',
           'Adaptación a formatos verticales y horizontales',
-          'Actividad práctica opcional: secuencia de video corto lista para publicación',
+          'Exportación técnica estándar en MP4',
+        ],
+      },
+      {
+        code: 'M6',
+        title: 'Distribución multiplataforma, analítica de retención y flujo profesional con IA',
+        topics: [
+          'Empaquetado audiovisual y derivación 9:16 / 16:9',
+          'Lectura de curvas de retención e iteración creativa',
+          'Licencias Creative Commons, transparencia en medios sintéticos y portafolio',
         ],
       },
     ],
@@ -2468,10 +2489,10 @@ export const METHODOLOGY_STAGES: MethodologyStage[] = [
   },
   {
     step: '02',
-    title: 'Práctica guiada paso a paso',
+    title: 'Síntesis académica descargable',
     summary:
-      'Cada módulo incluye ejercicios cortos y acompañados para perder el miedo a las herramientas y ganar confianza real.',
-    deliverable: 'Ejercicios prácticos resueltos',
+      'Cada módulo incluye una presentación académica resumida en PDF para repasar definiciones, esquemas, ejemplos y fuentes verificadas.',
+    deliverable: 'Presentación PDF por módulo',
   },
   {
     step: '03',

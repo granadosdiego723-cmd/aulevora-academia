@@ -1498,6 +1498,16 @@ async function startServer() {
 
   const distPath = path.resolve(__dirname, 'dist');
 
+  // Protect paid module presentation PDFs from unauthenticated direct static bypass;
+  // authorized downloads are served via GET /api/collection/:code/presentation/:docKey
+  app.use('/presentaciones', (_req, res) => {
+    res.status(403).json({
+      error:
+        'Acceso restringido: descarga las presentaciones académicas PDF desde tu aula autorizada en AULEVORA.',
+      code: 'PRESENTATION_AUTH_REQUIRED',
+    });
+  });
+
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const disableHmr = process.env.DISABLE_HMR === 'true';

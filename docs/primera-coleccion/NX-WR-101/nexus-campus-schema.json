@@ -7,18 +7,19 @@
   "level": "AULEVORA Oficial",
   "modality": "Autogestiva y en línea (a tu ritmo guiado)",
   "price_mxn": 250,
-  "description": "Curso introductorio de educación continua en línea de 10 horas (5 módulos, 15 lecciones) diseñado para principiantes que desean desarrollar una historia desde la idea inicial hasta una novela corta o primer manuscrito organizado en capítulos. Abarca premisa, géneros, lector objetivo, diseño de personajes y mundos narrativos, estructura en tres actos, escaleta, ritmo, continuidad, uso responsable de la inteligencia artificial estrictamente como herramienta de apoyo creativo y editorial —nunca como sustituta de la creatividad, el criterio, la voz literaria ni la revisión humana—, edición por capas, sinopsis y preparación final del documento.",
+  "description": "Curso introductorio de educación continua en línea de 12 horas (6 módulos, 18 lecciones) diseñado para principiantes que desean desarrollar una historia desde la idea inicial hasta una novela lista para publicación. Abarca premisa, géneros, lector objetivo, diseño de personajes y mundos narrativos, estructura en tres actos, escaleta, ritmo, continuidad, uso responsable de la inteligencia artificial estrictamente como herramienta de apoyo creativo y editorial —nunca como sustituta de la creatividad, el criterio, la voz literaria ni la revisión humana—, edición por capas, derechos de autor, maquetación EPUB/PDF y rutas éticas de publicación.",
   "objectives": {
-    "general": "Desarrollar una novela corta o primer manuscrito organizado en capítulos con identidad narrativa propia, integrando premisa, personajes, universo narrativo, estructura por actos, ritmo y edición editorial, utilizando la inteligencia artificial únicamente como herramienta de apoyo creativo y revisión sin delegar la autoría ni el criterio literario.",
+    "general": "Desarrollar una novela corta o primer manuscrito organizado en capítulos con identidad narrativa propia, integrando premisa, personajes, universo narrativo, estructura por actos, ritmo, edición editorial, protección de derechos de autor, maquetación profesional y estrategia ética de publicación, utilizando la inteligencia artificial únicamente como herramienta de apoyo creativo y revisión.",
     "learning_outcomes": [
       "Transformar una idea narrativa inicial en una premisa clara con conflicto central, género literario definido y perfil específico de lector objetivo.",
       "Construir perfiles coherentes de protagonistas, antagonistas y personajes secundarios —articulando deseo, necesidad, motivaciones y contradicciones— dentro de un escenario o universo narrativo con reglas verosímiles.",
       "Estructurar el arco completo de una novela en inicio, desarrollo y desenlace, desglosándolo en una escaleta de capítulos que sostenga el ritmo, la tensión y la continuidad.",
       "Formular instrucciones precisas y contextualizadas (prompts narrativos) para utilizar herramientas de IA en lluvia de ideas, exploración de alternativas de escena y revisión preliminar, conservando siempre la decisión creativa y la voz literaria propia.",
-      "Aplicar un protocolo de revisión estructural y corrección de estilo para asegurar coherencia entre capítulos, redactar una sinopsis editorial y presentar un primer manuscrito limpio, ordenado y con transparencia ética sobre el uso de herramientas de apoyo."
+      "Aplicar un protocolo de revisión estructural y corrección de estilo para asegurar coherencia entre capítulos, redactar una sinopsis editorial y presentar un primer manuscrito limpio y ordenado.",
+      "Proteger la autoría humana conforme a principios vigentes de derecho de autor, preparar archivos editoriales limpios en EPUB y PDF con metadatos precisos y elegir rutas éticas de publicación y relación con lectores."
     ]
   },
-  "duration_hours": 10,
+  "duration_hours": 12,
   "prerequisites": [
     "No se requieren conocimientos previos de escritura literaria, filología ni inteligencia artificial.",
     "Manejo básico de procesador de textos (Google Docs, LibreOffice Writer o equivalente) y navegación web elemental.",
@@ -204,6 +205,42 @@
         "Real Academia Española (RAE) y ASALE. Diccionario panhispánico de dudas (DPD) y Ortografía de la lengua española. https://www.rae.es/",
         "Sanderson, B. Creative Writing Lectures at Brigham Young University (BYU) — Revision & Publishing Basics. https://www.youtube.com/@BrandSanderson",
         "UNESCO. (2023). Guidance for Generative AI in Education and Research. https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research"
+      ]
+    },
+    {
+      "module_id": "m6",
+      "module_number": 6,
+      "title": "Publicación, derechos de autor, distribución y presencia literaria digital",
+      "duration_hours": 2,
+      "duration_minutes": 120,
+      "file": "06_MODULO_6.md",
+      "objective": "Comprender el marco básico de derechos de autor y transparencia editorial en obras creadas con apoyo de inteligencia artificial, preparar un manuscrito terminado para publicación digital o impresa con estándares limpios de maquetación y metadatos, y trazar una estrategia ética de distribución y relación con lectores.",
+      "lesson_ids": [
+        "m6-l1",
+        "m6-l2",
+        "m6-l3"
+      ],
+      "assessment_id": "quiz-m6",
+      "description": "Marco de derechos de autor y autoría humana frente a herramientas de IA, maquetación en EPUB y PDF, metadatos editoriales e ISBN, rutas de publicación y construcción de comunidad lectora.",
+      "duration": "2 horas (120 minutos)",
+      "learning_objectives": [
+        "Distinguir los principios esenciales de los derechos morales y patrimoniales de autor, así como el alcance de la autoría humana frente al uso acotado de herramientas de IA.",
+        "Preparar los elementos editoriales, metadatos y formatos estándar (EPUB y PDF) necesarios para publicar una novela con presentación profesional.",
+        "Comparar de forma objetiva las rutas de publicación actuales (editorial tradicional y autopublicación digital) y diseñar acciones sostenibles para conectar con lectores reales."
+      ],
+      "lessons": [
+        "m6-l1",
+        "m6-l2",
+        "m6-l3"
+      ],
+      "quiz": "quiz-m6",
+      "references": [
+        "Agencia Internacional del ISBN. (s. f.). Users' Manual & ISBN Overview. https://www.isbn-international.org/",
+        "Creative Commons. (s. f.). About CC Licenses. https://creativecommons.org/share-your-work/cclicenses/",
+        "Instituto Nacional del Derecho de Autor (INDAUTOR — México). (s. f.). Portal institucional. https://www.indautor.gob.mx/",
+        "Organización Mundial de la Propiedad Intelectual (OMPI / WIPO). (s. f.). Derecho de autor y Convenio de Berna. https://www.wipo.int/copyright/es/",
+        "U.S. Copyright Office. (2023). Copyright Registration Guidance: Works Containing Material Generated by Artificial Intelligence. https://www.copyright.gov/ai/",
+        "World Wide Web Consortium (W3C). (s. f.). EPUB 3 Overview. https://www.w3.org/TR/epub-overview-33/"
       ]
     }
   ],
@@ -551,6 +588,74 @@
         "UNESCO. (2023). Guidance for Generative AI in Education and Research.",
         "Sanderson, B. Creative Writing Lectures (BYU) — Publishing Basics."
       ]
+    },
+    {
+      "lesson_id": "m6-l1",
+      "module_id": "m6",
+      "order": 16,
+      "title": "Derechos de autor, autoría humana y transparencia editorial en la era de la IA",
+      "duration_minutes": 35,
+      "objective": "Comprender los fundamentos internacionales y mexicanos del derecho de autor, identificar por qué la autoría humana verificable es indispensable al usar herramientas de IA y aplicar transparencia editorial.",
+      "file": "06_MODULO_6.md",
+      "content": "Analiza el Convenio de Berna (OMPI), derechos morales y patrimoniales, registro de obras literarias ante INDAUTOR, lineamientos de la U.S. Copyright Office sobre autoría humana, licencias Creative Commons y prevención de plagio. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "(Ejemplo didáctico) Expediente cronológico de autoría de 'El relojero de Guanajuato' y verificación de licencias de cubierta."
+      ],
+      "key_concepts": [
+        "Derechos morales vs. derechos patrimoniales.",
+        "Autoría humana verificable y trazabilidad de borradores.",
+        "Registro autoral, licencias abiertas y transparencia editorial."
+      ],
+      "references": [
+        "OMPI / WIPO. Derecho de autor y Convenio de Berna.",
+        "INDAUTOR México. Registro de obras.",
+        "U.S. Copyright Office (2023). Works Containing Material Generated by AI."
+      ]
+    },
+    {
+      "lesson_id": "m6-l2",
+      "module_id": "m6",
+      "order": 17,
+      "title": "Maquetación profesional, formatos de publicación (PDF y EPUB) y metadatos editoriales",
+      "duration_minutes": 35,
+      "objective": "Estructurar las partes formales de un libro listo para publicación, diferenciar EPUB fluido y PDF fijo, y redactar metadatos editoriales precisos.",
+      "file": "06_MODULO_6.md",
+      "content": "Presenta la anatomía formal del libro (preliminares, página legal, cuerpo con estilos y nota de autor), diferencias técnicas entre EPUB 3 (W3C) y PDF fijo, portada legible en miniatura, categorías y función del ISBN. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "(Ejemplo didáctico) Exportación dual EPUB/PDF y metadatos precisos para 'Ceniza sobre el Pacífico'."
+      ],
+      "key_concepts": [
+        "Anatomía editorial y uso estricto de estilos de párrafo.",
+        "EPUB fluido (W3C) vs. PDF de diseño fijo.",
+        "Metadatos editoriales, legibilidad de portada e ISBN."
+      ],
+      "references": [
+        "W3C. EPUB 3 Overview.",
+        "Agencia Internacional del ISBN. Users' Manual.",
+        "RAE y ASALE (2010). Ortografía de la lengua española."
+      ]
+    },
+    {
+      "lesson_id": "m6-l3",
+      "module_id": "m6",
+      "order": 18,
+      "title": "Rutas de publicación, distribución digital y construcción de comunidad lectora",
+      "duration_minutes": 35,
+      "objective": "Comparar con criterio objetivo las rutas de publicación actuales, prevenir esquemas editoriales abusivos y trazar una relación ética y sostenible con los lectores.",
+      "file": "06_MODULO_6.md",
+      "content": "Compara publicación tradicional, autopublicación independiente y concursos literarios, identifica señales de alerta ante editoriales de vanidad y propone estrategias éticas de comunidad lectora y mentalidad de catálogo. Desarrollo completo en 06_MODULO_6.md.",
+      "examples": [
+        "(Ejemplo didáctico) Propuesta sobria a convocatoria para 'El relojero de Guanajuato' y lanzamiento digital independiente de 'Las cartas del Café Mirador'."
+      ],
+      "key_concepts": [
+        "Publicación tradicional vs. autopublicación vs. concursos.",
+        "Detección de editoriales de vanidad y lectura de contratos.",
+        "Comunidad lectora ética y desarrollo de catálogo literario."
+      ],
+      "references": [
+        "King, S. (2000). On Writing.",
+        "Sanderson, B. Creative Writing Lectures (BYU) — Publishing & Business of Writing."
+      ]
     }
   ],
   "activities": [
@@ -664,6 +769,17 @@
       "format": "multiple_choice_a_d",
       "weight_percent": 3,
       "file": "05_MODULO_5.md"
+    },
+    {
+      "assessment_id": "quiz-m6",
+      "type": "module_quiz",
+      "module_id": "m6",
+      "title": "Evaluación del Módulo 6",
+      "question_count": 5,
+      "duration_minutes": 15,
+      "format": "multiple_choice_a_d",
+      "weight_percent": 3,
+      "file": "06_MODULO_6.md"
     },
     {
       "assessment_id": "final-exam",
