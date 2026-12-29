@@ -87,7 +87,7 @@
 
 ---
 
-## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
+## 2. Evaluación de cierre del programa
 
 ### 1. Título del proyecto
 **Plan Básico de Marketing Digital para un Emprendimiento o Negocio Local**

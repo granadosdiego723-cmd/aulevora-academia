@@ -28,7 +28,7 @@
 
 Existe un dicho célebre en el oficio literario: **escribir es reescribir**. El primer borrador de cualquier novela —incluso la de los autores más admirados— no tiene la obligación de ser perfecto; su única misión es **existir**. La verdadera magia editorial ocurre después, cuando dejas reposar el texto, te pones el sombrero de editor y conviertes un borrador entusiasta en un manuscrito sólido, coherente y disfrutable para quien lo lee.
 
-Muchos principiantes cometen el error de corregir comas en el Capítulo 1 mientras todavía no saben si el Capítulo 4 funciona, o entregan su primer borrador tal cual salió la noche anterior. En este módulo final aprenderás a editar tu novela **de lo grande a lo pequeño** (estructura → continuidad → estilo), a escribir los textos de presentación que todo manuscrito necesita (**sinopsis** y **descripción breve**) y a dejar listo tu **Práctica integradora opcional** con acabado limpio, legible y éticamente transparente.
+Muchos principiantes cometen el error de corregir comas en el Capítulo 1 mientras todavía no saben si el Capítulo 4 funciona, o entregan su primer borrador tal cual salió la noche anterior. En este módulo final aprenderás a editar tu novela **de lo grande a lo pequeño** (estructura → continuidad → estilo), a escribir los textos de presentación que todo manuscrito necesita (**sinopsis** y **descripción breve**) y a dejar listo tu **la evaluación final** con acabado limpio, legible y éticamente transparente.
 
 **Relación curricular:**
 - **Módulo anterior:** En el **Módulo 4** aprendiste a usar la inteligencia artificial como herramienta de apoyo creativo y revisión conservando tu voz literaria propia.
@@ -225,7 +225,7 @@ Al mismo tiempo, escribir una novela en el siglo XXI con apoyo de herramientas d
 7. **Exportación en PDF + respaldo editable:** Guarda siempre tu archivo editable (`.docx`, `.odt` o Google Docs) y exporta una copia final en **PDF** para que el formato nunca se desacomode al abrirlo en otra computadora.
 
 ##### Nota de autoría y transparencia en el uso de IA (ejemplo recomendado)
-Incluir una breve nota al final del dossier de la práctica integradora opcional es una buena práctica académica y profesional:
+Incluir una breve nota al final del dossier de la evaluación final es una buena práctica académica y profesional:
 > *"Declaración de autoría y uso de herramientas de apoyo: La premisa, los personajes, el universo narrativo, la escaleta, la redacción de los capítulos y la revisión final de esta obra son de autoría original mía. Durante el proceso utilicé [nombre de la herramienta gratuita] exclusivamente como apoyo puntual para explorar alternativas de obstáculos en el Capítulo 3 y revisar repeticiones léxicas y continuidad temporal, evaluando y reescribiendo manualmente todas las decisiones finales."*
 
 ##### Hoja de ruta de cierre hacia tu Evaluación final
@@ -284,7 +284,7 @@ Presentar tu novela con orden técnico y ética clara comunica respeto por tu ob
 ## D. Actividad práctica
 
 - **Nombre:** Auditoría de Continuidad, Sinopsis Editorial y Formato Listo para Entrega.
-- **Propósito:** Aplicar el protocolo de edición en capas y preparar los textos editoriales y el formato base del documento final para tu Práctica integradora opcional.
+- **Propósito:** Aplicar el protocolo de edición en capas y preparar los textos editoriales y el formato base del documento final para la evaluación final.
 - **Herramientas necesarias (100 % gratuitas):** Google Docs o LibreOffice Writer (con exportación a PDF).
 - **Instrucciones paso a paso (20 minutos):**
   1. **Escaleta inversa y revisión de continuidad (5 min):** Revisa tu avance de capítulos o escaleta y verifica 3 posibles puntos de riesgo (fechas/días, nombres/parentescos y objetos o reglas del mundo). Anota al menos 1 ajuste concreto detectado.
@@ -292,7 +292,7 @@ Presentar tu novela con orden técnico y ética clara comunica respeto por tu ob
   3. **Redacción de textos editoriales (7 min):**
      - Escribe la **descripción / contraportada** de tu obra (100 a 150 palabras, con gancho y **sin revelar el final**).
      - Escribe un borrador de **sinopsis editorial** (200 a 300 palabras, en presente y tercera persona, **incluyendo el desenlace**).
-  4. **Maquetación base y nota ética (3 min):** Crea el archivo base de tu Práctica integradora opcional con portada sobria, fuente legible tamaño 12, interlineado 1.5, salto de página para el Capítulo 1, numeración de páginas y tu **declaración breve de autoría y uso responsable de IA**.
+  4. **Maquetación base y nota ética (3 min):** Crea el archivo base de la evaluación final con portada sobria, fuente legible tamaño 12, interlineado 1.5, salto de página para el Capítulo 1, numeración de páginas y tu **declaración breve de autoría y uso responsable de IA**.
 - **Producto esperado:** Archivo limpio (`Plantilla_Manuscrito_Sinopsis_M5.pdf` o documento editable) listo para integrar tus capítulos finales.
 - **Criterios de revisión (6 puntos):**
   - Distinción clara y correcta entre descripción de contraportada (sin spoiler) y sinopsis editorial (con resolución) (2.5 pts).

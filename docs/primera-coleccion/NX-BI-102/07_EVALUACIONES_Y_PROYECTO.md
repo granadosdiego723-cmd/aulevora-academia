@@ -117,7 +117,7 @@ Al vender por canales digitales en México, ¿qué práctica refleja transparenc
 
 ---
 
-## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
+## 2. Evaluación de cierre del programa
 
 ### 1. Título del proyecto
 **Dossier de Lanzamiento de un Emprendimiento Digital**

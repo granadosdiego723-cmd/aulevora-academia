@@ -1,0 +1,535 @@
+{
+  "schema_version": "2.0",
+  "course_id": "med-series-animadas-ia",
+  "internal_code": "NX-SA-101",
+  "course_code": "AU-SA-101",
+  "title": "Creación de Series Animadas con IA para Redes Sociales",
+  "school": "AULEVORA Media & Production",
+  "school_id": "media-production",
+  "area": "Series Animadas y Narrativa Episódica",
+  "level": "AULEVORA 01 — STARTER",
+  "modality": "100 % Asíncrona",
+  "price_mxn": 250,
+  "duration_hours": 12,
+  "description": "Aprende a crear micro-series animadas verticales por capítulos (tipo frutinovelas y personajes antropomórficos): biblia de temporada, guiones con cliffhangers, hojas de personaje consistentes, voces expresivas, lip-sync, subtítulos por personaje y montaje seriado para redes sociales.",
+  "prerequisites": [
+    "No se requieren conocimientos previos de dibujo tradicional ni de edición avanzada."
+  ],
+  "objectives": [
+    "Comprender qué diferencia a una micro-serie animada episódica en formato vertical (tipo frutinovelas, objetos con vida o personajes caricaturizados) de un video aislado, identificando sus códigos de humor, melodrama breve y retención por capítulos.",
+    "Construir una biblia de serie sencilla y operativa que documente personajes, relaciones, muletillas verbales y 2 a 3 escenarios reutilizables para mantener identidad durante toda la temporada.",
+    "Escribir micro-guiones verticales de 40 a 60 segundos con gancho inmediato, escalada de conflicto, diálogos rápidos y cierre en suspenso (cliffhanger) listos para animar.",
+    "Diseñar hojas de personaje consistentes (frente, perfil y expresiones dramáticas) y aplicar técnicas de prompts modulares para evitar que el elenco se deforme entre capítulos.",
+    "Dar vida y personalidad a los personajes mediante voces diferenciadas, sincronización labial (lip-sync), micro-animaciones gestuales y movimientos clásicos de melodrama vertical.",
+    "Integrar imagen, voz, efectos sonoros y subtítulos diferenciados por personaje en un montaje episódico limpio, organizando archivos de temporada y publicando con transparencia sobre el uso de IA."
+  ],
+  "modules": [
+    {
+      "module_id": "01_MODULO_1",
+      "number": 1,
+      "title": "Anatomía de las Micro-Series Animadas (Tipo Frutinovelas)",
+      "duration": "2 horas",
+      "description": "Comprender qué diferencia a una micro-serie animada episódica en formato vertical (tipo frutinovelas, objetos con vida o personajes caricaturizados) de un video aislado, identificando sus códigos de humor, melodrama breve y retención por capítulos.",
+      "learning_objectives": [
+        "Diferenciar un clip viral aislado de una micro-serie animada con continuidad episódica.",
+        "Reconocer los códigos narrativos del humor/melodrama breve (arquetipos, exageración y ritmo de 30 a 75 segundos).",
+        "Definir una premisa de temporada viable para producir con recursos digitales accesibles y gratuitos o freemium."
+      ],
+      "lessons": [
+        {
+          "lesson_id": "1.1",
+          "title": "¿Por qué enganchan las frutinovelas y micro-series verticales?"
+        },
+        {
+          "lesson_id": "1.2",
+          "title": "Arquetipos caricaturizados y dinámica de comedia o drama"
+        },
+        {
+          "lesson_id": "1.3",
+          "title": "Duración, ritmo episódico y expectativas realistas de producción"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "01_MODULO_1",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "02_MODULO_2",
+      "number": 2,
+      "title": "Biblia de Temporada, Elenco Antropomórfico y Escenarios Fijos",
+      "duration": "2 horas",
+      "description": "Construir una biblia de serie sencilla y operativa que documente personajes, relaciones, muletillas verbales y 2 a 3 escenarios reutilizables para mantener identidad durante toda la temporada.",
+      "learning_objectives": [
+        "Redactar fichas claras de personaje con rasgos físicos, paleta, defecto cómico y forma de hablar.",
+        "Elaborar un mapa sencillo de relaciones dramáticas (alianzas, rivalidades y secretos).",
+        "Definir de 2 a 3 locaciones fijas reutilizables que aceleren la producción episódica."
+      ],
+      "lessons": [
+        {
+          "lesson_id": "2.1",
+          "title": "Ficha de personaje para series con IA: silueta, color y actitud"
+        },
+        {
+          "lesson_id": "2.2",
+          "title": "Mapa de relaciones dramáticas y secretos de temporada"
+        },
+        {
+          "lesson_id": "2.3",
+          "title": "Escenarios fijos reutilizables para producir más rápido"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "02_MODULO_2",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "03_MODULO_3",
+      "number": 3,
+      "title": "Guion Episódico, Ganchos de Drama y Cliffhangers",
+      "duration": "2 horas",
+      "description": "Escribir micro-guiones verticales de 40 a 60 segundos con gancho inmediato, escalada de conflicto, diálogos rápidos y cierre en suspenso (cliffhanger) listos para animar.",
+      "learning_objectives": [
+        "Aplicar la estructura de 4 tiempos (gancho 0–2 s, escalada, giro/remate y cliffhanger) en un episodio breve.",
+        "Escribir diálogos ágiles con subtexto y acotaciones de expresión pensados para voz sintética.",
+        "Organizar una escaleta de temporada de 6 capítulos conectando arcos cortos y un arco mayor."
+      ],
+      "lessons": [
+        {
+          "lesson_id": "3.1",
+          "title": "La estructura vertical de 4 tiempos (40 a 60 segundos)"
+        },
+        {
+          "lesson_id": "3.2",
+          "title": "Diálogos cortos con ritmo, pausas y acotaciones de actuación"
+        },
+        {
+          "lesson_id": "3.3",
+          "title": "Escaleta de 6 capítulos: cómo conectar una mini-temporada"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "03_MODULO_3",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "04_MODULO_4",
+      "number": 4,
+      "title": "Hojas de Personaje, Expresiones y Continuidad Entre Capítulos",
+      "duration": "2 horas",
+      "description": "Diseñar hojas de personaje consistentes (frente, perfil y expresiones dramáticas) y aplicar técnicas de prompts modulares para evitar que el elenco se deforme entre capítulos.",
+      "learning_objectives": [
+        "Redactar un prompt maestro modular con estilo, personaje fijo, paleta e iluminación separados por bloques.",
+        "Crear una hoja de expresiones básicas reutilizables para escenas de reacción tipo telenovela.",
+        "Auditar imágenes generadas para detectar deformaciones y errores de continuidad antes de animarlas."
+      ],
+      "lessons": [
+        {
+          "lesson_id": "4.1",
+          "title": "Prompt maestro modular para mantener el mismo estilo visual"
+        },
+        {
+          "lesson_id": "4.2",
+          "title": "Hojas de personaje y kit de 5 expresiones dramáticas"
+        },
+        {
+          "lesson_id": "4.3",
+          "title": "Control de continuidad: eje de mirada, accesorios y deformaciones"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "04_MODULO_4",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "05_MODULO_5",
+      "number": 5,
+      "title": "Voces Expresivas, Lip-Sync y Animación de Reacciones",
+      "duration": "2 horas",
+      "description": "Dar vida y personalidad a los personajes mediante voces diferenciadas, sincronización labial (lip-sync), micro-animaciones gestuales y movimientos clásicos de melodrama vertical.",
+      "learning_objectives": [
+        "Diferenciar timbres, velocidad y emoción de voz para cada personaje del elenco.",
+        "Aplicar flujo básico de lip-sync y elegir cuándo conviene plano de reacción en lugar de hablar a cámara.",
+        "Dirigir animaciones cortas (imagen a video) enfocadas en un solo gesto claro por plano."
+      ],
+      "lessons": [
+        {
+          "lesson_id": "5.1",
+          "title": "Diseño de voces distintas (actuación propia o síntesis expresiva)"
+        },
+        {
+          "lesson_id": "5.2",
+          "title": "Lip-sync creíble y el poder del plano de reacción"
+        },
+        {
+          "lesson_id": "5.3",
+          "title": "Animación imagen-a-video: un solo gesto y cámara de telenovela"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "05_MODULO_5",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "06_MODULO_6",
+      "number": 6,
+      "title": "Montaje Seriado, Subtítulos de Personaje y Temporadas",
+      "duration": "2 horas",
+      "description": "Integrar imagen, voz, efectos sonoros y subtítulos diferenciados por personaje en un montaje episódico limpio, organizando archivos de temporada y publicando con transparencia sobre el uso de IA.",
+      "learning_objectives": [
+        "Aplicar subtítulos legibles codificados por color/posición para identificar quién habla sin saturar la pantalla.",
+        "Usar efectos de sonido puntuales y cortinillas de serie («Continuará...») para reforzar la serialización.",
+        "Organizar carpetas de temporada y cumplir etiquetas de transparencia de IA al publicar en plataformas."
+      ],
+      "lessons": [
+        {
+          "lesson_id": "6.1",
+          "title": "Ritmo de montaje, efectos de comedia/drama y silencio estratégico"
+        },
+        {
+          "lesson_id": "6.2",
+          "title": "Subtítulos por personaje y cortinillas de serialización"
+        },
+        {
+          "lesson_id": "6.3",
+          "title": "Archivo de temporada, publicación y transparencia sobre IA"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "06_MODULO_6",
+        "questions_count": 10
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "1.1",
+      "module_id": "01_MODULO_1",
+      "title": "¿Por qué enganchan las frutinovelas y micro-series verticales?"
+    },
+    {
+      "lesson_id": "1.2",
+      "module_id": "01_MODULO_1",
+      "title": "Arquetipos caricaturizados y dinámica de comedia o drama"
+    },
+    {
+      "lesson_id": "1.3",
+      "module_id": "01_MODULO_1",
+      "title": "Duración, ritmo episódico y expectativas realistas de producción"
+    },
+    {
+      "lesson_id": "2.1",
+      "module_id": "02_MODULO_2",
+      "title": "Ficha de personaje para series con IA: silueta, color y actitud"
+    },
+    {
+      "lesson_id": "2.2",
+      "module_id": "02_MODULO_2",
+      "title": "Mapa de relaciones dramáticas y secretos de temporada"
+    },
+    {
+      "lesson_id": "2.3",
+      "module_id": "02_MODULO_2",
+      "title": "Escenarios fijos reutilizables para producir más rápido"
+    },
+    {
+      "lesson_id": "3.1",
+      "module_id": "03_MODULO_3",
+      "title": "La estructura vertical de 4 tiempos (40 a 60 segundos)"
+    },
+    {
+      "lesson_id": "3.2",
+      "module_id": "03_MODULO_3",
+      "title": "Diálogos cortos con ritmo, pausas y acotaciones de actuación"
+    },
+    {
+      "lesson_id": "3.3",
+      "module_id": "03_MODULO_3",
+      "title": "Escaleta de 6 capítulos: cómo conectar una mini-temporada"
+    },
+    {
+      "lesson_id": "4.1",
+      "module_id": "04_MODULO_4",
+      "title": "Prompt maestro modular para mantener el mismo estilo visual"
+    },
+    {
+      "lesson_id": "4.2",
+      "module_id": "04_MODULO_4",
+      "title": "Hojas de personaje y kit de 5 expresiones dramáticas"
+    },
+    {
+      "lesson_id": "4.3",
+      "module_id": "04_MODULO_4",
+      "title": "Control de continuidad: eje de mirada, accesorios y deformaciones"
+    },
+    {
+      "lesson_id": "5.1",
+      "module_id": "05_MODULO_5",
+      "title": "Diseño de voces distintas (actuación propia o síntesis expresiva)"
+    },
+    {
+      "lesson_id": "5.2",
+      "module_id": "05_MODULO_5",
+      "title": "Lip-sync creíble y el poder del plano de reacción"
+    },
+    {
+      "lesson_id": "5.3",
+      "module_id": "05_MODULO_5",
+      "title": "Animación imagen-a-video: un solo gesto y cámara de telenovela"
+    },
+    {
+      "lesson_id": "6.1",
+      "module_id": "06_MODULO_6",
+      "title": "Ritmo de montaje, efectos de comedia/drama y silencio estratégico"
+    },
+    {
+      "lesson_id": "6.2",
+      "module_id": "06_MODULO_6",
+      "title": "Subtítulos por personaje y cortinillas de serialización"
+    },
+    {
+      "lesson_id": "6.3",
+      "module_id": "06_MODULO_6",
+      "title": "Archivo de temporada, publicación y transparencia sobre IA"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Economía de presentación",
+      "definition": "Usar objetos o arquetipos familiares permite que el público entienda el rol del personaje en menos de dos segundos."
+    },
+    {
+      "term": "Melodrama compacto",
+      "definition": "Exagerar dilemas cotidianos (traición en el refrigerador, chisme de oficina, competencia familiar) genera humor reconocible."
+    },
+    {
+      "term": "Promesa episódica",
+      "definition": "Cada capítulo debe cumplir una mini-recompensa y sembrar la razón concreta para ver la Parte 2."
+    },
+    {
+      "term": "Protagonista con defecto visible",
+      "definition": "Un héroe perfecto aburre; una falla cómica (impaciencia, orgullo, despiste) dispara el conflicto."
+    },
+    {
+      "term": "Contrapunto dramático",
+      "definition": "Un segundo personaje con energía opuesta multiplica los diálogos rápidos y las reacciones graciosas."
+    },
+    {
+      "term": "Testigo o comentarista",
+      "definition": "Un tercer personaje breve puede mirar a cámara o resumir lo absurdo de la escena para acentuar el remate."
+    },
+    {
+      "term": "Cadencia de planos",
+      "definition": "Alternar reacciones y cambios de ángulo cada pocos segundos mantiene vivo el ritmo dramático."
+    },
+    {
+      "term": "Producción por lotes",
+      "definition": "Generar todas las imágenes del capítulo antes de pasar a voces y montaje ahorra horas de retrabajo."
+    },
+    {
+      "term": "Costo realista",
+      "definition": "Es posible prototipar episodios con capas gratuitas de herramientas de texto, imagen y audio antes de pagar suscripciones."
+    },
+    {
+      "term": "Silueta distintiva",
+      "definition": "Permitir reconocer al personaje incluso en sombra gracias a su forma y proporción."
+    },
+    {
+      "term": "Ancla visual",
+      "definition": "Un accesorio fijo y un color dominante que repites textualmente en cada generación."
+    },
+    {
+      "term": "Firma verbal",
+      "definition": "Muletilla, ritmo o nivel de formalidad único que evita que todos los personajes suenen iguales."
+    },
+    {
+      "term": "Triángulo de tensión",
+      "definition": "Tres personajes donde A admira a B, B desconfía de C y C sabe un secreto de A."
+    },
+    {
+      "term": "Objetivo persistente",
+      "definition": "Una meta de temporada (ganar el puesto del frutero, esconder un mensaje, conquistar respeto)."
+    },
+    {
+      "term": "Locación ancla",
+      "definition": "El espacio principal donde ocurre el 70 % de las escenas de la temporada."
+    },
+    {
+      "term": "Continuidad de iluminación",
+      "definition": "Definir si el escenario es de mañana luminosa, atardecer cálido o noche dramática."
+    },
+    {
+      "term": "Inicio in medias res",
+      "definition": "Empezar directamente en medio de la acción o frase clave sin saludos largos."
+    },
+    {
+      "term": "Escalada en tres golpes",
+      "definition": "Cada réplica del diálogo debe subir un peldaño la tensión o el absurdo."
+    },
+    {
+      "term": "Cliffhanger limpio",
+      "definition": "Cortar justo después de abrir una duda concreta (no a mitad de palabra sin sentido)."
+    },
+    {
+      "term": "Réplica económica",
+      "definition": "Mantener cada turno de diálogo entre 6 y 15 palabras siempre que sea posible."
+    },
+    {
+      "term": "Acotación actoral",
+      "definition": "Indicar la emoción y el gesto justo antes de la línea para alinear voz e imagen."
+    },
+    {
+      "term": "Arco de temporada",
+      "definition": "La pregunta principal que se mantiene viva desde el episodio 1 hasta el final."
+    },
+    {
+      "term": "Falso culpable o giro",
+      "definition": "Un desvío breve en mitad de la temporada que renueva la curiosidad del público."
+    },
+    {
+      "term": "Bloque fijo de identidad",
+      "definition": "Descripción literal invariable del personaje, su accesorio y el estilo de render."
+    },
+    {
+      "term": "Bloque variable de plano",
+      "definition": "Únicamente la acción, la emoción y el encuadre que cambian en esa toma específica."
+    },
+    {
+      "term": "Hoja de referencia (Turnaround)",
+      "definition": "Vista frontal, tres cuartos y lateral del mismo personaje sobre fondo liso."
+    },
+    {
+      "term": "Kit de reacciones",
+      "definition": "Banco de expresiones fuertes listas para recortar o animar en momentos clave."
+    },
+    {
+      "term": "Dirección de mirada",
+      "definition": "Si A mira hacia la derecha en su plano, B debe mirar hacia la izquierda en el contraplano."
+    },
+    {
+      "term": "Filtro previo de calidad",
+      "definition": "Descartar o regenerar imágenes con accesorios duplicados o extremidades deformadas antes de animar."
+    },
+    {
+      "term": "Contraste tímbrico",
+      "definition": "Combinar una voz grave y pausada con otra más aguda y acelerada."
+    },
+    {
+      "term": "Limpieza de pista",
+      "definition": "Grabar o exportar cada línea en archivos numerados (E01_L01_Fresa.wav) para ordenar el montaje."
+    },
+    {
+      "term": "Lip-sync focal",
+      "definition": "Reservar la sincronización labial para las frases más importantes y ganchos del capítulo."
+    },
+    {
+      "term": "Plano de reacción",
+      "definition": "Mostrar al oyente abriendo los ojos o frunciendo el ceño mientras el diálogo continúa en off."
+    },
+    {
+      "term": "Regla de un gesto",
+      "definition": "Una micro-acción por clip produce resultados mucho más limpios y controlables."
+    },
+    {
+      "term": "Zoom dramático en edición",
+      "definition": "Aplicar escala clave en el editor da exactitud rítmica al golpe cómico o dramático."
+    },
+    {
+      "term": "Jerarquía sonora",
+      "definition": "1) Voces nítidas, 2) efectos puntuales de acento, 3) música suave por debajo."
+    },
+    {
+      "term": "Silencio cómico o dramático",
+      "definition": "Cortar la música un instante justo antes del giro o chiste para potenciar su impacto."
+    },
+    {
+      "term": "Subtítulo de personaje",
+      "definition": "Tipografía legible con acento de color constante por protagonista, ubicada en zona segura."
+    },
+    {
+      "term": "Cortinilla de cierre",
+      "definition": "Placa breve con «Capítulo X — Continuará...» que unifica visualmente toda la temporada."
+    },
+    {
+      "term": "Estructura de temporada",
+      "definition": "Separar activos compartidos (biblia, fondos, expresiones) de los archivos de cada capítulo."
+    },
+    {
+      "term": "Transparencia sintética",
+      "definition": "Utilizar las etiquetas oficiales de contenido creado con IA que exigen las plataformas."
+    }
+  ],
+  "references": [
+    {
+      "citation": "Pixar in a Box / Khan Academy. (s. f.). The Art of Storytelling. https://www.khanacademy.org/computing/pixar/storytelling",
+      "title": "Pixar in a Box / Khan Academy",
+      "url": "https://www.khanacademy.org/computing/pixar/storytelling"
+    },
+    {
+      "citation": "Runway Research & Academy. (s. f.). Gen-3 & Character Consistency Guides. https://academy.runwayml.com/",
+      "title": "Runway Research & Academy",
+      "url": "https://academy.runwayml.com/"
+    },
+    {
+      "citation": "ElevenLabs Documentation. (s. f.). Voice Design & Expressive Speech Best Practices. https://elevenlabs.io/docs",
+      "title": "ElevenLabs Documentation",
+      "url": "https://elevenlabs.io/docs"
+    },
+    {
+      "citation": "OpenAI Help Center. (s. f.). Prompt Engineering & Safety Practices for Creative Media. https://help.openai.com/",
+      "title": "OpenAI Help Center",
+      "url": "https://help.openai.com/"
+    },
+    {
+      "citation": "YouTube Help. (s. f.). Disclosing altered or synthetic content. https://support.google.com/youtube/",
+      "title": "YouTube Help",
+      "url": "https://support.google.com/youtube/"
+    },
+    {
+      "citation": "TikTok Support. (s. f.). Labeling AI-generated content. https://support.tiktok.com/",
+      "title": "TikTok Support",
+      "url": "https://support.tiktok.com/"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "01_MODULO_1",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "02_MODULO_2",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "03_MODULO_3",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "04_MODULO_4",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "05_MODULO_5",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "06_MODULO_6",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "EXAMEN_FINAL",
+      "type": "final_quiz",
+      "questions_count": 10
+    }
+  ]
+}

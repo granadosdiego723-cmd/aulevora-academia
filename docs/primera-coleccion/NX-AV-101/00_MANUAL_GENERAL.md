@@ -136,7 +136,7 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 | **3** | **Creación de imágenes y personajes** | 3.1 Diseño de personajes con rasgos claros y repetibles<br>3.2 Construcción de ambientes, escenarios y dirección artística<br>3.3 Referencias visuales, *keyframes* y consistencia entre escenas | L3.1: 30 min · L3.2: 30 min · L3.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **4** | **Generación de video** | 4.1 Instrucciones efectivas para generar secuencias en movimiento<br>4.2 Movimiento de cámara, acción de personajes, iluminación y composición<br>4.3 Revisión de artefactos, control de calidad y organización de clips | L4.1: 30 min · L4.2: 30 min · L4.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **5** | **Edición y publicación** | 5.1 Montaje audiovisual, ritmo, cortes y coherencia visual<br>5.2 Música, sonido, narración y subtítulos accesibles<br>5.3 Formatos verticales y horizontales, exportación y presentación final | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **Total** | **5 módulos · 15 lecciones** | **5 actividades prácticas · 5 evaluaciones de módulo · 1 examen diagnóstico · 1 práctica integradora opcional · 1 examen final** | **600 minutos lectivos estructurados** | **10 h** |
+| **Total** | **5 módulos · 15 lecciones** | **5 actividades prácticas · 5 evaluaciones de módulo · 1 examen diagnóstico · 1 la evaluación final · 1 examen final** | **600 minutos lectivos estructurados** | **10 h** |
 
 ---
 
@@ -179,7 +179,7 @@ Utiliza esta lista de verificación para registrar tu avance autogestivo:
 | **Módulo 3** | Lecciones 3.1–3.3 · Actividad práctica · Evaluación M3 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
 | **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
 | **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Cierre** | Práctica integradora opcional (Video Corto Terminado + Guion + Ficha) | ___/___/20__ | ___ / 100 (40 %) | |
+| **Cierre** | la evaluación final (Video Corto Terminado + Guion + Ficha) | ___/___/20__ | ___ / 100 (40 %) | |
 | **Cierre** | Examen Final Integrador (20 reactivos) | ___/___/20__ | ___ / 20 | |
 | **Resultado** | **Calificación final integrada (mínima propuesta: 70/100)** | ___/___/20__ | **___ / 100** | |
 

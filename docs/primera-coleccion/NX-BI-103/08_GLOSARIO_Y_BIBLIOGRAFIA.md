@@ -71,7 +71,7 @@
 
 Una vez concluido **AU-BI-103: Marketing Digital para Principiantes**, puedes profundizar de forma gratuita y ordenada siguiendo esta ruta sugerida:
 
-1. **Aplicar tu Plan Básico durante 60 días reales:** Antes de tomar cinco cursos nuevos, ejecuta tu práctica integradora opcional, registra tus primeros 4–5 KPIs reales y realiza al menos dos ciclos mensuales de ajuste.
+1. **Aplicar tu Plan Básico durante 60 días reales:** Antes de tomar cinco cursos nuevos, ejecuta la evaluación final, registra tus primeros 4–5 KPIs reales y realiza al menos dos ciclos mensuales de ajuste.
 2. **Profundizar en estrategia integral gratuita:** Completa el *Curso de Certificación en Marketing Digital* de **HubSpot Academy** en español (`https://academy.hubspot.com/es/courses/digital-marketing`) o en inglés (`https://academy.hubspot.com/courses/digital-marketing`) para complementar el enfoque *inbound*.
 3. **Dominar el SEO desde la fuente oficial:** Lee periódicamente la documentación de **Google Search Central** (`https://developers.google.com/search/docs/fundamentals/seo-starter-guide`) y practica interpretando los reportes de rendimiento de **Google Search Console**.
 4. **Fortalecer la alfabetización en datos:** Explora los artículos oficiales de **Google Analytics Help** sobre eventos clave y reportes de adquisición para mejorar tus decisiones basadas en evidencia.

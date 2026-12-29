@@ -22,7 +22,7 @@
 | **Duración total** | 12 horas (6 módulos × 2 horas; 18 lecciones en total) |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
 | **Requisitos previos** | Ninguno en programación ni en matemáticas avanzadas; solo manejo básico de navegador web y procesador de textos |
-| **Costo obligatorio de herramientas** | Ninguno (todas las prácticas y la práctica integradora opcional se realizan con recursos gratuitos o alternativas sin costo) |
+| **Costo obligatorio de herramientas** | Ninguno (todas las prácticas y la evaluación final se realizan con recursos gratuitos o alternativas sin costo) |
 | **Validez académica** | Formación continua de AULEVORA — Academia Digital. **No cuenta con RVOE, acreditación oficial ni reconocimiento externo.** |
 | **Fecha de consulta documental** | `2026-12-26` |
 
@@ -44,7 +44,7 @@ Dentro de la escuela **AULEVORA & TECHNOLOGY**, el curso **AU-AI-101: Introducci
 
 A lo largo de seis módulos progresivos (tres lecciones por módulo, 18 lecciones en total), el estudiante transita desde la diferenciación entre programación tradicional, automatización e inteligencia artificial hasta los fundamentos de datos, algoritmos, modelos, aprendizaje automático (*Machine Learning*), aprendizaje profundo (*Deep Learning*) e inteligencia artificial generativa. En la segunda mitad del curso, el participante desarrolla habilidades prácticas en ingeniería de instrucciones (*prompting*), analiza aplicaciones cotidianas reales, aprende a detectar limitaciones como las alucinaciones o confabulaciones (NIST, 2024) e incorpora principios internacionales de privacidad, ética y supervisión humana (UNESCO, 2021; OECD, 2019/2024; NIST, 2023).
 
-El recorrido culmina con un **Práctica integradora opcional práctico**, diseñado para completarse sin herramientas de pago obligatorias, en el cual el estudiante diseña, prueba, verifica y documenta un flujo de trabajo responsable asistido por IA para resolver una necesidad real de estudio, organización personal o comunicación.
+El recorrido culmina con un **la evaluación final práctico**, diseñado para completarse sin herramientas de pago obligatorias, en el cual el estudiante diseña, prueba, verifica y documenta un flujo de trabajo responsable asistido por IA para resolver una necesidad real de estudio, organización personal o comunicación.
 
 ---
 
@@ -136,7 +136,7 @@ Cada módulo tiene una duración total estimada de **2 horas (120 minutos)**, di
 | **4** | **Inteligencia Artificial Generativa y Modelos de Lenguaje** | Aprender → Aplicar | 4.1 ¿Qué es la IA generativa?<br>4.2 Modelos Grandes de Lenguaje (LLM)<br>4.3 Herramientas actuales gratuitas y multimodalidad | Inteligencia artificial generativa; modelos de lenguaje y herramientas actuales | **2 h** |
 | **5** | **Ingeniería de Instrucciones (Prompts) y Aplicaciones Prácticas** | Aplicar | 5.1 Anatomía de un prompt efectivo<br>5.2 Técnicas esenciales de prompting<br>5.3 Aplicaciones prácticas en estudio y productividad | Ingeniería de instrucciones (prompts); aplicaciones prácticas | **2 h** |
 | **6** | **Limitaciones, Ética, Privacidad y Uso Responsable** | Aplicar → Crear | 6.1 Limitaciones, errores y alucinaciones<br>6.2 Privacidad, datos y seguridad cotidiana<br>6.3 Ética, impacto ambiental y supervisión humana | Limitaciones, errores y alucinaciones; privacidad, ética y uso responsable; preparación del proyecto | **2 h** |
-| **Integración** | **Evaluación diagnóstica, Examen final y Práctica integradora opcional** | Crear | *Evaluación transversal integrada en el cierre del curso* | Proyecto práctico con IA sin herramientas de pago obligatorias | *Incluido en seguimiento de cierre* |
+| **Integración** | **Evaluación diagnóstica, Examen final y la evaluación final** | Crear | *Evaluación transversal integrada en el cierre del curso* | Proyecto práctico con IA sin herramientas de pago obligatorias | *Incluido en seguimiento de cierre* |
 | | | | **TOTAL CURRICULAR** | **6 módulos · 18 lecciones · 6 actividades · 6 cuestionarios · 1 proyecto** | **12 horas** |
 
 ---
@@ -184,13 +184,13 @@ Utiliza esta tabla para registrar tu avance autogestivo a lo largo de las 12 hor
 | **Módulo 5:** Prompts y aplicaciones | 2 h | [ ] 5.1 [ ] 5.2 [ ] 5.3 | [ ] Completada | [ ] 5 preguntas | ___/___/___ | Act: ___/5 · Eval: ___/5 |
 | **Módulo 6:** Limitaciones, ética y privacidad | 2 h | [ ] 6.1 [ ] 6.2 [ ] 6.3 | [ ] Completada | [ ] 5 preguntas | ___/___/___ | Act: ___/5 · Eval: ___/5 |
 | **Examen final integrador** | 25 min | Repaso general | N/A | [ ] 20 preguntas | ___/___/___ | ___ / 20 |
-| **Práctica integradora opcional** | Integrado | Guía de proyecto | [ ] Entregado | [ ] Rúbrica (100 pts) | ___/___/___ | ___ / 100 |
+| **la evaluación final** | Integrado | Guía de proyecto | [ ] Entregado | [ ] Rúbrica (100 pts) | ___/___/___ | ___ / 100 |
 
 **Cálculo orientativo de calificación final:**
 - Actividades prácticas (30 %): `(Suma de 6 actividades / 30) × 30` = _____
 - Evaluaciones de módulo (15 %): `(Suma de 6 cuestionarios / 30) × 15` = _____
 - Examen final (15 %): `(Aciertos examen final / 20) × 15` = _____
-- Práctica integradora opcional (40 %): `(Puntaje rúbrica / 100) × 40` = _____
+- la evaluación final (40 %): `(Puntaje rúbrica / 100) × 40` = _____
 - **Calificación total propuesta:** _____ / 100 *(Meta sugerida: ≥ 70)*
 
 ---

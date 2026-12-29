@@ -293,7 +293,7 @@ Vas a grabar tres entrevistas en un parque y dos escenas en interiores durante u
 **Carpeta de preproducción simplificada para una microcápsula de 60 a 90 segundos**
 
 ### Propósito
-Diseñar de principio a fin la preproducción de un video breve propio (que además podrás reutilizar como base para la Práctica integradora opcional del curso), aplicando concepto, guion de dos columnas, lista de planos y plan de rodaje.
+Diseñar de principio a fin la preproducción de un video breve propio (que además podrás reutilizar como base para la evaluación final del curso), aplicando concepto, guion de dos columnas, lista de planos y plan de rodaje.
 
 ### Materiales necesarios (gratuitos)
 - Procesador de texto o hoja de cálculo gratuita (LibreOffice, Google Docs/Sheets o editor de texto).

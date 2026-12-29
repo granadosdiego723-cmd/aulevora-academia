@@ -7,7 +7,8 @@ export type CollectionCourseCode =
   | 'NX-WR-101'
   | 'NX-AV-101'
   | 'NX-TK-101'
-  | 'NX-LR-101';
+  | 'NX-LR-101'
+  | 'NX-SA-101';
 
 export interface CollectionCourseBridge {
   /** Internal canonical storage key (preserved for 100% Firestore backward compatibility) */
@@ -61,6 +62,21 @@ export const COLLECTION_COURSE_BRIDGES: CollectionCourseBridge[] = [
     schoolName: 'AULEVORA Design & Creative',
     schoolId: 'design-creative',
     accentHex: '#00B8D9',
+    totalModules: 6,
+    durationHours: 12,
+    priceMxn: COURSE_PRICE_MXN,
+    priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
+  },
+  {
+    collectionCode: 'NX-SA-101',
+    officialCode: 'AU-SA-101',
+    catalogCourseId: 'med-series-animadas-ia',
+    catalogCode: 'AU-SA-101',
+    title: 'Creación de Series Animadas con IA para Redes Sociales',
+    schoolName: 'AULEVORA Media & Production',
+    schoolId: 'media-production',
+    accentHex: '#F97316',
     totalModules: 6,
     durationHours: 12,
     priceMxn: COURSE_PRICE_MXN,

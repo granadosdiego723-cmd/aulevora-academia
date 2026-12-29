@@ -2,7 +2,7 @@
 
 ---
 
-# EVALUACIONES Y PRÁCTICA INTEGRADORA OPCIONAL
+# EVALUACIONES Y la evaluación final
 ## Creación de Contenido para TikTok con Inteligencia Artificial (`AU-TK-101`)
 
 > **Modalidad 100 % autogestiva:** La evaluación final oficial de acreditación se presenta dentro de la plataforma (10 preguntas de escenario en servidor, mínimo 7 / 10, intentos ilimitados gratuitos) para emitir tu constancia digital PDF con folio verificable. La práctica integradora y las pruebas de referencia de este documento son **totalmente opcionales y de autoevaluación**, sin envíos ni revisión docente requerida.
@@ -26,7 +26,7 @@ Antes de recorrer los seis módulos, responde mentalmente o en una libreta:
 
 ---
 
-## 2. Práctica integradora opcional (3 modalidades libres)
+## 2. Evaluación de cierre del programa
 
 Elige **una sola modalidad** si deseas aplicar de forma práctica todo lo aprendido en `AU-TK-101`. **No existe entrega obligatoria ni calificación docente**; puedes conservar tu trabajo para tu portafolio personal.
 

@@ -206,6 +206,102 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     ]
   },
   {
+    "courseCode": "NX-SA-101",
+    "officialCode": "AU-SA-101",
+    "docKey": "01_MODULO_1",
+    "moduleNumber": 1,
+    "moduleTitle": "Anatomía de las Micro-Series Animadas (Tipo Frutinovelas)",
+    "filename": "AU-SA-101_Modulo_1_Anatomia_De_Las_Micro_Series.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_1_Anatomia_De_Las_Micro_Series.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 260,
+    "highlights": [
+      "¿Por qué enganchan las frutinovelas y micro-series verticales?",
+      "Arquetipos caricaturizados y dinámica de comedia o drama",
+      "Duración, ritmo episódico y expectativas realistas de producción"
+    ]
+  },
+  {
+    "courseCode": "NX-SA-101",
+    "officialCode": "AU-SA-101",
+    "docKey": "02_MODULO_2",
+    "moduleNumber": 2,
+    "moduleTitle": "Biblia de Temporada, Elenco Antropomórfico y Escenarios Fijos",
+    "filename": "AU-SA-101_Modulo_2_Biblia_De_Temporada_Elenco_Antropomorfico.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_2_Biblia_De_Temporada_Elenco_Antropomorfico.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 259,
+    "highlights": [
+      "Ficha de personaje para series con IA: silueta, color y actitud",
+      "Mapa de relaciones dramáticas y secretos de temporada",
+      "Escenarios fijos reutilizables para producir más rápido"
+    ]
+  },
+  {
+    "courseCode": "NX-SA-101",
+    "officialCode": "AU-SA-101",
+    "docKey": "03_MODULO_3",
+    "moduleNumber": 3,
+    "moduleTitle": "Guion Episódico, Ganchos de Drama y Cliffhangers",
+    "filename": "AU-SA-101_Modulo_3_Guion_Episodico_Ganchos_De_Drama.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_3_Guion_Episodico_Ganchos_De_Drama.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 259,
+    "highlights": [
+      "La estructura vertical de 4 tiempos (40 a 60 segundos)",
+      "Diálogos cortos con ritmo, pausas y acotaciones de actuación",
+      "Escaleta de 6 capítulos: cómo conectar una mini-temporada"
+    ]
+  },
+  {
+    "courseCode": "NX-SA-101",
+    "officialCode": "AU-SA-101",
+    "docKey": "04_MODULO_4",
+    "moduleNumber": 4,
+    "moduleTitle": "Hojas de Personaje, Expresiones y Continuidad Entre Capítulos",
+    "filename": "AU-SA-101_Modulo_4_Hojas_De_Personaje_Expresiones_Y.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_4_Hojas_De_Personaje_Expresiones_Y.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 260,
+    "highlights": [
+      "Prompt maestro modular para mantener el mismo estilo visual",
+      "Hojas de personaje y kit de 5 expresiones dramáticas",
+      "Control de continuidad: eje de mirada, accesorios y deformaciones"
+    ]
+  },
+  {
+    "courseCode": "NX-SA-101",
+    "officialCode": "AU-SA-101",
+    "docKey": "05_MODULO_5",
+    "moduleNumber": 5,
+    "moduleTitle": "Voces Expresivas, Lip-Sync y Animación de Reacciones",
+    "filename": "AU-SA-101_Modulo_5_Voces_Expresivas_Lip_Sync_Y.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_5_Voces_Expresivas_Lip_Sync_Y.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 259,
+    "highlights": [
+      "Diseño de voces distintas (actuación propia o síntesis expresiva)",
+      "Lip-sync creíble y el poder del plano de reacción",
+      "Animación imagen-a-video: un solo gesto y cámara de telenovela"
+    ]
+  },
+  {
+    "courseCode": "NX-SA-101",
+    "officialCode": "AU-SA-101",
+    "docKey": "06_MODULO_6",
+    "moduleNumber": 6,
+    "moduleTitle": "Montaje Seriado, Subtítulos de Personaje y Temporadas",
+    "filename": "AU-SA-101_Modulo_6_Montaje_Seriado_Subtitulos_De_Personaje.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_6_Montaje_Seriado_Subtitulos_De_Personaje.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 260,
+    "highlights": [
+      "Ritmo de montaje, efectos de comedia/drama y silencio estratégico",
+      "Subtítulos por personaje y cortinillas de serialización",
+      "Archivo de temporada, publicación y transparencia sobre IA"
+    ]
+  },
+  {
     "courseCode": "NX-MP-101",
     "officialCode": "AU-MP-101",
     "docKey": "01_MODULO_1",

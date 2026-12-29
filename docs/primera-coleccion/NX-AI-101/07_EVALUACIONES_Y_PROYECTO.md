@@ -5,7 +5,7 @@
 # EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
 ## AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 
-> **Nota académica:** Este documento reúne el **Examen Diagnóstico** (formativo, sin peso en calificación), el **Práctica integradora opcional** (40 % de la calificación final), su **Rúbrica analítica (100 puntos)**, el **Examen Final integrador** (20 reactivos inéditos, 15 % de la calificación final) y la **Clave de respuestas separada para el equipo docente**. Todo el sistema constituye una propuesta interna de educación continua y no cuenta con RVOE ni acreditación oficial externa.
+> **Nota académica:** Este documento reúne el **Examen Diagnóstico** (formativo, sin peso en calificación), el **la evaluación final** (40 % de la calificación final), su **Rúbrica analítica (100 puntos)**, el **Examen Final integrador** (20 reactivos inéditos, 15 % de la calificación final) y la **Clave de respuestas separada para el equipo docente**. Todo el sistema constituye una propuesta interna de educación continua y no cuenta con RVOE ni acreditación oficial externa.
 
 ---
 
@@ -105,7 +105,7 @@ Si entregas un informe escolar o laboral apoyándote en una herramienta de IA y 
 
 ---
 
-## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
+## 2. Evaluación de cierre del programa
 
 ### 1. Nombre del proyecto
 **Mi Copiloto Responsable: Diseño, Prueba y Verificación de un Flujo de Trabajo Práctico con IA (sin herramientas de pago)**

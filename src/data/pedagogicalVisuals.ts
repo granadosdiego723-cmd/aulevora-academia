@@ -306,6 +306,69 @@ export const COURSE_PEDAGOGICAL_KITS: Record<CollectionCourseCode, CoursePedagog
     },
   },
 
+  'NX-SA-101': {
+    courseCode: 'NX-SA-101',
+    diagramId: 'design_hierarchy',
+    diagramTitle: 'Estructura de una micro-serie animada (Frutinovela)',
+    diagramSubtitle: 'Del elenco fijo y el cliffhanger al montaje vertical seriado',
+    diagramTakeaways: [
+      'Usa 2 a 4 personajes opuestos con ancla visual y firma verbal reconocible.',
+      'Mantén 2 o 3 escenarios fijos y separa Bloque Fijo / Bloque Variable en tus prompts.',
+      'Combina lip-sync focal con planos de reacción y subtítulos en zona segura.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Un set de comedia clásica',
+      concept: 'Biblia de serie y escenarios fijos',
+      everydayImage: 'En una sitcom, casi todo ocurre en el mismo café o sala con 3 o 4 personajes inolvidables.',
+      explanation: 'Mantener pocas locaciones y rasgos fijos permite reconocer la serie al instante y ahorra horas de producción.',
+      limitNote: 'Límite: no repitas el mismo conflicto plano; haz evolucionar secretos y relaciones.',
+    },
+    comparison: {
+      title: 'Video suelto vs. Micro-serie episódica',
+      scenario: 'Quieres construir una audiencia que regrese cada semana por tus personajes.',
+      wrongLabel: 'Clips aislados sin conexión',
+      wrongExample: 'Cambiar personajes, voces y estilo visual en cada publicación.',
+      wrongWhy: 'El público no recuerda quién es quién ni tiene motivos para seguir la historia.',
+      rightLabel: 'Mini-temporada con continuidad',
+      rightExample: 'Elenco fijo, 3 escenarios constantes, gancho en 0–3 s y cierre con «Continuará...».',
+      rightWhy: 'Crea reconocimiento inmediato y hábito de retorno capítulo tras capítulo.',
+    },
+    flashcards: [
+      { front: '¿Qué es un ancla visual?', back: 'Un accesorio o color fijo que ayuda a reconocer al personaje entre capítulos.', hint: 'Continuidad de elenco.' },
+      { front: '¿Qué es la regla de un gesto?', back: 'Pedir una sola micro-acción por clip imagen-a-video para evitar deformaciones.', hint: 'Animación limpia.' },
+      { front: '¿Qué es un cliffhanger limpio?', back: 'Cerrar resolviendo el micro-momento pero abriendo una pregunta concreta hacia la Parte siguiente.', hint: 'Retención seriada.' },
+    ],
+    orderActivity: {
+      title: 'Ordena el flujo de un episodio de serie animada',
+      instruction: 'Organiza las etapas de producción por lotes.',
+      correctOrder: [
+        { id: 'sa-1', text: 'Escribir guion corto de 4 tiempos con acotaciones de emoción.' },
+        { id: 'sa-2', text: 'Generar imágenes con Bloque Fijo y revisar continuidad de miradas.' },
+        { id: 'sa-3', text: 'Grabar/generar voces contrastantes y animar gestos puntuales.' },
+        { id: 'sa-4', text: 'Montar con subtítulos por personaje, acentos sonoros y etiqueta de IA.' },
+      ],
+      successExplanation: 'Correcto: producir por lotes mantiene la continuidad visual y vocal entre capítulos.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: Bloque Fijo vs. Bloque Variable',
+      instruction: 'Ubica cada dato del prompt maestro donde corresponde.',
+      categories: ['Bloque Fijo (toda la temporada)', 'Bloque Variable (cambia por plano)'],
+      items: [
+        { id: 'sa-c1', item: 'Accesorio insignia y color dominante del protagonista.', correctCategory: 'Bloque Fijo (toda la temporada)', explanation: 'Mantiene reconocible al personaje en cada capítulo.' },
+        { id: 'sa-c2', item: 'Emoción facial y dirección de mirada de la escena actual.', correctCategory: 'Bloque Variable (cambia por plano)', explanation: 'Varía según el diálogo y el plano/contraplano.' },
+        { id: 'sa-c3', item: 'Estética 3D estilizada y paleta global de iluminación.', correctCategory: 'Bloque Fijo (toda la temporada)', explanation: 'Unifica visualmente todos los episodios.' },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error de continuidad',
+      scenario: 'Escena 1: Fresa mira a la derecha. Escena 2 (contraplano): Aguacate también mira a la derecha.',
+      options: [
+        { id: 'sa-e1', label: 'El eje de mirada no se cruza: parece que ambos miran a la pared.', isError: true, explanation: 'En plano y contraplano, las miradas deben oponerse (derecha vs. izquierda).' },
+        { id: 'sa-e2', label: 'Usar subtítulos con buen contraste en zona segura.', isError: false, explanation: 'Eso mejora la legibilidad en móvil.' },
+      ],
+    },
+  },
+
   'NX-MP-101': {
     courseCode: 'NX-MP-101',
     diagramId: 'video_storyboard',
@@ -1159,6 +1222,35 @@ export const COURSE_DECISION_SIMULATIONS: Record<CollectionCourseCode, DecisionS
         isOptimal: false,
         feedback:
           'Más colores y fuentes rompen la unidad visual y dificultan la lectura rápida en celular.',
+      },
+      {
+        id: 'ds-s2',
+        label:
+          'Limpiar el fondo con espacio en blanco (60%), definir 1 título protagonista, 1 dato clave destacado y máximo 2 familias tipográficas con alto contraste.',
+        isOptimal: true,
+        feedback:
+          '¡Decisión de diseño acertada! La jerarquía clara y el espacio negativo guían la mirada al mensaje principal en segundos.',
+      },
+      {
+        id: 'ds-s3',
+        label: 'Reducir los márgenes al mínimo para que quepa todo el texto.',
+        isOptimal: false,
+        feedback:
+          'Eliminar márgenes genera saturación visual; sintetizar el mensaje es siempre mejor que apretar texto.',
+      },
+    ],
+  },
+  'NX-SA-101': {
+    title: 'Auditoría de episodio: Corrige una escena de frutinovela',
+    purpose: 'Aplicar continuidad de mirada, regla de un gesto y subtítulos en zona segura.',
+    scenario:
+      'En el capítulo 2 de tu serie animada, ambos personajes miran al mismo lado al discutir y los subtítulos quedan tapados por la descripción de la app.',
+    choices: [
+      {
+        id: 'ds-s1',
+        label: 'Agregar 3 colores neón más y acelerar el audio al doble.',
+        isOptimal: false,
+        feedback: 'Empeora la lectura y rompe la continuidad visual del episodio.',
       },
       {
         id: 'ds-s2',

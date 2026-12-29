@@ -1,11 +1,11 @@
 > **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
 > **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
-# Evaluaciones y Práctica integradora opcional — `AU-DS-101`
+# Evaluaciones y evaluación final — `AU-DS-101`
 
 **Curso:** Fundamentos del Diseño Gráfico desde Cero  
 **Escuela:** AULEVORA DESIGN & CREATIVE | **Nivel:** AULEVORA 01 STARTER  
-**Esquema de ponderación:** Actividades prácticas modulares (30 %) · Evaluaciones modulares y examen final (30 %) · Práctica integradora opcional (40 %) · Calificación mínima aprobatoria propuesta: **70 / 100**.
+**Esquema de ponderación:** Actividades prácticas modulares (30 %) · Evaluaciones modulares y examen final (30 %) · evaluación final (40 %) · Calificación mínima aprobatoria propuesta: **70 / 100**.
 
 ---
 
@@ -95,81 +95,6 @@
 
 ---
 
-## Parte 2: Práctica integradora opcional (40 % de la calificación final)
-
-### 1. Título y contexto
-**Práctica integradora opcional: Identidad Visual Básica y Kit de Piezas Gráficas para un Proyecto o Emprendimiento**
-
-Este proyecto culmina el método **Aprender → Aplicar → Crear** de `AU-DS-101`. En lugar de entregas aisladas, construirás un sistema visual real y coherente desde la planificación comunicativa hasta la exportación multiformato, utilizando exclusivamente herramientas gratuitas y documentando cada decisión con criterios objetivos.
-
-### 2. Propósito integrador
-Demostrar el dominio integrado de los seis módulos del curso —comunicación visual, composición y jerarquía, tipografía funcional, color armónico y accesible (WCAG 2.2), composición fotográfica, formatos técnicos de exportación e identidad visual coherente— mediante un caso práctico completo apto para portafolio inicial.
-
-### 3. Escenario o caso base
-Elige **una sola** de las siguientes dos rutas:
-- **Ruta A — Proyecto propio real:** Un emprendimiento personal o familiar, iniciativa comunitaria, proyecto escolar, podcast, club cultural o marca personal que realmente necesite una identidad visual básica.
-- **Ruta B — Caso didáctico asignado (elige uno de los 3):**
-  1. ***Verde Raíz* (Tienda y taller de huertos urbanos en casa):** Audiencia joven-adulta urbana interesada en sostenibilidad; busca proyectar frescura, orden y cercanía.
-  2. ***Pulso Lector* (Club y librería independiente digital/local):** Audiencia de 16 a 35 años apasionada por la lectura y charlas culturales; busca proyectar calidez editorial y modernidad.
-  3. ***Taller Órbita* (Espacio comunitario de robótica y ciencia para jóvenes):** Audiencia de 13 a 20 años y docentes; busca proyectar claridad tecnológica, energía y accesibilidad.
-
-### 4. Herramientas gratuitas sugeridas y equivalencias
-El proyecto es **100 % realizable sin pagar licencias**:
-- **Logotipo vectorial (`SVG`) y `PNG transparente`:** **Inkscape** (`inkscape.org`), **Penpot** (`penpot.app`) o **Figma** (plan gratuito, `figma.com`). *(Recuerda: Canva Free no exporta SVG ni fondo transparente, por lo que deberás crear el logotipo en una de estas tres opciones gratuitas y luego, si deseas maquetar las piezas en Canva Free, importar allí tu PNG transparente).*
-- **Paleta y accesibilidad:** **Adobe Color** (`color.adobe.com`) y **WebAIM Contrast Checker** (`webaim.org/resources/contrastchecker/`).
-- **Edición fotográfica (si se requiere):** **GIMP** (`gimp.org`) o **Photopea** (`photopea.com`).
-- **Maquetación de la mini guía y del kit de piezas:** **Figma** (plan gratuito), **Penpot**, **Inkscape** o **Canva Free**.
-
-### 5. Requisitos técnicos y actividades prácticas opcionales obligatorios
-Debes entregar una carpeta organizada (o paquete comprimido `.zip`) con **exactamente 6 componentes verificables**:
-
-1. **Mini Brief de Comunicación Visual (1 página en PDF o texto integrado en la presentación):** Emisor, nombre del proyecto, audiencia objetivo, tono/personalidad (3 adjetivos), mensaje central y canales de aplicación.
-2. **Logotipo vectorial y variantes (carpeta `01_Logotipo`):**
-   - Logotipo sencillo (tipográfico, monograma o imagotipo geométrico) en versión principal (color), versión positiva (oscuro sobre claro) y versión negativa (blanco sobre oscuro).
-   - Archivos obligatorios: al menos `logo-principal.svg` (vectorial real) y `logo-principal-transparente.png` (mínimo 800 px de ancho, fondo verdaderamente transparente).
-3. **Mini Guía de Identidad Visual (*Brand Board*, 1 o 2 páginas en PDF `02_Mini_Guia_Identidad.pdf`):**
-   - Logotipo con sus variantes y área de respeto indicada.
-   - Paleta oficial de **5 colores** (neutro claro, neutro oscuro, primario, secundario, acento) con códigos **HEX**, roles, proporción sugerida y **tabla de auditoría WCAG 2.2** con al menos **4 pares verificados en WebAIM** (texto normal ≥ 4.5:1; texto grande/gráficos ≥ 3:1).
-   - Sistema tipográfico de **1 o 2 familias gratuitas** (con muestra de H1, H2, Body, Caption, interlineados y prueba de caracteres en español `á, é, í, ó, ú, ñ, ü, ¿, ¡`).
-   - Definición breve del estilo gráfico de apoyo (bordes, botones, íconos y criterio fotográfico).
-4. **Kit de 4 Piezas Gráficas Coherentes (carpeta `03_Kit_Piezas`):** Todas aplicando fielmente la identidad y reorganizando la retícula según el soporte:
-   - **Pieza 1 — Publicación para redes sociales (`1080 × 1080 px` o `1080 × 1350 px`)** con integración fotográfica (encuadre proporcional + contraste texto-imagen legible), exportada en **PNG** y en **JPG** (para comparar peso).
-   - **Pieza 2 — Historia vertical (`1080 × 1920 px`)** adaptando la misma campaña/mensaje respetando zonas seguras arriba y abajo, exportada en **PNG** o **JPG**.
-   - **Pieza 3 — Encabezado panorámico digital (`1920 × 1080 px` o portada `16:9`)** con composición asimétrica o dividida, exportada en **JPG** o **PNG**.
-   - **Pieza 4 — Pieza informativa o de contacto imprimible (`Volante A4/Carta` o `Tarjeta de presentación 90 × 50 mm` anverso/reverso)** con retícula clara, márgenes seguros y exportada en **PDF** (PDF Print o PDF vectorial).
-5. **Tabla de Control Técnico de Exportación (integrada al final del PDF o archivo separado):** Lista de todos los archivos entregados indicando formato, naturaleza (raster/vectorial), dimensiones, modelo de color, herramienta gratuita utilizada y justificación de uso.
-6. **Nota breve de reflexión y transferencia (100–150 palabras):** Explica qué herramientas gratuitas combinaste y cómo podrías trasladar este mismo sistema a otra herramienta sin perder fidelidad.
-
-### 6. Etapas de ejecución paso a paso
-- **Etapa 1 — Definición y bocetado:** Redacta el mini brief y dibuja en papel 3 bocetos rápidos de logotipo y la estructura (retícula) de tus 4 piezas.
-- **Etapa 2 — Sistema base (color + tipografía + logo):** Elige tu par tipográfico en Google Fonts, construye y audita tu paleta en Adobe Color + WebAIM, y traza tu logotipo vectorial en Inkscape, Penpot o Figma.
-- **Etapa 3 — Mini Guía de Identidad:** Maqueta el *Brand Board* con todos los datos técnicos y verifica las pruebas de reducción (32 × 32 px) y escala de grises.
-- **Etapa 4 — Producción del Kit de 4 Piezas:** Diseña las 4 aplicaciones cuidando proximidad, alineación, contraste, espacio negativo, composición fotográfica y zonas seguras.
-- **Etapa 5 — Preflight y exportación:** Revisa todo con la lista de verificación de 8 puntos (Módulo 6), corrige fallos, exporta en los formatos requeridos con nombres limpios y organiza las carpetas.
-
-### 7. Lista de verificación de calidad previa a la entrega
-- [ ] Mi carpeta incluye los 6 actividades prácticas opcionales completos y ordenados con nombres de archivo limpios (sin espacios raros ni nombres genéricos como `Sin título (3).png`).
-- [ ] `logo-principal.svg` escala sin pixelarse al 400 % y `logo-principal-transparente.png` no tiene recuadro blanco.
-- [ ] Todos los pares de texto evaluados en la guía aprueban **WCAG 2.2 nivel AA** (≥ 4.5:1 normal / ≥ 3:1 grande y elementos gráficos) verificados en WebAIM.
-- [ ] Las fuentes soportan correctamente tildes, `ñ` y signos de español, y ninguna tipografía ni fotografía ha sido estirada o deformada.
-- [ ] Las 4 piezas muestran coherencia inconfundible de marca y reorganizan su retícula según el formato (`1:1`/`4:5`, `9:16` con zonas seguras, `16:9` y `PDF` imprimible).
-- [ ] No hay errores ortográficos ni fotografías con marcas de agua.
-
-### 8. Criterios de originalidad, accesibilidad y transferencia de herramientas
-- **Originalidad:** El logotipo y las composiciones deben ser de autoría propia. Si se toma inspiración de referencias o estructuras, el diseño final debe estar completamente personalizado con tu propia identidad, textos e imágenes con licencia libre o propias.
-- **Accesibilidad obligatoria:** El incumplimiento deliberado de contraste mínimo WCAG 2.2 AA en textos principales penaliza directamente la evaluación.
-- **Transferencia demostrada:** Debe quedar evidencia técnica (por ejemplo, SVG + códigos HEX + fuentes abiertas) de que el sistema no está atrapado en una plantilla cerrada de una sola app.
-
-### 9. Formato de entrega y evidencia para portafolio
-Entrega una carpeta comprimida nombrada `NX-DS-101_Proyecto_ApellidoNombre.zip` con la estructura:
-- `00_Mini_Brief_y_Reflexion.pdf` (o integrado al inicio/final de `02_Mini_Guia_Identidad.pdf`)
-- `01_Logotipo/` (`logo-principal.svg`, `logo-principal-transparente.png`, variantes positivo/negativo)
-- `02_Mini_Guia_Identidad.pdf`
-- `03_Kit_Piezas/` (las 4 piezas en sus formatos solicitados)
-- `04_Tabla_Control_Tecnico.pdf` (o página final del documento maestro)
-
----
-
 ## PARTE 3: CRITERIOS DE AUTOEVALUACIÓN DE PRÁCTICA OPCIONAL
 
 | Criterio de evaluación | Excelente (100 % del criterio) | Satisfactorio (80 % del criterio) | En desarrollo (55 % del criterio) | Inicial / Insuficiente (25 % o menos) | Puntaje máx. |
@@ -182,7 +107,7 @@ Entrega una carpeta comprimida nombrada `NX-DS-101_Proyecto_ApellidoNombre.zip` 
 | **6. Exportación multiformato, transferencia y documentación técnica** | **(15 pts)** Entrega impecable de `SVG` vectorial real, `PNG transparente`, `PNG`/`JPG` comparados y `PDF` imprimible; nombres limpios; tabla de control técnico exacta y reflexión clara de transferencia entre herramientas gratuitas. | **(12 pts)** Todos los formatos solicitados presentes y correctos en su mayoría, con detalles menores en nomenclatura o tabla técnica. | **(8 pts)** Faltan 1 o 2 formatos clave (por ejemplo, SVG o PNG transparente) o existen errores técnicos en la tabla de control. | **(4 pts)** Entrega desordenada, formatos inadecuados (solo capturas o JPG borrosos) o sin tabla técnica. | **15 pts** |
 | **TOTAL** | **100 puntos** | **80 puntos** | **54 puntos** | **26 puntos** | **100 pts** |
 
-*(Nota aritmética de verificación: 20 + 20 + 15 + 15 + 15 + 15 = **100 puntos exactos**. Calificación mínima sugerida en práctica integradora opcional: 60/100; calificación global mínima aprobatoria del curso: 70/100).*
+*(Nota aritmética de verificación: 20 + 20 + 15 + 15 + 15 + 15 = **100 puntos exactos**. Calificación mínima sugerida en evaluación final: 60/100; calificación global mínima aprobatoria del curso: 70/100).*
 
 ---
 

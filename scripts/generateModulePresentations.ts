@@ -47,6 +47,13 @@ const COURSES_CONFIG: CourseConfig[] = [
     accentRgb: [2, 132, 199],
   },
   {
+    internalCode: 'NX-SA-101',
+    officialCode: 'AU-SA-101',
+    title: 'Creación de Series Animadas con IA para Redes Sociales',
+    school: 'AULEVORA Media & Production',
+    accentRgb: [234, 88, 12],
+  },
+  {
     internalCode: 'NX-MP-101',
     officialCode: 'AU-MP-101',
     title: 'Creación de Videos Digitales desde Cero',

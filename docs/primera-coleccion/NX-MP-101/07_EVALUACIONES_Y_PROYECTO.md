@@ -6,7 +6,7 @@
 ## AU-MP-101 — Creación de Videos Digitales desde Cero
 **Escuela:** AULEVORA MEDIA & PRODUCTION | **Nivel:** AULEVORA 01 STARTER | **Modalidad:** Autogestiva y en línea
 
-> **Nota académica:** Los instrumentos de este documento forman parte de la propuesta interna de evaluación de AULEVORA — Academia Digital (30 % actividades de módulo, 30 % evaluaciones de conocimiento, 40 % práctica integradora opcional; calificación mínima aprobatoria sugerida: 70/100). Esta evaluación es de carácter estrictamente formativo e interno y no implica RVOE ni acreditación oficial externa.
+> **Nota académica:** Los instrumentos de este documento forman parte de la propuesta interna de evaluación de AULEVORA — Academia Digital (30 % actividades de módulo, 30 % evaluaciones de conocimiento, 40 % la evaluación final; calificación mínima aprobatoria sugerida: 70/100). Esta evaluación es de carácter estrictamente formativo e interno y no implica RVOE ni acreditación oficial externa.
 
 ---
 
@@ -98,7 +98,7 @@ Si grabas una explicación junto a una ventana con mucha luz natural diurna, ¿c
 
 ---
 
-## PARTE 2: PRÁCTICA INTEGRADORA OPCIONAL (SIN ENTREGA OBLIGATORIA)
+## PARTE 2: EVALUACIÓN DE CIERRE DEL PROGRAMA
 
 ### 1. Título del proyecto
 **Microcápsula Audiovisual Digital desde Cero (60 a 90 segundos)**

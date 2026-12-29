@@ -30,7 +30,7 @@ Has llegado al corazón de la fase **Aplicar** del método *Aprender → Aplicar
 
 La **ingeniería de instrucciones (*prompt engineering*)** no consiste en memorizar "fórmulas secretas" ni trucos mágicos de redes sociales. De acuerdo con la documentación oficial de **Google AI for Developers (s.f.)**, **OpenAI (s.f.)** y **Anthropic (s.f.)**, diseñar buenos *prompts* es esencialmente un ejercicio de **comunicación clara, pensamiento estructurado e iteración**: explicar con precisión qué objetivo persigues, qué contexto importa, qué formato necesitas y sobre qué información confiable debe apoyarse el sistema.
 
-**Relación con el recorrido del curso:** Aplica directamente lo que aprendiste sobre ventana de contexto y generación probabilística en el **Módulo 4**, y prepara las bases prácticas que luego someterás a análisis de riesgos, verificación y ética en el **Módulo 6** y en el **Práctica integradora opcional**.
+**Relación con el recorrido del curso:** Aplica directamente lo que aprendiste sobre ventana de contexto y generación probabilística en el **Módulo 4**, y prepara las bases prácticas que luego someterás a análisis de riesgos, verificación y ética en el **Módulo 6** y en el **la evaluación final**.
 
 ---
 

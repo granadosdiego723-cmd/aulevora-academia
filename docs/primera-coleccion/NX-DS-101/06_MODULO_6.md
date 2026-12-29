@@ -26,10 +26,10 @@ Hasta este punto has aprendido y practicado por separado cada pilar del diseño 
 
 En el mundo real, sin embargo, los diseños casi nunca viven aislados. Un emprendimiento, proyecto educativo o iniciativa cultural necesita que su logotipo, sus publicaciones en redes sociales, sus encabezados digitales, sus tarjetas y sus volantes **se reconozcan como parte de una misma familia** desde el primer segundo. A esa coherencia organizada se le llama **identidad visual** (Lupton & Phillips, 2015; Canva Design School, 2026).
 
-En este sexto y último módulo aprenderás a unir todas las piezas en un sistema visual sencillo pero profesional, a diseñar y adaptar piezas para múltiples canales sin deformar la composición y a revisar tu trabajo con una lista de verificación rigurosa que te preparará directamente para completar tu **Práctica integradora opcional**.
+En este sexto y último módulo aprenderás a unir todas las piezas en un sistema visual sencillo pero profesional, a diseñar y adaptar piezas para múltiples canales sin deformar la composición y a revisar tu trabajo con una lista de verificación rigurosa que te preparará directamente para completar tu **evaluación final**.
 
 - **Relación con el módulo anterior:** En el **Módulo 5** aprendiste a componer fotografías y a exportar correctamente en PNG, JPG, SVG y PDF. Ahora aplicarás esos conocimientos a un sistema completo de marca y a actividades prácticas opcionales multicanal reales.
-- **Relación con el cierre del curso:** Al terminar este módulo estarás listo para elaborar tu **Práctica integradora opcional** y presentar el **Examen Final** (en `07_EVALUACIONES_Y_PROYECTO.md`), consolidando tu primer caso práctico de portafolio.
+- **Relación con el cierre del curso:** Al terminar este módulo estarás listo para elaborar tu **evaluación final** y presentar el **Examen Final** (en `07_EVALUACIONES_Y_PROYECTO.md`), consolidando tu primer caso práctico de portafolio.
 
 ---
 
@@ -298,7 +298,7 @@ Entregas una pieza con un diseño visual espectacular, pero olvidaste revisar el
 **Mini Tablero de Identidad (*Brand Board*) y Adaptación de Campaña a Dos Formatos**
 
 ### Propósito
-Ensayar de manera acotada la construcción de un sistema visual coherente y su adaptación a dos canales distintos aplicando la lista de control de calidad de 8 puntos (como antesala directa de la Práctica integradora opcional).
+Ensayar de manera acotada la construcción de un sistema visual coherente y su adaptación a dos canales distintos aplicando la lista de control de calidad de 8 puntos (como antesala directa de la evaluación final).
 
 ### Materiales necesarios gratuitos
 - Editor vectorial gratuito (**Inkscape**, **Figma** o **Penpot**) para el logotipo sencillo en SVG y PNG transparente.
@@ -306,7 +306,7 @@ Ensayar de manera acotada la construcción de un sistema visual coherente y su a
 - **WebAIM Contrast Checker** (`webaim.org/resources/contrastchecker/`) para validar contraste.
 
 ### Instrucciones paso a paso
-1. **Define un microproyecto (5 minutos):** Selecciona el proyecto o emprendimiento que te gustaría desarrollar (puede ser el borrador de tu Práctica integradora opcional: cafetería local, taller educativo, iniciativa ecológica, podcast estudiantil, estudio personal, etc.).
+1. **Define un microproyecto (5 minutos):** Selecciona el proyecto o emprendimiento que te gustaría desarrollar (puede ser el borrador de tu evaluación final: cafetería local, taller educativo, iniciativa ecológica, podcast estudiantil, estudio personal, etc.).
 2. **Página 1 — Mini Brand Board (15 minutos, `1920 × 1080 px`):** Reúne en una sola lámina limpia y ordenada:
    - Logotipo sencillo (en versión principal y versión monocroma) creado en vector.
    - Paleta de 5 colores con códigos HEX y roles (confirmados en WCAG AA).
@@ -413,21 +413,3 @@ En el Módulo 6 integraste todo lo aprendido en `AU-DS-101` en una visión sist�
 - Adaptación multicanal, proporciones (`1:1`, `4:5`, `9:16`, `16:9`, A4/Carta) y zonas seguras
 - Control de calidad previo a entrega (*preflight*)
 - Independencia tecnológica y transferencia entre herramientas gratuitas (Canva Free, Figma, Penpot, Inkscape, GIMP y Photopea)
-
-### Qué debe dominar el estudiante antes de la Práctica integradora opcional
-- Crear un logotipo vectorial sencillo que supere la prueba de reducción y un solo color.
-- Documentar una mini guía de identidad (logotipo, 5 colores HEX accesibles, 1–2 familias tipográficas y recursos de apoyo).
-- Adaptar consistentemente esa identidad a múltiples piezas y validar cada entrega con la lista de 8 puntos.
-
-### Actividad breve de reflexión (5 minutos)
-Compara tu comprensión del diseño gráfico antes del Módulo 1 con la que tienes hoy al finalizar el Módulo 6. Anota **tres hábitos técnicos o visuales concretos** que ya incorporaste a tu forma de trabajar (por ejemplo: *verificar contraste en WebAIM, activar retículas antes de colocar texto o crear logotipos en SVG*).
-
-### Referencias utilizadas
-- Adobe Color. (2026). *Interactive Color Wheel & Accessibility Tools* (`https://color.adobe.com`). Consultado el `2026-12-26`.
-- Canva Design School. (2026). *Graphic Design Basics*, *Graphic Design Essentials* y *Canva Essentials* (`https://www.canva.com/design-school/courses/graphic-design-basics-from-the-experts/`, `https://www.canva.com/design-school/courses/graphic-design-essentials/`, `https://www.canva.com/design-school/courses/canva-essentials/`). Consultado el `2026-12-26`.
-- Canva Help Center. (2026). *Download or save designs* (`https://www.canva.com/help/download-or-save-designs/`). Consultado el `2026-12-26`.
-- Google Fonts Knowledge. (2026). *Choosing Type* (`https://fonts.google.com/knowledge`). Consultado el `2026-12-26`.
-- Lupton, E., & Phillips, J. C. (2015). *Graphic Design: The New Basics* (2.ª ed.). Princeton Architectural Press.
-- W3C. (2023). *Web Content Accessibility Guidelines (WCAG) 2.2* (`https://www.w3.org/TR/WCAG22/`). Consultado el `2026-12-26`.
-- Williams, R. (2014). *The Non-Designer's Design Book* (4.ª ed.). Peachpit Press.
-- Sitios oficiales verificados (`2026-12-26`): Inkscape (`https://inkscape.org`), Penpot (`https://penpot.app`), Figma (`https://www.figma.com`), GIMP (`https://www.gimp.org`), Photopea (`https://www.photopea.com`), WebAIM (`https://webaim.org/resources/contrastchecker/`).

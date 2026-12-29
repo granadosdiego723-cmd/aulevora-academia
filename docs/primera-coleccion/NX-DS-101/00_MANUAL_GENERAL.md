@@ -21,8 +21,8 @@
 | **Nivel académico interno** | AULEVORA 01 STARTER (Nivel inicial, sin prerrequisitos previos de diseño) |
 | **Modalidad** | Autogestiva y en línea |
 | **Duración total estimada** | 12 horas (6 módulos × 2 horas por módulo) |
-| **Estructura didáctica** | 6 módulos, 18 lecciones (3 lecciones por módulo), 6 actividades prácticas, 6 evaluaciones modulares, 1 examen diagnóstico, 1 práctica integradora opcional y 1 examen final |
-| **Enfoque metodológico** | Aprender (fundamentos conceptuales verificados) → Aplicar (ejercicios prácticos guiados) → Crear (práctica integradora opcional de identidad visual básica) |
+| **Estructura didáctica** | 6 módulos, 18 lecciones (3 lecciones por módulo), 6 actividades prácticas, 6 evaluaciones modulares, 1 examen diagnóstico, 1 evaluación final y 1 examen final |
+| **Enfoque metodológico** | Aprender (fundamentos conceptuales verificados) → Aplicar (ejercicios prácticos guiados) → Crear (evaluación final de identidad visual básica) |
 | **Herramientas de práctica** | 100 % realizable con herramientas gratuitas: Canva (plan gratuito) como opción de iniciación rápida, con transferencia directa de todos los fundamentos a Figma (plan gratuito), Penpot (código abierto), Inkscape (código abierto), GIMP (código abierto) y Photopea (versión web gratuita) |
 | **Idioma** | Español (con terminología técnica estándar en inglés cuando es de uso internacional en la industria, como *serif*, *sans-serif*, *kerning*, *RGB*, *CMYK*, *SVG*) |
 | **Fecha de verificación documental** | `2026-12-26` |
@@ -133,7 +133,7 @@ Cada módulo tiene una duración estimada de **2 horas (120 minutos)** distribui
 | **Módulo 4** | Teoría del Color, Armonía y Accesibilidad Visual | 4.1 Fundamentos del color: círculo cromático, propiedades y contexto<br>4.2 Armonías cromáticas y construcción de paletas equilibradas<br>4.3 Contraste accesible y estándares W3C WCAG 2.2 | Construcción y auditoría WCAG 2.2 de una paleta de 5 colores | **2 h** (120 min) |
 | **Módulo 5** | Composición de Imágenes, Gráficos Vectoriales y Formatos de Exportación | 5.1 Composición fotográfica, encuadre y relación texto-imagen<br>5.2 Raster vs. vectorial, resolución (PPI/DPI) y modelos RGB vs. CMYK<br>5.3 Formatos de archivo y exportación profesional (PNG, JPG, SVG, PDF) | Producción y exportación multiformato con ficha técnica de control | **2 h** (120 min) |
 | **Módulo 6** | Creación de Piezas Gráficas e Identidad Visual Básica | 6.1 Componentes de un sistema de identidad visual básica<br>6.2 Diseño de piezas gráficas coherentes para múltiples canales<br>6.3 Control de calidad visual y transferencia entre herramientas gratuitas | Mini tablero de identidad y adaptación de campaña a dos formatos | **2 h** (120 min) |
-| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades prácticas + Práctica integradora opcional** | **12 h** |
+| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades prácticas + evaluación final** | **12 h** |
 
 ---
 
@@ -178,7 +178,7 @@ Marca cada casilla a medida que avances de forma autogestiva por el curso y regi
 | **Módulo 4:** Teoría del color y accesibilidad | [ ] 4.1 [ ] 4.2 [ ] 4.3 | [ ] Actividad M4 | [ ] Quiz M4 (5 preg.) | Quiz: ___ / 5 |
 | **Módulo 5:** Imágenes, vectores y exportación | [ ] 5.1 [ ] 5.2 [ ] 5.3 | [ ] Actividad M5 | [ ] Quiz M5 (5 preg.) | Quiz: ___ / 5 |
 | **Módulo 6:** Piezas gráficas e identidad visual | [ ] 6.1 [ ] 6.2 [ ] 6.3 | [ ] Actividad M6 | [ ] Quiz M6 (5 preg.) | Quiz: ___ / 5 |
-| **Cierre integrador** | — | [ ] Práctica integradora opcional | [ ] Examen final (20 preg.) | Proyecto: ___ / 100 · Final: ___ / 20 |
+| **Cierre integrador** | — | [ ] evaluación final | [ ] Examen final (20 preg.) | Proyecto: ___ / 100 · Final: ___ / 20 |
 
 ---
 

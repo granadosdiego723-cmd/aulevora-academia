@@ -89,6 +89,38 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       },
     ],
   },
+  'AU-SA-101': {
+    code: 'AU-SA-101',
+    disciplineTag: 'Series Animadas y Narrativa Episódica',
+    accentVariant: 'red',
+    heroFocus:
+      'Crea micro-series animadas verticales por capítulos (tipo frutinovelas): personajes fijos, cliffhangers, voces expresivas y lip-sync.',
+    deliverableLabel: 'Mini-temporada vertical de capítulos animados',
+    transferablePrinciple:
+      'El éxito de una serie corta depende de personajes contrastados, continuidad entre capítulos, voces distintas y claridad de audio antes que de efectos complejos.',
+    tools: [
+      {
+        name: 'ChatGPT / Gemini',
+        tier: 'Gratuita con límites',
+        role: 'Biblia de temporada, escaleta de 6 capítulos y guiones cortos con acotaciones.',
+      },
+      {
+        name: 'Generadores de imagen IA',
+        tier: 'Gratuita con límites',
+        role: 'Hojas de personaje (turnaround), expresiones clave y locaciones fijas.',
+      },
+      {
+        name: 'ElevenLabs / voz propia',
+        tier: 'Gratuita con límites',
+        role: 'Casting vocal contrastado y líneas numeradas por episodio.',
+      },
+      {
+        name: 'CapCut / DaVinci Resolve',
+        tier: 'Gratuita con límites',
+        role: 'Montaje seriado, zoom dramático, subtítulos por personaje y cortinillas.',
+      },
+    ],
+  },
   'AU-MP-101': {
     code: 'AU-MP-101',
     disciplineTag: 'Producción Audiovisual',

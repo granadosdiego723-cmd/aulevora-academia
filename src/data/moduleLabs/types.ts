@@ -212,7 +212,7 @@ export type ModuleInteractiveActivity =
 
 export interface ModuleLabConfig {
   id: string;
-  courseCode: CollectionCourseCode;
+  courseCode: CollectionCourseCode | 'NX-DS-101';
   officialAuCode: string;
   moduleDocKey: ModuleDocKey;
   moduleNumber: number;

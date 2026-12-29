@@ -49,7 +49,7 @@ Dentro de la escuela **AULEVORA Media & Production**, el curso **AU-WR-101: Escr
 
 A lo largo del programa, el estudiante recorre el proceso completo de creación narrativa: desde transformar una idea suelta en una premisa con conflicto y lector definido, diseñar protagonistas, antagonistas, personajes secundarios y mundos verosímiles, y trazar una estructura sólida por actos y capítulos con buen ritmo y continuidad, hasta emplear la inteligencia artificial como asistente creativo para destrabar escenas, explorar alternativas y revisar borradores sin ceder el control de la obra. El recorrido cierra con técnicas de edición estructural, corrección de estilo, redacción de sinopsis y preparación del manuscrito final.
 
-**Principio fundamental del curso:** La inteligencia artificial se presenta y practica **estrictamente como una herramienta de apoyo creativo** —útil para lluvia de ideas, exploración de alternativas narrativas, verificación de continuidad estructural y apoyo en la revisión editorial—, y **nunca como un sustituto** de la creatividad, el criterio, la experiencia vital, la voz literaria ni la revisión humana del autor. Todas las actividades y la práctica integradora opcional pueden completarse con procesadores de texto gratuitos y versiones gratuitas de herramientas de IA conversacional (e incluso con libreta y lápiz en las fases de diseño).
+**Principio fundamental del curso:** La inteligencia artificial se presenta y practica **estrictamente como una herramienta de apoyo creativo** —útil para lluvia de ideas, exploración de alternativas narrativas, verificación de continuidad estructural y apoyo en la revisión editorial—, y **nunca como un sustituto** de la creatividad, el criterio, la experiencia vital, la voz literaria ni la revisión humana del autor. Todas las actividades y la evaluación final pueden completarse con procesadores de texto gratuitos y versiones gratuitas de herramientas de IA conversacional (e incluso con libreta y lápiz en las fases de diseño).
 
 ---
 
@@ -111,7 +111,7 @@ El egresado de **Escritura de Novelas de Ficción con Inteligencia Artificial (`
 
 ## 9. Requisitos técnicos
 
-Para cursar los 5 módulos y completar la práctica integradora opcional sin gastos adicionales se requiere únicamente:
+Para cursar los 5 módulos y completar la evaluación final sin gastos adicionales se requiere únicamente:
 
 - **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible leer las lecciones en teléfono móvil, aunque se recomienda teclado físico para redactar escenas y el manuscrito final).
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
@@ -132,7 +132,7 @@ Cada módulo tiene una duración de **2 horas (120 minutos)**, distribuidas en *
 | **3** | **Construcción de la novela** | 3.1 Estructuras narrativas: inicio, desarrollo y desenlace<br>3.2 Organización de capítulos y diseño de escaleta<br>3.3 Ritmo, tensión narrativa, punto de vista y continuidad | L3.1: 30 min · L3.2: 30 min · L3.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **4** | **Inteligencia artificial como herramienta creativa** | 4.1 Criterio autoral y cómo formular instrucciones útiles (*prompts* narrativos)<br>4.2 Desarrollo de escenas y búsqueda de alternativas narrativas sin ceder el control<br>4.3 Corrección, revisión asistida y cómo conservar una voz literaria propia | L4.1: 30 min · L4.2: 30 min · L4.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **5** | **Edición y práctica opcional de cierre** | 5.1 Revisión integral del manuscrito y coherencia entre capítulos<br>5.2 Corrección de estilo, sinopsis y descripción editorial de la obra<br>5.3 Preparación del documento editorial, ética de autoría y cierre del programa | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **Total** | **5 módulos · 15 lecciones** | **5 actividades prácticas · 5 evaluaciones de módulo · 1 examen diagnóstico · 1 práctica integradora opcional · 1 examen final** | **600 minutos lectivos estructurados** | **10 h** |
+| **Total** | **5 módulos · 15 lecciones** | **5 actividades prácticas · 5 evaluaciones de módulo · 1 examen diagnóstico · 1 la evaluación final · 1 examen final** | **600 minutos lectivos estructurados** | **10 h** |
 
 ---
 
@@ -175,7 +175,7 @@ Utiliza esta tabla para registrar tu avance autogestivo durante las 10 horas del
 | **Módulo 3** | Lecciones 3.1–3.3 · Actividad práctica · Evaluación M3 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
 | **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
 | **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Cierre** | Práctica integradora opcional (Novela Corta o Primer Manuscrito) | ___/___/20__ | ___ / 100 (40 %) | |
+| **Cierre** | la evaluación final (Novela Corta o Primer Manuscrito) | ___/___/20__ | ___ / 100 (40 %) | |
 | **Cierre** | Examen Final Integrador (20 reactivos) | ___/___/20__ | ___ / 20 | |
 | **Resultado** | **Calificación final integrada (mínima propuesta: 70/100)** | ___/___/20__ | **___ / 100** | |
 

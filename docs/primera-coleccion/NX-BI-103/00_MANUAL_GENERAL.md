@@ -45,7 +45,7 @@ Dentro de la escuela **AULEVORA BUSINESS & INNOVATION**, el curso **AU-BI-103: M
 
 **Marketing Digital para Principiantes (`AU-BI-103`)** es un curso autogestivo en línea de **12 horas** diseñado para personas sin formación previa en mercadotecnia o publicidad digital. A lo largo de **6 módulos** y **18 lecciones**, el estudiante recorre de manera progresiva el ciclo completo del marketing digital: desde los fundamentos del intercambio de valor y el análisis del público objetivo, hasta la estrategia de contenidos, el uso intencional de redes sociales, los principios de posicionamiento en buscadores (SEO), la introducción al email marketing con consentimiento, los conceptos básicos de la publicidad digital y la interpretación de métricas e indicadores clave de desempeño (KPIs).
 
-El programa se construye sobre fuentes oficiales verificadas —como la American Marketing Association (AMA), HubSpot Academy, Google Search Central, Google Analytics Help, Google Ads Help, Meta Business Help Center, Content Marketing Institute, Mailchimp, Brevo y el marco normativo mexicano aplicable a datos personales y protección al consumidor (LFPDPPP y LFPC)— e incorpora ejemplos didácticos inspirados en pequeños negocios y emprendimientos mexicanos (cafeterías de barrio, talleres artesanales, panaderías, estudios locales y tiendas de productos naturales), claramente identificados como casos ilustrativos. Todas las actividades y la práctica integradora opcional pueden completarse **sin contratar herramientas de pago ni invertir dinero en anuncios**.
+El programa se construye sobre fuentes oficiales verificadas —como la American Marketing Association (AMA), HubSpot Academy, Google Search Central, Google Analytics Help, Google Ads Help, Meta Business Help Center, Content Marketing Institute, Mailchimp, Brevo y el marco normativo mexicano aplicable a datos personales y protección al consumidor (LFPDPPP y LFPC)— e incorpora ejemplos didácticos inspirados en pequeños negocios y emprendimientos mexicanos (cafeterías de barrio, talleres artesanales, panaderías, estudios locales y tiendas de productos naturales), claramente identificados como casos ilustrativos. Todas las actividades y la evaluación final pueden completarse **sin contratar herramientas de pago ni invertir dinero en anuncios**.
 
 ---
 
@@ -109,9 +109,9 @@ El egresado de **Marketing Digital para Principiantes (`AU-BI-103`)** cuenta con
 
 ## 9. Requisitos técnicos
 
-Para cursar el programa completo y elaborar la práctica integradora opcional sin costos obligatorios se requiere únicamente:
+Para cursar el programa completo y elaborar la evaluación final sin costos obligatorios se requiere únicamente:
 
-- **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible consultar las lecturas desde teléfono inteligente, aunque se recomienda computadora para elaborar las hojas de cálculo y la práctica integradora opcional).
+- **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible consultar las lecturas desde teléfono inteligente, aunque se recomienda computadora para elaborar las hojas de cálculo y la evaluación final).
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
 - **Suite ofimática gratuita:** Google Docs y Google Sheets, LibreOffice, o equivalente para redactar documentos y crear calendarios y tableros de KPIs.
 - **Cuentas opcionales en herramientas con acceso gratuito** (verificadas al 2026-12-26; los límites y condiciones vigentes deben confirmarse en los portales oficiales de cada proveedor):
@@ -133,7 +133,7 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 | **4** | **Fundamentos de SEO e Introducción al Email Marketing** | 4.1 Fundamentos de SEO: rastreo, indexación y contenido útil<br>4.2 SEO local y visibilidad orgánica gratuita<br>4.3 Email marketing: permiso expreso, estructura y marco legal en México | L4.1: 30 min · L4.2: 25 min · L4.3: 30 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **5** | **Publicidad Digital: Conceptos Básicos y Ecosistema de Pauta** | 5.1 Tráfico orgánico vs. pagado y lógica de subasta publicitaria<br>5.2 Anuncios en buscadores (SEM) y redes sociales: objetivos y formatos<br>5.3 Presupuesto piloto, segmentación responsable y veracidad publicitaria | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **6** | **Métricas, Análisis de Resultados y Diseño de Estrategia Básica** | 6.1 KPIs y métricas esenciales: alcance, impresiones, CTR, apertura y conversión<br>6.2 Análisis de resultados, Google Analytics 4 y parámetros UTM<br>6.3 Integración de un Plan Básico de Marketing Digital | L6.1: 30 min · L6.2: 30 min · L6.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **Total** | **6 módulos · 18 lecciones** | **6 actividades prácticas · 6 evaluaciones de módulo · 1 examen diagnóstico · 1 práctica integradora opcional · 1 examen final** | **720 minutos lectivos estructurados** | **12 h** |
+| **Total** | **6 módulos · 18 lecciones** | **6 actividades prácticas · 6 evaluaciones de módulo · 1 examen diagnóstico · 1 la evaluación final · 1 examen final** | **720 minutos lectivos estructurados** | **12 h** |
 
 ---
 
@@ -178,7 +178,7 @@ Utiliza esta lista de verificación para registrar tu avance autogestivo:
 | **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
 | **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
 | **Módulo 6** | Lecciones 6.1–6.3 · Actividad práctica · Evaluación M6 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
-| **Cierre** | Práctica integradora opcional (Plan Básico de Marketing Digital) | ___/___/20__ | ___ / 100 (40 %) | |
+| **Cierre** | la evaluación final (Plan Básico de Marketing Digital) | ___/___/20__ | ___ / 100 (40 %) | |
 | **Cierre** | Examen Final Integrador (20 reactivos) | ___/___/20__ | ___ / 20 | |
 | **Resultado** | **Calificación final integrada (mínima propuesta: 70/100)** | ___/___/20__ | **___ / 100** | |
 

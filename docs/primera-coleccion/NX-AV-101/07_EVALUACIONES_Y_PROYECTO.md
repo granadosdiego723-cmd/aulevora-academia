@@ -87,7 +87,7 @@
 
 ---
 
-## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
+## 2. Evaluación de cierre del programa
 
 ### 1. Título del proyecto
 **Video Corto Terminado con Guion, Escenas, Sonido y Formato de Publicación**

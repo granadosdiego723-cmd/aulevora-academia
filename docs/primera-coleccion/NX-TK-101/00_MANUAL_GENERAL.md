@@ -133,7 +133,7 @@ El curso opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Digit
 | :--- | :--- | :--- |
 | **1. Módulos obligatorios de aprendizaje** | Recorrido completo de los 6 módulos a tu ritmo (40 unidades desarrolladas + 6 presentaciones PDF descargables). | **80 %** del avance total |
 | **2. Evaluaciones modulares** | 6 cuestionarios de 10 preguntas cada uno (60 reactivos) calificados en servidor sin exponer claves antes del envío. | Práctica formativa |
-| **3. Práctica integradora opcional** | 3 modalidades libres (`Opción A`: serie digital de 3 episodios; `Opción B`: plan de cuenta y analítica en TikTok Studio; `Opción C`: estrategia de monetización 2027 para México). | **Opcional** (sin entrega obligatoria) |
+| **3. la evaluación final** | 3 modalidades libres (`Opción A`: serie digital de 3 episodios; `Opción B`: plan de cuenta y analítica en TikTok Studio; `Opción C`: estrategia de monetización 2027 para México). | **Opcional** (sin entrega obligatoria) |
 | **4. Evaluación final de acreditación** | 10 preguntas de escenario en servidor (mínimo **7 / 10**, 70 %, intentos ilimitados gratuitos) para constancia PDF con folio verificable. | **20 %** del avance total |
 
 > **Transparencia:** Programa de educación continua sin RVOE. Ningún resultado económico ni viral está garantizado.

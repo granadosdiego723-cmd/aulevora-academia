@@ -360,7 +360,7 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
   ],
 
   // =========================================================================
-  // 3. AU-DS-101 — Fundamentos del Diseño Gráfico desde Cero
+  // 3. AU-SA-101 — Creación de Series Animadas con IA para Redes Sociales
   // =========================================================================
   'NX-DS-101': [
     {
@@ -652,6 +652,172 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
       correctKey: 'A',
       explanation:
         'Una identidad visual básica coherente —paleta, tipografías, retículas y reglas de uso del logotipo— construye reconocimiento inmediato y profesionalismo en todas las piezas.',
+    },
+  ],
+
+  // =========================================================================
+  // 4. AU-MP-101 — Creación de Videos Digitales desde Cero
+  // =========================================================================
+  'NX-SA-101': [
+    {
+      id: 'sa101-q01',
+      moduleRef: 'Módulo 1',
+      scenario:
+        'Quieres lanzar una frutinovela vertical de 45 segundos y piensas presentar 10 personajes nuevos con sus historias de infancia desde el episodio piloto.',
+      question:
+        '¿Qué decisión narrativa favorece mejor la retención en el primer capítulo?',
+      options: [
+        { key: 'A', text: 'Presentar entre 2 y 4 personajes con personalidades opuestas y conflicto claro desde el segundo 1.' },
+        { key: 'B', text: 'Agregar 12 personajes secundarios sin relación entre sí.' },
+        { key: 'C', text: 'Eliminar el conflicto para dedicarse solo a créditos iniciales.' },
+        { key: 'D', text: 'Cambiar de universo visual en cada toma.' },
+      ],
+      correctKey: 'A',
+      explanation: 'La economía visual de un elenco corto facilita recordar nombres, rasgos y conflictos en menos de un minuto.',
+    },
+    {
+      id: 'sa101-q02',
+      moduleRef: 'Módulo 1',
+      scenario:
+        'Tu episodio 1 tuvo buena respuesta, pero el episodio 2 cambia completamente de escenario, tono y elenco sin conexión con el anterior.',
+      question:
+        '¿Qué elemento esencial de una micro-serie animada se rompió?',
+      options: [
+        { key: 'A', text: 'La compresión del archivo MP4.' },
+        { key: 'B', text: 'La continuidad y promesa episódica que convierte espectadores en audiencia recurrente.' },
+        { key: 'C', text: 'La duración mínima de 3 horas.' },
+        { key: 'D', text: 'El contraste del logotipo en PDF.' },
+      ],
+      correctKey: 'B',
+      explanation: 'Una micro-serie retiene público porque mantiene personajes, universo y arcos conectados entre capítulos.',
+    },
+    {
+      id: 'sa101-q03',
+      moduleRef: 'Módulo 2',
+      scenario:
+        'En el episodio 3, tu protagonista Fresa luce otro color, perdió su moño característico y habla con frases formales que no corresponden a su personalidad.',
+      question:
+        '¿Qué herramienta de preproducción evita este problema durante toda la temporada?',
+      options: [
+        { key: 'A', text: 'Improvisar todo el día de publicación.' },
+        { key: 'B', text: 'Una biblia de serie con ficha visual, ancla visual (accesorio fijo) y firma verbal por personaje.' },
+        { key: 'C', text: 'Usar siempre el mismo diálogo para todos los personajes.' },
+        { key: 'D', text: 'Quitar los subtítulos del episodio.' },
+      ],
+      correctKey: 'B',
+      explanation: 'La biblia de temporada preserva consistencia visual y verbal capítulo tras capítulo.',
+    },
+    {
+      id: 'sa101-q04',
+      moduleRef: 'Módulo 2',
+      scenario:
+        'Necesitas producir 6 episodios semanales sin invertir horas creando 18 fondos diferentes desde cero.',
+      question:
+        '¿Cuál es la estrategia más eficiente y coherente para una temporada inicial?',
+      options: [
+        { key: 'A', text: 'Definir de 2 a 3 escenarios fijos reutilizables con iluminación consistente.' },
+        { key: 'B', text: 'Diseñar 5 locaciones distintas para cada minuto de video.' },
+        { key: 'C', text: 'Dejar siempre fondo negro vacío.' },
+        { key: 'D', text: 'Cambiar de hora del día cada dos segundos sin motivo.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Pocas locaciones bien definidas refuerzan la identidad de la serie y aceleran la producción por lotes.',
+    },
+    {
+      id: 'sa101-q05',
+      moduleRef: 'Módulo 3',
+      scenario:
+        'El borrador del episodio 2 abre con 12 segundos de saludos cordiales y explicación del clima antes de que ocurra el malentendido principal.',
+      question:
+        '¿Cómo mejorar el arranque siguiendo la estructura vertical de 4 tiempos?',
+      options: [
+        { key: 'A', text: 'Iniciar in medias res en los primeros 3 segundos con la acusación, reacción o frase detonante.' },
+        { key: 'B', text: 'Añadir 15 segundos extra de música de espera.' },
+        { key: 'C', text: 'Poner el conflicto únicamente al final de los créditos.' },
+        { key: 'D', text: 'Duplicar los saludos iniciales.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Abrir directamente en la tensión detiene el deslizamiento rápido y sostiene la atención.',
+    },
+    {
+      id: 'sa101-q06',
+      moduleRef: 'Módulo 3',
+      scenario:
+        'Quieres que los espectadores regresen por la Parte 3 sin sentir que fueron engañados con un corte abrupto sin sentido.',
+      question:
+        '¿Qué cierre funciona mejor como cliffhanger limpio?',
+      options: [
+        { key: 'A', text: 'Cortar el audio a mitad de una sílaba aleatoria.' },
+        { key: 'B', text: 'Resolver el micro-chiste de la escena pero abrir una pregunta o revelación concreta para el siguiente capítulo.' },
+        { key: 'C', text: 'No mostrar ningún personaje en los últimos 20 segundos.' },
+        { key: 'D', text: 'Publicar un cuadro en blanco sin texto.' },
+      ],
+      correctKey: 'B',
+      explanation: 'Un cliffhanger limpio recompensa al espectador y genera curiosidad genuina por continuar la serie.',
+    },
+    {
+      id: 'sa101-q07',
+      moduleRef: 'Módulo 4',
+      scenario:
+        'Al generar los planos del episodio 4, cambias los sinónimos que describen a tu protagonista y ahora su estilo varía drásticamente entre escenas.',
+      question:
+        '¿Qué técnica de prompting corrige esta pérdida de consistencia?',
+      options: [
+        { key: 'A', text: 'Inventar una descripción poética distinta en cada imagen.' },
+        { key: 'B', text: 'Usar un prompt maestro modular con Bloque Fijo (estilo/identidad) y Bloque Variable (acción/emoción/plano).' },
+        { key: 'C', text: 'Quitar el nombre del objeto o personaje del prompt.' },
+        { key: 'D', text: 'Mezclar estilos 2D, óleo y fotorrealismo en un mismo diálogo.' },
+      ],
+      correctKey: 'B',
+      explanation: 'Repetir textualmente el bloque fijo reduce variaciones aleatorias entre escenas y capítulos.',
+    },
+    {
+      id: 'sa101-q08',
+      moduleRef: 'Módulo 4',
+      scenario:
+        'En un diálogo en plano y contraplano, ambos personajes miran hacia la derecha de la pantalla y el espectador siente que hablan a la pared.',
+      question:
+        '¿Qué ajuste de continuidad espacial soluciona la escena?',
+      options: [
+        { key: 'A', text: 'Cuidar el eje de mirada: si A mira a la derecha, B debe mirar hacia la izquierda.' },
+        { key: 'B', text: 'Oscurecer ambos planos hasta no distinguir los rostros.' },
+        { key: 'C', text: 'Acelerar el video al triple.' },
+        { key: 'D', text: 'Poner música más alta.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Las miradas cruzadas construyen la sensación de conversación real frente a frente.',
+    },
+    {
+      id: 'sa101-q09',
+      moduleRef: 'Módulo 5',
+      scenario:
+        'Intentas animar un clip de 4 segundos pidiendo que el personaje corra, gire, llore, cambie de ropa y hable al mismo tiempo, pero su rostro se deforma.',
+      question:
+        '¿Qué regla práctica de animación imagen-a-video evita esas deformaciones?',
+      options: [
+        { key: 'A', text: 'Pedir un solo gesto claro por clip y alternar con planos de reacción y zoom dramático en edición.' },
+        { key: 'B', text: 'Agregar 8 acciones adicionales en el mismo prompt.' },
+        { key: 'C', text: 'Publicar el rostro deformado sin revisarlo.' },
+        { key: 'D', text: 'Eliminar toda la voz del capítulo.' },
+      ],
+      correctKey: 'A',
+      explanation: 'La regla de un solo gesto protege la estabilidad visual y entrega un mejor ritmo cómico/dramático.',
+    },
+    {
+      id: 'sa101-q10',
+      moduleRef: 'Módulo 6',
+      scenario:
+        'Estás listo para publicar el capítulo 1 de tu serie animada generada con apoyo de IA en una red social vertical.',
+      question:
+        '¿Cuál es la combinación correcta de montaje y publicación responsable?',
+      options: [
+        { key: 'A', text: 'Música alta sobre la voz, subtítulos pegados al borde inferior y ocultar el uso de IA.' },
+        { key: 'B', text: 'Voz clara al frente, subtítulos por personaje en zona segura, música libre de derechos y etiqueta de contenido IA.' },
+        { key: 'C', text: 'Exportar sin revisar el audio ni los subtítulos.' },
+        { key: 'D', text: 'Usar canciones comerciales sin permiso y clonar voces ajenas.' },
+      ],
+      correctKey: 'B',
+      explanation: 'La jerarquía sonora, la legibilidad en zona segura y la transparencia de IA consolidan una serie sostenible.',
     },
   ],
 

@@ -87,7 +87,7 @@
 
 ---
 
-## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
+## 2. Evaluación de cierre del programa
 
 ### 1. Título del proyecto
 **Novela Corta o Primer Manuscrito Organizado en Capítulos**

@@ -182,19 +182,10 @@ export function extractStudentEvaluationSections(evalMarkdown: string): StudentE
   const findSec = (num: number, regex: RegExp) =>
     sections.find((s) => s.number === num) || sections.find((s) => regex.test(s.heading));
 
-  const project = findSec(2, /pr[aá]ctica integradora|proyecto integrador/i);
   const diagnostic = findSec(1, /diagn[oó]stico/i);
   const finalExam = findSec(4, /examen final/i);
 
   const out: StudentEvaluationSection[] = [];
-  if (project) {
-    out.push({
-      key: 'proyecto',
-      badge: 'Práctica opcional',
-      label: 'Actividad práctica integradora (opcional)',
-      markdown: project.markdown,
-    });
-  }
   if (diagnostic) {
     out.push({
       key: 'diagnostico',

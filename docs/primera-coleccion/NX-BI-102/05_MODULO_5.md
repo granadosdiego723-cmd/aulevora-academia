@@ -28,7 +28,7 @@
 
 Muchos emprendimientos se quedan eternamente en la libreta: tienen un buen problema identificado, un Canvas ordenado y una hoja de cálculo impecable, pero nunca salen al mundo real porque esperan "el momento perfecto" o un gran presupuesto de lanzamiento. En el emprendimiento digital moderno, lanzar no significa hacer una fiesta costosa ni viralizarse el primer día; significa **poner tu PMV en manos de tus primeros clientes reales de forma controlada, medible y sostenible**.
 
-**Importancia del módulo:** Este módulo cierra el método **Aprender → Aplicar → Crear**. Aquí convertirás todo lo construido en los cuatro módulos anteriores en un plan accionable de 30 días, aprenderás a leer los números reales tras las primeras ventas y ensamblarás tu práctica integradora opcional: el **Dossier de Lanzamiento de un Emprendimiento Digital**.
+**Importancia del módulo:** Este módulo cierra el método **Aprender → Aplicar → Crear**. Aquí convertirás todo lo construido en los cuatro módulos anteriores en un plan accionable de 30 días, aprenderás a leer los números reales tras las primeras ventas y ensamblarás la evaluación final: el **Dossier de Lanzamiento de un Emprendimiento Digital**.
 
 **Relación curricular:**
 - **Módulo anterior:** En el **Módulo 4** definiste tu Producto Mínimo Viable, tu ecosistema gratuito de canales digitales y tu flujo de atención al cliente.
@@ -194,7 +194,7 @@ Integración del Dossier de Lanzamiento y sostenibilidad del emprendimiento
 Ensamblar de manera coherente los componentes del *Dossier de Lanzamiento de un Emprendimiento Digital* y adoptar hábitos realistas de organización del tiempo, ética y crecimiento sostenible para los primeros 90 días.
 
 #### 3. Explicación conceptual completa
-A lo largo de los cinco módulos no has estudiado temas aislados: cada actividad práctica ha sido una pieza de un mismo rompecabezas. El **Dossier de Lanzamiento de un Emprendimiento Digital** (tu práctica integradora opcional) reúne esas piezas en un solo documento claro, verificable y listo para ejecutarse.
+A lo largo de los cinco módulos no has estudiado temas aislados: cada actividad práctica ha sido una pieza de un mismo rompecabezas. El **Dossier de Lanzamiento de un Emprendimiento Digital** (la evaluación final) reúne esas piezas en un solo documento claro, verificable y listo para ejecutarse.
 
 Además de ordenar tu plan en papel, la sostenibilidad de un emprendimiento en solitario depende de algo profundamente humano: **administrar tu tiempo, tu energía y tu reputación** durante los primeros 90 días para evitar el agotamiento (*burnout*) y construir una base sólida de clientes recurrentes (Secretaría de Economía, s. f.; SBA, s. f.).
 
