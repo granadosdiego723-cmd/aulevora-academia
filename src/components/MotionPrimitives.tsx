@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { DisciplineVisualArtwork } from './DisciplineVisualArtwork';
 
 export const NEXUS_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -129,14 +130,93 @@ export function RevealBlock({ children, className = '', delay = 0 }: RevealBlock
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.35, delay, ease: NEXUS_EASE }}
+      transition={{ duration: 0.42, delay, ease: NEXUS_EASE }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+}
+
+interface ScrollParallaxLayerProps {
+  children: ReactNode;
+  offset?: number;
+  className?: string;
+}
+
+/**
+ * Scroll-linked vertical parallax layer.
+ * Uses GPU-friendly translateY and automatically disables on mobile (< 768px) and prefers-reduced-motion.
+ */
+export function ScrollParallaxLayer({
+  children,
+  offset = 28,
+  className = '',
+}: ScrollParallaxLayerProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const prefersReduced = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
+
+  if (prefersReduced || !isDesktop) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={{ y, willChange: 'transform' }}>{children}</motion.div>
+    </div>
+  );
+}
+
+interface AnimatedDividerLineProps {
+  className?: string;
+  accentHex?: string;
+}
+
+/**
+ * Progressive hairline divider that draws horizontally on scroll.
+ */
+export function AnimatedDividerLine({
+  className = '',
+  accentHex = '#3B82F6',
+}: AnimatedDividerLineProps) {
+  const prefersReduced = useReducedMotion();
+  const style = {
+    background: `linear-gradient(90deg, transparent 0%, ${accentHex}66 25%, #EF444466 75%, transparent 100%)`,
+  };
+
+  if (prefersReduced) {
+    return <div aria-hidden="true" className={`h-px w-full ${className}`} style={style} />;
+  }
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={{ scaleX: 0, opacity: 0.25 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.65, ease: NEXUS_EASE }}
+      className={`h-px w-full origin-center ${className}`}
+      style={style}
+    />
   );
 }
 
@@ -237,7 +317,6 @@ export function CourseVisualBanner({
   const seed = hashCourseCode(courseCode);
   const focalX = 28 + (seed % 46);
   const focalY = 24 + ((seed * 7) % 44);
-  const patternVariant = seed % 4;
 
   return (
     <div className={`relative overflow-hidden bg-[#0D1122] ${className}`}>
@@ -249,7 +328,7 @@ export function CourseVisualBanner({
           loading="lazy"
           onError={() => setFailed(true)}
           style={{ objectPosition: `${focalX}% ${focalY}%` }}
-          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] opacity-85 group-hover:opacity-95"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] opacity-80 group-hover:opacity-95"
         />
       ) : (
         <div
@@ -269,39 +348,13 @@ export function CourseVisualBanner({
         }}
       />
 
-      {/* Deterministic editorial geometric hairline motif per course */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 360 160"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 w-full h-full opacity-35 transition-opacity duration-300 group-hover:opacity-60"
-      >
-        {patternVariant === 0 && (
-          <>
-            <circle cx={295} cy={38} r={54} fill="none" stroke={accentHex} strokeWidth="0.75" strokeOpacity="0.55" />
-            <circle cx={295} cy={38} r={28} fill="none" stroke="#F4F5FA" strokeWidth="0.6" strokeOpacity="0.35" strokeDasharray="3 5" />
-          </>
-        )}
-        {patternVariant === 1 && (
-          <>
-            <line x1="210" y1="0" x2="360" y2="110" stroke={accentHex} strokeWidth="0.75" strokeOpacity="0.5" />
-            <line x1="245" y1="0" x2="360" y2="85" stroke="#F4F5FA" strokeWidth="0.6" strokeOpacity="0.28" />
-            <polygon points="318,22 334,42 318,62 302,42" fill="none" stroke={accentHex} strokeWidth="0.8" strokeOpacity="0.65" />
-          </>
-        )}
-        {patternVariant === 2 && (
-          <>
-            <ellipse cx="290" cy="46" rx="74" ry="24" fill="none" stroke={accentHex} strokeWidth="0.75" strokeOpacity="0.55" transform="rotate(-18 290 46)" />
-            <circle cx="332" cy="34" r="3" fill={accentHex} fillOpacity="0.8" />
-          </>
-        )}
-        {patternVariant === 3 && (
-          <>
-            <rect x="268" y="18" width="64" height="64" fill="none" stroke={accentHex} strokeWidth="0.75" strokeOpacity="0.45" transform="rotate(15 300 50)" />
-            <line x1="230" y1="78" x2="350" y2="78" stroke="#F4F5FA" strokeWidth="0.6" strokeOpacity="0.28" />
-          </>
-        )}
-      </svg>
+      {/* Discipline-specific animated SVG motif per program */}
+      <DisciplineVisualArtwork
+        courseCode={courseCode}
+        accentHex={accentHex}
+        variant="card"
+        className="absolute inset-0 w-full h-full opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+      />
 
       {/* Clean unboxed editorial metadata anchored over calibrated dark scrim */}
       <div className="absolute inset-x-0 bottom-0 px-5 pb-3.5 pt-8 flex items-end justify-between gap-3">
@@ -309,7 +362,7 @@ export function CourseVisualBanner({
           <p className="font-mono-tabular text-[11px] font-medium tracking-wide" style={{ color: accentHex }}>
             {courseCode}
           </p>
-          <p className="text-[11px] text-[#F4F5FA]/80 truncate">{schoolShortName}</p>
+          <p className="text-[11px] text-[#F4F5FA]/85 leading-tight line-clamp-1">{schoolShortName}</p>
         </div>
         <span className="font-mono-tabular text-[10px] text-[#F4F5FA]/75 whitespace-nowrap shrink-0">
           {level}

@@ -61,7 +61,7 @@ export function WorkshopsPage({ onNavigate }: WorkshopsPageProps) {
             Explora los 8 programas activos disponibles hoy
           </h2>
           <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
-            Cada programa incluye temario modular completo (5 a 6 módulos), ejemplos prácticos, evaluaciones calificadas por el servidor y un proyecto integrador, con acceso directo en AULEVORA CAMPUS al confirmar tu pago de $250 MXN.
+            Cada programa incluye temario modular completo (5 a 6 módulos), ejemplos prácticos, actividades opcionales y evaluación final calificada por el servidor, con acceso directo en AULEVORA CAMPUS al confirmar tu pago de $250 MXN.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             {onNavigate && (

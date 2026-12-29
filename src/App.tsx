@@ -12,10 +12,13 @@ import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { PortalGuard } from './components/PortalGuard';
 import { NEXUS_EASE, NexusLoader, PageTransition, ScrollProgressBar } from './components/MotionPrimitives';
 import {
-  AmbientNeuralBackdrop,
   CinematicCursor,
   MagneticButton,
 } from './components/CinematicPrimitives';
+import {
+  AtmosphericBackdrop,
+  resolveAtmosphericVariant,
+} from './components/AtmosphericBackdrop';
 import { HomePage } from './pages/HomePage';
 
 // Route-level code splitting for faster initial page load
@@ -169,6 +172,15 @@ function NexusAppShell() {
   }, []);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (!window.location.hash || window.location.hash === '#/' || window.location.hash === '#/inicio') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, []);
+
+  useEffect(() => {
     const onHashChange = () => {
       const parsed = parseHashRoute();
       setRoute(parsed.route);
@@ -257,9 +269,11 @@ function NexusAppShell() {
       ? `verificar-${verifyFolio ?? 'search'}`
       : route;
 
+  const atmosphericVariant = resolveAtmosphericVariant(route);
+
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#090B14] text-[#F4F5FA]">
-      <AmbientNeuralBackdrop subtle={isPortalRoute} />
+    <div className="relative min-h-screen flex flex-col bg-[#060913] text-[#F4F5FA]">
+      <AtmosphericBackdrop variant={atmosphericVariant} />
       <CinematicCursor />
       {!isPortalRoute && <ScrollProgressBar />}
 
@@ -452,9 +466,9 @@ function NexusAppShell() {
         onOpenLegalDoc={handleOpenLegalDoc}
       />
 
-      {/* Persistent AULEVORA AI Assistant Launcher (stacked cleanly above WhatsApp to avoid any overlap) */}
+      {/* Persistent AULEVORA AI Assistant Launcher (compact & non-intrusive across devices) */}
       {!isPortalRoute && route !== 'asistente' && !assistantOpen && (
-        <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-5 z-40 no-print">
+        <div className="fixed bottom-[4.25rem] right-3 sm:right-4 z-40 no-print">
           <MagneticButton>
             <motion.button
               type="button"
@@ -463,12 +477,12 @@ function NexusAppShell() {
               transition={{ duration: 0.25, ease: NEXUS_EASE }}
               onClick={() => setAssistantOpen(true)}
               aria-label="Abrir Asistente AULEVORA"
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full nexus-surface-interactive border border-[#3B82F6]/50 text-[#F4F5FA] shadow-[0_12px_28px_-10px_rgba(37,99,235,0.55)] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full nexus-surface-interactive border border-[#3B82F6]/50 text-[#F4F5FA] shadow-[0_10px_24px_-10px_rgba(37,99,235,0.55)] cursor-pointer whitespace-nowrap"
             >
-              <Sparkles className="w-4 h-4 text-[#60A5FA]" />
-              <span className="font-accent text-xs sm:text-sm font-semibold tracking-wide text-[#FFFFFF]">
-                <span className="sm:hidden">IA</span>
-                <span className="hidden sm:inline">Asistente AULEVORA</span>
+              <Sparkles className="w-3.5 h-3.5 text-[#60A5FA]" />
+              <span className="font-accent text-xs font-semibold tracking-wide text-[#FFFFFF]">
+                <span className="xl:hidden">Asistente</span>
+                <span className="hidden xl:inline">Asistente AULEVORA</span>
               </span>
             </motion.button>
           </MagneticButton>

@@ -190,8 +190,8 @@ export function extractStudentEvaluationSections(evalMarkdown: string): StudentE
   if (project) {
     out.push({
       key: 'proyecto',
-      badge: 'Sección 10',
-      label: 'Proyecto integrador',
+      badge: 'Práctica opcional',
+      label: 'Actividad práctica integradora (opcional)',
       markdown: project.markdown,
     });
   }

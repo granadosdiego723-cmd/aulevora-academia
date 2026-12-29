@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -18,7 +18,13 @@ import {
 } from '../data/academyData';
 import { getProgramProfile } from '../data/programProfiles';
 import type { PageRoute, SchoolId } from '../types/academy';
-import { CourseVisualBanner, NEXUS_EASE, RevealBlock } from '../components/MotionPrimitives';
+import {
+  AnimatedDividerLine,
+  CourseVisualBanner,
+  NEXUS_EASE,
+  RevealBlock,
+  ScrollParallaxLayer,
+} from '../components/MotionPrimitives';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import {
   buildCourseWhatsAppMessage,
@@ -47,7 +53,7 @@ const ASYNC_FEATURES = [
   'Sin sesiones obligatorias en tiempo real',
   'Acceso a los materiales disponibles en cualquier momento',
   'Actividades prácticas e interactivas opcionales',
-  'Cuestionario final automático con retroalimentación inmediata',
+  'Evaluación final automática con retroalimentación inmediata',
   'Constancia institucional de finalización en PDF con folio verificable',
   'Aprendizaje 100 % autogestivo desde computadora, tablet o celular',
 ];
@@ -55,11 +61,11 @@ const ASYNC_FEATURES = [
 const HOME_FAQS = [
   {
     q: '¿Cómo funciona la modalidad 100 % autogestiva en línea?',
-    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios fijos, clases en vivo, entregas obligatorias ni espera por revisión de un profesor: avanzas por tus módulos, realizas tu cuestionario final y obtienes tu constancia institucional automáticamente.',
+    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios fijos, clases en vivo, entregas obligatorias ni espera por revisión de un profesor: avanzas por tus módulos, realizas tu evaluación final y obtienes tu constancia institucional automáticamente.',
   },
   {
     q: '¿Cuánto cuesta cada programa y qué incluye?',
-    a: 'Cada uno de los 8 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, prácticas interactivas, cuestionario final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.',
+    a: 'Cada uno de los 8 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, prácticas interactivas, evaluación final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.',
   },
   {
     q: '¿Qué métodos de pago se aceptan?',
@@ -85,6 +91,16 @@ export function HomePage({
   onSelectCourse,
 }: HomePageProps) {
   const { user, rbacSession } = useAuth();
+  const prefersReduced = useReducedMotion();
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroHaloY = useTransform(heroScrollProgress, [0, 1], [0, 65]);
+  const heroMarkY = useTransform(heroScrollProgress, [0, 1], [0, 28]);
+  const scrollHintOpacity = useTransform(heroScrollProgress, [0, 0.25], [1, 0]);
+
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [storeConfig, setStoreConfig] = useState<PublicStoreConfig>({
     whatsappNumber: '',
@@ -113,17 +129,25 @@ export function HomePage({
   };
 
   return (
-    <div className="w-full bg-[#060913] text-[#F5F7FA] overflow-x-clip">
-      {/* 1. DARK FUTURISTIC HERO — ELECTRIC BLUE & INTENSE RED DEPTH */}
-      <section className="relative bg-[#060913] border-b border-[#243049] nexus-grid-bg overflow-hidden">
-        <div
+    <div className="w-full bg-transparent text-[#F5F7FA] overflow-x-clip">
+      {/* 1. DARK FUTURISTIC HERO — ATMOSPHERIC DEPTH WITHOUT GRID */}
+      <section
+        ref={heroRef}
+        className="relative bg-transparent border-b border-[#243049]/80 overflow-hidden"
+      >
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-36 right-[-8%] w-[640px] h-[640px] rounded-full opacity-30 blur-[140px] animate-au-drift"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(37,99,235,0.62) 0%, rgba(56,189,248,0.22) 50%, transparent 72%)',
-          }}
-        />
+          style={prefersReduced ? undefined : { y: heroHaloY }}
+          className="pointer-events-none absolute -top-36 right-[-8%] w-[640px] h-[640px] rounded-full opacity-30 blur-[140px] animate-au-drift hidden md:block"
+        >
+          <div
+            className="w-full h-full rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(37,99,235,0.62) 0%, rgba(56,189,248,0.22) 50%, transparent 72%)',
+            }}
+          />
+        </motion.div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-[-180px] left-[-8%] w-[520px] h-[520px] rounded-full opacity-22 blur-[130px]"
@@ -220,8 +244,14 @@ export function HomePage({
               </div>
             </div>
 
-            {/* Right Official Architectural Hero Mark */}
-            <div className="lg:col-span-5 relative z-10 space-y-4">
+            {/* Right Official Architectural Hero Mark with subtle depth */}
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.97, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: NEXUS_EASE }}
+              style={prefersReduced ? undefined : { y: heroMarkY }}
+              className="lg:col-span-5 relative z-10 space-y-4"
+            >
               <AulevoraHeroMark />
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="rounded-xl bg-[#0E1422] border border-[#243049] p-3.5 space-y-1">
@@ -239,13 +269,36 @@ export function HomePage({
                   <p className="text-[#C4CAD4]">Progreso guardado en tu cuenta.</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
+
+          {!prefersReduced && (
+            <motion.div
+              style={{ opacity: scrollHintOpacity }}
+              className="hidden sm:flex justify-center pt-10"
+            >
+              <button
+                type="button"
+                onClick={scrollToPrograms}
+                className="inline-flex flex-col items-center gap-1.5 text-[11px] font-mono-tabular uppercase tracking-widest text-[#9BA3BE] hover:text-[#60A5FA] transition-colors cursor-pointer"
+              >
+                <span>Desliza para explorar</span>
+                <motion.span
+                  animate={{ y: [0, 5, 0] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                  aria-hidden="true"
+                >
+                  <ChevronDown className="w-4 h-4 text-[#60A5FA]" />
+                </motion.span>
+              </button>
+            </motion.div>
+          )}
         </div>
       </section>
+      <AnimatedDividerLine />
 
       {/* 2. MODALIDAD EDUCATIVA: 100 % ASÍNCRONA */}
-      <section className="bg-[#0E1422] border-b border-[#243049] py-14 sm:py-16">
+      <section className="bg-[#0C1220]/75 border-b border-[#243049]/80 py-14 sm:py-16">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
           <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-4">
@@ -278,7 +331,7 @@ export function HomePage({
       </section>
 
       {/* 3. CATÁLOGO ÚNICO: PROGRAMAS ACADÉMICOS (8 PROGRAMAS AU-*) */}
-      <section id="programas-academicos" className="bg-[#060913] py-16 sm:py-20">
+      <section id="programas-academicos" className="bg-transparent py-16 sm:py-20">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#243049] pb-6">
             <div className="space-y-2 max-w-2xl">
@@ -385,7 +438,7 @@ export function HomePage({
 
                       {profile?.deliverableLabel && (
                         <p className="text-[11px] text-[#AEB8C6] bg-[#0E1422] border border-[#243049] rounded-lg px-2.5 py-1.5">
-                          <strong className="text-[#F5F7FA]">Proyecto:</strong> {profile.deliverableLabel}
+                          <strong className="text-[#F5F7FA]">Enfoque práctico:</strong> {profile.deliverableLabel}
                         </p>
                       )}
                     </div>
@@ -448,20 +501,23 @@ export function HomePage({
       </section>
 
       {/* 4. CÓMO FUNCIONA (6 PASOS CLAROS) */}
-      <section className="bg-[#0E1422] border-t border-[#243049] py-16">
+      <AnimatedDividerLine />
+      <section className="bg-[#0C1220]/75 py-16">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
-          <div className="max-w-2xl space-y-2">
-            <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
-              Proceso claro de principio a fin
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
-              ¿Cómo funciona AULEVORA?
-            </h2>
-            <p className="text-sm text-[#C4CAD4]">
-              Los accesos a cada programa se habilitan después de confirmar tu pago real, vinculados
-              directamente a tu cuenta de Google.
-            </p>
-          </div>
+          <ScrollParallaxLayer offset={8}>
+            <div className="max-w-2xl space-y-2">
+              <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
+                Proceso claro de principio a fin
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
+                ¿Cómo funciona AULEVORA?
+              </h2>
+              <p className="text-sm text-[#C4CAD4]">
+                Los accesos a cada programa se habilitan después de confirmar tu pago real, vinculados
+                directamente a tu cuenta de Google.
+              </p>
+            </div>
+          </ScrollParallaxLayer>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[

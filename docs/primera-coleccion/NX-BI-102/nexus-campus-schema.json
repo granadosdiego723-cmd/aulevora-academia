@@ -177,7 +177,7 @@
     {
       "module_id": "m5",
       "module_number": 5,
-      "title": "Lanzamiento y proyecto final de emprendimiento",
+      "title": "Lanzamiento y estrategia de primeros 90 días",
       "description": "Diseñar un plan realista de lanzamiento en 30 días, implementar métricas accionables bajo el ciclo Construir-Medir-Aprender y ensamblar coherentemente el Dossier de Lanzamiento de un Emprendimiento Digital.",
       "duration": "2 horas (120 minutos)",
       "duration_hours": 2,
@@ -194,7 +194,7 @@
       "learning_objectives": [
         "Estructurar un cronograma de lanzamiento de 4 semanas y un elevator pitch claro y honesto para presentar el proyecto a primeros clientes o aliados.",
         "Diferenciar métricas de vanidad de métricas accionables y aplicar el ciclo Construir → Medir → Aprender para decidir si mantener, ajustar o pivotar.",
-        "Integrar todos los entregables del curso en un Dossier de Lanzamiento ejecutable y establecer hábitos sostenibles de gestión para los primeros 90 días."
+        "Integrar las prácticas del curso en un Dossier de Lanzamiento opcional y establecer hábitos sostenibles de gestión para los primeros 90 días."
       ],
       "lessons": [
         "m5-l1",
@@ -496,7 +496,7 @@
       "duration_minutes": 25,
       "objective": "Ensamblar de manera coherente los componentes del Dossier de Lanzamiento de un Emprendimiento Digital y adoptar hábitos realistas de organización del tiempo, ética y crecimiento sostenible para los primeros 90 días.",
       "file": "05_MODULO_5.md",
-      "content": "Presenta el mapa de coherencia entre los 8 apartados del proyecto integrador y establece hábitos sostenibles de bloques semanales de trabajo, reinversión prudente y ética comercial para los primeros 90 días. Desarrollo completo en 05_MODULO_5.md.",
+      "content": "Presenta el mapa de coherencia entre los 8 apartados de tu práctica de lanzamiento y establece hábitos sostenibles de bloques semanales de trabajo, reinversión prudente y ética comercial para los primeros 90 días. Desarrollo completo en 05_MODULO_5.md.",
       "examples": [
         "ProfeMate en Línea (ejemplo didáctico): rutina semanal sostenible compatible con empleo de medio tiempo."
       ],
@@ -890,7 +890,7 @@
     "mandatory_deliverables": [
       "Completar las 5 actividades prácticas (1 por módulo).",
       "Completar las 5 evaluaciones de módulo y el examen final integrador de 20 reactivos.",
-      "Entregar el Proyecto Integrador (Dossier de Lanzamiento de un Emprendimiento Digital en 8 apartados)."
+      "Completar los módulos de aprendizaje y presentar la Evaluación final para obtener la constancia institucional (con práctica opcional de Dossier de Lanzamiento)."
     ],
     "institutional_notice": "Propuesta académica interna de educación continua de AULEVORA — Academia Digital en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
   }

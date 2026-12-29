@@ -871,7 +871,7 @@ export const AI_AND_STUDY_LABS: ModuleLabConfig[] = [
       checklist: [
         'Definí qué datos jamás pegaré en herramientas públicas.',
         'Establecí cómo verificaré hechos, cifras y fuentes.',
-        'Aclaré cómo mantendré mi voz y criterio en cada entregable.',
+        'Aclaré cómo mantendré mi voz y criterio en cada trabajo.',
       ],
     },
   },
@@ -1007,7 +1007,7 @@ export const AI_AND_STUDY_LABS: ModuleLabConfig[] = [
       checklist: [
         'Dejé el teléfono fuera del alcance visual o en modo No Molestar.',
         'Cerré pestañas no relacionadas con la meta del bloque.',
-        'Definí un entregable pequeño verificable para esos 30 minutos.',
+        'Definí una meta pequeña y verificable para esos 30 minutos.',
       ],
     },
   },

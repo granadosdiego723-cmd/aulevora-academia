@@ -139,7 +139,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                 Estudia a tu ritmo con los 8 programas oficiales
               </h3>
               <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
-                Todos los programas de AULEVORA — Academia Digital operan exclusivamente en modalidad 100 % asíncrona. No existen sesiones obligatorias en vivo: accedes al temario modular, ejercicios guiados, cuestionarios calificados en servidor y proyecto integrador cuando mejor se adapte a tu agenda.
+                Todos los programas de AULEVORA — Academia Digital operan exclusivamente en modalidad 100 % asíncrona. No existen sesiones obligatorias en vivo: accedes al temario modular, ejercicios guiados, prácticas opcionales y evaluación final calificada en servidor cuando mejor se adapte a tu agenda.
               </p>
             </div>
             <div className="lg:col-span-5 space-y-3 bg-[#0E1422] rounded-xl p-5 border border-[#243049] text-sm text-[#E5E7EB]">
@@ -149,7 +149,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
               <ul className="space-y-2 text-xs sm:text-sm text-[#C4CAD4]">
                 <li>· 5 a 6 módulos prácticos estructurados paso a paso</li>
                 <li>· Cuestionarios interactivos calificados en servidor</li>
-                <li>· Proyecto integrador y evaluación final</li>
+                <li>· Evaluación final automática y constancia institucional en PDF</li>
                 <li>· Progreso sincronizado con tu cuenta de Google en AULEVORA CAMPUS</li>
                 <li>· Atención directa por WhatsApp oficial (+52 220 469 8077)</li>
               </ul>

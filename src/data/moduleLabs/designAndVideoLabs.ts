@@ -815,7 +815,7 @@ export const DESIGN_AND_VIDEO_LABS: ModuleLabConfig[] = [
       activityId: 'lab-au-ds-101-m6',
       title: 'Ordena el flujo profesional de creación de una campaña con identidad visual',
       instruction:
-        'Organiza los 5 pasos desde la definición inicial hasta la entrega final controlada.',
+        'Organiza los 5 pasos desde la definición inicial hasta la exportación final controlada.',
       steps: [
         { id: 'ds6-s1', text: 'Definir el brief: mensaje clave, audiencia y canales donde vivirá la campaña.' },
         { id: 'ds6-s2', text: 'Fijar el mini tablero de identidad (logo, paleta 60-30-10 auditada y 2 tipografías).' },
@@ -1644,7 +1644,7 @@ export const DESIGN_AND_VIDEO_LABS: ModuleLabConfig[] = [
     activity: {
       kind: 'classify',
       activityId: 'lab-au-mp-101-m6',
-      title: 'Clasificador de entrega final: ¿Buena práctica de exportación o Riesgo de publicación?',
+      title: 'Clasificador de exportación final: ¿Buena práctica de exportación o Riesgo de publicación?',
       instruction:
         'Evalúa cada ajuste técnico previo a publicar tu video y clasifícalo correctamente.',
       categories: ['Buena práctica de exportación', 'Error que perjudica el video'],

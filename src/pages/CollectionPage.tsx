@@ -31,6 +31,7 @@ import {
   splitMarkdownIntoSubtopics,
 } from '../components/MarkdownArticle';
 import { RevealBlock } from '../components/MotionPrimitives';
+import { DisciplineVisualArtwork } from '../components/DisciplineVisualArtwork';
 import { SpotlightTiltCard } from '../components/CinematicPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -691,7 +692,7 @@ export function CollectionPage({
   const getAreaShortLabel = (area: StudentViewArea): string => {
     if (area === 'OVERVIEW') return 'Ficha del curso';
     if (area === 'WORKSHOP') return 'Taller práctico (opcional)';
-    if (area === 'PROJECT_EVAL') return 'Cuestionario final y Constancia';
+    if (area === 'PROJECT_EVAL') return 'Evaluación final y Constancia';
     if (area === 'RESOURCES') return 'Bibliografía y recursos';
     const m = area.match(/^0([1-6])_MODULO_\d$/);
     return m ? `Módulo ${m[1]}` : area;
@@ -931,7 +932,7 @@ export function CollectionPage({
                           />
                           <span className="text-[#9BA3BE]">
                             <strong className="text-[#F4F5FA]">Acreditación automática:</strong>{' '}
-                            Completa los {course.modulesCount} módulos + Cuestionario final (10 reactivos, mín. 7/10) y descarga tu constancia institucional en PDF.
+                            Completa los {course.modulesCount} módulos + Evaluación final (10 reactivos, mín. 7/10) y descarga tu constancia institucional en PDF.
                           </span>
                         </div>
                         <span className="font-mono-tabular text-xs text-[#9BA3BE] whitespace-nowrap shrink-0">
@@ -958,10 +959,16 @@ export function CollectionPage({
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-1"
               style={{
-                background: `linear-gradient(90deg, ${selectedCourse.accentHex} 0%, #7653D6 55%, #C83DFF 100%)`,
+                background: `linear-gradient(90deg, ${selectedCourse.accentHex} 0%, #3B82F6 55%, #EF4444 100%)`,
               }}
             />
-            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+            <DisciplineVisualArtwork
+              courseCode={selectedCourse.officialCode || selectedCourse.code}
+              accentHex={selectedCourse.accentHex}
+              variant="header"
+              className="hidden sm:block absolute right-0 top-0 h-full w-72 md:w-96 opacity-45"
+            />
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
               <div className="space-y-3 max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular">
                   <span
@@ -1279,14 +1286,27 @@ export function CollectionPage({
                   <div className="flex items-center justify-between gap-2 px-1.5 pb-2.5 border-b border-[rgba(244,245,250,0.08)]">
                     <div className="flex items-center gap-2 min-w-0">
                       <Layers className="w-4 h-4 text-[#60A5FA] shrink-0" />
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <h2 className="text-xs font-mono-tabular uppercase tracking-wider text-[#F4F5FA] truncate">
                           Ruta del curso
                         </h2>
                         {user && (
-                          <p className="text-[11px] font-mono-tabular text-[#93C5FD]">
-                            Avance: {progress?.progressPercent ?? 0}% · {progress?.completedModules.length ?? 0}/{selectedCourse.modulesCount} mód.
-                          </p>
+                          <div className="space-y-1.5 mt-0.5">
+                            <p className="text-[11px] font-mono-tabular text-[#93C5FD]">
+                              Avance: {progress?.progressPercent ?? 0}% · {progress?.completedModules.length ?? 0}/{selectedCourse.modulesCount} mód.
+                            </p>
+                            <div className="h-1 w-full rounded-full bg-[#090B14] overflow-hidden">
+                              <motion.div
+                                className="h-full rounded-full origin-left"
+                                initial={false}
+                                animate={{ width: `${Math.min(100, Math.max(0, progress?.progressPercent ?? 0))}%` }}
+                                transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+                                style={{
+                                  background: `linear-gradient(90deg, ${selectedCourse.accentHex} 0%, #3B82F6 60%, #EF4444 100%)`,
+                                }}
+                              />
+                            </div>
+                          </div>
                         )}
                       </div>
                     </div>

@@ -276,7 +276,7 @@ export function PracticalWorkshopView({
     ].join('\n');
     onSyncSummaryToProject(summary.slice(0, 3800));
     setSyncNotice(
-      'Resumen enviado a tu bitácora del Proyecto Integrador. Guarda tu entrega en la sección "Proyecto y evaluaciones" para sincronizarlo en Firestore.'
+      'Resumen de práctica guardado localmente. Este taller es opcional; tu acreditación se obtiene en la sección "Evaluación final y Constancia".'
     );
   }, [
     onSyncSummaryToProject,

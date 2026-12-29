@@ -10,7 +10,7 @@ interface FreeLabPageProps {
 }
 
 type LabTab = 'prompt' | 'motion' | 'pathway';
-type LearningGoal = 'Fundamentos esenciales' | 'Aplicación inmediata' | 'Proyecto integrador';
+type LearningGoal = 'Fundamentos esenciales' | 'Aplicación inmediata' | 'Evaluación y dominio práctico';
 
 export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPageProps) {
   const [activeLab, setActiveLab] = useState<LabTab>('prompt');
@@ -495,7 +495,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                   [
                     'Fundamentos esenciales',
                     'Aplicación inmediata',
-                    'Proyecto integrador',
+                    'Evaluación y dominio práctico',
                   ] as LearningGoal[]
                 ).map((goal) => (
                   <button

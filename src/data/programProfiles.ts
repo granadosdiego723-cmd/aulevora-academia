@@ -54,7 +54,7 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       {
         name: 'Google Docs / LibreOffice Writer',
         tier: 'Gratuita',
-        role: 'Organización, verificación y documentación del proyecto integrador.',
+        role: 'Organización, verificación y preparación para la evaluación final.',
       },
     ],
   },

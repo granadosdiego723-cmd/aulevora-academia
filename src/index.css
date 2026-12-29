@@ -340,11 +340,15 @@
     radial-gradient(ellipse 46% 24% at 10% 4%, rgba(220, 38, 38, 0.1), transparent 70%);
 }
 
-.nexus-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
+.au-atmospheric-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.28) 35%,
+    rgba(239, 68, 68, 0.22) 68%,
+    transparent 100%
+  );
 }
 
 /* ============================================================================

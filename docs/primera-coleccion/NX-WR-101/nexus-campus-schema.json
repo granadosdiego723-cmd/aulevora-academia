@@ -172,11 +172,11 @@
     {
       "module_id": "m5",
       "module_number": 5,
-      "title": "Edición y proyecto final",
+      "title": "Edición y cierre editorial",
       "duration_hours": 2,
       "duration_minutes": 120,
       "file": "05_MODULO_5.md",
-      "objective": "Revisar de manera ordenada un manuscrito completo para garantizar coherencia estructural entre capítulos, pulir su estilo, redactar una sinopsis y descripción editorial eficaces, y preparar el documento final del proyecto integrador con criterios profesionales y ética autoral.",
+      "objective": "Revisar de manera ordenada un manuscrito completo para garantizar coherencia estructural entre capítulos, pulir su estilo, redactar una sinopsis y descripción editorial eficaces, y cerrar la práctica narrativa con criterios profesionales y ética autoral.",
       "lesson_ids": [
         "m5-l1",
         "m5-l2",
@@ -184,7 +184,7 @@
       ],
       "activity_id": "act-m5",
       "assessment_id": "quiz-m5",
-      "description": "Revisar de manera ordenada un manuscrito completo para garantizar coherencia estructural entre capítulos, pulir su estilo, redactar una sinopsis y descripción editorial eficaces, y preparar el documento final del proyecto integrador con criterios profesionales y ética autoral.",
+      "description": "Revisar de manera ordenada un manuscrito completo para garantizar coherencia estructural entre capítulos, pulir su estilo, redactar una sinopsis y descripción editorial eficaces, y cerrar la práctica narrativa con criterios profesionales y ética autoral.",
       "duration": "2 horas (120 minutos)",
       "learning_objectives": [
         "Aplicar un método de revisión por capas (estructural, continuidad entre capítulos y estilo) para mejorar un primer borrador sin abrumarse.",
@@ -533,11 +533,11 @@
       "lesson_id": "m5-l3",
       "module_id": "m5",
       "order": 15,
-      "title": "Preparación del documento final, ética de autoría y ruta del proyecto integrador",
+      "title": "Preparación del documento editorial, ética de autoría y práctica final opcional",
       "duration_minutes": 25,
-      "objective": "Maquetar un primer manuscrito limpio, ordenado y legible en herramientas gratuitas, incorporar una declaración ética de autoría y uso responsable de IA, y preparar la entrega del Proyecto Integrador.",
+      "objective": "Maquetar un primer manuscrito limpio, ordenado y legible en herramientas gratuitas, incorporar una declaración ética de autoría y uso responsable de IA, y consolidar tu práctica narrativa.",
       "file": "05_MODULO_5.md",
-      "content": "Un formato editorial sobrio en Google Docs o LibreOffice Writer (fuente legible, interlineado 1.5, saltos de página por capítulo, numeración y PDF) junto con una declaración honesta de autoría completan la preparación del proyecto final. Desarrollo completo en 05_MODULO_5.md.",
+      "content": "Un formato editorial sobrio en Google Docs o LibreOffice Writer (fuente legible, interlineado 1.5, saltos de página por capítulo, numeración y PDF) junto con una declaración honesta de autoría completan tu práctica narrativa opcional. Desarrollo completo en 05_MODULO_5.md.",
       "examples": [
         "(Ejemplo didáctico) Lista de comprobación visual previa a exportar PDF y modelo de declaración ética de autoría."
       ],
@@ -925,7 +925,7 @@
     "mandatory_deliverables": [
       "Completar las 5 actividades prácticas (1 por módulo).",
       "Completar las 5 evaluaciones de módulo y el examen final integrador de 20 reactivos.",
-      "Entregar el Proyecto Integrador original (Novela Corta o Primer Manuscrito Organizado en Capítulos) con declaración transparente de autoría."
+      "Completar los módulos de aprendizaje y aprobar la Evaluación final (con práctica narrativa opcional organizada en capítulos y declaración transparente de autoría)."
     ],
     "institutional_notice": "Propuesta académica interna de educación continua de AULEVORA — Academia Digital en estado de borrador pendiente de revisión y aprobación institucional. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
   }

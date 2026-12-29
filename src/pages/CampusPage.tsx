@@ -1097,15 +1097,13 @@ export function CampusPage({
                                   <p className="text-[10px] text-[#9BA3BE]/75">promedio real</p>
                                 </div>
                                 <div className="rounded-xl bg-[#090B14] hairline-border p-3">
-                                  <p className="text-[#9BA3BE]">Proyecto final</p>
+                                  <p className="text-[#9BA3BE]">Evaluación final</p>
                                   <p className="font-mono-tabular font-semibold text-[#F4F5FA] mt-1">
                                     {projectGrades.length > 0
                                       ? `${projectGrades[0].score}/${projectGrades[0].maxScore}`
-                                      : projectAssessments.length > 0
-                                      ? 'Pendiente'
-                                      : 'Sin publicar'}
+                                      : 'Autogestiva'}
                                   </p>
-                                  <p className="text-[10px] text-[#9BA3BE]/75">estado real</p>
+                                  <p className="text-[10px] text-[#9BA3BE]/75">10 reactivos (7/10)</p>
                                 </div>
                               </div>
                             </section>

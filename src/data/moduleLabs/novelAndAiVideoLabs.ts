@@ -588,7 +588,7 @@ export const NOVEL_AND_AI_VIDEO_LABS: ModuleLabConfig[] = [
     officialAuCode: 'AU-WR-101',
     moduleDocKey: '05_MODULO_5',
     moduleNumber: 5,
-    moduleTitle: 'Edición y proyecto final',
+    moduleTitle: 'Edición y cierre editorial',
     pedagogicalType: 'Actividad formativa',
     moduleFocus:
       'Aplica revisión editorial por capas (estructura y continuidad → escenas y diálogos → estilo y ortotipografía) antes de cerrar tu manuscrito final.',
@@ -709,7 +709,7 @@ export const NOVEL_AND_AI_VIDEO_LABS: ModuleLabConfig[] = [
     reflectionChallenge: {
       title: 'Prueba de lectura en voz alta (2 minutos)',
       prompt:
-        'Toma una página de tu borrador o proyecto final, léela en voz alta y marca 3 frases donde te faltó aire o sonó repetitiva para reescribirlas más claras.',
+        'Toma una página de tu borrador o manuscrito, léela en voz alta y marca 3 frases donde te faltó aire o sonó repetitiva para reescribirlas más claras.',
       checklist: [
         'Revisé continuidad de nombres, fechas y escenarios.',
         'Recorté al menos un adverbio o frase redundante tras leer en voz alta.',
@@ -1424,7 +1424,7 @@ export const NOVEL_AND_AI_VIDEO_LABS: ModuleLabConfig[] = [
       },
     ],
     reflectionChallenge: {
-      title: 'Auditoría final de tu Proyecto Integrador de Video IA',
+      title: 'Auditoría práctica de tu secuencia de Video con IA',
       prompt:
         'Revisa tu montaje final una vez sin sonido (buscando artefactos visuales y saltos de color) y otra vez con los ojos cerrados (evaluando claridad de voz y ritmo).',
       checklist: [

@@ -6,6 +6,7 @@ import { getBridgeByCatalogCourseId, type CollectionCourseCode } from '../data/c
 import { getProgramProfile, openToolsGuidePdf } from '../data/programProfiles';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { NEXUS_EASE } from '../components/MotionPrimitives';
+import { DisciplineVisualArtwork } from '../components/DisciplineVisualArtwork';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { buildCourseWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
 
@@ -140,6 +141,12 @@ export function CourseDetailPage({
               title={course.title}
               className="h-64 lg:h-full min-h-[300px] w-full"
             />
+            <DisciplineVisualArtwork
+              courseCode={course.code}
+              accentHex={school.accentHex}
+              variant="header"
+              className="absolute inset-0 w-full h-full opacity-65"
+            />
             <div className="pointer-events-none absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
               <div>
                 <p
@@ -151,7 +158,7 @@ export function CourseDetailPage({
                 <p className="text-xs text-[#F4F5FA]/85">{school.shortName}</p>
               </div>
               <span className="font-mono-tabular text-xs text-[#F4F5FA]/85">
-                {course.totalHours} h · {course.durationLabel}
+                {course.durationLabel}
               </span>
             </div>
           </div>

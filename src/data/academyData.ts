@@ -635,7 +635,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
       {
         title: 'Proyecto de video editado completo',
         topics: [
-          'Revisión de ritmo, exportación y entrega final',
+          'Revisión de ritmo, exportación y evaluación final',
         ],
       },
     ],
@@ -1477,7 +1477,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
       {
         title: 'Creación de recursos y autoevaluaciones',
         topics: [
-          'Guías de estudio, casos prácticos y rúbricas sencillas',
+          'Guías de estudio, casos prácticos y actividades guiadas',
           'Revisión crítica de información y fuentes',
         ],
       },
@@ -1927,11 +1927,11 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
         ],
       },
       {
-        title: 'Edición y proyecto final',
+        title: 'Edición y cierre editorial',
         topics: [
           'Revisión integral del manuscrito y coherencia entre capítulos',
           'Sinopsis y descripción de la obra',
-          'Proyecto final: novela corta o primer manuscrito organizado en capítulos',
+          'Actividad práctica opcional: organización de primer manuscrito en capítulos',
         ],
       },
     ],
@@ -1962,7 +1962,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
       { code: 'M3', title: 'IA generativa y modelos de lenguaje', topics: ['Cómo funcionan los LLM', 'Herramientas actuales gratuitas y de pago', 'Casos de uso prácticos'] },
       { code: 'M4', title: 'Ingeniería de instrucciones (Prompts)', topics: ['Estructura de un buen prompt', 'Iteración y verificación', 'Comparativas de resultados'] },
       { code: 'M5', title: 'Privacidad, ética y uso responsable', topics: ['Alucinaciones y errores', 'Protección de datos', 'Criterios éticos de verificación'] },
-      { code: 'M6', title: 'Proyecto integrador con IA', topics: ['Diseño de un flujo práctico con IA', 'Documentación y validación del resultado'] },
+      { code: 'M6', title: 'Integración práctica y uso responsable de IA', topics: ['Diseño de un flujo práctico con IA', 'Documentación y validación del resultado'] },
     ],
   },
   'edu-tecnicas-estudio': {
@@ -1985,7 +1985,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
       { code: 'M3', title: 'Elaboración, lectura y toma de apuntes', topics: ['Comprensión profunda', 'Método Cornell y mapas conceptuales', 'Lectura activa'] },
       { code: 'M4', title: 'Organización del tiempo y enfoque', topics: ['Planificación semanal', 'Bloques de concentración', 'Manejo de distracciones'] },
       { code: 'M5', title: 'Preparación para exámenes y metacognición', topics: ['Simulacros y detección de lagunas', 'Autorregulación', 'Manejo del estrés'] },
-      { code: 'M6', title: 'Plan personal de estudio (Proyecto final)', topics: ['Diseño de un plan semanal realista', 'Seguimiento y ajustes'] },
+      { code: 'M6', title: 'Plan personal de estudio y aplicación práctica', topics: ['Diseño de un plan semanal realista', 'Seguimiento y ajustes'] },
     ],
   },
   'des-intro-diseno-grafico': {
@@ -2054,7 +2054,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
       { code: 'M3', title: 'Estrategia de contenidos y redes sociales', topics: ['Calendario editorial', 'Formatos de valor', 'Gestión orgánica'] },
       { code: 'M4', title: 'Fundamentos de SEO y email marketing', topics: ['Búsquedas orgánicas', 'Lista de contactos con permiso', 'Comunicación útil'] },
       { code: 'M5', title: 'Publicidad digital y métricas clave', topics: ['Conceptos base de pauta', 'Indicadores de desempeño', 'Lectura de resultados'] },
-      { code: 'M6', title: 'Plan básico de marketing digital (Proyecto final)', topics: ['Estrategia integral para un emprendimiento', 'Plan de acción medible'] },
+      { code: 'M6', title: 'Estrategia integral y plan básico de marketing digital', topics: ['Estrategia integral para un emprendimiento', 'Plan de acción medible'] },
     ],
   },
   'biz-emprendimiento-digital': {
@@ -2084,7 +2084,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
       { code: 'M2', title: 'Propuesta de valor y Modelo Canvas', topics: ['Los 9 bloques del Canvas', 'Diferenciación clara', 'Segmentos de clientes'] },
       { code: 'M3', title: 'Costos, precios y viabilidad financiera', topics: ['Costos fijos y variables', 'Cálculo de margen y punto de equilibrio', 'Precios transparentes'] },
       { code: 'M4', title: 'Producto mínimo viable y canales digitales', topics: ['Diseño de MVP accesible', 'Presencia digital profesional', 'Atención al cliente y confianza'] },
-      { code: 'M5', title: 'Lanzamiento y proyecto final de emprendimiento', topics: ['Plan de 30 días para primeras ventas', 'Métricas de aprendizaje', 'Proyecto final: dossier completo de proyecto digital'] },
+      { code: 'M5', title: 'Lanzamiento y estrategia de primeros 90 días', topics: ['Plan de 30 días para primeras ventas', 'Métricas de aprendizaje', 'Actividad práctica opcional: dossier estratégico de emprendimiento'] },
     ],
   },
   'med-novelas-con-ia': {
@@ -2170,7 +2170,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
           'Montaje audiovisual y ritmo',
           'Música, sonido, narración y subtítulos',
           'Adaptación a formatos verticales y horizontales',
-          'Proyecto final: video corto terminado listo para publicación',
+          'Actividad práctica opcional: secuencia de video corto lista para publicación',
         ],
       },
     ],
@@ -2454,7 +2454,7 @@ export const MODALITIES: ModalityInfo[] = [
     description:
       'Formato orientado a construir resultados tangibles semana a semana con herramientas accesibles y ejercicios aplicados.',
     idealFor: 'Quienes quieren aprender directamente construyendo piezas o flujos reales.',
-    features: ['Retos prácticos guiados', 'Plantillas y ejemplos claros', 'Proyecto final aplicable'],
+    features: ['Retos prácticos guiados', 'Ejemplos claros paso a paso', 'Evaluación final con constancia'],
   },
 ];
 
@@ -2508,7 +2508,7 @@ export const INSTITUTIONAL_FAQ = [
   {
     question: '¿Cómo funciona el guardado de progreso al estudiar?',
     answer:
-      'Al iniciar sesión con tu cuenta de Google, tu avance en módulos, lecciones consultadas, prácticas formativas y notas de proyecto integrador se sincroniza en Cloud Firestore para que puedas continuar desde cualquier dispositivo.',
+      'Al iniciar sesión con tu cuenta de Google, tu avance en módulos, lecciones consultadas, prácticas formativas y resultado de evaluación final se sincroniza en Cloud Firestore para que puedas continuar desde cualquier dispositivo.',
   },
 ];
 

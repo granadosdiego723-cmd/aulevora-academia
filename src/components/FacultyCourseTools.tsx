@@ -418,7 +418,7 @@ export function FacultyCourseTools({
                 maxLength={2500}
                 value={lessonContent}
                 onChange={(e) => setLessonContent(e.target.value)}
-                placeholder="Explica los temas clave, ejercicios guiados y entregables de esta lección..."
+                placeholder="Explica los temas clave y ejercicios prácticos opcionales de esta lección..."
                 className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
               />
             </div>

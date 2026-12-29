@@ -1439,7 +1439,7 @@ export const MARKETING_AND_BUSINESS_LABS: ModuleLabConfig[] = [
     officialAuCode: 'AU-BI-102',
     moduleDocKey: '05_MODULO_5',
     moduleNumber: 5,
-    moduleTitle: 'Lanzamiento y proyecto final de emprendimiento',
+    moduleTitle: 'Lanzamiento y estrategia de primeros 90 días',
     pedagogicalType: 'Práctica guiada',
     moduleFocus:
       'Orquesta el plan de lanzamiento de 30 días, servicio posventa, registro ordenado de finanzas y evaluación de resultados para consolidar tu emprendimiento.',
@@ -1542,7 +1542,7 @@ export const MARKETING_AND_BUSINESS_LABS: ModuleLabConfig[] = [
       },
     ],
     reflectionChallenge: {
-      title: 'Checklist de lanzamiento de tu Proyecto Final',
+      title: 'Checklist de lanzamiento de tu emprendimiento digital',
       prompt:
         'Prepara la lista de 3 acciones que ejecutarás en los primeros 7 días tras terminar este curso para sacar tu proyecto del papel al mercado real.',
       checklist: [

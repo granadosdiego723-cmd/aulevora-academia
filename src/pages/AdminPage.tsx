@@ -1786,7 +1786,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       maxLength={140}
                       value={assTitle}
                       onChange={(e) => setAssTitle(e.target.value)}
-                      placeholder="Ej. Proyecto integrador Módulo 2"
+                      placeholder="Ej. Cuestionario de práctica Módulo 2"
                       className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
                     />
                   </div>
