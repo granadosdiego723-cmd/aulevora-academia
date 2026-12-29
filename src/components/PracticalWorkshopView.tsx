@@ -813,40 +813,7 @@ export function PracticalWorkshopView({
         </div>
       </section>
 
-      {/* 8. EVALUATION RUBRIC */}
-      <section className="rounded-2xl border border-white/10 bg-[#0D1428]/90 p-5 sm:p-6 space-y-4">
-        <h3 className="font-display font-bold text-lg sm:text-xl text-[#F8FAFC]">
-          Criterios de evaluación práctica
-        </h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-white/15 text-xs font-mono-tabular uppercase text-[#93C5FD]">
-                <th className="py-2.5 pr-4">Criterio</th>
-                <th className="py-2.5 pr-4 whitespace-nowrap">Peso</th>
-                <th className="py-2.5">Evidencia verificable</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/10">
-              {workshop.evaluationCriteria.map((row) => (
-                <tr key={row.criterion}>
-                  <td className="py-3 pr-4 font-medium text-[#F8FAFC] align-top">
-                    {row.criterion}
-                  </td>
-                  <td className="py-3 pr-4 font-mono-tabular text-[#60A5FA] whitespace-nowrap align-top">
-                    {row.weight}
-                  </td>
-                  <td className="py-3 text-[#D6DEEC] leading-relaxed align-top">
-                    {row.evidenceRequired}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* 9. REFLECTION PROMPTS */}
+      {/* 8. REFLECTION PROMPTS */}
       <section className="rounded-2xl border border-white/10 bg-[#0D1428]/90 p-5 sm:p-6 space-y-4">
         <h3 className="font-display font-bold text-lg sm:text-xl text-[#F8FAFC]">
           Reflexión guiada de cierre
