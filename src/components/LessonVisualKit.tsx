@@ -34,6 +34,7 @@ import type {
   SequenceLabActivity,
   SpotErrorLabActivity,
 } from '../data/moduleLabs/types';
+import { SmartLabCompanionPanel } from './SmartLabCompanionPanel';
 
 interface LessonVisualKitProps {
   lab: ModuleLabConfig;
@@ -1760,6 +1761,9 @@ export function LessonVisualKit({ lab, accentHex }: LessonVisualKitProps) {
           </div>
         </div>
       </div>
+
+      {/* AULEVORA SMART LEARNING LABS: 4-level help, guided micro-editor, structured 6-part feedback & workspace save */}
+      <SmartLabCompanionPanel lab={lab} accentHex={accentHex} />
     </section>
   );
 }

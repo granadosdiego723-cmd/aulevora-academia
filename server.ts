@@ -37,6 +37,7 @@ import { registerSprint4Routes } from './src/server/sprint4Routes.ts';
 import { registerLegalRoutes } from './src/server/legalRoutes.ts';
 import { registerCollectionRoutes } from './src/server/collectionRoutes.ts';
 import { registerFinalCertificationRoutes } from './src/server/finalCertificationRoutes.ts';
+import { registerSmartLabRoutes } from './src/server/smartLabRoutes.ts';
 import { registerSalesRoutes } from './src/server/salesRoutes.ts';
 import {
   createDefaultRateLimitStore,
@@ -46,7 +47,7 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
-const GEMINI_MODEL = 'gemini-helium';
+const GEMINI_MODEL = 'gemini-2.5-flash';
 const SAFE_ID_REGEX = /^[a-zA-Z0-9_-]{1,128}$/;
 
 function hasConfiguredGeminiKey(): boolean {
@@ -1340,6 +1341,8 @@ async function startServer() {
   registerCollectionRoutes(app);
   // Mount Self-Paced Final Quiz, Automatic Institutional Certification & Folio Verification routes
   registerFinalCertificationRoutes(app);
+  // Mount AULEVORA Smart Learning Labs hybrid feedback routes (rules + optional Gemini AI)
+  registerSmartLabRoutes(app);
 
   // =========================================================================
   // NEXUS AI ASSISTANT ROUTES
@@ -1402,17 +1405,13 @@ async function startServer() {
         ? `Historial reciente:\n${conversationContext}\n\nNueva consulta del usuario:\n${rawMessage}`
         : rawMessage;
 
-      const interaction = await ai.interactions.create({
+      const interaction = await ai.models.generateContent({
         model: GEMINI_MODEL,
-        input: promptInput,
-        system_instruction: systemInstruction,
-        generation_config: { thinking_level: 'low' },
-        store: false,
+        contents: `${systemInstruction}\n\n${promptInput}`,
       });
 
       const replyText =
-        interaction.output_text?.trim() ||
-        'No recibí texto de respuesta del modelo en este intento. Intenta reformular tu pregunta.';
+        interaction.text?.trim() || buildExplicitDemoReply(rawMessage).reply;
 
       res.json({
         reply: replyText,
@@ -1421,10 +1420,14 @@ async function startServer() {
       });
     } catch (error) {
       const errMessage = error instanceof Error ? error.message : 'Error desconocido en Gemini API';
-      console.error('[AULEVORA Assistant] Error:', errMessage);
-      res.status(502).json({
-        error:
-          'No se pudo completar la consulta con Gemini API en este momento. Verifica la configuración del servicio o intenta nuevamente.',
+      console.error('[AULEVORA Assistant] Fallback to guided local reply:', errMessage);
+      const fallback = buildExplicitDemoReply(
+        typeof req.body?.message === 'string' ? req.body.message.trim() : ''
+      );
+      res.json({
+        reply: fallback.reply,
+        mode: 'demo',
+        recommendedCourseIds: fallback.recommendedCourseIds,
       });
     }
   });

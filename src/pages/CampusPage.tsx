@@ -14,10 +14,12 @@ import {
   LogOut,
   RefreshCw,
   ShoppingBag,
+  Sparkles,
   UserCheck,
   UserCircle,
   XCircle,
 } from 'lucide-react';
+import { StudentWorkspaceTab } from '../components/StudentWorkspaceTab';
 import { getCourseById, getSchoolById } from '../data/academyData';
 import { buildSupportWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
@@ -90,7 +92,7 @@ interface CampusPageProps {
   onVerifyFolio?: (folio: string) => void;
 }
 
-type CampusTab = 'courses' | 'progress' | 'applications' | 'activity' | 'credentials' | 'profile';
+type CampusTab = 'courses' | 'workspace' | 'progress' | 'applications' | 'activity' | 'credentials' | 'profile';
 type CourseViewTab = 'lessons' | 'resources' | 'assessments';
 
 function formatDate(date: Date | null | undefined): string {
@@ -350,6 +352,7 @@ export function CampusPage({
             <nav aria-label="Navegación AULEVORA CAMPUS" className="space-y-1">
               {[
                 { id: 'courses' as CampusTab, label: 'Mis programas', icon: BookOpen },
+                { id: 'workspace' as CampusTab, label: 'Mi espacio de trabajo', icon: Sparkles },
                 { id: 'progress' as CampusTab, label: 'Mi progreso', icon: BarChart3 },
                 { id: 'applications' as CampusTab, label: 'Historial de compras', icon: ShoppingBag },
                 { id: 'activity' as CampusTab, label: 'Actividad', icon: Calendar },
@@ -450,6 +453,8 @@ export function CampusPage({
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FFFFFF]">
                   {activeTab === 'courses'
                     ? 'MIS PROGRAMAS'
+                    : activeTab === 'workspace'
+                    ? 'Mi espacio de trabajo'
                     : activeTab === 'progress'
                     ? 'Mi progreso académico'
                     : activeTab === 'applications'
@@ -1715,6 +1720,13 @@ export function CampusPage({
                 )}
               </section>
             </div>
+          ) : activeTab === 'workspace' && rbacSession ? (
+            <StudentWorkspaceTab
+              uid={rbacSession.uid}
+              onOpenCourseCode={(code) =>
+                onOpenCollectionCourse?.(code as CollectionCourseCode)
+              }
+            />
           ) : activeTab === 'credentials' ? (
             <div className="space-y-6">
               <section className="space-y-4">
