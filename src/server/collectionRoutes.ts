@@ -391,6 +391,21 @@ export function registerCollectionRoutes(
           };
         });
 
+        const nestedLessonsCount = modulesRaw.reduce(
+          (sum, m) => sum + (Array.isArray(m.lessons) ? m.lessons.length : 0),
+          0
+        );
+        let resolvedLessonsCount = lessonsRaw.length > 0 ? lessonsRaw.length : nestedLessonsCount;
+        if (resolvedLessonsCount === 0) {
+          resolvedLessonsCount = modulesRaw.reduce((sum, _m, idx) => {
+            const modFile = path.join(COLLECTION_ROOT, code, `0${idx + 1}_MODULO_${idx + 1}.md`);
+            if (!fs.existsSync(modFile)) return sum;
+            const txt = fs.readFileSync(modFile, 'utf8');
+            const matches = txt.match(/^###\s+(?:Lecci[oó]n|Tema|\d+\.\d+)/gim);
+            return sum + (matches ? matches.length : 0);
+          }, 0);
+        }
+
         const meta = SCHOOL_ACCENTS[code];
 
         return {
@@ -408,7 +423,7 @@ export function registerCollectionRoutes(
           description: String(schema.description || ''),
           outcomesCount,
           modulesCount: modulesRaw.length,
-          lessonsCount: lessonsRaw.length,
+          lessonsCount: resolvedLessonsCount,
           activitiesCount: activitiesRaw.length,
           assessmentsCount: modulesRaw.length + 2,
           questionsCount: modulesRaw.length * 5 + 30,

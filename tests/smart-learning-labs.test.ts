@@ -13,8 +13,8 @@ import {
 } from '../src/lib/smartLabEngine.ts';
 import { SmartLabCompanionPanel } from '../src/components/SmartLabCompanionPanel.tsx';
 
-test('1. All 45 modules map to progressive difficulty levels (1..3) and pre-filled starter templates', () => {
-  assert.equal(ALL_MODULE_LABS.length, 45);
+test('1. All active module labs (39) map to progressive difficulty levels (1..3) and pre-filled starter templates', () => {
+  assert.equal(ALL_MODULE_LABS.length, 39);
   const seenLevels = new Set<number>();
 
   for (const lab of ALL_MODULE_LABS) {

@@ -201,6 +201,7 @@ function NexusAppShell() {
       if (parsed.route === 'verificar') {
         setVerifyFolio(parsed.param ? parsed.param.toUpperCase() : null);
       }
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
