@@ -140,7 +140,7 @@ export function HomePage({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: NEXUS_EASE }}
-                className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141B2D] border border-[#3B82F6]/45 text-xs font-mono-tabular text-[#60A5FA] font-semibold"
+                className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141B2D] border border-[#3B82F6]/55 text-xs font-mono-tabular text-[#93C5FD] font-semibold au-hero-badge-neon"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#EF4444]" />
                 <span>AULEVORA — ACADEMIA DIGITAL · 100 % ASÍNCRONA</span>
@@ -150,10 +150,10 @@ export function HomePage({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: NEXUS_EASE }}
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#FFFFFF] leading-[1.06]"
+                className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] au-hero-neon"
               >
                 Aprende.{' '}
-                <span className="nexus-text-gradient">Crea.</span>{' '}
+                <span className="au-hero-neon-gradient">Crea.</span>{' '}
                 Transforma.
               </motion.h1>
 

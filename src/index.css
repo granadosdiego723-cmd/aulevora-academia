@@ -357,6 +357,28 @@
   color: transparent;
 }
 
+.au-hero-neon {
+  color: #FFFFFF;
+  text-shadow:
+    0 0 18px rgba(59, 130, 246, 0.52),
+    0 0 38px rgba(37, 99, 235, 0.3);
+}
+
+.au-hero-neon-gradient {
+  background: linear-gradient(100deg, #93C5FD 0%, #38BDF8 45%, #F87171 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 14px rgba(56, 189, 248, 0.55))
+    drop-shadow(0 0 26px rgba(239, 68, 68, 0.35));
+}
+
+.au-hero-badge-neon {
+  text-shadow: 0 0 12px rgba(96, 165, 250, 0.55);
+  box-shadow: 0 0 22px -8px rgba(59, 130, 246, 0.55);
+}
+
 .nexus-neon-brand {
   color: #FFFFFF;
 }
