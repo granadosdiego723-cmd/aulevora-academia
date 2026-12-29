@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -215,10 +214,10 @@ Demostrar mediante evidencia directa cuánto mejora la calidad visual y sonora d
 Tres archivos (`Toma_A_Antes.mp4`, `Toma_B_Despues.mp4`, `RoomTone_15s.m4a` o `.mp4`) y un documento breve `M4_Comparativa_Grabacion_[Apellido].pdf` (o `.md`/`.docx`) con la tabla de hallazgos.
 
 ### Criterios de revisión
-- Entrega las dos tomas comparables (mismo dispositivo y mismo texto) más el registro de *room tone* (25%).
-- La Toma B muestra mejora evidente en iluminación del rostro (sin contraluz ni sombras duras bajo ojos), estabilidad y nivel de cámara a la altura de los ojos (30%).
-- La Toma B evidencia audio más cercano, comprensible, libre de distorsión (*clipping*) y con menor ruido ambiental (30%).
-- Presenta una tabla comparativa autocrítica precisa usando terminología técnica del módulo (15%).
+- Entrega las dos tomas comparables (mismo dispositivo y mismo texto) más el registro de *room tone* (25 %).
+- La Toma B muestra mejora evidente en iluminación del rostro (sin contraluz ni sombras duras bajo ojos), estabilidad y nivel de cámara a la altura de los ojos (30 %).
+- La Toma B evidencia audio más cercano, comprensible, libre de distorsión (*clipping*) y con menor ruido ambiental (30 %).
+- Presenta una tabla comparativa autocrítica precisa usando terminología técnica del módulo (15 %).
 
 ### Solución orientativa
 El contraste entre Toma A y Toma B debe notarse en los primeros tres segundos: en la Toma B el rostro aparece nítido y bien iluminado con volumen suave, la imagen permanece quieta y estable sin cambios bruscos de brillo, y la voz se escucha presente y sin eco excesivo. La tabla técnica reconoce exactamente qué ajuste produjo cada mejora.

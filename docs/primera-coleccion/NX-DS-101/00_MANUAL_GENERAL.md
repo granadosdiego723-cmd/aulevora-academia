@@ -1,6 +1,5 @@
 > **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
-> **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
-> **Nota de validez:** Este documento corresponde a una propuesta académica interna de formación continua y desarrollo de habilidades digitales. No cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 # Manual General del Curso: Fundamentos del Diseño Gráfico desde Cero (`AU-DS-101`)
 
@@ -27,7 +26,7 @@
 | **Herramientas de práctica** | 100 % realizable con herramientas gratuitas: Canva (plan gratuito) como opción de iniciación rápida, con transferencia directa de todos los fundamentos a Figma (plan gratuito), Penpot (código abierto), Inkscape (código abierto), GIMP (código abierto) y Photopea (versión web gratuita) |
 | **Idioma** | Español (con terminología técnica estándar en inglés cuando es de uso internacional en la industria, como *serif*, *sans-serif*, *kerning*, *RGB*, *CMYK*, *SVG*) |
 | **Fecha de verificación documental** | `2026-12-26` |
-| **Estado editorial** | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL |
+| **Estado editorial** | Edición académica vigente |
 
 ---
 

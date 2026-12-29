@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -228,10 +227,10 @@ Completar la postproducción de un clip breve integrando música con licencia ve
 Archivo de video exportado `M6_Master_v01_[Apellido].mp4` + archivo de subtítulos/transcripción revisada (`.srt` o `.txt`) + `M6_Ficha_Publicacion_[Apellido].pdf` (o `.md`/`.docx`).
 
 ### Criterios de revisión
-- Mezcla equilibrada donde la voz se escucha clara y protagonista sobre una música instrumental con fundidos limpios (25%).
-- Selección musical legal verificada (sin licencias ND ni canciones comerciales protegidas) y crédito completo en formato TASL o verificación de Audio Library (25%).
-- Exportación funcional en MP4 (H.264/AAC) con resolución y fps coherentes sin barras negras incrustadas (25%).
-- Subtítulos revisados manualmente con buena ortografía/contraste y ficha clara de adaptación a zonas seguras (25%).
+- Mezcla equilibrada donde la voz se escucha clara y protagonista sobre una música instrumental con fundidos limpios (25 %).
+- Selección musical legal verificada (sin licencias ND ni canciones comerciales protegidas) y crédito completo en formato TASL o verificación de Audio Library (25 %).
+- Exportación funcional en MP4 (H.264/AAC) con resolución y fps coherentes sin barras negras incrustadas (25 %).
+- Subtítulos revisados manualmente con buena ortografía/contraste y ficha clara de adaptación a zonas seguras (25 %).
 
 ### Solución orientativa
 El archivo `.mp4` se reproduce sin problemas en cualquier equipo; al escucharlo con audífonos la voz domina con claridad y la música entra y sale suavemente; el documento de publicación reporta exactamente los parámetros de exportación, incluye el crédito TASL con enlace a la licencia CC (o cita YouTube Audio Library) y entrega una transcripción/subtítulo revisado libre de los errores típicos de transcripción automática.
@@ -244,7 +243,7 @@ El archivo `.mp4` se reproduce sin problemas en cualquier equipo; al escucharlo 
 Encuentras una canción gratuita en internet bajo licencia **CC BY-ND 4.0** y quieres usarla como música de fondo sincronizada con las imágenes de tu video educativo. De acuerdo con Creative Commons, ¿es correcto utilizarla?
 - A) Sí, porque es gratuita y basta escribir "sin fines de lucro" en la descripción.
 - B) No, porque sincronizar música con video se considera una adaptación/obra derivada, lo cual está prohibido por la condición ND (Sin Derivadas).
-- C) Sí, siempre y cuando se baje el volumen de la música por debajo del 20%.
+- C) Sí, siempre y cuando se baje el volumen de la música por debajo del 20 %.
 - D) Solo si el video dura menos de 60 segundos.
 
 **Respuesta correcta:** **B**

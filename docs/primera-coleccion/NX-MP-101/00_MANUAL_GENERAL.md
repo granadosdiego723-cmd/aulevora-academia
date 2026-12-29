@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -23,8 +22,8 @@
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
 | **Idioma** | Español |
-| **Estado editorial** | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL |
-| **Naturaleza del reconocimiento** | Propuesta formativa interna de AULEVORA — Academia Digital; no cuenta con RVOE, acreditación oficial ni reconocimiento externo. |
+| **Estado editorial** | Edición académica vigente |
+| **Naturaleza del reconocimiento** | Formación continua de AULEVORA — Academia Digital; no cuenta con RVOE, acreditación oficial ni reconocimiento externo. |
 
 ---
 
@@ -39,7 +38,7 @@ El curso **AU-MP-101: Creación de Videos Digitales desde Cero**, perteneciente 
 - **Aplicar:** ejecutar prácticas guiadas de complejidad progresiva al cierre de cada módulo utilizando recursos accesibles.
 - **Crear:** integrar todos los aprendizajes en una microcápsula audiovisual digital original, exportada y adaptada para plataformas digitales reales.
 
-> **Nota editorial institucional:** Este documento forma parte de la *Primera Colección Académica* en calidad de **borrador académico sujeto a revisión y aprobación institucional**. Su propuesta de evaluación y acreditación es estrictamente interna y no implica Reconocimiento de Validez Oficial de Estudios (RVOE) ni certificación externa.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -49,7 +48,7 @@ El curso **AU-MP-101: Creación de Videos Digitales desde Cero**, perteneciente 
 
 A lo largo de seis módulos secuenciales, el estudiante recorre el ciclo completo de una producción audiovisual contemporánea: desde la comprensión del lenguaje audiovisual y la formulación de una idea en un guion práctico, hasta el dominio de encuadres, composición, iluminación básica y captura de sonido limpio con un teléfono inteligente o cámara básica. Posteriormente, aprende a organizar su material, editar en línea de tiempo con fluidez narrativa, incorporar música y efectos respetando licencias y derechos de autor, exportar con especificaciones técnicas adecuadas (MP4/H.264/AAC) y adaptar sus piezas a plataformas digitales contemplando estándares de accesibilidad como subtítulos revisados.
 
-Todo el recorrido está diseñado para ser **independiente de software de pago**: aunque se presentan ejemplos de flujos de trabajo profesionales como referencia de industria (por ejemplo, Adobe Premiere Pro), todos los procedimientos, actividades y el práctica integradora opcional pueden realizarse íntegramente con un teléfono inteligente y editores gratuitos transferibles como DaVinci Resolve (versión gratuita), Shotcut, OpenShot, Kdenlive o CapCut (plan gratuito).
+Todo el recorrido está diseñado para ser **independiente de software de pago**: aunque se presentan ejemplos de flujos de trabajo profesionales como referencia de industria (por ejemplo, Adobe Premiere Pro), todos los procedimientos, actividades y la práctica integradora opcional pueden realizarse íntegramente con un teléfono inteligente y editores gratuitos transferibles como DaVinci Resolve (versión gratuita), Shotcut, OpenShot, Kdenlive o CapCut (plan gratuito).
 
 ---
 
@@ -110,7 +109,7 @@ Quien complete satisfactoriamente **AU-MP-101** contará con bases operativas y 
 
 ## 9. Requisitos técnicos
 
-El curso está diseñado para minimizar barreras de acceso económico. Todos los módulos y el práctica integradora opcional pueden completarse con equipo de uso cotidiano y software gratuito:
+El curso está diseñado para minimizar barreras de acceso económico. Todos los módulos y la práctica integradora opcional pueden completarse con equipo de uso cotidiano y software gratuito:
 
 ### Equipo mínimo indispensable
 - **Dispositivo de grabación:** teléfono inteligente con cámara funcional (Android o iOS) o cámara digital básica capaz de grabar en 1080p (Full HD).

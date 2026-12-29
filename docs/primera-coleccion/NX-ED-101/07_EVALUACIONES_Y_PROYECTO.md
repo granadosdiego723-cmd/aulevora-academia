@@ -1,7 +1,6 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación y rúbricas de este documento forman parte de la propuesta académica interna de AULEVORA — Academia Digital para el curso **AU-ED-101: Técnicas de Estudio y Aprendizaje Efectivo**. Este curso no cuenta con RVOE, acreditación oficial ni reconocimiento externo.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -9,8 +8,8 @@
 ## AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
 
 Este documento concentra cuatro componentes clave del curso:
-1. **Examen diagnóstico inicial** (10 preguntas A–D, formativo, 0%).
-2. **Práctica integradora opcional** (*Diseño de un Plan Personal de Estudio Basado en Evidencia*, 40% de la calificación final; 9 apartados obligatorios).
+1. **Examen diagnóstico inicial** (10 preguntas A–D, formativo, 0 %).
+2. **Práctica integradora opcional** (*Diseño de un Plan Personal de Estudio Basado en Evidencia*, 40 % de la calificación final; 9 apartados obligatorios).
 3. **Rúbrica analítica de evaluación del proyecto** (4 niveles de desempeño, suma exacta de 100 puntos).
 4. **Examen final integrador** (20 preguntas inéditas A–D distribuidas en los 6 módulos) + **Clave de respuestas separada para el equipo docente**.
 
@@ -18,7 +17,7 @@ Este documento concentra cuatro componentes clave del curso:
 
 ## 1. Examen diagnóstico inicial (10 preguntas)
 
-**Propósito:** Explorar creencias previas y hábitos iniciales antes de iniciar el Módulo 1. No afecta la calificación final (0%).
+**Propósito:** Explorar creencias previas y hábitos iniciales antes de iniciar el Módulo 1. No afecta la calificación final (0 %).
 
 ### Pregunta D1
 Cuando estudias un capítulo difícil y lo relees tres veces seguidas sintiendo que cada vez resulta más familiar, ¿qué es lo más probable que suceda días después?
@@ -160,14 +159,14 @@ Tu entregable debe estructurarse exactamente en las siguientes secciones claras:
    - Preguntas breves de monitoreo semanal (*Planificar → Monitorear → Evaluar*).
    - Al menos **3 planes «Si–Entonces»** para obstáculos reales probables (cansancio, sobrecarga laboral/familiar, bloqueo conceptual) y definición de tu «sesión mínima de continuidad» (10–15 minutos).
 8. **Recursos gratuitos y hoja de seguimiento:**
-   - Lista de herramientas 100% gratuitas o analógicas elegidas (cuaderno, tarjetas de papel, calendario u hoja de cálculo gratuita).
+   - Lista de herramientas 100 % gratuitas o analógicas elegidas (cuaderno, tarjetas de papel, calendario u hoja de cálculo gratuita).
    - Tabla de registro semanal de avance (sesiones cumplidas, evolución del semáforo, ajustes aplicados).
 9. **Reflexión crítica y referencias aplicadas:**
    - Síntesis de media página explicando cómo este plan supera tus hábitos previos y citando al menos **4 fuentes verificadas del curso** `(Autor/Institución, año)` que respaldan tus decisiones clave.
 
 ### 5. Formato de entrega y herramientas permitidas
 - **Extensión sugerida:** 5 a 10 páginas claras y bien organizadas (en documento digital gratuito exportado a PDF/Markdown/ODT/DOCX, **o** cuaderno manuscrito ordenado y legible con fotografías claras si trabajas en papel).
-- **Costo obligatorio de herramientas:** \$0 (no se permite exigir ni depender de aplicaciones de pago).
+- **Costo obligatorio de herramientas:** $0 MXN (no se permite exigir ni depender de aplicaciones de pago).
 
 ### 6. Pasos sugeridos de elaboración (método Aprender → Aplicar → Crear)
 1. Reúne los insumos que ya produjiste en las actividades de los Módulos 1 al 6 (auditoría de hábitos, banco de preguntas, ficha de elaboración, hoja Cornell, ruta de 14 días y prototipo del Módulo 6).
@@ -182,21 +181,21 @@ Tu entregable debe estructurarse exactamente en las siguientes secciones claras:
 
 ---
 
-## 3. Rúbrica analítica de evaluación del Práctica integradora opcional (100 puntos)
+## 3. Rúbrica analítica de evaluación de la Práctica integradora opcional (100 puntos)
 
-Cada criterio se evalúa en cuatro niveles de desempeño. La suma máxima exacta es **100 puntos** (equivalente al **40%** de la calificación final del curso).
+Cada criterio se evalúa en cuatro niveles de desempeño. La suma máxima exacta es **100 puntos** (equivalente al **40 %** de la calificación final del curso).
 
-| Criterio de evaluación | Excelente (100% del puntaje) | Satisfactorio (75% del puntaje) | En desarrollo (50% del puntaje) | Insuficiente (0–25% del puntaje) | Puntaje máximo |
+| Criterio de evaluación | Excelente (100 % del puntaje) | Satisfactorio (75 % del puntaje) | En desarrollo (50 % del puntaje) | Insuficiente (0–25 % del puntaje) | Puntaje máximo |
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | **1. Meta real, diagnóstico metacognitivo y semáforo de dominio** | Meta concreta, medible y pertinente a 4 semanas; diagnóstico honesto (Persona–Tarea–hábitos) y semáforo basado en comprobación a libro cerrado. (**15 pts**) | Meta clara y diagnóstico adecuado, aunque algún subtema del semáforo carece de justificación objetiva breve. (**11 pts**) | Meta algo vaga o diagnóstico superficial; semáforo basado solo en intuición. (**7.5 pts**) | Sin meta clara ni diagnóstico real; omite el semáforo de dominio. (**0–3.5 pts**) | **15 pts** |
 | **2. Rigor epistemológico y selección de estrategias** | Diferencia con total precisión Nivel 1 (evidencia sólida), Nivel 2 (utilidad contextual) y Nivel 3 (organización), sin mitos ni sobreafirmaciones, con justificación coherente. (**20 pts**) | Clasifica correctamente la mayoría de las estrategias por nivel, con 1 imprecisión menor de matiz y sin mitos graves. (**15 pts**) | Mezcla parcialmente estrategias contextuales con evidencia sólida o justifica de forma genérica. (**10 pts**) | Presenta técnicas pasivas o mitos (p. ej., estilos de aprendizaje) como ciencia demostrada o no clasifica niveles. (**0–5 pts**) | **20 pts** |
 | **3. Planificación temporal realista, espaciamiento y recuperación** | Calendario de 4 semanas compatible con vida real y sueño, con franja comodín, bloques espaciados, intercalado pertinente y muestra real de ≥8 preguntas de recuperación con respuestas separadas. (**25 pts**) | Calendario realista y espaciado con ≥8 preguntas, aunque con pocas preguntas de aplicación o intercalado débil. (**19 pts**) | Calendario parcialmente sobrecargado o con <8 preguntas principalmente literales; espaciamiento irregular. (**12.5 pts**) | Horario irreal/atracón, ausencia de muestra real de preguntas de recuperación o sin calendario espaciado. (**0–6 pts**) | **25 pts** |
 | **4. Muestra aplicada de elaboración, lectura activa y apuntes** | Incluye hoja Cornell (o equivalente activo) y ficha de elaboración (autoexplicación + ejemplos concretos o codificación dual) aplicadas a un subtema real, sin copia literal y con verificación. (**15 pts**) | Incluye ambas muestras aplicadas con procesamiento propio adecuado, pero con verificación o ejemplos mejorables. (**11 pts**) | Incluye solo una muestra o presenta tendencia a copiar texto con escasa elaboración propia. (**7.5 pts**) | Omite muestras aplicadas o entrega plantillas vacías / copia literal. (**0–3.5 pts**) | **15 pts** |
 | **5. Simulacros, análisis de errores y ciclo de autorregulación** | Diseña ≥2 simulacros a libro cerrado, protocolo operativo de 4 tipos de error, revisión metacognitiva semanal, ≥3 planes «Si–Entonces» realistas y sesión mínima de continuidad. (**15 pts**) | Incluye simulacros, protocolo de errores y al menos 2 planes «Si–Entonces» funcionales con revisión semanal clara. (**11 pts**) | Incluye simulacro o protocolo incompleto y planes de contingencia genéricos sin criterios de ajuste. (**7.5 pts**) | Omite simulacros, análisis de errores o mecanismos de autorregulación y contingencia. (**0–3.5 pts**) | **15 pts** |
-| **6. Viabilidad gratuita, claridad documental y citas verificadas** | 100% ejecutable sin herramientas de pago, redacción clara y estructurada en los 9 apartados, hoja de seguimiento funcional y ≥4 citas verificadas del curso bien integradas. (**10 pts**) | Ejecutable gratis, buena estructura en los 9 apartados y 3–4 citas pertinentes con detalles menores de formato. (**7.5 pts**) | Estructura incompleta o solo 1–2 citas vagas; dependencia parcial de apps no justificadas. (**5 pts**) | Desordenado, omite varios apartados, depende de herramientas de pago o sin sustento documental. (**0–2.5 pts**) | **10 pts** |
+| **6. Viabilidad gratuita, claridad documental y citas verificadas** | 100 % ejecutable sin herramientas de pago, redacción clara y estructurada en los 9 apartados, hoja de seguimiento funcional y ≥4 citas verificadas del curso bien integradas. (**10 pts**) | Ejecutable gratis, buena estructura en los 9 apartados y 3–4 citas pertinentes con detalles menores de formato. (**7.5 pts**) | Estructura incompleta o solo 1–2 citas vagas; dependencia parcial de apps no justificadas. (**5 pts**) | Desordenado, omite varios apartados, depende de herramientas de pago o sin sustento documental. (**0–2.5 pts**) | **10 pts** |
 | **TOTAL** | **100 puntos** | **74.5 puntos** | **50 puntos** | **0–24.5 puntos** | **100 pts** |
 
-*Nota de conversión:* Para calcular el aporte al promedio final del curso (40%), multiplica el puntaje obtenido sobre 100 por `0.40` (por ejemplo, `85 / 100 × 0.40 = 34.0 / 40%`).
+*Nota de conversión:* Para calcular el aporte al promedio final del curso (40 %), multiplica el puntaje obtenido sobre 100 por `0.40` (por ejemplo, `85 / 100 × 0.40 = 34.0 / 40 %`).
 
 ---
 
@@ -284,7 +283,7 @@ Para explicar un principio abstracto de ciberseguridad («defensa en profundidad
 
 **Pregunta 11**
 Al enfrentarse a un artículo técnico denso de 12 páginas, ¿qué secuencia representa mejor la **lectura activa**?
-- A) Subrayar el 70% del texto durante la primera lectura sin detenerse, y releer lo subrayado antes del examen.
+- A) Subrayar el 70 % del texto durante la primera lectura sin detenerse, y releer lo subrayado antes del examen.
 - B) Hacer una orientación previa rápida de títulos y gráficos, leer por bloques formulando preguntas explicativas, monitorear si algo no queda claro y pausar a texto cerrado para enunciar la idea central.
 - C) Leer a máxima velocidad de principio a fin sin tomar notas ni pausar aunque un bloque no se comprenda.
 - D) Copiar el artículo completo en un cuaderno nuevo antes de intentar entenderlo.

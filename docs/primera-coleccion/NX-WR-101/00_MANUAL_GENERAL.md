@@ -1,7 +1,6 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **AULEVORA — Academia Digital** dentro de su oferta de educación continua. Su estructura, escala de evaluación y propuesta formativa constituyen un documento académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -27,7 +26,7 @@
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
 | **Tipo de acceso a herramientas** | 100 % realizable con herramientas gratuitas o capas gratuitas vigentes |
 | **Requisitos previos** | Ninguno (nivel introductorio para principiantes) |
-| **Estado editorial** | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL |
+| **Estado editorial** | Edición académica vigente |
 | **Fecha de verificación documental** | 2026-12-27 |
 
 ---
@@ -50,7 +49,7 @@ Dentro de la escuela **AULEVORA Media & Production**, el curso **AU-WR-101: Crea
 
 A lo largo del programa, el estudiante recorre el proceso completo de creación narrativa: desde transformar una idea suelta en una premisa con conflicto y lector definido, diseñar protagonistas, antagonistas, personajes secundarios y mundos verosímiles, y trazar una estructura sólida por actos y capítulos con buen ritmo y continuidad, hasta emplear la inteligencia artificial como asistente creativo para destrabar escenas, explorar alternativas y revisar borradores sin ceder el control de la obra. El recorrido cierra con técnicas de edición estructural, corrección de estilo, redacción de sinopsis y preparación del manuscrito final.
 
-**Principio fundamental del curso:** La inteligencia artificial se presenta y practica **estrictamente como una herramienta de apoyo creativo** —útil para lluvia de ideas, exploración de alternativas narrativas, verificación de continuidad estructural y apoyo en la revisión editorial—, y **nunca como un sustituto** de la creatividad, el criterio, la experiencia vital, la voz literaria ni la revisión humana del autor. Todas las actividades y el práctica integradora opcional pueden completarse con procesadores de texto gratuitos y versiones gratuitas de herramientas de IA conversacional (e incluso con libreta y lápiz en las fases de diseño).
+**Principio fundamental del curso:** La inteligencia artificial se presenta y practica **estrictamente como una herramienta de apoyo creativo** —útil para lluvia de ideas, exploración de alternativas narrativas, verificación de continuidad estructural y apoyo en la revisión editorial—, y **nunca como un sustituto** de la creatividad, el criterio, la experiencia vital, la voz literaria ni la revisión humana del autor. Todas las actividades y la práctica integradora opcional pueden completarse con procesadores de texto gratuitos y versiones gratuitas de herramientas de IA conversacional (e incluso con libreta y lápiz en las fases de diseño).
 
 ---
 
@@ -112,7 +111,7 @@ El egresado de **Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)*
 
 ## 9. Requisitos técnicos
 
-Para cursar los 5 módulos y completar el práctica integradora opcional sin gastos adicionales se requiere únicamente:
+Para cursar los 5 módulos y completar la práctica integradora opcional sin gastos adicionales se requiere únicamente:
 
 - **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible leer las lecciones en teléfono móvil, aunque se recomienda teclado físico para redactar escenas y el manuscrito final).
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.

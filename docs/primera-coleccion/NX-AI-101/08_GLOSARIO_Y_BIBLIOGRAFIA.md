@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -75,4 +74,4 @@ Una vez concluido **AU-AI-101**, te sugerimos las siguientes rutas gratuitas y a
 4. **Mantén una mirada ética y actualizada:**
    - Revisa las publicaciones abiertas de la **UNESCO** (`https://www.unesco.org/en/articles/ai-competency-framework-students`), el **Observatorio OECD.AI** (`https://oecd.ai/`) y el **NIST AI Resource Center** (`https://airc.nist.gov/`) para mantenerte al día sobre estándares de IA responsable, derechos digitales y riesgos emergentes.
 5. **Próximo paso sugerido dentro de AULEVORA — Academia Digital:**
-   - Practica tu flujo del Práctica integradora opcional durante dos semanas en tareas reales, documenta tus mejoras y prepárate para los siguientes cursos de la escuela **AULEVORA & TECHNOLOGY** dentro de la *Primera Colección Académica*.
+   - Practica tu flujo de la Práctica integradora opcional durante dos semanas en tareas reales, documenta tus mejoras y prepárate para los siguientes cursos de la escuela **AULEVORA & TECHNOLOGY** dentro de la *Primera Colección Académica*.

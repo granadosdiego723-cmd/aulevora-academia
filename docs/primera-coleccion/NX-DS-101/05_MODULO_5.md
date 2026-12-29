@@ -1,5 +1,4 @@
 > **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
-> **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 # Módulo 5: Composición de Imágenes, Gráficos Vectoriales y Formatos de Exportación
 

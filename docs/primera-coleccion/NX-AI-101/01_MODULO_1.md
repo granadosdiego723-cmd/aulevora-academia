@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -106,7 +105,7 @@ En la **programación tradicional**, un programador humano escribe de manera exp
 
 > **Datos + Reglas escritas por humanos → Resultado**
 
-Si ocurre una situación exacta prevista por la regla, el programa responde siempre de la misma manera determinista. Por ejemplo, una hoja de cálculo que suma una columna o calcula un impuesto del 16% aplica una regla fija e invariable.
+Si ocurre una situación exacta prevista por la regla, el programa responde siempre de la misma manera determinista. Por ejemplo, una hoja de cálculo que suma una columna o calcula un impuesto del 16 % aplica una regla fija e invariable.
 
 La **automatización** consiste en hacer que una tarea o secuencia de tareas se ejecute con mínima o nula intervención manual humana una vez configurada. Puede ser mecánica (como una puerta automática con sensor de movimiento) o digital (como un correo de respuesta automática cuando estás de vacaciones, o una regla que mueve todas las facturas con la palabra "Recibo" a una carpeta específica). Es crucial notar que **la mayor parte de la automatización tradicional no requiere IA**: basta con reglas claras del tipo *"SI ocurre X, ENTONCES haz Y"*.
 
@@ -124,7 +123,7 @@ Comparemos los tres enfoques en una tabla de referencia rápida:
 | **Fortaleza principal** | Precisión exacta en cálculos, lógica formal y procesos estables | Ahorro de tiempo en tareas rutinarias y repetitivas | Reconocimiento de patrones complejos (lenguaje, voz, imagen) |
 | **Limitación principal** | Falla ante casos ambiguos no previstos por el programador | No se adapta si cambia el formato o aparece un caso distinto | Puede cometer errores probabilísticos, sesgos o alucinaciones |
 
-*Recomendación práctica:* **No siempre conviene usar IA.** Si necesitas calcular una nómina, verificar un saldo bancario o sumar calificaciones, la programación tradicional (como fórmulas de hoja de cálculo) es superior porque garantiza exactitud matemática del 100%, mientras que un modelo de IA generativa puede equivocarse en operaciones aritméticas si no delega el cálculo a una calculadora o código tradicional.
+*Recomendación práctica:* **No siempre conviene usar IA.** Si necesitas calcular una nómina, verificar un saldo bancario o sumar calificaciones, la programación tradicional (como fórmulas de hoja de cálculo) es superior porque garantiza exactitud matemática del 100 %, mientras que un modelo de IA generativa puede equivocarse en operaciones aritméticas si no delega el cálculo a una calculadora o código tradicional.
 
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico)* **Cálculo de promedio escolar (Programación tradicional):** Una fórmula `=PROMEDIO(B2:B7)` en una hoja de cálculo sigue una regla matemática exacta. No aprende nada ni cambia su criterio: siempre produce el mismo resultado exacto.
@@ -272,7 +271,7 @@ Según la definición de referencia de la OECD (2019; actualizada en 2024), ¿qu
   - *D es incorrecta:* confunde la IA con un catálogo estático de respuestas pregrabadas; los sistemas de IA infieren patrones ante entradas nuevas.
 
 ### Pregunta 2
-Un comercio necesita calcular cada mes el 16% de impuesto exacto sobre cada factura emitida y emitir un reporte contable sin margen de error. ¿Qué enfoque tecnológico es el más adecuado para ese cálculo específico?
+Un comercio necesita calcular cada mes el 16 % de impuesto exacto sobre cada factura emitida y emitir un reporte contable sin margen de error. ¿Qué enfoque tecnológico es el más adecuado para ese cálculo específico?
 - A) Un chatbot de IA generativa, porque redacta respuestas muy convincentes.
 - B) Un sistema de visión por computadora, porque analiza imágenes rápidamente.
 - C) Programación tradicional mediante reglas matemáticas explícitas, porque garantiza exactitud determinista.

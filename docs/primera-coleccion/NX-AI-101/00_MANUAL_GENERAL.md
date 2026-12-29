@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -23,8 +22,8 @@
 | **Duración total** | 12 horas (6 módulos × 2 horas; 18 lecciones en total) |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
 | **Requisitos previos** | Ninguno en programación ni en matemáticas avanzadas; solo manejo básico de navegador web y procesador de textos |
-| **Costo obligatorio de herramientas** | Ninguno (todas las prácticas y el práctica integradora opcional se realizan con recursos gratuitos o alternativas sin costo) |
-| **Estado de validez académica** | Propuesta formativa interna de educación continua en borrador académico. **No cuenta con RVOE, acreditación oficial ni reconocimiento externo.** |
+| **Costo obligatorio de herramientas** | Ninguno (todas las prácticas y la práctica integradora opcional se realizan con recursos gratuitos o alternativas sin costo) |
+| **Validez académica** | Formación continua de AULEVORA — Academia Digital. **No cuenta con RVOE, acreditación oficial ni reconocimiento externo.** |
 | **Fecha de consulta documental** | `2026-12-26` |
 
 ---
@@ -35,7 +34,7 @@
 
 Dentro de la escuela **AULEVORA & TECHNOLOGY**, el curso **AU-AI-101: Introducción a la Inteligencia Artificial desde Cero** constituye la puerta de entrada a la alfabetización en inteligencia artificial (IA). Su enfoque educativo articula el método institucional **Aprender → Aplicar → Crear** con los marcos internacionales contemporáneos de competencias en IA (UNESCO, 2024; Microsoft Learn, s.f.), priorizando la comprensión clara y no antropomórfica de cómo funcionan los sistemas actuales, su uso responsable y la agencia humana en la toma de decisiones.
 
-> **Nota editorial transparente:** Este manual forma parte de la *Primera Colección Académica* en calidad de **borrador académico sujeto a revisión y aprobación institucional**. Su propósito es ofrecer formación abierta, estructurada y verificable; no sustituye estudios formales con Reconocimiento de Validez Oficial de Estudios (RVOE) ni otorga certificaciones acreditadas por organismos externos.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -188,10 +187,10 @@ Utiliza esta tabla para registrar tu avance autogestivo a lo largo de las 12 hor
 | **Práctica integradora opcional** | Integrado | Guía de proyecto | [ ] Entregado | [ ] Rúbrica (100 pts) | ___/___/___ | ___ / 100 |
 
 **Cálculo orientativo de calificación final:**
-- Actividades prácticas (30%): `(Suma de 6 actividades / 30) × 30` = _____
-- Evaluaciones de módulo (15%): `(Suma de 6 cuestionarios / 30) × 15` = _____
-- Examen final (15%): `(Aciertos examen final / 20) × 15` = _____
-- Práctica integradora opcional (40%): `(Puntaje rúbrica / 100) × 40` = _____
+- Actividades prácticas (30 %): `(Suma de 6 actividades / 30) × 30` = _____
+- Evaluaciones de módulo (15 %): `(Suma de 6 cuestionarios / 30) × 15` = _____
+- Examen final (15 %): `(Aciertos examen final / 20) × 15` = _____
+- Práctica integradora opcional (40 %): `(Puntaje rúbrica / 100) × 40` = _____
 - **Calificación total propuesta:** _____ / 100 *(Meta sugerida: ≥ 70)*
 
 ---
@@ -200,4 +199,4 @@ Utiliza esta tabla para registrar tu avance autogestivo a lo largo de las 12 hor
 
 **AU-AI-101: Introducción a la Inteligencia Artificial desde Cero** es un programa introductorio autogestivo de 12 horas perteneciente a la escuela **AULEVORA & TECHNOLOGY** (nivel **AULEVORA 01 STARTER**). Estructurado en **6 módulos y 18 lecciones desarrolladas**, combina fundamentos técnicos claros y verificados con prácticas accesibles sin costo obligatorio.
 
-Su propuesta pedagógica avanza por el ciclo **Aprender → Aplicar → Crear**: primero construye modelos mentales precisos sobre qué es la IA, los datos, los algoritmos, el aprendizaje automático y los modelos generativos; luego entrena la formulación estructurada de *prompts* y su aplicación en tareas reales; y finalmente consolida hábitos de verificación, privacidad, ética y supervisión humana culminados en un proyecto práctico integrador. Todos sus contenidos se apoyan en fuentes primarias verificadas de organismos internacionales y centros de referencia tecnológica (UNESCO, OECD, NIST, Google, Microsoft, OpenAI, Anthropic y University of Helsinki / MinnaLearn), manteniendo total transparencia sobre su estatus actual de **borrador académico interno sin acreditación oficial**.
+Su propuesta pedagógica avanza por el ciclo **Aprender → Aplicar → Crear**: primero construye modelos mentales precisos sobre qué es la IA, los datos, los algoritmos, el aprendizaje automático y los modelos generativos; luego entrena la formulación estructurada de *prompts* y su aplicación en tareas reales; y finalmente consolida hábitos de verificación, privacidad, ética y supervisión humana culminados en un proyecto práctico integrador. Todos sus contenidos se apoyan en fuentes primarias verificadas de organismos internacionales y centros de referencia tecnológica (UNESCO, OECD, NIST, Google, Microsoft, OpenAI, Anthropic y University of Helsinki / MinnaLearn), manteniendo total transparencia sobre su naturaleza de **programa de formación continua sin RVOE ni acreditación oficial externa**.

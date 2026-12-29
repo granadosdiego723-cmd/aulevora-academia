@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -17,23 +16,23 @@
 5. ***Business Model Canvas* (Lienzo de Modelo de Negocio):** Herramienta visual creada por Alexander Osterwalder e Yves Pigneur que organiza la lógica de un negocio en 9 bloques interconectados en una sola página (Osterwalder & Pigneur, 2010).
 6. **Canales digitales:** Medios conectados a internet (como WhatsApp Business, Google Business Profile, redes sociales, formularios o sitios web) utilizados para dar a conocer, vender, cobrar, entregar o dar soporte a una oferta.
 7. **Competencia directa e indirecta:** La competencia directa ofrece un producto o servicio muy similar al tuyo; la competencia indirecta resuelve el mismo problema del cliente mediante una alternativa distinta.
-8. **Costo fijo ($CF$):** Desembolso operativo que permanece estable en un periodo independientemente del volumen de ventas (por ejemplo, internet del negocio, suscripciones o remuneración base mensual) (SBA, s. f.).
-9. **Costo variable ($CV$):** Desembolso que aumenta o disminuye de manera directa según la cantidad de unidades producidas o vendidas (materias primas, envases, empaque y comisiones por transacción) (SBA, s. f.).
-10. **Costo variable unitario ($CVu$):** Suma total de los costos variables necesarios para producir, empacar, cobrar y entregar una sola unidad o servicio.
+8. **Costo fijo (CF):** Desembolso operativo que permanece estable en un periodo independientemente del volumen de ventas (por ejemplo, internet del negocio, suscripciones o remuneración base mensual) (SBA, s. f.).
+9. **Costo variable (CV):** Desembolso que aumenta o disminuye de manera directa según la cantidad de unidades producidas o vendidas (materias primas, envases, empaque y comisiones por transacción) (SBA, s. f.).
+10. **Costo variable unitario (CVu):** Suma total de los costos variables necesarios para producir, empacar, cobrar y entregar una sola unidad o servicio.
 11. ***Elevator Pitch*:** Presentación breve, clara y honesta (de 45 a 60 segundos) que explica el problema resuelto, la oferta, el diferenciador verificable y el llamado a la acción del emprendimiento.
 12. **Emprendimiento digital:** Iniciativa productiva o comercial que utiliza herramientas y canales digitales como eje central para captar clientes, operar, entregar valor, cobrar o crecer (OCDE, s. f.).
 13. **Flujo de efectivo (*Cash Flow*):** Registro del dinero real que entra y sale de la caja del negocio durante un periodo determinado; mide la liquidez disponible para operar sin interrupciones (SBA, s. f.).
 14. **Hipótesis de validación:** Suposición redactada de forma verificable que especifica segmento, oferta piloto, acción medible de compromiso, meta mínima y plazo para probar demanda real.
 15. **Iteración:** Ajuste focalizado sobre un elemento específico del producto, servicio, horario o canal, realizado a partir de retroalimentación real sin abandonar el modelo de negocio central.
 16. **Lienzo de Propuesta de Valor (*Value Proposition Canvas*):** Herramienta que alinea las tareas, frustraciones y alegrías del cliente con los productos, aliviadores de frustraciones y creadores de alegrías de la oferta (Osterwalder et al., 2014).
-17. **Margen de contribución unitario ($MCu$):** Diferencia entre el precio de venta y el costo variable unitario ($P - CVu$); representa cuánto aporta cada unidad vendida para cubrir los costos fijos y generar utilidad.
-18. **Margen sobre precio vs. Recargo sobre costo (*Markup*):** El margen sobre precio divide la contribución entre el precio de venta ($(P - CVu) \div P$); el recargo (*markup*) la divide entre el costo variable ($(P - CVu) \div CVu$).
+17. **Margen de contribución unitario (MCu):** Diferencia entre el precio de venta y el costo variable unitario (P − CVu); representa cuánto aporta cada unidad vendida para cubrir los costos fijos y generar utilidad.
+18. **Margen sobre precio vs. Recargo sobre costo (*Markup*):** El margen sobre precio divide la contribución entre el precio de venta ((P − CVu) ÷ P); el recargo (*markup*) la divide entre el costo variable ((P − CVu) ÷ CVu).
 19. **Métrica accionable:** Indicador directamente vinculado con decisiones reales del negocio (como tasa de cierre, ticket promedio, margen real o recompra), en contraste con las métricas de vanidad (Ries, 2011).
 20. **Métrica de vanidad:** Cifra aparentemente atractiva (como vistas sin contexto o "me gusta" de conocidos) que no demuestra viabilidad comercial ni orienta decisiones concretas (Ries, 2011).
 21. **Pivote (*Pivot*):** Cambio estructurado de una hipótesis central del negocio (por ejemplo, segmento de clientes, modelo de ingresos o canal principal) impulsado por aprendizaje validado (Ries, 2011).
 22. **Producto Mínimo Viable (PMV / MVP):** Versión más sencilla y funcional de un producto o servicio capaz de entregar valor real con el menor esfuerzo y gasto posible para aprender de clientes verdaderos (Ries, 2011).
 23. **Propuesta de valor:** Promesa clara y verificable del conjunto de beneficios que resuelve un problema concreto del cliente y diferencia la oferta frente a otras alternativas.
-24. **Punto de equilibrio ($PE$):** Volumen mínimo de unidades o ventas mensuales necesario para cubrir exactamente la suma de costos fijos y costos variables ($CF \div MCu$) (SBA, s. f.).
+24. **Punto de equilibrio (PE):** Volumen mínimo de unidades o ventas mensuales necesario para cubrir exactamente la suma de costos fijos y costos variables (CF ÷ MCu) (SBA, s. f.).
 25. **Ticket promedio:** Ingreso promedio generado por cada pedido o venta concretada en un periodo, calculado como `Ingresos totales ÷ Número de pedidos`.
 
 ---

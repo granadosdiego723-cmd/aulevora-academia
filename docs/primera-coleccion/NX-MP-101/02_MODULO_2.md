@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -168,7 +167,7 @@ Estas herramientas no buscan crear burocracia innecesaria; al contrario, permite
 - **Lista de planos (*shot list*):** es el inventario concreto de cada plano que necesitas grabar, numerado (P1, P2, P3...), indicando tipo de plano, qué ocurre en cuadro y si requiere audio hablado o es *B-roll* silencioso. Permite marcar con una palomita (`[x]`) cada plano conforme queda grabado.
 - **Plan de rodaje:** organiza **cuándo, dónde y en qué orden** se grabarán los planos. Un principio profesional clave es que **no siempre se graba en el orden exacto del guion**: conviene agrupar primero todos los planos que comparten la misma locación, iluminación o posición de cámara (por ejemplo, grabar primero todos los fragmentos del presentador a cámara en el escritorio y luego mover la cámara para capturar todos los planos detalle de *B-roll*).
 - **Verificación logística y ética previa al rodaje (*checklist*):**
-  - *Dispositivo:* batería cargada al 100%, espacio suficiente de almacenamiento, lente limpio y modo avión o "no molestar" activado para evitar notificaciones en plena toma (BBC Academy — buenas prácticas de grabación con smartphone).
+  - *Dispositivo:* batería cargada al 100 %, espacio suficiente de almacenamiento, lente limpio y modo avión o "no molestar" activado para evitar notificaciones en plena toma (BBC Academy — buenas prácticas de grabación con smartphone).
   - *Espacio y horario:* hora con mejor luz natural y menor ruido externo (tráfico, electrodomésticos, conversaciones).
   - *Utilería y vestuario:* objetos necesarios listos y vestuario sin patrones muy finos de rayas o cuadros diminutos que generen destellos visuales (*moiré*).
   - *Permisos:* si grabas a otras personas o en espacios privados/institucionales, solicitar autorización previa y transparente sobre el uso del video.
@@ -211,7 +210,7 @@ Estas herramientas no buscan crear burocracia innecesaria; al contrario, permite
 **Carpeta de preproducción simplificada para una microcápsula de 60 a 90 segundos**
 
 ### Propósito
-Diseñar de principio a fin la preproducción de un video breve propio (que además podrás reutilizar como base para el Práctica integradora opcional del curso), aplicando concepto, guion de dos columnas, lista de planos y plan de rodaje.
+Diseñar de principio a fin la preproducción de un video breve propio (que además podrás reutilizar como base para la Práctica integradora opcional del curso), aplicando concepto, guion de dos columnas, lista de planos y plan de rodaje.
 
 ### Materiales necesarios (gratuitos)
 - Procesador de texto o hoja de cálculo gratuita (LibreOffice, Google Docs/Sheets o editor de texto).
@@ -229,10 +228,10 @@ Diseñar de principio a fin la preproducción de un video breve propio (que adem
 Un documento integrado titulado `M2_Preproduccion_[Apellido].pdf` (o `.docx`/`.md`) de 2 a 3 páginas que contenga: Ficha de concepto, Escaleta, Guion de dos columnas cronometrado, Lista de planos y Plan de rodaje con *checklist*.
 
 ### Criterios de revisión
-- Concepto claro, realista y acotado a una pieza de 60 a 90 segundos (20%).
-- Guion de dos columnas equilibrado donde cada segmento hablado tiene correspondencia visual concreta e incluye al menos 3 *B-roll* (35%).
-- Duración verificada coherentemente con lectura real y estructura narrativa clara (inicio/gancho, desarrollo y cierre) (20%).
-- Lista de planos y plan de rodaje agrupados lógicamente por locación/luz con lista de chequeo técnica completa (25%).
+- Concepto claro, realista y acotado a una pieza de 60 a 90 segundos (20 %).
+- Guion de dos columnas equilibrado donde cada segmento hablado tiene correspondencia visual concreta e incluye al menos 3 *B-roll* (35 %).
+- Duración verificada coherentemente con lectura real y estructura narrativa clara (inicio/gancho, desarrollo y cierre) (20 %).
+- Lista de planos y plan de rodaje agrupados lógicamente por locación/luz con lista de chequeo técnica completa (25 %).
 
 ### Solución orientativa
 Una carpeta de preproducción bien lograda permite que cualquier otra persona lea tu documento y sepa exactamente qué grabar, en qué orden y cuánto durará el video. Por ejemplo, si tu tema es *"Cómo elegir una contraseña segura en 3 reglas"*, tu guion evita párrafos largos, marca explícitamente dónde entran planos detalle de un cuaderno o gráficos simples (sin exponer contraseñas reales), y agrupa primero todas las tomas del presentador antes de grabar los detalles.
@@ -331,7 +330,7 @@ En este módulo aprendiste a convertir una idea general en una preproducción ej
 - Organizar un plan de rodaje eficiente que agrupe planos por configuración de cámara y prevenga imprevistos técnicos.
 
 ### Actividad breve de reflexión
-Revisa el guion de dos columnas que redactaste en la actividad práctica y pregúntate: si eliminaras el 20% de las palabras habladas y dejaras que la imagen comunicara más, ¿tu video ganaría claridad o perdería información esencial? Anota tu conclusión en tres líneas.
+Revisa el guion de dos columnas que redactaste en la actividad práctica y pregúntate: si eliminaras el 20 % de las palabras habladas y dejaras que la imagen comunicara más, ¿tu video ganaría claridad o perdería información esencial? Anota tu conclusión en tres líneas.
 
 ### Referencias utilizadas en el módulo
 - W3C Web Accessibility Initiative (2026). *Making Audio and Video Media Accessible*. https://www.w3.org/WAI/media/av/

@@ -1,6 +1,5 @@
 > **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
-> **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
-> **Nota de validez:** Propuesta académica interna de evaluación y práctica integradora opcional para `AU-DS-101`. Sin RVOE, acreditación oficial ni reconocimiento externo.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 # Evaluaciones y Práctica integradora opcional — `AU-DS-101`
 

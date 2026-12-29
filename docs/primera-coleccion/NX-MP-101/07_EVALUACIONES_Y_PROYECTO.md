@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -7,7 +6,7 @@
 ## AU-MP-101 — Creación de Videos Digitales desde Cero
 **Escuela:** AULEVORA MEDIA & PRODUCTION | **Nivel:** AULEVORA 01 STARTER | **Modalidad:** Autogestiva y en línea
 
-> **Nota académica:** Los instrumentos de este documento forman parte de la propuesta interna de evaluación de AULEVORA — Academia Digital (30% actividades de módulo, 30% evaluaciones de conocimiento, 40% práctica integradora opcional; calificación mínima aprobatoria sugerida: 70/100). Esta evaluación es de carácter estrictamente formativo e interno y no implica RVOE ni acreditación oficial externa.
+> **Nota académica:** Los instrumentos de este documento forman parte de la propuesta interna de evaluación de AULEVORA — Academia Digital (30 % actividades de módulo, 30 % evaluaciones de conocimiento, 40 % práctica integradora opcional; calificación mínima aprobatoria sugerida: 70/100). Esta evaluación es de carácter estrictamente formativo e interno y no implica RVOE ni acreditación oficial externa.
 
 ---
 
@@ -135,7 +134,7 @@ El estudiante entregará una carpeta comprimida o conjunto organizado llamado `N
 - **Fase 4 — Sonorización, exportación y accesibilidad (Módulo 6):** Añade música verificada (sin `ND`), equilibra la voz como protagonista, incorpora títulos sobrios y créditos finales, exporta en MP4 (H.264/AAC), reproduce completo con audífonos para control de calidad y elabora tus subtítulos revisados y ficha técnica/adaptación.
 
 ### 7. Criterios de calidad y restricciones éticas/gratuitas
-- Todo el proyecto debe ser **100% realizable sin costo de software**: no se otorgan puntos extra por usar programas de pago ni cámaras costosas; la evaluación mide criterios comunicativos, narrativos y técnicos.
+- Todo el proyecto debe ser **100 % realizable sin costo de software**: no se otorgan puntos extra por usar programas de pago ni cámaras costosas; la evaluación mide criterios comunicativos, narrativos y técnicos.
 - Cualquier uso de música comercial sin permiso o licencias `ND` incompatibles con sincronización en video afectará directamente el criterio ético/legal de la rúbrica.
 - Si aparecen otras personas en cámara, debe contarse con su consentimiento verbal o escrito para fines académicos.
 
@@ -154,7 +153,7 @@ Este proyecto evidencia integradamente los **8 resultados de aprendizaje de AU-M
 
 Cada criterio se evalúa en **4 niveles de desempeño**. La suma máxima exacta de todos los criterios es **100 puntos**.
 
-| Criterio (Peso) | Excelente (100%) | Satisfactorio (80%) | En desarrollo (60%) | Insuficiente (≤40%) |
+| Criterio (Peso) | Excelente (100 %) | Satisfactorio (80 %) | En desarrollo (60 %) | Insuficiente (≤40 %) |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Preproducción y estructura narrativa (15 pts)** | **15 pts:** Entrega carpeta completa (concepto, escaleta, guion 2 columnas, plan de rodaje). El video cumple 60–90 s con gancho claro, desarrollo ordenado y cierre sólido. | **12 pts:** Entrega carpeta completa con detalles menores. Estructura narrativa comprensible dentro del rango de tiempo con ligero desequilibrio en inicio o cierre. | **9 pts:** Carpeta incompleta o desconectada parcialmente del video final; estructura confusa o fuera del rango de duración por más de 10 s. | **4 pts:** No entrega carpeta de preproducción o el video carece de guion, propósito y estructura reconocible. |
 | **2. Encuadre, composición y variedad visual (15 pts)** | **15 pts:** Aplica consistentemente regla de tercios, *headroom*/*look room*, fondo limpio, estabilidad firme y al menos 3 escalas de plano bien justificadas. | **12 pts:** Encuadre correcto y estable en la mayoría de los planos, con ligeros descuidos en fondo, aire o variedad de planos. | **9 pts:** Inestabilidad frecuente, cortes anatómicos incómodos o predominio casi total de un solo plano estático sin intención. | **4 pts:** Encuadre descuidado, desenfoque constante, mezcla de orientaciones o movimiento brusco continuo. |
@@ -307,7 +306,7 @@ Cada criterio se evalúa en **4 niveles de desempeño**. La suma máxima exacta 
 
 ## PARTE 5: CLAVE DE RESPUESTAS SEPARADA PARA EL EQUIPO DOCENTE
 
-### A. Clave del Examen Diagnóstico (0% — Diagnóstica)
+### A. Clave del Examen Diagnóstico (0 % — Diagnóstica)
 `D1: B | D2: A | D3: B | D4: B | D5: B | D6: B | D7: B | D8: B | D9: B | D10: B`
 
 ### B. Clave Consolidada de Evaluaciones de Módulo (M1 a M6)

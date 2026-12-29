@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -71,8 +70,8 @@ Una instrucción vaga produce respuestas vagas. Para obtener ayuda realmente apr
 
 | Enfoque | Ejemplo de instrucción | Resultado habitual | Control autoral |
 | :--- | :--- | :--- | :---: |
-| **Delegar la obra (❌ Evitar)** | *"Escribe el Capítulo 2 de una novela de misterio en Guanajuato donde Mateo habla con su tío."* | Texto genérico, sin tu voz, plagado de clichés y desconectado de tus fichas. | Nulo |
-| **Apoyo creativo C-O-R-E (✅ Recomendado)** | *"Estoy escribiendo una novela de misterio sobrio en Guanajuato. Mateo (27 años, restaurador terco) acaba de hallar una carta de 1912 y confrontará a su tío Raúl, quien quiere proteger la reputación familiar. **Objetivo:** Sugiere 4 reacciones posibles pero verosímiles del tío Raúl que aumenten la tensión sin revelar todavía quién escribió la carta. **Restricciones:** No redactes el capítulo completo ni agregues personajes nuevos. **Formato:** Lista numerada de 3 líneas por opción."* | Cuatro alternativas concretas entre las cuales tú eliges, combinas o descartas para luego redactar tú mismo la escena. | 100 % tuyo |
+| **Delegar la obra (Evitar)** | *"Escribe el Capítulo 2 de una novela de misterio en Guanajuato donde Mateo habla con su tío."* | Texto genérico, sin tu voz, plagado de clichés y desconectado de tus fichas. | Nulo |
+| **Apoyo creativo C-O-R-E (Recomendado)** | *"Estoy escribiendo una novela de misterio sobrio en Guanajuato. Mateo (27 años, restaurador terco) acaba de hallar una carta de 1912 y confrontará a su tío Raúl, quien quiere proteger la reputación familiar. **Objetivo:** Sugiere 4 reacciones posibles pero verosímiles del tío Raúl que aumenten la tensión sin revelar todavía quién escribió la carta. **Restricciones:** No redactes el capítulo completo ni agregues personajes nuevos. **Formato:** Lista numerada de 3 líneas por opción."* | Cuatro alternativas concretas entre las cuales tú eliges, combinas o descartas para luego redactar tú mismo la escena. | 100 % tuyo |
 
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico — Prompt de diagnóstico de escaleta para "Ceniza sobre el Pacífico"):*
@@ -188,9 +187,9 @@ Si en algún ejercicio de prueba o sugerencia notas estos rasgos, detente y rees
 
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico — Contraste entre borrador "aplanado por IA" y versión con voz humana propia en "El relojero de Guanajuato"):*
-  - **Versión genérica con tics de IA (❌ Evitar):**
+  - **Versión genérica con tics de IA (Evitar):**
     > "Un escalofrío recorrió la espalda de Mateo mientras contemplaba el antiguo y misterioso reloj. En la penumbra silenciosa del taller, un torbellino de emociones indescriptibles invadió su corazón. En ese momento comprendió que aquel secreto del pasado cambiaría su destino para siempre y que la verdad sería su mayor desafío."
-  - **Versión reescrita con voz humana concreta (✅ Propia):**
+  - **Versión reescrita con voz humana concreta (Propia):**
     > "Mateo apoyó los codos sobre el banco de madera y dejó la carta abierta junto al destornillador más fino. Afuera subía el rumor de la callejoneada por el callejón de al lado; adentro, solo se oía el péndulo roto golpeando en falso. Si esa fecha era real, su abuelo le había mentido durante veintisiete años."
 
   *Análisis:* La segunda versión elimina todas las frases hechas, usa detalles físicos reales (banco de madera, destornillador, callejoneada, péndulo golpeando en falso), confía en la inteligencia del lector y suena a un autor humano de carne y hueso.

@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -209,7 +208,7 @@ Respecto a métodos populares como los bloques cronometrados tipo **Pomodoro** (
 
 #### 7. Errores frecuentes o confusiones
 - **Error 1: Creer que usar un temporizador Pomodoro garantiza aprendizaje por sí mismo.** El temporizador organiza el tiempo y regula el esfuerzo, pero si durante los 25 minutos solo relees pasivamente, el aprendizaje seguirá siendo débil.
-- **Error 2: Planificar sin considerar tiempos de traslado, comida, trabajo y descanso.** Una agenda saturada al 100% genera culpa al primer imprevisto y suele llevar al abandono total.
+- **Error 2: Planificar sin considerar tiempos de traslado, comida, trabajo y descanso.** Una agenda saturada al 100 % genera culpa al primer imprevisto y suele llevar al abandono total.
 - **Error 3: Usar las pausas cortas para sumergirse en redes sociales o mensajería.** Esto suele alargar el descanso más allá de lo previsto y deja residuos atencionales que dificultan retomar el estudio.
 
 #### 8. Resumen de ideas esenciales

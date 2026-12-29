@@ -1,5 +1,4 @@
 > **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
-> **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 # Módulo 3: Tipografía Funcional y Legibilidad
 

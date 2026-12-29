@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -79,7 +78,7 @@ Planificar estratégicamente hacia un examen implica tres pasos claros:
 - **Cerrar el estudio intenso la noche anterior a una hora razonable:** Un repaso muy breve y tranquilo de conceptos clave seguido de descanso nocturno suele rendir mejor que una madrugada de estudio agotador.
 
 #### 5. Ejemplos concretos (ejemplos didácticos)
-- *Ejemplo didáctico 1 (asignación por evidencia vs. intuición):* Para un examen de 6 temas en 12 días, un estudiante hace un diagnóstico rápido de 20 minutos a cuaderno cerrado (2 preguntas por tema). Descubre que domina bien los temas 1 y 2 (Verde), duda en los temas 3 y 4 (Ámbar) y casi no recuerda nada de los temas 5 y 6 (Rojo). En lugar de empezar leyendo otra vez el Tema 1 durante tres días, dedica el 60% de su tiempo de la primera semana a los temas 5 y 6, el 30% a los temas 3 y 4, y el 10% a mantener activos los temas 1 y 2 con preguntas breves.
+- *Ejemplo didáctico 1 (asignación por evidencia vs. intuición):* Para un examen de 6 temas en 12 días, un estudiante hace un diagnóstico rápido de 20 minutos a cuaderno cerrado (2 preguntas por tema). Descubre que domina bien los temas 1 y 2 (Verde), duda en los temas 3 y 4 (Ámbar) y casi no recuerda nada de los temas 5 y 6 (Rojo). En lugar de empezar leyendo otra vez el Tema 1 durante tres días, dedica el 60 % de su tiempo de la primera semana a los temas 5 y 6, el 30 % a los temas 3 y 4, y el 10 % a mantener activos los temas 1 y 2 con preguntas breves.
 - *Ejemplo didáctico 2 (planificación hacia atrás de 10 días):* Días 10 a 5: recuperación y elaboración por temas priorizando rojos/ámbar; Días 4 a 3: práctica intercalada de todos los temas + primer simulacro; Día 2: corrección dirigida de errores del simulacro; Día 1 (víspera): repaso ligero de 30 minutos de puntos críticos y descanso completo.
 
 #### 6. Aplicaciones en situaciones reales

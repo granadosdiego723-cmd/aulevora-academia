@@ -1,18 +1,17 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
 # EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
 ## AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 
-> **Nota académica:** Este documento reúne el **Examen Diagnóstico** (formativo, sin peso en calificación), el **Práctica integradora opcional** (40% de la calificación final), su **Rúbrica analítica (100 puntos)**, el **Examen Final integrador** (20 reactivos inéditos, 15% de la calificación final) y la **Clave de respuestas separada para el equipo docente**. Todo el sistema constituye una propuesta interna de educación continua y no cuenta con RVOE ni acreditación oficial externa.
+> **Nota académica:** Este documento reúne el **Examen Diagnóstico** (formativo, sin peso en calificación), el **Práctica integradora opcional** (40 % de la calificación final), su **Rúbrica analítica (100 puntos)**, el **Examen Final integrador** (20 reactivos inéditos, 15 % de la calificación final) y la **Clave de respuestas separada para el equipo docente**. Todo el sistema constituye una propuesta interna de educación continua y no cuenta con RVOE ni acreditación oficial externa.
 
 ---
 
 ## 1. Examen diagnóstico (previo al Módulo 1)
 
-**Instrucciones:** Responde estas 10 preguntas antes de iniciar el Módulo 1. No afecta tu calificación (valor: **0%**); su propósito es reconocer tus conocimientos previos y comparar tu progreso al terminar el curso.
+**Instrucciones:** Responde estas 10 preguntas antes de iniciar el Módulo 1. No afecta tu calificación (valor: **0 %**); su propósito es reconocer tus conocimientos previos y comparar tu progreso al terminar el curso.
 
 ### Pregunta D1
 ¿Cuál de las siguientes frases describe mejor a la inteligencia artificial actual?
@@ -141,7 +140,7 @@ Integrar los aprendizajes de los seis módulos de `AU-AI-101` mediante la creaci
    - Agrega una nota breve declarando qué herramienta gratuita usaste y qué partes editaste/verificaste tú.
    - Responde las 3 preguntas de reflexión del apartado 9.
 
-### 5. Recursos necesarios (100% gratuitos)
+### 5. Recursos necesarios (100 % gratuitos)
 - Procesador de textos gratuito (Google Docs, LibreOffice Writer, Microsoft Word Online gratuito o editor de texto/Markdown) o cuaderno organizado.
 - Acceso gratuito a un navegador web y a un asistente de IA generativa en su modalidad gratuita (sin costo obligatorio), más fuentes abiertas confiables para verificación (enciclopedias académicas, sitios oficiales institucionales o apuntes propios).
 
@@ -154,7 +153,7 @@ Un único documento ordenado (en PDF, DOCX o Markdown) titulado `Proyecto_Integr
 5. **Declaración de transparencia ética y reflexión final**.
 
 ### 7. Criterios de evaluación
-El proyecto se evalúa sobre **100 puntos** (equivalentes al **40%** de la calificación final del curso) considerando cinco dimensiones:
+El proyecto se evalúa sobre **100 puntos** (equivalentes al **40 %** de la calificación final del curso) considerando cinco dimensiones:
 1. Definición del problema, pertinencia del uso de IA y criterio no antropomórfico (15 puntos).
 2. Calidad técnica e iterativa de los 3 *prompts* estructurados (25 puntos).
 3. Rigor de la verificación V-E-R y edición humana del producto final (25 puntos).
@@ -184,7 +183,7 @@ Incluye al cierre de tu documento respuestas honestas de 3 a 5 líneas por pregu
 
 ## 3. Criterios de autoevaluación para tu práctica opcional
 
-| Criterio de evaluación | Excelente (100% del criterio) | Satisfactorio (80% del criterio) | En desarrollo (55% del criterio) | Inicial / Insuficiente (25% o menos) | Puntaje máximo |
+| Criterio de evaluación | Excelente (100 % del criterio) | Satisfactorio (80 % del criterio) | En desarrollo (55 % del criterio) | Inicial / Insuficiente (25 % o menos) | Puntaje máximo |
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | **1. Definición del problema y criterio tecnológico** | Define una necesidad real clara y justifica con precisión y lenguaje no antropomórfico qué corresponde a IA, qué a herramientas tradicionales y qué al juicio humano. *(15 pts)* | Define bien el problema y distingue adecuadamente el uso de IA y del juicio humano, con detalles menores por afinar. *(12 pts)* | El problema es general o confunde parcialmente el alcance de la IA con herramientas tradicionales o lenguaje antropomórfico. *(8 pts)* | Problema ambiguo o sin justificación coherente del papel de la IA. *(0–4 pts)* | **15** |
 | **2. Diseño e iteración de prompts** | Incluye los 3 prompts completos aplicando los 5 componentes (rol, contexto, tarea, restricciones, formato), al menos una técnica oficial (*few-shot*, delimitadores o texto de referencia), regla anti-invención e iteración real justificada. *(25 pts)* | Incluye los 3 prompts y aplica la mayoría de componentes y técnicas, con una iteración pertinente pero menos detallada. *(20 pts)* | Incluye prompts incompletos, con ambigüedades frecuentes o sin demostrar claramente una mejora iterativa entre versiones. *(14 pts)* | Prompts vagos de una línea sin estructura técnica ni evidencia de iteración. *(0–6 pts)* | **25** |
@@ -211,7 +210,7 @@ Una aplicación de navegación estima la ruta más rápida combinando velocidad 
 ### Pregunta F2 *(Módulo 1)*
 Un sistema de nómina escolar multiplica exactamente las horas trabajadas por la tarifa fija por hora y descuenta un porcentaje legal establecido. Si alguien propone reemplazar esas fórmulas por un chatbot generativo "porque es más moderno", ¿qué criterio de alfabetización en IA aplica?
 - A) Aceptar el cambio de inmediato porque la IA siempre es más exacta que las matemáticas tradicionales.
-- B) Mantener programación tradicional determinista para los cálculos exactos, ya que garantiza precisión del 100% sin riesgo de errores probabilísticos.
+- B) Mantener programación tradicional determinista para los cálculos exactos, ya que garantiza precisión del 100 % sin riesgo de errores probabilísticos.
 - C) Usar el chatbot sin revisar las cifras para ahorrar tiempo.
 - D) Eliminar las hojas de cálculo de toda la institución.
 
@@ -236,7 +235,7 @@ En una tabla preparada para entrenar un modelo que estima el consumo eléctrico 
 - **Respuesta correcta:** **B** · **Justificación:** Las variables de entrada que describen cada ejemplo se denominan características (*features*) y la variable objetivo a predecir se llama etiqueta (*label*) (Google for Developers, s.f.).
 
 ### Pregunta F5 *(Módulo 2)*
-Un modelo diseñado para predecir la calificación final de un curso obtiene resultados muy pobres tanto en los datos de entrenamiento (52% de acierto) como en los datos de prueba nuevos (50% de acierto) porque es demasiado simple y no capta la relación básica entre estudio y desempeño. ¿Qué problema técnico presenta?
+Un modelo diseñado para predecir la calificación final de un curso obtiene resultados muy pobres tanto en los datos de entrenamiento (52 % de acierto) como en los datos de prueba nuevos (50 % de acierto) porque es demasiado simple y no capta la relación básica entre estudio y desempeño. ¿Qué problema técnico presenta?
 - A) Sobreajuste (*overfitting*).
 - B) Subajuste (*underfitting*).
 - C) Multimodalidad excesiva.
@@ -385,13 +384,13 @@ Recibes una nota de voz con la voz muy parecida a la de un familiar solicitando 
 
 Esta sección consolida las respuestas correctas de todos los instrumentos de opción múltiple del curso `AU-AI-101` (60 reactivos en total) para facilitar la revisión académica y la carga en plataforma.
 
-### 5.1 Examen diagnóstico (10 reactivos — 0% calificación)
+### 5.1 Examen diagnóstico (10 reactivos — 0 % calificación)
 
 | Reactivo | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Correcta** | **B** | **C** | **A** | **A** | **A** | **B** | **C** | **B** | **C** | **B** |
 
-### 5.2 Evaluaciones de los 6 módulos (30 reactivos — 15% calificación)
+### 5.2 Evaluaciones de los 6 módulos (30 reactivos — 15 % calificación)
 
 | Módulo | P1 | P2 | P3 | P4 | P5 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -402,7 +401,7 @@ Esta sección consolida las respuestas correctas de todos los instrumentos de op
 | **Módulo 5** (`05_MODULO_5.md`) | **B** | **B** | **B** | **B** | **B** |
 | **Módulo 6** (`06_MODULO_6.md`) | **C** | **A** | **D** | **B** | **C** |
 
-### 5.3 Examen final integrador (20 reactivos inéditos — 15% calificación)
+### 5.3 Examen final integrador (20 reactivos inéditos — 15 % calificación)
 
 | Reactivo | Módulo | Correcta | Reactivo | Módulo | Correcta |
 | :---: | :---: | :---: | :---: | :---: | :---: |

@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -150,7 +149,7 @@ Entrenamiento, generalización, sobreajuste y sesgo en los datos.
 Comprender cómo se evalúa si un modelo realmente aprendió patrones útiles (generalización) frente a memorizar ejemplos (sobreajuste), y explicar cómo surgen y se manifiestan los sesgos algorítmicos a partir de los datos.
 
 #### 3. Explicación conceptual completa
-Supón que un modelo obtiene 100% de aciertos sobre los ejemplos exactos con los que estudió. ¿Significa eso que funcionará bien en el mundo real? **No necesariamente.** En aprendizaje automático, el objetivo verdadero no es memorizar el pasado, sino lograr **generalización**: la capacidad de un modelo para hacer buenas predicciones sobre **datos nuevos que nunca vio durante su entrenamiento** (Google for Developers, s.f.).
+Supón que un modelo obtiene 100 % de aciertos sobre los ejemplos exactos con los que estudió. ¿Significa eso que funcionará bien en el mundo real? **No necesariamente.** En aprendizaje automático, el objetivo verdadero no es memorizar el pasado, sino lograr **generalización**: la capacidad de un modelo para hacer buenas predicciones sobre **datos nuevos que nunca vio durante su entrenamiento** (Google for Developers, s.f.).
 
 Para comprobar si un modelo generaliza bien, los equipos técnicos dividen el conjunto de datos antes de entrenar: una parte se usa como **conjunto de entrenamiento** (para ajustar parámetros) y otra parte separada se reserva como **conjunto de prueba o evaluación** (para examinar el desempeño en casos inéditos).
 
@@ -174,7 +173,7 @@ Finalmente, existe un desafío de enorme impacto social y técnico: el **sesgo (
 - **Sistemas de conducción asistida:** evaluación en climas diversos (niebla, lluvia nocturna, señalización desgastada) para evitar modelos sobreajustados únicamente a carreteras soleadas.
 
 #### 7. Errores frecuentes o confusiones
-- **Confusión 1: "Si un modelo tiene 99% de acierto en sus datos de entrenamiento, ya está listo para usarse."** Realidad: sin probarlo en datos independientes y diversos, un puntaje altísimo en entrenamiento puede ser señal de sobreajuste.
+- **Confusión 1: "Si un modelo tiene 99 % de acierto en sus datos de entrenamiento, ya está listo para usarse."** Realidad: sin probarlo en datos independientes y diversos, un puntaje altísimo en entrenamiento puede ser señal de sobreajuste.
 - **Confusión 2: "Las máquinas no pueden tener sesgos porque solo usan matemáticas."** Realidad: las matemáticas procesan datos producidos en contextos humanos; si los datos contienen desequilibrios o prejuicios históricos, el modelo los hereda y los aplica a gran escala (UNESCO, 2021; NIST, 2023).
 - **Confusión 3: "El sesgo solo importa a los ingenieros que construyen modelos."** Realidad: los usuarios finales también deben detectar sesgos en las salidas de la IA (por ejemplo, estereotipos de género u omisiones culturales en textos o imágenes generadas) y corregirlos.
 
@@ -259,7 +258,7 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
   - *D es incorrecta:* aunque en el habla popular se confunden, en ciencia de datos cumplen roles distintos.
 
 ### Pregunta 3
-Un modelo diseñado para detectar facturas válidas obtiene 99% de aciertos en los documentos con los que se entrenó, pero solo 54% de aciertos cuando recibe facturas reales de clientes nuevos. ¿Qué fenómeno explica mejor este resultado?
+Un modelo diseñado para detectar facturas válidas obtiene 99 % de aciertos en los documentos con los que se entrenó, pero solo 54 % de aciertos cuando recibe facturas reales de clientes nuevos. ¿Qué fenómeno explica mejor este resultado?
 - A) Generalización óptima.
 - B) Automatización determinista.
 - C) Sobreajuste (*overfitting*).
@@ -270,7 +269,7 @@ Un modelo diseñado para detectar facturas válidas obtiene 99% de aciertos en l
 - **Por qué son incorrectas las demás opciones:**
   - *A es incorrecta:* la generalización óptima produciría un desempeño alto y consistente también en los datos nuevos.
   - *B es incorrecta:* no se trata de una regla fija determinista, sino de un modelo entrenado que no generalizó.
-  - *D es incorrecta:* un 54% de aciertos en datos nuevos demuestra fallas claras durante la inferencia.
+  - *D es incorrecta:* un 54 % de aciertos en datos nuevos demuestra fallas claras durante la inferencia.
 
 ### Pregunta 4
 ¿Por qué es importante separar un conjunto de datos de prueba independiente del conjunto de entrenamiento antes de poner un modelo en uso?

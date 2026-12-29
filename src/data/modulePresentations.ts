@@ -86,7 +86,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AI-101_Modulo_5_Ingenieria_De_Instrucciones_Prompts_Y.pdf",
     "publicPath": "/presentaciones/AU-AI-101/AU-AI-101_Modulo_5_Ingenieria_De_Instrucciones_Prompts_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 222,
+    "fileSizeKb": 223,
     "highlights": [
       "Anatomía de un prompt efectivo: rol, contexto, tarea, restricciones y formato",
       "Técnicas esenciales de prompting: zero-shot, few-shot, división en subtareas y texto de referencia",
@@ -230,7 +230,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-DS-101_Modulo_2_Composicion_Principios_De_Gestalt_Y.pdf",
     "publicPath": "/presentaciones/AU-DS-101/AU-DS-101_Modulo_2_Composicion_Principios_De_Gestalt_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 222,
+    "fileSizeKb": 223,
     "highlights": [
       "1. Título",
       "1. Título",
@@ -278,7 +278,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-DS-101_Modulo_5_Composicion_De_Imagenes_Graficos_Vectoriales.pdf",
     "publicPath": "/presentaciones/AU-DS-101/AU-DS-101_Modulo_5_Composicion_De_Imagenes_Graficos_Vectoriales.pdf",
     "pageCount": 13,
-    "fileSizeKb": 228,
+    "fileSizeKb": 227,
     "highlights": [
       "1. Título",
       "1. Título",
@@ -310,7 +310,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-MP-101_Modulo_1_Fundamentos_De_Comunicacion_Y_Lenguaje.pdf",
     "publicPath": "/presentaciones/AU-MP-101/AU-MP-101_Modulo_1_Fundamentos_De_Comunicacion_Y_Lenguaje.pdf",
     "pageCount": 13,
-    "fileSizeKb": 228,
+    "fileSizeKb": 227,
     "highlights": [
       "¿Qué es la comunicación audiovisual y cómo construye sentido?",
       "Narrativa audiovisual básica: estructura, ritmo y mensaje",
@@ -630,7 +630,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_3_Construccion_De_La_Novela.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_3_Construccion_De_La_Novela.pdf",
     "pageCount": 13,
-    "fileSizeKb": 223,
+    "fileSizeKb": 222,
     "highlights": [
       "Estructuras narrativas: inicio, desarrollo y desenlace",
       "Organización de capítulos y diseño de escaleta",
@@ -646,7 +646,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_4_Inteligencia_Artificial_Como_Herramienta_Creativa.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_4_Inteligencia_Artificial_Como_Herramienta_Creativa.pdf",
     "pageCount": 13,
-    "fileSizeKb": 225,
+    "fileSizeKb": 224,
     "highlights": [
       "Criterio autoral y cómo formular instrucciones útiles (prompts narrativos)",
       "Desarrollo de escenas y búsqueda de alternativas narrativas sin ceder el control",
@@ -678,7 +678,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_6_Publicacion_Derechos_De_Autor_Distribucion.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_6_Publicacion_Derechos_De_Autor_Distribucion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 227,
+    "fileSizeKb": 228,
     "highlights": [
       "Derechos de autor, autoría humana y transparencia editorial en la era de la IA",
       "Maquetación profesional, formatos de publicación (PDF y EPUB) y metadatos editoriales",

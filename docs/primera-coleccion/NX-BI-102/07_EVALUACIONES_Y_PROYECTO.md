@@ -1,7 +1,6 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación, el práctica integradora opcional y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-BI-102`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -137,7 +136,7 @@ El entregable debe presentar de manera ordenada y coherente los siguientes **8 a
 1. **Portada, resumen ejecutivo y definición del problema real (Módulo 1):** Nombre del proyecto (indicando si es emprendimiento propio o caso didáctico), tipo de emprendimiento digital, descripción precisa del segmento de clientes, problema real que resuelve y mapa breve de competencia directa e indirecta.
 2. **Evidencia de validación temprana e hipótesis (Módulo 1):** Guion de 5 preguntas abiertas libres de sesgo de cortesía, síntesis de hallazgos reales (de al menos 3–5 conversaciones/observaciones reales o de la simulación fundamentada del caso didáctico), 1 hipótesis falsable completa y diseño del experimento gratuito de validación.
 3. **Propuesta de Valor y Business Model Canvas (Módulo 2):** Declaración de Propuesta de Valor en una oración verificable (respaldada por tareas, frustraciones y alegrías del cliente), tabla completa de los **9 bloques del Business Model Canvas** y justificación del modelo de ingresos y diferenciación sostenible elegidos.
-4. **Estructura de costos, precio y punto de equilibrio (Módulo 3):** Tabla detallada de costos fijos mensuales (incluyendo remuneración base del emprendedor), costos variables unitarios (incluyendo insumos, empaque y comisiones), precio de venta fundamentado y cálculo exacto de: margen de contribución unitario ($MCu$), margen porcentual sobre precio y punto de equilibrio ($PE$) en unidades y en pesos, más una conclusión honesta de capacidad operativa.
+4. **Estructura de costos, precio y punto de equilibrio (Módulo 3):** Tabla detallada de costos fijos mensuales (incluyendo remuneración base del emprendedor), costos variables unitarios (incluyendo insumos, empaque y comisiones), precio de venta fundamentado y cálculo exacto de: margen de contribución unitario (MCu), margen porcentual sobre precio y punto de equilibrio (PE) en unidades y en pesos, más una conclusión honesta de capacidad operativa.
 5. **Flujo de efectivo proyectado a 3 meses y capital semilla (Módulo 3):** Tabla de proyección sencilla de entradas, salidas y saldo de caja para los meses 1, 2 y 3 (etiquetando claramente si son cifras ilustrativas de planeación), lista de gastos únicos de arranque con enfoque *bootstrapping* y notas informativas sobre los primeros pasos hacia la formalidad en México.
 6. **Diseño del Producto Mínimo Viable (PMV) (Módulo 4):** Definición del formato de PMV elegido (catálogo reducido, conserje, lote piloto, taller en vivo u otro), tabla comparativa **"Sí entra en la Versión 1 (PMV)" vs. "Se pospone para la Versión 2"** y descripción de cómo se asegura calidad digna sin sobreinvertir.
 7. **Ecosistema de canales digitales gratuitos, atención y transparencia comercial (Módulo 4):** Selección justificada de 1 canal de descubrimiento y 1 canal de cierre/atención gratuitos (más ficha local si aplica), método(s) de cobro claros, flujo de pedido en 5 pasos, 3 guiones de respuesta rápida y declaración de políticas de transparencia comercial (precios totales, plazos, cambios/cancelaciones y Aviso de Privacidad sencillo).
@@ -153,7 +152,7 @@ El entregable debe presentar de manera ordenada y coherente los siguientes **8 a
 ### 7. Lista de verificación previa a la entrega
 - [ ] ¿Mi problema, segmento, Canvas, costos, PMV y plan de 30 días hablan exactamente del mismo proyecto sin contradicciones?
 - [ ] ¿Incluí empaques, comisiones y remuneración de mi propio trabajo en la hoja de costos?
-- [ ] ¿Verifiqué que mis fórmulas de $MCu$, margen sobre precio y punto de equilibrio están correctas?
+- [ ] ¿Verifiqué que mis fórmulas de MCu, margen sobre precio y punto de equilibrio están correctas?
 - [ ] ¿Mi PMV es realista y evita gastos fijos o inventarios excesivos antes de validar ventas?
 - [ ] ¿Incluí transparencia de precios, políticas claras y respeto a los datos del cliente?
 
@@ -352,8 +351,8 @@ El entregable debe presentar de manera ordenada y coherente los siguientes **8 a
 | 7 | **A** | M2 | Las Actividades clave comprenden las tareas operativas indispensables que el negocio debe ejecutar bien para entregar su propuesta de valor. |
 | 8 | **C** | M2 | En producción personalizada bajo demanda, pedir un anticipo transparente y acordado por escrito mitiga cancelaciones costosas y protege el flujo de caja. |
 | 9 | **D** | M3 | Separar finanzas personales y del negocio permite medir la rentabilidad auténtica y evita descapitalizar la caja con retiros desordenados (CONDUSEF). |
-| 10 | **B** | M3 | $MCu = 300 - 150 = \$150$; $PE = 7,500 \div 150 = 50$ servicios al mes (SBA). |
-| 11 | **A** | M3 | Margen sobre precio = $((250 - 100) \div 250) \times 100 = (150 \div 250) \times 100 = 60\%$. |
+| 10 | **B** | M3 | `MCu = $300 − $150 = $150 MXN`; `PE = $7,500 ÷ $150 = 50` servicios al mes (SBA). |
+| 11 | **A** | M3 | Margen sobre precio = `((250 − 100) ÷ 250) × 100 = (150 ÷ 250) × 100 = 60 %`. |
 | 12 | **C** | M3 | *Bootstrapping* consiste en iniciar con estructura ligera, recursos propios controlados y reinversión de primeras ventas en lugar de deuda riesgosa. |
 | 13 | **A** | M4 | Un menú semanal acotado para un grupo piloto usando canales gratuitos entrega valor real con mínima inversión y máximo aprendizaje (Ries, 2011). |
 | 14 | **C** | M4 | WhatsApp Business gratuito permite ordenar catálogo, horarios y respuestas rápidas para responder con agilidad y consistencia sin pagar licencias. |
@@ -361,5 +360,5 @@ El entregable debe presentar de manera ordenada y coherente los siguientes **8 a
 | 16 | **B** | M4 | Enviar comunicaciones promocionales adicionales requiere consentimiento expreso del titular respaldado por un Aviso de Privacidad (DOF — LFPDPPP). |
 | 17 | **C** | M5 | Un *elevator pitch* efectivo sintetiza en ~60 segundos el problema, quién eres y qué ofreces, tu diferenciador verificable y un llamado a la acción claro. |
 | 18 | **D** | M5 | Tasa de cierre = `(10 ÷ 40) × 100 = 25 %`. |
-| 19 | **B** | M5 | Ticket promedio = `$9,600 ÷ 16 = $600 MXN` por pedido. |
+| 19 | **B** | M5 | Ticket promedio = `$9,600 MXN ÷ 16 = $600 MXN` por pedido. |
 | 20 | **A** | M5 | Ante una señal real de demanda en un segmento/formato más rentable, corresponde evaluar un pivote ordenado, validar con piloto y recalibrar Canvas y costos (Ries, 2011). |

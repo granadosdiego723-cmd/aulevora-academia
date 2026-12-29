@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -111,7 +110,7 @@ El **aprendizaje profundo (*Deep Learning*)** revolucionó este campo al utiliza
 - **Estructura básica de una red neuronal:**
   1. *Capa de entrada:* recibe los datos convertidos en números (por ejemplo, valores de brillo y color de los píxeles de una imagen).
   2. *Capas ocultas:* transforman y combinan señales paso a paso; en el aprendizaje profundo puede haber decenas o cientos de capas.
-  3. *Capa de salida:* entrega la predicción final (por ejemplo, probabilidades para cada categoría posible: "perro 92%, gato 6%, zorro 2%").
+  3. *Capa de salida:* entrega la predicción final (por ejemplo, probabilidades para cada categoría posible: "perro 92 %, gato 6 %, zorro 2 %").
 - **Jerarquía de características aprendidas automáticamente:** En una red que analiza imágenes:
   - Primeras capas detectan bordes, líneas y contrastes de luz.
   - Capas intermedias combinan bordes en formas simples (curvas, círculos, texturas).

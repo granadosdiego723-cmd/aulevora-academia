@@ -1,7 +1,6 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **AULEVORA — Academia Digital**. Su estructura, escala de evaluación y propuesta formativa constituyen un documento académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -25,7 +24,7 @@
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
 | **Tipo de acceso a herramientas** | 100 % realizable con herramientas gratuitas o capas gratuitas vigentes |
 | **Requisitos previos** | Ninguno (nivel introductorio) |
-| **Estado editorial** | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL |
+| **Estado editorial** | Edición académica vigente |
 | **Fecha de verificación documental** | 2026-12-26 |
 
 ---
@@ -46,7 +45,7 @@ Dentro de la escuela **AULEVORA BUSINESS & INNOVATION**, el curso **AU-BI-103: M
 
 **Marketing Digital para Principiantes (`AU-BI-103`)** es un curso autogestivo en línea de **12 horas** diseñado para personas sin formación previa en mercadotecnia o publicidad digital. A lo largo de **6 módulos** y **18 lecciones**, el estudiante recorre de manera progresiva el ciclo completo del marketing digital: desde los fundamentos del intercambio de valor y el análisis del público objetivo, hasta la estrategia de contenidos, el uso intencional de redes sociales, los principios de posicionamiento en buscadores (SEO), la introducción al email marketing con consentimiento, los conceptos básicos de la publicidad digital y la interpretación de métricas e indicadores clave de desempeño (KPIs).
 
-El programa se construye sobre fuentes oficiales verificadas —como la American Marketing Association (AMA), HubSpot Academy, Google Search Central, Google Analytics Help, Google Ads Help, Meta Business Help Center, Content Marketing Institute, Mailchimp, Brevo y el marco normativo mexicano aplicable a datos personales y protección al consumidor (LFPDPPP y LFPC)— e incorpora ejemplos didácticos inspirados en pequeños negocios y emprendimientos mexicanos (cafeterías de barrio, talleres artesanales, panaderías, estudios locales y tiendas de productos naturales), claramente identificados como casos ilustrativos. Todas las actividades y el práctica integradora opcional pueden completarse **sin contratar herramientas de pago ni invertir dinero en anuncios**.
+El programa se construye sobre fuentes oficiales verificadas —como la American Marketing Association (AMA), HubSpot Academy, Google Search Central, Google Analytics Help, Google Ads Help, Meta Business Help Center, Content Marketing Institute, Mailchimp, Brevo y el marco normativo mexicano aplicable a datos personales y protección al consumidor (LFPDPPP y LFPC)— e incorpora ejemplos didácticos inspirados en pequeños negocios y emprendimientos mexicanos (cafeterías de barrio, talleres artesanales, panaderías, estudios locales y tiendas de productos naturales), claramente identificados como casos ilustrativos. Todas las actividades y la práctica integradora opcional pueden completarse **sin contratar herramientas de pago ni invertir dinero en anuncios**.
 
 ---
 
@@ -110,9 +109,9 @@ El egresado de **Marketing Digital para Principiantes (`AU-BI-103`)** cuenta con
 
 ## 9. Requisitos técnicos
 
-Para cursar el programa completo y elaborar el práctica integradora opcional sin costos obligatorios se requiere únicamente:
+Para cursar el programa completo y elaborar la práctica integradora opcional sin costos obligatorios se requiere únicamente:
 
-- **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible consultar las lecturas desde teléfono inteligente, aunque se recomienda computadora para elaborar las hojas de cálculo y el práctica integradora opcional).
+- **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible consultar las lecturas desde teléfono inteligente, aunque se recomienda computadora para elaborar las hojas de cálculo y la práctica integradora opcional).
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
 - **Suite ofimática gratuita:** Google Docs y Google Sheets, LibreOffice, o equivalente para redactar documentos y crear calendarios y tableros de KPIs.
 - **Cuentas opcionales en herramientas con acceso gratuito** (verificadas al 2026-12-26; los límites y condiciones vigentes deben confirmarse en los portales oficiales de cada proveedor):

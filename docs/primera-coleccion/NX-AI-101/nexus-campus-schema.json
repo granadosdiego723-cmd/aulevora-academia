@@ -1,5 +1,5 @@
 {
-  "editorial_status": "AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA | Estado editorial: BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Propuesta formativa interna sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "editorial_status": "Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.",
   "course_id": "nx-ai-101",
   "course_code": "NX-AI-101",
   "title": "Introducción a la Inteligencia Artificial desde Cero",
@@ -1112,6 +1112,6 @@
       "presentar la Evaluación final evaluado con la rúbrica de 100 puntos (40%)."
     ],
     "diagnostic_exam_required_for_score": false,
-    "accreditation_disclaimer": "Propuesta académica interna de educación continua en estado de borrador. No cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+    "accreditation_disclaimer": "Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo."
   }
 }

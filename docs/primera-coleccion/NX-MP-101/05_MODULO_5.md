@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -115,7 +114,7 @@ Comprender esta anatomía común te libera de depender de una sola aplicación: 
   5. **Monitor de Programa (*Program Monitor* / *Preview*):** muestra el resultado en tiempo real de todo lo que el cabezal está leyendo en la línea de tiempo (Adobe Learn, 2026).
 - **Creación de secuencia compatible con tu material:** la configuración de tu secuencia/proyecto (resolución, relación de aspecto y fps) debe coincidir con tus clips grabados (por ejemplo, 1920×1080 a 30 fps). Muchos editores permiten crear automáticamente una secuencia que hereda exactamente los ajustes del primer clip (como *"New Sequence From Clip"* en Adobe Premiere Pro, o el ajuste automático de perfil/timeline en DaVinci Resolve, Kdenlive y Shotcut) (Adobe Learn, 2026; Kdenlive, 2026).
 - **Panorama honesto de herramientas (gratuitas vs. de pago verificadas):**
-  - **Software libre y 100% gratuito (sin marcas de agua ni suscripción):** *Shotcut*, *Kdenlive* y *OpenShot* (Shotcut, 2026; Kdenlive, 2026; OpenShot, 2026). Excelentes para computadoras modestas y aprendizaje abierto.
+  - **Software libre y 100 % gratuito (sin marcas de agua ni suscripción):** *Shotcut*, *Kdenlive* y *OpenShot* (Shotcut, 2026; Kdenlive, 2026; OpenShot, 2026). Excelentes para computadoras modestas y aprendizaje abierto.
   - **Suite gratuita profesional con versión de pago opcional:** *DaVinci Resolve* ofrece edición completa (módulos Media, Cut, Edit, Fusion, Color, Fairlight, Deliver) sin marca de agua ni límite de tiempo en su versión gratuita (exportación hasta 4K/60 fps); existe *DaVinci Resolve Studio* de pago para funciones avanzadas de IA, 10-bit avanzado y multi-GPU, innecesarias en nivel starter (Blackmagic Design, 2026).
   - **Aplicación *freemium* (móvil y escritorio):** *CapCut* permite edición básica en su plan gratuito, pero reserva funciones avanzadas de IA, ciertos efectos y activos bajo su plan Pro de pago; si lo eliges, utiliza únicamente herramientas marcadas como gratuitas (CapCut, 2026).
   - **Referencia profesional de suscripción (no requerida en este curso):** *Adobe Premiere Pro* opera exclusivamente bajo suscripción de pago en Creative Cloud (con prueba temporal breve) y representa una referencia industrial útil para verificar que el concepto de secuencia y línea de tiempo es idéntico (Adobe Learn, 2026).
@@ -228,10 +227,10 @@ Construir una estructura de carpetas limpia y ensamblar tu primera secuencia mul
 Carpeta organizada (evidencia en captura de pantalla), captura de la línea de tiempo multipista y archivo de borrador `M5_RoughCut_v01_[Apellido].mp4` (30–45 segundos).
 
 ### Criterios de revisión
-- Estructura de carpetas y nomenclatura limpia sin caracteres problemáticos ni archivos sueltos fuera del proyecto (25%).
-- Secuencia configurada de manera coherente con el material de origen en un editor gratuito (20%).
-- Cortes limpios en *A-roll* sin márgenes sobrantes, sin huecos negros accidentales y con ritmo comprensible (25%).
-- Integración correcta de al menos 2 *B-roll* en pista superior (`V2`) cubriendo al menos un corte interno mientras la voz en `A1` mantiene fluidez (30%).
+- Estructura de carpetas y nomenclatura limpia sin caracteres problemáticos ni archivos sueltos fuera del proyecto (25 %).
+- Secuencia configurada de manera coherente con el material de origen en un editor gratuito (20 %).
+- Cortes limpios en *A-roll* sin márgenes sobrantes, sin huecos negros accidentales y con ritmo comprensible (25 %).
+- Integración correcta de al menos 2 *B-roll* en pista superior (`V2`) cubriendo al menos un corte interno mientras la voz en `A1` mantiene fluidez (30 %).
 
 ### Solución orientativa
 La captura del árbol de carpetas muestra subcarpetas numeradas (`01_` a `07_`) y clips con nombres descriptivos. La captura de la línea de tiempo evidencia claramente dos pistas de video (`V1` con el presentador y `V2` con los bloques de *B-roll* superpuestos) y la pista de audio (`A1`) continua sin huecos negros ni caídas bruscas de sonido.

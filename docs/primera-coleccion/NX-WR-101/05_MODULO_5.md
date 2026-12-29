@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -113,8 +112,8 @@ Además, ningún manuscrito está realmente completo cuando escribes la palabra 
 1. **Lectura en voz alta:** Es el filtro más poderoso y gratuito que existe. Si te quedas sin aire al leer una oración, probablemente es demasiado larga o le falta puntuación; si tropiezas en un diálogo, ese diálogo no suena natural.
 2. **Depurar repeticiones cercanas y muletillas:** Vigila palabras que solemos repetir sin darnos cuenta (*cosa, muy, entonces, de repente, empezó a, sin embargo*) y sustituye verbos débiles (*hacer un viaje, tener miedo*) por verbos precisos (*viajar, temer*).
 3. **Diálogos correctos en español según RAE / FundéuRAE:** En narrativa en español, los diálogos utilizan la **raya (`—`, no el guion corto `-`)** pegada a la primera palabra de la intervención, y los incisos del narrador se encierran con raya sin espacio hacia el texto del inciso:
-   - ✅ `—No cierres el taller todavía —pidió Mateo—. Necesito revisar una pieza más.`
-   - ❌ `- No cierres el taller todavía - pidió Mateo - Necesito revisar una pieza más.`
+   - `—No cierres el taller todavía —pidió Mateo—. Necesito revisar una pieza más.`
+   - `- No cierres el taller todavía - pidió Mateo - Necesito revisar una pieza más.`
 4. **Concreción visual y ritmo de párrafos:** Evita bloques interminables de treinta líneas seguidas; variar la extensión de párrafos facilita la lectura en papel y en pantalla.
 5. **Consulta normativa verificada:** Ante dudas de tildes diacríticas (*aún/aun, solo, qué/que*), puntuación o léxico, consulta directamente el **Diccionario panhispánico de dudas (RAE)** o **FundéuRAE**.
 
@@ -171,7 +170,7 @@ Al mismo tiempo, escribir una novela en el siglo XXI con apoyo de herramientas d
 7. **Exportación en PDF + respaldo editable:** Guarda siempre tu archivo editable (`.docx`, `.odt` o Google Docs) y exporta una copia final en **PDF** para que el formato nunca se desacomode al abrirlo en otra computadora.
 
 ##### Nota de autoría y transparencia en el uso de IA (ejemplo recomendado)
-Incluir una breve nota al final del dossier del práctica integradora opcional es una buena práctica académica y profesional:
+Incluir una breve nota al final del dossier de la práctica integradora opcional es una buena práctica académica y profesional:
 > *"Declaración de autoría y uso de herramientas de apoyo: La premisa, los personajes, el universo narrativo, la escaleta, la redacción de los capítulos y la revisión final de esta obra son de autoría original mía. Durante el proceso utilicé [nombre de la herramienta gratuita] exclusivamente como apoyo puntual para explorar alternativas de obstáculos en el Capítulo 3 y revisar repeticiones léxicas y continuidad temporal, evaluando y reescribiendo manualmente todas las decisiones finales."*
 
 ##### Hoja de ruta de cierre hacia tu Evaluación final

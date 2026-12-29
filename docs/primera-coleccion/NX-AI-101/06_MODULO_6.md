@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -21,7 +20,7 @@
 - **Resultados de aprendizaje del módulo:**
   1. Explicar por qué ocurren las alucinaciones (confabulaciones) y otras limitaciones técnicas de la IA generativa, aplicando una rutina sistemática de verificación.
   2. Aplicar reglas prácticas de privacidad, protección de datos personales, seguridad básica y respeto a la autoría al utilizar herramientas de IA.
-  3. Integrar principios internacionales de IA ética y responsable (UNESCO, OECD y NIST) en la toma de decisiones cotidianas y en el diseño del práctica integradora opcional.
+  3. Integrar principios internacionales de IA ética y responsable (UNESCO, OECD y NIST) en la toma de decisiones cotidianas y en el diseño de la práctica integradora opcional.
 
 ---
 
@@ -178,7 +177,7 @@ Como usuario inicial, dos temas éticos adicionales merecen atención especial:
 
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico)* **Corrección activa de sesgo en un material educativo:** Un estudiante pide ideas de personajes históricos para una exposición sobre inventores y nota que la lista generada incluye únicamente hombres de un solo país. Aplicando criterio de diversidad e inclusión (UNESCO, 2021), reformula el prompt pidiendo inventoras e inventores de distintas regiones —incluyendo América Latina—, verifica las biografías en fuentes enciclopédicas confiables y construye una presentación más justa y completa.
-- *(Ejemplo didáctico)* **Uso proporcional y sostenible:** Para convertir 15 fechas de formato `DD/MM/AAAA` a `AAAA-MM-DD`, alguien iba a hacer diez intentos en un asistente generativo y además tendría que revisarlos todos. Aplicando proporcionalidad, usa el formato de fecha nativo de su hoja de cálculo en 10 segundos: resultado 100% exacto y sin consumo innecesario de cómputo en servidores remotos.
+- *(Ejemplo didáctico)* **Uso proporcional y sostenible:** Para convertir 15 fechas de formato `DD/MM/AAAA` a `AAAA-MM-DD`, alguien iba a hacer diez intentos en un asistente generativo y además tendría que revisarlos todos. Aplicando proporcionalidad, usa el formato de fecha nativo de su hoja de cálculo en 10 segundos: resultado 100 % exacto y sin consumo innecesario de cómputo en servidores remotos.
 
 #### 6. Aplicaciones en situaciones reales
 - **Educación responsable:** integración del marco UNESCO (2024) para que los estudiantes desarrollen criterio propio, reconozcan cuándo la IA apoya su aprendizaje y cuándo lo empobrece, y participen como ciudadanos informados.

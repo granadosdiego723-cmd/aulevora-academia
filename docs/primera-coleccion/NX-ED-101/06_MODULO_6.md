@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -34,7 +33,7 @@ A lo largo de los cinco módulos anteriores construiste una caja de herramientas
 Este módulo cierra el recorrido del método **Aprender → Aplicar → Crear** enfocándose en la **metacognición** y el **aprendizaje autorregulado** (EEF, 2018/2025; Zimmerman, 2002), dos pilares de alto impacto educativo que convierten un conjunto de técnicas aisladas en un sistema personal flexible, honesto y sostenible.
 
 - **Relación con el módulo anterior:** En el Módulo 5 comenzaste a calibrar tu dominio real y analizar tus errores en exámenes; aquí generalizarás ese enfoque a cualquier proyecto de aprendizaje personal o profesional.
-- **Relación con el Práctica integradora opcional:** La Lección 6.3 y la actividad práctica de este módulo preparan directamente el **Práctica integradora opcional** (*Plan Personal de Estudio Basado en Evidencia*, desarrollado en `07_EVALUACIONES_Y_PROYECTO.md`).
+- **Relación con la Práctica integradora opcional:** La Lección 6.3 y la actividad práctica de este módulo preparan directamente la **Práctica integradora opcional** (*Plan Personal de Estudio Basado en Evidencia*, desarrollado en `07_EVALUACIONES_Y_PROYECTO.md`).
 
 ---
 
@@ -216,7 +215,7 @@ Un error frecuente al diseñar un plan de estudio es intentar meter **todas las 
 - **Autoformación continua en tecnología o desarrollo personal:** Permite sostener aprendizajes exigentes de 3 a 5 horas semanales sin agotamiento y con evidencia real de progreso.
 
 #### 7. Errores frecuentes o confusiones
-- **Error 1: Diseñar un «plan perfecto» en papel que asume cero imprevistos y 100% energía todos los días.** Un plan sin márgenes realistas fracasa al primer contratiempo.
+- **Error 1: Diseñar un «plan perfecto» en papel que asume cero imprevistos y 100 % energía todos los días.** Un plan sin márgenes realistas fracasa al primer contratiempo.
 - **Error 2: Llenar el plan solo de actividades pasivas (ver videos, leer capítulos, subrayar) sin espacio explícito para recuperación y revisión de errores.**
 - **Error 3: Tratar el plan como algo escrito en piedra.** El plan es un instrumento vivo que se revisa y ajusta cada semana con base en tu monitoreo metacognitivo (Zimmerman, 2002; EEF, 2018).
 
@@ -266,7 +265,7 @@ Realizar un autodiagnóstico metacognitivo honesto (Persona, Tarea y Estrategias
    - Distribuye entre 3 y 5 sesiones semanales señalando qué porcentaje dedicarás a comprensión/elaboración y qué porcentaje a recuperación espaciada/intercalada.
 
 ### Producto esperado
-Un prototipo de 1 a 2 páginas con: (1) diagnóstico metacognitivo (Persona–Tarea–Estrategias diferenciadas por nivel de respaldo), (2) ciclo de autorregulación con metas de proceso y 2 planes «Si–Entonces», y (3) esquema de una semana tipo lista para ampliarse en el Práctica integradora opcional.
+Un prototipo de 1 a 2 páginas con: (1) diagnóstico metacognitivo (Persona–Tarea–Estrategias diferenciadas por nivel de respaldo), (2) ciclo de autorregulación con metas de proceso y 2 planes «Si–Entonces», y (3) esquema de una semana tipo lista para ampliarse en la Práctica integradora opcional.
 
 ### Criterios de revisión
 - Diferencia explícitamente estrategias por nivel de respaldo empírico (Nivel 1, Nivel 2 y Nivel 3).
@@ -330,7 +329,7 @@ En el modelo cíclico de aprendizaje autorregulado de Zimmerman (2002), ¿cuál 
   - *D:* Corresponde a la autoobservación dentro de la fase de desempeño.
 
 ### Pregunta 4
-Un estudiante diseña un Plan Personal de Estudio donde el 80% de su tiempo semanal se dedica a «ver videoclases, subrayar el PDF y pasar apuntes en limpio», dejando 0% para autoevaluación a libro cerrado y sin considerar sus horarios laborales. ¿Cuál es la falla más grave de este plan?
+Un estudiante diseña un Plan Personal de Estudio donde el 80 % de su tiempo semanal se dedica a «ver videoclases, subrayar el PDF y pasar apuntes en limpio», dejando 0 % para autoevaluación a libro cerrado y sin considerar sus horarios laborales. ¿Cuál es la falla más grave de este plan?
 - A) No incluye una suscripción a una aplicación de pago.
 - B) Carece del núcleo de estrategias respaldadas por evidencia (recuperación activa y espaciamiento) y no es realista frente a sus compromisos reales.
 - C) Usa videos en lugar de únicamente libros impresos.

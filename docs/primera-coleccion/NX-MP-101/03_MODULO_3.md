@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -214,10 +213,10 @@ Poner en práctica de forma deliberada la escala de planos, la regla de tercios,
 Una carpeta con los **6 clips de video** numerados (`01_PG.mp4` a `06_Movimiento.mp4`) acompañada de la ficha reflexiva `M3_Catalogo_Encuadres_[Apellido].pdf` (o `.md`/`.docx`).
 
 ### Criterios de revisión
-- Cumple fielmente las 6 consignas solicitadas con coherencia de orientación y lente limpio (30%).
-- Aplica correctamente regla de tercios, *headroom*, *look room*, horizonte nivelado y evita cortes incómodos en articulaciones (30%).
-- Mantiene estabilidad notable en planos fijos y fluidez controlada en el Clip 6 aplicando 3–movimiento–3 (25%).
-- Incluye ficha autocrítica clara vinculando cada clip con su intención narrativa (15%).
+- Cumple fielmente las 6 consignas solicitadas con coherencia de orientación y lente limpio (30 %).
+- Aplica correctamente regla de tercios, *headroom*, *look room*, horizonte nivelado y evita cortes incómodos en articulaciones (30 %).
+- Mantiene estabilidad notable en planos fijos y fluidez controlada en el Clip 6 aplicando 3–movimiento–3 (25 %).
+- Incluye ficha autocrítica clara vinculando cada clip con su intención narrativa (15 %).
 
 ### Solución orientativa
 Un catálogo bien ejecutado muestra contraste evidente entre los tamaños de plano (del entorno amplio del Clip 1 al detalle minucioso del Clip 4), presenta ojos ubicados cerca del tercio superior sin exceso de techo vacío, evita fondos desordenados o postes detrás de la cabeza y demuestra un paneo lento, parejo y sin sacudidas en el Clip 6.

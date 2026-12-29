@@ -1,8 +1,6 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 
-**Estado editorial: BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.**
-
-> **Aviso de transparencia académica:** Esta colección constituye una propuesta formativa interna de **AULEVORA — Academia Digital** en estado de borrador para revisión y aprobación institucional antes de su publicación en AULEVORA CAMPUS. Los cursos, su sistema de evaluación (30 % / 30 % / 40 %, mínimo propuesto 70/100) y las constancias internas propuestas **no cuentan con RVOE, acreditación oficial, certificación gubernamental ni reconocimiento externo**.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -18,7 +16,7 @@
 | **Modalidad** | Autogestiva y en línea |
 | **Idioma** | Español claro, profesional y natural |
 | **Duración por curso** | 12 horas (6 módulos × 2 horas) · **60 horas totales** en la colección |
-| **Sistema de evaluación unificado** | Actividades y prácticas de módulos: **30 %** · Evaluaciones de módulos: **30 %** · Práctica integradora opcional: **40 %** · Calificación mínima propuesta: **70/100** (propuesta académica interna) |
+| **Sistema de evaluación unificado** | Actividades y prácticas de módulos: **30 %** · Evaluaciones de módulos: **30 %** · Práctica integradora opcional: **40 %** · Calificación mínima propuesta: **70/100** (formación continua) |
 | **Fecha de consulta documental** | `2026-12-26` |
 | **Integración AULEVORA CAMPUS** | Esquema conceptual JSON validado por curso (`nexus-campus-schema.json`), sin alterar backend, autenticación, roles, reglas de seguridad, cuentas ni datos existentes. |
 

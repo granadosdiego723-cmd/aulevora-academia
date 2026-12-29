@@ -1,5 +1,5 @@
 {
-  "editorial_status": "AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA | Estado editorial: BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL. Sin RVOE, acreditación oficial ni reconocimiento externo.",
+  "editorial_status": "Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.",
   "course_id": "nx-ed-101",
   "course_code": "NX-ED-101",
   "title": "Técnicas de Estudio y Aprendizaje Efectivo",
@@ -1186,7 +1186,7 @@
       "module_quizzes_percent": 30,
       "final_project_percent": 40
     },
-    "recommended_completion": "Completar el Práctica integradora opcional y al menos el 80% de las actividades prácticas y evaluaciones de módulo, además de utilizar el examen diagnóstico (0%) y el examen final integrador (20 preguntas) como comprobación global.",
-    "institutional_disclaimer": "Propuesta académica interna de AULEVORA — Academia Digital (BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL). Este curso no cuenta con RVOE, acreditación oficial ni reconocimiento externo."
+    "recommended_completion": "Completar la Práctica integradora opcional y al menos el 80 % de las actividades prácticas y evaluaciones de módulo, además de utilizar el examen diagnóstico (0 %) y el examen final integrador (20 preguntas) como comprobación global.",
+    "institutional_disclaimer": "Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo."
   }
 }

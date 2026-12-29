@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -219,10 +218,10 @@ Desarrollar la capacidad de observación analítica para identificar en un video
 Un documento breve de 1 a 2 páginas (o ficha estructurada en texto) titulado `M1_Analisis_Audiovisual_[Apellido].pdf` o `.docx`/`.md` que contenga: datos del video analizado, matriz de propósito/estructura con marcas de tiempo, desglose de planos de una escena y valoración crítica final.
 
 ### Criterios de revisión
-- Identifica con precisión el propósito comunicativo, la audiencia y la idea rectora (25%).
-- Delimita correctamente inicio/gancho, desarrollo y cierre con marcas de tiempo coherentes (25%).
-- Distingue adecuadamente planos, escena y relación entre imagen y sonido, incluyendo la prueba sin audio (30%).
-- Formula dos aciertos fundamentados y una propuesta de mejora coherente con los conceptos del módulo (20%).
+- Identifica con precisión el propósito comunicativo, la audiencia y la idea rectora (25 %).
+- Delimita correctamente inicio/gancho, desarrollo y cierre con marcas de tiempo coherentes (25 %).
+- Distingue adecuadamente planos, escena y relación entre imagen y sonido, incluyendo la prueba sin audio (30 %).
+- Formula dos aciertos fundamentados y una propuesta de mejora coherente con los conceptos del módulo (20 %).
 
 ### Solución orientativa
 Un análisis satisfactorio demuestra que el estudiante dejó de ver el video como simple espectador y pasó a leerlo como creador. Por ejemplo:

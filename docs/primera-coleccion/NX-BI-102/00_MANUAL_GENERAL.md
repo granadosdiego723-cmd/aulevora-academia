@@ -1,7 +1,6 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **AULEVORA — Academia Digital** en modalidad de educación continua. Su estructura, escala de evaluación y propuesta formativa constituyen un documento académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -27,7 +26,7 @@
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
 | **Tipo de acceso a herramientas** | 100 % realizable con herramientas gratuitas o capas gratuitas vigentes |
 | **Requisitos previos** | Ninguno (nivel introductorio) |
-| **Estado editorial** | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL |
+| **Estado editorial** | Edición académica vigente |
 | **Fecha de verificación documental** | 2026-12-27 |
 
 ---
@@ -50,7 +49,7 @@ Dentro de la escuela **AULEVORA BUSINESS & INNOVATION**, el curso **AU-BI-102: E
 
 A lo largo del programa, el estudiante recorre paso a paso el ciclo inicial de creación de un proyecto sostenible: desde identificar un problema real y validarlo mediante entrevistas y experimentos de bajo costo, hasta construir su Propuesta de Valor y su *Business Model Canvas*, calcular costos fijos, costos variables, precios y punto de equilibrio en moneda local, diseñar un Producto Mínimo Viable (PMV) conectado con canales digitales gratuitos y estructurar un plan de lanzamiento de 30 días con métricas accionables.
 
-El curso integra metodologías reconocidas internacionalmente —como *Business Model Generation* y *Value Proposition Design* (Osterwalder & Pigneur), *The Lean Startup* (Eric Ries) y guías públicas de la U.S. Small Business Administration (SBA) y la OCDE— junto con el contexto práctico de pequeños negocios en México y América Latina (comidas semanales a domicilio, papelería artesanal ecológica, asesorías educativas en línea, alimentos familiares envasados y soporte técnico local), incorporando criterios básicos de transparencia comercial (PROFECO / LFPC) y protección de datos personales (LFPDPPP). Todas las actividades y el práctica opcional de cierre se completan **sin contratar software de pago ni endeudarse**.
+El curso integra metodologías reconocidas internacionalmente —como *Business Model Generation* y *Value Proposition Design* (Osterwalder & Pigneur), *The Lean Startup* (Eric Ries) y guías públicas de la U.S. Small Business Administration (SBA) y la OCDE— junto con el contexto práctico de pequeños negocios en México y América Latina (comidas semanales a domicilio, papelería artesanal ecológica, asesorías educativas en línea, alimentos familiares envasados y soporte técnico local), incorporando criterios básicos de transparencia comercial (PROFECO / LFPC) y protección de datos personales (LFPDPPP). Todas las actividades y la práctica opcional de cierre se completan **sin contratar software de pago ni endeudarse**.
 
 ---
 
@@ -114,7 +113,7 @@ El egresado de **Emprendimiento Digital desde Cero (`AU-BI-102`)** cuenta con la
 
 ## 9. Requisitos técnicos
 
-Para cursar el programa completo y elaborar el práctica integradora opcional sin costos obligatorios adicionales a la cuota del curso se requiere únicamente:
+Para cursar el programa completo y elaborar la práctica integradora opcional sin costos obligatorios adicionales a la cuota del curso se requiere únicamente:
 
 - **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible leer los módulos desde teléfono inteligente, aunque se recomienda computadora para trabajar la hoja de cálculo financiera y el dossier final).
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
@@ -122,7 +121,7 @@ Para cursar el programa completo y elaborar el práctica integradora opcional si
 - **Herramientas digitales gratuitas o *freemium* opcionales para prácticas:**
   - **Gratuitas de uso estándar:** Google Forms (encuestas y formularios de pedido piloto), Google Sites (página informativa básica), Google Business Profile (ficha local en Google Search y Maps), WhatsApp Business (versión móvil gratuita para catálogo y respuestas rápidas).
   - **Modelo *freemium* (capa gratuita disponible + planes de pago opcionales):** Canva (diseño de lienzo visual, catálogo o materiales del dossier), Notion o Trello (organización de tareas de lanzamiento).
-  - **Sin gastos obligatorios:** Ninguna actividad ni el práctica opcional de cierre exige pagar dominios, licencias, pasarelas ni anuncios publicitarios.
+  - **Sin gastos obligatorios:** Ninguna actividad ni la práctica opcional de cierre exige pagar dominios, licencias, pasarelas ni anuncios publicitarios.
 
 ---
 

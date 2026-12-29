@@ -1,7 +1,6 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso académico institucional:** El presente documento constituye un borrador académico interno diseñado para la Primera Colección Académica de AULEVORA — Academia Digital. Este curso **no cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo**; los criterios de evaluación y acreditación interna aquí descritos representan una propuesta académica institucional sujeta a revisión y aprobación.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -24,8 +23,8 @@
 | **Duración total** | 12 horas (6 módulos × 2 horas cada uno; 18 lecciones) |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
 | **Prerrequisitos** | Ninguno (nivel introductorio; solo comprensión lectora básica en español) |
-| **Costo de herramientas** | Cero (100% realizable con cuaderno/papel o herramientas digitales gratuitas) |
-| **Estado editorial** | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL |
+| **Costo de herramientas** | Cero (100 % realizable con cuaderno/papel o herramientas digitales gratuitas) |
+| **Estado editorial** | Edición académica vigente |
 | **Fecha de consulta documental** | 2026-12-26 |
 
 ---
@@ -119,7 +118,7 @@ Para cursar **AU-ED-101** con aprovechamiento completo se requiere únicamente:
 - **Dispositivo:** Computadora, tableta o teléfono móvil con acceso a internet para consultar los materiales del curso.
 - **Software gratuito o analógico:** Cuaderno, hojas de papel y bolígrafo, **o bien** cualquier procesador de texto, hoja de cálculo y calendario gratuitos (por ejemplo, LibreOffice, Google Docs/Sheets/Calendar o aplicaciones de notas sin costo).
 - **Cronómetro o reloj básico** (el del teléfono en modo avión o un reloj de mesa) para las prácticas de bloques de tiempo.
-- **No se requieren licencias, suscripciones ni herramientas de pago.** Todas las actividades y el práctica integradora opcional están diseñados para ejecutarse al 100% con recursos gratuitos o en papel.
+- **No se requieren licencias, suscripciones ni herramientas de pago.** Todas las actividades y la práctica integradora opcional están diseñados para ejecutarse al 100 % con recursos gratuitos o en papel.
 
 ---
 
@@ -172,21 +171,21 @@ Al completar satisfactoriamente el curso, el estudiante desarrolla las siguiente
 
 El estudiante puede copiar esta tabla en su cuaderno o archivo personal para registrar su avance a lo largo de las 12 horas del curso:
 
-| Etapa / Módulo | Lecciones completadas | Actividad práctica (30% total) | Evaluación de módulo (30% total) | Fecha de cierre | Notas personales / Ajustes |
+| Etapa / Módulo | Lecciones completadas | Actividad práctica (30 % total) | Evaluación de módulo (30 % total) | Fecha de cierre | Notas personales / Ajustes |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Examen diagnóstico** | N/A | N/A | ___ / 10 (formativo) | ___ / ___ / ___ | |
-| **Módulo 1** (2 h) | [ ] 1.1 [ ] 1.2 [ ] 1.3 | [ ] Entregada (___/5%) | ___ / 5 (___/5%) | ___ / ___ / ___ | |
-| **Módulo 2** (2 h) | [ ] 2.1 [ ] 2.2 [ ] 2.3 | [ ] Entregada (___/5%) | ___ / 5 (___/5%) | ___ / ___ / ___ | |
-| **Módulo 3** (2 h) | [ ] 3.1 [ ] 3.2 [ ] 3.3 | [ ] Entregada (___/5%) | ___ / 5 (___/5%) | ___ / ___ / ___ | |
-| **Módulo 4** (2 h) | [ ] 4.1 [ ] 4.2 [ ] 4.3 | [ ] Entregada (___/5%) | ___ / 5 (___/5%) | ___ / ___ / ___ | |
-| **Módulo 5** (2 h) | [ ] 5.1 [ ] 5.2 [ ] 5.3 | [ ] Entregada (___/5%) | ___ / 5 (___/5%) | ___ / ___ / ___ | |
-| **Módulo 6** (2 h) | [ ] 6.1 [ ] 6.2 [ ] 6.3 | [ ] Entregada (___/5%) | ___ / 5 (___/5%) | ___ / ___ / ___ | |
-| **Práctica integradora opcional** | Plan Personal de Estudio | Rúbrica: ___ / 100 | Equivale a ___ / 40% | ___ / ___ / ___ | |
+| **Módulo 1** (2 h) | [ ] 1.1 [ ] 1.2 [ ] 1.3 | [ ] Entregada (___/5 %) | ___ / 5 (___/5 %) | ___ / ___ / ___ | |
+| **Módulo 2** (2 h) | [ ] 2.1 [ ] 2.2 [ ] 2.3 | [ ] Entregada (___/5 %) | ___ / 5 (___/5 %) | ___ / ___ / ___ | |
+| **Módulo 3** (2 h) | [ ] 3.1 [ ] 3.2 [ ] 3.3 | [ ] Entregada (___/5 %) | ___ / 5 (___/5 %) | ___ / ___ / ___ | |
+| **Módulo 4** (2 h) | [ ] 4.1 [ ] 4.2 [ ] 4.3 | [ ] Entregada (___/5 %) | ___ / 5 (___/5 %) | ___ / ___ / ___ | |
+| **Módulo 5** (2 h) | [ ] 5.1 [ ] 5.2 [ ] 5.3 | [ ] Entregada (___/5 %) | ___ / 5 (___/5 %) | ___ / ___ / ___ | |
+| **Módulo 6** (2 h) | [ ] 6.1 [ ] 6.2 [ ] 6.3 | [ ] Entregada (___/5 %) | ___ / 5 (___/5 %) | ___ / ___ / ___ | |
+| **Práctica integradora opcional** | Plan Personal de Estudio | Rúbrica: ___ / 100 | Equivale a ___ / 40 % | ___ / ___ / ___ | |
 | **Examen final** | Comprobación global | N/A | ___ / 20 | ___ / ___ / ___ | |
-| **Resultado total** | | **Actividades: ___/30%** | **Evaluaciones: ___/30%** + **Proyecto: ___/40%** = **___/100%** | | **Meta interna propuesta: ≥ 70/100** |
+| **Resultado total** | | **Actividades: ___/30 %** | **Evaluaciones: ___/30 %** + **Proyecto: ___/40 %** = **___/100 %** | | **Meta interna propuesta: ≥ 70/100** |
 
 ---
 
 ## 14. Resumen académico del curso
 
-**AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo** ofrece en 12 horas una base sólida, práctica y científicamente honesta sobre cómo estudiar mejor en entornos digitales y presenciales. Organizado en seis módulos progresivos (18 lecciones, 6 actividades prácticas, 6 evaluaciones, diagnóstico inicial, examen final y un práctica integradora opcional sin herramientas de pago), el curso traduce la investigación educativa y cognitiva verificada —incluyendo guías del Institute of Education Sciences (IES/WWC), la Australian Education Research Organisation (AERO), el Eberly Center de Carnegie Mellon University, la Education Endowment Foundation (EEF), el Learning Strategies Center de Cornell University y estudios revisados por pares— en acciones cotidianas claras. Al concluir, el estudiante no solo comprende por qué fallan los métodos pasivos más comunes, sino que cuenta con un **Plan Personal de Estudio** diseñado a su medida para seguir aprendiendo con autonomía a lo largo de la vida.
+**AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo** ofrece en 12 horas una base sólida, práctica y científicamente honesta sobre cómo estudiar mejor en entornos digitales y presenciales. Organizado en seis módulos progresivos (18 lecciones, 6 actividades prácticas, 6 evaluaciones, diagnóstico inicial, examen final y una práctica integradora opcional sin herramientas de pago), el curso traduce la investigación educativa y cognitiva verificada —incluyendo guías del Institute of Education Sciences (IES/WWC), la Australian Education Research Organisation (AERO), el Eberly Center de Carnegie Mellon University, la Education Endowment Foundation (EEF), el Learning Strategies Center de Cornell University y estudios revisados por pares— en acciones cotidianas claras. Al concluir, el estudiante no solo comprende por qué fallan los métodos pasivos más comunes, sino que cuenta con un **Plan Personal de Estudio** diseñado a su medida para seguir aprendiendo con autonomía a lo largo de la vida.

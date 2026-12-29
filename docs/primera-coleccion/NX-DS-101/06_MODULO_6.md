@@ -1,5 +1,4 @@
 > **AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA**
-> **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 # Módulo 6: Creación de Piezas Gráficas e Identidad Visual Básica
 
@@ -212,7 +211,7 @@ Al mismo tiempo, un principio central de AULEVORA — Academia Digital es la **i
 **Mini Tablero de Identidad (*Brand Board*) y Adaptación de Campaña a Dos Formatos**
 
 ### Propósito
-Ensayar de manera acotada la construcción de un sistema visual coherente y su adaptación a dos canales distintos aplicando la lista de control de calidad de 8 puntos (como antesala directa del Práctica integradora opcional).
+Ensayar de manera acotada la construcción de un sistema visual coherente y su adaptación a dos canales distintos aplicando la lista de control de calidad de 8 puntos (como antesala directa de la Práctica integradora opcional).
 
 ### Materiales necesarios gratuitos
 - Editor vectorial gratuito (**Inkscape**, **Figma** o **Penpot**) para el logotipo sencillo en SVG y PNG transparente.
@@ -328,7 +327,7 @@ En el Módulo 6 integraste todo lo aprendido en `AU-DS-101` en una visión sist�
 - Control de calidad previo a entrega (*preflight*)
 - Independencia tecnológica y transferencia entre herramientas gratuitas (Canva Free, Figma, Penpot, Inkscape, GIMP y Photopea)
 
-### Qué debe dominar el estudiante antes del Práctica integradora opcional
+### Qué debe dominar el estudiante antes de la Práctica integradora opcional
 - Crear un logotipo vectorial sencillo que supere la prueba de reducción y un solo color.
 - Documentar una mini guía de identidad (logotipo, 5 colores HEX accesibles, 1–2 familias tipográficas y recursos de apoyo).
 - Adaptar consistentemente esa identidad a múltiples piezas y validar cada entrega con la lista de 8 puntos.

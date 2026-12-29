@@ -213,11 +213,10 @@ function stripMarkdown(input: string): string {
   return input
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')
     .replace(/\*\*\*([^*]+)\*\*\*/g, '$1')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*\*([\s\S]*?)\*\*/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
     .replace(/__([^_]+)__/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
-    .replace(/\$([^$]+)\$/g, '$1')
     .replace(/^>\s*/gm, '')
     .replace(/^#+\s*/gm, '')
     .replace(/\s+/g, ' ')
@@ -553,6 +552,17 @@ function parseLessonBlock(rawBlock: string, fallbackIndex: number): ParsedLesson
       }
     }
   }
+  // Remove bare formula/heading lead-in bullets whose detail merely repeats a title without definition
+  const cleanedConceptBullets = conceptBullets.filter(
+    (c) =>
+      !(
+        c.term === 'Concepto clave' &&
+        /^F[oó]rmula\s+\d+\s*[—–-]/i.test(c.detail)
+      ) &&
+      !/^F[oó]rmula\s+\d+\s*[—–-]/i.test(c.term) &&
+      !(c.term === 'Concepto clave' && /^F[oó]rmula\b/i.test(c.detail)) &&
+      c.detail.length >= 16
+  );
 
   const commonErrors: Array<{ myth: string; reality: string }> = [];
   for (const rawBullet of extractBullets(sec7)) {
@@ -607,7 +617,7 @@ function parseLessonBlock(rawBlock: string, fallbackIndex: number): ParsedLesson
     title: rawTitle,
     objective: cleanText(sec2.split(/\n\s*\n/)[0] || ''),
     explanationParagraphs: extractParagraphs(sec3),
-    conceptBullets,
+    conceptBullets: cleanedConceptBullets.length > 0 ? cleanedConceptBullets : conceptBullets,
     examples,
     applications,
     commonErrors,

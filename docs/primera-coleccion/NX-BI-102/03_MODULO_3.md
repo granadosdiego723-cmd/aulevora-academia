@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -50,8 +49,8 @@ Distinguir con claridad entre costos fijos y costos variables, evitar la mezcla 
 #### 3. Explicación conceptual completa
 Todo emprendimiento consume recursos para producir y entregar valor. Para tomar buenas decisiones financieras sin enredos técnicos, el primer paso es separar tus desembolsos en **dos grandes categorías** (SBA, s. f.):
 
-1. **Costos fijos ($CF$):** Son los gastos que debes pagar cada mes **vendas mucho, vendas poco o no vendas nada**. Permanecen relativamente estables dentro de un rango normal de operación (por ejemplo, servicio de internet, telefonía del negocio, renta de espacio si existiera, herramientas digitales de pago o una remuneración base mensual asignada a tu trabajo).
-2. **Costos variables ($CV$):** Son los gastos que **crecen o disminuyen directamente según cuántas unidades produces o vendes**. Si vendes cero frascos, gastas cero en frascos; si vendes cien, multiplicas ese costo por cien (por ejemplo, materias primas, envases, etiquetas, bolsas de envío, comisiones de tarjeta o paquetería por pedido).
+1. **Costos fijos (CF):** Son los gastos que debes pagar cada mes **vendas mucho, vendas poco o no vendas nada**. Permanecen relativamente estables dentro de un rango normal de operación (por ejemplo, servicio de internet, telefonía del negocio, renta de espacio si existiera, herramientas digitales de pago o una remuneración base mensual asignada a tu trabajo).
+2. **Costos variables (CV):** Son los gastos que **crecen o disminuyen directamente según cuántas unidades produces o vendes**. Si vendes cero frascos, gastas cero en frascos; si vendes cien, multiplicas ese costo por cien (por ejemplo, materias primas, envases, etiquetas, bolsas de envío, comisiones de tarjeta o paquetería por pedido).
 
 #### 4. Desarrollo de los conceptos principales
 
@@ -66,17 +65,17 @@ Todo emprendimiento consume recursos para producir y entregar valor. Para tomar 
 
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico — cifras ilustrativas en MXN)* **"Salsas Don Aurelio" (Puebla, Puebla):**
-  - **Costos variables por frasco ($CVu$):**
+  - **Costos variables por frasco (CVu):**
     - Ingredientes (chiles, aceite, semillas, especias): $28 MXN
     - Frasco de vidrio, tapa con sello y etiqueta: $18 MXN
     - Empaque protector de entrega: $9 MXN
     - Comisión promedio estimada por cobro digital: $5 MXN
-    - **Total $CVu$ = $60 MXN por frasco.**
-  - **Costos fijos mensuales ($CF$) operando desde cocina adaptada en casa:**
+    - **Total CVu = $60 MXN por frasco.**
+  - **Costos fijos mensuales (CF) operando desde cocina adaptada en casa:**
     - Proporción mensual de gas, luz y agua dedicada al taller: $800 MXN
     - Internet y telefonía del emprendimiento: $600 MXN
     - Remuneración mensual base del emprendedor (medio tiempo): $4,600 MXN
-    - **Total $CF$ = $6,000 MXN al mes.**
+    - **Total CF = $6,000 MXN al mes.**
 - *(Ejemplo didáctico)* **"ProfeMate en Línea" (Querétaro):**
   - Al ser un servicio digital desde casa, sus costos variables por clase son casi nulos (energía eléctrica marginal o material en PDF), mientras que sus principales costos fijos son internet estable, amortización de la computadora y el valor por hora del docente.
 
@@ -107,33 +106,33 @@ Con esos datos claros, dos indicadores sencillos se convierten en el tablero de 
 
 #### 4. Desarrollo de los conceptos principales
 
-- **Fórmula 1 — Margen de Contribución Unitario ($MCu$):**
+- **Fórmula 1 — Margen de Contribución Unitario (MCu):**
   Es el dinero que queda de cada venta después de pagar su costo variable, disponible para cubrir tus costos fijos y luego generar utilidad.
-  $$MCu = \text{Precio de venta } (P) - \text{Costo variable unitario } (CVu)$$
+  **`MCu = Precio de venta (P) − Costo variable unitario (CVu)`**
 
 - **Fórmula 2 — Margen porcentual sobre precio vs. Recargo sobre costo (*Markup*):**
   Muchos principiantes confunden ambos porcentajes. Revisa la diferencia:
-  - *Margen sobre precio:* $\frac{P - CVu}{P} \times 100$. Indica qué porcentaje de cada peso cobrado queda tras pagar el costo variable.
-  - *Recargo sobre costo (Markup):* $\frac{P - CVu}{CVu} \times 100$. Indica cuánto sumaste encima del costo variable.
+  - *Margen sobre precio:* `((P − CVu) ÷ P) × 100`. Indica qué porcentaje de cada peso cobrado queda tras pagar el costo variable.
+  - *Recargo sobre costo (Markup):* `((P − CVu) ÷ CVu) × 100`. Indica cuánto sumaste encima del costo variable.
   - *Por qué importa:* Si compras o fabricas algo en $60 MXN y lo vendes en $120 MXN, el recargo sobre costo es 100 %, pero el margen sobre el precio de venta es 50 %. Nunca ofrezcas un descuento mayor a tu margen sobre precio o perderás dinero en cada venta.
 
-- **Fórmula 3 — Punto de Equilibrio ($PE$) en unidades:**
+- **Fórmula 3 — Punto de Equilibrio (PE) en unidades:**
   Es la cantidad mínima de unidades o servicios que debes vender en un mes para cubrir exactamente todos tus costos (ni ganas ni pierdes utilidad adicional). A partir de la unidad siguiente empiezas a generar utilidad neta (SBA, s. f.).
-  $$PE \text{ (unidades)} = \frac{\text{Costos Fijos Mensuales } (CF)}{MCu}$$
+  **`PE (unidades) = Costos fijos mensuales (CF) ÷ MCu`**
   Y en dinero (ventas mensuales de equilibrio):
-  $$PE \text{ (en pesos)} = PE \text{ (unidades)} \times \text{Precio de venta } (P)$$
+  **`PE (en MXN) = PE (unidades) × Precio de venta (P)`**
 
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico — cifras ilustrativas en MXN)* **Continuación de "Salsas Don Aurelio" (Puebla):**
-  - Datos de la Lección 3.1: $CF = \$6,000\text{ MXN}$ al mes; $CVu = \$60\text{ MXN}$ por frasco.
-  - Supongamos que tras analizar mercado y propuesta de valor fija un precio de venta $P = \$140\text{ MXN}$ por frasco.
-  - **Paso 1 (Margen de contribución unitario):** $MCu = 140 - 60 = \$80\text{ MXN}$ por frasco.
-  - **Paso 2 (Margen porcentual sobre precio):** $(80 \div 140) \times 100 = 57.14\text{ \%}$.
-  - **Paso 3 (Punto de equilibrio en unidades):** $PE = 6,000 \div 80 = 75\text{ frascos al mes}$ (aproximadamente 19 frascos por semana).
+  - Datos de la Lección 3.1: `CF = $6,000 MXN` al mes; `CVu = $60 MXN` por frasco.
+  - Supongamos que tras analizar mercado y propuesta de valor fija un precio de venta `P = $140 MXN` por frasco.
+  - **Paso 1 (Margen de contribución unitario):** `MCu = $140 − $60 = $80 MXN` por frasco.
+  - **Paso 2 (Margen porcentual sobre precio):** `(80 ÷ 140) × 100 = 57.14 %`.
+  - **Paso 3 (Punto de equilibrio en unidades):** `PE = $6,000 ÷ $80 = 75 frascos al mes` (aproximadamente 19 frascos por semana).
   - **Paso 4 (Verificación en pesos):**
-    - Ingresos por 75 frascos: $75 \times 140 = \$10,500\text{ MXN}$.
-    - Costos totales por 75 frascos: $\$6,000\text{ (fijos)} + (75 \times \$60\text{ variables}) = \$6,000 + \$4,500 = \$10,500\text{ MXN}$.
-    - Saldo en punto de equilibrio: $\$10,500 - \$10,500 = \$0$ (con la remuneración base del emprendedor ya cubierta dentro de los $6,000). A partir del frasco 76, cada frasco aporta $80 MXN de utilidad neta para reinversión o ahorro del negocio.
+    - Ingresos por 75 frascos: `75 × $140 MXN = $10,500 MXN`.
+    - Costos totales por 75 frascos: `$6,000 (fijos) + (75 × $60 variables) = $6,000 + $4,500 = $10,500 MXN`.
+    - Saldo en punto de equilibrio: `$10,500 − $10,500 = $0 MXN` (con la remuneración base del emprendedor ya cubierta dentro de los $6,000 MXN). A partir del frasco 76, cada frasco aporta $80 MXN de utilidad neta para reinversión o ahorro del negocio.
 - **Prueba de realidad operativa:** Pregúntate siempre: *"¿Realmente puedo producir, empacar y vender 75 frascos al mes en mi tiempo disponible?"*. Si el punto de equilibrio te pide vender 500 unidades mensuales y solo puedes fabricar 100, el modelo no es viable así y debes ajustar precio, bajar costos fijos o cambiar el formato (por ejemplo, paquetes de 3 frascos).
 
 #### 6. Errores frecuentes o confusiones
@@ -142,8 +141,8 @@ Con esos datos claros, dos indicadores sencillos se convierten en el tablero de 
 - **Ofrecer "envío gratis" sin absorberlo en el precio o pedido mínimo:** El envío nunca es gratis para el negocio; si no se calcula en el costo variable o mediante un monto mínimo de compra, destruye la rentabilidad.
 
 #### 7. Resumen de ideas esenciales
-- El **margen de contribución unitario ($P - CVu$)** muestra cuánto aporta cada venta para pagar costos fijos.
-- El **punto de equilibrio ($CF \div MCu$)** indica exactamente cuántas unidades necesitas vender al mes para sostener la operación.
+- El **margen de contribución unitario (P − CVu)** muestra cuánto aporta cada venta para pagar costos fijos.
+- El **punto de equilibrio (CF ÷ MCu)** indica exactamente cuántas unidades necesitas vender al mes para sostener la operación.
 - Contrastar el punto de equilibrio con tu capacidad real de producción y venta revela si el negocio es viable antes de arrancar.
 
 ---
@@ -183,7 +182,7 @@ El **flujo de efectivo** registra el dinero que **realmente entra** a tu caja y 
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico — cifras ilustrativas en MXN)* **Proyección básica de flujo de efectivo a 3 meses para "Taller Raíz y Papel" (Mérida):**
 
-| Concepto (ejemplo ilustrativo) | Mes 1 (Piloto) | Mes 2 (Ajuste) | Mes 3 (Consolidación) |
+| Concepto (cifras ilustrativas en MXN) | Mes 1 (Piloto) | Mes 2 (Ajuste) | Mes 3 (Consolidación) |
 | :--- | :---: | :---: | :---: |
 | **Saldo inicial de caja** | $2,500 | $3,100 | $4,400 |
 | (+) Entradas por ventas cobradas | $4,400 (20 libretas) | $6,600 (30 libretas) | $8,800 (40 libretas) |
@@ -212,10 +211,10 @@ El **flujo de efectivo** registra el dinero que **realmente entra** a tu caja y 
 - **Propósito:** Comprobar numéricamente la viabilidad financiera inicial de tu emprendimiento digital (o caso didáctico) utilizando una hoja de cálculo gratuita.
 - **Materiales necesarios (gratuitos):** Google Sheets, LibreOffice Calc o calculadora + papel.
 - **Instrucciones paso a paso (20 minutos):**
-  1. Crea una hoja de cálculo con tres bloques claros: **Costos Fijos Mensuales ($CF$)**, **Costos Variables Unitarios ($CVu$)** y **Indicadores de Viabilidad**.
-  2. Lista al menos **3 costos fijos mensuales** realistas para tu proyecto (incluyendo internet/servicios y una remuneración base mensual para tu tiempo) y súmalos para obtener $CF$.
-  3. Desglosa los **costos variables por unidad o servicio** (insumos, empaque, comisión de cobro, envío si lo absorbes) y súmalos para obtener $CVu$.
-  4. Define un **precio de venta ($P$)** coherente con tu propuesta de valor y mercado, y calcula:
+  1. Crea una hoja de cálculo con tres bloques claros: **Costos Fijos Mensuales (CF)**, **Costos Variables Unitarios (CVu)** y **Indicadores de Viabilidad**.
+  2. Lista al menos **3 costos fijos mensuales** realistas para tu proyecto (incluyendo internet/servicios y una remuneración base mensual para tu tiempo) y súmalos para obtener CF.
+  3. Desglosa los **costos variables por unidad o servicio** (insumos, empaque, comisión de cobro, envío si lo absorbes) y súmalos para obtener CVu.
+  4. Define un **precio de venta (P)** coherente con tu propuesta de valor y mercado, y calcula:
      - Margen de contribución unitario: `= P - CVu`
      - Margen porcentual sobre precio: `= (MCu / P) * 100`
      - Punto de equilibrio en unidades: `= CF / MCu`
@@ -223,7 +222,7 @@ El **flujo de efectivo** registra el dinero que **realmente entra** a tu caja y 
 - **Producto esperado:** Hoja de cálculo (o tabla documentada) con los cálculos verificados y la conclusión de viabilidad.
 - **Criterios de revisión (6 puntos):**
   - Clasificación correcta y completa de costos fijos y variables, incluyendo tiempo propio y empaques/comisiones (2 pts).
-  - Cálculos exactos de $MCu$, margen sobre precio y punto de equilibrio (2 pts).
+  - Cálculos exactos de MCu, margen sobre precio y punto de equilibrio (2 pts).
   - Evaluación crítica realista de capacidad operativa y viabilidad (2 pts).
 
 ---
@@ -250,7 +249,7 @@ Un emprendimiento tiene **costos fijos mensuales de $4,800 MXN**, vende su produ
 - D) 120 unidades.
 
 - **Respuesta correcta:** **C**
-- **Justificación:** Primero se calcula el margen de contribución unitario: $MCu = 200 - 80 = \$120$. Luego se dividen los costos fijos entre el margen: $PE = 4,800 \div 120 = 40$ unidades.
+- **Justificación:** Primero se calcula el margen de contribución unitario: `MCu = $200 − $80 = $120 MXN`. Luego se dividen los costos fijos entre el margen: `PE = $4,800 ÷ $120 = 40` unidades.
 
 ### Pregunta 3
 ¿Por qué es un error financiero grave **no incluir una remuneración por tu propio trabajo** al calcular los costos de un emprendimiento?
@@ -270,7 +269,7 @@ Un emprendedor fabrica un producto con costo variable de **$100 MXN** y lo vende
 - D) 50 %.
 
 - **Respuesta correcta:** **D**
-- **Justificación:** El margen sobre precio se calcula como $((200 - 100) \div 200) \times 100 = 50\%$. El 100 % corresponde al recargo sobre el costo (*markup*), no al margen sobre el precio de venta.
+- **Justificación:** El margen sobre precio se calcula como `((200 − 100) ÷ 200) × 100 = 50 %`. El 100 % corresponde al recargo sobre el costo (*markup*), no al margen sobre el precio de venta.
 
 ### Pregunta 5
 ¿Qué diferencia principal existe entre **tener ventas registradas** y contar con un **flujo de efectivo saludable**?
@@ -287,7 +286,7 @@ Un emprendedor fabrica un producto con costo variable de **$100 MXN** y lo vende
 ## F. Cierre
 
 - **Síntesis del módulo:** Aprendiste a traducir tu modelo de negocio en números claros: separaste costos fijos y variables, reconociste el valor de tu trabajo y de las finanzas separadas, aplicaste las fórmulas de margen de contribución y punto de equilibrio, y estructuraste un flujo de efectivo realista con nociones básicas de formalidad en México.
-- **Conceptos clave:** Costos fijos, costos variables, costo variable unitario ($CVu$), margen de contribución unitario ($MCu$), margen sobre precio vs. *markup*, punto de equilibrio ($PE$), flujo de efectivo (*cash flow*), *bootstrapping*.
+- **Conceptos clave:** Costos fijos, costos variables, costo variable unitario (CVu), margen de contribución unitario (MCu), margen sobre precio vs. *markup*, punto de equilibrio (PE), flujo de efectivo (*cash flow*), *bootstrapping*.
 - **Actividad breve de reflexión:** Haz un ejercicio rápido con tu proyecto: si mañana tu proveedor subiera un 15 % el costo de tu insumo principal, ¿cuántas unidades adicionales tendrías que vender al mes para mantener tu punto de equilibrio, o cuánto deberías ajustar tu precio?
 - **Referencias utilizadas:**
   - Comisión Nacional para la Protección y Defensa de los Usuarios de Servicios Financieros (CONDUSEF). (s. f.). *Educación financiera y presupuesto*. Gobierno de México. https://www.condusef.gob.mx/

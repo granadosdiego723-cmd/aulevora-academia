@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -250,7 +249,7 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
 - A) La IA discriminativa solo funciona en teléfonos móviles y la IA generativa solo en computadoras de escritorio.
 - B) La IA discriminativa clasifica entradas o predice valores numéricos, mientras que la IA generativa produce contenido nuevo como texto, imágenes, código o audio.
 - C) La IA generativa nunca usa redes neuronales profundas, a diferencia de la discriminativa.
-- D) La IA discriminativa siempre inventa datos y la IA generativa siempre garantiza exactitud del 100%.
+- D) La IA discriminativa siempre inventa datos y la IA generativa siempre garantiza exactitud del 100 %.
 
 - **Respuesta correcta:** **B**
 - **Explicación de por qué es correcta:** Define con exactitud el propósito central de cada enfoque: clasificar/predecir frente a generar nuevas secuencias de contenido basadas en patrones aprendidos.

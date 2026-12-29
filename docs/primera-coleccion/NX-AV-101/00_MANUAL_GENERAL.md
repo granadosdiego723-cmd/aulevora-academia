@@ -1,7 +1,6 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Este documento forma parte del acervo interno de diseño curricular de **AULEVORA — Academia Digital**. Su estructura, escala de evaluación y propuesta formativa constituyen un programa de educación continua de carácter académico interno; no cuenta con Registro de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
+> **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
 ---
 
@@ -26,7 +25,7 @@
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
 | **Tipo de acceso a herramientas** | Realizable con opciones gratuitas, capas gratuitas vigentes o flujo alternativo sin costo obligatorio |
 | **Requisitos previos** | Ninguno (nivel introductorio desde cero) |
-| **Estado editorial** | BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL |
+| **Estado editorial** | Edición académica vigente |
 | **Fecha de verificación documental** | 2026-12-27 |
 
 ---

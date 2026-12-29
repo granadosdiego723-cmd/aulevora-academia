@@ -1,5 +1,4 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
-**Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
 ---
 
@@ -76,7 +75,7 @@ En contraste, la **lectura activa** transforma cada sección en un diálogo con 
 - **Leer textos complejos sin notificaciones ni pestañas distractoras:** Mantener el texto a pantalla completa o en papel reduce saltos atencionales.
 
 #### 5. Ejemplos concretos (ejemplos didácticos)
-- *Ejemplo didáctico 1 (subrayado pasivo vs. lectura activa):* Ante un texto de 4 páginas sobre ciberseguridad básica, un estudiante con lectura pasiva resalta el 60% de las líneas y al final no recuerda qué diferencia el *phishing* del *malware*. Una estudiante con lectura activa revisa primero los subtítulos, lee la sección de *phishing*, aparta la vista, escribe al margen la pregunta «¿En qué se basa el engaño del phishing y cómo se distingue de un software malicioso?» y comprueba si puede responderla en dos frases propias.
+- *Ejemplo didáctico 1 (subrayado pasivo vs. lectura activa):* Ante un texto de 4 páginas sobre ciberseguridad básica, un estudiante con lectura pasiva resalta el 60 % de las líneas y al final no recuerda qué diferencia el *phishing* del *malware*. Una estudiante con lectura activa revisa primero los subtítulos, lee la sección de *phishing*, aparta la vista, escribe al margen la pregunta «¿En qué se basa el engaño del phishing y cómo se distingue de un software malicioso?» y comprueba si puede responderla en dos frases propias.
 - *Ejemplo didáctico 2 (detección de pérdida de comprensión):* Al notar que llegó al final de un párrafo de economía sin recordar qué decía la primera línea, el lector detiene la lectura, identifica qué término desconocido bloqueó su comprensión, busca su significado y vuelve a leer ese párrafo con una pregunta guía concreta.
 
 #### 6. Aplicaciones en situaciones reales
