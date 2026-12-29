@@ -47,8 +47,11 @@ import {
   NexusLoader,
 } from '../components/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
+import { updateProfile } from 'firebase/auth';
+import { doc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import {
   cancelEnrollmentApplication,
+  db,
   listCourseResources,
   listStudentAuthorizedCourses,
   listUserContactInquiries,
@@ -129,6 +132,42 @@ export function CampusPage({
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
   const [cancelingId, setCancelingId] = useState<string | null>(null);
   const [acceptingInviteId, setAcceptingInviteId] = useState<string | null>(null);
+  const [profileNameDraft, setProfileNameDraft] = useState('');
+  const [savingProfileName, setSavingProfileName] = useState(false);
+
+  useEffect(() => {
+    if (rbacSession?.displayName) {
+      setProfileNameDraft(rbacSession.displayName);
+    }
+  }, [rbacSession?.displayName]);
+
+  const handleSaveProfileName = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
+    const trimmed = profileNameDraft.trim();
+    if (trimmed.length < 3 || trimmed.includes('@')) {
+      setErrorMsg('Escribe tu nombre completo real (sin correo electrónico, mínimo 3 caracteres).');
+      return;
+    }
+    setSavingProfileName(true);
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+    try {
+      await updateProfile(user, { displayName: trimmed });
+      await updateDoc(doc(db, 'users', user.uid), {
+        displayName: trimmed,
+        updatedAt: serverTimestamp(),
+      });
+      await refreshSession();
+      setFeedbackMsg(
+        'Nombre completo guardado en tu perfil. Tus próximas constancias se emitirán con este nombre.'
+      );
+    } catch {
+      setErrorMsg('No se pudo actualizar tu nombre en este momento. Intenta nuevamente.');
+    } finally {
+      setSavingProfileName(false);
+    }
+  };
   const [downloadingFolio, setDownloadingFolio] = useState<string | null>(null);
 
   const loadCampusData = useCallback(async () => {
@@ -314,7 +353,7 @@ export function CampusPage({
                 { id: 'progress' as CampusTab, label: 'Mi progreso', icon: BarChart3 },
                 { id: 'applications' as CampusTab, label: 'Historial de compras', icon: ShoppingBag },
                 { id: 'activity' as CampusTab, label: 'Actividad', icon: Calendar },
-                { id: 'credentials' as CampusTab, label: 'Constancias', icon: Award },
+                { id: 'credentials' as CampusTab, label: 'Mis constancias', icon: Award },
                 { id: 'profile' as CampusTab, label: 'Mi perfil', icon: UserCircle },
               ].map((item) => {
                 const Icon = item.icon;
@@ -418,7 +457,7 @@ export function CampusPage({
                     : activeTab === 'activity'
                     ? 'Actividad reciente'
                     : activeTab === 'credentials'
-                    ? 'Constancias y comprobantes'
+                    ? 'Mis constancias institucionales'
                     : 'Información de mi cuenta'}
                 </h2>
               </div>
@@ -551,7 +590,7 @@ export function CampusPage({
                           resumeCourse.lastSubtopicIndex + 1
                         }`
                       : resumeCourse.lastArea === 'PROJECT_EVAL'
-                      ? 'Proyecto integrador y evaluaciones'
+                      ? 'Evaluación final'
                       : 'Programa del curso'
                     : '';
 
@@ -809,7 +848,42 @@ export function CampusPage({
                       Todavía no tienes programas en tu biblioteca. Explora nuestra oferta académica
                       y encuentra el programa ideal para ti.
                     </p>
-                    <div className="flex flex-wrap gap-3">
+                    <form
+                onSubmit={handleSaveProfileName}
+                className="p-4 rounded-xl bg-[#090B14] hairline-border space-y-3"
+              >
+                <label
+                  htmlFor="campus-profile-fullname"
+                  className="block text-xs font-medium text-[#F4F5FA]"
+                >
+                  Nombre completo para tus constancias (autogestivo)
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="campus-profile-fullname"
+                    type="text"
+                    required
+                    minLength={3}
+                    maxLength={120}
+                    value={profileNameDraft}
+                    onChange={(e) => setProfileNameDraft(e.target.value)}
+                    placeholder="Nombre(s) y Apellidos"
+                    className="flex-1 px-3 py-2 text-sm rounded-lg border"
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingProfileName}
+                    className="px-4 py-2 rounded-lg nexus-btn-primary text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
+                  >
+                    {savingProfileName ? 'Guardando...' : 'Guardar mi nombre'}
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#AEB8C6]">
+                  Este nombre aparecerá destacado en tus nuevas constancias. Las constancias emitidas anteriormente conservan el nombre con el que fueron expedidas.
+                </p>
+              </form>
+
+              <div className="flex flex-wrap gap-3">
                       <button
                         type="button"
                         onClick={() => onNavigate('catalogo')}
@@ -1387,7 +1461,42 @@ export function CampusPage({
                     <p className="text-sm text-[#C4CAD4]">
                       Aún no tienes compras registradas asociadas a esta cuenta de Google.
                     </p>
-                    <div className="flex flex-wrap gap-3">
+                    <form
+                onSubmit={handleSaveProfileName}
+                className="p-4 rounded-xl bg-[#090B14] hairline-border space-y-3"
+              >
+                <label
+                  htmlFor="campus-profile-fullname"
+                  className="block text-xs font-medium text-[#F4F5FA]"
+                >
+                  Nombre completo para tus constancias (autogestivo)
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="campus-profile-fullname"
+                    type="text"
+                    required
+                    minLength={3}
+                    maxLength={120}
+                    value={profileNameDraft}
+                    onChange={(e) => setProfileNameDraft(e.target.value)}
+                    placeholder="Nombre(s) y Apellidos"
+                    className="flex-1 px-3 py-2 text-sm rounded-lg border"
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingProfileName}
+                    className="px-4 py-2 rounded-lg nexus-btn-primary text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
+                  >
+                    {savingProfileName ? 'Guardando...' : 'Guardar mi nombre'}
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#AEB8C6]">
+                  Este nombre aparecerá destacado en tus nuevas constancias. Las constancias emitidas anteriormente conservan el nombre con el que fueron expedidas.
+                </p>
+              </form>
+
+              <div className="flex flex-wrap gap-3">
                       <button
                         type="button"
                         onClick={() => onNavigate('catalogo')}
@@ -1732,6 +1841,41 @@ export function CampusPage({
                   </p>
                 </div>
               </div>
+
+              <form
+                onSubmit={handleSaveProfileName}
+                className="p-4 rounded-xl bg-[#090B14] hairline-border space-y-3"
+              >
+                <label
+                  htmlFor="campus-profile-fullname"
+                  className="block text-xs font-medium text-[#F4F5FA]"
+                >
+                  Nombre completo para tus constancias (autogestivo)
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="campus-profile-fullname"
+                    type="text"
+                    required
+                    minLength={3}
+                    maxLength={120}
+                    value={profileNameDraft}
+                    onChange={(e) => setProfileNameDraft(e.target.value)}
+                    placeholder="Nombre(s) y Apellidos"
+                    className="flex-1 px-3 py-2 text-sm rounded-lg border"
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingProfileName}
+                    className="px-4 py-2 rounded-lg nexus-btn-primary text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
+                  >
+                    {savingProfileName ? 'Guardando...' : 'Guardar mi nombre'}
+                  </button>
+                </div>
+                <p className="text-[11px] text-[#AEB8C6]">
+                  Este nombre aparecerá destacado en tus nuevas constancias. Las constancias emitidas anteriormente conservan el nombre con el que fueron expedidas.
+                </p>
+              </form>
 
               <div className="flex flex-wrap gap-3">
                 <button

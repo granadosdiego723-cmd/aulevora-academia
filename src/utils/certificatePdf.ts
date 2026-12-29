@@ -1,7 +1,7 @@
 import { jsPDF } from 'jspdf';
 
 export const CERTIFICATE_INSTITUTIONAL_DISCLAIMER =
-  'Documento de carácter institucional y no oficial. Acredita únicamente la finalización del programa dentro de AULEVORA Academia Digital. No equivale a un título académico, grado, certificación oficial, RVOE ni autorización para ejercer una profesión.';
+  'Documento de carácter institucional y no oficial. Acredita la finalización del programa dentro de AULEVORA Academia Digital. No equivale a un título académico, grado, certificación oficial ni documento con RVOE.';
 
 export const CERTIFICATE_DEFAULT_MODALITY = 'Aprendizaje autogestivo en línea';
 
@@ -12,6 +12,9 @@ export interface CertificatePdfInput {
   courseCode: string;
   modality?: string;
   issuedAt: string | Date;
+  quizCorrectCount?: number;
+  quizTotalQuestions?: number;
+  quizScorePercent?: number;
   verificationBaseUrl?: string;
 }
 
@@ -36,6 +39,19 @@ function formatSpanishLongDate(raw: string | Date): string {
     month: 'long',
     year: 'numeric',
   }).format(date);
+}
+
+export function buildCertificatePdfFilename(studentName: string, courseCode: string): string {
+  const cleanName = (studentName || 'Participante')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 48) || 'Participante';
+  const cleanCode = (courseCode || 'AULEVORA')
+    .replace(/[^a-zA-Z0-9-]+/g, '')
+    .toUpperCase();
+  return `Constancia_AULEVORA_${cleanName}_${cleanCode}.pdf`;
 }
 
 async function loadOfficialLogoAsset(): Promise<CertificateLogoAsset | null> {
@@ -73,9 +89,8 @@ async function loadOfficialLogoAsset(): Promise<CertificateLogoAsset | null> {
 }
 
 /**
- * Construye el documento PDF horizontal (A4 landscape, 297 × 210 mm)
+ * Construye el PDF horizontal profesional (A4 landscape, 297 × 210 mm)
  * de la Constancia Institucional de Finalización de AULEVORA Academia Digital.
- * Funciona tanto en navegador como en entorno Node.js (pruebas automatizadas).
  */
 export function buildCertificatePdfDocument(
   input: CertificatePdfInput,
@@ -92,215 +107,194 @@ export function buildCertificatePdfDocument(
   const pageH = doc.internal.pageSize.getHeight(); // 210mm
   const centerX = pageW / 2;
 
-  const studentName = (input.studentName || 'Estudiante AULEVORA').trim();
+  const studentName = (input.studentName || '').trim();
   const courseTitle = (input.courseTitle || 'Programa AULEVORA').trim();
   const courseCode = (input.courseCode || '').trim().toUpperCase();
   const folio = (input.folio || '').trim().toUpperCase();
   const modality = (input.modality || CERTIFICATE_DEFAULT_MODALITY).trim();
   const issuedDateLabel = formatSpanishLongDate(input.issuedAt);
-  const baseUrl = (
-    input.verificationBaseUrl ||
-    (typeof window !== 'undefined' ? window.location.origin : '')
-  ).replace(/\/+$/, '');
-  const verifyPath = baseUrl ? `${baseUrl}/verificar/${folio}` : `/verificar/${folio}`;
+  const scoreSummary =
+    typeof input.quizScorePercent === 'number'
+      ? `${input.quizCorrectCount ?? Math.round((input.quizScorePercent / 100) * 10)}/${
+          input.quizTotalQuestions ?? 10
+        } (${input.quizScorePercent} %)`
+      : 'Aprobada (>= 70 %)';
 
-  // 1. Clean printable crisp white canvas
-  doc.setFillColor(255, 255, 255);
+  // 1. Warm ivory diploma background (#FAF8F3)
+  doc.setFillColor(250, 248, 243);
   doc.rect(0, 0, pageW, pageH, 'F');
 
-  // 2. Dark institutional header band (top edge) + precision brand accent bars
-  doc.setFillColor(11, 14, 23); // #0B0E17 AULEVORA deep charcoal
-  doc.rect(0, 0, pageW, 30, 'F');
+  // 2. Deep Navy institutional header band + Blue/Red precision accent rule
+  doc.setFillColor(12, 20, 38);
+  doc.rect(0, 0, pageW, 29, 'F');
+  doc.setFillColor(30, 64, 175); // Deep blue
+  doc.rect(0, 29, pageW * 0.72, 2.2, 'F');
+  doc.setFillColor(185, 28, 28); // Deep crimson red
+  doc.rect(pageW * 0.72, 29, pageW * 0.28, 2.2, 'F');
 
-  // Dual accent line (Royal Blue + Crimson Red)
-  doc.setFillColor(37, 99, 235); // #2563EB
-  doc.rect(0, 30, pageW * 0.68, 2.2, 'F');
-  doc.setFillColor(220, 38, 38); // #DC2626
-  doc.rect(pageW * 0.68, 30, pageW * 0.32, 2.2, 'F');
-
-  // Subtle double institutional border frame
+  // 3. Refined double diploma border frame
   doc.setDrawColor(15, 23, 42);
-  doc.setLineWidth(0.7);
-  doc.rect(9, 36, pageW - 18, pageH - 45);
-  doc.setDrawColor(203, 213, 225);
-  doc.setLineWidth(0.3);
-  doc.rect(11.5, 38.5, pageW - 23, pageH - 50);
+  doc.setLineWidth(0.75);
+  doc.rect(9, 35, pageW - 18, pageH - 44);
+  doc.setDrawColor(191, 203, 219);
+  doc.setLineWidth(0.35);
+  doc.rect(12, 38, pageW - 24, pageH - 50);
 
-  // Corner geometric accents inside frame
-  doc.setFillColor(37, 99, 235);
-  doc.rect(9, 36, 12, 1.4, 'F');
-  doc.rect(pageW - 21, 36, 12, 1.4, 'F');
-  doc.setFillColor(220, 38, 38);
-  doc.rect(9, pageH - 10.4, 12, 1.4, 'F');
-  doc.rect(pageW - 21, pageH - 10.4, 12, 1.4, 'F');
+  // Subtle blue & red corner ornaments
+  doc.setFillColor(30, 64, 175);
+  doc.rect(9, 35, 16, 1.4, 'F');
+  doc.rect(pageW - 25, 35, 16, 1.4, 'F');
+  doc.setFillColor(185, 28, 28);
+  doc.rect(9, pageH - 10.4, 16, 1.4, 'F');
+  doc.rect(pageW - 25, pageH - 10.4, 16, 1.4, 'F');
 
-  // 3. Official AULEVORA Logo (preserving exact aspect ratio) + Institution Name in Header
+  // 4. Official AULEVORA Logo (exact aspect ratio) + Brand Header
   let headerTextStartX = 16;
   if (logoAsset) {
     const targetH = 19;
     const aspect = logoAsset.naturalWidth / Math.max(1, logoAsset.naturalHeight);
     const targetW = Math.min(48, targetH * aspect);
-    doc.addImage(logoAsset.dataUrl, logoAsset.format, 14, 5.5, targetW, targetH);
+    doc.addImage(logoAsset.dataUrl, logoAsset.format, 14, 5, targetW, targetH);
     headerTextStartX = 14 + targetW + 5;
   }
 
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(15);
-  doc.text('AULEVORA Academia Digital', headerTextStartX, 14.5);
+  doc.setFontSize(16);
+  doc.text('AULEVORA', headerTextStartX, 13.5);
 
-  doc.setTextColor(148, 163, 184);
+  doc.setTextColor(147, 197, 253);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.text('Aprende. Crea. Transforma.  |  Formación Digital Autogestiva', headerTextStartX, 21);
+  doc.setFontSize(9.5);
+  doc.text('Academia Digital  ·  Aprende. Crea. Transforma.', headerTextStartX, 20.5);
 
-  // Right side of header: Folio block
   doc.setTextColor(147, 197, 253);
   doc.setFont('courier', 'bold');
-  doc.setFontSize(8.5);
-  doc.text('FOLIO INSTITUCIONAL', pageW - 14, 12.5, { align: 'right' });
+  doc.setFontSize(8.2);
+  doc.text('FOLIO ÚNICO', pageW - 14, 12, { align: 'right' });
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(10.5);
-  doc.text(folio, pageW - 14, 19.5, { align: 'right' });
+  doc.text(folio, pageW - 14, 19, { align: 'right' });
 
-  // 4. Main Certificate Title
-  doc.setTextColor(37, 99, 235);
+  // 5. Diploma Title
+  doc.setTextColor(30, 64, 175);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
-  doc.text('DOCUMENTO INSTITUCIONAL DE ACREDITACIÓN INTERNA', centerX, 49, { align: 'center' });
+  doc.text('ACADEMIA DIGITAL AULEVORA', centerX, 47.5, { align: 'center' });
 
-  doc.setTextColor(11, 14, 23);
-  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(15, 23, 42);
+  doc.setFont('times', 'bold');
   doc.setFontSize(22);
-  doc.text('CONSTANCIA INSTITUCIONAL DE FINALIZACIÓN', centerX, 59, { align: 'center' });
+  doc.text('CONSTANCIA INSTITUCIONAL DE FINALIZACIÓN', centerX, 57, { align: 'center' });
 
-  // Decorative divider under title
-  doc.setDrawColor(37, 99, 235);
-  doc.setLineWidth(0.7);
-  doc.line(centerX - 42, 63.5, centerX + 42, 63.5);
+  doc.setDrawColor(185, 28, 28);
+  doc.setLineWidth(0.65);
+  doc.line(centerX - 38, 61.5, centerX + 38, 61.5);
 
-  // 5. Recipient statement
+  // 6. Recipient Protagonist Name
   doc.setTextColor(71, 85, 105);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(11.5);
-  doc.text('AULEVORA Academia Digital otorga la presente constancia a', centerX, 74, {
-    align: 'center',
-  });
+  doc.text('Se otorga la presente constancia a', centerX, 71.5, { align: 'center' });
 
-  // Student Full Name
-  doc.setTextColor(11, 14, 23);
-  doc.setFont('helvetica', 'bold');
-  const nameSize = studentName.length > 36 ? 21 : 25;
+  doc.setTextColor(12, 20, 38);
+  doc.setFont('times', 'bold');
+  const nameSize = studentName.length > 42 ? 19 : studentName.length > 30 ? 22 : 26;
   doc.setFontSize(nameSize);
-  doc.text(studentName, centerX, 87, { align: 'center', maxWidth: pageW - 44 });
+  doc.text(studentName, centerX, 85, { align: 'center', maxWidth: pageW - 44 });
 
-  // Subtle underline under student name
-  doc.setDrawColor(203, 213, 225);
+  doc.setDrawColor(148, 163, 184);
   doc.setLineWidth(0.4);
-  doc.line(centerX - 68, 91.5, centerX + 68, 91.5);
+  doc.line(centerX - 76, 89.5, centerX + 76, 89.5);
 
-  // Program completion copy
+  // 7. Program Completion Copy & Panel
   doc.setTextColor(51, 65, 85);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(11);
-  doc.text(
-    'por haber completado satisfactoriamente todos los módulos y aprobado la evaluación final del programa:',
-    centerX,
-    100.5,
-    { align: 'center', maxWidth: pageW - 48 }
-  );
+  doc.text('Por haber completado satisfactoriamente el programa de formación:', centerX, 98.5, {
+    align: 'center',
+    maxWidth: pageW - 48,
+  });
 
-  // Program highlight panel
-  doc.setFillColor(248, 250, 252);
-  doc.setDrawColor(226, 232, 240);
-  doc.setLineWidth(0.4);
-  doc.roundedRect(32, 106, pageW - 64, 24, 2.5, 2.5, 'FD');
+  doc.setFillColor(255, 255, 255);
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.45);
+  doc.roundedRect(30, 103.5, pageW - 60, 23, 2.5, 2.5, 'FD');
 
-  doc.setTextColor(37, 99, 235);
+  doc.setTextColor(30, 64, 175);
   doc.setFont('courier', 'bold');
   doc.setFontSize(9.5);
-  doc.text(`CÓDIGO DEL PROGRAMA: ${courseCode}`, centerX, 113.5, { align: 'center' });
+  doc.text(`CÓDIGO: ${courseCode}`, centerX, 111, { align: 'center' });
 
   doc.setTextColor(15, 23, 42);
   doc.setFont('helvetica', 'bold');
   const titleFontSize = courseTitle.length > 48 ? 13.5 : 15.5;
   doc.setFontSize(titleFontSize);
-  doc.text(courseTitle, centerX, 123, { align: 'center', maxWidth: pageW - 76 });
+  doc.text(courseTitle, centerX, 120.5, { align: 'center', maxWidth: pageW - 72 });
 
-  // Modality line
-  doc.setTextColor(71, 85, 105);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(10.5);
-  doc.text(`Modalidad: ${modality}`, centerX, 138.5, { align: 'center' });
-
-  // 6. Metadata & Institutional Signature Row
-  const metaY = 152;
-  // Left column: Issue date & folio
+  // 8. Metadata Grid + Institutional Seal & Signature
+  const metaY = 139;
   doc.setTextColor(100, 116, 139);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8);
-  doc.text('FECHA DE EMISIÓN', 24, metaY);
+  doc.setFontSize(7.8);
+  doc.text('MODALIDAD', 24, metaY);
+  doc.text('FECHA DE EMISIÓN', 24, metaY + 12.5);
+  doc.text('EVALUACIÓN FINAL', 92, metaY);
+  doc.text('FOLIO ÚNICO', 92, metaY + 12.5);
+
   doc.setTextColor(15, 23, 42);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(10);
-  doc.text(issuedDateLabel, 24, metaY + 5.5);
+  doc.setFontSize(9.5);
+  doc.text(modality, 24, metaY + 5);
+  doc.text(issuedDateLabel, 24, metaY + 17.5);
+  doc.text(scoreSummary, 92, metaY + 5);
+  doc.setFont('courier', 'bold');
+  doc.setTextColor(30, 64, 175);
+  doc.text(folio, 92, metaY + 17.5);
 
-  doc.setTextColor(100, 116, 139);
+  // Visual Institutional Seal
+  const sealX = pageW - 102;
+  const sealY = metaY + 9;
+  doc.setDrawColor(30, 64, 175);
+  doc.setLineWidth(0.65);
+  doc.circle(sealX, sealY, 10.5, 'S');
+  doc.setDrawColor(185, 28, 28);
+  doc.setLineWidth(0.3);
+  doc.circle(sealX, sealY, 8.6, 'S');
+  doc.setTextColor(15, 23, 42);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8);
-  doc.text('VERIFICACIÓN DE FOLIO', 24, metaY + 13.5);
-  doc.setTextColor(37, 99, 235);
-  doc.setFont('courier', 'normal');
-  doc.setFontSize(7.8);
-  doc.text(verifyPath, 24, metaY + 18.5, { maxWidth: 110 });
+  doc.setFontSize(6.2);
+  doc.text('AULEVORA', sealX, sealY - 1, { align: 'center' });
+  doc.setTextColor(30, 64, 175);
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(5.2);
+  doc.text('DIGITAL', sealX, sealY + 3.2, { align: 'center' });
 
-  // Center-right institutional seal & signature block
-  const sigCenterX = pageW - 68;
+  // Institutional Signature Block (never invents a personal name)
+  const sigCenterX = pageW - 50;
   doc.setDrawColor(15, 23, 42);
   doc.setLineWidth(0.5);
-  doc.line(sigCenterX - 38, metaY + 11, sigCenterX + 38, metaY + 11);
-
+  doc.line(sigCenterX - 30, metaY + 10, sigCenterX + 30, metaY + 10);
   doc.setTextColor(15, 23, 42);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10);
-  doc.text('AULEVORA Academia Digital', sigCenterX, metaY + 16.5, { align: 'center' });
-
+  doc.setFontSize(9.5);
+  doc.text('AULEVORA Academia Digital', sigCenterX, metaY + 15.2, { align: 'center' });
   doc.setTextColor(100, 116, 139);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.text('Dirección Académica y Registro de Constancias', sigCenterX, metaY + 21, {
-    align: 'center',
-  });
+  doc.setFontSize(7.8);
+  doc.text('Sello y Registro Institucional', sigCenterX, metaY + 19.8, { align: 'center' });
 
-  // Subtle geometric institutional seal badge next to signature
-  const sealX = centerX + 8;
-  const sealY = metaY + 9;
-  doc.setDrawColor(37, 99, 235);
-  doc.setLineWidth(0.6);
-  doc.circle(sealX, sealY, 11, 'S');
-  doc.setDrawColor(220, 38, 38);
+  // 9. Legible Mandatory Non-Official Legal Notice
+  doc.setFillColor(241, 245, 249);
+  doc.rect(14, pageH - 24.5, pageW - 28, 12.5, 'F');
+  doc.setDrawColor(203, 213, 225);
   doc.setLineWidth(0.25);
-  doc.circle(sealX, sealY, 9.2, 'S');
-  doc.setTextColor(15, 23, 42);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(6.5);
-  doc.text('AULEVORA', sealX, sealY - 1.2, { align: 'center' });
-  doc.setTextColor(37, 99, 235);
-  doc.setFont('courier', 'bold');
-  doc.setFontSize(5.5);
-  doc.text('VERIFICADA', sealX, sealY + 3.2, { align: 'center' });
+  doc.rect(14, pageH - 24.5, pageW - 28, 12.5, 'S');
 
-  // 7. Mandatory Institutional Legal Disclaimer (clear, legible, non-official notice)
-  doc.setFillColor(248, 250, 252);
-  doc.rect(14, pageH - 25.5, pageW - 28, 13.5, 'F');
-  doc.setDrawColor(226, 232, 240);
-  doc.setLineWidth(0.25);
-  doc.rect(14, pageH - 25.5, pageW - 28, 13.5, 'S');
-
-  doc.setTextColor(71, 85, 105);
+  doc.setTextColor(51, 65, 85);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.6);
-  doc.text(CERTIFICATE_INSTITUTIONAL_DISCLAIMER, centerX, pageH - 20.5, {
+  doc.text(CERTIFICATE_INSTITUTIONAL_DISCLAIMER, centerX, pageH - 19.5, {
     align: 'center',
     maxWidth: pageW - 36,
     lineHeightFactor: 1.35,
@@ -309,9 +303,6 @@ export function buildCertificatePdfDocument(
   return doc;
 }
 
-/**
- * Genera el PDF como Uint8Array (ideal para pruebas y verificación de contenido).
- */
 export function generateCertificatePdfBytes(
   input: CertificatePdfInput,
   logoAsset: CertificateLogoAsset | null = null
@@ -321,13 +312,8 @@ export function generateCertificatePdfBytes(
   return new Uint8Array(arrayBuffer);
 }
 
-/**
- * Genera y descarga directamente el archivo PDF de la constancia en el navegador
- * incrustando el logotipo oficial de AULEVORA con su proporción original.
- */
 export async function downloadCertificatePdf(input: CertificatePdfInput): Promise<void> {
   const logoAsset = await loadOfficialLogoAsset();
   const doc = buildCertificatePdfDocument(input, logoAsset);
-  const safeFolio = (input.folio || 'CONSTANCIA').replace(/[^A-Z0-9-]/gi, '_');
-  doc.save(`Constancia_AULEVORA_${safeFolio}.pdf`);
+  doc.save(buildCertificatePdfFilename(input.studentName, input.courseCode));
 }

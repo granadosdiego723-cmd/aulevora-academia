@@ -749,7 +749,7 @@ export function PracticalWorkshopView({
             <div className="flex items-center gap-2">
               <ListChecks className="w-4 h-4 text-[#60A5FA]" />
               <h3 className="font-display font-bold text-lg text-[#F8FAFC]">
-                Lista de verificación del entregable
+                Lista de verificación de práctica
               </h3>
             </div>
             <span className="text-xs font-mono-tabular text-[#93C5FD]">
@@ -787,7 +787,7 @@ export function PracticalWorkshopView({
             <div className="flex items-center gap-2">
               <ClipboardCheck className="w-4 h-4 text-[#60A5FA]" />
               <h3 className="font-display font-bold text-lg text-[#F8FAFC]">
-                Entregable final del taller
+                Resultado práctico del taller (opcional)
               </h3>
             </div>
             <p className="text-sm text-[#D6DEEC] leading-[1.68]">{workshop.deliverableSummary}</p>
@@ -801,7 +801,7 @@ export function PracticalWorkshopView({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
               >
                 <Save className="w-4 h-4" />
-                Transferir resumen a mi Proyecto Integrador
+                Guardar resumen de práctica
               </button>
               {syncNotice && (
                 <p role="status" className="text-xs text-emerald-300 leading-relaxed">

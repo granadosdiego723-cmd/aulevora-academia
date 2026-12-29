@@ -182,14 +182,14 @@ export function FinalQuizExperience({
             </div>
             <div className="space-y-2">
               <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#FBBF24]">
-                Cuestionario final bloqueado · {completedCount} de {totalModules} módulos completados
+                Evaluación final bloqueada · {completedCount} de {totalModules} módulos completados
               </p>
               <h2 className="font-display text-xl sm:text-2xl font-bold text-[#FFFFFF]">
-                Cuestionario final y Constancia institucional
+                Evaluación final y Constancia institucional
               </h2>
               <p className="text-sm text-[#D1D8E8] leading-relaxed">
-                Completa todos los módulos de este programa para desbloquear el cuestionario final y
-                obtener tu constancia institucional.
+                La evaluación final estará disponible cuando hayas completado todos los módulos de
+                este programa.
               </p>
             </div>
           </div>
@@ -252,12 +252,12 @@ export function FinalQuizExperience({
                 </span>
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
-                Cuestionario final · {officialCode}
+                Evaluación final · {officialCode}
               </h2>
               <p className="text-sm text-[#D1D8E8] leading-relaxed max-w-2xl">
                 {existingCert
                   ? '¡Felicidades! Has completado satisfactoriamente tu programa en AULEVORA. Tu constancia institucional ya está disponible.'
-                  : '¡Has terminado todos los módulos! Ahora puedes realizar tu cuestionario final.'}
+                  : '¡Felicidades! Has completado todos los módulos. Ya puedes presentar tu evaluación final.'}
               </p>
             </div>
           </div>

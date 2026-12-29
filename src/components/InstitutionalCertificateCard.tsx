@@ -42,6 +42,9 @@ export function InstitutionalCertificateCard({
         courseCode: certificate.courseCode,
         modality: certificate.modality,
         issuedAt: certificate.issuedAt,
+        quizCorrectCount: certificate.quizCorrectCount,
+        quizTotalQuestions: certificate.quizTotalQuestions,
+        quizScorePercent: certificate.quizScorePercent,
       });
     } catch {
       setDownloadError('No se pudo generar el archivo PDF en este momento. Intenta nuevamente.');

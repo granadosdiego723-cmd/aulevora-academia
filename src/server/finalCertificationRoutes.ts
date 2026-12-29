@@ -41,7 +41,21 @@ import {
 
 export const INSTITUTIONAL_CERTIFICATE_MODALITY = 'Aprendizaje autogestivo en línea';
 export const INSTITUTIONAL_CERTIFICATE_DISCLAIMER =
-  'Documento de carácter institucional y no oficial. Acredita únicamente la finalización del programa dentro de AULEVORA Academia Digital. No equivale a un título académico, grado, certificación oficial, RVOE ni autorización para ejercer una profesión.';
+  'Documento de carácter institucional y no oficial. Acredita la finalización del programa dentro de AULEVORA Academia Digital. No equivale a un título académico, grado, certificación oficial ni documento con RVOE.';
+
+export function isValidParticipantFullName(
+  rawName: string | null | undefined,
+  email?: string | null
+): boolean {
+  const name = (rawName || '').trim();
+  if (name.length < 3 || name.length > 120) return false;
+  if (name.includes('@')) return false;
+  if (/^(uid_|user_|estudiante\b|usuario\b|nombre del estudiante\b|estudiante aulevora\b)/i.test(name)) {
+    return false;
+  }
+  if (email && name.toLowerCase() === email.trim().toLowerCase()) return false;
+  return /[\p{L}]/u.test(name);
+}
 
 const FOLIO_REGEX = /^AUL-\d{4}-[A-Z0-9]{4,8}-[A-F0-9]{8}$/;
 
@@ -667,7 +681,7 @@ export function registerFinalCertificationRoutes(
             requiredModulesCount: requiredModules.length,
             missingModules,
             error:
-              'Completa todos los módulos de este programa para desbloquear el cuestionario final y obtener tu constancia institucional.',
+              'La evaluación final estará disponible cuando hayas completado todos los módulos de este programa.',
           });
           return;
         }
@@ -745,7 +759,7 @@ export function registerFinalCertificationRoutes(
             requiredModulesCount: requiredModules.length,
             missingModules,
             error:
-              'Completa todos los módulos de este programa para desbloquear el cuestionario final y obtener tu constancia institucional.',
+              'La evaluación final estará disponible cuando hayas completado todos los módulos de este programa.',
           });
           return;
         }
@@ -760,6 +774,19 @@ export function registerFinalCertificationRoutes(
         const gradedAtIso = new Date().toISOString();
         const certDocId = deterministicCertificateDocId(rbac.uid, meta.officialCode);
         const existingCertificate = await readExistingCert(certDocId, rbac.bearerToken);
+
+        if (
+          grading.result.passed &&
+          !existingCertificate &&
+          !isValidParticipantFullName(rbac.displayName, rbac.email)
+        ) {
+          res.status(422).json({
+            code: 'PROFILE_NAME_REQUIRED',
+            error:
+              'Completa tu nombre completo en tu perfil antes de emitir tu constancia institucional.',
+          });
+          return;
+        }
 
         const quizSignature = signQuizAttemptRecord({
           uid: rbac.uid,
@@ -898,6 +925,15 @@ export function registerFinalCertificationRoutes(
       const existingCert = await readExistingCert(certDocId, rbac.bearerToken);
       if (existingCert) {
         res.json({ certificate: existingCert, alreadyExisted: true });
+        return;
+      }
+
+      if (!isValidParticipantFullName(rbac.displayName, rbac.email)) {
+        res.status(422).json({
+          code: 'PROFILE_NAME_REQUIRED',
+          error:
+            'Completa tu nombre completo en tu perfil antes de emitir tu constancia institucional.',
+        });
         return;
       }
 

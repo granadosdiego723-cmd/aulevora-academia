@@ -1242,10 +1242,10 @@ export function CollectionPage({
               <option value="WORKSHOP">Taller práctico guiado (opcional)</option>
               <option value="PROJECT_EVAL">
                 {finalQuizPassed
-                  ? '✓ Cuestionario final y Constancia'
+                  ? '✓ Evaluación final y Constancia'
                   : allModulesCompleted
-                  ? '★ Cuestionario final (Desbloqueado)'
-                  : '🔒 Cuestionario final y Constancia'}
+                  ? '★ Evaluación final (Desbloqueada)'
+                  : '🔒 Evaluación final y Constancia'}
               </option>
               <option value="RESOURCES">Bibliografía y recursos</option>
             </select>
@@ -1422,7 +1422,7 @@ export function CollectionPage({
                             ? 'Desbloqueado · 10 preguntas'
                             : `Bloqueado (${progress?.completedModules.length ?? 0}/${selectedCourse.modulesCount} mód.)`}
                         </span>
-                        Cuestionario final y Constancia
+                        Evaluación final y Constancia
                       </span>
                     </button>
 
@@ -2061,7 +2061,7 @@ export function CollectionPage({
                                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer"
                               >
                                 <Award className="w-4 h-4" />
-                                Ir al Cuestionario final
+                                Ir a la Evaluación final
                                 <ArrowRight className="w-4 h-4" />
                               </button>
                             ) : isModCompleted && nextMod ? (
