@@ -287,7 +287,7 @@ Al revisar un clip generado con IA, notas que un letrero en el fondo tiene palab
 
 - **Síntesis del módulo:** En este módulo aprendiste a mirar el video con IA con ojos de creador y no de espectador ingenuo. Ahora comprendes que la IA entrega piezas breves con limitaciones concretas, conoces las cinco categorías de herramientas del ecosistema, sabes distinguir de manera realista opciones gratuitas y de pago, y cuentas con una ficha de concepto y formato técnico (9:16 o 16:9) listos para avanzar.
 - **Conceptos clave:** Generación audiovisual con IA, clips cortos, artefactos visuales, ecosistema de 5 categorías, modelo *freemium*, relación de aspecto (9:16 y 16:9), resolución Full HD, FPS, zonas seguras y transparencia ética.
-- **Qué debes dominar antes de avanzar:** Tener escrita tu Ficha de Concepto de 5 preguntas y definida la orientación única (9:16 o 16:9) con la que construirás todo tu proyecto integrador.
+- **Qué debes dominar antes de avanzar:** Tener escrita tu Ficha de Concepto de 5 preguntas y definida la orientación única (9:16 o 16:9) con la que construirás todo tu práctica integradora opcional.
 - **Actividad breve de reflexión:** Observa dos videos cortos que te hayan gustado esta semana (uno vertical y uno horizontal). Cuenta cuántos cambios de plano tienen en los primeros 15 segundos y anota cuánto dura en promedio cada plano. Verás por qué trabajar con clips cortos encaja naturalmente con el lenguaje audiovisual real.
 - **Referencias utilizadas:**
   - Adobe Learn. (s. f.). *Video editing fundamentals and aspect ratios*. https://helpx.adobe.com/creative-cloud/tutorials-explore.html

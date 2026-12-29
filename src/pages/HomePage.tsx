@@ -21,10 +21,12 @@ import type { PageRoute, SchoolId } from '../types/academy';
 import {
   AnimatedDividerLine,
   CourseVisualBanner,
+  MaskedEditorialHeading,
   NEXUS_EASE,
   RevealBlock,
   ScrollParallaxLayer,
 } from '../components/MotionPrimitives';
+import { STAGGER_CONTAINER_VARIANTS, STAGGER_ITEM_VARIANTS } from '../lib/motionSystem';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import {
   buildCourseWhatsAppMessage,
@@ -97,8 +99,8 @@ export function HomePage({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const heroHaloY = useTransform(heroScrollProgress, [0, 1], [0, 65]);
-  const heroMarkY = useTransform(heroScrollProgress, [0, 1], [0, 28]);
+  const heroLineY = useTransform(heroScrollProgress, [0, 1], [0, 56]);
+  const heroMarkY = useTransform(heroScrollProgress, [0, 1], [0, 42]);
   const scrollHintOpacity = useTransform(heroScrollProgress, [0, 0.25], [1, 0]);
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -130,61 +132,73 @@ export function HomePage({
 
   return (
     <div className="w-full bg-transparent text-[#F5F7FA] overflow-x-clip">
-      {/* 1. DARK FUTURISTIC HERO — ATMOSPHERIC DEPTH WITHOUT GRID */}
+      {/* 1. PREMIUM DARK EDITORIAL HERO — ARCHITECTURAL DEPTH (ZERO BLOB ORBS / ZERO GRIDS) */}
       <section
         ref={heroRef}
-        className="relative bg-transparent border-b border-[#243049]/80 overflow-hidden"
+        className="relative bg-transparent border-b border-[#1E2942] overflow-hidden"
       >
+        {/* Sculpted architectural framing lines reacting to scroll */}
         <motion.div
           aria-hidden="true"
-          style={prefersReduced ? undefined : { y: heroHaloY }}
-          className="pointer-events-none absolute -top-36 right-[-8%] w-[640px] h-[640px] rounded-full opacity-30 blur-[140px] animate-au-drift hidden md:block"
+          style={prefersReduced ? undefined : { y: heroLineY }}
+          className="pointer-events-none absolute inset-0 hidden md:block"
         >
-          <div
-            className="w-full h-full rounded-full"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(37,99,235,0.62) 0%, rgba(56,189,248,0.22) 50%, transparent 72%)',
-            }}
-          />
+          <div className="max-w-[1320px] mx-auto h-full relative">
+            <div className="absolute top-0 bottom-0 left-[58.33%] w-px bg-gradient-to-b from-transparent via-[#3B82F6]/20 to-transparent" />
+            <div className="absolute top-12 right-8 w-24 h-px bg-gradient-to-r from-[#EF4444]/60 to-transparent" />
+          </div>
         </motion.div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-[-180px] left-[-8%] w-[520px] h-[520px] rounded-full opacity-22 blur-[130px]"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(220,38,38,0.52) 0%, rgba(37,99,235,0.18) 58%, transparent 75%)',
-          }}
-        />
 
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-14 lg:py-22">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6 relative z-10">
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: NEXUS_EASE }}
-                className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141B2D] border border-[#3B82F6]/55 text-xs font-mono-tabular text-[#93C5FD] font-semibold au-hero-badge-neon"
+                initial={prefersReduced ? false : { opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, ease: NEXUS_EASE }}
+                className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1322] border border-[#3B82F6]/55 text-xs font-mono-tabular text-[#93C5FD] font-semibold au-hero-badge-neon"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#EF4444]" />
                 <span>AULEVORA — ACADEMIA DIGITAL · 100 % ASÍNCRONA</span>
               </motion.div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: NEXUS_EASE }}
-                className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] au-hero-neon"
-              >
-                Aprende.{' '}
-                <span className="au-hero-neon-gradient">Crea.</span>{' '}
-                Transforma.
-              </motion.h1>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.06] au-hero-neon flex flex-wrap gap-x-3 gap-y-1">
+                <span className="overflow-hidden inline-block">
+                  <motion.span
+                    className="inline-block"
+                    initial={prefersReduced ? false : { y: '105%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{ duration: 0.62, delay: 0.06, ease: NEXUS_EASE }}
+                  >
+                    Aprende.
+                  </motion.span>
+                </span>
+                <span className="overflow-hidden inline-block">
+                  <motion.span
+                    className="inline-block au-hero-neon-gradient"
+                    initial={prefersReduced ? false : { y: '105%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{ duration: 0.66, delay: 0.18, ease: NEXUS_EASE }}
+                  >
+                    Crea.
+                  </motion.span>
+                </span>
+                <span className="overflow-hidden inline-block">
+                  <motion.span
+                    className="inline-block"
+                    initial={prefersReduced ? false : { y: '105%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{ duration: 0.7, delay: 0.3, ease: NEXUS_EASE }}
+                  >
+                    Transforma.
+                  </motion.span>
+                </span>
+              </h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 16 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.16, ease: NEXUS_EASE }}
+                transition={{ duration: 0.58, delay: 0.28, ease: NEXUS_EASE }}
                 className="text-base sm:text-lg text-[#C4CAD4] leading-relaxed max-w-[56ch]"
               >
                 Aprende a tu propio ritmo. Accede a los materiales digitales disponibles desde
@@ -193,9 +207,9 @@ export function HomePage({
               </motion.p>
 
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.24, ease: NEXUS_EASE }}
+                transition={{ duration: 0.58, delay: 0.36, ease: NEXUS_EASE }}
                 className="flex flex-wrap items-center gap-3 pt-1"
               >
                 <button
@@ -297,50 +311,62 @@ export function HomePage({
       </section>
       <AnimatedDividerLine />
 
-      {/* 2. MODALIDAD EDUCATIVA: 100 % ASÍNCRONA */}
-      <section className="bg-[#0C1220]/75 border-b border-[#243049]/80 py-14 sm:py-16">
+      {/* 2. MODALIDAD EDUCATIVA: EDITORIAL ASYMMETRIC RAIL COMPOSITION (NOT REPEATED BOX CARDS) */}
+      <section className="bg-[#080C17]/85 border-b border-[#1E2942] py-16 sm:py-20">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-          <RevealBlock className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141B2D] border border-[#3B82F6]/40 font-mono-tabular text-[11px] font-semibold uppercase text-[#60A5FA]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <RevealBlock direction="left" className="lg:col-span-5 space-y-4">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E1526] border border-[#3B82F6]/40 font-mono-tabular text-[11px] font-semibold uppercase text-[#60A5FA]">
                 Modalidad 100 % Asíncrona
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
+              <MaskedEditorialHeading className="font-display text-3xl sm:text-4xl font-bold text-[#FFFFFF] leading-tight">
                 Estudia a tu ritmo, desde cualquier lugar
-              </h2>
+              </MaskedEditorialHeading>
               <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
                 Aprende a tu propio ritmo. Accede a los materiales digitales disponibles desde
                 cualquier lugar y organiza tus tiempos de aprendizaje sin depender de horarios
                 establecidos.
               </p>
-            </div>
+            </RevealBlock>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {ASYNC_FEATURES.map((item) => (
-                <div
+            <motion.div
+              variants={STAGGER_CONTAINER_VARIANTS}
+              initial={prefersReduced ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1"
+            >
+              {ASYNC_FEATURES.map((item, idx) => (
+                <motion.div
                   key={item}
-                  className="rounded-xl bg-[#141B2D] border border-[#243049] p-4 flex items-start gap-2.5"
+                  variants={STAGGER_ITEM_VARIANTS}
+                  className="py-4 border-t border-[#1E2942] hover:border-[#3B82F6]/60 transition-colors flex items-start gap-3 group"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
-                  <span className="text-xs sm:text-sm text-[#F5F7FA] leading-snug">{item}</span>
-                </div>
+                  <span className="font-mono-tabular text-[11px] text-[#60A5FA]/75 mt-0.5 shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-110" />
+                    <span className="text-xs sm:text-sm text-[#F5F7FA] leading-snug">{item}</span>
+                  </div>
+                </motion.div>
               ))}
-            </div>
-          </RevealBlock>
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* 3. CATÁLOGO ÚNICO: PROGRAMAS ACADÉMICOS (8 PROGRAMAS AU-*) */}
-      <section id="programas-academicos" className="bg-transparent py-16 sm:py-20">
+      <section id="programas-academicos" className="bg-transparent py-16 sm:py-22">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#243049] pb-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1E2942] pb-6">
             <div className="space-y-2 max-w-2xl">
               <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
                 Oferta Oficial · 8 Programas
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#FFFFFF]">
+              <MaskedEditorialHeading className="font-display text-3xl sm:text-4xl font-bold text-[#FFFFFF]">
                 PROGRAMAS ACADÉMICOS
-              </h2>
+              </MaskedEditorialHeading>
               <p className="text-sm sm:text-base text-[#C4CAD4]">
                 Descubre nuevas habilidades, desarrolla tus ideas y transforma tus conocimientos con
                 los programas digitales de AULEVORA.

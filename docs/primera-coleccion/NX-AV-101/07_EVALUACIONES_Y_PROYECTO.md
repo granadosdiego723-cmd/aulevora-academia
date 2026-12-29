@@ -1,11 +1,11 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-AV-101`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Aviso institucional:** Los instrumentos de evaluación, el práctica integradora opcional y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-AV-101`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
 
 ---
 
-# EVALUACIONES Y PROYECTO INTEGRADOR
+# EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
 ## Creación de Videos con Inteligencia Artificial (`AU-AV-101`)
 
 ---
@@ -88,7 +88,7 @@
 
 ---
 
-## 2. Proyecto integrador: Video Corto Terminado con Guion, Escenas, Sonido y Formato de Publicación
+## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
 
 ### 1. Título del proyecto
 **Video Corto Terminado con Guion, Escenas, Sonido y Formato de Publicación**
@@ -97,7 +97,7 @@
 Integrar de forma práctica los aprendizajes de los cinco módulos del curso `AU-AV-101` mediante la metodología **Aprender → Aplicar → Crear**, produciendo una pieza audiovisual breve, original y coherente (30 a 60 segundos) desde la idea inicial hasta su exportación lista para publicar, sin requerir suscripciones de pago obligatorias.
 
 ### 3. Ponderación y alcance
-- **Peso en la calificación final:** **40 %** (evaluado sobre 100 puntos con la rúbrica de la Sección 3).
+- **Carácter formativo:** Práctica opcional de aprendizaje sin entrega obligatoria ni revisión humana. La acreditación se realiza en la **Evaluación final** (10 preguntas, mínimo 7/10).
 - **Costo obligatorio de herramientas:** **$0 MXN** adicionales (realizable con editores gratuitos, capas gratuitas vigentes de generación de imagen/video y, en caso de agotarse cuotas gratuitas de video, animación suave de tus *keyframes* dentro del editor).
 - **Duración de la pieza final:** Entre **30 y 60 segundos**.
 - **Orientación obligatoria:** Un único formato consistente durante toda la pieza (`9:16` vertical `1080 × 1920 px` **o** `16:9` horizontal `1920 × 1080 px`).
@@ -131,7 +131,7 @@ El estudiante entregará su proyecto integrado con los siguientes 6 elementos (u
 
 ---
 
-## 3. Rúbrica de evaluación del proyecto integrador (100 puntos)
+## 3. Criterios de autoevaluación para tu práctica opcional
 
 | Criterio de evaluación | Excelente (100 % del puntaje) | Competente (80 % del puntaje) | En desarrollo (55 % del puntaje) | Inicial (25 % o menos) | Puntaje máximo |
 | :--- | :--- | :--- | :--- | :--- | :---: |

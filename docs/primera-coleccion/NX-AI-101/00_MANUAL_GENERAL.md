@@ -23,7 +23,7 @@
 | **Duración total** | 12 horas (6 módulos × 2 horas; 18 lecciones en total) |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
 | **Requisitos previos** | Ninguno en programación ni en matemáticas avanzadas; solo manejo básico de navegador web y procesador de textos |
-| **Costo obligatorio de herramientas** | Ninguno (todas las prácticas y el proyecto integrador se realizan con recursos gratuitos o alternativas sin costo) |
+| **Costo obligatorio de herramientas** | Ninguno (todas las prácticas y el práctica integradora opcional se realizan con recursos gratuitos o alternativas sin costo) |
 | **Estado de validez académica** | Propuesta formativa interna de educación continua en borrador académico. **No cuenta con RVOE, acreditación oficial ni reconocimiento externo.** |
 | **Fecha de consulta documental** | `2026-12-26` |
 
@@ -45,7 +45,7 @@ Dentro de la escuela **AULEVORA & TECHNOLOGY**, el curso **AU-AI-101: Introducci
 
 A lo largo de seis módulos progresivos (tres lecciones por módulo, 18 lecciones en total), el estudiante transita desde la diferenciación entre programación tradicional, automatización e inteligencia artificial hasta los fundamentos de datos, algoritmos, modelos, aprendizaje automático (*Machine Learning*), aprendizaje profundo (*Deep Learning*) e inteligencia artificial generativa. En la segunda mitad del curso, el participante desarrolla habilidades prácticas en ingeniería de instrucciones (*prompting*), analiza aplicaciones cotidianas reales, aprende a detectar limitaciones como las alucinaciones o confabulaciones (NIST, 2024) e incorpora principios internacionales de privacidad, ética y supervisión humana (UNESCO, 2021; OECD, 2019/2024; NIST, 2023).
 
-El recorrido culmina con un **Proyecto Integrador práctico**, diseñado para completarse sin herramientas de pago obligatorias, en el cual el estudiante diseña, prueba, verifica y documenta un flujo de trabajo responsable asistido por IA para resolver una necesidad real de estudio, organización personal o comunicación.
+El recorrido culmina con un **Práctica integradora opcional práctico**, diseñado para completarse sin herramientas de pago obligatorias, en el cual el estudiante diseña, prueba, verifica y documenta un flujo de trabajo responsable asistido por IA para resolver una necesidad real de estudio, organización personal o comunicación.
 
 ---
 
@@ -137,32 +137,23 @@ Cada módulo tiene una duración total estimada de **2 horas (120 minutos)**, di
 | **4** | **Inteligencia Artificial Generativa y Modelos de Lenguaje** | Aprender → Aplicar | 4.1 ¿Qué es la IA generativa?<br>4.2 Modelos Grandes de Lenguaje (LLM)<br>4.3 Herramientas actuales gratuitas y multimodalidad | Inteligencia artificial generativa; modelos de lenguaje y herramientas actuales | **2 h** |
 | **5** | **Ingeniería de Instrucciones (Prompts) y Aplicaciones Prácticas** | Aplicar | 5.1 Anatomía de un prompt efectivo<br>5.2 Técnicas esenciales de prompting<br>5.3 Aplicaciones prácticas en estudio y productividad | Ingeniería de instrucciones (prompts); aplicaciones prácticas | **2 h** |
 | **6** | **Limitaciones, Ética, Privacidad y Uso Responsable** | Aplicar → Crear | 6.1 Limitaciones, errores y alucinaciones<br>6.2 Privacidad, datos y seguridad cotidiana<br>6.3 Ética, impacto ambiental y supervisión humana | Limitaciones, errores y alucinaciones; privacidad, ética y uso responsable; preparación del proyecto | **2 h** |
-| **Integración** | **Evaluación diagnóstica, Examen final y Proyecto integrador** | Crear | *Evaluación transversal integrada en el cierre del curso* | Proyecto práctico con IA sin herramientas de pago obligatorias | *Incluido en seguimiento de cierre* |
+| **Integración** | **Evaluación diagnóstica, Examen final y Práctica integradora opcional** | Crear | *Evaluación transversal integrada en el cierre del curso* | Proyecto práctico con IA sin herramientas de pago obligatorias | *Incluido en seguimiento de cierre* |
 | | | | **TOTAL CURRICULAR** | **6 módulos · 18 lecciones · 6 actividades · 6 cuestionarios · 1 proyecto** | **12 horas** |
 
 ---
 
-## 11. Sistema de evaluación unificado
+## 11. Sistema de evaluación
 
-La evaluación de `AU-AI-101` es formativa, transparente y orientada a demostrar comprensión conceptual y aplicación práctica responsable.
+El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Digital**, sin proyectos finales obligatorios, sin carga manual de archivos ni espera por revisión humana:
 
-### Ponderación oficial del curso
+| Componente | Descripción | Requisito / Peso en avance |
+|---|---|---|
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
+| **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
-| Componente evaluativo | Instrumentos incluidos | Peso en calificación final |
-| :--- | :--- | :---: |
-| **Actividades prácticas** | 6 actividades aplicadas (una por módulo, 5 puntos c/u) | **30%** |
-| **Evaluaciones de módulo y examen final** | 6 cuestionarios de módulo (5 preguntas c/u = 30 reactivos, peso 15%) + Examen final integrador (20 reactivos, peso 15%) | **30%** |
-| **Proyecto integrador** | Proyecto práctico con IA evaluado con rúbrica analítica de 100 puntos | **40%** |
-| **TOTAL** | | **100%** |
-
-*Nota sobre el examen diagnóstico:* Antes de iniciar el Módulo 1 se incluye un **Examen Diagnóstico de 10 preguntas** con valor de **0%** sobre la calificación final. Su función exclusiva es ayudar al estudiante a reconocer sus conocimientos previos y medir su progreso al finalizar el curso.
-
-### Criterio de aprobación propuesto
-- **Calificación mínima propuesta de aprobación:** **70 / 100 puntos**.
-- **Requisitos mínimos adicionales sugeridos:** completar las 6 actividades prácticas, responder los 6 cuestionarios de módulo y entregar el Proyecto Integrador con evidencia verificable de revisión humana.
-- **Aclaración institucional obligatoria:** Este sistema de evaluación constituye una **propuesta académica interna de AULEVORA — Academia Digital** para fines de formación autogestiva. La aprobación de este curso **no equivale a un grado académico, no cuenta con RVOE (Reconocimiento de Validez Oficial de Estudios) ni implica acreditación oficial o reconocimiento por instituciones externas**.
-
----
+> **Nota institucional:** La Evaluación final permanece bloqueada hasta completar todos los módulos obligatorios del programa. La constancia acredita la finalización de formación continua privada en AULEVORA — Academia Digital y no constituye un título oficial ni cuenta con Registro de Validez Oficial de Estudios (RVOE).
 
 ## 12. Lista de competencias adquiridas
 
@@ -194,13 +185,13 @@ Utiliza esta tabla para registrar tu avance autogestivo a lo largo de las 12 hor
 | **Módulo 5:** Prompts y aplicaciones | 2 h | [ ] 5.1 [ ] 5.2 [ ] 5.3 | [ ] Completada | [ ] 5 preguntas | ___/___/___ | Act: ___/5 · Eval: ___/5 |
 | **Módulo 6:** Limitaciones, ética y privacidad | 2 h | [ ] 6.1 [ ] 6.2 [ ] 6.3 | [ ] Completada | [ ] 5 preguntas | ___/___/___ | Act: ___/5 · Eval: ___/5 |
 | **Examen final integrador** | 25 min | Repaso general | N/A | [ ] 20 preguntas | ___/___/___ | ___ / 20 |
-| **Proyecto integrador** | Integrado | Guía de proyecto | [ ] Entregado | [ ] Rúbrica (100 pts) | ___/___/___ | ___ / 100 |
+| **Práctica integradora opcional** | Integrado | Guía de proyecto | [ ] Entregado | [ ] Rúbrica (100 pts) | ___/___/___ | ___ / 100 |
 
 **Cálculo orientativo de calificación final:**
 - Actividades prácticas (30%): `(Suma de 6 actividades / 30) × 30` = _____
 - Evaluaciones de módulo (15%): `(Suma de 6 cuestionarios / 30) × 15` = _____
 - Examen final (15%): `(Aciertos examen final / 20) × 15` = _____
-- Proyecto integrador (40%): `(Puntaje rúbrica / 100) × 40` = _____
+- Práctica integradora opcional (40%): `(Puntaje rúbrica / 100) × 40` = _____
 - **Calificación total propuesta:** _____ / 100 *(Meta sugerida: ≥ 70)*
 
 ---

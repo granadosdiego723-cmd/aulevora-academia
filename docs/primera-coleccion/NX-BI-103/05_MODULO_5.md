@@ -27,7 +27,7 @@
 
 ## B. Introducción
 
-Aunque todo el curso y su proyecto integrador están diseñados para realizarse **sin invertir dinero en anuncios**, comprender cómo funciona la publicidad digital es indispensable para cualquier emprendedor o principiante. Tarde o temprano te enfrentarás a botones como *"Promocionar publicación"*, propuestas de agencias o la necesidad de acelerar el lanzamiento de un producto en temporada alta.
+Aunque todo el curso y su práctica integradora opcional están diseñados para realizarse **sin invertir dinero en anuncios**, comprender cómo funciona la publicidad digital es indispensable para cualquier emprendedor o principiante. Tarde o temprano te enfrentarás a botones como *"Promocionar publicación"*, propuestas de agencias o la necesidad de acelerar el lanzamiento de un producto en temporada alta.
 
 **Importancia del módulo:** Entender la lógica de la pauta digital *antes* de gastar un solo peso evita desperdiciar presupuesto en objetivos equivocados, audiencias mal definidas o páginas de destino confusas. Aquí aprenderás los conceptos fundamentales que rigen plataformas como Google Ads y Meta Ads a partir de su documentación oficial.
 

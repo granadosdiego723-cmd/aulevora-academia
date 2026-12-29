@@ -1,11 +1,11 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-BI-102`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Aviso institucional:** Los instrumentos de evaluación, el práctica integradora opcional y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-BI-102`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
 
 ---
 
-# EVALUACIONES Y PROYECTO INTEGRADOR
+# EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
 ## Emprendimiento Digital desde Cero (`AU-BI-102`)
 
 ---
@@ -118,7 +118,7 @@ Al vender por canales digitales en México, ¿qué práctica refleja transparenc
 
 ---
 
-## 2. Proyecto integrador: Dossier de Lanzamiento de un Emprendimiento Digital
+## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
 
 ### 1. Título del proyecto
 **Dossier de Lanzamiento de un Emprendimiento Digital**
@@ -127,7 +127,7 @@ Al vender por canales digitales en México, ¿qué práctica refleja transparenc
 Integrar en un solo documento claro, coherente y listo para ejecutarse los aprendizajes de los cinco módulos del curso `AU-BI-102`, aplicando el método **Aprender → Aplicar → Crear** sobre una iniciativa real propia, un negocio familiar en proceso de digitalización o uno de los casos didácticos del curso (*Cocina Práctica Guadalajara*, *Taller Raíz y Papel*, *ProfeMate en Línea*, *Salsas Don Aurelio* o *ArreglaTech Barrio*).
 
 ### 3. Ponderación y alcance
-- **Peso en la calificación final:** **40 %** (evaluado sobre 100 puntos con la rúbrica de la Sección 3).
+- **Carácter formativo:** Práctica opcional de aprendizaje sin entrega obligatoria ni revisión humana. La acreditación se realiza en la **Evaluación final** (10 preguntas, mínimo 7/10).
 - **Costo obligatorio adicional de herramientas:** **$0 MXN** (100 % elaborable con herramientas gratuitas como Google Docs, Google Sheets o LibreOffice; **no** exige pagar software, dominios, licencias ni anuncios).
 
 ### 4. Estructura obligatoria (8 apartados)
@@ -159,7 +159,7 @@ El entregable debe presentar de manera ordenada y coherente los siguientes **8 a
 
 ---
 
-## 3. Rúbrica de evaluación del proyecto integrador (100 puntos)
+## 3. Criterios de autoevaluación para tu práctica opcional
 
 | Criterio de evaluación | Excelente (100 % del puntaje) | Competente (80 % del puntaje) | En desarrollo (55 % del puntaje) | Inicial (25 % o menos) | Puntaje máximo |
 | :--- | :--- | :--- | :--- | :--- | :---: |

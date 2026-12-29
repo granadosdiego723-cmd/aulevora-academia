@@ -21,7 +21,7 @@
 - **Resultados de aprendizaje del módulo:**
   1. Explicar por qué ocurren las alucinaciones (confabulaciones) y otras limitaciones técnicas de la IA generativa, aplicando una rutina sistemática de verificación.
   2. Aplicar reglas prácticas de privacidad, protección de datos personales, seguridad básica y respeto a la autoría al utilizar herramientas de IA.
-  3. Integrar principios internacionales de IA ética y responsable (UNESCO, OECD y NIST) en la toma de decisiones cotidianas y en el diseño del proyecto integrador.
+  3. Integrar principios internacionales de IA ética y responsable (UNESCO, OECD y NIST) en la toma de decisiones cotidianas y en el diseño del práctica integradora opcional.
 
 ---
 
@@ -31,7 +31,7 @@ Saber qué puede hacer la inteligencia artificial es solo la mitad de la alfabet
 
 Los principales marcos internacionales coinciden en este punto. El **NIST AI RMF 1.0 (2023)** y su perfil específico para IA generativa **NIST AI 600-1 (2024)** destacan riesgos concretos como las confabulaciones, la pérdida de integridad de la información, la exposición de datos privados, los sesgos y la sobredependencia humana. Por su parte, la **UNESCO (2021; 2024)** y la **OECD (2019; actualizada en 2024)** insisten en que la tecnología debe servir a la dignidad humana, los derechos fundamentales, la transparencia, la equidad y la sostenibilidad ambiental.
 
-**Relación con el recorrido del curso:** Este módulo culmina el ciclo formativo del curso en la transición **Aplicar → Crear**. Te dota del escudo crítico y ético indispensable para completar con excelencia el **Proyecto Integrador** y el **Examen Final** ubicados en el archivo de evaluaciones.
+**Relación con el recorrido del curso:** Este módulo culmina el ciclo formativo del curso en la transición **Aplicar → Crear**. Te dota del escudo crítico y ético indispensable para completar con excelencia la **Evaluación final** ubicados en el archivo de evaluaciones.
 
 ---
 
@@ -193,7 +193,7 @@ Como usuario inicial, dos temas éticos adicionales merecen atención especial:
 #### 8. Resumen de ideas esenciales
 - Los marcos internacionales (UNESCO, 2021/2024; OECD, 2019/2024; NIST, 2023/2024) coinciden en situar la dignidad humana, la equidad, la privacidad, la transparencia, la sostenibilidad y la rendición de cuentas en el centro de la IA.
 - La **supervisión humana** garantiza que ninguna máquina sustituya la responsabilidad moral y legal de las personas.
-- El **uso proporcional**, la revisión de sesgos y la verificación sistemática convierten a cualquier principiante en un usuario verdaderamente responsable y preparado para crear su proyecto integrador.
+- El **uso proporcional**, la revisión de sesgos y la verificación sistemática convierten a cualquier principiante en un usuario verdaderamente responsable y preparado para crear su práctica integradora opcional.
 
 #### 9. Referencias de respaldo
 - NIST (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*.
@@ -334,7 +334,7 @@ En este sexto y último módulo completaste tu formación inicial en inteligenci
 - Supervisión y rendición de cuentas humanas
 
 ### Qué debe dominar el estudiante al finalizar el curso
-Antes de presentar tu **Examen Final** y desarrollar el **Proyecto Integrador** (en `07_EVALUACIONES_Y_PROYECTO.md`), confirma que puedes:
+Antes de presentar tu **Examen Final** y repasar tu práctica opcional (en `07_EVALUACIONES_Y_PROYECTO.md`), confirma que puedes:
 - Explicar qué es una confabulación y cómo verificar cualquier dato o cita producida por una IA.
 - Decidir en segundos qué información nunca debe ingresarse en un chat de IA y cómo anonimizar un caso.
 - Aplicar la lista ética de 5 preguntas antes de entregar o publicar un producto asistido por IA.

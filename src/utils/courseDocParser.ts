@@ -182,7 +182,7 @@ export function extractStudentEvaluationSections(evalMarkdown: string): StudentE
   const findSec = (num: number, regex: RegExp) =>
     sections.find((s) => s.number === num) || sections.find((s) => regex.test(s.heading));
 
-  const project = findSec(2, /proyecto integrador/i);
+  const project = findSec(2, /pr[aá]ctica integradora|proyecto integrador/i);
   const diagnostic = findSec(1, /diagn[oó]stico/i);
   const finalExam = findSec(4, /examen final/i);
 

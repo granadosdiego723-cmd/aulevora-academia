@@ -22,8 +22,8 @@
 | **Nivel académico interno** | AULEVORA 01 STARTER (Nivel inicial, sin prerrequisitos previos de diseño) |
 | **Modalidad** | Autogestiva y en línea |
 | **Duración total estimada** | 12 horas (6 módulos × 2 horas por módulo) |
-| **Estructura didáctica** | 6 módulos, 18 lecciones (3 lecciones por módulo), 6 actividades prácticas, 6 evaluaciones modulares, 1 examen diagnóstico, 1 proyecto integrador y 1 examen final |
-| **Enfoque metodológico** | Aprender (fundamentos conceptuales verificados) → Aplicar (ejercicios prácticos guiados) → Crear (proyecto integrador de identidad visual básica) |
+| **Estructura didáctica** | 6 módulos, 18 lecciones (3 lecciones por módulo), 6 actividades prácticas, 6 evaluaciones modulares, 1 examen diagnóstico, 1 práctica integradora opcional y 1 examen final |
+| **Enfoque metodológico** | Aprender (fundamentos conceptuales verificados) → Aplicar (ejercicios prácticos guiados) → Crear (práctica integradora opcional de identidad visual básica) |
 | **Herramientas de práctica** | 100 % realizable con herramientas gratuitas: Canva (plan gratuito) como opción de iniciación rápida, con transferencia directa de todos los fundamentos a Figma (plan gratuito), Penpot (código abierto), Inkscape (código abierto), GIMP (código abierto) y Photopea (versión web gratuita) |
 | **Idioma** | Español (con terminología técnica estándar en inglés cuando es de uso internacional en la industria, como *serif*, *sans-serif*, *kerning*, *RGB*, *CMYK*, *SVG*) |
 | **Fecha de verificación documental** | `2026-12-26` |
@@ -134,26 +134,22 @@ Cada módulo tiene una duración estimada de **2 horas (120 minutos)** distribui
 | **Módulo 4** | Teoría del Color, Armonía y Accesibilidad Visual | 4.1 Fundamentos del color: círculo cromático, propiedades y contexto<br>4.2 Armonías cromáticas y construcción de paletas equilibradas<br>4.3 Contraste accesible y estándares W3C WCAG 2.2 | Construcción y auditoría WCAG 2.2 de una paleta de 5 colores | **2 h** (120 min) |
 | **Módulo 5** | Composición de Imágenes, Gráficos Vectoriales y Formatos de Exportación | 5.1 Composición fotográfica, encuadre y relación texto-imagen<br>5.2 Raster vs. vectorial, resolución (PPI/DPI) y modelos RGB vs. CMYK<br>5.3 Formatos de archivo y exportación profesional (PNG, JPG, SVG, PDF) | Producción y exportación multiformato con ficha técnica de control | **2 h** (120 min) |
 | **Módulo 6** | Creación de Piezas Gráficas e Identidad Visual Básica | 6.1 Componentes de un sistema de identidad visual básica<br>6.2 Diseño de piezas gráficas coherentes para múltiples canales<br>6.3 Control de calidad visual y transferencia entre herramientas gratuitas | Mini tablero de identidad y adaptación de campaña a dos formatos | **2 h** (120 min) |
-| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades prácticas + Proyecto integrador** | **12 h** |
+| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades prácticas + Práctica integradora opcional** | **12 h** |
 
 ---
 
-## 11. Sistema de evaluación unificado
+## 11. Sistema de evaluación
 
-La evaluación en `AU-DS-101` es formativa y sumativa, orientada a verificar tanto la comprensión conceptual como la capacidad de producir piezas gráficas reales y técnicamente correctas.
+El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Digital**, sin proyectos finales obligatorios, sin carga manual de archivos ni espera por revisión humana:
 
-| Componente evaluativo | Instrumentos incluidos | Peso sobre la calificación final |
-| :--- | :--- | :---: |
-| **1. Actividades prácticas modulares** | 6 actividades prácticas (1 por módulo, valor de 5 % cada una) | **30 %** |
-| **2. Evaluaciones de conocimientos** | 6 evaluaciones modulares de 5 preguntas (15 % en conjunto) + Examen final integrador de 20 preguntas (15 %) | **30 %** |
-| **3. Proyecto integrador** | *Identidad Visual Básica y Kit de Piezas Gráficas para un Proyecto o Emprendimiento*, evaluado con rúbrica de 100 puntos | **40 %** |
-| **Total** | **Sistema completo** | **100 %** |
+| Componente | Descripción | Requisito / Peso en avance |
+|---|---|---|
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
+| **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
-- **Evaluación diagnóstica (0 %):** Se realiza antes de iniciar el Módulo 1 para que la persona estudiante identifique su punto de partida. No afecta la calificación final.
-- **Calificación mínima aprobatoria propuesta:** **70 / 100 puntos** (requisito sugerido adicional: obtener al menos 60 % en el proyecto integrador para asegurar la evidencia práctica de competencias).
-- **Naturaleza de la constancia y validez:** Este esquema constituye una **propuesta académica interna** de AULEVORA — Academia Digital para el seguimiento del aprendizaje dentro de su Primera Colección Académica. No sustituye estudios formales ni otorga RVOE, cédula, acreditación oficial ni reconocimiento externo.
-
----
+> **Nota institucional:** La Evaluación final permanece bloqueada hasta completar todos los módulos obligatorios del programa. La constancia acredita la finalización de formación continua privada en AULEVORA — Academia Digital y no constituye un título oficial ni cuenta con Registro de Validez Oficial de Estudios (RVOE).
 
 ## 12. Lista de competencias adquiridas
 
@@ -183,7 +179,7 @@ Marca cada casilla a medida que avances de forma autogestiva por el curso y regi
 | **Módulo 4:** Teoría del color y accesibilidad | [ ] 4.1 [ ] 4.2 [ ] 4.3 | [ ] Actividad M4 | [ ] Quiz M4 (5 preg.) | Quiz: ___ / 5 |
 | **Módulo 5:** Imágenes, vectores y exportación | [ ] 5.1 [ ] 5.2 [ ] 5.3 | [ ] Actividad M5 | [ ] Quiz M5 (5 preg.) | Quiz: ___ / 5 |
 | **Módulo 6:** Piezas gráficas e identidad visual | [ ] 6.1 [ ] 6.2 [ ] 6.3 | [ ] Actividad M6 | [ ] Quiz M6 (5 preg.) | Quiz: ___ / 5 |
-| **Cierre integrador** | — | [ ] Proyecto integrador | [ ] Examen final (20 preg.) | Proyecto: ___ / 100 · Final: ___ / 20 |
+| **Cierre integrador** | — | [ ] Práctica integradora opcional | [ ] Examen final (20 preg.) | Proyecto: ___ / 100 · Final: ___ / 20 |
 
 ---
 

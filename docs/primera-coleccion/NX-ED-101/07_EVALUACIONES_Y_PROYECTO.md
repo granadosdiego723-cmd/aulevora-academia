@@ -5,12 +5,12 @@
 
 ---
 
-# EVALUACIONES Y PROYECTO INTEGRADOR
+# EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
 ## AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo
 
 Este documento concentra cuatro componentes clave del curso:
 1. **Examen diagnóstico inicial** (10 preguntas A–D, formativo, 0%).
-2. **Proyecto integrador** (*Diseño de un Plan Personal de Estudio Basado en Evidencia*, 40% de la calificación final; 9 apartados obligatorios).
+2. **Práctica integradora opcional** (*Diseño de un Plan Personal de Estudio Basado en Evidencia*, 40% de la calificación final; 9 apartados obligatorios).
 3. **Rúbrica analítica de evaluación del proyecto** (4 niveles de desempeño, suma exacta de 100 puntos).
 4. **Examen final integrador** (20 preguntas inéditas A–D distribuidas en los 6 módulos) + **Clave de respuestas separada para el equipo docente**.
 
@@ -122,7 +122,7 @@ Tienes exactamente 4 horas disponibles para aprender un tema antes de una prueba
 
 ---
 
-## 2. Proyecto integrador (40% de la calificación final)
+## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
 
 ### 1. Título del proyecto
 **Diseño de un Plan Personal de Estudio Basado en Evidencia (4 semanas)**
@@ -182,7 +182,7 @@ Tu entregable debe estructurarse exactamente en las siguientes secciones claras:
 
 ---
 
-## 3. Rúbrica analítica de evaluación del Proyecto Integrador (100 puntos)
+## 3. Rúbrica analítica de evaluación del Práctica integradora opcional (100 puntos)
 
 Cada criterio se evalúa en cuatro niveles de desempeño. La suma máxima exacta es **100 puntos** (equivalente al **40%** de la calificación final del curso).
 

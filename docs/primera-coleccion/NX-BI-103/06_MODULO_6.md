@@ -33,7 +33,7 @@ Una de las grandes fortalezas del marketing digital frente a los medios tradicio
 
 **Relación curricular:**
 - **Módulo anterior:** Retoma las métricas introducidas en el **Módulo 5** (impresiones, alcance, frecuencia, clics, CPC) y amplía la medición a todos los canales del curso (redes sociales, SEO, email y web).
-- **Módulo siguiente:** Cierra el temario y prepara directamente la elaboración del **Proyecto Integrador** y el **Examen Final** en `07_EVALUACIONES_Y_PROYECTO.md`.
+- **Módulo siguiente:** Cierra el temario y prepara directamente la elaboración dla **Evaluación final** en `07_EVALUACIONES_Y_PROYECTO.md`.
 
 ---
 
@@ -191,7 +191,7 @@ Para que las metas del plan sean realmente evaluables, se formulan bajo el crite
 #### 4. Desarrollo de los conceptos principales
 
 ##### Arquitectura de un Plan Básico de Marketing Digital en 9 apartados
-Esta estructura es exactamente la base del **Proyecto Integrador** del curso:
+Esta estructura es exactamente la base del **Práctica integradora opcional** del curso:
 1. **Contexto del proyecto y diagnóstico 4P:** Qué ofrece, cómo entrega valor y situación digital actual.
 2. **Objetivo SMART principal (y 2 secundarios):** Metas claras y verificables a 60 o 90 días.
 3. **Público objetivo y *Buyer Persona*:** Necesidades, puntos de dolor, objeciones y canales.

@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Award, Check, Copy, Download, ExternalLink, Loader2, ShieldCheck } from 'lucide-react';
+import { AULEVORA_FAST_SPRING, CERTIFICATE_UNLOCK_VARIANTS } from '../lib/motionSystem';
 import {
   CERTIFICATE_INSTITUTIONAL_DISCLAIMER,
   downloadCertificatePdf,
@@ -27,7 +29,9 @@ export function InstitutionalCertificateCard({
   onVerifyFolio,
   compact = false,
 }: InstitutionalCertificateCardProps) {
+  const prefersReduced = useReducedMotion();
   const [downloading, setDownloading] = useState(false);
+  const [downloadedRecently, setDownloadedRecently] = useState(false);
   const [copied, setCopied] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 
@@ -46,6 +50,8 @@ export function InstitutionalCertificateCard({
         quizTotalQuestions: certificate.quizTotalQuestions,
         quizScorePercent: certificate.quizScorePercent,
       });
+      setDownloadedRecently(true);
+      setTimeout(() => setDownloadedRecently(false), 2600);
     } catch {
       setDownloadError('No se pudo generar el archivo PDF en este momento. Intenta nuevamente.');
     } finally {
@@ -66,7 +72,12 @@ export function InstitutionalCertificateCard({
   const folio = certificate.folio || certificate.verificationCode;
 
   return (
-    <div className="rounded-2xl bg-[#0D111D] border border-[#3B82F6]/40 overflow-hidden shadow-[0_18px_42px_-20px_rgba(37,99,235,0.45)]">
+    <motion.div
+      variants={prefersReduced ? undefined : CERTIFICATE_UNLOCK_VARIANTS}
+      initial={prefersReduced ? false : 'hidden'}
+      animate="visible"
+      className="rounded-2xl bg-[#0D111D] border border-[#3B82F6]/45 overflow-hidden shadow-[0_22px_52px_-22px_rgba(37,99,235,0.48)]"
+    >
       {/* Top Institutional Band */}
       <div className="bg-[#090B14] px-5 py-4 border-b border-[rgba(244,245,250,0.09)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
@@ -151,19 +162,28 @@ export function InstitutionalCertificateCard({
 
         {/* Actions */}
         <div className="flex flex-wrap items-center gap-3 pt-1">
-          <button
+          <motion.button
             type="button"
             disabled={downloading}
+            whileHover={prefersReduced ? undefined : { scale: 1.02 }}
+            whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+            transition={AULEVORA_FAST_SPRING}
             onClick={() => void handleDownload()}
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer disabled:opacity-60"
           >
             {downloading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
+            ) : downloadedRecently ? (
+              <Check className="w-4 h-4 text-[#34D399]" />
             ) : (
               <Download className="w-4 h-4" />
             )}
-            {downloading ? 'Generando constancia PDF...' : 'Descargar constancia en PDF'}
-          </button>
+            {downloading
+              ? 'Generando constancia PDF...'
+              : downloadedRecently
+              ? 'Constancia PDF descargada'
+              : 'Descargar constancia en PDF'}
+          </motion.button>
 
           {onVerifyFolio && (
             <button
@@ -189,6 +209,6 @@ export function InstitutionalCertificateCard({
           {certificate.disclaimer || CERTIFICATE_INSTITUTIONAL_DISCLAIMER}
         </p>
       </div>
-    </div>
+    </motion.div>
   );
 }

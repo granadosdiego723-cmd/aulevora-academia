@@ -176,7 +176,7 @@ Cuando el rostro o las manos varían ligeramente entre una imagen y otra —algo
 ## D. Actividad práctica
 
 - **Nombre:** Hoja de Dirección de Arte y Producción de 3 Fotogramas Clave (*Keyframes*) Consistentes.
-- **Propósito:** Crear la identidad visual de tu proyecto integrador y generar (o estructurar con referencias visuales) un personaje base y al menos 3 fotogramas clave coherentes entre sí.
+- **Propósito:** Crear la identidad visual de tu práctica integradora opcional y generar (o estructurar con referencias visuales) un personaje base y al menos 3 fotogramas clave coherentes entre sí.
 - **Materiales necesarios (gratuitos):** Documento de texto + cualquier generador de imágenes con capa gratuita vigente (o, si no tienes acceso en ese momento, un banco de imágenes con licencia libre verificada para armar tu *moodboard* + prompts estructurados completos).
 - **Instrucciones paso a paso (20 minutos):**
   1. Redacta tu **Hoja de Dirección de Arte** en media página:

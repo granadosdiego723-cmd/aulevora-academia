@@ -331,7 +331,7 @@ export function openToolsGuidePdf(profile: ProgramProfile, courseTitle: string):
       <div>
         <div class="brand">AULEVORA — ACADEMIA DIGITAL · GUÍA DE HERRAMIENTAS</div>
         <h1>${escapeHtml(courseTitle)}</h1>
-        <p class="sub">${escapeHtml(profile.disciplineTag)} · Modalidad 100 % Asíncrona · Proyecto: ${escapeHtml(profile.deliverableLabel)}</p>
+        <p class="sub">${escapeHtml(profile.disciplineTag)} · Modalidad 100 % Asíncrona · Enfoque práctico: ${escapeHtml(profile.deliverableLabel)}</p>
       </div>
       <div class="code">${escapeHtml(profile.code)}</div>
     </div>

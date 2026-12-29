@@ -3,11 +3,11 @@
 
 ---
 
-# EVALUACIONES Y PROYECTO INTEGRADOR FINAL
+# EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
 ## AU-MP-101 — Creación de Videos Digitales desde Cero
 **Escuela:** AULEVORA MEDIA & PRODUCTION | **Nivel:** AULEVORA 01 STARTER | **Modalidad:** Autogestiva y en línea
 
-> **Nota académica:** Los instrumentos de este documento forman parte de la propuesta interna de evaluación de AULEVORA — Academia Digital (30% actividades de módulo, 30% evaluaciones de conocimiento, 40% proyecto integrador; calificación mínima aprobatoria sugerida: 70/100). Esta evaluación es de carácter estrictamente formativo e interno y no implica RVOE ni acreditación oficial externa.
+> **Nota académica:** Los instrumentos de este documento forman parte de la propuesta interna de evaluación de AULEVORA — Academia Digital (30% actividades de módulo, 30% evaluaciones de conocimiento, 40% práctica integradora opcional; calificación mínima aprobatoria sugerida: 70/100). Esta evaluación es de carácter estrictamente formativo e interno y no implica RVOE ni acreditación oficial externa.
 
 ---
 
@@ -99,7 +99,7 @@ Si grabas una explicación junto a una ventana con mucha luz natural diurna, ¿c
 
 ---
 
-## PARTE 2: PROYECTO INTEGRADOR FINAL (40% DE LA CALIFICACIÓN)
+## PARTE 2: PRÁCTICA INTEGRADORA OPCIONAL (SIN ENTREGA OBLIGATORIA)
 
 ### 1. Título del proyecto
 **Microcápsula Audiovisual Digital desde Cero (60 a 90 segundos)**
@@ -121,7 +121,7 @@ Imagina que formas parte del equipo de comunicación o eres creador independient
 8. **Exportación estándar:** archivo final `.mp4` (códec H.264 progresivo, audio AAC-LC 48 kHz estéreo, 1080p, fps nativos consistentes, sin barras negras incrustadas).
 9. **Accesibilidad y adaptación multiplataforma:** entrega de **subtítulos revisados manualmente** (archivo `.srt` o subtítulos abiertos legibles dentro de zona segura) más una **ficha de adaptación** que explique (o muestre opcionalmente en una segunda versión) el ajuste entre 16:9 y 9:16 respetando zonas seguras.
 
-### 5. Entregables obligatorios
+### 5. Actividades prácticas opcionales obligatorios
 El estudiante entregará una carpeta comprimida o conjunto organizado llamado `NXMP101_ProyectoFinal_[Apellido]/` con exactamente cuatro elementos:
 1. **`01_Carpeta_Preproduccion.pdf` (o `.docx`/`.md`):** Ficha de concepto, escaleta, guion audiovisual de dos columnas cronometrado y plan de rodaje/lista de planos.
 2. **`02_Evidencia_Organizacion_y_Timeline.pdf` (o imágenes `.png`/`.jpg`):** Dos capturas de pantalla nítidas: (a) árbol de carpetas organizado del proyecto y (b) línea de tiempo multipista del editor gratuito mostrando *A-roll*, *B-roll*, pista de voz y pista de música.
@@ -150,7 +150,7 @@ Este proyecto evidencia integradamente los **8 resultados de aprendizaje de AU-M
 
 ---
 
-## PARTE 3: RÚBRICA DE EVALUACIÓN DEL PROYECTO INTEGRADOR (100 PUNTOS)
+## PARTE 3: CRITERIOS DE AUTOEVALUACIÓN DE PRÁCTICA OPCIONAL
 
 Cada criterio se evalúa en **4 niveles de desempeño**. La suma máxima exacta de todos los criterios es **100 puntos**.
 

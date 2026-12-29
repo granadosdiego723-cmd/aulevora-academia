@@ -2008,7 +2008,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
       { code: 'M3', title: 'Tipografía legible y combinaciones', topics: ['Familias tipográficas', 'Escala y espaciado', 'Errores comunes'] },
       { code: 'M4', title: 'Teoría y uso práctico del color', topics: ['Rueda cromática y armonías', 'Contraste accesible', 'Psicología y propósito del color'] },
       { code: 'M5', title: 'Imágenes, formatos y exportación', topics: ['Composición fotográfica', 'PNG, JPG, SVG y PDF', 'Buenas prácticas en Canva y otras herramientas'] },
-      { code: 'M6', title: 'Proyecto de identidad visual básica', topics: ['Paleta, tipografía y piezas aplicadas', 'Presentación del portafolio inicial'] },
+      { code: 'M6', title: 'Creación de piezas gráficas e identidad visual básica', topics: ['Paleta, tipografía y piezas aplicadas', 'Control de calidad y exportación profesional'] },
     ],
   },
   'med-edicion-principiantes': {
@@ -2031,7 +2031,7 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
       { code: 'M3', title: 'Encuadres, composición y grabación', topics: ['Tipos de planos', 'Regla de tercios', 'Grabación estable con celular o cámara'] },
       { code: 'M4', title: 'Iluminación y sonido básicos', topics: ['Luz natural y luz de tres puntos', 'Audio claro sin eco', 'Organización de archivos'] },
       { code: 'M5', title: 'Edición, montaje, música y exportación', topics: ['Cortes y ritmo', 'Música y transiciones', 'Adaptación a plataformas digitales'] },
-      { code: 'M6', title: 'Proyecto audiovisual final', topics: ['Producción de pieza completa', 'Revisión técnica y publicación'] },
+      { code: 'M6', title: 'Sonorización, exportación y adaptación multiplataforma', topics: ['Mezcla de voz, música y ritmo', 'Exportación técnica y adaptación a plataformas'] },
     ],
   },
   'biz-marketing-principiantes': {

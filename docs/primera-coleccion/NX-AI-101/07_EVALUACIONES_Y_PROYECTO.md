@@ -3,10 +3,10 @@
 
 ---
 
-# EVALUACIONES Y PROYECTO INTEGRADOR
+# EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
 ## AU-AI-101 — Introducción a la Inteligencia Artificial desde Cero
 
-> **Nota académica:** Este documento reúne el **Examen Diagnóstico** (formativo, sin peso en calificación), el **Proyecto Integrador** (40% de la calificación final), su **Rúbrica analítica (100 puntos)**, el **Examen Final integrador** (20 reactivos inéditos, 15% de la calificación final) y la **Clave de respuestas separada para el equipo docente**. Todo el sistema constituye una propuesta interna de educación continua y no cuenta con RVOE ni acreditación oficial externa.
+> **Nota académica:** Este documento reúne el **Examen Diagnóstico** (formativo, sin peso en calificación), el **Práctica integradora opcional** (40% de la calificación final), su **Rúbrica analítica (100 puntos)**, el **Examen Final integrador** (20 reactivos inéditos, 15% de la calificación final) y la **Clave de respuestas separada para el equipo docente**. Todo el sistema constituye una propuesta interna de educación continua y no cuenta con RVOE ni acreditación oficial externa.
 
 ---
 
@@ -106,7 +106,7 @@ Si entregas un informe escolar o laboral apoyándote en una herramienta de IA y 
 
 ---
 
-## 2. Proyecto integrador (40% de la calificación final)
+## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
 
 ### 1. Nombre del proyecto
 **Mi Copiloto Responsable: Diseño, Prueba y Verificación de un Flujo de Trabajo Práctico con IA (sin herramientas de pago)**
@@ -145,7 +145,7 @@ Integrar los aprendizajes de los seis módulos de `AU-AI-101` mediante la creaci
 - Procesador de textos gratuito (Google Docs, LibreOffice Writer, Microsoft Word Online gratuito o editor de texto/Markdown) o cuaderno organizado.
 - Acceso gratuito a un navegador web y a un asistente de IA generativa en su modalidad gratuita (sin costo obligatorio), más fuentes abiertas confiables para verificación (enciclopedias académicas, sitios oficiales institucionales o apuntes propios).
 
-### 6. Entregables
+### 6. Elementos sugeridos para tu práctica opcional
 Un único documento ordenado (en PDF, DOCX o Markdown) titulado `Proyecto_Integrador_NX-AI-101_[TuNombre]`, integrado por 5 secciones breves y claras:
 1. **Ficha del problema y criterio tecnológico** (necesidad, destinatario, división IA vs. herramienta tradicional vs. juicio humano, y medidas del Semáforo de Datos).
 2. **Cadena iterativa de 3 prompts** (Prompt 1, Prompt 2 con técnica oficial aplicada y Prompt 3 de refinamiento, explicando qué mejoró en cada iteración).
@@ -174,7 +174,7 @@ El proyecto se evalúa sobre **100 puntos** (equivalentes al **40%** de la calif
 - **Bitácora V-E-R (extracto):** (1) Se verificó que la definición de energía geotérmica coincidía con el libro de texto; (2) se eliminó un porcentaje inventado que la IA había añadido sobre producción mundial; (3) se corrigió una redacción confusa sobre energía biomasa.
 - **Producto final:** Guía limpia de 1.5 páginas con tabla resumen, 5 tarjetas corregidas, 3 preguntas de autoevaluación y nota de transparencia clara.
 
-### 9. Reflexión final (obligatoria en el entregable)
+### 9. Reflexión final de autoevaluación
 Incluye al cierre de tu documento respuestas honestas de 3 a 5 líneas por pregunta:
 1. ¿Qué diferencia concreta notaste entre pedir algo de forma rápida y aplicar prompts estructurados con iteración y texto de referencia?
 2. ¿Qué error, omisión, sesgo o limitación detectaste durante la verificación y cómo cambió tu resultado al corregirlo?
@@ -182,7 +182,7 @@ Incluye al cierre de tu documento respuestas honestas de 3 a 5 líneas por pregu
 
 ---
 
-## 3. Rúbrica de evaluación del proyecto integrador (100 puntos exactos)
+## 3. Criterios de autoevaluación para tu práctica opcional
 
 | Criterio de evaluación | Excelente (100% del criterio) | Satisfactorio (80% del criterio) | En desarrollo (55% del criterio) | Inicial / Insuficiente (25% o menos) | Puntaje máximo |
 | :--- | :--- | :--- | :--- | :--- | :---: |

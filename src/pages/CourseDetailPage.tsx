@@ -5,7 +5,7 @@ import { getCourseById, getSchoolById } from '../data/academyData';
 import { getBridgeByCatalogCourseId, type CollectionCourseCode } from '../data/collectionBridge';
 import { getProgramProfile, openToolsGuidePdf } from '../data/programProfiles';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
-import { NEXUS_EASE } from '../components/MotionPrimitives';
+import { MaskedEditorialHeading, NEXUS_EASE } from '../components/MotionPrimitives';
 import { DisciplineVisualArtwork } from '../components/DisciplineVisualArtwork';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { buildCourseWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
@@ -54,14 +54,6 @@ export function CourseDetailPage({
 
   return (
     <div className="relative overflow-x-clip">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-[640px] h-[420px] opacity-20 blur-[140px]"
-        style={{
-          background: `radial-gradient(circle, ${school.accentHex}88 0%, rgba(118,83,214,0.3) 55%, transparent 75%)`,
-        }}
-      />
-
       <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8 py-14 space-y-16">
         {/* Breadcrumb Back */}
         <button
@@ -82,12 +74,12 @@ export function CourseDetailPage({
                 <span aria-hidden="true">·</span> {school.name}{' '}
                 <span aria-hidden="true">·</span> {course.category}
               </p>
-              <h1
+              <MaskedEditorialHeading
+                as="h1"
                 className="font-display font-bold tracking-tight text-[#F4F5FA] leading-[1.06]"
-                style={{ fontSize: 'clamp(2.15rem, 4vw, 3.5rem)' }}
               >
-                {course.title}
-              </h1>
+                <span style={{ fontSize: 'clamp(2.15rem, 4vw, 3.5rem)' }}>{course.title}</span>
+              </MaskedEditorialHeading>
               <p className="text-base text-[#9BA3BE] leading-relaxed max-w-[62ch]">
                 {course.description}
               </p>

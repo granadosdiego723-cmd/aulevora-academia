@@ -1,11 +1,11 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de **AULEVORA — Academia Digital** para el curso `AU-BI-103`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Aviso institucional:** Los instrumentos de evaluación, el práctica integradora opcional y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de **AULEVORA — Academia Digital** para el curso `AU-BI-103`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
 
 ---
 
-# EVALUACIONES Y PROYECTO INTEGRADOR
+# EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
 ## Marketing Digital para Principiantes (`AU-BI-103`)
 
 ---
@@ -88,7 +88,7 @@
 
 ---
 
-## 2. Proyecto integrador: Plan Básico de Marketing Digital para un Emprendimiento o Negocio Local
+## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
 
 ### 1. Título del proyecto
 **Plan Básico de Marketing Digital para un Emprendimiento o Negocio Local**
@@ -97,7 +97,7 @@
 Integrar en un documento práctico, coherente y realizable los aprendizajes de los seis módulos del curso `AU-BI-103`, aplicando el método **Aprender → Aplicar → Crear** sobre un emprendimiento real del estudiante, un proyecto profesional independiente o uno de los casos didácticos mexicanos del curso (*Café del Callejón*, *Barro y Mano*, *Horno de Masa Madre Tapatío*, *Estudio Movimiento Regio* o *Botánica Urbana CDMX*).
 
 ### 3. Ponderación y alcance
-- **Peso en la calificación final:** **40 %** (evaluado sobre 100 puntos mediante la rúbrica de la Sección 3).
+- **Carácter formativo:** Práctica opcional de aprendizaje sin entrega obligatoria ni revisión humana. La acreditación se realiza en la **Evaluación final** (10 preguntas, mínimo 7/10).
 - **Costo obligatorio de herramientas:** **$0 MXN** (100 % elaborable con procesador de textos y hoja de cálculo gratuitos; **no** se requiere pagar software ni invertir dinero real en anuncios).
 
 ### 4. Requisitos y herramientas sugeridas (gratuitas)
@@ -137,7 +137,7 @@ El entregable debe incluir de forma ordenada los siguientes **9 apartados**:
 
 ---
 
-## 3. Rúbrica de evaluación del proyecto integrador (100 puntos)
+## 3. Criterios de autoevaluación para tu práctica opcional
 
 | Criterio de evaluación | Excelente (100 % del puntaje) | Competente (80 % del puntaje) | En desarrollo (55 % del puntaje) | Inicial (25 % o menos) | Puntaje máximo |
 | :--- | :--- | :--- | :--- | :--- | :---: |

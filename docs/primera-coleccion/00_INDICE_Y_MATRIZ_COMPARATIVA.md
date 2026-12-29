@@ -18,7 +18,7 @@
 | **Modalidad** | Autogestiva y en línea |
 | **Idioma** | Español claro, profesional y natural |
 | **Duración por curso** | 12 horas (6 módulos × 2 horas) · **60 horas totales** en la colección |
-| **Sistema de evaluación unificado** | Actividades y prácticas de módulos: **30 %** · Evaluaciones de módulos: **30 %** · Proyecto integrador: **40 %** · Calificación mínima propuesta: **70/100** (propuesta académica interna) |
+| **Sistema de evaluación unificado** | Actividades y prácticas de módulos: **30 %** · Evaluaciones de módulos: **30 %** · Práctica integradora opcional: **40 %** · Calificación mínima propuesta: **70/100** (propuesta académica interna) |
 | **Fecha de consulta documental** | `2026-12-26` |
 | **Integración AULEVORA CAMPUS** | Esquema conceptual JSON validado por curso (`nexus-campus-schema.json`), sin alterar backend, autenticación, roles, reglas de seguridad, cuentas ni datos existentes. |
 
@@ -26,13 +26,13 @@
 
 ## 2. Matriz Comparativa de la Primera Colección
 
-| Código | Escuela | Nombre | Duración | N.º de módulos | Resultados de aprendizaje | Proyecto final | N.º de actividades | N.º de evaluaciones | Estado de verificación documental |
+| Código | Escuela | Nombre | Duración | N.º de módulos | Resultados de aprendizaje | Práctica opcional de cierre | N.º de actividades | N.º de evaluaciones | Estado de verificación documental |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :---: | :---: | :--- |
-| **AU-AI-101** | AULEVORA & TECHNOLOGY | Introducción a la Inteligencia Artificial desde Cero | 12 h | 6 (18 lecciones) | 8 medibles | *Mi Copiloto Responsable: Diseño, Prueba y Verificación de un Flujo de Trabajo Práctico con IA (sin herramientas de pago)* | 6 modulares + 1 proyecto integrador | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 12 fuentes primarias oficiales (UNESCO, OECD —con nota de URL actualizada—, NIST, Google AI/Developers, Microsoft Learn, OpenAI, Anthropic, Univ. of Helsinki). |
-| **AU-ED-101** | AULEVORA EDUCATION & HUMAN DEVELOPMENT | Técnicas de Estudio y Aprendizaje Efectivo | 12 h | 6 (18 lecciones) | 7 medibles | *Diseño de un Plan Personal de Estudio Basado en Evidencia (4 semanas)* | 6 modulares + 1 proyecto integrador | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 17 fuentes primarias e institucionales (IES/WWC, AERO, CMU —verificada ruta activa `spacedopractice`—, Dunlosky et al., Roediger & Karpicke, EEF, Cornell LSC, Bjork, Cepeda et al., Pashler et al., Urry et al., Rasch & Born). Clasificación epistemológica explícita en las 18 lecciones. |
-| **AU-DS-101** | AULEVORA DESIGN & CREATIVE | Fundamentos del Diseño Gráfico desde Cero | 12 h | 6 (18 lecciones) | 7 medibles | *Identidad Visual Básica y Kit de Piezas Gráficas para un Proyecto o Emprendimiento* | 6 modulares + 1 proyecto integrador | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 12 fuentes oficiales y bibliografía clásica verificada (Canva Design School —con nota de redirección a `designlearning`—, Canva Help Free vs. Pro sin inventar precios, W3C WCAG 2.2, Google Fonts Knowledge, Adobe Color/Docs, IxDF, MDN, WebAIM, Lupton, Williams). |
-| **AU-MP-101** | AULEVORA MEDIA & PRODUCTION | Creación de Videos Digitales desde Cero | 12 h | 6 (18 lecciones) | 8 medibles | *Microcápsula Audiovisual Digital desde Cero (60 a 90 segundos)* | 6 modulares + 1 proyecto integrador | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 13 fuentes oficiales y educativas (Adobe Learn/Help —con nota de consolidación de ruta regional `ph_fil`—, YouTube Help, Creative Commons, W3C WAI, Blackmagic DaVinci Resolve Free vs. Studio, Shotcut, Kdenlive, OpenShot, BBC Academy, LibreTexts). |
-| **AU-BI-103** | AULEVORA BUSINESS & INNOVATION | Marketing Digital para Principiantes | 12 h | 6 (18 lecciones) | 7 medibles | *Plan Básico de Marketing Digital para un Emprendimiento o Negocio Local* | 6 modulares + 1 proyecto integrador | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 15 fuentes primarias y marco mexicano (HubSpot Academy EN/ES, AMA, CMI, Google Search Central/Analytics/Ads/Business Profile, Meta Business Help, Mailchimp, Brevo, LFPDPPP DOF 2010/2025, PROFECO/LFPC). Cero estadísticas de mercado inventadas. |
+| **AU-AI-101** | AULEVORA & TECHNOLOGY | Introducción a la Inteligencia Artificial desde Cero | 12 h | 6 (18 lecciones) | 8 medibles | *Mi Copiloto Responsable: Diseño, Prueba y Verificación de un Flujo de Trabajo Práctico con IA (sin herramientas de pago)* | 6 modulares + 1 práctica integradora opcional | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 12 fuentes primarias oficiales (UNESCO, OECD —con nota de URL actualizada—, NIST, Google AI/Developers, Microsoft Learn, OpenAI, Anthropic, Univ. of Helsinki). |
+| **AU-ED-101** | AULEVORA EDUCATION & HUMAN DEVELOPMENT | Técnicas de Estudio y Aprendizaje Efectivo | 12 h | 6 (18 lecciones) | 7 medibles | *Diseño de un Plan Personal de Estudio Basado en Evidencia (4 semanas)* | 6 modulares + 1 práctica integradora opcional | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 17 fuentes primarias e institucionales (IES/WWC, AERO, CMU —verificada ruta activa `spacedopractice`—, Dunlosky et al., Roediger & Karpicke, EEF, Cornell LSC, Bjork, Cepeda et al., Pashler et al., Urry et al., Rasch & Born). Clasificación epistemológica explícita en las 18 lecciones. |
+| **AU-DS-101** | AULEVORA DESIGN & CREATIVE | Fundamentos del Diseño Gráfico desde Cero | 12 h | 6 (18 lecciones) | 7 medibles | *Identidad Visual Básica y Kit de Piezas Gráficas para un Proyecto o Emprendimiento* | 6 modulares + 1 práctica integradora opcional | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 12 fuentes oficiales y bibliografía clásica verificada (Canva Design School —con nota de redirección a `designlearning`—, Canva Help Free vs. Pro sin inventar precios, W3C WCAG 2.2, Google Fonts Knowledge, Adobe Color/Docs, IxDF, MDN, WebAIM, Lupton, Williams). |
+| **AU-MP-101** | AULEVORA MEDIA & PRODUCTION | Creación de Videos Digitales desde Cero | 12 h | 6 (18 lecciones) | 8 medibles | *Microcápsula Audiovisual Digital desde Cero (60 a 90 segundos)* | 6 modulares + 1 práctica integradora opcional | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 13 fuentes oficiales y educativas (Adobe Learn/Help —con nota de consolidación de ruta regional `ph_fil`—, YouTube Help, Creative Commons, W3C WAI, Blackmagic DaVinci Resolve Free vs. Studio, Shotcut, Kdenlive, OpenShot, BBC Academy, LibreTexts). |
+| **AU-BI-103** | AULEVORA BUSINESS & INNOVATION | Marketing Digital para Principiantes | 12 h | 6 (18 lecciones) | 7 medibles | *Plan Básico de Marketing Digital para un Emprendimiento o Negocio Local* | 6 modulares + 1 práctica integradora opcional | 8 instrumentos (1 diagnóstico [10], 6 modulares [30], 1 final [20] = **60 reactivos**) | **Verificado (`2026-12-26`)**: 15 fuentes primarias y marco mexicano (HubSpot Academy EN/ES, AMA, CMI, Google Search Central/Analytics/Ads/Business Profile, Meta Business Help, Mailchimp, Brevo, LFPDPPP DOF 2010/2025, PROFECO/LFPC). Cero estadísticas de mercado inventadas. |
 
 ### Totales consolidados de la colección
 - **Cursos completos:** 5 (en orden obligatorio: `AU-AI-101`, `AU-ED-101`, `AU-DS-101`, `AU-MP-101`, `AU-BI-103`)
@@ -52,7 +52,7 @@
 - Manual general, perfiles, competencias y seguimiento: [`AU-AI-101/00_MANUAL_GENERAL.md`](./AU-AI-101/00_MANUAL_GENERAL.md)
 - Módulos 1 a 6:
   - [`01_MODULO_1.md`](./AU-AI-101/01_MODULO_1.md) · [`02_MODULO_2.md`](./AU-AI-101/02_MODULO_2.md) · [`03_MODULO_3.md`](./AU-AI-101/03_MODULO_3.md) · [`04_MODULO_4.md`](./AU-AI-101/04_MODULO_4.md) · [`05_MODULO_5.md`](./AU-AI-101/05_MODULO_5.md) · [`06_MODULO_6.md`](./AU-AI-101/06_MODULO_6.md)
-- Diagnóstico, Proyecto Integrador, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-AI-101/07_EVALUACIONES_Y_PROYECTO.md`](./AU-AI-101/07_EVALUACIONES_Y_PROYECTO.md)
+- Diagnóstico, Práctica integradora opcional, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-AI-101/07_EVALUACIONES_Y_PROYECTO.md`](./AU-AI-101/07_EVALUACIONES_Y_PROYECTO.md)
 - Glosario, Bibliografía y Continuidad: [`AU-AI-101/08_GLOSARIO_Y_BIBLIOGRAFIA.md`](./AU-AI-101/08_GLOSARIO_Y_BIBLIOGRAFIA.md)
 - Esquema conceptual AULEVORA CAMPUS: [`AU-AI-101/nexus-campus-schema.json`](./AU-AI-101/nexus-campus-schema.json)
 
@@ -61,7 +61,7 @@
 - Manual general, perfiles, competencias y seguimiento: [`AU-ED-101/00_MANUAL_GENERAL.md`](./AU-ED-101/00_MANUAL_GENERAL.md)
 - Módulos 1 a 6:
   - [`01_MODULO_1.md`](./AU-ED-101/01_MODULO_1.md) · [`02_MODULO_2.md`](./AU-ED-101/02_MODULO_2.md) · [`03_MODULO_3.md`](./AU-ED-101/03_MODULO_3.md) · [`04_MODULO_4.md`](./AU-ED-101/04_MODULO_4.md) · [`05_MODULO_5.md`](./AU-ED-101/05_MODULO_5.md) · [`06_MODULO_6.md`](./AU-ED-101/06_MODULO_6.md)
-- Diagnóstico, Proyecto Integrador, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-ED-101/07_EVALUACIONES_Y_PROYECTO.md`](./AU-ED-101/07_EVALUACIONES_Y_PROYECTO.md)
+- Diagnóstico, Práctica integradora opcional, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-ED-101/07_EVALUACIONES_Y_PROYECTO.md`](./AU-ED-101/07_EVALUACIONES_Y_PROYECTO.md)
 - Glosario, Bibliografía y Continuidad: [`AU-ED-101/08_GLOSARIO_Y_BIBLIOGRAFIA.md`](./AU-ED-101/08_GLOSARIO_Y_BIBLIOGRAFIA.md)
 - Esquema conceptual AULEVORA CAMPUS: [`AU-ED-101/nexus-campus-schema.json`](./AU-ED-101/nexus-campus-schema.json)
 
@@ -70,7 +70,7 @@
 - Manual general, perfiles, competencias y seguimiento: [`AU-DS-101/00_MANUAL_GENERAL.md`](./AU-DS-101/00_MANUAL_GENERAL.md)
 - Módulos 1 a 6:
   - [`01_MODULO_1.md`](./AU-DS-101/01_MODULO_1.md) · [`02_MODULO_2.md`](./AU-DS-101/02_MODULO_2.md) · [`03_MODULO_3.md`](./AU-DS-101/03_MODULO_3.md) · [`04_MODULO_4.md`](./AU-DS-101/04_MODULO_4.md) · [`05_MODULO_5.md`](./AU-DS-101/05_MODULO_5.md) · [`06_MODULO_6.md`](./AU-DS-101/06_MODULO_6.md)
-- Diagnóstico, Proyecto Integrador, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-DS-101/07_EVALUACIONES_Y_PROYECTO.md`](./AU-DS-101/07_EVALUACIONES_Y_PROYECTO.md)
+- Diagnóstico, Práctica integradora opcional, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-DS-101/07_EVALUACIONES_Y_PROYECTO.md`](./AU-DS-101/07_EVALUACIONES_Y_PROYECTO.md)
 - Glosario, Bibliografía y Continuidad: [`AU-DS-101/08_GLOSARIO_Y_BIBLIOGRAFIA.md`](./AU-DS-101/08_GLOSARIO_Y_BIBLIOGRAFIA.md)
 - Esquema conceptual AULEVORA CAMPUS: [`AU-DS-101/nexus-campus-schema.json`](./AU-DS-101/nexus-campus-schema.json)
 
@@ -79,7 +79,7 @@
 - Manual general, perfiles, competencias y seguimiento: [`AU-MP-101/00_MANUAL_GENERAL.md`](./AU-MP-101/00_MANUAL_GENERAL.md)
 - Módulos 1 a 6:
   - [`01_MODULO_1.md`](./AU-MP-101/01_MODULO_1.md) · [`02_MODULO_2.md`](./AU-MP-101/02_MODULO_2.md) · [`03_MODULO_3.md`](./AU-MP-101/03_MODULO_3.md) · [`04_MODULO_4.md`](./AU-MP-101/04_MODULO_4.md) · [`05_MODULO_5.md`](./AU-MP-101/05_MODULO_5.md) · [`06_MODULO_6.md`](./AU-MP-101/06_MODULO_6.md)
-- Diagnóstico, Proyecto Integrador, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-MP-101/07_EVALUACIONES_Y_PROYECTO.md`](./AU-MP-101/07_EVALUACIONES_Y_PROYECTO.md)
+- Diagnóstico, Práctica integradora opcional, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-MP-101/07_EVALUACIONES_Y_PROYECTO.md`](./AU-MP-101/07_EVALUACIONES_Y_PROYECTO.md)
 - Glosario, Bibliografía y Continuidad: [`AU-MP-101/08_GLOSARIO_Y_BIBLIOGRAFIA.md`](./AU-MP-101/08_GLOSARIO_Y_BIBLIOGRAFIA.md)
 - Esquema conceptual AULEVORA CAMPUS: [`AU-MP-101/nexus-campus-schema.json`](./AU-MP-101/nexus-campus-schema.json)
 
@@ -88,7 +88,7 @@
 - Manual general, perfiles, competencias y seguimiento: [`AU-BI-103/00_MANUAL_GENERAL.md`](./AU-BI-103/00_MANUAL_GENERAL.md)
 - Módulos 1 a 6:
   - [`01_MODULO_1.md`](./AU-BI-103/01_MODULO_1.md) · [`02_MODULO_2.md`](./AU-BI-103/02_MODULO_2.md) · [`03_MODULO_3.md`](./AU-BI-103/03_MODULO_3.md) · [`04_MODULO_4.md`](./AU-BI-103/04_MODULO_4.md) · [`05_MODULO_5.md`](./AU-BI-103/05_MODULO_5.md) · [`06_MODULO_6.md`](./AU-BI-103/06_MODULO_6.md)
-- Diagnóstico, Proyecto Integrador, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-BI-103/07_EVALUACIONES_Y_PROYECTO.md`](./AU-BI-103/07_EVALUACIONES_Y_PROYECTO.md)
+- Diagnóstico, Práctica integradora opcional, Rúbrica (100 pts), Examen Final y Clave Docente: [`AU-BI-103/07_EVALUACIONES_Y_PROYECTO.md`](./AU-BI-103/07_EVALUACIONES_Y_PROYECTO.md)
 - Glosario, Bibliografía y Continuidad: [`AU-BI-103/08_GLOSARIO_Y_BIBLIOGRAFIA.md`](./AU-BI-103/08_GLOSARIO_Y_BIBLIOGRAFIA.md)
 - Esquema conceptual AULEVORA CAMPUS: [`AU-BI-103/nexus-campus-schema.json`](./AU-BI-103/nexus-campus-schema.json)
 
@@ -96,7 +96,7 @@
 
 ## 4. Informe de Control de Calidad Académica y Verificación Documental
 
-1. **Integridad estructural (100 %):** Los 50 archivos de la colección (10 por curso) superaron la verificación automatizada de estructura: todos los módulos contienen secciones A–F y 3 lecciones con sus 9 apartados completos; todos los cuadernillos de evaluación contienen diagnóstico (10), proyecto integrador (9 apartados), rúbrica (suma exacta = 100 puntos), examen final inédito (20) y clave docente separada; todos los glosarios superan el mínimo de 20 términos (25–29).
+1. **Integridad estructural (100 %):** Los 50 archivos de la colección (10 por curso) superaron la verificación automatizada de estructura: todos los módulos contienen secciones A–F y 3 lecciones con sus 9 apartados completos; todos los cuadernillos de evaluación contienen diagnóstico (10), práctica integradora opcional (9 apartados), rúbrica (suma exacta = 100 puntos), examen final inédito (20) y clave docente separada; todos los glosarios superan el mínimo de 20 términos (25–29).
 2. **Normalización para AULEVORA CAMPUS (100 %):** Los 5 archivos `nexus-campus-schema.json` fueron auditados y normalizados para cumplir al 100 % con las claves exigidas en curso (`course_id`, `course_code`, `title`, `school`, `level`, `description`, `objectives`, `duration_hours`, `prerequisites`, `modules`, `lessons`, `activities`, `assessments`, `final_project`, `rubric`, `glossary`, `references`, `completion_requirements`), módulo (`module_id`, `title`, `description`, `duration`, `learning_objectives`, `lessons`, `activity`, `quiz`, `references`) y lección (`lesson_id`, `title`, `content`, `examples`, `key_concepts`, `activity`, `references`).
 3. **Transparencia en hallazgos de URLs (`2026-12-26`):**
    - *OECD AI Principles:* la ruta inicial `oecd.org/en/topics/sub-issues/ai-principles.html` redirige/se consolida en la página temática vigente `https://www.oecd.org/en/topics/ai-principles.html` y `https://oecd.ai/`.

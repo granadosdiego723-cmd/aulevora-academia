@@ -213,7 +213,7 @@ Diseñar una paleta cromática armónica de 5 colores con roles definidos para u
 - Herramienta gráfica gratuita (**Canva**, **Figma**, **Penpot** o **Inkscape**) para maquetar la ficha visual de la paleta.
 
 ### Instrucciones paso a paso
-1. **Define el contexto (5 minutos):** Elige el mismo tema trabajado en el Módulo 3 (o el emprendimiento que desarrollarás en tu Proyecto Integrador) y anota 3 adjetivos de personalidad deseados (por ejemplo: *cercano, sostenible, claro*).
+1. **Define el contexto (5 minutos):** Elige el mismo tema trabajado en el Módulo 3 (o el emprendimiento que desarrollarás en tu Práctica integradora opcional) y anota 3 adjetivos de personalidad deseados (por ejemplo: *cercano, sostenible, claro*).
 2. **Genera tu armonía en Adobe Color (10 minutos):** Selecciona una armonía (monocromática, análoga, complementaria o complementaria dividida) y define exactamente **5 colores con rol asignado**, registrando su código **HEX**:
    - Color 1: Neutro claro (fondo principal)
    - Color 2: Neutro oscuro (texto principal)

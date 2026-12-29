@@ -16,9 +16,9 @@ import {
   MagneticButton,
 } from './components/CinematicPrimitives';
 import {
-  AtmosphericBackdrop,
-  resolveAtmosphericVariant,
-} from './components/AtmosphericBackdrop';
+  EditorialArchitecturalBackdrop,
+  resolveEditorialBackdropVariant,
+} from './components/EditorialArchitecturalBackdrop';
 import { HomePage } from './pages/HomePage';
 
 // Route-level code splitting for faster initial page load
@@ -269,11 +269,11 @@ function NexusAppShell() {
       ? `verificar-${verifyFolio ?? 'search'}`
       : route;
 
-  const atmosphericVariant = resolveAtmosphericVariant(route);
+  const backdropVariant = resolveEditorialBackdropVariant(route);
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#060913] text-[#F4F5FA]">
-      <AtmosphericBackdrop variant={atmosphericVariant} />
+    <div className="relative min-h-screen flex flex-col bg-[#05070E] text-[#F4F5FA]">
+      <EditorialArchitecturalBackdrop variant={backdropVariant} />
       <CinematicCursor />
       {!isPortalRoute && <ScrollProgressBar />}
 

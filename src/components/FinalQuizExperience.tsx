@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AULEVORA_EASE, AULEVORA_FAST_SPRING, QUIZ_QUESTION_VARIANTS } from '../lib/motionSystem';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -56,6 +58,7 @@ export function FinalQuizExperience({
   onQuizCompleted,
   onVerifyFolio,
 }: FinalQuizExperienceProps) {
+  const prefersReduced = useReducedMotion();
   const [stage, setStage] = useState<QuizStage>('intro');
   const [loadingQuiz, setLoadingQuiz] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -64,9 +67,17 @@ export function FinalQuizExperience({
   const [quizData, setQuizData] = useState<FinalQuizFetchResponse | null>(null);
   const [answers, setAnswers] = useState<Record<string, QuizLetter>>({});
   const [currentIdx, setCurrentIdx] = useState(0);
+  const [questionDirection, setQuestionDirection] = useState(1);
   const [result, setResult] = useState<FinalQuizSubmitResponse | null>(null);
   const [existingCert, setExistingCert] = useState<InstitutionalCertificateDTO | null>(null);
   const [checkingExistingCert, setCheckingExistingCert] = useState(false);
+
+  const goToQuestion = useCallback((nextIndex: number) => {
+    setCurrentIdx((prev) => {
+      setQuestionDirection(nextIndex >= prev ? 1 : -1);
+      return nextIndex;
+    });
+  }, []);
 
   const completedCount = modules.filter((m) => m.completed).length;
   const totalModules = modules.length;
@@ -315,10 +326,10 @@ export function FinalQuizExperience({
                 <ClipboardCheck className="w-4 h-4" />
               )}
               {loadingQuiz
-                ? 'Preparando cuestionario...'
+                ? 'Preparando Evaluación final...'
                 : existingCert
                 ? 'Realizar un nuevo intento de repaso'
-                : 'Iniciar cuestionario final'}
+                : 'Iniciar Evaluación final'}
             </button>
 
             {previousFinalScore !== null && (
@@ -362,7 +373,7 @@ export function FinalQuizExperience({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-mono-tabular text-[11px] text-[#60A5FA] uppercase">
-                Cuestionario final · {quizData.officialCode} — {quizData.courseTitle}
+                Evaluación final · {quizData.officialCode} — {quizData.courseTitle}
               </p>
               <p className="text-xs text-[#9BA3BE] mt-0.5">
                 Lee cada situación práctica y elige la opción más acertada. Aprobación: mínimo 7/10.
@@ -374,9 +385,11 @@ export function FinalQuizExperience({
           </div>
 
           <div className="h-2 w-full rounded-full bg-[#090B14] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
-              style={{ width: `${progressPct}%` }}
+            <motion.div
+              className="h-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#EF4444]"
+              initial={false}
+              animate={{ width: `${progressPct}%` }}
+              transition={{ duration: prefersReduced ? 0 : 0.35, ease: AULEVORA_EASE }}
             />
           </div>
 
@@ -389,7 +402,7 @@ export function FinalQuizExperience({
                 <button
                   key={q.id}
                   type="button"
-                  onClick={() => setCurrentIdx(idx)}
+                  onClick={() => goToQuestion(idx)}
                   className={`w-8 h-8 rounded-lg font-mono-tabular text-xs font-semibold transition-colors cursor-pointer border ${
                     isCurrent
                       ? 'bg-[#2563EB] text-[#FFFFFF] border-[#60A5FA]'
@@ -406,8 +419,17 @@ export function FinalQuizExperience({
           </div>
         </div>
 
-        {/* Active Question Card */}
-        <article className="rounded-2xl bg-[#101426] border border-[rgba(244,245,250,0.1)] p-6 sm:p-8 space-y-5">
+        {/* Active Question Card with directional transition */}
+        <AnimatePresence mode="wait" custom={questionDirection}>
+        <motion.article
+          key={currentQ.id}
+          custom={questionDirection}
+          variants={prefersReduced ? undefined : QUIZ_QUESTION_VARIANTS}
+          initial={prefersReduced ? false : 'enter'}
+          animate="center"
+          exit={prefersReduced ? undefined : 'exit'}
+          className="rounded-2xl bg-[#101426] border border-[rgba(244,245,250,0.1)] p-6 sm:p-8 space-y-5"
+        >
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono-tabular text-xs text-[#60A5FA] uppercase">
               {currentQ.moduleRef} · Caso práctico {currentIdx + 1}
@@ -432,15 +454,17 @@ export function FinalQuizExperience({
               const displayLetter = ['A', 'B', 'C', 'D'][optIdx] ?? opt.key;
               const selected = answers[currentQ.id] === opt.key;
               return (
-                <button
+                <motion.button
                   key={opt.key}
                   type="button"
                   role="radio"
                   aria-checked={selected}
+                  whileTap={prefersReduced ? undefined : { scale: 0.99 }}
+                  transition={AULEVORA_FAST_SPRING}
                   onClick={() => handleSelectOption(currentQ.id, opt.key)}
                   className={`w-full flex items-start gap-3.5 p-4 rounded-xl text-left border transition-all cursor-pointer ${
                     selected
-                      ? 'bg-[#2563EB]/15 border-[#3B82F6] text-[#FFFFFF]'
+                      ? 'bg-[#2563EB]/18 border-[#60A5FA] text-[#FFFFFF] shadow-[0_0_24px_-10px_rgba(59,130,246,0.65)]'
                       : 'bg-[#090B14] border-[rgba(244,245,250,0.1)] hover:border-[#3B82F6]/45 text-[#D1D8E8]'
                   }`}
                 >
@@ -454,7 +478,7 @@ export function FinalQuizExperience({
                     {displayLetter}
                   </span>
                   <span className="text-sm leading-relaxed">{opt.text}</span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -473,7 +497,7 @@ export function FinalQuizExperience({
             <button
               type="button"
               disabled={currentIdx === 0}
-              onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+              onClick={() => goToQuestion(Math.max(0, currentIdx - 1))}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-medium cursor-pointer disabled:opacity-40"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -484,7 +508,7 @@ export function FinalQuizExperience({
               {currentIdx < questions.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
+                  onClick={() => goToQuestion(Math.min(questions.length - 1, currentIdx + 1))}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
                 >
                   Siguiente
@@ -502,7 +526,8 @@ export function FinalQuizExperience({
               )}
             </div>
           </div>
-        </article>
+        </motion.article>
+        </AnimatePresence>
       </div>
     );
   }
@@ -612,7 +637,7 @@ export function FinalQuizExperience({
             ) : (
               <Send className="w-4 h-4" />
             )}
-            {submitting ? 'Calificando en el servidor...' : 'Enviar cuestionario final'}
+            {submitting ? 'Calificando en el servidor...' : 'Enviar Evaluación final'}
           </button>
         </div>
       </div>
@@ -624,12 +649,17 @@ export function FinalQuizExperience({
   // =========================================================================
   if (stage === 'result' && result) {
     return (
-      <div className="space-y-6">
+      <motion.div
+        initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.5, ease: AULEVORA_EASE }}
+        className="space-y-6"
+      >
         {/* Summary Banner */}
         <div
-          className={`rounded-2xl p-6 sm:p-8 border space-y-5 ${
+          className={`relative overflow-hidden rounded-2xl p-6 sm:p-8 border space-y-5 ${
             result.passed
-              ? 'bg-[#0B171D] border-[#10B981]/45'
+              ? 'bg-[#0B171D] border-[#10B981]/50 shadow-[0_20px_50px_-22px_rgba(16,185,129,0.4)]'
               : 'bg-[#17111A] border-[#EF4444]/40'
           }`}
         >
@@ -758,7 +788,7 @@ export function FinalQuizExperience({
             ))}
           </div>
         </section>
-      </div>
+      </motion.div>
     );
   }
 

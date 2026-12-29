@@ -49,7 +49,7 @@ El curso **AU-MP-101: Creación de Videos Digitales desde Cero**, perteneciente 
 
 A lo largo de seis módulos secuenciales, el estudiante recorre el ciclo completo de una producción audiovisual contemporánea: desde la comprensión del lenguaje audiovisual y la formulación de una idea en un guion práctico, hasta el dominio de encuadres, composición, iluminación básica y captura de sonido limpio con un teléfono inteligente o cámara básica. Posteriormente, aprende a organizar su material, editar en línea de tiempo con fluidez narrativa, incorporar música y efectos respetando licencias y derechos de autor, exportar con especificaciones técnicas adecuadas (MP4/H.264/AAC) y adaptar sus piezas a plataformas digitales contemplando estándares de accesibilidad como subtítulos revisados.
 
-Todo el recorrido está diseñado para ser **independiente de software de pago**: aunque se presentan ejemplos de flujos de trabajo profesionales como referencia de industria (por ejemplo, Adobe Premiere Pro), todos los procedimientos, actividades y el proyecto integrador pueden realizarse íntegramente con un teléfono inteligente y editores gratuitos transferibles como DaVinci Resolve (versión gratuita), Shotcut, OpenShot, Kdenlive o CapCut (plan gratuito).
+Todo el recorrido está diseñado para ser **independiente de software de pago**: aunque se presentan ejemplos de flujos de trabajo profesionales como referencia de industria (por ejemplo, Adobe Premiere Pro), todos los procedimientos, actividades y el práctica integradora opcional pueden realizarse íntegramente con un teléfono inteligente y editores gratuitos transferibles como DaVinci Resolve (versión gratuita), Shotcut, OpenShot, Kdenlive o CapCut (plan gratuito).
 
 ---
 
@@ -110,7 +110,7 @@ Quien complete satisfactoriamente **AU-MP-101** contará con bases operativas y 
 
 ## 9. Requisitos técnicos
 
-El curso está diseñado para minimizar barreras de acceso económico. Todos los módulos y el proyecto integrador pueden completarse con equipo de uso cotidiano y software gratuito:
+El curso está diseñado para minimizar barreras de acceso económico. Todos los módulos y el práctica integradora opcional pueden completarse con equipo de uso cotidiano y software gratuito:
 
 ### Equipo mínimo indispensable
 - **Dispositivo de grabación:** teléfono inteligente con cámara funcional (Android o iOS) o cámara digital básica capaz de grabar en 1080p (Full HD).
@@ -146,27 +146,22 @@ Cada módulo tiene una duración estimada de **2 horas (120 minutos)**, estructu
 | **M4** | **Iluminación, Sonido y Grabación con Dispositivos Disponibles** | 4.1 Iluminación básica: luz natural y esquema de tres puntos<br>4.2 Captura de sonido limpio en entornos cotidianos<br>4.3 Grabación técnica con smartphone o cámara básica | Prueba comparativa "Antes y después" de iluminación, estabilidad y sonido | 2 h |
 | **M5** | **Organización de Material, Edición y Montaje Narrativo** | 5.1 Organización de archivos, nomenclatura y respaldo<br>5.2 Anatomía de un editor no lineal (NLE) transferible<br>5.3 Montaje, cortes limpios, *B-roll* y ritmo narrativo | Árbol de carpetas organizado + primer corte (*rough cut*) con A-roll y B-roll | 2 h |
 | **M6** | **Sonorización, Exportación y Adaptación Multiplataforma** | 6.1 Música, efectos, transiciones y derechos de autor (CC y Audio Library)<br>6.2 Formatos y parámetros de exportación (MP4, H.264, AAC, fps, bitrate)<br>6.3 Adaptación multiplataforma (16:9, 9:16, 1:1) y accesibilidad (subtítulos) | Video masterizado en MP4 + guía de adaptación multiplataforma, subtítulos y crédito TASL | 2 h |
-| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades + 1 Proyecto Integrador final** | **12 h** |
+| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades + 1 Práctica integradora opcional final** | **12 h** |
 
 ---
 
-## 11. Sistema de evaluación unificado
+## 11. Sistema de evaluación
 
-La evaluación en **AULEVORA — Academia Digital** tiene un enfoque formativo y orientado a evidencias verificables. Se propone el siguiente esquema interno de ponderación:
+El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Digital**, sin proyectos finales obligatorios, sin carga manual de archivos ni espera por revisión humana:
 
-| Componente evaluativo | Peso ponderado | Instrumentos incluidos |
-| :--- | :---: | :--- |
-| **Actividades prácticas de módulo** | **30%** | 6 actividades prácticas (M1 a M6), valoradas con base en criterios de revisión claros (5% cada una). |
-| **Evaluaciones de conocimiento** | **30%** | 6 evaluaciones de módulo (5 reactivos c/u = 30 reactivos, peso conjunto 15%) + Examen final integrador (20 reactivos, peso 15%). |
-| **Proyecto integrador final** | **40%** | Producción completa de una *Microcápsula Audiovisual Digital* (60 a 90 segundos), evaluada con rúbrica analítica de 100 puntos (4 niveles de desempeño). |
-| **Total** | **100%** | — |
+| Componente | Descripción | Requisito / Peso en avance |
+|---|---|---|
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
+| **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
-### Criterios operativos y nota de validez interna
-- **Evaluación diagnóstica (0%):** Al inicio del curso se aplica un examen diagnóstico de 10 preguntas sin peso en la calificación, destinado exclusivamente a identificar conocimientos previos del estudiante.
-- **Calificación mínima aprobatoria propuesta:** **70 / 100 puntos**, habiendo entregado obligatoriamente el Proyecto Integrador Final.
-- **Alcance académico:** Este sistema constituye una **propuesta académica interna de AULEVORA — Academia Digital en fase de borrador editorial**. Su acreditación no constituye RVOE, título oficial ni reconocimiento gubernamental o externo.
-
----
+> **Nota institucional:** La Evaluación final permanece bloqueada hasta completar todos los módulos obligatorios del programa. La constancia acredita la finalización de formación continua privada en AULEVORA — Academia Digital y no constituye un título oficial ni cuenta con Registro de Validez Oficial de Estudios (RVOE).
 
 ## 12. Lista de competencias adquiridas
 
@@ -196,7 +191,7 @@ El estudiante puede utilizar esta lista de control autogestiva para monitorear s
 | **Módulo 4 (2 h)** | [ ] 4.1  [ ] 4.2  [ ] 4.3 | [ ] Prueba antes/después | [ ] 5 reactivos | ____/____/____ | |
 | **Módulo 5 (2 h)** | [ ] 5.1  [ ] 5.2  [ ] 5.3 | [ ] Carpetas + *rough cut* | [ ] 5 reactivos | ____/____/____ | |
 | **Módulo 6 (2 h)** | [ ] 6.1  [ ] 6.2  [ ] 6.3 | [ ] Exportación + adaptación | [ ] 5 reactivos | ____/____/____ | |
-| **Proyecto Integrador** | N/A | [ ] Microcápsula 60–90 s | [ ] Rúbrica (100 pts) | ____/____/____ | |
+| **Práctica integradora opcional** | N/A | [ ] Microcápsula 60–90 s | [ ] Rúbrica (100 pts) | ____/____/____ | |
 | **Examen Final** | N/A | N/A | [ ] 20 reactivos | ____/____/____ | |
 
 ---

@@ -213,7 +213,7 @@ Para un escritor principiante, basta responder cuatro preguntas sencillas sobre 
 ## D. Actividad práctica
 
 - **Nombre:** Semilla, Premisa y Brújula del Lector (Tu Ficha Fundacional de Novela).
-- **Propósito:** Transformar una idea propia (o una variante original inspirada en tu entorno) en una ficha fundacional clara que servirá de base para todo tu proyecto integrador del curso.
+- **Propósito:** Transformar una idea propia (o una variante original inspirada en tu entorno) en una ficha fundacional clara que servirá de base para todo tu práctica integradora opcional del curso.
 - **Herramientas necesarias (100 % gratuitas):** Google Docs, LibreOffice Writer o una libreta física. *(Nota: En este módulo realiza el ejercicio 100 % con tu propia imaginación, sin usar IA, para entrenar tu criterio narrativo inicial).*
 - **Instrucciones paso a paso (20 minutos):**
   1. **Lluvia de 3 semillas propias (5 min):** Anota 3 ideas breves usando la fórmula *"¿Y si...?"* inspiradas en oficios, lugares, preguntas o conflictos que te resulten cercanos o fascinantes.

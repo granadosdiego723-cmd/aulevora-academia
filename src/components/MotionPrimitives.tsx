@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { DisciplineVisualArtwork } from './DisciplineVisualArtwork';
+import { AULEVORA_EASE, PAGE_ROUTE_VARIANTS } from '../lib/motionSystem';
 
-export const NEXUS_EASE = [0.16, 1, 0.3, 1] as const;
+export const NEXUS_EASE = AULEVORA_EASE;
 
 export const EDITORIAL_IMAGES = {
   campusAtrium: '/src/assets/images/editorial_nexus_campus_1798328147724.jpg',
@@ -105,10 +106,10 @@ export function PageTransition({ routeKey, children }: PageTransitionProps) {
   return (
     <motion.div
       key={routeKey}
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -4 }}
-      transition={{ duration: 0.2, ease: NEXUS_EASE }}
+      variants={PAGE_ROUTE_VARIANTS}
+      initial="initial"
+      animate="animate"
+      exit="exit"
     >
       {children}
     </motion.div>
@@ -119,25 +120,130 @@ interface RevealBlockProps {
   children: ReactNode;
   className?: string;
   delay?: number;
+  direction?: 'up' | 'left' | 'right';
 }
 
-export function RevealBlock({ children, className = '', delay = 0 }: RevealBlockProps) {
+export function RevealBlock({
+  children,
+  className = '',
+  delay = 0,
+  direction = 'up',
+}: RevealBlockProps) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
   }
 
+  const initialOffset =
+    direction === 'left'
+      ? { opacity: 0, x: -24, y: 0 }
+      : direction === 'right'
+      ? { opacity: 0, x: 24, y: 0 }
+      : { opacity: 0, y: 24, x: 0 };
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.42, delay, ease: NEXUS_EASE }}
+      initial={initialOffset}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.56, delay, ease: NEXUS_EASE }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+}
+
+interface MaskedEditorialHeadingProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  as?: 'h1' | 'h2' | 'h3';
+}
+
+/**
+ * Editorial masked reveal: headline slides cleanly upward out of a tight overflow clip.
+ */
+export function MaskedEditorialHeading({
+  children,
+  className = '',
+  delay = 0,
+  as = 'h2',
+}: MaskedEditorialHeadingProps) {
+  const prefersReduced = useReducedMotion();
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const [revealed, setRevealed] = useState(as === 'h1');
+  const Tag = as;
+
+  useEffect(() => {
+    if (prefersReduced || as === 'h1') {
+      setRevealed(true);
+      return;
+    }
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setRevealed(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [prefersReduced, as]);
+
+  if (prefersReduced) {
+    return <Tag className={className}>{children}</Tag>;
+  }
+
+  return (
+    <div ref={wrapperRef} className="overflow-hidden">
+      <motion.div
+        initial={{ y: 28, opacity: 0 }}
+        animate={revealed ? { y: 0, opacity: 1 } : { y: 28, opacity: 0 }}
+        transition={{ duration: 0.58, delay, ease: NEXUS_EASE }}
+      >
+        <Tag className={className}>{children}</Tag>
+      </motion.div>
+    </div>
+  );
+}
+
+interface ScrollScaleMediaProps {
+  children: ReactNode;
+  className?: string;
+}
+
+/**
+ * Scroll-linked scale reveal for visual frames and artwork (desktop only; static on reduced motion).
+ */
+export function ScrollScaleMedia({ children, className = '' }: ScrollScaleMediaProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'center center'],
+  });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.45], [0.65, 1]);
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={{ scale, opacity, willChange: 'transform, opacity' }}>
+        {children}
+      </motion.div>
+    </div>
   );
 }
 

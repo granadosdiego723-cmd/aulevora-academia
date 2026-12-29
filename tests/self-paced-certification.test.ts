@@ -707,3 +707,23 @@ test('Firestore rules & quiz engine enforce self-paced certification security an
     }
   }
 });
+
+test('Zero legacy mandatory project / deliverable phrases remain in any of the 8 program sources', () => {
+  const collectionRoot = path.resolve(process.cwd(), 'docs', 'primera-coleccion');
+  const forbidden =
+    /proyecto integrador final|proyecto integrador|proyecto final|entregable final|\bentregables\b|subir proyecto|calificaci[oó]n del proyecto|revisi[oó]n del proyecto/i;
+  const violations: string[] = [];
+
+  for (const code of ORDERED_COURSE_CODES) {
+    const dir = path.join(collectionRoot, code);
+    for (const entry of fs.readdirSync(dir)) {
+      if (!entry.endsWith('.md') && !entry.endsWith('.json')) continue;
+      const content = fs.readFileSync(path.join(dir, entry), 'utf8');
+      if (forbidden.test(content)) {
+        violations.push(`${code}/${entry}`);
+      }
+    }
+  }
+
+  assert.deepEqual(violations, []);
+});

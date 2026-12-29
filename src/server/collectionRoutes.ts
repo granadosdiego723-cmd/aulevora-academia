@@ -55,7 +55,7 @@ const DOC_LABELS: Record<CollectionDocKey, string> = {
   '04_MODULO_4': 'Módulo 4',
   '05_MODULO_5': 'Módulo 5',
   '06_MODULO_6': 'Módulo 6',
-  '07_EVALUACIONES_Y_PROYECTO': 'Diagnóstico, proyecto, rúbrica y examen final',
+  '07_EVALUACIONES_Y_PROYECTO': 'Diagnóstico, prácticas opcionales y evaluación final',
   '08_GLOSARIO_Y_BIBLIOGRAFIA': 'Glosario y bibliografía verificada',
 };
 

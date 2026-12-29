@@ -34,7 +34,7 @@ A lo largo de los cinco módulos anteriores construiste una caja de herramientas
 Este módulo cierra el recorrido del método **Aprender → Aplicar → Crear** enfocándose en la **metacognición** y el **aprendizaje autorregulado** (EEF, 2018/2025; Zimmerman, 2002), dos pilares de alto impacto educativo que convierten un conjunto de técnicas aisladas en un sistema personal flexible, honesto y sostenible.
 
 - **Relación con el módulo anterior:** En el Módulo 5 comenzaste a calibrar tu dominio real y analizar tus errores en exámenes; aquí generalizarás ese enfoque a cualquier proyecto de aprendizaje personal o profesional.
-- **Relación con el Proyecto Integrador:** La Lección 6.3 y la actividad práctica de este módulo preparan directamente el **Proyecto Integrador** (*Plan Personal de Estudio Basado en Evidencia*, desarrollado en `07_EVALUACIONES_Y_PROYECTO.md`).
+- **Relación con el Práctica integradora opcional:** La Lección 6.3 y la actividad práctica de este módulo preparan directamente el **Práctica integradora opcional** (*Plan Personal de Estudio Basado en Evidencia*, desarrollado en `07_EVALUACIONES_Y_PROYECTO.md`).
 
 ---
 
@@ -223,7 +223,7 @@ Un error frecuente al diseñar un plan de estudio es intentar meter **todas las 
 #### 8. Resumen de ideas esenciales
 - Un Plan Personal de Estudio sólido integra el núcleo de alta evidencia (recuperación, espaciamiento, elaboración, monitoreo), selecciona estrategias contextuales según la materia y respeta una organización realista y gratuita.
 - La simplicidad sostenible supera a los sistemas complejos que se abandonan a la segunda semana.
-- Con esta estructura estás listo para construir tu **Proyecto Integrador** final en `07_EVALUACIONES_Y_PROYECTO.md`.
+- Con esta estructura estás listo para construir tu **Práctica integradora opcional** final en `07_EVALUACIONES_Y_PROYECTO.md`.
 
 #### 9. Referencias de respaldo
 - Australian Education Research Organisation (AERO). (2021). *Spacing and retrieval practice: Practice guide*.
@@ -247,7 +247,7 @@ Un error frecuente al diseñar un plan de estudio es intentar meter **todas las 
 Diagnóstico metacognitivo y prototipo inicial del Plan Personal de Estudio
 
 ### Propósito
-Realizar un autodiagnóstico metacognitivo honesto (Persona, Tarea y Estrategias) y construir el prototipo estructurado de un Plan Personal de Estudio de 4 semanas que servirá como base directa para tu Proyecto Integrador.
+Realizar un autodiagnóstico metacognitivo honesto (Persona, Tarea y Estrategias) y construir el prototipo estructurado de un Plan Personal de Estudio de 4 semanas que servirá como base directa para tu Práctica integradora opcional.
 
 ### Materiales necesarios (gratuitos)
 - Cuaderno/papel y bolígrafo, **o** documento/hoja de cálculo gratuita.
@@ -266,7 +266,7 @@ Realizar un autodiagnóstico metacognitivo honesto (Persona, Tarea y Estrategias
    - Distribuye entre 3 y 5 sesiones semanales señalando qué porcentaje dedicarás a comprensión/elaboración y qué porcentaje a recuperación espaciada/intercalada.
 
 ### Producto esperado
-Un prototipo de 1 a 2 páginas con: (1) diagnóstico metacognitivo (Persona–Tarea–Estrategias diferenciadas por nivel de respaldo), (2) ciclo de autorregulación con metas de proceso y 2 planes «Si–Entonces», y (3) esquema de una semana tipo lista para ampliarse en el Proyecto Integrador.
+Un prototipo de 1 a 2 páginas con: (1) diagnóstico metacognitivo (Persona–Tarea–Estrategias diferenciadas por nivel de respaldo), (2) ciclo de autorregulación con metas de proceso y 2 planes «Si–Entonces», y (3) esquema de una semana tipo lista para ampliarse en el Práctica integradora opcional.
 
 ### Criterios de revisión
 - Diferencia explícitamente estrategias por nivel de respaldo empírico (Nivel 1, Nivel 2 y Nivel 3).
@@ -373,7 +373,7 @@ En este sexto y último módulo uniste todas las piezas del curso bajo la direcc
 - Metas específicas de proceso, autoeficacia y planes «Si–Entonces»
 - Arquitectura de un Plan Personal de Estudio sostenible y basado en evidencia
 
-### Qué debe dominar el estudiante antes de avanzar al Proyecto Integrador y Examen Final
+### Qué debe dominar el estudiante antes de presentar la Evaluación final
 - Diagnosticar honestamente sus hábitos, fortalezas, obstáculos y demandas de una meta real de aprendizaje.
 - Seleccionar y diferenciar estrategias por nivel de respaldo empírico (Nivel 1, Nivel 2 y Nivel 3).
 - Integrar recuperación espaciada, elaboración, control de distracciones, monitoreo y planes de contingencia en un plan ejecutable sin costo.

@@ -3,21 +3,21 @@
 
 ---
 
-# MÓDULO 5: Edición y proyecto final
+# MÓDULO 5: Edición y cierre editorial
 **Curso:** Creación de Novelas con Inteligencia Artificial (`AU-WR-101`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA Media & Production
 
 ---
 
 ## A. Identificación
 
-- **Número y nombre del módulo:** Módulo 5 — Edición y proyecto final.
+- **Número y nombre del módulo:** Módulo 5 — Edición y cierre editorial.
 - **Duración total:** 2 horas (120 minutos).
   - Lección 5.1: 30 minutos.
   - Lección 5.2: 30 minutos.
   - Lección 5.3: 25 minutos.
   - Actividad práctica: 20 minutos.
   - Evaluación del módulo: 15 minutos.
-- **Objetivo particular:** Revisar de manera ordenada un manuscrito completo para garantizar coherencia estructural entre capítulos, pulir su estilo, redactar una sinopsis y descripción editorial eficaces, y preparar el documento final del proyecto integrador con criterios profesionales y ética autoral.
+- **Objetivo particular:** Revisar de manera ordenada un manuscrito completo para garantizar coherencia estructural entre capítulos, pulir su estilo, redactar una sinopsis y descripción editorial eficaces, y consolidar tu práctica opcional antes de la Evaluación final con criterios profesionales y ética autoral.
 - **Resultados de aprendizaje del módulo:**
   1. Aplicar un método de revisión por capas (estructural, continuidad entre capítulos y estilo) para mejorar un primer borrador sin abrumarse.
   2. Redactar correctamente una sinopsis editorial (con el arco completo) y una contraportada o descripción comercial (con gancho y sin revelar el final).
@@ -29,11 +29,11 @@
 
 Existe un dicho célebre en el oficio literario: **escribir es reescribir**. El primer borrador de cualquier novela —incluso la de los autores más admirados— no tiene la obligación de ser perfecto; su única misión es **existir**. La verdadera magia editorial ocurre después, cuando dejas reposar el texto, te pones el sombrero de editor y conviertes un borrador entusiasta en un manuscrito sólido, coherente y disfrutable para quien lo lee.
 
-Muchos principiantes cometen el error de corregir comas en el Capítulo 1 mientras todavía no saben si el Capítulo 4 funciona, o entregan su primer borrador tal cual salió la noche anterior. En este módulo final aprenderás a editar tu novela **de lo grande a lo pequeño** (estructura → continuidad → estilo), a escribir los textos de presentación que todo manuscrito necesita (**sinopsis** y **descripción breve**) y a dejar listo tu **Proyecto Integrador** con acabado limpio, legible y éticamente transparente.
+Muchos principiantes cometen el error de corregir comas en el Capítulo 1 mientras todavía no saben si el Capítulo 4 funciona, o entregan su primer borrador tal cual salió la noche anterior. En este módulo final aprenderás a editar tu novela **de lo grande a lo pequeño** (estructura → continuidad → estilo), a escribir los textos de presentación que todo manuscrito necesita (**sinopsis** y **descripción breve**) y a dejar listo tu **Práctica integradora opcional** con acabado limpio, legible y éticamente transparente.
 
 **Relación curricular:**
 - **Módulo anterior:** En el **Módulo 4** aprendiste a usar la inteligencia artificial como herramienta de apoyo creativo y revisión conservando tu voz literaria propia.
-- **Cierre del curso:** Al finalizar este módulo estarás listo para entregar tu **Proyecto Integrador** y presentar el **Examen Final Integrador** contenidos en `07_EVALUACIONES_Y_PROYECTO.md`.
+- **Cierre del curso:** Al finalizar este módulo estarás listo para presentar tu **Evaluación final** y presentar el **Examen Final Integrador** contenidos en `07_EVALUACIONES_Y_PROYECTO.md`.
 
 ---
 
@@ -146,13 +146,13 @@ Además, ningún manuscrito está realmente completo cuando escribes la palabra 
 
 ---
 
-### Lección 5.3: Preparación del documento final, ética de autoría y ruta del proyecto integrador
+### Lección 5.3: Preparación del documento editorial, ética de autoría y cierre del programa
 
 #### 1. Título
-Preparación del documento final, ética de autoría y ruta del proyecto integrador
+Preparación del documento editorial, ética de autoría y cierre del programa
 
 #### 2. Objetivo
-Maquetar un primer manuscrito limpio, ordenado y legible en herramientas gratuitas, incorporar una declaración ética de autoría y uso responsable de IA, y preparar la entrega del Proyecto Integrador.
+Maquetar un primer manuscrito limpio, ordenado y legible en herramientas gratuitas, incorporar una declaración ética de autoría y uso responsable de IA, y preparar tu práctica opcional y presentar la Evaluación final.
 
 #### 3. Explicación conceptual completa
 Un buen texto puede perder credibilidad en los primeros diez segundos si llega desordenado: con tres tipos de letra distintos, sin numeración de páginas, capítulos pegados uno tras otro sin salto de página o faltas de formato básicas. Preparar profesionalmente tu manuscrito **no requiere programas costosos de diseño**: basta con aplicar convenciones editoriales estándar en **Google Docs** o **LibreOffice Writer** (ambos 100 % gratuitos).
@@ -171,11 +171,11 @@ Al mismo tiempo, escribir una novela en el siglo XXI con apoyo de herramientas d
 7. **Exportación en PDF + respaldo editable:** Guarda siempre tu archivo editable (`.docx`, `.odt` o Google Docs) y exporta una copia final en **PDF** para que el formato nunca se desacomode al abrirlo en otra computadora.
 
 ##### Nota de autoría y transparencia en el uso de IA (ejemplo recomendado)
-Incluir una breve nota al final del dossier del proyecto integrador es una buena práctica académica y profesional:
+Incluir una breve nota al final del dossier del práctica integradora opcional es una buena práctica académica y profesional:
 > *"Declaración de autoría y uso de herramientas de apoyo: La premisa, los personajes, el universo narrativo, la escaleta, la redacción de los capítulos y la revisión final de esta obra son de autoría original mía. Durante el proceso utilicé [nombre de la herramienta gratuita] exclusivamente como apoyo puntual para explorar alternativas de obstáculos en el Capítulo 3 y revisar repeticiones léxicas y continuidad temporal, evaluando y reescribiendo manualmente todas las decisiones finales."*
 
-##### Hoja de ruta de cierre hacia tu Proyecto Integrador
-Tu proyecto final de `AU-WR-101` —detallado por completo en `07_EVALUACIONES_Y_PROYECTO.md`— reúne de manera orgánica todo lo que construiste del Módulo 1 al Módulo 5:
+##### Hoja de ruta de cierre hacia tu Evaluación final
+Tu práctica opcional de cierre de `AU-WR-101` —detallado por completo en `07_EVALUACIONES_Y_PROYECTO.md`— reúne de manera orgánica todo lo que construiste del Módulo 1 al Módulo 5:
 - Ficha fundacional (premisa, género, tono y lector objetivo).
 - Dossier de personajes y biblia breve del mundo.
 - Escaleta completa de capítulos.
@@ -202,7 +202,7 @@ Tu proyecto final de `AU-WR-101` —detallado por completo en `07_EVALUACIONES_Y
 ## D. Actividad práctica
 
 - **Nombre:** Auditoría de Continuidad, Sinopsis Editorial y Formato Listo para Entrega.
-- **Propósito:** Aplicar el protocolo de edición en capas y preparar los textos editoriales y el formato base del documento final para tu Proyecto Integrador.
+- **Propósito:** Aplicar el protocolo de edición en capas y preparar los textos editoriales y el formato base del documento final para tu Práctica integradora opcional.
 - **Herramientas necesarias (100 % gratuitas):** Google Docs o LibreOffice Writer (con exportación a PDF).
 - **Instrucciones paso a paso (20 minutos):**
   1. **Escaleta inversa y revisión de continuidad (5 min):** Revisa tu avance de capítulos o escaleta y verifica 3 posibles puntos de riesgo (fechas/días, nombres/parentescos y objetos o reglas del mundo). Anota al menos 1 ajuste concreto detectado.
@@ -210,7 +210,7 @@ Tu proyecto final de `AU-WR-101` —detallado por completo en `07_EVALUACIONES_Y
   3. **Redacción de textos editoriales (7 min):**
      - Escribe la **descripción / contraportada** de tu obra (100 a 150 palabras, con gancho y **sin revelar el final**).
      - Escribe un borrador de **sinopsis editorial** (200 a 300 palabras, en presente y tercera persona, **incluyendo el desenlace**).
-  4. **Maquetación base y nota ética (3 min):** Crea el archivo base de tu Proyecto Integrador con portada sobria, fuente legible tamaño 12, interlineado 1.5, salto de página para el Capítulo 1, numeración de páginas y tu **declaración breve de autoría y uso responsable de IA**.
+  4. **Maquetación base y nota ética (3 min):** Crea el archivo base de tu Práctica integradora opcional con portada sobria, fuente legible tamaño 12, interlineado 1.5, salto de página para el Capítulo 1, numeración de páginas y tu **declaración breve de autoría y uso responsable de IA**.
 - **Producto esperado:** Archivo limpio (`Plantilla_Manuscrito_Sinopsis_M5.pdf` o documento editable) listo para integrar tus capítulos finales.
 - **Criterios de revisión (6 puntos):**
   - Distinción clara y correcta entre descripción de contraportada (sin spoiler) y sinopsis editorial (con resolución) (2.5 pts).
@@ -272,9 +272,9 @@ En narrativa en español, de acuerdo con las recomendaciones de la RAE y Fundéu
 
 ## F. Cierre
 
-- **Síntesis del módulo:** En este módulo cerraste el ciclo completo del novelista principiante: aprendiste a **revisar por capas** (estructura, continuidad y estilo), a redactar una **sinopsis editorial** y una **contraportada** sin confundir sus propósitos, y a preparar un **manuscrito limpio y éticamente transparente** listo para su entrega final.
+- **Síntesis del módulo:** En este módulo cerraste el ciclo completo del novelista principiante: aprendiste a **revisar por capas** (estructura, continuidad y estilo), a redactar una **sinopsis editorial** y una **contraportada** sin confundir sus propósitos, y a preparar un **manuscrito limpio y éticamente transparente** listo para su cierre del programa.
 - **Conceptos clave:** Revisión por capas, reposo del borrador, escaleta inversa, continuidad entre capítulos, lectura en voz alta, raya de diálogo (`—`), sinopsis editorial vs. contraportada, maquetación básica y declaración ética de autoría.
-- **Qué debe dominar el estudiante antes de entregar el proyecto final:** Tener su manuscrito revisado en sus tres capas, acompañado de ficha fundacional, personajes, escaleta, sinopsis, contraportada y nota de autoría.
+- **Qué debe dominar el estudiante antes de presentar la Evaluación final:** Tener su manuscrito revisado en sus tres capas, acompañado de ficha fundacional, personajes, escaleta, sinopsis, contraportada y nota de autoría.
 - **Reflexión final del curso:** Mira todo lo que has recorrido desde aquella primera pregunta *"¿Y si...?"* del Módulo 1 hasta tener entre manos capítulos vivos con tu propia voz. Las herramientas tecnológicas cambiarán con los años, pero tu capacidad para observar el mundo, imaginar personas reales y construir historias con sentido te acompañará para siempre.
 - **Referencias utilizadas:**
   - FundéuRAE (Fundación del Español Urgente). *Raya de diálogo, puntuación y estilo en español*. https://www.fundeu.es/

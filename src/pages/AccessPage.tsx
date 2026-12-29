@@ -102,15 +102,6 @@ export function AccessPage({
 
   return (
     <div className="relative overflow-x-clip">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[820px] h-[420px] opacity-22 blur-[140px]"
-        style={{
-          background:
-            'radial-gradient(ellipse, rgba(37,99,235,0.65) 0%, rgba(239,68,68,0.26) 55%, transparent 78%)',
-        }}
-      />
-
       <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left editorial identity & portal overview */}

@@ -50,7 +50,7 @@ Dentro de la escuela **AULEVORA Media & Production**, el curso **AU-WR-101: Crea
 
 A lo largo del programa, el estudiante recorre el proceso completo de creación narrativa: desde transformar una idea suelta en una premisa con conflicto y lector definido, diseñar protagonistas, antagonistas, personajes secundarios y mundos verosímiles, y trazar una estructura sólida por actos y capítulos con buen ritmo y continuidad, hasta emplear la inteligencia artificial como asistente creativo para destrabar escenas, explorar alternativas y revisar borradores sin ceder el control de la obra. El recorrido cierra con técnicas de edición estructural, corrección de estilo, redacción de sinopsis y preparación del manuscrito final.
 
-**Principio fundamental del curso:** La inteligencia artificial se presenta y practica **estrictamente como una herramienta de apoyo creativo** —útil para lluvia de ideas, exploración de alternativas narrativas, verificación de continuidad estructural y apoyo en la revisión editorial—, y **nunca como un sustituto** de la creatividad, el criterio, la experiencia vital, la voz literaria ni la revisión humana del autor. Todas las actividades y el proyecto integrador pueden completarse con procesadores de texto gratuitos y versiones gratuitas de herramientas de IA conversacional (e incluso con libreta y lápiz en las fases de diseño).
+**Principio fundamental del curso:** La inteligencia artificial se presenta y practica **estrictamente como una herramienta de apoyo creativo** —útil para lluvia de ideas, exploración de alternativas narrativas, verificación de continuidad estructural y apoyo en la revisión editorial—, y **nunca como un sustituto** de la creatividad, el criterio, la experiencia vital, la voz literaria ni la revisión humana del autor. Todas las actividades y el práctica integradora opcional pueden completarse con procesadores de texto gratuitos y versiones gratuitas de herramientas de IA conversacional (e incluso con libreta y lápiz en las fases de diseño).
 
 ---
 
@@ -112,7 +112,7 @@ El egresado de **Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)*
 
 ## 9. Requisitos técnicos
 
-Para cursar los 5 módulos y completar el proyecto integrador sin gastos adicionales se requiere únicamente:
+Para cursar los 5 módulos y completar el práctica integradora opcional sin gastos adicionales se requiere únicamente:
 
 - **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible leer las lecciones en teléfono móvil, aunque se recomienda teclado físico para redactar escenas y el manuscrito final).
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
@@ -132,32 +132,23 @@ Cada módulo tiene una duración de **2 horas (120 minutos)**, distribuidas en *
 | **2** | **Creación de personajes y mundos** | 2.1 Protagonistas memorables: deseo, necesidad, herida y arco de transformación<br>2.2 Antagonistas, fuerzas de oposición y personajes secundarios con función narrativa<br>2.3 Escenarios y universos narrativos: reglas, atmósfera y verosimilitud | L2.1: 30 min · L2.2: 30 min · L2.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **3** | **Construcción de la novela** | 3.1 Estructuras narrativas: inicio, desarrollo y desenlace<br>3.2 Organización de capítulos y diseño de escaleta<br>3.3 Ritmo, tensión narrativa, punto de vista y continuidad | L3.1: 30 min · L3.2: 30 min · L3.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **4** | **Inteligencia artificial como herramienta creativa** | 4.1 Criterio autoral y cómo formular instrucciones útiles (*prompts* narrativos)<br>4.2 Desarrollo de escenas y búsqueda de alternativas narrativas sin ceder el control<br>4.3 Corrección, revisión asistida y cómo conservar una voz literaria propia | L4.1: 30 min · L4.2: 30 min · L4.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **5** | **Edición y proyecto final** | 5.1 Revisión integral del manuscrito y coherencia entre capítulos<br>5.2 Corrección de estilo, sinopsis y descripción editorial de la obra<br>5.3 Preparación del documento final, ética de autoría y ruta del proyecto integrador | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **Total** | **5 módulos · 15 lecciones** | **5 actividades prácticas · 5 evaluaciones de módulo · 1 examen diagnóstico · 1 proyecto integrador · 1 examen final** | **600 minutos lectivos estructurados** | **10 h** |
+| **5** | **Edición y práctica opcional de cierre** | 5.1 Revisión integral del manuscrito y coherencia entre capítulos<br>5.2 Corrección de estilo, sinopsis y descripción editorial de la obra<br>5.3 Preparación del documento editorial, ética de autoría y cierre del programa | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
+| **Total** | **5 módulos · 15 lecciones** | **5 actividades prácticas · 5 evaluaciones de módulo · 1 examen diagnóstico · 1 práctica integradora opcional · 1 examen final** | **600 minutos lectivos estructurados** | **10 h** |
 
 ---
 
-## 11. Sistema de evaluación unificado
+## 11. Sistema de evaluación
 
-> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de educación continua de AULEVORA — Academia Digital para orientar el aprendizaje autogestivo y la retroalimentación formativa. No implica certificación oficial, validez ante la Secretaría de Educación Pública (RVOE) ni acreditación externa.
+El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Digital**, sin proyectos finales obligatorios, sin carga manual de archivos ni espera por revisión humana:
 
-### Ponderación de calificación final (escala 0 a 100 puntos)
+| Componente | Descripción | Requisito / Peso en avance |
+|---|---|---|
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
+| **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
-| Componente evaluativo | Instrumentos incluidos | Ponderación |
-| :--- | :--- | :---: |
-| **1. Actividades prácticas** | 5 actividades prácticas aplicadas (1 por módulo; 6 puntos cada una) | **30 %** |
-| **2. Evaluaciones de conocimientos** | 5 evaluaciones de módulo (15 % en conjunto; 3 % cada una) + Examen final integrador de 20 reactivos (15 %) | **30 %** |
-| **3. Proyecto integrador** | *Novela Corta o Primer Manuscrito Organizado en Capítulos* (evaluado con rúbrica de 100 puntos) | **40 %** |
-| **Total** | | **100 %** |
-
-*Nota sobre el examen diagnóstico:* El **examen diagnóstico** (10 preguntas, incluido en `07_EVALUACIONES_Y_PROYECTO.md`) no tiene peso numérico en la calificación final; sirve para identificar tus saberes previos antes de iniciar el Módulo 1.
-
-### Criterio de acreditación interna sugerido
-
-- **Calificación mínima aprobatoria propuesta:** **70 / 100 puntos**.
-- **Condición de integridad formativa y autoral:** Haber completado las evaluaciones de los 5 módulos, el examen final y entregado un Proyecto Integrador original redactado y revisado por el estudiante, declarando con transparencia el apoyo puntual recibido de herramientas de IA.
-
----
+> **Nota institucional:** La Evaluación final permanece bloqueada hasta completar todos los módulos obligatorios del programa. La constancia acredita la finalización de formación continua privada en AULEVORA — Academia Digital y no constituye un título oficial ni cuenta con Registro de Validez Oficial de Estudios (RVOE).
 
 ## 12. Lista de competencias adquiridas
 
@@ -185,7 +176,7 @@ Utiliza esta tabla para registrar tu avance autogestivo durante las 10 horas del
 | **Módulo 3** | Lecciones 3.1–3.3 · Actividad práctica · Evaluación M3 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
 | **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
 | **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Cierre** | Proyecto Integrador (Novela Corta o Primer Manuscrito) | ___/___/20__ | ___ / 100 (40 %) | |
+| **Cierre** | Práctica integradora opcional (Novela Corta o Primer Manuscrito) | ___/___/20__ | ___ / 100 (40 %) | |
 | **Cierre** | Examen Final Integrador (20 reactivos) | ___/___/20__ | ___ / 20 | |
 | **Resultado** | **Calificación final integrada (mínima propuesta: 70/100)** | ___/___/20__ | **___ / 100** | |
 

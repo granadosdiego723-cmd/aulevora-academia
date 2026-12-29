@@ -1,11 +1,11 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 **Estado editorial:** BORRADOR ACADÉMICO — PENDIENTE DE REVISIÓN Y APROBACIÓN INSTITUCIONAL.
 
-> **Aviso institucional:** Los instrumentos de evaluación, el proyecto integrador y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-WR-101`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
+> **Aviso institucional:** Los instrumentos de evaluación, el práctica integradora opcional y la rúbrica contenidos en este documento forman parte de la propuesta académica interna de educación continua de **AULEVORA — Academia Digital** para el curso `AU-WR-101`. No representan acreditación oficial ni Registro de Validez Oficial de Estudios (RVOE).
 
 ---
 
-# EVALUACIONES Y PROYECTO INTEGRADOR
+# EVALUACIÓN FINAL Y PRÁCTICAS DE APRENDIZAJE
 ## Creación de Novelas con Inteligencia Artificial (`AU-WR-101`)
 
 ---
@@ -88,7 +88,7 @@
 
 ---
 
-## 2. Proyecto integrador: Novela Corta o Primer Manuscrito Organizado en Capítulos
+## 2. Práctica integradora opcional de aprendizaje (sin entrega obligatoria)
 
 ### 1. Título del proyecto
 **Novela Corta o Primer Manuscrito Organizado en Capítulos**
@@ -97,7 +97,7 @@
 Integrar en una obra narrativa original y verificable todos los aprendizajes de los cinco módulos del curso `AU-WR-101`, demostrando dominio inicial de la premisa, diseño de personajes y mundo, estructura por actos y capítulos, ritmo, uso ético y acotado de herramientas de IA como apoyo creativo, edición integral y presentación editorial limpia.
 
 ### 3. Ponderación y alcance
-- **Peso en la calificación final:** **40 %** (evaluado sobre 100 puntos con la rúbrica de la Sección 3).
+- **Carácter formativo:** Práctica opcional de aprendizaje sin entrega obligatoria ni revisión humana. La acreditación se realiza en la **Evaluación final** (10 preguntas, mínimo 7/10).
 - **Costo obligatorio de herramientas:** **$0 MXN** adicionales (100 % elaborable con Google Docs o LibreOffice Writer y, de manera opcional para apoyo puntual, versiones gratuitas de asistentes de IA).
 
 ### 4. Requisitos del entregable (2 bloques en un solo documento PDF o carpeta ordenada)
@@ -139,7 +139,7 @@ El estudiante puede elegir una de dos modalidades equivalentes según su tiempo 
 
 ---
 
-## 3. Rúbrica de evaluación del proyecto integrador (100 puntos)
+## 3. Criterios de autoevaluación para tu práctica opcional
 
 | Criterio de evaluación | Excelente (100 % del puntaje) | Competente (80 % del puntaje) | En desarrollo (55 % del puntaje) | Inicial (25 % o menos) | Puntaje máximo |
 | :--- | :--- | :--- | :--- | :--- | :---: |

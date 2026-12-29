@@ -58,7 +58,7 @@
 ### Resumen de herramientas gratuitas recomendadas para el curso
 - **Procesadores de texto gratuitos:** Google Docs y LibreOffice Writer (para fichas, escaletas, redacción de capítulos, revisión y exportación limpia a PDF).
 - **Consulta lingüística gratuita:** Portal oficial de la Real Academia Española (`rae.es`) y FundéuRAE (`fundeu.es`).
-- **Asistentes de IA conversacional con capa gratuita (uso opcional y acotado como apoyo creativo/editorial en Módulos 4 y 5):** ChatGPT, Claude, Google Gemini o Microsoft Copilot. *Nota:* Ninguna actividad ni el proyecto integrador requieren contratar suscripciones de pago.
+- **Asistentes de IA conversacional con capa gratuita (uso opcional y acotado como apoyo creativo/editorial en Módulos 4 y 5):** ChatGPT, Claude, Google Gemini o Microsoft Copilot. *Nota:* Ninguna actividad ni el práctica integradora opcional requieren contratar suscripciones de pago.
 
 ---
 

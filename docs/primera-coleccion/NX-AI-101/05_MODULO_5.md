@@ -31,7 +31,7 @@ Has llegado al corazón de la fase **Aplicar** del método *Aprender → Aplicar
 
 La **ingeniería de instrucciones (*prompt engineering*)** no consiste en memorizar "fórmulas secretas" ni trucos mágicos de redes sociales. De acuerdo con la documentación oficial de **Google AI for Developers (s.f.)**, **OpenAI (s.f.)** y **Anthropic (s.f.)**, diseñar buenos *prompts* es esencialmente un ejercicio de **comunicación clara, pensamiento estructurado e iteración**: explicar con precisión qué objetivo persigues, qué contexto importa, qué formato necesitas y sobre qué información confiable debe apoyarse el sistema.
 
-**Relación con el recorrido del curso:** Aplica directamente lo que aprendiste sobre ventana de contexto y generación probabilística en el **Módulo 4**, y prepara las bases prácticas que luego someterás a análisis de riesgos, verificación y ética en el **Módulo 6** y en el **Proyecto Integrador**.
+**Relación con el recorrido del curso:** Aplica directamente lo que aprendiste sobre ventana de contexto y generación probabilística en el **Módulo 4**, y prepara las bases prácticas que luego someterás a análisis de riesgos, verificación y ética en el **Módulo 6** y en el **Práctica integradora opcional**.
 
 ---
 
@@ -258,7 +258,7 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
 ¿Cuál de los siguientes *prompts* aplica mejor los componentes recomendados (rol, contexto, tarea, restricciones y formato)?
 - A) "Dime cosas sobre historia de México."
 - B) "Actúa como profesor de historia para nivel bachillerato. Estoy repasando la Independencia de México. Resume 4 causas principales en máximo 140 palabras, sin inventar citas, en una tabla con dos columnas: Causa y Explicación breve."
-- C) "Hazme todo el trabajo final ahora mismo con lo que se te ocurra."
+- C) "Hazme todo el actividad de cierre ahora mismo con lo que se te ocurra."
 - D) "Historia, causas, rápido, perfecto."
 
 - **Respuesta correcta:** **B**

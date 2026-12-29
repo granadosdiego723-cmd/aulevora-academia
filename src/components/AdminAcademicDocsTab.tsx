@@ -49,9 +49,9 @@ const INTERNAL_DOC_TABS: Array<{ id: InternalDocTab; label: string; subtitle: st
   },
   {
     id: '07_EVALUACIONES_Y_PROYECTO',
-    label: 'Rúbricas, evaluaciones y clave docente',
+    label: 'Evaluación final, prácticas opcionales y clave docente',
     subtitle:
-      'Examen diagnóstico, proyecto integrador, rúbrica analítica (100 pts), examen final y clave de respuestas separada para el equipo docente',
+      'Examen diagnóstico, prácticas opcionales sin entrega obligatoria, evaluación final y clave de respuestas separada para el equipo docente',
   },
   {
     id: '08_GLOSARIO_Y_BIBLIOGRAFIA',
@@ -237,10 +237,10 @@ export function AdminAcademicDocsTab() {
               </span>
             </div>
             <h2 className="font-display text-lg sm:text-xl font-semibold text-[#F4F5FA]">
-              Documentación académica interna completa — Primera Colección (5 cursos)
+              Documentación académica interna completa — Oferta Oficial (8 programas)
             </h2>
             <p className="text-xs sm:text-sm text-[#9BA3BE] leading-relaxed max-w-3xl">
-              Conserva íntegros la ficha técnica, justificación académica, perfil de egreso, mapa curricular con distribución horaria, rúbricas analíticas (100 pts), clave de respuestas docente, hoja de seguimiento, resumen académico, bibliografía completa y esquemas JSON sin exponer apartados administrativos en la vista del estudiante.
+              Conserva íntegros la ficha técnica, justificación académica, perfil de egreso, mapa curricular con distribución horaria, evaluación final, clave de respuestas docente, hoja de seguimiento, resumen académico, bibliografía completa y esquemas JSON sin exponer apartados administrativos en la vista del estudiante.
             </p>
           </div>
 

@@ -9,17 +9,8 @@ interface NotFoundPageProps {
 export function NotFoundPage({ invalidPath, onNavigate }: NotFoundPageProps) {
   return (
     <div className="relative overflow-x-clip py-20 sm:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[340px] opacity-25 blur-[130px]"
-        style={{
-          background:
-            'radial-gradient(ellipse, rgba(0,229,255,0.45) 0%, rgba(118,83,214,0.4) 55%, transparent 80%)',
-        }}
-      />
-
       <div className="relative max-w-[780px] mx-auto px-5 sm:px-8 text-center space-y-8">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101426] border border-[#00E5FF]/35 font-mono-tabular text-xs text-[#00E5FF]">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0E1526] border border-[#3B82F6]/45 font-mono-tabular text-xs text-[#60A5FA]">
           ERROR 404 · RUTA NO ENCONTRADA
         </div>
 

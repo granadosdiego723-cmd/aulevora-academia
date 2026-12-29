@@ -28,7 +28,7 @@ Un montaje narrativo brillante puede perder gran parte de su impacto en la recta
 Este sexto y último módulo cierra el ciclo de producción audiovisual: aquí aprenderás a darle el acabado profesional a tu video, protegerte legalmente al elegir música, exportar archivos compatibles con prácticamente cualquier pantalla y preparar versiones accesibles listas para plataformas como YouTube, Reels, Shorts o TikTok.
 
 - **Relación con el módulo anterior:** Toma el montaje narrativo (*rough cut* / *fine cut*) ensamblado en el **Módulo 5** y lo lleva hasta un archivo maestro terminado y listo para distribución digital.
-- **Relación con el cierre del curso:** Integra las últimas piezas técnicas y éticas indispensables para entregar con éxito tu **Proyecto Integrador Final** (*Microcápsula Audiovisual Digital de 60 a 90 segundos*).
+- **Relación con el cierre del curso:** Integra las últimas piezas técnicas y éticas indispensables para entregar con éxito tu **Evaluación final y práctica opcional** (*Microcápsula Audiovisual Digital de 60 a 90 segundos*).
 
 ---
 
@@ -326,7 +326,7 @@ En este módulo completaste el ciclo profesional de producción audiovisual digi
 - Adaptar y revisar subtítulos accesibles evitando que las interfaces móviles tapen información clave.
 
 ### Actividad breve de reflexión
-Con los seis módulos completados, mira atrás hacia el inicio del curso: ¿qué hábito nuevo (preproducción, encuadre, luz/sonido, orden de carpetas, montaje o licencias/accesibilidad) consideras que transformó más tu manera de ver y crear videos digitales? Anota tu respuesta antes de iniciar tu Proyecto Integrador Final.
+Con los seis módulos completados, mira atrás hacia el inicio del curso: ¿qué hábito nuevo (preproducción, encuadre, luz/sonido, orden de carpetas, montaje o licencias/accesibilidad) consideras que transformó más tu manera de ver y crear videos digitales? Anota tu respuesta antes de presentar tu Evaluación final.
 
 ### Referencias utilizadas en el módulo
 - Blackmagic Design (2026). *DaVinci Resolve Overview*. https://www.blackmagicdesign.com/products/davinciresolve

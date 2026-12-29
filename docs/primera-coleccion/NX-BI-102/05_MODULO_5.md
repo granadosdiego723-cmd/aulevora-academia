@@ -3,14 +3,14 @@
 
 ---
 
-# MÓDULO 5: Lanzamiento y proyecto final de emprendimiento
+# MÓDULO 5: Lanzamiento y estrategia de primeros 90 días
 **Curso:** Emprendimiento Digital desde Cero (`AU-BI-102`) | **Nivel:** AULEVORA 01 STARTER | **Escuela:** AULEVORA BUSINESS & INNOVATION
 
 ---
 
 ## A. Identificación
 
-- **Número y nombre del módulo:** Módulo 5 — Lanzamiento y proyecto final de emprendimiento.
+- **Número y nombre del módulo:** Módulo 5 — Lanzamiento y estrategia de primeros 90 días.
 - **Duración total:** 2 horas (120 minutos).
   - Lección 5.1: 30 minutos.
   - Lección 5.2: 30 minutos.
@@ -21,7 +21,7 @@
 - **Resultados de aprendizaje del módulo:**
   1. Estructurar un cronograma de lanzamiento de 4 semanas y un *elevator pitch* claro y honesto para presentar el proyecto a primeros clientes o aliados.
   2. Diferenciar métricas de vanidad de métricas accionables y aplicar el ciclo Construir → Medir → Aprender para decidir si mantener, ajustar o pivotar.
-  3. Integrar todos los entregables del curso en un *Dossier de Lanzamiento* ejecutable y establecer hábitos sostenibles de gestión para los primeros 90 días.
+  3. Integrar todos los actividades prácticas opcionales del curso en un *Dossier de Lanzamiento* ejecutable y establecer hábitos sostenibles de gestión para los primeros 90 días.
 
 ---
 
@@ -29,11 +29,11 @@
 
 Muchos emprendimientos se quedan eternamente en la libreta: tienen un buen problema identificado, un Canvas ordenado y una hoja de cálculo impecable, pero nunca salen al mundo real porque esperan "el momento perfecto" o un gran presupuesto de lanzamiento. En el emprendimiento digital moderno, lanzar no significa hacer una fiesta costosa ni viralizarse el primer día; significa **poner tu PMV en manos de tus primeros clientes reales de forma controlada, medible y sostenible**.
 
-**Importancia del módulo:** Este módulo cierra el método **Aprender → Aplicar → Crear**. Aquí convertirás todo lo construido en los cuatro módulos anteriores en un plan accionable de 30 días, aprenderás a leer los números reales tras las primeras ventas y ensamblarás tu proyecto integrador final: el **Dossier de Lanzamiento de un Emprendimiento Digital**.
+**Importancia del módulo:** Este módulo cierra el método **Aprender → Aplicar → Crear**. Aquí convertirás todo lo construido en los cuatro módulos anteriores en un plan accionable de 30 días, aprenderás a leer los números reales tras las primeras ventas y ensamblarás tu práctica integradora opcional: el **Dossier de Lanzamiento de un Emprendimiento Digital**.
 
 **Relación curricular:**
 - **Módulo anterior:** En el **Módulo 4** definiste tu Producto Mínimo Viable, tu ecosistema gratuito de canales digitales y tu flujo de atención al cliente.
-- **Cierre del curso:** Al concluir este módulo estarás listo para entregar tu **Proyecto Integrador** y presentar el **Examen Final Integrador** incluidos en `07_EVALUACIONES_Y_PROYECTO.md`.
+- **Cierre del curso:** Al concluir este módulo estarás listo para presentar tu **Evaluación final** y presentar el **Examen Final Integrador** incluidos en `07_EVALUACIONES_Y_PROYECTO.md`.
 
 ---
 
@@ -139,7 +139,7 @@ Integración del Dossier de Lanzamiento y sostenibilidad del emprendimiento
 Ensamblar de manera coherente los componentes del *Dossier de Lanzamiento de un Emprendimiento Digital* y adoptar hábitos realistas de organización del tiempo, ética y crecimiento sostenible para los primeros 90 días.
 
 #### 3. Explicación conceptual completa
-A lo largo de los cinco módulos no has estudiado temas aislados: cada actividad práctica ha sido una pieza de un mismo rompecabezas. El **Dossier de Lanzamiento de un Emprendimiento Digital** (tu proyecto integrador final) reúne esas piezas en un solo documento claro, verificable y listo para ejecutarse.
+A lo largo de los cinco módulos no has estudiado temas aislados: cada actividad práctica ha sido una pieza de un mismo rompecabezas. El **Dossier de Lanzamiento de un Emprendimiento Digital** (tu práctica integradora opcional) reúne esas piezas en un solo documento claro, verificable y listo para ejecutarse.
 
 Además de ordenar tu plan en papel, la sostenibilidad de un emprendimiento en solitario depende de algo profundamente humano: **administrar tu tiempo, tu energía y tu reputación** durante los primeros 90 días para evitar el agotamiento (*burnout*) y construir una base sólida de clientes recurrentes (Secretaría de Economía, s. f.; SBA, s. f.).
 
@@ -255,7 +255,7 @@ Al revisar la coherencia final del **Dossier de Lanzamiento de un Emprendimiento
 
 - **Síntesis del módulo:** Cerraste el recorrido formativo diseñando un **plan de lanzamiento piloto de 30 días**, un ***elevator pitch*** claro y honesto, y un sistema ligero de **métricas accionables** apoyado en el ciclo Construir → Medir → Aprender, integrando todas las piezas en tu **Dossier de Lanzamiento** con hábitos sostenibles para tus primeros 90 días.
 - **Conceptos clave:** Lanzamiento piloto, adoptantes tempranos (*early adopters*), *elevator pitch*, aprendizaje validado, ciclo Construir → Medir → Aprender, métricas de vanidad vs. métricas accionables, tasa de cierre, ticket promedio, iterar vs. pivotar, sostenibilidad operativa.
-- **Siguiente paso obligatorio para acreditar:** Dirígete al documento `07_EVALUACIONES_Y_PROYECTO.md` para completar tu **Proyecto Integrador (*Dossier de Lanzamiento de un Emprendimiento Digital*)** siguiendo los 8 apartados y la rúbrica de 100 puntos, y presentar tu **Examen Final Integrador (20 preguntas)**.
+- **Siguiente paso para acreditar:** Al completar todos los módulos obligatorios se desbloquea automáticamente la **Evaluación final** (10 preguntas situacionales, aprobación mínima 7/10, intentos ilimitados) para obtener tu constancia institucional en PDF.
 - **Referencias utilizadas:**
   - Organización para la Cooperación y el Desarrollo Económicos (OCDE). (s. f.). *SME and Entrepreneurship Resources*. https://www.oecd.org/
   - Osterwalder, A., & Pigneur, Y. (2010). *Business Model Generation*. John Wiley & Sons. https://www.strategyzer.com/

@@ -27,10 +27,10 @@ Hasta este punto has aprendido y practicado por separado cada pilar del diseño 
 
 En el mundo real, sin embargo, los diseños casi nunca viven aislados. Un emprendimiento, proyecto educativo o iniciativa cultural necesita que su logotipo, sus publicaciones en redes sociales, sus encabezados digitales, sus tarjetas y sus volantes **se reconozcan como parte de una misma familia** desde el primer segundo. A esa coherencia organizada se le llama **identidad visual** (Lupton & Phillips, 2015; Canva Design School, 2026).
 
-En este sexto y último módulo aprenderás a unir todas las piezas en un sistema visual sencillo pero profesional, a diseñar y adaptar piezas para múltiples canales sin deformar la composición y a revisar tu trabajo con una lista de verificación rigurosa que te preparará directamente para completar tu **Proyecto Integrador**.
+En este sexto y último módulo aprenderás a unir todas las piezas en un sistema visual sencillo pero profesional, a diseñar y adaptar piezas para múltiples canales sin deformar la composición y a revisar tu trabajo con una lista de verificación rigurosa que te preparará directamente para completar tu **Práctica integradora opcional**.
 
-- **Relación con el módulo anterior:** En el **Módulo 5** aprendiste a componer fotografías y a exportar correctamente en PNG, JPG, SVG y PDF. Ahora aplicarás esos conocimientos a un sistema completo de marca y a entregables multicanal reales.
-- **Relación con el cierre del curso:** Al terminar este módulo estarás listo para elaborar tu **Proyecto Integrador** y presentar el **Examen Final** (en `07_EVALUACIONES_Y_PROYECTO.md`), consolidando tu primer caso práctico de portafolio.
+- **Relación con el módulo anterior:** En el **Módulo 5** aprendiste a componer fotografías y a exportar correctamente en PNG, JPG, SVG y PDF. Ahora aplicarás esos conocimientos a un sistema completo de marca y a actividades prácticas opcionales multicanal reales.
+- **Relación con el cierre del curso:** Al terminar este módulo estarás listo para elaborar tu **Práctica integradora opcional** y presentar el **Examen Final** (en `07_EVALUACIONES_Y_PROYECTO.md`), consolidando tu primer caso práctico de portafolio.
 
 ---
 
@@ -212,7 +212,7 @@ Al mismo tiempo, un principio central de AULEVORA — Academia Digital es la **i
 **Mini Tablero de Identidad (*Brand Board*) y Adaptación de Campaña a Dos Formatos**
 
 ### Propósito
-Ensayar de manera acotada la construcción de un sistema visual coherente y su adaptación a dos canales distintos aplicando la lista de control de calidad de 8 puntos (como antesala directa del Proyecto Integrador).
+Ensayar de manera acotada la construcción de un sistema visual coherente y su adaptación a dos canales distintos aplicando la lista de control de calidad de 8 puntos (como antesala directa del Práctica integradora opcional).
 
 ### Materiales necesarios gratuitos
 - Editor vectorial gratuito (**Inkscape**, **Figma** o **Penpot**) para el logotipo sencillo en SVG y PNG transparente.
@@ -220,7 +220,7 @@ Ensayar de manera acotada la construcción de un sistema visual coherente y su a
 - **WebAIM Contrast Checker** (`webaim.org/resources/contrastchecker/`) para validar contraste.
 
 ### Instrucciones paso a paso
-1. **Define un microproyecto (5 minutos):** Selecciona el proyecto o emprendimiento que te gustaría desarrollar (puede ser el borrador de tu Proyecto Integrador: cafetería local, taller educativo, iniciativa ecológica, podcast estudiantil, estudio personal, etc.).
+1. **Define un microproyecto (5 minutos):** Selecciona el proyecto o emprendimiento que te gustaría desarrollar (puede ser el borrador de tu Práctica integradora opcional: cafetería local, taller educativo, iniciativa ecológica, podcast estudiantil, estudio personal, etc.).
 2. **Página 1 — Mini Brand Board (15 minutos, `1920 × 1080 px`):** Reúne en una sola lámina limpia y ordenada:
    - Logotipo sencillo (en versión principal y versión monocroma) creado en vector.
    - Paleta de 5 colores con códigos HEX y roles (confirmados en WCAG AA).
@@ -328,7 +328,7 @@ En el Módulo 6 integraste todo lo aprendido en `AU-DS-101` en una visión sist�
 - Control de calidad previo a entrega (*preflight*)
 - Independencia tecnológica y transferencia entre herramientas gratuitas (Canva Free, Figma, Penpot, Inkscape, GIMP y Photopea)
 
-### Qué debe dominar el estudiante antes del Proyecto Integrador
+### Qué debe dominar el estudiante antes del Práctica integradora opcional
 - Crear un logotipo vectorial sencillo que supere la prueba de reducción y un solo color.
 - Documentar una mini guía de identidad (logotipo, 5 colores HEX accesibles, 1–2 familias tipográficas y recursos de apoyo).
 - Adaptar consistentemente esa identidad a múltiples piezas y validar cada entrega con la lista de 8 puntos.

@@ -46,7 +46,7 @@ Dentro de la escuela **AULEVORA BUSINESS & INNOVATION**, el curso **AU-BI-103: M
 
 **Marketing Digital para Principiantes (`AU-BI-103`)** es un curso autogestivo en línea de **12 horas** diseñado para personas sin formación previa en mercadotecnia o publicidad digital. A lo largo de **6 módulos** y **18 lecciones**, el estudiante recorre de manera progresiva el ciclo completo del marketing digital: desde los fundamentos del intercambio de valor y el análisis del público objetivo, hasta la estrategia de contenidos, el uso intencional de redes sociales, los principios de posicionamiento en buscadores (SEO), la introducción al email marketing con consentimiento, los conceptos básicos de la publicidad digital y la interpretación de métricas e indicadores clave de desempeño (KPIs).
 
-El programa se construye sobre fuentes oficiales verificadas —como la American Marketing Association (AMA), HubSpot Academy, Google Search Central, Google Analytics Help, Google Ads Help, Meta Business Help Center, Content Marketing Institute, Mailchimp, Brevo y el marco normativo mexicano aplicable a datos personales y protección al consumidor (LFPDPPP y LFPC)— e incorpora ejemplos didácticos inspirados en pequeños negocios y emprendimientos mexicanos (cafeterías de barrio, talleres artesanales, panaderías, estudios locales y tiendas de productos naturales), claramente identificados como casos ilustrativos. Todas las actividades y el proyecto integrador pueden completarse **sin contratar herramientas de pago ni invertir dinero en anuncios**.
+El programa se construye sobre fuentes oficiales verificadas —como la American Marketing Association (AMA), HubSpot Academy, Google Search Central, Google Analytics Help, Google Ads Help, Meta Business Help Center, Content Marketing Institute, Mailchimp, Brevo y el marco normativo mexicano aplicable a datos personales y protección al consumidor (LFPDPPP y LFPC)— e incorpora ejemplos didácticos inspirados en pequeños negocios y emprendimientos mexicanos (cafeterías de barrio, talleres artesanales, panaderías, estudios locales y tiendas de productos naturales), claramente identificados como casos ilustrativos. Todas las actividades y el práctica integradora opcional pueden completarse **sin contratar herramientas de pago ni invertir dinero en anuncios**.
 
 ---
 
@@ -110,9 +110,9 @@ El egresado de **Marketing Digital para Principiantes (`AU-BI-103`)** cuenta con
 
 ## 9. Requisitos técnicos
 
-Para cursar el programa completo y elaborar el proyecto integrador sin costos obligatorios se requiere únicamente:
+Para cursar el programa completo y elaborar el práctica integradora opcional sin costos obligatorios se requiere únicamente:
 
-- **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible consultar las lecturas desde teléfono inteligente, aunque se recomienda computadora para elaborar las hojas de cálculo y el proyecto integrador).
+- **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible consultar las lecturas desde teléfono inteligente, aunque se recomienda computadora para elaborar las hojas de cálculo y el práctica integradora opcional).
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
 - **Suite ofimática gratuita:** Google Docs y Google Sheets, LibreOffice, o equivalente para redactar documentos y crear calendarios y tableros de KPIs.
 - **Cuentas opcionales en herramientas con acceso gratuito** (verificadas al 2026-12-26; los límites y condiciones vigentes deben confirmarse en los portales oficiales de cada proveedor):
@@ -134,31 +134,22 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 | **4** | **Fundamentos de SEO e Introducción al Email Marketing** | 4.1 Fundamentos de SEO: rastreo, indexación y contenido útil<br>4.2 SEO local y visibilidad orgánica gratuita<br>4.3 Email marketing: permiso expreso, estructura y marco legal en México | L4.1: 30 min · L4.2: 25 min · L4.3: 30 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **5** | **Publicidad Digital: Conceptos Básicos y Ecosistema de Pauta** | 5.1 Tráfico orgánico vs. pagado y lógica de subasta publicitaria<br>5.2 Anuncios en buscadores (SEM) y redes sociales: objetivos y formatos<br>5.3 Presupuesto piloto, segmentación responsable y veracidad publicitaria | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **6** | **Métricas, Análisis de Resultados y Diseño de Estrategia Básica** | 6.1 KPIs y métricas esenciales: alcance, impresiones, CTR, apertura y conversión<br>6.2 Análisis de resultados, Google Analytics 4 y parámetros UTM<br>6.3 Integración de un Plan Básico de Marketing Digital | L6.1: 30 min · L6.2: 30 min · L6.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **Total** | **6 módulos · 18 lecciones** | **6 actividades prácticas · 6 evaluaciones de módulo · 1 examen diagnóstico · 1 proyecto integrador · 1 examen final** | **720 minutos lectivos estructurados** | **12 h** |
+| **Total** | **6 módulos · 18 lecciones** | **6 actividades prácticas · 6 evaluaciones de módulo · 1 examen diagnóstico · 1 práctica integradora opcional · 1 examen final** | **720 minutos lectivos estructurados** | **12 h** |
 
 ---
 
-## 11. Sistema de evaluación unificado
+## 11. Sistema de evaluación
 
-> **Nota académica interna:** El siguiente esquema de evaluación constituye una **propuesta académica interna** de AULEVORA — Academia Digital para orientar el aprendizaje autogestivo y la retroalimentación formativa. No implica certificación oficial, validez ante la Secretaría de Educación Pública (RVOE) ni acreditación externa.
+El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Digital**, sin proyectos finales obligatorios, sin carga manual de archivos ni espera por revisión humana:
 
-### Ponderación de calificación final (escala 0 a 100 puntos)
+| Componente | Descripción | Requisito / Peso en avance |
+|---|---|---|
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
+| **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
-| Componente evaluativo | Instrumentos incluidos | Ponderación |
-| :--- | :--- | :---: |
-| **1. Actividades prácticas** | 6 actividades prácticas aplicadas (1 por módulo; 5 puntos cada una) | **30 %** |
-| **2. Evaluaciones de conocimientos** | 6 evaluaciones de módulo (15 % en conjunto) + Examen final integrador de 20 reactivos (15 %) | **30 %** |
-| **3. Proyecto integrador** | *Plan Básico de Marketing Digital para un Emprendimiento o Negocio Local* (evaluado con rúbrica de 100 puntos) | **40 %** |
-| **Total** | | **100 %** |
-
-*Nota sobre el examen diagnóstico:* El **examen diagnóstico** (10 preguntas, incluido en `07_EVALUACIONES_Y_PROYECTO.md`) no tiene peso numérico en la calificación final; su función es identificar los saberes previos del estudiante al iniciar el curso.
-
-### Criterio de acreditación interna sugerido
-
-- **Calificación mínima aprobatoria propuesta:** **70 / 100 puntos**.
-- **Condición de integridad formativa:** Haber entregado el Proyecto Integrador y completado las evaluaciones de los 6 módulos y el examen final.
-
----
+> **Nota institucional:** La Evaluación final permanece bloqueada hasta completar todos los módulos obligatorios del programa. La constancia acredita la finalización de formación continua privada en AULEVORA — Academia Digital y no constituye un título oficial ni cuenta con Registro de Validez Oficial de Estudios (RVOE).
 
 ## 12. Lista de competencias adquiridas
 
@@ -188,7 +179,7 @@ Utiliza esta lista de verificación para registrar tu avance autogestivo:
 | **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
 | **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
 | **Módulo 6** | Lecciones 6.1–6.3 · Actividad práctica · Evaluación M6 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
-| **Cierre** | Proyecto Integrador (Plan Básico de Marketing Digital) | ___/___/20__ | ___ / 100 (40 %) | |
+| **Cierre** | Práctica integradora opcional (Plan Básico de Marketing Digital) | ___/___/20__ | ___ / 100 (40 %) | |
 | **Cierre** | Examen Final Integrador (20 reactivos) | ___/___/20__ | ___ / 20 | |
 | **Resultado** | **Calificación final integrada (mínima propuesta: 70/100)** | ___/___/20__ | **___ / 100** | |
 

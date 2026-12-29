@@ -35,7 +35,7 @@ En este último módulo reunirás todo tu trabajo previo en un editor de video g
 
 **Relación curricular:**
 - **Módulo anterior:** En el **Módulo 4** generaste o preparaste tus secuencias en movimiento, auditaste artefactos y organizaste tus clips aprobados.
-- **Cierre del curso:** Con este módulo completas la producción necesaria para entregar tu **Proyecto Integrador** (*Video Corto Terminado*) y presentar el **Examen Final Integrador**.
+- **Cierre del curso:** Con este módulo completas la producción necesaria para presentar tu **Evaluación final** (*Video Corto Terminado*) y presentar el **Examen Final Integrador**.
 
 ---
 
@@ -262,7 +262,7 @@ Según buenas prácticas de accesibilidad audiovisual (W3C WAI / WCAG), ¿qué c
 
 - **Síntesis del módulo:** En este módulo cerraste el círculo completo de la producción audiovisual asistida por IA. Aprendiste a montar con ritmo y cortes limpios, unificar la luz entre clips, equilibrar voz, efectos y música libre de derechos, diseñar subtítulos accesibles, respetar zonas seguras en 9:16 y 16:9, y exportar un archivo `.mp4` impecable con criterio ético.
 - **Conceptos clave:** Línea de tiempo, pistas de video y audio, recorte (*trimming*), corte directo, unificación de color, mezcla sonora, *fade in/out*, subtítulos accesibles (W3C WAI), zonas seguras, exportación MP4/H.264/AAC y transparencia editorial.
-- **Qué debes dominar para el cierre del curso:** Integrar tus aprendizajes de los 5 módulos en el **Proyecto Integrador** (*Video Corto Terminado con Guion, Escenas, Sonido y Formato de Publicación*) y responder el **Examen Final Integrador** incluidos en `07_EVALUACIONES_Y_PROYECTO.md`.
+- **Qué debes dominar para el cierre del curso:** Integrar tus aprendizajes de los 5 módulos en el **Práctica integradora opcional** (*Video Corto Terminado con Guion, Escenas, Sonido y Formato de Publicación*) y responder el **Examen Final Integrador** incluidos en `07_EVALUACIONES_Y_PROYECTO.md`.
 - **Actividad breve de reflexión:** Muestra tu video exportado a una persona cercana sin explicarle nada antes. Al terminar, pregúntale dos cosas: (1) *"¿Cuál fue el mensaje principal que entendiste?"* y (2) *"¿Hubo algún momento en que algo visual o sonoro te distrajera?"*. Esa retroalimentación real vale oro para tu crecimiento como creador audiovisual.
 - **Referencias utilizadas:**
   - Adobe Learn. (s. f.). *Video editing, audio mixing, and export basics*. https://helpx.adobe.com/creative-cloud/tutorials-explore.html

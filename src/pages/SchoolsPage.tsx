@@ -30,15 +30,6 @@ export function SchoolsPage({
 
   return (
     <div className="relative overflow-x-clip">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 w-[680px] h-[380px] opacity-18 blur-[140px]"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(0,229,255,0.45) 0%, rgba(118,83,214,0.35) 55%, transparent 75%)',
-        }}
-      />
-
       <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8 py-16 space-y-20">
         {/* Editorial Header */}
         <section className="space-y-6 pb-12 border-b border-[rgba(244,245,250,0.09)]">

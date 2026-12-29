@@ -119,7 +119,7 @@ Para cursar **AU-ED-101** con aprovechamiento completo se requiere únicamente:
 - **Dispositivo:** Computadora, tableta o teléfono móvil con acceso a internet para consultar los materiales del curso.
 - **Software gratuito o analógico:** Cuaderno, hojas de papel y bolígrafo, **o bien** cualquier procesador de texto, hoja de cálculo y calendario gratuitos (por ejemplo, LibreOffice, Google Docs/Sheets/Calendar o aplicaciones de notas sin costo).
 - **Cronómetro o reloj básico** (el del teléfono en modo avión o un reloj de mesa) para las prácticas de bloques de tiempo.
-- **No se requieren licencias, suscripciones ni herramientas de pago.** Todas las actividades y el proyecto integrador están diseñados para ejecutarse al 100% con recursos gratuitos o en papel.
+- **No se requieren licencias, suscripciones ni herramientas de pago.** Todas las actividades y el práctica integradora opcional están diseñados para ejecutarse al 100% con recursos gratuitos o en papel.
 
 ---
 
@@ -138,32 +138,22 @@ Cada módulo tiene una duración estimada de **2 horas (120 minutos)**, distribu
 | **4** | **Lectura Comprensiva y Toma de Apuntes Activa** | 4.1 Lectura activa frente a relectura y subrayado pasivos<br>4.2 Toma de apuntes como procesamiento y sistema Cornell<br>4.3 Del apunte al estudio activo: preguntas y síntesis operativas | Aprender → Aplicar | 2 h |
 | **5** | **Estrategias de Preparación y Desempeño en Exámenes** | 5.1 Planificación hacia el examen y calibración del dominio real<br>5.2 Simulacros, ejemplos resueltos y formatos de evaluación<br>5.3 Revisión post-examen, análisis de errores y manejo práctico del estrés | Aprender → Aplicar | 2 h |
 | **6** | **Autorregulación, Metacognición y Diseño del Plan Personal de Estudio** | 6.1 Metacognición: planificar, monitorear y evaluar el aprendizaje<br>6.2 Aprendizaje autorregulado: ciclo de previsión, desempeño y autorreflexión<br>6.3 Integración en un Plan Personal de Estudio sostenible y basado en evidencia | Aprender → Aplicar → Crear | 2 h |
-| **Total** | **6 módulos integrados + Proyecto Integrador** | **18 lecciones + 6 actividades + 6 evaluaciones + diagnóstico + examen final + proyecto** | **Aprender → Aplicar → Crear** | **12 h** |
+| **Total** | **6 módulos integrados + Práctica integradora opcional** | **18 lecciones + 6 actividades + 6 evaluaciones + diagnóstico + examen final + proyecto** | **Aprender → Aplicar → Crear** | **12 h** |
 
 ---
 
-## 11. Sistema de evaluación unificado
+## 11. Sistema de evaluación
 
-La evaluación de **AU-ED-101** es continua, formativa y orientada a la aplicación práctica. Su ponderación unificada se distribuye de la siguiente manera:
+El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Digital**, sin proyectos finales obligatorios, sin carga manual de archivos ni espera por revisión humana:
 
-| Componente de evaluación | Descripción | Ponderación |
-| :--- | :--- | :---: |
-| **Actividades prácticas de módulo** | 6 actividades guiadas (una por módulo, 5% cada una) que aplican los conceptos en productos personales concretos. | **30%** |
-| **Evaluaciones de módulo** | 6 cuestionarios de opción múltiple (5 preguntas por módulo, 30 preguntas totales; 5% por módulo) enfocados en comprensión y aplicación. | **30%** |
-| **Proyecto integrador** | Diseño de un *Plan Personal de Estudio Basado en Evidencia* para una meta real de aprendizaje, evaluado con rúbrica analítica de 100 puntos. | **40%** |
-| **Total** | | **100%** |
+| Componente | Descripción | Requisito / Peso en avance |
+|---|---|---|
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
+| **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
-### Componentes formativos y de verificación complementarios
-
-- **Examen diagnóstico inicial (10 preguntas):** Sin valor en la calificación final (0%). Permite identificar creencias previas, hábitos actuales y punto de partida.
-- **Examen final integrador (20 preguntas):** Instrumento de comprobación global de dominio sobre los 6 módulos, incluido en `07_EVALUACIONES_Y_PROYECTO.md` para uso en plataforma, autoverificación o acreditación interna complementaria según defina la coordinación académica.
-
-### Criterio propuesto de aprobación interna
-
-- **Calificación mínima aprobatoria propuesta:** **70 / 100 puntos** en el promedio ponderado final, con la recomendación pedagógica de completar el Proyecto Integrador y al menos el 80% de las actividades y evaluaciones de módulo.
-- **Nota de transparencia institucional:** Este esquema constituye una **propuesta académica interna de AULEVORA — Academia Digital** para fines formativos y de seguimiento en plataforma. Su aprobación **no equivale a RVOE, acreditación oficial, certificación gubernamental ni validez curricular externa**.
-
----
+> **Nota institucional:** La Evaluación final permanece bloqueada hasta completar todos los módulos obligatorios del programa. La constancia acredita la finalización de formación continua privada en AULEVORA — Academia Digital y no constituye un título oficial ni cuenta con Registro de Validez Oficial de Estudios (RVOE).
 
 ## 12. Lista de competencias adquiridas
 
@@ -191,7 +181,7 @@ El estudiante puede copiar esta tabla en su cuaderno o archivo personal para reg
 | **Módulo 4** (2 h) | [ ] 4.1 [ ] 4.2 [ ] 4.3 | [ ] Entregada (___/5%) | ___ / 5 (___/5%) | ___ / ___ / ___ | |
 | **Módulo 5** (2 h) | [ ] 5.1 [ ] 5.2 [ ] 5.3 | [ ] Entregada (___/5%) | ___ / 5 (___/5%) | ___ / ___ / ___ | |
 | **Módulo 6** (2 h) | [ ] 6.1 [ ] 6.2 [ ] 6.3 | [ ] Entregada (___/5%) | ___ / 5 (___/5%) | ___ / ___ / ___ | |
-| **Proyecto Integrador** | Plan Personal de Estudio | Rúbrica: ___ / 100 | Equivale a ___ / 40% | ___ / ___ / ___ | |
+| **Práctica integradora opcional** | Plan Personal de Estudio | Rúbrica: ___ / 100 | Equivale a ___ / 40% | ___ / ___ / ___ | |
 | **Examen final** | Comprobación global | N/A | ___ / 20 | ___ / ___ / ___ | |
 | **Resultado total** | | **Actividades: ___/30%** | **Evaluaciones: ___/30%** + **Proyecto: ___/40%** = **___/100%** | | **Meta interna propuesta: ≥ 70/100** |
 
@@ -199,4 +189,4 @@ El estudiante puede copiar esta tabla en su cuaderno o archivo personal para reg
 
 ## 14. Resumen académico del curso
 
-**AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo** ofrece en 12 horas una base sólida, práctica y científicamente honesta sobre cómo estudiar mejor en entornos digitales y presenciales. Organizado en seis módulos progresivos (18 lecciones, 6 actividades prácticas, 6 evaluaciones, diagnóstico inicial, examen final y un proyecto integrador sin herramientas de pago), el curso traduce la investigación educativa y cognitiva verificada —incluyendo guías del Institute of Education Sciences (IES/WWC), la Australian Education Research Organisation (AERO), el Eberly Center de Carnegie Mellon University, la Education Endowment Foundation (EEF), el Learning Strategies Center de Cornell University y estudios revisados por pares— en acciones cotidianas claras. Al concluir, el estudiante no solo comprende por qué fallan los métodos pasivos más comunes, sino que cuenta con un **Plan Personal de Estudio** diseñado a su medida para seguir aprendiendo con autonomía a lo largo de la vida.
+**AU-ED-101 — Técnicas de Estudio y Aprendizaje Efectivo** ofrece en 12 horas una base sólida, práctica y científicamente honesta sobre cómo estudiar mejor en entornos digitales y presenciales. Organizado en seis módulos progresivos (18 lecciones, 6 actividades prácticas, 6 evaluaciones, diagnóstico inicial, examen final y un práctica integradora opcional sin herramientas de pago), el curso traduce la investigación educativa y cognitiva verificada —incluyendo guías del Institute of Education Sciences (IES/WWC), la Australian Education Research Organisation (AERO), el Eberly Center de Carnegie Mellon University, la Education Endowment Foundation (EEF), el Learning Strategies Center de Cornell University y estudios revisados por pares— en acciones cotidianas claras. Al concluir, el estudiante no solo comprende por qué fallan los métodos pasivos más comunes, sino que cuenta con un **Plan Personal de Estudio** diseñado a su medida para seguir aprendiendo con autonomía a lo largo de la vida.
