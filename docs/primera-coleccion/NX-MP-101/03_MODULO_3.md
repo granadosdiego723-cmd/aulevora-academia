@@ -68,6 +68,35 @@ Según los estándares de formación audiovisual verificados (LibreTexts Humanit
 - Videos educativos de ciencia, cocina, diseño o reparación donde los planos detalle garantizan que la audiencia comprenda el paso técnico.
 - Documentación de espacios comunitarios, aulas, talleres o negocios locales iniciando con un plano general de situación.
 
+
+#### Profundización aplicada: Variación expresiva de escala de planos en una entrevista documental breve
+
+Al grabar una entrevista sobre un oficio tradicional, el equipo usó dos cámaras sencillas (o grabó insertos complementarios): un plano medio principal para la conversación general, un primer plano cerrado reservado exclusivamente para los momentos de mayor carga emocional, un plano general del taller para situar al espectador y planos detalle de las herramientas y las manos trabajando. La alternancia precisa de escalas dio dinamismo y profundidad emocional sin trucos artificiales.
+
+#### Matriz comparativa y criterios de decisión: Escala clásica de planos y su efecto psicológico
+
+Acercar o alejar la cámara no es solo cuestión de encuadre: regula la intimidad entre sujeto y espectador:
+
+| Plano | Referencia de encuadre | Uso narrativo ideal |
+| :--- | :--- | :--- |
+| Gran plano general / Plano general | Paisaje o sujeto completo con entorno | Situar lugar, escala y atmósfera |
+| Plano americano / Plano medio | Desde muslos o cintura hacia arriba | Acción física, gestualidad y entrevistas claras |
+| Primer plano / Primerísimo primer plano | Rostro desde hombros o rasgos específicos | Máxima empatía, verdad emocional y tensión |
+| Plano detalle | Objeto pequeño o gesto manual puntual | Evidencia narrativa, ritmo y puentes de edición |
+
+#### Análisis paso a paso en la práctica: Uso consciente de la escala de planos en cuatro criterios
+
+1. **Cuidar cortes anatómicos limpios:** evita cortar exactamente sobre articulaciones (rodillas, muñecas, cuello o tobillos), pues visualmente lucen mutilados.
+2. **Guardar el primer plano para momentos que lo merezcan:** si todo el video está pegado a la cara, pierde impacto cuando llega la emoción real.
+3. **Capturar siempre al menos 5 planos detalle (*B-roll*):** son el salvavidas universal del editor para dar ritmo y ocultar cortes de entrevista.
+4. **Dar sentido al salto entre escalas:** pasar de general a detalle guía la mirada exactamente hacia lo que importa.
+
+#### Reflexión guiada y autochequeo
+
+En un tutorial de cocina, el creador graba los 5 minutos completos en un plano general lejano desde el otro lado de la cocina. ¿Qué pierde el aprendiz y qué combinación de planos resolvería el problema?
+
+**Análisis guiado:** El aprendiz no distingue texturas, cortes ni puntos de cocción. Combinar un plano medio del cocinero explicando con planos detalle claros (cenitales o a 45°) sobre la tabla y la sartén vuelve la enseñanza inmediatamente comprensible y profesional.
+
 #### 7. Errores frecuentes o confusiones
 - **Usar únicamente plano medio de principio a fin:** aunque es útil, mantener el mismo encuadre todo el video vuelve predecible y monótona la pieza.
 - **Abusar del zoom digital del teléfono para hacer un primer plano:** el zoom digital recorta y degrada la nitidez; cuando sea seguro y posible, acércate físicamente al sujeto u objeto.
@@ -116,6 +145,35 @@ La mayoría de los teléfonos inteligentes y cámaras incluyen una opción gratu
 - Configuración de un espacio fijo de grabación en casa u oficina para clases en línea o cápsulas periódicas.
 - Planificación de encuadres dejando espacio lateral limpio cuando sabes que agregarás texto, títulos o viñetas en edición.
 - Fotografía y grabación de exteriores aprovechando el horizonte en el tercio inferior o superior según si el protagonista es el cielo o el terreno.
+
+
+#### Profundización aplicada: Transformación visual de un set casero mediante profundidad y regla de tercios
+
+Una creadora grababa pegada contra una pared blanca plana mirando al centro rígido del cuadro; la imagen lucía plana y encerrada. Sin cambiar de habitación, aplicó tres principios de composición visual: separó su silla metro y medio de la pared para generar profundidad en tres capas (primer plano, sujeto y fondo ligeramente desenfocado), ubicó sus ojos en la línea horizontal del tercio superior dejando el aire justo sobre su cabeza (*headroom*), y equilibró el lado opuesto con una lámpara cálida discreta y una planta fuera de foco. El mismo cuarto pareció un estudio profesional.
+
+#### Matriz comparativa y criterios de decisión: Errores comunes de composición frente a encuadre cinematográfico limpio
+
+Componer bien ordena el caos visual del mundo real para que el ojo descanse justo donde quieres:
+
+| Variable compositiva | Descuido habitual | Encuadre profesional |
+| :--- | :--- | :--- |
+| Aire superior (*headroom*) | Media pantalla vacía arriba de la cabeza o frente cortada | Margen equilibrado con ojos cerca del tercio superior |
+| Aire de mirada (*lead room*) | Sujeto mirando contra el borde más cercano | Espacio abierto hacia el lado adonde mira o se desplaza |
+| Profundidad | Sujeto aplastado contra pared plana | Separación fondo-sujeto y líneas guía que crean tridimensionalidad |
+| Limpieza de fondo | Objetos saliendo de la cabeza (postes, cables, desorden) | Fondo ordenado que refuerza contexto sin robar foco |
+
+#### Análisis paso a paso en la práctica: Inspección compositiva de 15 segundos antes de presionar Grabar
+
+1. **Activar la cuadrícula de tercios** en la cámara o teléfono para alinear horizontes y mirada.
+2. **Revisar los cuatro bordes del encuadre:** quita cables, botellas sueltas o esquinas distractoras antes de grabar.
+3. **Separar al sujeto del fondo** al menos un metro para ganar volumen y evitar sombras duras pegadas atrás.
+4. **Verificar horizonte nivelado:** una línea torcida accidental distrae de inmediato al espectador.
+
+#### Reflexión guiada y autochequeo
+
+Al revisar tu encuadre antes de grabar una entrevista ves que una maceta alta y un tubo vertical del fondo quedan exactamente detrás de la cabeza de tu entrevistado pareciendo que le salen del cráneo. ¿Cómo lo resuelves en diez segundos?
+
+**Análisis guiado:** Desplazando ligeramente la cámara uno o dos pasos lateralmente (o reubicando la maceta) para limpiar el contorno de la cabeza contra una zona neutra del fondo antes de empezar la toma.
 
 #### 7. Errores frecuentes o confusiones
 - **Colocar los ojos justo a la mitad vertical de la pantalla** dejando medio cuadro lleno de techo vacío.
@@ -168,6 +226,35 @@ Un error muy extendido al iniciar en video digital es mover la cámara sin parar
 - Uso de plano cenital en tutoriales de cocina, dibujo, electrónica básica o escritura en cuaderno.
 - Uso de ángulo normal en videocurrículums, presentaciones académicas y comunicación institucional.
 - Paneos suaves y controlados para presentar instalaciones, aulas, tiendas locales o paisajes en *B-roll*.
+
+
+#### Profundización aplicada: Intención narrativa de ángulos y movimientos de cámara en una cápsula urbana
+
+Al filmar a una atleta urbana entrenando en escaleras, el operador evitó mover la cámara sin rumbo ("efecto manguera"). Eligió un ángulo ligeramente contrapicado cuando ella alcanzaba la cima para transmitir fortaleza y superación, un plano a nivel de ojos durante su entrevista para generar cercanía horizontal y confianza, y un *travelling* lateral breve con estabilización física sencilla (codos pegados al torso y paso suave) siguiendo su carrera. Cada ángulo y movimiento reforzó una idea clara.
+
+#### Matriz comparativa y criterios de decisión: Ángulos y movimientos básicos de cámara y su valor expresivo
+
+La cámara adopta el lugar de los ojos del espectador: su altura y movimiento comunican postura emocional:
+
+| Ángulo o movimiento | Efecto expresivo habitual | Recomendación técnica práctica |
+| :--- | :--- | :--- |
+| Normal (a nivel de ojos) | Cercanía, igualdad y naturalidad | Estándar base para entrevistas y educación |
+| Contrapicado (desde abajo) | Magnitud, fortaleza, monumentalidad | Usar con sutileza en personas para no distorsionar rostro |
+| Picado / Cenital (desde arriba) | Vulnerabilidad o visión clara de procesos en mesa | Ideal cenital para demostraciones manuales, cocina o dibujo |
+| Paneo / Tilt / Travelling | Recorrer espacio o acompañar acción | Iniciar fijo 2 s, mover uniforme y terminar fijo 2 s |
+
+#### Análisis paso a paso en la práctica: Reglas prácticas para lograr movimientos de cámara utilizables en edición
+
+1. **Motivar siempre el movimiento:** mueve la cámara para seguir a alguien o revelar nueva información, nunca por nerviosismo.
+2. **Aplicar la regla de reposo al inicio y final:** sostén el encuadre estable dos segundos antes y después del movimiento para dar margen limpio al editor.
+3. **Estabilizar el cuerpo antes de comprar equipo:** usa trípode para planos fijos, apoya codos en el torso, camina flexionando rodillas y usa lente gran angular con moderación.
+4. **Hacer una toma fija de respaldo** siempre que pruebes un movimiento arriesgado.
+
+#### Reflexión guiada y autochequeo
+
+Un operador graba una entrevista de asesoría médica colocando la cámara muy abajo apuntando hacia la barbilla y el techo (contrapicado extremo). ¿Qué impresión involuntaria transmite y cómo debería ubicar la cámara?
+
+**Análisis guiado:** Un contrapicado extremo distorsiona el rostro, enfoca el techo y transmite distancia o imposición poco favorecedora. En entrevistas cercanas o educativas la cámara debe colocarse exactamente a la altura de los ojos del interlocutor para proyectar confianza e igualdad.
 
 #### 7. Errores frecuentes o confusiones
 - **"Síndrome de la manguera":** mover la cámara de izquierda a derecha y de regreso continuamente como si se regara un jardín; provoca mareo y no deja leer ningún detalle.

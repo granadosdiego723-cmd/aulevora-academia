@@ -224,12 +224,14 @@ export function AdminSalesTab({
     setBusyId(`pay-${reqItem.id}`);
     try {
       const ref = refDrafts[reqItem.id] ?? reqItem.paymentReference;
-      await updateSalesPaymentApi(reqItem.id, {
+      const result = await updateSalesPaymentApi(reqItem.id, {
         paymentStatus: nextStatus,
         paymentReference: ref,
       });
       onFeedback(
-        `Pago actualizado a "${PAYMENT_STATUS_LABELS[nextStatus]}" para ${reqItem.studentEmail} (${reqItem.courseCode}).`
+        result.accessRevoked
+          ? `Pago actualizado a "${PAYMENT_STATUS_LABELS[nextStatus]}" para ${reqItem.studentEmail} (${reqItem.courseCode}). El acceso activo al curso fue revocado automáticamente (progreso histórico preservado).`
+          : `Pago actualizado a "${PAYMENT_STATUS_LABELS[nextStatus]}" para ${reqItem.studentEmail} (${reqItem.courseCode}).`
       );
       await onReload();
     } catch (err) {
@@ -909,7 +911,10 @@ export function AdminSalesTab({
           </div>
 
           {salesRequests.filter(
-            (r) => r.accessStatus === 'acceso_concedido' || r.accessStatus === 'acceso_revocado'
+            (r) =>
+              r.accessStatus === 'acceso_concedido' ||
+              r.accessStatus === 'acceso_revocado' ||
+              r.accessStatus === 'reembolso_registrado'
           ).length === 0 ? (
             <div className="p-8 text-sm text-[#9BA3BE]">
               Aún no se han concedido accesos desde el flujo de ventas manuales.
@@ -919,7 +924,9 @@ export function AdminSalesTab({
               {salesRequests
                 .filter(
                   (r) =>
-                    r.accessStatus === 'acceso_concedido' || r.accessStatus === 'acceso_revocado'
+                    r.accessStatus === 'acceso_concedido' ||
+                    r.accessStatus === 'acceso_revocado' ||
+                    r.accessStatus === 'reembolso_registrado'
                 )
                 .map((item) => (
                   <div

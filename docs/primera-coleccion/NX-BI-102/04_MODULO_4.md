@@ -71,6 +71,34 @@ Pon atención a las dos palabras clave:
 - *(Ejemplo didáctico)* **"Salsas Don Aurelio" (Puebla):**
   - *PMV inteligente:* Inicia únicamente con sus 2 sabores más elogiados en las entrevistas (salsa macha clásica y macha con arándano), frascos bien sellados con etiqueta limpia impresa en tiraje corto y lote piloto de 30 frascos.
 
+
+#### Profundización aplicada: Lanzamiento de un PMV funcional en 72 horas sin gastar en desarrollo a la medida
+
+Una nutrióloga quería crear una plataforma propia de seguimiento de hábitos con aplicación móvil nativa cotizada en $180,000 MXN. En lugar de endeudarse antes de probar la adherencia de los usuarios, lanzó un Producto Mínimo Viable (PMV) impecable en 72 horas usando herramientas gratuitas: formulario de diagnóstico inicial, calendario compartido, guías en PDF bien diseñadas y seguimiento estructurado en un grupo privado durante cuatro semanas con 15 participantes pagando $390 MXN. El PMV entregó valor real, generó ingresos inmediatos y reveló exactamente qué funciones sobraban y cuáles sí pedían los usuarios.
+
+#### Matriz comparativa y criterios de decisión: Producto incompleto descuidado frente a Producto Mínimo Viable (PMV) bien diseñado
+
+Mínimo significa enfocado en el núcleo de valor sin adornos superfluos, nunca descuidado ni defectuoso:
+
+| Dimensión | Versión deficiente ("a medias") | Producto Mínimo Viable (PMV) real |
+| :--- | :--- | :--- |
+| Alcance | Promete diez funciones y falla en todas | Resuelve impecablemente 1 problema central prioritario |
+| Experiencia del cliente | Confusa o rota | Clara, confiable y funcional desde el primer uso |
+| Propósito | Presumir apariencia | Aprender con clientes reales, validar pago y mejorar rápido |
+
+#### Análisis paso a paso en la práctica: Diseño de tu PMV en cuatro decisiones concretas
+
+1. **Recortar al corazón del valor:** qué es lo mínimo indispensable para que el primer cliente resuelva su problema y quede satisfecho.
+2. **Usar herramientas gratuitas o procesos manuales detrás de escena** antes de programar o fabricar a gran escala.
+3. **Medir uso real y satisfacción tras la entrega** observando dónde se atoran los primeros usuarios.
+4. **Iterar únicamente con base en fricciones reales detectadas,** no por perfeccionismo imaginario.
+
+#### Reflexión guiada y autochequeo
+
+Un emprendedor dice que su PMV "puede tener errores de envío, mal empaque y atención tardía porque total es solo una versión mínima". ¿Por qué esa interpretación del PMV es incorrecta?
+
+**Análisis guiado:** Porque la "V" de Viable exige que el cliente realmente reciba el valor prometido y tenga una experiencia confiable. Recortar funciones secundarias ahorra tiempo y dinero; descuidar la calidad esencial invalida el aprendizaje porque nadie volverá ni sabrás si falló la idea o la mala ejecución.
+
 #### 6. Errores frecuentes o confusiones
 - **Usar "es un PMV" como excusa para entregar mala calidad:** Entregar comida fría, archivos con errores graves o paquetes mal protegidos daña tu reputación desde el arranque.
 - **Sobrecargar el PMV por miedo a la crítica:** Añadir diez características extra que nadie pidió retrasa el lanzamiento y eleva tus costos variables.
@@ -114,6 +142,35 @@ Todas las piezas de este ecosistema inicial pueden montarse con **costo $0 MXN**
   - *Descubrimiento:* Videos cortos resolviendo dudas típicas de exámenes de admisión + recomendaciones de padres satisfechos.
   - *Cierre y entrega:* Página gratuita en Google Sites con temario, tarifas por paquete y botón a WhatsApp Business; clases impartidas por Google Meet.
 
+
+#### Profundización aplicada: Ecosistema digital gratuito conectado de extremo a extremo en un taller local
+
+Una florería urbana en León operaba con cero inversión en software de pago construyendo un ecosistema coherente de herramientas gratuitas: ficha optimizada de Google Business Profile para captar búsquedas urgentes de ramos cercanos, Instagram y TikTok para mostrar arreglos frescos del día, una página web sencilla gratuita de una sola vista con catálogo y políticas claras de entrega por colonia, y WhatsApp Business con catálogo con precios exactos en MXN, etiquetas de seguimiento ("Cotizado", "Pagado", "En ruta") y respuestas rápidas. Cada canal conducía sin fricción al cierre del pedido.
+
+#### Matriz comparativa y criterios de decisión: Arquitectura práctica de un ecosistema digital gratuito
+
+No necesitas pagar software costoso para operar con orden; basta asignar un rol nítido a cada herramienta gratuita:
+
+| Herramienta gratuita | Función exacta en el ecosistema | Error común a evitar |
+| :--- | :--- | :--- |
+| Google Business Profile | Captar intención local inmediata en Maps/Google | Dejar horarios viejos o cero fotos reales |
+| Redes sociales (1–2 canales) | Descubrimiento visual, confianza y demostración | Abrir 5 redes y dejar todas sin actualizar |
+| Web sencilla / Página enlace | Centralizar oferta, precios claros y respaldo profesional | Enlaces rotos o falta de botón directo de contacto |
+| WhatsApp Business | Catálogo en MXN, etiquetas de clientes y cierre ágil | Mezclar chats personales y perder seguimiento de cotizaciones |
+
+#### Análisis paso a paso en la práctica: Puesta en marcha de tu ecosistema gratuito en cuatro pasos
+
+1. **Configurar WhatsApp Business profesionalmente:** foto limpia, horario real, catálogo con precios en MXN, mensaje de bienvenida y etiquetas de estado.
+2. **Publicar una página sencilla centralizada** que resuma qué vendes, a quién ayudas, testimonios y botón claro de pedido.
+3. **Activar tu ficha local** si atiendes una ciudad o colonia específica.
+4. **Probar el recorrido completo desde un teléfono ajeno** para comprobar que cualquier persona pueda cotizar o comprar en menos de dos minutos.
+
+#### Reflexión guiada y autochequeo
+
+Si un cliente interesado entra a tu perfil de Instagram a las 9 de la noche pero no encuentra precios, no hay catálogo en WhatsApp ni enlace a una página con información básica, ¿qué suele hacer?
+
+**Análisis guiado:** En el entorno digital actual la fricción mata la intención de compra: al no encontrar respuestas rápidas sobre precio, ubicación o disponibilidad, el usuario pospone la consulta o compra inmediatamente con otro proveedor que sí ofrece claridad transparente.
+
 #### 6. Errores frecuentes o confusiones
 - **Poner "precio por inbox" sistemáticamente:** Ocultar precios genera desconfianza, provoca abandono de interesados serios y te llena el chat de personas fuera de presupuesto; además, en México la claridad del precio es una buena práctica respaldada por la LFPC (PROFECO, s. f.).
 - **Abrir perfiles en todas las redes y abandonarlos a las dos semanas:** Una cuenta inactiva proyecta desconfianza y hace pensar que el negocio cerró.
@@ -156,6 +213,34 @@ Por eso conviene documentar un **Flujo de Atención Digital en 5 pasos**, acompa
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico)* **"Taller Raíz y Papel" (Mérida) — Mensaje estándar de confirmación de pedido:**
   > *"Hola Ana, confirmamos tu pedido de 2 libretas ecológicas tamaño media carta con portada personalizada. Subtotal: $440 MXN + envío local: $50 MXN = Total $490 MXN. Anticipo recibido: $245 MXN; saldo contra entrega: $245 MXN. Fecha estimada de entrega: viernes 15 entre 14:00 y 17:00 h. Por ser artículo personalizado, puedes solicitar ajustes de diseño antes de iniciar impresión hoy a las 18:00 h. Tus datos se usan solo para coordinar esta entrega conforme a nuestro Aviso de Privacidad."*
+
+
+#### Profundización aplicada: Experiencia del primer cliente que generó cuatro referencias en la primera semana
+
+Una emprendedora de servicios de edición de video para profesionistas consiguió su primer cliente pagado por $1,800 MXN. En lugar de limitarse a entregar el archivo por correo sin contexto, diseñó una experiencia memorable y transparente: envió un resumen claro por escrito de alcances, fechas y rondas de revisión antes de cobrar el anticipo, entregó un avance intermedio para evitar sorpresas, cumplió seis horas antes de la fecha prometida con una guía breve de cómo subir el archivo en máxima calidad y pidió retroalimentación honesta tres días después. Impresionado por el orden y la transparencia, ese primer cliente la recomendó directamente con cuatro colegas esa misma semana.
+
+#### Matriz comparativa y criterios de decisión: Transacción fría improvisada frente a experiencia comercial transparente
+
+Los primeros diez clientes son tu mejor motor de aprendizaje y recomendación si cuidas claridad, cumplimiento y trato:
+
+| Momento del servicio | Experiencia riesgosa | Experiencia profesional transparente |
+| :--- | :--- | :--- |
+| Antes del pago | Alcances vagos, cargos ocultos o plazos imprecisos | Precio total en MXN, tiempos reales y política clara de cambios/devoluciones |
+| Durante la entrega | Silencio total hasta que el cliente pregunta angustiado | Confirmación de recibido, estatus oportuno y cumplimiento puntual |
+| Postventa | Desaparecer en cuanto cae el depósito | Verificación breve de satisfacción, soporte amable y solicitud de reseña |
+
+#### Análisis paso a paso en la práctica: Diseño del protocolo de atención al primer cliente en cuatro puntos
+
+1. **Claridad escrita antes de cobrar:** confirma producto/servicio, precio final en MXN, envío o fecha de entrega y qué pasa si algo falla.
+2. **Proactividad ante cualquier retraso:** avisar antes con una solución concreta conserva la confianza; esconderse la destruye.
+3. **Respetar transparencia comercial y derechos del consumidor** (precios visibles totales, garantía clara y veracidad).
+4. **Convertir cada feedback en mejora del proceso** para que el cliente número 10 tenga una experiencia aún mejor que el número 1.
+
+#### Reflexión guiada y autochequeo
+
+Un negocio oculta un cargo extra de empaque de $95 MXN hasta después de que el cliente ya transfirió el pago del producto. ¿Por qué ganar esos $95 MXN hoy resulta un pésimo negocio?
+
+**Análisis guiado:** Porque rompe la confianza en el momento más sensible de la relación, genera sensación de engaño, dispara reclamos públicos o cancelaciones y elimina cualquier posibilidad de recompra o recomendación, que son mucho más valiosas que ese cargo sorpresivo.
 
 #### 6. Errores frecuentes o confusiones
 - **No definir política de reprogramación o cancelación antes de vender:** Cuando surge el primer imprevisto, improvisar genera conflictos innecesarios.

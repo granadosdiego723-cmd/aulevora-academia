@@ -71,6 +71,36 @@ Antes de publicar, entregar o tomar una decisión con base en un texto generado 
 - **Soporte técnico y legal:** los profesionales que usan herramientas de IA en borradores contrastan siempre cada norma, artículo o procedimiento técnico contra la documentación vigente oficial para evitar consecuencias graves por confabulaciones.
 - **Salud y seguridad personal:** se evita utilizar chatbots de propósito general como sustitutos de diagnósticos médicos, asesoría legal vinculante o decisiones de emergencia.
 
+
+#### Profundización aplicada: Anatomía de tres fallos típicos: confabulación, lógica engañosa y fecha vencida
+
+Un equipo preparaba una guía sobre trámites vehiculares actuales en el Estado de México usando un chat de IA sin búsqueda verificada. El modelo cometió tres fallos técnicos clásicos en la misma respuesta: inventó el nombre de un portal oficial inexistente (confabulación), dio tarifas vencidas de dos años atrás (desactualización de corte de entrenamiento) y calculó mal una suma acumulada de recargos por tres años (límite de razonamiento aritmético).
+
+Gracias a que el equipo aplicó verificación obligatoria en sitios gubernamentales oficiales y calculadora independiente antes de publicar, detectaron los tres errores a tiempo y evitaron desinformar a cientos de usuarios.
+
+#### Matriz comparativa y criterios de decisión: Limitaciones estructurales de los modelos generativos y su protocolo de control
+
+Conocer exactamente dónde fallan los modelos actuales te permite blindar tu trabajo antes de que ocurra el error:
+
+| Limitación técnica | Cómo se manifiesta | Control humano obligatorio |
+| :--- | :--- | :--- |
+| Confabulación (alucinación) | Inventa leyes, citas, enlaces o hechos con tono seguro | Verificar toda fuente, cita y dato en fuente primaria oficial |
+| Desactualización | Entrega precios, normas o eventos de años previos | Comprobar fecha de vigencia en portales o medios actuales |
+| Fallos de razonamiento o cálculo | Errores sutiles en matemáticas, lógica o conteo | Usar hojas de cálculo, código verificado o revisión paso a paso |
+
+#### Análisis paso a paso en la práctica: Protocolo de verificación antifallos en cuatro pasos
+
+1. **Marcar todas las afirmaciones verificables:** cifras, fechas, nombres propios, leyes, dosis, precios y citas textuales.
+2. **Contrastar con fuentes primarias independientes:** busca el documento oficial, norma o artículo original en lugar de preguntarle a la misma IA "¿estás segura?".
+3. **Recalcular números fuera del chat:** valida operaciones financieras o estadísticas en calculadora o hoja de cálculo.
+4. **Reconocer preguntas de alto riesgo:** en salud, derecho y finanzas personales la IA orienta preguntas, jamás sustituye consulta profesional certificada.
+
+#### Reflexión guiada y autochequeo
+
+Le preguntas a un modelo de lenguaje "¿estás seguro de que esa ley existe?" y te responde con seguridad "sí, totalmente confirmado". ¿Por qué preguntarle al mismo modelo si está seguro no constituye verificación real?
+
+**Análisis guiado:** Porque el modelo no consulta un verificador de verdad independiente; simplemente continúa la conversación generando una respuesta estadísticamente coherente con tu pregunta (y a menudo complaciente). La verificación real siempre ocurre fuera del modelo, contra fuentes primarias confiables.
+
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Si la respuesta está muy bien redactada y tiene subtítulos ordenados, entonces es verdadera."** Realidad: la calidad estilística no tiene relación directa con la veracidad factual.
 - **Confusión 2: "Si le pregunto al mismo chatbot '¿estás seguro de que esto es verdad?', me dirá si inventó algo."** Realidad: un modelo puede confirmar con la misma seguridad una confabulación previa o, por el contrario, retractarse de un dato verdadero solo porque lo cuestionaste; la verificación debe hacerse **fuera del modelo**, contra fuentes confiables.
@@ -125,6 +155,36 @@ Junto con la privacidad, el uso cotidiano de la IA plantea otras dos áreas prá
 - **Escuelas y universidades:** establecimiento de normas claras de protección de datos estudiantiles y guías de uso transparente de IA (Microsoft Learn, s.f.; UNESCO, 2024).
 - **Pequeñas organizaciones y profesionales independientes:** uso de plantillas con marcadores `[Cliente]`, `[Fecha]`, `[Proyecto]` para aprovechar la IA en comunicación sin filtrar datos protegidos por leyes de privacidad.
 - **Ciudadanía digital:** verificación de imágenes, audios y noticias virales mediante búsqueda inversa, consulta de medios reconocidos y cautela ante mensajes urgentes que piden transferencias o claves.
+
+
+#### Profundización aplicada: Protección de datos confidenciales al redactar contratos y expedientes en una pyme
+
+En un despacho pequeño de recursos humanos, un auxiliar estuvo a punto de pegar un expediente laboral completo —con CURP, salario, domicilio y diagnóstico médico de un empleado— dentro de un chat público gratuito para pedir un resumen. La supervisora detuvo el envío al aplicar el principio de anonimización previa: reemplazó nombres y claves oficiales por etiquetas neutras ("Colaborador A", "Fecha X"), verificó que no se incluyeran secretos comerciales ni datos personales protegidos bajo la legislación mexicana (LFPDPPP) y revisó la configuración de privacidad de la herramienta.
+
+Así obtuvieron el apoyo de redacción sin exponer ni un solo dato personal ni infringir acuerdos de confidencialidad.
+
+#### Matriz comparativa y criterios de decisión: Datos que nunca deben exponerse frente a prácticas seguras de privacidad
+
+Cuidar la privacidad en herramientas de IA protege a tus clientes, a tu empresa y a ti mismo frente a filtraciones o sanciones:
+
+| Categoría de información | Riesgo al pegarla en chats abiertos | Práctica segura recomendada |
+| :--- | :--- | :--- |
+| Datos personales sensibles (CURP, salud, bancos) | Exposición indebida e incumplimiento legal | Nunca subirlos; anonimizar o redactar manualmente |
+| Contratos, contraseñas o código propietario | Fuga de secretos comerciales o brecha de seguridad | Usar solo entornos autorizados con política sin entrenamiento |
+| Obras protegidas de terceros | Posible infracción de derechos de autor | Respetar licencias, citar fuentes y crear material original |
+
+#### Análisis paso a paso en la práctica: Lista de seguridad y privacidad antes de presionar Enviar
+
+1. **Aplicar la prueba del periódico:** no pegues en una herramienta gratuita nada que sería grave ver publicado accidentalmente.
+2. **Anonimizar por defecto:** sustituye nombres reales, teléfonos, RFC, correos y montos identificables por marcadores genéricos.
+3. **Revisar configuración de cuenta:** desactiva la opción de compartir tus conversaciones para entrenamiento cuando la plataforma lo permita.
+4. **Cuidar contraseñas y enlaces:** jamás introduzcas claves de acceso, tokens bancarios ni información de menores de edad.
+
+#### Reflexión guiada y autochequeo
+
+Una clínica pequeña quiere usar un chat gratuito de IA para resumir historiales clínicos de pacientes copiando nombres completos y estudios de laboratorio. ¿Qué riesgo legal y ético grave existe y cuál es la alternativa segura?
+
+**Análisis guiado:** Los historiales médicos son datos personales sensibles protegidos estrictamente por la ley y por el secreto profesional; subirlos a un servicio público gratuito vulnera la privacidad del paciente y expone a la clínica a sanciones legales. La alternativa segura exige no subir datos identificables a herramientas abiertas y emplear únicamente sistemas clínicos autorizados con cifrado y acuerdos legales de privacidad, o trabajar localmente sin datos personales.
 
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Si borro el chat de mi pantalla, la información nunca llegó a ningún servidor."** Realidad: al enviar el mensaje, este ya fue transmitido y procesado en servidores remotos según las políticas de retención del proveedor; la mejor protección es no ingresar el dato sensible desde el inicio.
@@ -183,6 +243,37 @@ Como usuario inicial, dos temas éticos adicionales merecen atención especial:
 - **Educación responsable:** integración del marco UNESCO (2024) para que los estudiantes desarrollen criterio propio, reconozcan cuándo la IA apoya su aprendizaje y cuándo lo empobrece, y participen como ciudadanos informados.
 - **Evaluación organizacional de riesgos:** uso del ciclo *Govern–Map–Measure–Manage* (NIST, 2023) por instituciones educativas, gobiernos y empresas para auditar herramientas antes de adoptarlas.
 - **Diseño inclusivo:** revisión humana de materiales asistidos por IA para asegurar accesibilidad, lenguaje respetuoso y pertinencia cultural local.
+
+
+#### Profundización aplicada: Diseño de una política simple de uso responsable de IA en un equipo educativo
+
+Una escuela preparatoria en León enfrentaba tensión entre docentes que querían prohibir por completo la IA y estudiantes que la usaban en secreto para todo. En lugar de una prohibición ciega o un descontrol total, construyeron un marco de uso responsable basado en cuatro pilares: supervisión humana obligatoria, transparencia en cuándo y cómo se usó apoyo digital, conciencia sobre sesgos culturales y uso consciente de recursos (evitando generar cientos de imágenes o consultas triviales innecesarias dado el consumo energético e hídrico real de los centros de datos).
+
+El resultado fue un ambiente honesto donde los estudiantes aprendieron a usar la IA con ética, propósito claro y responsabilidad ciudadana.
+
+#### Matriz comparativa y criterios de decisión: Cuatro pilares de la supervisión humana y ética práctica en IA
+
+Usar inteligencia artificial de forma madura implica mirar más allá de la comodidad inmediata:
+
+| Pilar ético | Riesgo si se ignora | Conducta responsable concreta |
+| :--- | :--- | :--- |
+| Equidad y sesgo | Reproducir estereotipos de género, clase o cultura | Auditar representaciones y corregir salidas sesgadas |
+| Transparencia | Engañar audiencias con medios sintéticos o autoría falsa | Declarar uso significativo de IA cuando corresponda |
+| Sostenibilidad ambiental | Desperdicio computacional en consultas triviales masivas | Usar herramientas acordes al tamaño de la tarea y evitar generación compulsiva |
+| Supervisión humana | Diluir responsabilidad diciendo "fue el sistema" | Mantener siempre una persona responsable de la decisión final |
+
+#### Análisis paso a paso en la práctica: Autoevaluación ética en cuatro preguntas para cualquier proyecto con IA
+
+1. **¿A quién beneficia y a quién podría perjudicar este uso?** identifica posibles afectados indirectos antes de desplegar un flujo automatizado.
+2. **¿Es proporcional el uso de IA a la tarea?** evita emplear modelos pesados cuando una búsqueda simple o una fórmula local resuelve mejor el problema.
+3. **¿Existe transparencia honesta ante usuarios o lectores?** comunica con claridad cuando el contenido o servicio involucra generación sintética.
+4. **¿Quién responde si algo sale mal?** recuerda que la responsabilidad ética, profesional y legal siempre recae en personas e instituciones, nunca en el software.
+
+#### Reflexión guiada y autochequeo
+
+Un equipo decide automatizar completamente las respuestas de apoyo emocional a usuarios en crisis sin supervisión humana ni aviso de que conversan con un sistema automático. ¿Por qué esta decisión es éticamente inaceptable?
+
+**Análisis guiado:** Porque involucra personas en situación de vulnerabilidad donde una confabulación o consejo inadecuado puede causar daño real grave, además de engañar sobre la naturaleza no humana del interlocutor. En ámbitos sensibles la transparencia es obligatoria y la atención debe canalizarse siempre hacia especialistas humanos.
 
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Si la IA comete un error en un documento que yo entregué, la culpa es de la IA y no mía."** Realidad: la rendición de cuentas siempre recae en las personas y organizaciones que deciden usar y publicar el resultado (UNESCO, 2021; OECD, 2019/2024).

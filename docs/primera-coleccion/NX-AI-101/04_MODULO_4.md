@@ -77,6 +77,35 @@ Comparemos ambos enfoques para fijar la diferencia:
 - **Comunicación profesional:** borrador inicial de correos claros, actas de reunión a partir de notas desordenadas y adaptación de tono según el destinatario.
 - **Accesibilidad e inclusión:** descripción textual detallada de gráficos o imágenes y adaptación de materiales escritos a lectura fácil.
 
+
+#### Profundización aplicada: Distinción práctica entre detectar un defecto y generar una propuesta creativa
+
+Una editorial independiente incorporó dos tipos de IA en su flujo: un clasificador discriminativo entrenado para etiquetar automáticamente el género y la urgencia de cientos de manuscritos recibidos, y una herramienta generativa para producir bocetos exploratorios de portadas y lluvias de ideas de subtítulos antes de encargar el diseño final a una ilustradora humana.
+
+Entender la frontera entre IA discriminativa (clasificar, puntuar o predecir límites entre categorías) e IA generativa (crear nuevas instancias plausibles de texto, imagen, audio o código) permitió asignar cada herramienta a su tarea exacta con expectativas realistas.
+
+#### Matriz comparativa y criterios de decisión: IA discriminativa frente a IA generativa en operación cotidiana
+
+Ambos enfoques se complementan y cumplen funciones técnicas muy distintas:
+
+| Dimensión | IA discriminativa | IA generativa |
+| :--- | :--- | :--- |
+| Pregunta que resuelve | ¿A qué categoría pertenece o qué valor predice esto? | ¿Qué nueva salida coherente continúa o responde esta instrucción? |
+| Tipo de resultado | Etiqueta, probabilidad o número acotado | Texto, imagen, audio, video o código nuevo |
+| Riesgo principal | Falsos positivos/negativos en clasificación | Invención plausible (*confabulación*) o falta de originalidad |
+
+#### Análisis paso a paso en la práctica: Criterio de selección entre clasificación y generación
+
+1. **Usar modelos discriminativos para filtrado y métricas:** detección de fraude, clasificación de tickets y control de calidad.
+2. **Usar modelos generativos para borradores, síntesis y prototipado:** exploración creativa, resúmenes guiados y variantes comunicativas.
+3. **Encadenar ambos en flujos reales:** por ejemplo, clasificar primero el tema de una consulta y luego redactar un borrador de respuesta supervisado por un humano.
+
+#### Reflexión guiada y autochequeo
+
+¿Por qué una herramienta generativa puede redactar un correo excelente en tres segundos y, sin embargo, resultar menos confiable que un modelo discriminativo especializado para detectar fraudes bancarios en milisegundos?
+
+**Análisis guiado:** Porque los modelos generativos optimizan plausibilidad lingüística en un espacio abierto, mientras que los modelos discriminativos antifraude se entrenan específicamente sobre variables numéricas transaccionales precisas con umbrales calibrados de riesgo y latencia mínima.
+
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "IA generativa significa que el modelo tiene creatividad consciente o busca hechos en una enciclopedia infalible."** Realidad: el modelo genera secuencias estadísticamente plausibles basadas en su entrenamiento; puede producir texto muy bien redactado pero objetivamente falso (NIST, 2024).
 - **Confusión 2: "La IA generativa volvió obsoleta a la IA discriminativa tradicional."** Realidad: los modelos discriminativos siguen siendo más rápidos, económicos y adecuados para tareas especializadas como detección de fraude, pronóstico numérico y clasificación masiva.
@@ -127,6 +156,35 @@ Para trabajar bien con un LLM sin ser programador, basta dominar tres mecanismos
 - **Síntesis de documentos largos:** pegar un reglamento, artículo o guía pública (sin datos confidenciales) dentro de la ventana de contexto para extraer puntos clave, dudas frecuentes o un glosario.
 - **Tutoría conversacional iterativa:** pedir explicaciones progresivas paso a paso, contrastar ejemplos y recibir preguntas diagnósticas para repasar antes de un examen.
 - **Edición y claridad textual:** mejorar la estructura, cohesión y tono de un correo, currículum o informe escrito por el usuario.
+
+
+#### Profundización aplicada: Por qué un modelo olvidó una regla crítica tras un chat larguísimo
+
+Una docente abrió un solo hilo de conversación durante toda una semana para diseñar seis clases distintas. El viernes notó que el modelo ignoraba el formato de rúbrica que le había pedido el lunes y empezaba a mezclar temas de materias pasadas. Al comprender cómo funcionan los *tokens* y la ventana de contexto, encontró la explicación inmediata: las instrucciones del lunes habían quedado desplazadas o diluidas por miles de *tokens* intermedios, y la generación probabilística arrastraba el ruido acumulado de días anteriores.
+
+Al iniciar chats limpios por proyecto, resumir los acuerdos vigentes al principio y mantener instrucciones concisas, la precisión de las respuestas volvió a ser excelente.
+
+#### Matriz comparativa y criterios de decisión: Conceptos internos de los LLM y su impacto directo para el usuario
+
+Conocer tres conceptos básicos de los Modelos Grandes de Lenguaje mejora de inmediato la calidad de tus interacciones:
+
+| Concepto técnico | Explicación sencilla | Buena práctica inmediata |
+| :--- | :--- | :--- |
+| Token | Fragmento de palabra o símbolo que procesa el modelo | Escribir instrucciones claras y sin paja innecesaria |
+| Ventana de contexto | Memoria de trabajo activa en la conversación actual | Abrir conversaciones nuevas al cambiar de tarea o proyecto |
+| Generación probabilística | Selecciona el siguiente token más probable según contexto | Dar contexto preciso y nunca asumir verdad factual sin verificar |
+
+#### Análisis paso a paso en la práctica: Gestión inteligente del contexto en conversaciones con LLM
+
+1. **Un hilo por objetivo:** evita mezclar recetas, código y redacción laboral en la misma conversación.
+2. **Colocar las reglas críticas al inicio y reiterarlas si el hilo crece:** lo más reciente y lo más claro pesa más en la atención del modelo.
+3. **Recortar documentos irrelevantes:** pegar solo las secciones pertinentes produce análisis más agudos que volcar cien páginas sin filtro.
+
+#### Reflexión guiada y autochequeo
+
+Si haces exactamente la misma pregunta dos veces a un modelo de lenguaje y obtienes redacciones ligeramente distintas, ¿significa que el sistema está fallando o refleja su naturaleza técnica?
+
+**Análisis guiado:** Refleja su naturaleza probabilística: al muestrear entre los siguientes *tokens* más probables (controlado por parámetros como la temperatura), puede elegir caminos sintácticos válidos distintos para expresar una idea similar.
 
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "El LLM recuerda todas mis conversaciones anteriores para siempre como una persona."** Realidad: cada conversación tiene un contexto acotado; a menos que una plataforma active funciones explícitas de memoria externa, el modelo solo procesa lo incluido en la ventana de contexto actual.
@@ -179,6 +237,36 @@ Un rasgo sobresaliente de las herramientas actuales es la **multimodalidad**: la
 - **Preparación de clases y autoestudio:** convertir notas propias en guías de repaso, ejemplos alternativos y glosarios accesibles.
 - **Emprendimiento inicial y gestión comunitaria:** redactar borradores de comunicados, estructurar encuestas breves o preparar listas de verificación para eventos locales sin inversión en software comercial.
 - **Aprendizaje de idiomas:** practicar conversaciones escritas simuladas en otro idioma pidiendo corrección gramatical explicada paso a paso.
+
+
+#### Profundización aplicada: Flujo multimodal gratuito para preparar una presentación comunitaria
+
+Un comité vecinal en Guadalajara necesitaba explicar un proyecto de captación de agua de lluvia en lenguaje sencillo. Sin pagar licencias costosas, aprovecharon capacidades multimodales de herramientas gratuitas respetando sus límites diarios: tomaron una fotografía nítida de un croquis hecho en libreta para pasarlo a esquema limpio de puntos clave, redactaron un folleto claro revisado por dos ingenieros voluntarios y grabaron una nota de voz de audio resumen para adultos mayores.
+
+El caso ilustró que la multimodalidad (combinar texto, imagen, audio y documento en un mismo flujo) multiplica la accesibilidad cuando se aplica a necesidades concretas y con revisión humana.
+
+#### Matriz comparativa y criterios de decisión: Evaluación responsable de herramientas gratuitas y multimodales
+
+Antes de adoptar una herramienta gratuita de IA en tu trabajo o estudio, conviene revisar cuatro criterios prácticos:
+
+| Criterio de evaluación | Pregunta práctica | Precaución clave |
+| :--- | :--- | :--- |
+| Modalidad soportada | ¿Lee PDF, analiza imágenes o procesa audio además de texto? | Comprobar si lee texto real en la imagen o adivina partes borrosas |
+| Límites de capa gratuita | ¿Cuántos mensajes, archivos o exportaciones permite al día? | Planificar trabajo por bloques y no depender de una sola app |
+| Privacidad en plan gratuito | ¿Usa tus conversaciones para entrenar futuros modelos? | Jamás subir datos privados, médicos, bancarios o confidenciales |
+
+#### Análisis paso a paso en la práctica: Cuatro pasos para combinar modalidades con criterio
+
+1. **Digitalizar notas manuscritas o esquemas:** fotografía con buena luz y verifica siempre cifras y nombres transcritos.
+2. **Validar lectura visual:** cuando pidas describir gráficos o tablas en imagen, contrasta los números contra el original.
+3. **Conocer alternativas equivalentes:** dominar los principios de trabajo te permite cambiar de plataforma gratuita sin perder productividad.
+4. **Cuidar licencias y atribución:** revisa si los recursos visuales o de audio generados permiten uso comercial o educativo.
+
+#### Reflexión guiada y autochequeo
+
+Subes la foto borrosa de una factura o tabla financiera a una herramienta multimodal en plan gratuito para que resuma los montos. ¿Qué dos riesgos graves (uno técnico y uno de privacidad) estás corriendo?
+
+**Análisis guiado:** Técnicamente, la baja nitidez puede provocar que el modelo confunda dígitos y produzca sumas falsas; en privacidad, estás enviando datos fiscales y personales sensibles a un servicio gratuito cuyas políticas podrían conservar o reutilizar entradas si no se desactiva explícitamente.
 
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Necesito pagar una suscripción profesional para aprender Inteligencia Artificial."** Realidad: el nivel introductorio (y el proyecto completo de este curso) se domina perfectamente con herramientas gratuitas, documentación abierta y práctica deliberada.

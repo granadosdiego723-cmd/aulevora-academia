@@ -244,7 +244,7 @@ export function HomePage({
 
               <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#243049] max-w-xl">
                 <div>
-                  <p className="font-display text-2xl font-bold text-[#FFFFFF]">8</p>
+                  <p className="font-display text-2xl font-bold text-[#FFFFFF]">{COURSES.length}</p>
                   <p className="text-xs text-[#AEB8C6]">Programas AU oficiales</p>
                 </div>
                 <div>

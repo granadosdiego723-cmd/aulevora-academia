@@ -66,6 +66,36 @@ Por otro lado, la **decoración** agrega adornos superficiales para llenar vací
 - **Educación y trabajo:** Transformar una presentación saturada de párrafos en diapositivas visuales que apoyen una exposición oral.
 - **Proyectos comunitarios:** Diseñar un aviso vecinal de campaña de vacunación o reciclaje donde la fecha, sede y requisitos sean imposibles de pasar por alto.
 
+
+#### Profundización aplicada: Rediseño funcional de la señalética de una clínica comunitaria
+
+Una clínica comunitaria en Toluca encargó primero carteles "llamativos y artísticos" llenos de ilustraciones recargadas y tipografías cursivas ornamentales. Aunque los carteles eran vistosos, los pacientes mayores se confundían en el pasillo y preguntaban constantemente dónde quedaba laboratorio y farmacia.
+
+Una diseñadora gráfica aplicó principios de comunicación funcional: definió el objetivo medible (orientación autónoma en menos de cinco segundos), eligió pictogramas universales, contraste cromático alto y tipografía sans-serif de gran legibilidad a cuatro metros de distancia. El desorden en recepción desapareció ese mismo día, probando con hechos la diferencia entre decoración estética y diseño gráfico orientado a resolver problemas humanos.
+
+#### Matriz comparativa y criterios de decisión: Arte, decoración y diseño gráfico: diferencias operativas
+
+Distinguir estas tres disciplinas ayuda a evaluar una pieza por su eficacia comunicativa y no por gusto personal:
+
+| Dimensión | Arte | Decoración | Diseño gráfico |
+| :--- | :--- | :--- | :--- |
+| Punto de partida | Exploración expresiva personal del artista | Embellecer una superficie o espacio | Problema comunicativo concreto de un emisor y audiencia |
+| Criterio de éxito | Resonancia estética, emotiva o conceptual | Agrado visual inmediato | Comprensión, acción, claridad y cumplimiento de objetivo |
+| Restricciones | Autoimpuestas o libres | Estilísticas y de espacio | Brief, público, soporte, presupuesto y accesibilidad |
+
+#### Análisis paso a paso en la práctica: Diagnóstico funcional de cualquier pieza gráfica en cuatro preguntas
+
+1. **¿Qué problema comunicativo resuelve?** define si busca informar, orientar, persuadir o identificar.
+2. **¿Quién la verá y en qué condiciones reales?** considera distancia, tamaño de pantalla, iluminación y tiempo disponible del lector.
+3. **¿Qué elemento sobra?** elimina adornos que distraigan del mensaje principal.
+4. **¿Puede verificarse su eficacia?** prueba si una persona ajena capta el mensaje clave en menos de tres segundos.
+
+#### Reflexión guiada y autochequeo
+
+Un cliente te pide añadir diez adornos brillantes, cuatro marcos dorados y una letra gótica difícil de leer a un volante de vacunación gratuita porque "así se ve más elegante". ¿Cómo argumentarías con criterio de diseño para defender la legibilidad?
+
+**Análisis guiado:** Explicarías con cortesía que el éxito del volante no se mide por cuántos adornos tiene, sino por cuántas personas entienden en segundos fecha, sede y requisitos. La sobrecarga visual y la letra gótica expulsan la lectura rápida y reducen la asistencia real al evento.
+
 #### 7. Errores frecuentes o confusiones
 - **Confundir "cargar de elementos" con "diseñar bien":** Rellenar cada milímetro disponible con figuras, brillos o íconos suele dificultar la lectura en lugar de mejorarla.
 - **Diseñar solo según el gusto personal:** Elegir colores o estilos únicamente porque "son mis favoritos" sin considerar qué espera o necesita la audiencia del proyecto.
@@ -121,6 +151,34 @@ Planificar la comunicación visual antes de diseñar ahorra horas de ensayo y er
 - **Preparación de proyectos con clientes o equipos:** Redactar un mini brief de 5 líneas antes de diseñar evita retrabajos porque alinea expectativas sobre el mensaje y el formato desde el inicio.
 - **Evaluación de campañas escolares o comerciales:** Permite auditar piezas existentes preguntando: *"Si oculto el logotipo, ¿se entiende qué ofrece esta pieza en menos de 3 segundos?"*.
 - **Creación de materiales multicanal:** Ayuda a decidir qué información va en la imagen principal y cuál debe pasar al pie de publicación o a una página de destino.
+
+
+#### Profundización aplicada: Ajuste de un mismo anuncio para pantalla de celular vs. lona exterior
+
+Una escuela de música imprimió en una lona de avenida exactamente el mismo diseño que publicaba en Instagram, con cinco párrafos pequeños de temario y horarios. Los automovilistas que pasaban a 50 km/h solo veían una mancha ilegible. Al rediseñar aplicando el modelo de comunicación visual (emisor, mensaje, canal, audiencia y propósito), separaron ambos canales: la lona exterior conservó únicamente tres elementos gigantes legibles a 25 metros (beneficio principal, nombre y WhatsApp breve), mientras el carrusel de Instagram desarrolló horarios, precios en MXN y detalles para quien ya navegaba con calma en su teléfono.
+
+#### Matriz comparativa y criterios de decisión: Adecuación del mensaje visual según el canal y la distancia de lectura
+
+Un mensaje eficaz fracasa automáticamente cuando ignora las condiciones físicas y atencionales del canal elegido:
+
+| Canal visual | Tiempo promedio de atención | Densidad de texto viable | Prioridad de diseño |
+| :--- | :--- | :--- | :--- |
+| Lona o cartel vial | 2 a 4 segundos en movimiento | Máximo 6 a 8 palabras clave | Alto contraste, silueta clara y letra gigante |
+| Post en red social | 1 a 3 segundos en scroll móvil | Titular corto + 1 idea por lámina | Gancho visual limpio y lectura en pantalla pequeña |
+| Folleto o catálogo impreso | 1 a 5 minutos de lectura activa | Estructura jerárquica con bloques | Retícula ordenada, descanso visual y datos precisos |
+
+#### Análisis paso a paso en la práctica: Mapa breve de comunicación visual antes de abrir el programa de diseño
+
+1. **Definir el emisor y su personalidad:** tono institucional, cercano, técnico o juvenil.
+2. **Aislar un único mensaje principal:** si todo pretende destacar al mismo tiempo, nada destaca.
+3. **Analizar el ruido del entorno:** identifica con qué compite tu pieza (otros carteles, interfaz móvil, luz solar).
+4. **Verificar el llamado a la acción:** asegúrate de que la audiencia sepa exactamente cuál es el siguiente paso.
+
+#### Reflexión guiada y autochequeo
+
+Si un emisor redacta un excelente mensaje promocional pero lo diseña con texto gris claro sobre fondo blanco para publicarlo en teléfonos que la gente mira bajo el sol, ¿qué elemento del circuito de comunicación visual falló?
+
+**Análisis guiado:** Falló la codificación visual respecto al canal y contexto de recepción: el bajo contraste introduce ruido físico que impide decodificar el mensaje aunque el contenido verbal sea bueno.
 
 #### 7. Errores frecuentes o confusiones
 - **Comprimir un documento entero dentro de una sola imagen para redes sociales:** Tratar una publicación digital como si fuera un folleto de 300 palabras provoca rechazo inmediato del lector.
@@ -179,6 +237,35 @@ Comprender estos elementos te permite dejar de ver una pieza gráfica como un bl
 - **Diseño de infografías y esquemas educativos:** Usar puntos como hitos de una línea de tiempo, líneas como conectores de causa-efecto y formas contenedoras para agrupar pasos relacionados.
 - **Interfaces y publicaciones digitales:** Utilizar rectángulos de esquinas redondeadas como botones de llamada a la acción rodeados de espacio negativo generoso para que destaquen sin necesidad de agrandar el texto en exceso.
 - **Identidad visual inicial:** Construir símbolos reconocibles combinando únicamente dos o tres formas geométricas básicas (por ejemplo, un círculo y dos líneas limpias) en Inkscape, Figma o Penpot.
+
+
+#### Profundización aplicada: Construcción de una portada editorial expresiva usando solo formas geométricas
+
+En un ejercicio clásico de fundamentos visuales, una diseñadora tuvo que crear la portada de un ciclo de cine sobre arquitectura sin fotografías ni ilustraciones complejas. Usando únicamente los elementos primarios —un punto focal rojo acento, líneas diagonales que generan dinamismo, planos rectangulares que evocan volumen arquitectónico, una textura sutil de papel mineral y un 55 % de espacio vacío limpio—, logró una composición vibrante y moderna que se distinguía al instante entre docenas de carteles sobrecargados.
+
+#### Matriz comparativa y criterios de decisión: Expresividad psicológica y funcional de los elementos básicos del diseño
+
+Cada elemento elemental comunica dirección, estabilidad o tensión antes de que el lector lea una sola palabra:
+
+| Elemento básico | Función compositiva principal | Sensación habitual que proyecta |
+| :--- | :--- | :--- |
+| Punto | Atrae la mirada y marca focos o coordenadas | Concentración, énfasis, origen |
+| Línea | Conduce el recorrido ocular, divide y estructura | Horizontales = calma; diagonales = dinamismo; verticales = firmeza |
+| Forma (geométrica u orgánica) | Construye bloques, iconos y contenedores | Geométricas = orden/técnica; orgánicas = cercanía/naturaleza |
+| Textura y espacio | Aporta tactilidad visual y respiro compositivo | Profundidad sensorial y claridad sin saturación |
+
+#### Análisis paso a paso en la práctica: Uso consciente de elementos básicos en cuatro decisiones
+
+1. **Establecer un punto focal inequívoco:** decide dónde debe aterrizar primero el ojo del espectador.
+2. **Emplear líneas con intención y no como jaulas:** usa alineación y espacio antes de dibujar cajas y líneas divisorias por todos lados.
+3. **Contrastar formas geométricas con toques orgánicos** cuando busques equilibrio entre precisión profesional y calidez humana.
+4. **Tratar el espacio vacío como elemento activo:** el espacio libre da jerarquía y elegancia, nunca es "espacio desperdiciado".
+
+#### Reflexión guiada y autochequeo
+
+Un diseñador principiante rellena cada centímetro libre de un cartel con líneas decorativas, manchas de textura y figuras flotantes porque siente que "se ve vacío". ¿Cómo afecta esto al punto focal y la lectura?
+
+**Análisis guiado:** Al eliminar el espacio de respiro, todos los elementos compiten por la atención con la misma fuerza visual, destruyendo el punto focal y provocando fatiga inmediata que hace que el espectador ignore el mensaje.
 
 #### 7. Errores frecuentes o confusiones
 - **Miedo al espacio vacío (*horror vacui*):** Pensar que un área libre hace ver el diseño "incompleto" y llenarla con elementos decorativos innecesarios.

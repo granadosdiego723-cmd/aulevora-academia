@@ -725,13 +725,16 @@ export function CampusPage({
                           const modsDone = saved?.completedModules.length ?? 0;
                           const finalScore = saved?.quizScores.EXAMEN_FINAL;
                           const finalPassed = typeof finalScore === 'number' && finalScore >= 70;
-                          const earnedCert = institutionalCerts.find(
-                            (c) =>
-                              c.status === 'issued' &&
-                              (c.courseId === bridge.catalogCourseId ||
-                                c.courseCode === bridge.officialCode ||
-                                c.collectionCode === bridge.collectionCode)
-                          );
+                          const earnedCert =
+                            finalPassed && modsDone >= totalMods
+                              ? institutionalCerts.find(
+                                  (c) =>
+                                    c.status === 'issued' &&
+                                    (c.courseId === bridge.catalogCourseId ||
+                                      c.courseCode === bridge.officialCode ||
+                                      c.collectionCode === bridge.collectionCode)
+                                )
+                              : undefined;
 
                           return (
                             <div
@@ -1297,13 +1300,16 @@ export function CampusPage({
                     const finalScore = saved?.quizScores.EXAMEN_FINAL;
                     const finalPassed = typeof finalScore === 'number' && finalScore >= 70;
                     const quizReady = modsDone >= totalMods;
-                    const earnedCert = institutionalCerts.find(
-                      (c) =>
-                        c.status === 'issued' &&
-                        (c.courseId === bridge.catalogCourseId ||
-                          c.courseCode === bridge.officialCode ||
-                          c.collectionCode === bridge.collectionCode)
-                    );
+                    const earnedCert =
+                      finalPassed && modsDone >= totalMods
+                        ? institutionalCerts.find(
+                            (c) =>
+                              c.status === 'issued' &&
+                              (c.courseId === bridge.catalogCourseId ||
+                                c.courseCode === bridge.officialCode ||
+                                c.collectionCode === bridge.collectionCode)
+                          )
+                        : undefined;
                     return (
                       <section
                         key={bridge.collectionCode}

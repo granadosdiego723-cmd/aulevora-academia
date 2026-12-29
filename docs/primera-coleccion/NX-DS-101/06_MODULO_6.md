@@ -72,6 +72,35 @@ No se requiere un manual corporativo de cien páginas para que un proyecto inici
 - **Emprendimientos y proyectos independientes:** Contar con una ficha de 1 página permite crear rápidamente empaques, redes sociales, facturas y presentaciones consistentes sin reinventar el estilo cada semana.
 - **Colaboración en equipo:** Si varias personas crean publicaciones para una organización escolar o comunitaria, la mini guía asegura que todas mantengan las mismas fuentes, colores y ubicación del logotipo.
 
+
+#### Profundización aplicada: Manual mínimo de identidad para una tostadora de café en Chiapas
+
+Una cooperativa cafetalera contaba únicamente con un logotipo complejo dibujado a mano que resultaba ilegible en fotos de perfil de WhatsApp y sellos de bolsa. En lugar de quedarse en un solo dibujo aislado, construyeron un sistema básico de identidad visual coherente: logotipo principal, versión reducida simplificada (*isotipo*) para espacios pequeños, paleta fija con códigos HEX y CMYK, dos tipografías definidas, estilo fotográfico cálido y una guía de usos incorrectos de cuatro páginas. Desde entonces, cualquier persona del equipo o proveedor externo produjo materiales reconocibles al instante.
+
+#### Matriz comparativa y criterios de decisión: Logotipo aislado frente a sistema de identidad visual coherente
+
+Un logotipo por sí solo no sostiene una marca; el sistema completo garantiza consistencia en todos los puntos de contacto:
+
+| Componente del sistema | Qué resuelve en la práctica |
+| :--- | :--- |
+| Versiones del logotipo (principal, horizontal, isotipo) | Adaptación legible desde un avatar de 40 px hasta un letrero |
+| Área de respeto y tamaño mínimo | Impide que otros elementos ahoguen o vuelvan ilegible la marca |
+| Paleta y tipografías documentadas | Uniformidad inmediata en redes, empaques, documentos y web |
+| Estilo de imágenes e iconografía | Personalidad reconocible incluso antes de ver el logotipo |
+
+#### Análisis paso a paso en la práctica: Armado de un miniguía de identidad en cuatro láminas esenciales
+
+1. **Lámina 1 (Logotipo y variantes):** muestra versión a color, positivo en negro, negativo en blanco y tamaño mínimo seguro.
+2. **Lámina 2 (Color):** registra códigos HEX/RGB para pantalla y CMYK aproximado para impresión, respetando proporción 60-30-10.
+3. **Lámina 3 (Tipografía):** especifica fuente principal, secundaria y ejemplos de titular, subtítulo y cuerpo.
+4. **Lámina 4 (Aplicaciones y errores a evitar):** ilustra cómo sí se ve la marca en dos piezas reales y qué distorsiones están prohibidas.
+
+#### Reflexión guiada y autochequeo
+
+Un negocio tiene un logotipo precioso pero súper detallado con veinte líneas finas y tres renglones de texto pequeño, y lo coloca tal cual en su foto circular de perfil de redes sociales. ¿Qué falla en su sistema de identidad y cómo se resuelve?
+
+**Análisis guiado:** Carece de una arquitectura adaptable de versiones de marca (*responsive logo*). Se resuelve diseñando una versión reducida o isotipo limpio con trazos fuertes y sin texto diminuto específicamente para avatares, sellos y espacios menores a 2 centímetros.
+
 #### 7. Errores frecuentes o confusiones
 - **Diseñar un logotipo demasiado complejo con degradados, sombras paralelas y cinco colores:** Falla al reducirse en avatares, al imprimirse en blanco y negro o al bordarse en textiles.
 - **Crear la identidad visual sin probarla en piezas reales:** Un logotipo y una paleta pueden verse bien en una hoja de muestra pero fracasar al aplicarse sobre una foto o un volante con texto real; siempre prueba el sistema en contexto.
@@ -128,6 +157,35 @@ Cada canal posee sus propias dimensiones recomendadas, distancia de lectura y zo
 #### 6. Aplicaciones en situaciones reales
 - **Lanzamiento de cursos, eventos o productos:** Preparar un "kit mínimo de lanzamiento" (1 portada horizontal + 1 post vertical + 1 historia + 1 volante PDF) asegura presencia consistente en todos los puntos de contacto con el público.
 - **Portafolio inicial de diseñador:** Mostrar cómo una misma identidad se adapta a 3 o 4 soportes reales demuestra mucho mayor dominio que mostrar un logotipo solitario sobre fondo blanco.
+
+
+#### Profundización aplicada: Adaptación multicanal coherente de una campaña cultural sin recortar a ciegas
+
+Para anunciar una feria del libro independiente se necesitaban cinco formatos distintos: portada horizontal web (16:9), carrusel vertical móvil (4:5), historia (9:16), cartel impreso tamaño tabloide y correo de invitación. En lugar de estirar o recortar un único archivo deformando márgenes, el equipo diseñó una familia modular con la misma paleta, tipografía y fotografía clave, reacomodando inteligentemente la retícula en cada formato para respetar las zonas seguras de cada canal. Todas las piezas respiraban la misma identidad sin perder legibilidad en ninguno.
+
+#### Matriz comparativa y criterios de decisión: Recorte mecánico frente a adaptación multicanal consciente
+
+Coherencia multicanal significa mantener la misma voz visual mientras la composición se adapta con inteligencia a cada soporte:
+
+| Formato | Relación típica | Ajuste compositivo obligatorio |
+| :--- | :--- | :--- |
+| Historia / Reel / TikTok | 9:16 (1080 × 1920 px) | Liberar franja superior e inferior para interfaz y botones |
+| Carrusel / Post móvil | 4:5 (1080 × 1350 px) | Una idea clara por lámina con continuidad lateral |
+| Banner web / Presentación | 16:9 (1920 × 1080 px) | Flujo horizontal con texto a un lado e imagen al opuesto |
+| Impreso (volante/cartel) | Carta / Tabloide (300 PPI) | Sangrado de 3 mm, modo CMYK y lectura a distancia real |
+
+#### Análisis paso a paso en la práctica: Flujo eficiente para producir un paquete multicanal en cuatro pasos
+
+1. **Crear primero la pieza maestra más exigente:** establece ahí jerarquía, tonos y tratamiento fotográfico definitivos.
+2. **Convertir elementos repetitivos en componentes o plantillas:** reutiliza encabezados, pies, botones y estilos de texto para ahorrar horas.
+3. **Reequilibrar composición en cada formato:** ajusta tamaños y cortes de imagen según la orientación vertical u horizontal.
+4. **Revisar todas las piezas juntas en vista mosaico:** comprueba de un solo vistazo que parezcan parte de la misma campaña.
+
+#### Reflexión guiada y autochequeo
+
+Si copias un cartel impreso repleto de información y lo reduces tal cual para publicarlo como historia de Instagram durante 5 segundos, ¿qué ocurrirá con la respuesta del público?
+
+**Análisis guiado:** El texto quedará diminuto e ilegible en pantalla móvil, los botones de la app taparán los bordes y los espectadores deslizarán al instante. En historias conviene extraer únicamente el gancho, fecha clave y llamado a la acción en tipografía grande y clara.
 
 #### 7. Errores frecuentes o confusiones
 - **Colocar texto crucial en los bordes de una historia `9:16`:** Al publicarse, el nombre de la cuenta arriba o el campo de comentarios abajo tapan el titular o la fecha.
@@ -187,6 +245,35 @@ Al mismo tiempo, un principio central de AULEVORA — Academia Digital es la **i
 #### 6. Aplicaciones en situaciones reales
 - **Entrega sin errores a clientes, docentes o redes públicas:** Convertir la lista de 8 puntos en un hábito obligatorio antes de hacer clic en *Publicar* o *Enviar* evita erratas embarazosas y rechazos técnicos en imprenta.
 - **Adaptabilidad laboral y académica:** Saber trasladar fundamentos entre Canva, Figma, Penpot e Inkscape prepara al estudiante para integrarse a cualquier equipo independientemente de las licencias que utilice.
+
+
+#### Profundización aplicada: Transferencia limpia de un proyecto entre herramientas gratuitas sin perder calidad
+
+Una diseñadora creó la identidad de una tienda local en Inkscape (vectores gratuitos), editó las fotografías en Photopea y armó las plantillas editables para el equipo de redes sociales en Figma y Canva. Como el propietario del negocio necesitaba actualizar precios semanales sin depender siempre de la diseñadora, ella transfirió los recursos mediante formatos abiertos (SVG para iconos y logotipos, PNG en alta resolución y guía tipográfica en Google Fonts) y ejecutó una lista de control de calidad visual final antes de entregar. El cliente pudo operar con autonomía total sin romper el diseño.
+
+#### Matriz comparativa y criterios de decisión: Control de calidad visual final (QA) antes de entregar cualquier pieza
+
+Los últimos cinco minutos de auditoría fría separan un trabajo descuidado de una entrega verdaderamente profesional:
+
+| Área de control QA | Qué revisar minuciosamente |
+| :--- | :--- |
+| Texto y datos | Ortografía, tildes, precios en MXN, teléfonos, fechas y enlaces |
+| Geometría y limpieza | Alineaciones, márgenes iguales, sin elementos cortados ni píxeles borrosos |
+| Color y accesibilidad | Contraste suficiente WCAG AA, modo RGB/CMYK correcto según destino |
+| Portabilidad de archivos | Fuentes disponibles, formatos abiertos (SVG/PDF/PNG) y carpetas claras |
+
+#### Análisis paso a paso en la práctica: Lista de transferencia profesional entre herramientas gratuitas
+
+1. **Usar formatos puente estándar:** SVG para vectores editables, PNG/JPG de alta calidad para fotos y PDF limpio para revisión final.
+2. **Elegir tipografías abiertas multiplataforma:** las fuentes de Google Fonts funcionan igual en Figma, Canva, web y documentos locales.
+3. **Bloquear estilos y capas críticas** en plantillas compartidas con clientes para evitar desplazamientos accidentales de logotipos.
+4. **Probar el archivo en el dispositivo final del usuario** antes de dar por cerrado el proyecto.
+
+#### Reflexión guiada y autochequeo
+
+Entregas una pieza con un diseño visual espectacular, pero olvidaste revisar el texto y publicaron el teléfono con un dígito faltante y un precio equivocado ($150 MXN en lugar de $1,500 MXN). ¿Por qué el control de calidad textual es inseparable del diseño gráfico?
+
+**Análisis guiado:** Porque el diseño gráfico es comunicación funcional aplicada: un error en un dato crítico invalida el objetivo comercial o informativo de toda la pieza y puede generar pérdidas económicas o conflictos reales al cliente. Revisar texto, cifras y datos forma parte obligatoria del cierre profesional.
 
 #### 7. Errores frecuentes o confusiones
 - **Publicar inmediatamente tras colocar el último elemento sin alejarse 5 minutos:** La fatiga visual hace invisibles errores obvios de alineación u ortografía; mirar el diseño al 25 % de zoom o tras una pausa breve revela los fallos al instante.

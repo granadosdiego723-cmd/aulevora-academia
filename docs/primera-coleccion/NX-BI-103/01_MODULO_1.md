@@ -86,6 +86,35 @@ Por lo tanto, **vender** es solo una etapa dentro de un sistema más grande. Cua
 - Al lanzar un servicio independiente (por ejemplo, asesoría contable o clases particulares), revisar las 4P te ayuda a detectar cuellos de botella: quizá el servicio es excelente, pero el horario de atención (Plaza) o la falta de claridad sobre qué incluye la tarifa (Precio) frena las solicitudes.
 - En negocios familiares ya establecidos, aplicar la definición de la AMA permite pasar de "esperar a que entre gente" a escuchar activamente qué valoran los clientes recurrentes y mejorar la experiencia.
 
+
+#### Profundización aplicada: Revisión de las 4P en una panadería artesanal que solo bajaba precios
+
+Una panadería familiar en León tenía buenas ventas los domingos pero poca afluencia entre semana. Su primera reacción fue hacer descuentos constantes del 30 % en volantes, reduciendo su margen sin fidelizar clientes. Al revisar las 4P con mentalidad de creación de valor —Producto (paquete desayuno rápido de café + pieza horneada), Precio coherente ($75 MXN protegiendo margen de utilidad), Plaza (pedidos anticipados por WhatsApp con recolección exprés sin fila) y Promoción (contenido mostrando el horneado matutino a oficinistas de la zona)—, las ventas de martes a viernes subieron 42 % sin regalar rentabilidad.
+
+#### Matriz comparativa y criterios de decisión: Reducción del marketing a publicidad frente a gestión integral de las 4P
+
+Anunciar más fuerte un producto mal alineado solo acelera el desgaste del presupuesto:
+
+| Pilar (4P) | Enfoque limitado a "vender más" | Gestión basada en valor e intercambio |
+| :--- | :--- | :--- |
+| Producto | Se diseña desde el gusto interno sin escuchar al cliente | Resuelve una necesidad real con calidad consistente |
+| Precio | Se fija copiando al vecino o bajando precios sin costo claro | Refleja valor percibido, costo de producción y margen sano |
+| Plaza (distribución) | Un solo canal incómodo para el comprador | Acceso sin fricción donde y cuando el cliente decide |
+| Promoción | Mensajes genéricos de descuento continuo | Comunicación clara del beneficio, prueba social y confianza |
+
+#### Análisis paso a paso en la práctica: Auditoría rápida de las 4P en cuatro preguntas
+
+1. **Producto:** ¿qué problema concreto o deseo resuelve mejor que las alternativas actuales?
+2. **Precio:** ¿cubre costos, refleja posicionamiento y resulta justo para el valor percibido?
+3. **Plaza:** ¿qué fricciones de envío, horario o pago frenan hoy la compra?
+4. **Promoción:** ¿el mensaje explica valor real en los canales donde ya está tu cliente ideal?
+
+#### Reflexión guiada y autochequeo
+
+Un negocio invierte $3,000 MXN en anuncios atractivos que llevan cientos de visitantes a su tienda, pero casi nadie compra porque el envío tarda diez días y cuesta casi lo mismo que el producto. ¿Cuál de las 4P está rompiendo el intercambio?
+
+**Análisis guiado:** Está fallando principalmente la Plaza (logística y experiencia de entrega) en combinación con el Precio percibido total. Ninguna campaña promocional corrige una fricción estructural de distribución; primero debe optimizarse la entrega o el paquete de compra.
+
 #### 7. Errores frecuentes o confusiones
 - **Confundir marketing con redes sociales o diseño gráfico:** Publicar imágenes atractivas sin claridad sobre el producto, precio o canal de atención no constituye una estrategia de marketing.
 - **Definir el valor desde el ego del creador:** Asumir que algo se venderá solo porque a ti te gusta o porque "es de muy buena calidad", sin contrastarlo con lo que busca el cliente.
@@ -152,6 +181,34 @@ Para un negocio físico o local, la mayor oportunidad no está en abandonar lo t
 - Un emprendedor con presupuesto limitado puede comenzar fortaleciendo sus **medios propios** (ficha local gratuita, página informativa sencilla y lista de contactos con permiso) y **medios ganados** (contenido útil y reseñas) antes de destinar dinero a **medios pagados**.
 - Un negocio que ya participa en bazares o mercados locales puede capturar el interés presencial invitando a los asistentes a seguir sus canales digitales para futuras compras, transformando una interacción única en una relación continua.
 
+
+#### Profundización aplicada: Sinergia entre señalización física y presencia digital en una clínica veterinaria
+
+Una clínica veterinaria en Guadalajara recibía tráfico peatonal en su avenida principal pero no aprovechaba medios digitales; al mismo tiempo, un negocio competidor solo invertía en redes sociales pero descuidaba su fachada y trato presencial. La clínica integró ambos mundos con coherencia: renovó su letrero exterior con un código QR claro hacia su ficha de Google Business Profile y WhatsApp de citas, entregó tarjetas físicas de vacunación con recordatorios digitales y publicó consejos preventivos breves en redes locales. El canal físico alimentó las reseñas digitales y las búsquedas digitales llenaron la agenda física.
+
+#### Matriz comparativa y criterios de decisión: Marketing tradicional y digital: fortalezas complementarias
+
+Lejos de ser enemigos, los medios tradicionales y digitales se potencian cuando comparten identidad y medición:
+
+| Dimensión | Marketing tradicional | Marketing digital | Sinergia práctica |
+| :--- | :--- | :--- | :--- |
+| Segmentación | Geográfica o por medio masivo | Intereses, búsquedas, ubicación y comportamiento | Usar digital para captar intención y físico para presencia local |
+| Medición | Estimaciones de alcance e impacto | Métricas directas (clics, conversiones, costo por contacto) | Usar QR, cupones o enlaces propios para medir materiales físicos |
+| Inversión inicial | Suele exigir mínimos más altos en medios masivos | Permite presupuestos piloto pequeños y escalables | Probar mensajes en digital antes de invertir en gran formato |
+
+#### Análisis paso a paso en la práctica: Integración de canales físicos y digitales en cuatro pasos
+
+1. **Unificar identidad visual y oferta** para que el cliente reconozca la marca igual en calle que en pantalla.
+2. **Conectar cada soporte impreso a una acción digital medible** (QR a catálogo, reseñas o WhatsApp).
+3. **Aprovechar el boca a boca presencial** invitando con cortesía a clientes satisfechos a dejar reseña verificada.
+4. **Evaluar costo y retorno por canal** antes de ampliar presupuesto.
+
+#### Reflexión guiada y autochequeo
+
+¿Por qué una cafetería de barrio cometería un error si abandonara por completo su visibilidad física y señalética exterior pensando que "hoy todo es 100 % digital"?
+
+**Análisis guiado:** Porque en negocios de proximidad el paso peatonal, la experiencia sensorial en tienda y la recomendación vecinal siguen siendo disparadores clave de prueba inicial y confianza; lo óptimo es conectar esa presencia física con canales digitales medibles.
+
 #### 7. Errores frecuentes o confusiones
 - **Creer que el marketing digital reemplaza el buen servicio presencial:** Una excelente estrategia digital que atrae clientes a un local desatendido genera reseñas negativas que amplifican el problema.
 - **Depender 100 % de una sola red social:** Las redes sociales son espacios rentados cuyos algoritmos y reglas cambian. Conviene construir gradualmente medios propios (sitio web sencillo o lista de correo con consentimiento).
@@ -211,6 +268,35 @@ Entender este recorrido evita el error de hablarle igual a un desconocido que a 
 #### 6. Aplicaciones en situaciones reales
 - Si notas que tus publicaciones reciben preguntas básicas ("¿qué es eso?" o "¿para qué sirve?"), tu audiencia está en etapa de **Reconocimiento**; responder solo con el precio no resuelve su duda principal.
 - Si recibes muchas preguntas repetidas sobre envíos, horarios o métodos de pago, tu audiencia ya está en etapa de **Decisión**, lo que indica que debes hacer esa información más visible en tus canales.
+
+
+#### Profundización aplicada: Alineación de contenidos al recorrido del cliente en una escuela de idiomas
+
+Una academia de inglés en línea publicaba únicamente anuncios de "¡Inscríbete hoy por $1,800 MXN mensuales!" dirigidos a personas que nunca habían oído hablar de ella, obteniendo pocos registros y alto costo por contacto. Al mapear el recorrido del cliente digital (*buyer's journey*), diseñó tres niveles de contenido: en Descubrimiento, cápsulas gratuitas sobre errores comunes en entrevistas laborales; en Consideración, una clase muestra gratuita y comparativa honesta de horarios y metodología; y en Decisión, testimonios verificables, garantía clara y proceso de inscripción en dos pasos. La tasa de inscripción se duplicó con el mismo presupuesto.
+
+#### Matriz comparativa y criterios de decisión: Alineación entre etapa del recorrido del cliente y tipo de contenido
+
+Pedir la compra a quien apenas descubre su problema genera rechazo; acompañar cada etapa construye confianza:
+
+| Etapa del recorrido | Estado mental del cliente | Contenido y mensaje adecuado |
+| :--- | :--- | :--- |
+| Descubrimiento (*Awareness*) | Identifica un síntoma o necesidad | Artículos útiles, videos educativos y diagnósticos sin presión de venta |
+| Consideración | Compara opciones, métodos y proveedores | Guías comparativas, casos reales, demostraciones y preguntas frecuentes |
+| Decisión | Listo para elegir con seguridad | Precios transparentes en MXN, garantías, testimonios y compra sin fricción |
+| Postcompra y fidelización | Evalúa si cumplió lo prometido | Acompañamiento, uso óptimo, soporte ágil y recomendación |
+
+#### Análisis paso a paso en la práctica: Diagnóstico del recorrido de compra de tu negocio en cuatro pasos
+
+1. **Listar las cinco preguntas reales que hace un cliente antes de comprar** y ubicarlas en su etapa correspondiente.
+2. **Revisar si tienes contenido útil para las tres etapas** o si el 95 % de tus publicaciones solo gritan "compra ya".
+3. **Eliminar fricciones en la etapa de Decisión:** precios claros, políticas de envío y respuestas rápidas.
+4. **Cuidar la etapa posterior a la compra** donde nacen las recompras y referencias gratuitas.
+
+#### Reflexión guiada y autochequeo
+
+Un negocio de asesoría contable publica anuncios pidiendo "contrata nuestra póliza anual de $18,000 MXN hoy" a público completamente frío. ¿Qué etapa del recorrido del cliente está saltándose y cómo debería rediseñar el primer contacto?
+
+**Análisis guiado:** Se está saltando Descubrimiento y Consideración en un servicio de alta confianza. El primer contacto debería ofrecer valor demostrable sin riesgo —como una lista clara de obligaciones fiscales o un diagnóstico breve gratuito— para ganar autoridad antes de proponer la póliza anual.
 
 #### 7. Errores frecuentes o confusiones
 - **Publicar únicamente mensajes de "¡Cómprame ya!":** Ignorar las etapas de Reconocimiento y Consideración reduce la confianza y hace que el usuario perciba a la marca como insistente.

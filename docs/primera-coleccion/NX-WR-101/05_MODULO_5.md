@@ -79,6 +79,34 @@ Recuerda: la revisión final y la lectura íntegra del manuscrito **siempre la h
 - *(Ejemplo didáctico — Escena sobrante recortada):*
   - En *"Las cartas del Café Mirador"*, el Capítulo 3 incluía dos páginas donde Clara explicaba a una compañera exactamente todo lo que acababa de pasar en el Capítulo 2. Al detectar que el lector ya sabía esa información, el autor resume el encuentro en tres líneas y entra directo al nuevo conflicto.
 
+
+#### Profundización aplicada: Mapa de lectura integral que detectó tres cabos sueltos entre el capítulo 3 y el 19
+
+Al terminar su primer borrador, un autor dejó reposar el manuscrito tres semanas y luego hizo una lectura integral de principio a fin sin detenerse a corregir comas, anotando en una tabla de control cada capítulo (fecha ficticia, edad de personajes, objetos sembrados, arcos emocionales y promesas narrativas). Descubrió tres fallos invisibles durante la escritura diaria: un personaje herido en el brazo izquierdo aparecía sano al día siguiente, una pista importante sembrada en el capítulo 3 jamás se resolvía y el ritmo del capítulo 14 repetía exactamente la misma revelación del capítulo 11. Corregir esa macroestructura transformó un buen borrador en una novela sólida.
+
+#### Matriz comparativa y criterios de decisión: Revisión macroestructural (primero) frente a revisión de detalle (después)
+
+Revisar una novela en el orden correcto evita pulir frases perfectas en escenas que después tendrás que eliminar:
+
+| Fase de revisión integral | Qué audita en todo el manuscrito | Herramienta práctica |
+| :--- | :--- | :--- |
+| 1. Arquitectura y arcos | Ritmo global, promesas cumplidas, evolución de personajes | Tabla maestra de capítulos (escaleta inversa del borrador) |
+| 2. Continuidad y cabos sueltos | Fechas, clima, nombres, heridas, pistas y subtemas | Lista de verificación de continuidad y líneas de tiempo |
+| 3. Escenas y diálogos | Eliminación de redundancias, mejora de entradas y cierres | Lectura crítica escena por escena y lectores beta |
+
+#### Análisis paso a paso en la práctica: Revisión integral de un manuscrito en cuatro etapas ordenadas
+
+1. **Respetar tiempo de reposo (2 a 4 semanas):** la distancia te convierte en lector objetivo de tu propia obra.
+2. **Hacer una "escaleta inversa":** lee el borrador completo anotando qué ocurre realmente en cada capítulo para detectar desequilibrios y sobrantes.
+3. **Resolver primero agujeros de trama y arcos flojos** antes de tocar la puntuación fina.
+4. **Contrastar con 2 o 3 lectores beta de confianza** usando preguntas concretas (dónde perdieron interés, qué les confundió, qué personaje les importó más).
+
+#### Reflexión guiada y autochequeo
+
+Un lector beta te dice "la mitad del libro se me hizo lenta" y otro lector distinto te dice exactamente lo mismo sobre los capítulos 8 al 11, aunque a ti te encantan esos capítulos porque tienen descripciones muy bonitas. ¿Cómo debes procesar esa coincidencia?
+
+**Análisis guiado:** Cuando dos o más lectores independientes coinciden en el mismo punto de fricción, casi siempre señala un problema real de ritmo o falta de avance dramático. No tienes que adoptar literalmente su solución propuesta, pero sí diagnosticar qué falta en esos capítulos y podar o tensar sin aferrarte al ego.
+
 #### 6. Errores frecuentes o confusiones
 - **Editar solo corrigiendo faltas de ortografía:** Un manuscrito sin erratas pero con un Capítulo 3 aburrido o con huecos lógicos sigue teniendo problemas serios.
 - **Enamorarse de escenas bonitas que no aportan a la trama:** A veces un párrafo bien escrito frena el ritmo; en lugar de borrarlo con dolor, guárdalo en un archivo aparte llamado `Descartes_y_recortes` por si sirve en otra historia.
@@ -133,6 +161,33 @@ Además, ningún manuscrito está realmente completo cuando escribes la palabra 
 - *(Ejemplo didáctico — Extracto de cierre de Sinopsis editorial de la misma obra, con resolución explícita):*
   > ...Tras el incendio parcial de la bodega y la ruptura con su tío Raúl, Mateo descifra el grabado oculto en la rueda de escape del reloj de 1912, que remite al registro notarial original. En el clímax, presenta la prueba ante el notario y Salgado, renunciando a la posesión exclusiva del predio para firmar una sociedad transparente con Elena. El taller reabre meses después con una placa que honra a ambas familias, cerrando un silencio de más de un siglo.
 
+
+#### Profundización aplicada: Reescritura de una sinopsis editorial que pasó de resumen aburrido a gancho claro
+
+Una escritora tenía una novela excelente, pero su texto de contraportada (*blurb*) era un resumen cronológico seco de 450 palabras que contaba todo el libro incluido el final y no despertaba emoción alguna. Al distinguir entre sinopsis editorial (para editoriales/agentes, clara y completa) y descripción comercial de contraportada (para lectores, de 130–180 palabras con gancho, conflicto, apuesta vital y sin revelar el desenlace), más una ronda final de corrección de estilo para eliminar muletillas y verbos débiles, multiplicó el interés de lectores y evaluadores desde el primer contacto.
+
+#### Matriz comparativa y criterios de decisión: Sinopsis editorial profesional frente a descripción comercial (contraportada)
+
+Cada documento editorial habla a un destinatario distinto con reglas precisas:
+
+| Documento | Destinatario | Regla clave sobre el desenlace | Extensión habitual |
+| :--- | :--- | :--- | :--- |
+| Descripción comercial (*blurb*) | Lector en tienda, catálogo o contraportada | **Nunca** revela el final; deja tensión y promesa emocional | 120 a 200 palabras claras y evocadoras |
+| Sinopsis editorial | Editor, agente o comité de lectura | **Sí** revela giros y desenlace con sobriedad para evaluar solidez | 1 a 2 páginas en presente de indicativo |
+
+#### Análisis paso a paso en la práctica: Pulido de estilo y redacción de textos de presentación en cuatro pasos
+
+1. **Limpiar vicios de estilo en el manuscrito:** depura adverbios redundantes en *-mente*, verbos genéricos (*ser, estar, haber, hacer* en exceso) y repeticiones involuntarias.
+2. **Redactar tu frase gancho (*logline*)** que capture el corazón de la novela en una sola oración memorable.
+3. **Escribir la descripción comercial en tres bloques:** situación + detonante, dilema y riesgo creciente, y promesa de atmósfera/género sin *spoilers*.
+4. **Probar tu contraportada con tres lectores ajenos** preguntando si les despertó ganas genuinas de abrir el capítulo 1.
+
+#### Reflexión guiada y autochequeo
+
+En tu texto de contraportada dirigido a futuros lectores decides escribir: "Esta es una novela profunda e inolvidable escrita con maestría que te hará reflexionar sobre la vida". ¿Por qué los lectores suelen desconfiar de esos elogios y qué debes poner en su lugar?
+
+**Análisis guiado:** Porque autoproclamarse "profunda e inolvidable" no muestra nada concreto y suena a anuncio vacío. En su lugar debes presentar al protagonista, el conflicto específico y la pregunta inquietante que la historia desata para que el propio lector sienta la profundidad.
+
 #### 6. Errores frecuentes o confusiones
 - **Escribir una sinopsis llena de preguntas retóricas en lugar de contar la historia:** Frases como *"¿Logrará Mateo descubrir la verdad? ¡Descúbrelo en esta apasionante novela!"* sobran en una sinopsis editorial (y suelen resultar artificiales incluso en contraportadas).
 - **Usar guion corto (`-`) o comillas inglesas en vez de raya de diálogo (`—`)** en un manuscrito en español.
@@ -185,6 +240,34 @@ Tu práctica opcional de cierre de `AU-WR-101` —detallado por completo en `07_
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico — Revisión visual antes de exportar PDF):*
   - Antes de pulsar "Exportar a PDF", recorres rápidamente las páginas en vista reducida y compruebas: (a) portada limpia sin datos innecesarios, (b) cada capítulo arranca arriba de una página nueva, (c) los diálogos usan raya `—` de forma uniforme, (d) las páginas están numeradas y (e) el nombre del archivo es ordenado: `Apellido_TituloNovela_NX-WR-101_v1.pdf`.
+
+
+#### Profundización aplicada: Entrega profesional de un manuscrito con hoja de ética autoral transparente
+
+Al cerrar su programa formativo, un novelista preparó su documento editorial completo siguiendo estándares reales del sector: archivo limpio con hoja de título, datos de contacto, conteo exacto de palabras, formato estándar legible (sin adornos distractores), sinopsis editorial adjunta y una breve nota de transparencia metodológica declarando con honestidad que la trama, personajes, escenas y redacción final son obra intelectual humana propia, habiendo utilizado herramientas digitales únicamente para exploración puntual y verificación ortotipográfica. Ese profesionalismo abrió puertas en talleres y convocatorias editoriales.
+
+#### Matriz comparativa y criterios de decisión: Manuscrito casero improvisado frente a paquete editorial profesional
+
+Presentar tu novela con orden técnico y ética clara comunica respeto por tu obra y por quien la evalúa:
+
+| Elemento del cierre editorial | Entrega descuidada | Paquete editorial profesional |
+| :--- | :--- | :--- |
+| Formato del documento | Fuentes decorativas, sin paginación ni estilos consistentes | Tipografía limpia, interlineado cómodo, saltos de capítulo y folios |
+| Documentos acompañantes | Solo el texto pegado sin carta ni sinopsis | Manuscrito revisado + sinopsis + ficha técnica + biografía breve |
+| Ética de autoría | Oculta generación masiva o incumple bases de convocatoria | Autoría humana demostrable y cumplimiento honesto de normas vigentes |
+
+#### Análisis paso a paso en la práctica: Cierre ordenado del manuscrito en cuatro verificaciones finales
+
+1. **Revisar la higiene del archivo fuente:** usa estilos de capítulo y párrafo limpios, elimina dobles espacios y saltos manuales arbitrarios.
+2. **Armar carpeta maestra de respaldo:** guarda versión editable, copia en PDF de lectura, biblia de continuidad, sinopsis y registro cronológico de borradores.
+3. **Verificar ética y originalidad:** asegúrate de no reproducir pasajes ajenos ni vulnerar derechos de terceros.
+4. **Definir tu siguiente paso real de publicación o lectura pública** para que la novela no muera olvidada en un disco duro.
+
+#### Reflexión guiada y autochequeo
+
+¿Por qué conservar tus escaletas, notas de personajes y versiones anteriores del borrador (v1, v2, v3) resulta valioso más allá de la organización personal?
+
+**Análisis guiado:** Porque constituye evidencia documentada del proceso creativo humano detrás de la obra —útil tanto para acreditar autoría real en la era de la IA como para recuperar escenas o decisiones valiosas durante ediciones futuras.
 
 #### 6. Errores frecuentes o confusiones
 - **Bajar capítulos usando muchas teclas "Enter" en lugar de salto de página:** Al abrir el archivo en otro equipo, los títulos quedan a mitad de página.

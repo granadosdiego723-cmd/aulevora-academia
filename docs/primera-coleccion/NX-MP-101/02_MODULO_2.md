@@ -73,6 +73,34 @@ Para convertir una idea en un concepto sólido, responde cinco preguntas fundame
 - Acuerdos claros con un cliente, docente o compañero de equipo antes de invertir horas en rodaje.
 - Planeación de una serie de contenidos coherentes donde cada episodio aborda un subtema específico.
 
+
+#### Profundización aplicada: De tema amplio vago a propuesta audiovisual concreta en una página
+
+Un grupo propuso hacer un video sobre "la gastronomía mexicana", un tema tan enorme que resultaba imposible de producir en tres minutos. Al pasar de idea vaga a propuesta audiovisual estructurada, acotaron el ángulo: "Tres minutos siguiendo una mañana de trabajo de doña Rosa haciendo mole artesanal en un mercado de Oaxaca, para público joven urbano interesado en oficios tradicionales". Esa precisión definió al instante locación, tono, duración, equipo mínimo y ritmo visual.
+
+#### Matriz comparativa y criterios de decisión: Tema genérico frente a propuesta audiovisual ejecutable
+
+Acotar con precisión no limita la creatividad: hace posible producir un video con identidad y profundidad real:
+
+| Elemento de propuesta | Formulación vaga | Propuesta audiovisual clara |
+| :--- | :--- | :--- |
+| Premisa / Concepto | "Un video sobre reciclaje" | "Cómo un taller vecinal convierte 50 kg de plástico en mobiliario escolar" |
+| Audiencia y canal | "Para todo el público" | "Familias y docentes en YouTube y redes móviles" |
+| Tono y estilo | Sin definir | "Documental cercano, cámara en mano estable y luz natural" |
+
+#### Análisis paso a paso en la práctica: Redacción de una propuesta de una página en cuatro bloques
+
+1. **Logline en dos líneas:** protagonista, acción central y propósito o conflicto.
+2. **Objetivo comunicativo y audiencia:** qué quieres que piense, sienta o haga quien lo vea.
+3. **Tratamiento visual y sonoro breve:** cómo se verá, cómo sonará y cuánto durará aproximadamente.
+4. **Viabilidad real:** confirma acceso a locaciones, personas y tiempos antes de escribir el guion.
+
+#### Reflexión guiada y autochequeo
+
+¿Por qué intentar hacer un video corto "para todo tipo de público y hablando de todo el tema" casi siempre produce resultados tibios y genéricos?
+
+**Análisis guiado:** Porque al no elegir ángulo, tono ni destinatario específico, el video termina acumulando generalidades previsibles sin profundidad emocional ni visual que conecten de verdad con nadie.
+
 #### 7. Errores frecuentes o confusiones
 - **Elegir un tema enciclopédico para un video de 1 minuto:** provoca explicaciones apresuradas y superficiales.
 - **No decidir la orientación (horizontal o vertical) antes de grabar:** obliga después a recortar cabezas o textos al adaptar el video.
@@ -133,6 +161,33 @@ Un guion audiovisual de dos columnas se organiza en bloques numerados (escenas o
 - Trabajo colaborativo donde una persona graba, otra presenta y otra edita siguiendo el mismo documento.
 - Preparación de subtítulos posteriores: un guion bien redactado sirve como base inicial para generar y revisar la transcripción y los *captions* (W3C WAI, 2026).
 
+
+#### Profundización aplicada: Del monólogo en texto corrido al guion de dos columnas listo para rodaje
+
+Una asesora escribió un guion literario excelente para un video explicativo de 2 minutos, pero el día de la grabación solo leyó el texto frente a la cámara porque no había planeado qué imágenes acompañarían cada argumento. Al pasarlo a guion de dos columnas (izquierda: VIDEO con planos, *B-roll* y gráficos; derecha: AUDIO con voz, pausas y efectos), vio de inmediato qué bloques necesitaban planos de apoyo demostrativos, redujo 60 palabras redundantes que la imagen ya explicaba y logró un video ágil y claro.
+
+#### Matriz comparativa y criterios de decisión: Guion literario frente a guion audiovisual de dos columnas
+
+Cada formato de guion brilla en un tipo específico de producción:
+
+| Formato de guion | Mejor uso habitual | Ventaja principal |
+| :--- | :--- | :--- |
+| Guion literario estándar | Ficción, cortometrajes y dramatizaciones | Prioriza acción escénica, ritmo dramático y diálogos limpios |
+| Guion de dos columnas (Video / Audio) | Videos educativos, documentales, tutoriales y comerciales | Sincroniza con exactitud cada frase hablada con su apoyo visual |
+
+#### Análisis paso a paso en la práctica: Elaboración de un guion de dos columnas sin fricción en cuatro pasos
+
+1. **Escribir pensando en el oído, no en ensayo impreso:** usa frases claras, verbos directos y ritmo natural al hablar.
+2. **Emparejar cada bloque de 5–8 segundos con su imagen exacta** en la columna izquierda (*B-roll*, gráfico, plano detalle o cámara).
+3. **Eliminar redundancia verbal:** si en pantalla se ve claramente un precio o paso, no lo leas mecánicamente palabra por palabra si no aporta valor.
+4. **Cronometrar leyendo en voz alta** (~130–150 palabras por minuto en tono educativo sereno).
+
+#### Reflexión guiada y autochequeo
+
+Al revisar tu guion de dos columnas, notas que la columna de Audio está llena de texto durante dos minutos pero la columna de Video dice únicamente "Presentador hablando a cámara" de principio a fin. ¿Qué mejora inmediata pide ese guion?
+
+**Análisis guiado:** Pide enriquecer la columna visual con planos demostrativos (*B-roll*), inserciones gráficas puntuales, cambios sutiles de encuadre o ejemplos físicos en pantalla que ilustren lo explicado y mantengan viva la atención visual.
+
 #### 7. Errores frecuentes o confusiones
 - **Escribir solo un texto narrado dejando la columna VIDEO vacía:** obliga a improvisar durante el rodaje y suele terminar en un video monótono.
 - **Usar lenguaje excesivamente académico o burocrático difícil de pronunciar:** suena artificial y provoca múltiples repeticiones al grabar.
@@ -188,6 +243,34 @@ Estas herramientas no buscan crear burocracia innecesaria; al contrario, permite
 - Rodajes individuales (*one-person crew*) donde el mismo creador actúa, graba y dirige, y necesita una lista clara para no olvidar tomas.
 - Proyectos grupales donde se reparten roles (quien habla, quien opera la cámara, quien verifica audio y lista de planos).
 - Cobertura de eventos con tiempo limitado donde cada minuto de luz o acceso a un espacio cuenta.
+
+
+#### Profundización aplicada: Plan de rodaje optimizado por locación y luz en vez de por orden del guion
+
+Un equipo universitario intentó grabar un cortometraje de seis escenas en orden cronológico del guion (escena 1 en la cocina, escena 2 en la calle, escena 3 de nuevo en la cocina, escena 4 en la calle). Perdieron cuatro horas moviendo luces y micrófonos de ida y vuelta y se les fue la luz del sol antes de terminar. En su siguiente rodaje armaron escaleta, lista de planos y plan de rodaje agrupado por locación y horario de luz natural: grabaron todas las escenas exteriores aprovechando la mañana y todas las interiores por la tarde, terminando una hora antes de lo previsto y sin estrés.
+
+#### Matriz comparativa y criterios de decisión: Tres documentos esenciales de preproducción y su función exacta
+
+Cada hora bien invertida en preproducción ahorra tres horas de problemas en rodaje y edición:
+
+| Documento | Qué organiza exactamente | Problema que previene |
+| :--- | :--- | :--- |
+| Escaleta | Orden de bloques, escenas y duración estimada | Videos desbalanceados o sin ritmo claro |
+| Lista de planos (*shot list*) | Cada toma necesaria por escena (encuadre, movimiento, lente) | Olvidar planos clave o *B-roll* al estar en locación |
+| Plan de rodaje | Horarios, locaciones, responsables, equipo y permisos | Desorden logístico, pérdida de luz natural y retrasos |
+
+#### Análisis paso a paso en la práctica: Armado de un plan de rodaje realista en cuatro pasos
+
+1. **Agrupar tomas por locación, luz e iluminación** (nunca obligatoriamente por orden del guion).
+2. **Incluir tiempos de montaje, pruebas de audio y traslado:** casi todos los retrasos vienen de olvidar el tiempo entre tomas.
+3. **Preparar lista de verificación de equipo y baterías:** tarjetas formateadas, cargadores, micrófono de respaldo y permisos firmados.
+4. **Definir plan B ante lluvia o ruido imprevisto** para no cancelar toda la jornada por un contratiempo menor.
+
+#### Reflexión guiada y autochequeo
+
+Vas a grabar tres entrevistas en un parque y dos escenas en interiores durante un solo día. ¿Por qué conviene revisar el recorrido del sol y el horario de ruido del parque antes de fijar el plan de rodaje?
+
+**Análisis guiado:** Porque la luz dura de mediodía genera sombras incómodas bajo los ojos y sobreexposición, mientras las primeras horas de la mañana o el atardecer ofrecen luz suave favorecedora y habitualmente menor tráfico o ruido ambiental, ahorrando correcciones imposibles en postproducción.
 
 #### 7. Errores frecuentes o confusiones
 - **No activar el modo "no molestar":** una llamada entrante puede cortar la grabación justo en la mejor toma.

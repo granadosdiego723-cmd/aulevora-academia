@@ -1508,6 +1508,27 @@ async function startServer() {
     });
   });
 
+  // Protect raw course Markdown modules, answer keys, and internal operational files
+  // from direct dev/static bypass; authorized students read via /api/collection/:code/doc/:docKey
+  app.use(
+    [
+      '/docs',
+      '/scripts',
+      '/tests',
+      '/firestore.rules',
+      '/firebase-blueprint.json',
+      '/security_spec.md',
+      '/storage.rules',
+    ],
+    (_req, res) => {
+      res.status(403).json({
+        error:
+          'Acceso restringido: el material académico oficial solo está disponible dentro de tu aula autorizada en AULEVORA.',
+        code: 'DIRECT_RESOURCE_AUTH_REQUIRED',
+      });
+    }
+  );
+
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const disableHmr = process.env.DISABLE_HMR === 'true';

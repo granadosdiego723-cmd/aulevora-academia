@@ -71,6 +71,34 @@ Para construirla con método, Alexander Osterwalder y su equipo propusieron el *
 - *(Ejemplo didáctico)* **"Cocina Práctica Guadalajara":**
   - *Propuesta de valor:* *"Menús caseros semanales de 5 comidas equilibradas entregadas en Guadalajara en horario pactado, para oficinistas que desean comer variado y saludable sin cocinar los domingos ni pagar comisiones elevadas por pedido diario."*
 
+
+#### Profundización aplicada: Encaje de propuesta de valor en una asesoría de trámites escolares digitales
+
+Un joven lanzó un servicio de "asesoría integral administrativa" que nadie entendía. Al construir el Lienzo de Propuesta de Valor (lado derecho: perfil del cliente; lado izquierdo: mapa de valor), aterrizó con precisión quirúrgica: la *tarea* de padres trabajadores era inscribir a sus hijos y reunir constancias sin faltar al trabajo; sus *frustraciones* eran portales caídos, filas largas y rechazo por documentos mal escaneados; sus *alegrías* esperadas eran confirmación en el mismo día y cero rechazos. Diseñó entonces un paquete de revisión y armado digital de expedientes por $220 MXN con lista de verificación y soporte por WhatsApp. Al encajar oferta y dolor exacto, el servicio se vendió por recomendación inmediata.
+
+#### Matriz comparativa y criterios de decisión: Los seis bloques del Lienzo de Propuesta de Valor en acción
+
+El encaje (*fit*) ocurre solo cuando tus aliviadores y creadores responden directamente a las frustraciones y alegrías prioritarias del cliente:
+
+| Lado del Cliente | Contraparte en tu Mapa de Valor | Ejemplo concreto de encaje |
+| :--- | :--- | :--- |
+| Tareas del cliente (funcionales, sociales, emocionales) | Productos y servicios concretos | Revisión y envío correcto de carpeta digital escolar |
+| Frustraciones (riesgos, pérdidas de tiempo, errores) | Aliviadores de frustraciones | Revisión previa de formato PDF/peso evitando rechazos |
+| Alegrías esperadas o deseadas | Creadores de alegrías | Confirmación rápida por WhatsApp y tranquilidad total |
+
+#### Análisis paso a paso en la práctica: Cómo completar tu Lienzo de Propuesta de Valor sin autoengaños
+
+1. **Empezar siempre por el lado derecho (el cliente):** nunca inventes dolores artificiales solo para justificar tu producto.
+2. **Priorizar los 2 o 3 dolores más agudos:** no intentes resolver veinte cosas tibias a la vez.
+3. **Trazar flechas de encaje real:** elimina características de tu servicio que no alivien ninguna frustración ni creen ninguna alegría valorada.
+4. **Traducir el encaje en un titular comercial claro** de menos de quince palabras.
+
+#### Reflexión guiada y autochequeo
+
+Un emprendedor llena su mapa de valor con quince funciones técnicas sofisticadas, pero sus clientes solo sufren por una tarea sencilla y rápida que ninguna de esas quince funciones simplifica. ¿Qué problema del lienzo está ocurriendo?
+
+**Análisis guiado:** Hay ausencia de encaje (*problem-solution fit*): está invirtiendo esfuerzo en características irrelevantes (*over-engineering*) mientras deja sin resolver el trabajo prioritario del cliente.
+
 #### 6. Errores frecuentes o confusiones
 - **Intentar aliviar todas las frustraciones a la vez:** Es mejor resolver brillantemente 2 o 3 dolores críticos que prometer diez beneficios mediocres.
 - **Usar adjetivos vacíos o promesas imposibles:** Frases como *"100 % garantizado el mejor del país"* no dicen nada concreto y pueden infringir el principio de veracidad comercial (PROFECO — LFPC, s. f.).
@@ -115,6 +143,34 @@ Una forma muy útil de leer el Canvas es la **analogía del teatro**:
 #### 5. Ejemplos concretos
 - *(Ejemplo didáctico)* **"ProfeMate en Línea" (Querétaro / Latinoamérica):**
   - *Bloques clave:* Segmento: padres de estudiantes de secundaria y preparatoria. Canales: grupos educativos locales, Google Business Profile y recomendaciones de padres; entrega vía videollamada gratuita (Google Meet). Relación: diagnóstico inicial breve + reporte de avance por mensaje a padres tras cada sesión. Ingresos: paquetes prepagados de 4 u 8 sesiones mensuales. Recursos clave: dominio pedagógico, banco propio de ejercicios, computadora e internet estable. Estructura de costos: muy ligera en costos fijos (internet, electricidad, tiempo docente), lo que permite arrancar sin deuda.
+
+
+#### Profundización aplicada: Mapa completo en una hoja (Business Model Canvas) para una tienda de postres keto
+
+Una repostera en Puebla vendía bien por pedidos informales, pero se quedaba sin ingredientes a mitad de semana y no sabía por qué le sobraba poco dinero al cierre del mes. Al plasmar su operación en los 9 bloques del Business Model Canvas en una sola cartulina vio de golpe el sistema entero: su segmento (personas con dieta baja en azúcar), propuesta de valor, canales (Instagram + WhatsApp + entregas programadas martes y viernes), relación personalizada, fuentes de ingresos (paquetes semanales de $380 MXN), recursos clave (refrigeración y recetas estandarizadas), actividades clave (compras consolidadas), alianzas clave (dos nutriólogos locales) y estructura de costos (insumos, gas, empaque y reparto). El mapa reveló dos fugas de reparto que corrigió al instante.
+
+#### Matriz comparativa y criterios de decisión: Los 9 bloques del Business Model Canvas agrupados por lógica de negocio
+
+Ver el negocio en cuatro cuadrantes lógicos impide olvidar costos, canales o alianzas críticas:
+
+| Dimensión del Canvas | Bloques que integra | Pregunta vital que responde |
+| :--- | :--- | :--- |
+| Valor y mercado | Segmentos, Propuesta de valor, Canales, Relación | ¿A quién servimos, qué resolvemos y cómo llegamos? |
+| Operación (trastienda) | Recursos clave, Actividades clave, Socios clave | ¿Qué necesitamos hacer y con quién para cumplir lo prometido? |
+| Sostenibilidad financiera | Estructura de costos y Fuentes de ingresos | ¿Cómo entra dinero y cuánto cuesta realmente operar? |
+
+#### Análisis paso a paso en la práctica: Uso práctico del Business Model Canvas en cuatro pasos
+
+1. **Tratar cada nota del lienzo como hipótesis inicial** hasta validarla con ventas y números reales.
+2. **Conectar por colores si tienes dos segmentos distintos** (por ejemplo, clientes finales vs. empresas) para no mezclar canales ni precios.
+3. **Revisar coherencia entre propuesta y costos:** una promesa de entrega en 30 minutos exige estructura logística compatible con el margen.
+4. **Actualizar el Canvas cada trimestre** a medida que el emprendimiento evoluciona.
+
+#### Reflexión guiada y autochequeo
+
+Si tu Business Model Canvas tiene una propuesta de valor muy atractiva y muchos clientes interesados, pero la estructura de costos supera sistemáticamente tus fuentes de ingresos en cada venta, ¿tienes un negocio sostenible o un proyecto subvencionado?
+
+**Análisis guiado:** Tienes un modelo económicamente inviable que pierde más dinero mientras más crece. Antes de escalar ventas debes rediseñar precios, empaques, canales de entrega o costos unitarios hasta lograr margen positivo saludable.
 
 #### 6. Errores frecuentes o confusiones
 - **Llenar el Canvas como bloques aislados sin conexión:** Cada elemento del lado derecho debe respaldarse en el lado izquierdo. Si prometes "envío a todo el país en 48 horas", necesitas un socio de paquetería confiable y contemplar ese costo en el bloque 9.
@@ -164,6 +220,35 @@ Por ejemplo, vender clases sueltas de una en una genera ingresos impredecibles c
   - En lugar de competir contra salsas industriales económicas en supermercados, creó **paquetes de degustación de 3 sabores artesanales** con etiqueta transparente de ingredientes y recetario digital gratuito descargable mediante código QR en el frasco. Así elevó su ticket promedio y justificó un precio rentable.
 - *(Ejemplo didáctico)* **"Cocina Práctica Guadalajara":**
   - Pasó de vender platillos sueltos impredecibles a ofrecer una **suscripción semanal prepagada** (cierre de pedidos los sábados, compras exactas el domingo, entregas lunes y miércoles), reduciendo casi a cero el desperdicio de alimentos.
+
+
+#### Profundización aplicada: Transición de venta única esporádica a ingresos recurrentes en un taller de mantenimiento
+
+Un técnico en mantenimiento de equipos de cómputo para pequeñas oficinas dependía cada mes de empezar desde cero buscando emergencias. Al analizar modelos de ingresos digitales y diferenciación sostenible, mantuvo sus servicios puntuales ($650 MXN por diagnóstico y limpieza) pero lanzó una póliza preventiva trimestral ($1,450 MXN por tres equipos con respaldo en nube, limpieza y soporte remoto prioritario). Diez oficinas contrataron el plan recurrente, dándole previsibilidad financiera y una relación estable mucho más difícil de copiar que un precio bajo aislado.
+
+#### Matriz comparativa y criterios de decisión: Modelos de ingresos digitales frecuentes y su perfil de estabilidad
+
+Elegir cómo cobras transforma tanto tu flujo de caja como el tipo de relación que construyes con el cliente:
+
+| Modelo de ingresos | Ejemplo aplicado | Ventaja financiera principal | Reto operativo clave |
+| :--- | :--- | :--- | :--- |
+| Venta transaccional única | Producto físico, plantilla o curso puntual | Cobro directo sencillo | Exige captación constante o catálogo complementario |
+| Suscripción / Membresía | Póliza mensual, comunidad o club recurrente | Ingresos predecibles cada mes | Demostrar valor continuo para evitar bajas (*churn*) |
+| Freemium / Escalera de valor | Recurso gratis → guía económica → servicio premium | Reduce barrera de confianza inicial | Cuidar que la capa gratuita no absorba todo tu tiempo |
+| Comisión / Afiliados / Marketplace | Enlace de recomendación o intermediación | No requiere inventario propio | Depende de alto volumen y confianza transparente |
+
+#### Análisis paso a paso en la práctica: Selección de modelo de ingresos y diferenciación en cuatro pasos
+
+1. **Alinear la forma de cobro a la frecuencia del problema:** problemas continuos invitan a suscripción; necesidades puntuales, a pago único o paquetes.
+2. **Probar una escalera sencilla de entrada:** ofrece una primera compra de bajo riesgo que demuestre calidad antes de ofrecer el paquete mayor.
+3. **Construir diferenciación difícil de imitar con precio:** atención cercana, comunidad, método propio o marca confiable.
+4. **Simular flujo de caja de 6 meses** antes de comprometer gastos fijos altos.
+
+#### Reflexión guiada y autochequeo
+
+Un negocio intenta diferenciarse únicamente ofreciendo siempre el precio más bajo del mercado en productos idénticos a los de veinte competidores más grandes. ¿Por qué esa diferenciación no es sostenible para un emprendimiento pequeño?
+
+**Análisis guiado:** Porque cualquier competidor con mayor volumen o capital puede igualar o bajar aún más el precio y sacarte del mercado, mientras tus márgenes comprimidos impiden reinvertir en calidad, atención o marketing. La diferenciación sostenible se apoya en nicho, experiencia, curaduría o servicio superior.
 
 #### 6. Errores frecuentes o confusiones
 - **Copiar el modelo de ingresos de plataformas gigantes:** Modelos basados únicamente en publicidad gratuita masiva requieren millones de visitas; un emprendimiento inicial necesita ingresos directos desde los primeros clientes.

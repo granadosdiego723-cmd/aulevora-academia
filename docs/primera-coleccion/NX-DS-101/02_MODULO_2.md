@@ -66,6 +66,35 @@ La fuerza de estos cuatro principios radica en que no dependen de modas estétic
 - **Carruseles educativos para redes sociales:** Repetir la posición del número de lámina, los márgenes y el estilo de título en todas las diapositivas para que el usuario reconozca la serie al instante.
 - **Tableros e infografías:** Usar contraste para separar datos clave (cifras destacadas) de sus notas aclaratorias.
 
+
+#### Profundización aplicada: Rescate de una tarjeta de presentación y un volante mediante CRAP
+
+Una odontóloga mostraba su volante anterior: todo el texto estaba centrado sin orden, tenía seis tamaños de letra casi idénticos, su teléfono quedaba pegado a la dirección de otro servicio y cada bloque usaba un estilo de icono distinto. Al aplicar sistemáticamente Contraste, Repetición, Alineación y Proximidad (CRAP), se agrupó por proximidad la información de contacto aparte de los servicios, se estableció una alineación izquierda limpia con eje invisible único, se repitió la misma paleta y familia de iconos en toda la pieza y se elevó el contraste del titular frente al cuerpo. Sin cambiar una sola palabra del texto, el volante pasó de verse amateur a transmitir confianza clínica inmediata.
+
+#### Matriz comparativa y criterios de decisión: Los cuatro principios de composición y el problema que corrigen
+
+Antes de buscar "efectos especiales", aplicar CRAP resuelve el 80 % de los errores visuales de cualquier pieza:
+
+| Principio | Síntoma cuando falla | Corrección práctica inmediata |
+| :--- | :--- | :--- |
+| Contraste | Todo se ve plano, tímido y del mismo peso | Crear diferencia clara de tamaño, peso o tono entre niveles |
+| Repetición | Cada bloque parece de un documento distinto | Unificar márgenes, estilos de títulos, iconos y paleta |
+| Alineación | Elementos flotando al azar sin conexión | Fijar ejes claros (alineación izquierda/retícula) para cada objeto |
+| Proximidad | El lector no sabe qué etiqueta pertenece a qué dato | Acercar lo relacionado y separar claramente grupos distintos |
+
+#### Análisis paso a paso en la práctica: Auditoría compositiva en dos minutos antes de entregar
+
+1. **Trazar ejes imaginarios verticales y horizontales:** cada elemento debe alinearse visualmente con al menos otro elemento de la página.
+2. **Revisar agrupaciones por proximidad:** verifica que títulos estén más cerca de su propio párrafo que del párrafo anterior.
+3. **Probar contraste a distancia:** aléjate un metro de la pantalla y comprueba si se distinguen al instante tres niveles de importancia.
+4. **Comprobar consistencia repetitiva:** verifica que radios de esquina, grosores de línea y espaciados sigan una misma regla.
+
+#### Reflexión guiada y autochequeo
+
+En un menú digital, el precio "$120 MXN" está exactamente a la misma distancia del platillo de arriba que del platillo de abajo. ¿Qué principio de composición falló y qué confusión real genera en el cliente?
+
+**Análisis guiado:** Falló el principio de proximidad: al no existir diferencia espacial clara, el cerebro no puede agrupar con certeza a qué platillo corresponde el precio, generando fricción y desconfianza en el momento de compra.
+
 #### 7. Errores frecuentes o confusiones
 - **Abusar de la alineación centrada por defecto:** Es el reflejo más común en principiantes; centrar todo vuelve los bordes irregulares y dificulta escanear listas o fechas.
 - **Alineación "a ojo":** Colocar elementos casi alineados (desfasados 4 o 5 píxeles) se percibe como descuido. Utiliza siempre las guías inteligentes y herramientas de alineación automática presentes en Canva, Figma, Penpot e Inkscape.
@@ -120,6 +149,35 @@ Al mismo tiempo, toda composición transmite una sensación de estabilidad o ten
 - **Diseño de páginas web y presentaciones:** Aplicar figura-fondo y región común para que cada sección o tarjeta se diferencie claramente sin llenar la pantalla de bordes negros gruesos.
 - **Creación de logotipos e iconos simples:** Usar la ley de cierre para sugerir formas reconocibles con trazos mínimos y limpios.
 - **Afiches y encabezados digitales:** Emplear equilibrio asimétrico para combinar una foto expresiva con texto legible en un costado despejado.
+
+
+#### Profundización aplicada: Aplicación de leyes de Gestalt para simplificar un panel de servicios complejos
+
+Una academia local ofrecía nueve talleres y los presentó en un cartel con nueve marcos gruesos de colores distintos apretados entre sí. Los interesados tardaban en entender cuáles eran presenciales y cuáles en línea. Al rediseñar aplicando leyes de Gestalt —semejanza (mismo acento cromático para la misma modalidad), proximidad (dos columnas limpias separadas por generoso espacio negativo) y figura-fondo nítida—, eliminaron las nueve cajas ruidosas y lograron una lectura inmediata y serena donde la agrupación se comprendía sin leer instrucciones.
+
+#### Matriz comparativa y criterios de decisión: Equilibrio y leyes de Gestalt aplicadas al diseño gráfico real
+
+El ojo humano organiza automáticamente los estímulos según patrones perceptivos; diseñar a favor de ellos reduce el esfuerzo mental:
+
+| Principio perceptivo | Cómo opera en el cerebro | Aplicación directa en piezas gráficas |
+| :--- | :--- | :--- |
+| Proximidad y semejanza | Agrupa lo cercano y lo visualmente parecido | Diferenciar categorías con forma/color coherente sin llenar de bordes |
+| Figura-fondo | Separa el protagonista del entorno | Garantizar contraste limpio para que sujeto y texto respiren |
+| Equilibrio asimétrico | Compensa pesos distintos con espacio negativo | Lograr composiciones modernas y dinámicas sin centrar todo |
+| Continuidad y cierre | Completa trayectorias y siluetas sugeridas | Crear logotipos memorables y recorridos visuales fluidos |
+
+#### Análisis paso a paso en la práctica: Uso deliberado del equilibrio y espacio negativo en cuatro pasos
+
+1. **Reservar al menos 30–40 % de espacio negativo activo** en piezas informativas para elevar claridad y percepción de calidad.
+2. **Evaluar peso visual, no solo tamaño:** un bloque pequeño oscuro o saturado puede equilibrar a un bloque grande claro.
+3. **Eliminar contenedores redundantes:** cuando proximidad y alineación ya agrupan dos elementos, prueba quitar la caja que los rodea.
+4. **Hacer la prueba del desenfoque:** entrecierra los ojos frente a tu diseño para comprobar si la masa visual está equilibrada o cargada hacia una sola esquina.
+
+#### Reflexión guiada y autochequeo
+
+¿Por qué muchos diseños profesionales modernos evitan centrar absolutamente todos los textos y prefieren el equilibrio asimétrico con generoso espacio negativo?
+
+**Análisis guiado:** El equilibrio asimétrico genera mayor dinamismo visual, facilita líneas de lectura limpias (especialmente al alinear texto a la izquierda) y permite que el espacio negativo dirija la mirada con precisión hacia el mensaje prioritario en lugar de crear bloques rígidos y previsibles.
 
 #### 7. Errores frecuentes o confusiones
 - **Confundir equilibrio con simetría obligatoria:** Creer que todo debe ir centrado y en partes idénticas produce diseños rígidos y monótonos.
@@ -177,6 +235,34 @@ Para sostener esa jerarquía en un espacio ordenado, el diseño gráfico utiliza
 - **Presentaciones profesionales:** Usar una misma retícula de 2 columnas (imagen a un lado, 3 puntos clave al otro) en toda la presentación para transmitir rigor y ahorrar tiempo de maquetación.
 - **Publicaciones promocionales:** Colocar el beneficio principal en Nivel 1, la fecha/condición en Nivel 2 y la llamada a la acción en un botón contrastado al final del recorrido en Z.
 - **Documentos educativos o reportes:** Emplear patrón en F con subtítulos claros a la izquierda, viñetas breves y márgenes generosos.
+
+
+#### Profundización aplicada: Reorganización con retícula de 12 columnas de una ficha de producto densa
+
+Un catálogo digital de muebles de madera mostraba foto, nombre, dimensiones, materiales y precio en posiciones distintas en cada página, provocando que el cliente tuviera que buscar los datos de nuevo en cada hoja. Al implantar una retícula modular consistente y una jerarquía de tres niveles claros siguiendo el patrón natural de escaneo en Z/F —imagen protagonista arriba a la izquierda, nombre y precio en MXN en nivel 1 y ficha técnica en nivel 3 abajo—, la navegación se volvió intuitiva y el tiempo de decisión de los clientes se redujo notablemente.
+
+#### Matriz comparativa y criterios de decisión: Jerarquía visual, patrones de lectura y tipos de retícula
+
+Una buena retícula no encierra la creatividad; aporta ritmo, velocidad de diseño y coherencia entre piezas:
+
+| Tipo de retícula | Uso ideal | Beneficio principal |
+| :--- | :--- | :--- |
+| Retícula de columnas (ej. 3, 6 o 12) | Web, revistas, infografías y presentaciones | Flexibilidad manteniendo proporciones armónicas |
+| Retícula modular (columnas + filas) | Catálogos, horarios, tableros y tarjetas | Uniformidad estricta en múltiples elementos repetitivos |
+| Retícula manuscrita (bloque amplio) | Libros, ensayos y documentos largos | Comodidad continua de lectura sin distracciones |
+
+#### Análisis paso a paso en la práctica: Construcción de jerarquía en tres niveles verificables
+
+1. **Nivel 1 (Lo primero en 1 segundo):** titular principal o imagen clave que resume la promesa.
+2. **Nivel 2 (Escaneo en 3 segundos):** subtítulos, cifras clave, fecha o beneficio que permiten decidir si seguir leyendo.
+3. **Nivel 3 (Detalle para interesados):** párrafos explicativos, términos y datos complementarios en tamaño cómodo pero subordinado.
+4. **Respetar medianiles y márgenes consistentes:** mantén siempre el mismo aire entre columnas y un margen exterior más generoso que los espacios internos.
+
+#### Reflexión guiada y autochequeo
+
+En un cartel de evento, el logotipo del organizador, la fecha, el título del concierto y la lista de patrocinadores tienen exactamente el mismo tamaño y peso visual. ¿Qué falla en la jerarquía y cómo lo reordenarías?
+
+**Análisis guiado:** Al competir todos en el mismo nivel, el espectador no sabe qué es lo más importante y abandona el escaneo. Debes asignar Nivel 1 al título del evento (mayor tamaño y contraste), Nivel 2 a fecha y lugar claramente agrupados, y Nivel 3 al logotipo y patrocinadores en escala discreta al pie.
 
 #### 7. Errores frecuentes o confusiones
 - **Hacer todo igual de grande:** Agrandar el logotipo, la fecha, el título, la dirección y el teléfono al máximo tamaño posible anula la jerarquía.

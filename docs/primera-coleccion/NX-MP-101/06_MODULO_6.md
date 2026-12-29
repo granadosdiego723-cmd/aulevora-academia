@@ -76,6 +76,35 @@ Al mismo tiempo, utilizar una canción comercial popular sin autorización en un
 - Publicación segura de proyectos escolares, emprendimientos o canales personales en YouTube y redes sociales sin bloqueos ni reclamos de derechos de autor.
 - Construcción de una carpeta personal de recursos sonoros verificados (guardando siempre un archivo `.txt` con la licencia y el crédito junto a cada canción descargada).
 
+
+#### Profundización aplicada: Prevención de reclamos de derechos y mezcla limpia en un video promocional local
+
+Una cafetería subió un video promocional precioso a YouTube usando una canción comercial famosa descargada de internet sin licencia. En menos de diez minutos el sistema automatizado reclamó derechos de autor, bloqueó la monetización y restringió la reproducción en dispositivos móviles. Reemplazaron la pista por una obra instrumental con licencia Creative Commons / biblioteca libre de regalías correctamente documentada, ajustaron la mezcla de voz sobre música con atenuación suave (*ducking*), añadieron tres efectos sutiles de ambiente de café y eliminaron seis transiciones estridentes innecesarias. El video se publicó limpio, profesional y sin riesgo legal.
+
+#### Matriz comparativa y criterios de decisión: Licencias musicales frecuentes y qué permite realmente cada una
+
+Entender licencias musicales protege tus canales y los de tus clientes frente a bloqueos o demandas:
+
+| Tipo de licencia | Qué significa en la práctica | Cuidado obligatorio |
+| :--- | :--- | :--- |
+| Derechos reservados (música comercial) | Prohibido usar en video sin licencia expresa pagada | Nunca usar en piezas comerciales o de clientes sin permiso escrito |
+| Libre de regalías (*Royalty-Free*) | Pagas una vez (o suscripción válida) y usas según contrato | Conservar comprobante de licencia y revisar si cubre anuncios pagados |
+| Creative Commons (CC BY, etc.) | Uso gratuito bajo condiciones específicas | Verificar si exige atribución (BY) o prohíbe uso comercial (NC) |
+| Dominio público | Derechos patrimoniales expirados | Confirmar que la *grabación específica* también sea libre de derechos |
+
+#### Análisis paso a paso en la práctica: Cierre de música, efectos y licencias en cuatro pasos
+
+1. **Elegir música que acompañe sin competir:** en videos con voz hablada, evita canciones con letra cantada que choque contra tu narración.
+2. **Aplicar *ducking* suave (atenuación bajo voz):** reduce la música 18–24 dB cuando alguien habla y súbela suavemente en pausas visuales.
+3. **Usar transiciones visuales y sonoras con sobriedad:** deja que el corte limpio y el sonido natural hagan el trabajo principal.
+4. **Guardar carpeta de comprobantes de licencia y créditos** junto al archivo final del proyecto.
+
+#### Reflexión guiada y autochequeo
+
+Encuentras una sinfonía de Beethoven (autor fallecido hace casi dos siglos) interpretada por una orquesta moderna en un disco comercial reciente y la usas en tu video creyendo que "es dominio público". ¿Por qué puedes recibir un reclamo de derechos de autor?
+
+**Análisis guiado:** Porque aunque la *composición* original esté en dominio público, la *grabación fonográfica moderna* pertenece a la orquesta y sello discográfico que la grabó. Para usar música clásica sin reclamos debes emplear una grabación específicamente liberada bajo dominio público o licencia autorizada.
+
 #### 7. Errores frecuentes o confusiones
 - **Creer que escribir "No tengo los derechos de esta música" en la descripción te protege legalmente:** esa frase no otorga permiso alguno y no evita reclamos ni bloqueos.
 - **Usar canciones con voz cantada debajo de un presentador hablando:** las dos voces compiten en las mismas frecuencias y cansan al oyente.
@@ -130,6 +159,34 @@ Para exportar sin adivinar ni aceptar ajustes aleatorios, necesitas distinguir c
 - Entrega de videos académicos, laborales o de portafolio que se reproducen sin fallos en Windows, macOS, Android, iOS y navegadores web.
 - Subida eficiente a plataformas digitales con conexiones de internet moderadas sin sacrificar claridad visual.
 
+
+#### Profundización aplicada: Diagnóstico de un archivo gigante de 4 GB que tardaba horas en subirse
+
+Una estudiante exportó un video de 2 minutos en formato sin compresión de 4.2 GB que no cabía en su nube ni se reproducía con fluidez en la laptop del cliente. Al comprender la diferencia entre contenedor (MP4, MOV), códec (H.264, H.265/HEVC, ProRes) y tasa de bits (*bitrate*), configuró una exportación equilibrada en contenedor MP4, códec H.264, 1080p a 30 fps, tasa de bits variable en dos pasadas de 12–16 Mbps y audio AAC 48 kHz. El archivo bajó de 4.2 GB a 185 MB conservando una nitidez visual prácticamente indistinguible para web y redes.
+
+#### Matriz comparativa y criterios de decisión: Contenedores, códecs y tasas de bits para decisiones técnicas seguras
+
+Comprender estos tres conceptos te da control total sobre peso, compatibilidad y nitidez final:
+
+| Concepto técnico | Analogía sencilla | Opción estándar más compatible hoy |
+| :--- | :--- | :--- |
+| Contenedor (.mp4, .mov) | La caja que guarda video, audio y subtítulos | `.mp4` (máxima compatibilidad en web, móviles y TV) |
+| Códec (H.264, H.265, ProRes) | El idioma de compresión dentro de la caja | H.264 para entrega universal; ProRes/DNxHR para archivo maestro pesado |
+| Tasa de bits (*bitrate*, Mbps) | Cuántos datos por segundo describen cada imagen | 10–18 Mbps para 1080p web; 35–45 Mbps para 4K web |
+
+#### Análisis paso a paso en la práctica: Configuración segura de exportación en cuatro verificaciones
+
+1. **Igualar los FPS de exportación a los FPS de grabación:** evita conversiones innecesarias (como 30 a 24 fps) que producen saltos visuales.
+2. **Elegir tasa de bits variable (VBR) adecuada a la resolución:** protege detalle en escenas con mucho movimiento sin inflar escenas estáticas.
+3. **Configurar audio a 48 kHz estéreo AAC (192–320 kbps):** estándar profesional del video digital.
+4. **Inspeccionar el archivo final en un reproductor externo** comprobando inicio, mitad y final antes de entregar.
+
+#### Reflexión guiada y autochequeo
+
+Si bajas la tasa de bits de un video Full HD lleno de agua en movimiento y confeti a 1.5 Mbps para que pese muy poco, ¿qué defecto visual aparecerá inevitablemente?
+
+**Análisis guiado:** Aparecerá macrobloqueo severo (cuadros borrosos y pérdida de detalle fino), porque escenas con miles de partículas cambiantes por segundo requieren suficiente flujo de datos (*bitrate*) para reconstruir cada fotograma limpiamente.
+
 #### 7. Errores frecuentes o confusiones
 - **Enviar el archivo de proyecto (`.mlt`, `.kdenlive`, `.drp`, `.prproj`, `.osp`) en lugar del video exportado (`.mp4`):** el destinatario no podrá reproducirlo porque solo contiene enlaces a tus carpetas locales.
 - **Cambiar de 30 fps a 24 fps o 60 fps al exportar** sin motivo técnico, provocando saltos raros en el movimiento.
@@ -182,6 +239,34 @@ Al mismo tiempo, un creador contemporáneo tiene la responsabilidad técnica y s
 #### 6. Aplicaciones en situaciones reales
 - Publicar una misma pieza educativa en un curso en línea (16:9 con archivo de subtítulos `.srt` y transcripción) y promocionarla en redes verticales (9:16 con subtítulos abiertos de alto contraste en zona segura).
 - Garantizar que presentaciones estudiantiles o institucionales puedan ser comprendidas por toda la comunidad, incluyendo personas con discapacidad auditiva o usuarios en espacios sin audífonos.
+
+
+#### Profundización aplicada: Adaptación inclusiva y multiplataforma de una campaña educativa de salud
+
+Un centro cultural produjo una cápsula de 90 segundos sobre prevención auditiva para estrenarla en YouTube, Instagram, TikTok y pantallas de sala de espera. En vez de subir un solo archivo rígido, prepararon entregas adaptadas con criterios reales de accesibilidad audiovisual: versión 16:9 con subtítulos cerrados (archivo SRT editable para YouTube), versión 9:16 con subtítulos abiertos de alto contraste ubicados dentro de zona segura para redes, descripción verbal clara de datos importantes mostrados en gráficos (beneficiando a personas con baja visión) y ausencia de destellos rápidos que pudieran incomodar a espectadores fotosensibles.
+
+#### Matriz comparativa y criterios de decisión: Subtítulos cerrados vs. abiertos y pilares de accesibilidad audiovisual
+
+Hacer accesible un video no solo incluye a más personas: mejora retención, SEO y claridad para toda la audiencia:
+
+| Recurso de accesibilidad | Características clave | Dónde resulta ideal |
+| :--- | :--- | :--- |
+| Subtítulos cerrados (SRT / VTT) | El usuario los activa/desactiva y los buscadores los indexan | YouTube, cursos, web y plataformas educativas |
+| Subtítulos abiertos (incrustados) | Siempre visibles con diseño y contraste controlados | Reels, TikTok, Shorts y pantallas en espacios públicos sin audio |
+| Claridad visual y sonora inclusiva | Contraste ≥ 4.5:1 en texto, voz limpia y sin destellos bruscos | Transversal a absolutamente cualquier pieza profesional |
+
+#### Análisis paso a paso en la práctica: Lista de verificación multiplataforma y accesible en cuatro puntos
+
+1. **Generar y revisar un archivo SRT limpio:** corrige puntuación, cortes de línea naturales y nombres propios para subtítulos precisos.
+2. **Asegurar contraste y tamaño legible en celular:** coloca caja oscura semitransparente o borde sutil detrás de subtítulos sobre fondos claros.
+3. **Verbalizar datos clave que aparezcan solo en pantalla** (precios, fechas o cifras críticas) para accesibilidad auditiva y visual.
+4. **Adaptar duración, ritmo y relación de aspecto** al hábito real de cada red sin recortar información esencial.
+
+#### Reflexión guiada y autochequeo
+
+Un video educativo muestra una dirección web y tres pasos fundamentales únicamente como texto en pantalla mientras suena música instrumental sin narración. ¿A qué grupos de espectadores está dejando fuera y cómo lo harías accesible?
+
+**Análisis guiado:** Deja fuera a personas ciegas o con baja visión y a quienes escuchan el video mientras hacen otra actividad. Se vuelve accesible narrando claramente los pasos clave en voz en off (o integrando audiodescripción natural en el guion) además de mantener los textos en pantalla con alto contraste y buen tiempo de lectura.
 
 #### 7. Errores frecuentes o confusiones
 - **Colocar subtítulos justo en la parte más baja de un video vertical 9:16**, donde quedan completamente tapados por la descripción de TikTok, Reels o Shorts.

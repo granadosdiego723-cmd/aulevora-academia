@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { AULEVORA_EASE, AULEVORA_FAST_SPRING, QUIZ_QUESTION_VARIANTS } from '../lib/motionSystem';
+import { motion, useReducedMotion } from 'motion/react';
+import { AULEVORA_EASE, AULEVORA_FAST_SPRING } from '../lib/motionSystem';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -8,6 +8,8 @@ import {
   Award,
   CheckCircle2,
   ClipboardCheck,
+  LayoutList,
+  Layers,
   Loader2,
   Lock,
   RotateCcw,
@@ -16,8 +18,8 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
-  ensureMyCertificateApi,
   fetchFinalQuizApi,
+  fetchMyCertificatesApi,
   submitFinalQuizApi,
   type FinalQuizFetchResponse,
   type FinalQuizSubmitResponse,
@@ -67,16 +69,13 @@ export function FinalQuizExperience({
   const [quizData, setQuizData] = useState<FinalQuizFetchResponse | null>(null);
   const [answers, setAnswers] = useState<Record<string, QuizLetter>>({});
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [questionDirection, setQuestionDirection] = useState(1);
+  const [quizViewMode, setQuizViewMode] = useState<'single' | 'all'>('single');
   const [result, setResult] = useState<FinalQuizSubmitResponse | null>(null);
   const [existingCert, setExistingCert] = useState<InstitutionalCertificateDTO | null>(null);
   const [checkingExistingCert, setCheckingExistingCert] = useState(false);
 
   const goToQuestion = useCallback((nextIndex: number) => {
-    setCurrentIdx((prev) => {
-      setQuestionDirection(nextIndex >= prev ? 1 : -1);
-      return nextIndex;
-    });
+    setCurrentIdx(nextIndex);
   }, []);
 
   const completedCount = modules.filter((m) => m.completed).length;
@@ -89,22 +88,33 @@ export function FinalQuizExperience({
     setQuizData(null);
     setAnswers({});
     setCurrentIdx(0);
+    setQuizViewMode('single');
     setResult(null);
     setErrorMsg(null);
     setExistingCert(null);
   }, [courseCode]);
 
-  // If student already passed previously and all modules are done, fetch existing certificate automatically
+  // Read-only lookup for an ALREADY-ISSUED certificate ONLY if the student previously passed the final exam.
+  // NEVER mints or downloads a certificate automatically when modules are finished.
   useEffect(() => {
-    if (!allModulesCompleted || (previousFinalScore ?? 0) < 70) return;
+    if (!allModulesCompleted || (previousFinalScore ?? 0) < 70) {
+      setExistingCert(null);
+      return;
+    }
     let active = true;
     setCheckingExistingCert(true);
-    ensureMyCertificateApi(officialCode)
-      .then((cert) => {
-        if (active) setExistingCert(cert);
+    fetchMyCertificatesApi()
+      .then((certs) => {
+        if (!active) return;
+        const match = certs.find(
+          (c) =>
+            c.status === 'issued' &&
+            (c.collectionCode === courseCode || c.courseCode === officialCode)
+        );
+        setExistingCert(match ?? null);
       })
       .catch(() => {
-        // Non-blocking: student can still open quiz or retry
+        // Non-blocking: student can still open or retry the final exam
       })
       .finally(() => {
         if (active) setCheckingExistingCert(false);
@@ -112,7 +122,7 @@ export function FinalQuizExperience({
     return () => {
       active = false;
     };
-  }, [allModulesCompleted, officialCode, previousFinalScore]);
+  }, [allModulesCompleted, courseCode, officialCode, previousFinalScore]);
 
   const handleStartQuiz = useCallback(async () => {
     setLoadingQuiz(true);
@@ -267,8 +277,8 @@ export function FinalQuizExperience({
               </h2>
               <p className="text-sm text-[#D1D8E8] leading-relaxed max-w-2xl">
                 {existingCert
-                  ? '¡Felicidades! Has completado satisfactoriamente tu programa en AULEVORA. Tu constancia institucional ya está disponible.'
-                  : '¡Felicidades! Has completado todos los módulos. Ya puedes presentar tu evaluación final.'}
+                  ? '¡Felicidades! Has completado satisfactoriamente tu programa en AULEVORA. Tu constancia institucional ya está disponible para descarga manual cuando la necesites.'
+                  : 'Has completado todos los módulos. Para desbloquear tu constancia institucional debes presentar y aprobar este examen final de opción múltiple (10 preguntas con opciones A, B, C y D, mínimo 7/10).'}
               </p>
             </div>
           </div>
@@ -277,10 +287,10 @@ export function FinalQuizExperience({
             <div className="rounded-xl bg-[#090B14] border border-[rgba(244,245,250,0.09)] p-4 space-y-1">
               <p className="text-[#9BA3BE]">Estructura del cuestionario</p>
               <p className="font-display text-base font-semibold text-[#FFFFFF]">
-                10 preguntas aplicadas
+                10 preguntas de opción múltiple
               </p>
               <p className="text-[11px] text-[#9BA3BE]">
-                Situaciones prácticas basadas en los módulos de {courseTitle}.
+                Opciones A, B, C y D con casos prácticos de {courseTitle}.
               </p>
             </div>
             <div className="rounded-xl bg-[#090B14] border border-[rgba(244,245,250,0.09)] p-4 space-y-1">
@@ -293,12 +303,12 @@ export function FinalQuizExperience({
               </p>
             </div>
             <div className="rounded-xl bg-[#090B14] border border-[rgba(244,245,250,0.09)] p-4 space-y-1">
-              <p className="text-[#9BA3BE]">Intentos y constancia</p>
+              <p className="text-[#9BA3BE]">Constancia institucional</p>
               <p className="font-display text-base font-semibold text-[#34D399]">
-                Intentos ilimitados gratis
+                Solo al aprobar el examen final
               </p>
               <p className="text-[11px] text-[#9BA3BE]">
-                Al aprobar se emite automáticamente tu constancia PDF con folio único.
+                Intentos ilimitados gratis. La constancia se habilita únicamente tras aprobar.
               </p>
             </div>
           </div>
@@ -329,7 +339,7 @@ export function FinalQuizExperience({
                 ? 'Preparando Evaluación final...'
                 : existingCert
                 ? 'Realizar un nuevo intento de repaso'
-                : 'Iniciar Evaluación final'}
+                : 'Iniciar Examen final (opción múltiple)'}
             </button>
 
             {previousFinalScore !== null && (
@@ -379,155 +389,275 @@ export function FinalQuizExperience({
                 Lee cada situación práctica y elige la opción más acertada. Aprobación: mínimo 7/10.
               </p>
             </div>
-            <span className="font-mono-tabular text-xs font-semibold text-[#FFFFFF] bg-[#090B14] px-3 py-1.5 rounded-lg border border-[rgba(244,245,250,0.1)]">
-              Pregunta {currentIdx + 1} de {questions.length} · {answeredCount}/10 respondidas
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center rounded-lg bg-[#090B14] border border-[rgba(244,245,250,0.1)] p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setQuizViewMode('single')}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                    quizViewMode === 'single'
+                      ? 'bg-[#2563EB] text-[#FFFFFF]'
+                      : 'text-[#9BA3BE] hover:text-[#FFFFFF]'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  Una por una
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQuizViewMode('all')}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                    quizViewMode === 'all'
+                      ? 'bg-[#2563EB] text-[#FFFFFF]'
+                      : 'text-[#9BA3BE] hover:text-[#FFFFFF]'
+                  }`}
+                >
+                  <LayoutList className="w-3.5 h-3.5" />
+                  Las 10 preguntas
+                </button>
+              </div>
+              <span className="font-mono-tabular text-xs font-semibold text-[#FFFFFF] bg-[#090B14] px-3 py-1.5 rounded-lg border border-[rgba(244,245,250,0.1)]">
+                {quizViewMode === 'single'
+                  ? `Pregunta ${currentIdx + 1} de ${questions.length} · `
+                  : ''}
+                {answeredCount}/10 respondidas
+              </span>
+            </div>
           </div>
 
           <div className="h-2 w-full rounded-full bg-[#090B14] overflow-hidden">
             <motion.div
               className="h-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#EF4444]"
               initial={false}
-              animate={{ width: `${progressPct}%` }}
+              animate={{
+                width: `${
+                  quizViewMode === 'all'
+                    ? Math.round((answeredCount / questions.length) * 100)
+                    : progressPct
+                }%`,
+              }}
               transition={{ duration: prefersReduced ? 0 : 0.35, ease: AULEVORA_EASE }}
             />
           </div>
 
           {/* Question Quick-Jump Strip */}
-          <div className="flex flex-wrap gap-1.5 pt-1" role="tablist" aria-label="Navegación de preguntas">
-            {questions.map((q, idx) => {
-              const isCurrent = idx === currentIdx;
-              const isAnswered = Boolean(answers[q.id]);
-              return (
-                <button
-                  key={q.id}
-                  type="button"
-                  onClick={() => goToQuestion(idx)}
-                  className={`w-8 h-8 rounded-lg font-mono-tabular text-xs font-semibold transition-colors cursor-pointer border ${
-                    isCurrent
-                      ? 'bg-[#2563EB] text-[#FFFFFF] border-[#60A5FA]'
-                      : isAnswered
-                      ? 'bg-[#10B981]/15 text-[#34D399] border-[#10B981]/40'
-                      : 'bg-[#090B14] text-[#9BA3BE] border-[rgba(244,245,250,0.1)] hover:border-[#3B82F6]/40'
-                  }`}
-                  aria-label={`Ir a la pregunta ${idx + 1}${isAnswered ? ' (respondida)' : ' (pendiente)'}`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Active Question Card with directional transition */}
-        <AnimatePresence mode="wait" custom={questionDirection}>
-        <motion.article
-          key={currentQ.id}
-          custom={questionDirection}
-          variants={prefersReduced ? undefined : QUIZ_QUESTION_VARIANTS}
-          initial={prefersReduced ? false : 'enter'}
-          animate="center"
-          exit={prefersReduced ? undefined : 'exit'}
-          className="rounded-2xl bg-[#101426] border border-[rgba(244,245,250,0.1)] p-6 sm:p-8 space-y-5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono-tabular text-xs text-[#60A5FA] uppercase">
-              {currentQ.moduleRef} · Caso práctico {currentIdx + 1}
-            </span>
-          </div>
-
-          <div className="rounded-xl bg-[#090B14] border-l-2 border-[#3B82F6] p-4 sm:p-5 space-y-1.5">
-            <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#9BA3BE]">
-              Situación práctica
-            </p>
-            <p className="text-sm sm:text-base text-[#E2E8F0] leading-relaxed">
-              {currentQ.scenario}
-            </p>
-          </div>
-
-          <h3 className="font-display text-lg sm:text-xl font-bold text-[#FFFFFF] leading-snug">
-            {currentQ.question}
-          </h3>
-
-          <div className="space-y-3" role="radiogroup" aria-label={`Opciones pregunta ${currentIdx + 1}`}>
-            {currentQ.options.map((opt, optIdx) => {
-              const displayLetter = ['A', 'B', 'C', 'D'][optIdx] ?? opt.key;
-              const selected = answers[currentQ.id] === opt.key;
-              return (
-                <motion.button
-                  key={opt.key}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  whileTap={prefersReduced ? undefined : { scale: 0.99 }}
-                  transition={AULEVORA_FAST_SPRING}
-                  onClick={() => handleSelectOption(currentQ.id, opt.key)}
-                  className={`w-full flex items-start gap-3.5 p-4 rounded-xl text-left border transition-all cursor-pointer ${
-                    selected
-                      ? 'bg-[#2563EB]/18 border-[#60A5FA] text-[#FFFFFF] shadow-[0_0_24px_-10px_rgba(59,130,246,0.65)]'
-                      : 'bg-[#090B14] border-[rgba(244,245,250,0.1)] hover:border-[#3B82F6]/45 text-[#D1D8E8]'
-                  }`}
-                >
-                  <span
-                    className={`w-7 h-7 rounded-lg font-mono-tabular text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border ${
-                      selected
+          {quizViewMode === 'single' && (
+            <div className="flex flex-wrap gap-1.5 pt-1" role="tablist" aria-label="Navegación de preguntas">
+              {questions.map((q, idx) => {
+                const isCurrent = idx === currentIdx;
+                const isAnswered = Boolean(answers[q.id]);
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => goToQuestion(idx)}
+                    className={`w-8 h-8 rounded-lg font-mono-tabular text-xs font-semibold transition-colors cursor-pointer border ${
+                      isCurrent
                         ? 'bg-[#2563EB] text-[#FFFFFF] border-[#60A5FA]'
-                        : 'bg-[#101426] text-[#9BA3BE] border-[rgba(244,245,250,0.12)]'
+                        : isAnswered
+                        ? 'bg-[#10B981]/15 text-[#34D399] border-[#10B981]/40'
+                        : 'bg-[#090B14] text-[#9BA3BE] border-[rgba(244,245,250,0.1)] hover:border-[#3B82F6]/40'
                     }`}
+                    aria-label={`Ir a la pregunta ${idx + 1}${isAnswered ? ' (respondida)' : ' (pendiente)'}`}
                   >
-                    {displayLetter}
-                  </span>
-                  <span className="text-sm leading-relaxed">{opt.text}</span>
-                </motion.button>
-              );
-            })}
-          </div>
-
-          {errorMsg && (
-            <div
-              role="alert"
-              className="p-3.5 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/35 text-xs text-[#FCA5A5]"
-            >
-              {errorMsg}
+                    {idx + 1}
+                  </button>
+                );
+              })}
             </div>
           )}
+        </div>
 
-          {/* Navigation Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[rgba(244,245,250,0.09)]">
-            <button
-              type="button"
-              disabled={currentIdx === 0}
-              onClick={() => goToQuestion(Math.max(0, currentIdx - 1))}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-medium cursor-pointer disabled:opacity-40"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Anterior
-            </button>
+        {quizViewMode === 'all' ? (
+          <div className="space-y-5">
+            {questions.map((q, qIdx) => (
+              <article
+                key={q.id}
+                className="rounded-2xl bg-[#101426] border border-[rgba(244,245,250,0.1)] p-6 sm:p-7 space-y-4"
+              >
+                <span className="font-mono-tabular text-xs text-[#60A5FA] uppercase block">
+                  Pregunta {qIdx + 1} de {questions.length} · {q.moduleRef}
+                </span>
 
-            <div className="flex items-center gap-2.5">
-              {currentIdx < questions.length - 1 ? (
-                <button
-                  type="button"
-                  onClick={() => goToQuestion(Math.min(questions.length - 1, currentIdx + 1))}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+                <div className="rounded-xl bg-[#090B14] border-l-2 border-[#3B82F6] p-4 space-y-1">
+                  <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#9BA3BE]">
+                    Situación práctica
+                  </p>
+                  <p className="text-sm text-[#E2E8F0] leading-relaxed">{q.scenario}</p>
+                </div>
+
+                <h3 className="font-display text-base sm:text-lg font-bold text-[#FFFFFF] leading-snug">
+                  {q.question}
+                </h3>
+
+                <div
+                  className="space-y-2.5"
+                  role="radiogroup"
+                  aria-label={`Opciones pregunta ${qIdx + 1}`}
                 >
-                  Siguiente
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setStage('review')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
-                >
-                  Revisar respuestas antes de enviar
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              )}
+                  {q.options.map((opt, optIdx) => {
+                    const displayLetter = ['A', 'B', 'C', 'D'][optIdx] ?? opt.key;
+                    const selected = answers[q.id] === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => handleSelectOption(q.id, opt.key)}
+                        className={`w-full flex items-start gap-3.5 p-4 rounded-xl text-left border transition-all cursor-pointer ${
+                          selected
+                            ? 'bg-[#2563EB]/18 border-[#60A5FA] text-[#FFFFFF] shadow-[0_0_24px_-10px_rgba(59,130,246,0.65)]'
+                            : 'bg-[#090B14] border-[rgba(244,245,250,0.1)] hover:border-[#3B82F6]/45 text-[#D1D8E8]'
+                        }`}
+                      >
+                        <span
+                          className={`w-7 h-7 rounded-lg font-mono-tabular text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border ${
+                            selected
+                              ? 'bg-[#2563EB] text-[#FFFFFF] border-[#60A5FA]'
+                              : 'bg-[#101426] text-[#9BA3BE] border-[rgba(244,245,250,0.12)]'
+                          }`}
+                        >
+                          {displayLetter}
+                        </span>
+                        <span className="text-sm leading-relaxed">{opt.text}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </article>
+            ))}
+
+            {errorMsg && (
+              <div
+                role="alert"
+                className="p-3.5 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/35 text-xs text-[#FCA5A5]"
+              >
+                {errorMsg}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <span className="font-mono-tabular text-xs text-[#9BA3BE]">
+                {answeredCount} de {questions.length} preguntas respondidas
+              </span>
+              <button
+                type="button"
+                onClick={() => setStage('review')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+              >
+                Revisar respuestas antes de enviar
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
-        </motion.article>
-        </AnimatePresence>
+        ) : (
+          /* Active Question Card (rock-solid transition without opacity-0 trap) */
+          <motion.article
+            key={currentQ.id}
+            initial={prefersReduced ? false : { opacity: 0.35, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: prefersReduced ? 0 : 0.18, ease: AULEVORA_EASE }}
+            className="rounded-2xl bg-[#101426] border border-[rgba(244,245,250,0.1)] p-6 sm:p-8 space-y-5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono-tabular text-xs text-[#60A5FA] uppercase">
+                {currentQ.moduleRef} · Caso práctico {currentIdx + 1}
+              </span>
+            </div>
+
+            <div className="rounded-xl bg-[#090B14] border-l-2 border-[#3B82F6] p-4 sm:p-5 space-y-1.5">
+              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#9BA3BE]">
+                Situación práctica
+              </p>
+              <p className="text-sm sm:text-base text-[#E2E8F0] leading-relaxed">
+                {currentQ.scenario}
+              </p>
+            </div>
+
+            <h3 className="font-display text-lg sm:text-xl font-bold text-[#FFFFFF] leading-snug">
+              {currentQ.question}
+            </h3>
+
+            <div className="space-y-3" role="radiogroup" aria-label={`Opciones pregunta ${currentIdx + 1}`}>
+              {currentQ.options.map((opt, optIdx) => {
+                const displayLetter = ['A', 'B', 'C', 'D'][optIdx] ?? opt.key;
+                const selected = answers[currentQ.id] === opt.key;
+                return (
+                  <motion.button
+                    key={opt.key}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    whileTap={prefersReduced ? undefined : { scale: 0.99 }}
+                    transition={AULEVORA_FAST_SPRING}
+                    onClick={() => handleSelectOption(currentQ.id, opt.key)}
+                    className={`w-full flex items-start gap-3.5 p-4 rounded-xl text-left border transition-all cursor-pointer ${
+                      selected
+                        ? 'bg-[#2563EB]/18 border-[#60A5FA] text-[#FFFFFF] shadow-[0_0_24px_-10px_rgba(59,130,246,0.65)]'
+                        : 'bg-[#090B14] border-[rgba(244,245,250,0.1)] hover:border-[#3B82F6]/45 text-[#D1D8E8]'
+                    }`}
+                  >
+                    <span
+                      className={`w-7 h-7 rounded-lg font-mono-tabular text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border ${
+                        selected
+                          ? 'bg-[#2563EB] text-[#FFFFFF] border-[#60A5FA]'
+                          : 'bg-[#101426] text-[#9BA3BE] border-[rgba(244,245,250,0.12)]'
+                      }`}
+                    >
+                      {displayLetter}
+                    </span>
+                    <span className="text-sm leading-relaxed">{opt.text}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            {errorMsg && (
+              <div
+                role="alert"
+                className="p-3.5 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/35 text-xs text-[#FCA5A5]"
+              >
+                {errorMsg}
+              </div>
+            )}
+
+            {/* Navigation Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[rgba(244,245,250,0.09)]">
+              <button
+                type="button"
+                disabled={currentIdx === 0}
+                onClick={() => goToQuestion(Math.max(0, currentIdx - 1))}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-medium cursor-pointer disabled:opacity-40"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Anterior
+              </button>
+
+              <div className="flex items-center gap-2.5">
+                {currentIdx < questions.length - 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => goToQuestion(Math.min(questions.length - 1, currentIdx + 1))}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+                  >
+                    Siguiente
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setStage('review')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+                  >
+                    Revisar respuestas antes de enviar
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </motion.article>
+        )}
       </div>
     );
   }
@@ -557,7 +687,14 @@ export function FinalQuizExperience({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {questions.map((q, idx) => {
-            const chosen = answers[q.id];
+            const chosenKey = answers[q.id];
+            const chosenOptIdx = chosenKey
+              ? q.options.findIndex((o) => o.key === chosenKey)
+              : -1;
+            const chosenDisplayLetter =
+              chosenOptIdx >= 0 ? (['A', 'B', 'C', 'D'][chosenOptIdx] ?? chosenKey) : null;
+            const chosenText = chosenOptIdx >= 0 ? q.options[chosenOptIdx]?.text : null;
+
             return (
               <button
                 key={q.id}
@@ -566,22 +703,27 @@ export function FinalQuizExperience({
                   setCurrentIdx(idx);
                   setStage('taking');
                 }}
-                className={`flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left cursor-pointer transition-colors ${
-                  chosen
+                className={`flex items-start justify-between gap-3 p-3.5 rounded-xl border text-left cursor-pointer transition-colors ${
+                  chosenKey
                     ? 'bg-[#090B14] border-[#10B981]/35 hover:border-[#3B82F6]/50'
                     : 'bg-[#EF4444]/10 border-[#EF4444]/40 hover:border-[#EF4444]'
                 }`}
               >
-                <div className="min-w-0">
+                <div className="min-w-0 space-y-1">
                   <p className="font-mono-tabular text-[11px] text-[#9BA3BE]">
                     Pregunta {idx + 1} · {q.moduleRef}
                   </p>
-                  <p className="text-xs text-[#FFFFFF] truncate mt-0.5">{q.question}</p>
+                  <p className="text-xs text-[#FFFFFF] line-clamp-2">{q.question}</p>
+                  {chosenDisplayLetter && chosenText && (
+                    <p className="text-[11px] text-[#34D399] truncate">
+                      Opción {chosenDisplayLetter}: {chosenText}
+                    </p>
+                  )}
                 </div>
-                {chosen ? (
+                {chosenKey ? (
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#34D399] shrink-0">
                     <CheckCircle2 className="w-4 h-4" />
-                    Respondida
+                    {chosenDisplayLetter}
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FCA5A5] shrink-0">
@@ -734,58 +876,105 @@ export function FinalQuizExperience({
           </div>
 
           <div className="space-y-3">
-            {result.items.map((item, idx) => (
-              <div
-                key={item.questionId}
-                className={`rounded-xl p-4 sm:p-5 border space-y-2.5 ${
-                  item.isCorrect
-                    ? 'bg-[#090B14] border-[#10B981]/30'
-                    : 'bg-[#090B14] border-[#EF4444]/30'
-                }`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1">
-                    <p className="font-mono-tabular text-[11px] text-[#9BA3BE]">
-                      Pregunta {idx + 1} · {item.moduleRef}
-                    </p>
-                    <p className="text-sm font-semibold text-[#FFFFFF]">{item.question}</p>
-                  </div>
-                  <span
-                    className={`inline-flex items-center gap-1 font-mono-tabular text-xs font-semibold shrink-0 ${
-                      item.isCorrect ? 'text-[#34D399]' : 'text-[#FCA5A5]'
+            {(() => {
+              const itemById = new Map(result.items.map((it) => [it.questionId, it]));
+              const orderedItems =
+                quizData && quizData.questions.length > 0
+                  ? quizData.questions
+                      .map((q) => ({
+                        item: itemById.get(q.id),
+                        presentedQuestion: q,
+                      }))
+                      .filter(
+                        (entry): entry is {
+                          item: (typeof result.items)[number];
+                          presentedQuestion: NonNullable<typeof quizData>['questions'][number];
+                        } => Boolean(entry.item)
+                      )
+                  : result.items.map((item) => ({ item, presentedQuestion: null }));
+
+              return orderedItems.map(({ item, presentedQuestion }, idx) => {
+                const selectedOptIdx = presentedQuestion
+                  ? presentedQuestion.options.findIndex((o) => o.key === item.selectedKey)
+                  : -1;
+                const correctOptIdx = presentedQuestion
+                  ? presentedQuestion.options.findIndex((o) => o.key === item.correctKey)
+                  : -1;
+                const selectedDisplayLetter =
+                  selectedOptIdx >= 0 ? (['A', 'B', 'C', 'D'][selectedOptIdx] ?? '') : '';
+                const correctDisplayLetter =
+                  correctOptIdx >= 0 ? (['A', 'B', 'C', 'D'][correctOptIdx] ?? '') : '';
+
+                return (
+                  <div
+                    key={item.questionId}
+                    className={`rounded-xl p-4 sm:p-5 border space-y-2.5 ${
+                      item.isCorrect
+                        ? 'bg-[#090B14] border-[#10B981]/30'
+                        : 'bg-[#090B14] border-[#EF4444]/30'
                     }`}
                   >
-                    {item.isCorrect ? (
-                      <>
-                        <CheckCircle2 className="w-4 h-4" />
-                        Correcta
-                      </>
-                    ) : (
-                      <>
-                        <XCircle className="w-4 h-4" />
-                        Incorrecta
-                      </>
-                    )}
-                  </span>
-                </div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <p className="font-mono-tabular text-[11px] text-[#9BA3BE]">
+                          Pregunta {idx + 1} · {item.moduleRef}
+                        </p>
+                        {item.scenario && (
+                          <p className="text-xs text-[#AEB8C6] bg-[#101426] border-l-2 border-[#3B82F6]/70 px-3 py-2 rounded-r-lg leading-relaxed">
+                            {item.scenario}
+                          </p>
+                        )}
+                        <p className="text-sm font-semibold text-[#FFFFFF]">{item.question}</p>
+                      </div>
+                      <span
+                        className={`inline-flex items-center gap-1 font-mono-tabular text-xs font-semibold shrink-0 ${
+                          item.isCorrect ? 'text-[#34D399]' : 'text-[#FCA5A5]'
+                        }`}
+                      >
+                        {item.isCorrect ? (
+                          <>
+                            <CheckCircle2 className="w-4 h-4" />
+                            Correcta
+                          </>
+                        ) : (
+                          <>
+                            <XCircle className="w-4 h-4" />
+                            Incorrecta
+                          </>
+                        )}
+                      </span>
+                    </div>
 
-                <div className="text-xs space-y-1 text-[#CBD5E1]">
-                  <p>
-                    <span className="text-[#9BA3BE]">Tu respuesta:</span> {item.selectedText}
-                  </p>
-                  {!item.isCorrect && (
-                    <p className="text-[#93C5FD]">
-                      <span className="text-[#60A5FA] font-semibold">Respuesta correcta:</span>{' '}
-                      {item.correctText}
+                    <div className="text-xs space-y-1.5 text-[#CBD5E1]">
+                      <p>
+                        <span className="text-[#9BA3BE]">Tu respuesta:</span>{' '}
+                        {selectedDisplayLetter ? (
+                          <strong className="font-mono-tabular text-[#FFFFFF]">
+                            {selectedDisplayLetter}){' '}
+                          </strong>
+                        ) : null}
+                        {item.selectedText}
+                      </p>
+                      {!item.isCorrect && (
+                        <p className="text-[#93C5FD]">
+                          <span className="text-[#60A5FA] font-semibold">Respuesta correcta:</span>{' '}
+                          {correctDisplayLetter ? (
+                            <strong className="font-mono-tabular text-[#93C5FD]">
+                              {correctDisplayLetter}){' '}
+                            </strong>
+                          ) : null}
+                          {item.correctText}
+                        </p>
+                      )}
+                    </div>
+
+                    <p className="text-xs text-[#9BA3BE] leading-relaxed pt-2 border-t border-[rgba(244,245,250,0.07)]">
+                      <strong className="text-[#E2E8F0]">Explicación:</strong> {item.explanation}
                     </p>
-                  )}
-                </div>
-
-                <p className="text-xs text-[#9BA3BE] leading-relaxed pt-2 border-t border-[rgba(244,245,250,0.07)]">
-                  <strong className="text-[#E2E8F0]">Explicación:</strong> {item.explanation}
-                </p>
-              </div>
-            ))}
+                  </div>
+                );
+              });
+            })()}
           </div>
         </section>
       </motion.div>

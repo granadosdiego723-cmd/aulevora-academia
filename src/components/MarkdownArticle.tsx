@@ -1,7 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { ChevronDown, ChevronUp, Eye, EyeOff } from 'lucide-react';
+import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Compass,
+  Eye,
+  EyeOff,
+  HelpCircle,
+  Layers,
+  Scale,
+  Target,
+} from 'lucide-react';
 
 export interface HeadingAnchor {
   id: string;
@@ -270,11 +283,61 @@ function CollapsibleAnswerBox({ children }: { children: React.ReactNode }) {
 interface MarkdownSubCard {
   heading: string | null;
   markdown: string;
-  variant: 'default' | 'objective' | 'examples' | 'warning' | 'summary' | 'references';
+  variant:
+    | 'default'
+    | 'objective'
+    | 'examples'
+    | 'caseStudy'
+    | 'comparison'
+    | 'analysis'
+    | 'reflection'
+    | 'warning'
+    | 'summary'
+    | 'references';
 }
 
 function classifySubCard(heading: string): MarkdownSubCard['variant'] {
   const h = heading.toLowerCase();
+  if (
+    h.includes('reflexión') ||
+    h.includes('reflexion') ||
+    h.includes('autochequeo') ||
+    h.includes('pausa activa') ||
+    h.includes('piensa antes')
+  ) {
+    return 'reflection';
+  }
+  if (
+    h.includes('caso aplicado') ||
+    h.includes('escenario real') ||
+    h.includes('estudio de caso') ||
+    h.includes('caso práctico') ||
+    h.includes('caso practico') ||
+    h.includes('profundización aplicada') ||
+    h.includes('profundizacion aplicada')
+  ) {
+    return 'caseStudy';
+  }
+  if (
+    h.includes('matriz') ||
+    h.includes('comparativ') ||
+    h.includes('contraste') ||
+    h.includes('criterios de decisión') ||
+    h.includes('criterios de decision')
+  ) {
+    return 'comparison';
+  }
+  if (
+    h.includes('anatomía') ||
+    h.includes('anatomia') ||
+    h.includes('paso a paso') ||
+    h.includes('desglose') ||
+    h.includes('mecánica aplicada') ||
+    h.includes('mecanica aplicada') ||
+    h.includes('arquitectura aplicada')
+  ) {
+    return 'analysis';
+  }
   if (h.includes('objetivo') || h.includes('propósito') || h.includes('proposito')) return 'objective';
   if (h.includes('ejemplo') || h.includes('aplicacion') || h.includes('solución') || h.includes('solucion')) {
     return 'examples';
@@ -285,6 +348,21 @@ function classifySubCard(heading: string): MarkdownSubCard['variant'] {
   }
   if (h.includes('referencia') || h.includes('bibliograf')) return 'references';
   return 'default';
+}
+
+export function getSubtopicDidacticAngles(markdown: string): string[] {
+  const cards = splitMarkdownIntoSubCards(markdown);
+  const labels: string[] = [];
+  const pushUnique = (label: string) => {
+    if (!labels.includes(label)) labels.push(label);
+  };
+  for (const card of cards) {
+    if (card.variant === 'caseStudy') pushUnique('Caso aplicado');
+    else if (card.variant === 'comparison') pushUnique('Matriz comparativa');
+    else if (card.variant === 'analysis') pushUnique('Análisis paso a paso');
+    else if (card.variant === 'reflection') pushUnique('Reflexión guiada');
+  }
+  return labels;
 }
 
 function splitMarkdownIntoSubCards(markdown: string): MarkdownSubCard[] {
@@ -325,7 +403,10 @@ function splitMarkdownIntoSubCards(markdown: string): MarkdownSubCard[] {
   return cards;
 }
 
-const SUBCARD_STYLES: Record<MarkdownSubCard['variant'], { container: string; title: string }> = {
+const SUBCARD_STYLES: Record<
+  MarkdownSubCard['variant'],
+  { container: string; title: string; eyebrow?: string; icon?: React.ComponentType<{ className?: string }> }
+> = {
   default: {
     container:
       'rounded-xl border border-[rgba(244,245,250,0.08)] bg-[#0C1124]/65 p-5 sm:p-6 space-y-4',
@@ -335,21 +416,57 @@ const SUBCARD_STYLES: Record<MarkdownSubCard['variant'], { container: string; ti
     container:
       'rounded-xl border border-[#22F3FF]/25 bg-gradient-to-br from-[#0D1E2E]/80 to-[#0C1124]/70 p-5 sm:p-6 space-y-3',
     title: 'text-[#22F3FF]',
+    eyebrow: 'Propósito formativo',
+    icon: Target,
   },
   examples: {
     container:
       'rounded-xl border border-[#3B82F6]/30 bg-gradient-to-br from-[#101A36]/85 to-[#0C1124]/75 p-5 sm:p-6 space-y-4',
     title: 'text-[#93C5FD]',
+    eyebrow: 'Ejemplos y aplicación',
+    icon: BookOpen,
+  },
+  caseStudy: {
+    container:
+      'rounded-xl border border-[#38BDF8]/30 bg-gradient-to-br from-[#0D1F35]/85 to-[#0C1124]/80 p-5 sm:p-6 space-y-4',
+    title: 'text-[#7DD3FC]',
+    eyebrow: 'Escenario profesional',
+    icon: Compass,
+  },
+  comparison: {
+    container:
+      'rounded-xl border border-[#A855F7]/28 bg-gradient-to-br from-[#1A1334]/80 to-[#0C1124]/80 p-5 sm:p-6 space-y-4',
+    title: 'text-[#D8B4FE]',
+    eyebrow: 'Contraste y criterios',
+    icon: Scale,
+  },
+  analysis: {
+    container:
+      'rounded-xl border border-[#F59E0B]/28 bg-gradient-to-br from-[#211A10]/75 to-[#0C1124]/80 p-5 sm:p-6 space-y-4',
+    title: 'text-[#FCD34D]',
+    eyebrow: 'Desglose técnico',
+    icon: Layers,
+  },
+  reflection: {
+    container:
+      'rounded-xl border border-[#22F3FF]/30 bg-gradient-to-br from-[#0D212F]/85 to-[#0B1222]/85 p-5 sm:p-6 space-y-4',
+    title: 'text-[#67E8F9]',
+    eyebrow: 'Pausa activa y análisis guiado',
+    icon: HelpCircle,
   },
   warning: {
     container:
       'rounded-xl border border-[#EF4444]/30 bg-gradient-to-br from-[#28121B]/75 to-[#0C1124]/75 p-5 sm:p-6 space-y-4',
     title: 'text-[#FCA5A5]',
+    eyebrow: 'Errores frecuentes',
+    icon: AlertTriangle,
   },
   summary: {
     container:
       'rounded-xl border border-[#34D399]/25 bg-gradient-to-br from-[#0D2120]/75 to-[#0C1124]/70 p-5 sm:p-6 space-y-4',
     title: 'text-[#34D399]',
+    eyebrow: 'Síntesis clave',
+    icon: CheckCircle2,
   },
   references: {
     container:
@@ -432,7 +549,7 @@ function createMarkdownComponents(accentHex: string): Components {
         return <CollapsibleAnswerBox>{children}</CollapsibleAnswerBox>;
       }
       return (
-        <blockquote className="rounded-xl px-5 py-4 border-l-2 bg-[#12172B]/85 border-[#3B82F6] text-[#CBD2E8] space-y-2 text-sm sm:text-[15px] max-w-[74ch]">
+        <blockquote className="rounded-xl px-5 py-4 border border-[#3B82F6]/30 bg-[#12172B]/85 text-[#CBD2E8] space-y-2 text-sm sm:text-[15px] max-w-[74ch]">
           {children}
         </blockquote>
       );
@@ -571,6 +688,80 @@ function CollapsibleReferencesCard({
   );
 }
 
+function splitReflectionGuidance(markdown: string): {
+  promptMarkdown: string;
+  guidanceMarkdown: string | null;
+} {
+  const match = markdown.match(
+    /(?:^|\r?\n)\s*(?:>\s*)?\*\*(?:An[áa]lisis guiado|Orientaci[óo]n anal[íi]tica|Clave de interpretaci[óo]n|Gu[íi]a de an[áa]lisis)\s*:\*\*/i
+  );
+  if (!match || match.index === undefined) {
+    return { promptMarkdown: markdown, guidanceMarkdown: null };
+  }
+  const promptMarkdown = markdown.slice(0, match.index).trim();
+  const guidanceMarkdown = markdown.slice(match.index).trim();
+  return {
+    promptMarkdown: promptMarkdown || markdown,
+    guidanceMarkdown: guidanceMarkdown || null,
+  };
+}
+
+function CollapsibleReflectionCard({
+  heading,
+  markdown,
+  accentHex,
+}: {
+  heading: string;
+  markdown: string;
+  accentHex: string;
+}) {
+  const [revealed, setRevealed] = useState(false);
+  const { promptMarkdown, guidanceMarkdown } = useMemo(
+    () => splitReflectionGuidance(markdown),
+    [markdown]
+  );
+  const style = SUBCARD_STYLES.reflection;
+  const Icon = style.icon;
+
+  return (
+    <section className={style.container}>
+      <div className="space-y-1">
+        {style.eyebrow && (
+          <p className="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[#67E8F9]/85">
+            {Icon && <Icon className="w-3.5 h-3.5" />}
+            {style.eyebrow}
+          </p>
+        )}
+        <h4 className={`font-display font-semibold text-base sm:text-lg ${style.title}`}>
+          {cleanTitleText(heading)}
+        </h4>
+      </div>
+
+      <MarkdownBody markdown={promptMarkdown} accentHex={accentHex} />
+
+      {guidanceMarkdown && (
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={() => setRevealed((prev) => !prev)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#22F3FF]/35 bg-[#0A1826] hover:bg-[#102438] text-xs sm:text-sm font-medium text-[#67E8F9] transition-colors cursor-pointer"
+          >
+            {revealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            {revealed ? 'Ocultar análisis guiado' : 'Revelar análisis guiado'}
+            {revealed ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          </button>
+
+          {revealed && (
+            <div className="mt-4 pt-4 border-t border-[#22F3FF]/18">
+              <MarkdownBody markdown={guidanceMarkdown} accentHex={accentHex} />
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
 interface MarkdownArticleProps {
   markdown: string;
   accentHex?: string;
@@ -608,12 +799,31 @@ export function MarkdownArticle({
               />
             );
           }
+          if (group.variant === 'reflection') {
+            return (
+              <CollapsibleReflectionCard
+                key={gKey}
+                heading={group.heading}
+                markdown={group.markdown}
+                accentHex={accentHex}
+              />
+            );
+          }
           const style = SUBCARD_STYLES[group.variant];
+          const Icon = style.icon;
           return (
             <section key={gKey} className={style.container}>
-              <h4 className={`font-display font-semibold text-base sm:text-lg ${style.title}`}>
-                {cleanTitleText(group.heading)}
-              </h4>
+              <div className="space-y-1">
+                {style.eyebrow && (
+                  <p className={`inline-flex items-center gap-1.5 font-mono-tabular text-[11px] uppercase tracking-[0.14em] opacity-85 ${style.title}`}>
+                    {Icon && <Icon className="w-3.5 h-3.5" />}
+                    {style.eyebrow}
+                  </p>
+                )}
+                <h4 className={`font-display font-semibold text-base sm:text-lg ${style.title}`}>
+                  {cleanTitleText(group.heading)}
+                </h4>
+              </div>
               <MarkdownBody markdown={group.markdown} accentHex={accentHex} />
             </section>
           );

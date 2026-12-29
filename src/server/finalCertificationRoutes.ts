@@ -118,6 +118,11 @@ export interface FinalCertificationRouteDeps {
     certDocId: string,
     bearerToken: string
   ) => Promise<IssuedInstitutionalCertificate | null>;
+  hasPassedFinalQuizAttempt?: (
+    uid: string,
+    courseCode: CollectionCourseCode,
+    bearerToken: string
+  ) => Promise<boolean>;
   persistFinalQuizAndCertificate?: (params: {
     uid: string;
     studentName: string;
@@ -402,6 +407,34 @@ async function defaultReadPublicCertificateByFolio(folio: string) {
   };
 }
 
+async function defaultHasPassedFinalQuizAttempt(
+  uid: string,
+  courseCode: CollectionCourseCode,
+  bearerToken: string
+): Promise<boolean> {
+  try {
+    const attempts = await firestoreRestList(`users/${uid}/quizAttempts`, bearerToken, 100);
+    return attempts.some((doc) => {
+      const docCourse = readFsString(doc, 'courseCode');
+      const docQuizId = readFsString(doc, 'quizId');
+      const passedField = doc.fields?.passed;
+      const isPassed =
+        Boolean(passedField && 'booleanValue' in passedField && passedField.booleanValue === true);
+      const score = readFsNumber(doc, 'scorePercent') ?? 0;
+      const sig = readFsString(doc, 'verifiedByServer');
+      return (
+        docCourse === courseCode &&
+        docQuizId === 'EXAMEN_FINAL' &&
+        isPassed &&
+        score >= FINAL_QUIZ_MIN_PASSING_PERCENT &&
+        Boolean(sig && sig.length > 0)
+      );
+    });
+  } catch {
+    return false;
+  }
+}
+
 async function defaultPersistFinalQuizAndCertificate(params: {
   uid: string;
   studentName: string;
@@ -622,6 +655,8 @@ export function registerFinalCertificationRoutes(
     deps.checkStudentCourseAuthorization ?? defaultCheckStudentCourseAuthorization;
   const readProgress = deps.readStudentCourseProgress ?? defaultReadStudentCourseProgress;
   const readExistingCert = deps.readExistingCertificate ?? defaultReadExistingCertificate;
+  const hasPassedFinalAttempt =
+    deps.hasPassedFinalQuizAttempt ?? defaultHasPassedFinalQuizAttempt;
   const persistSubmission =
     deps.persistFinalQuizAndCertificate ?? defaultPersistFinalQuizAndCertificate;
   const readPublicFolio =
@@ -925,6 +960,21 @@ export function registerFinalCertificationRoutes(
       const existingCert = await readExistingCert(certDocId, rbac.bearerToken);
       if (existingCert) {
         res.json({ certificate: existingCert, alreadyExisted: true });
+        return;
+      }
+
+      // Strictly require a server-verified passing EXAMEN_FINAL attempt before minting any new certificate
+      const verifiedFinalAttempt = await hasPassedFinalAttempt(
+        rbac.uid,
+        internalCode,
+        rbac.bearerToken
+      );
+      if (!verifiedFinalAttempt) {
+        res.status(403).json({
+          code: 'FINAL_QUIZ_NOT_PASSED',
+          error:
+            'Primero debes presentar y aprobar el examen final de opción múltiple (mínimo 7/10) para emitir tu constancia institucional.',
+        });
         return;
       }
 

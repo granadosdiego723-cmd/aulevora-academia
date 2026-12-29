@@ -23,6 +23,7 @@ import {
 import { getDecisionSimulation, getPedagogicalKit } from '../src/data/pedagogicalVisuals.ts';
 import { registerCollectionRoutes } from '../src/server/collectionRoutes.ts';
 import { registerSalesRoutes } from '../src/server/salesRoutes.ts';
+import { registerSmartLabRoutes } from '../src/server/smartLabRoutes.ts';
 import type {
   AuthenticatedRequest,
   FirestoreCommitWrite,
@@ -1429,4 +1430,297 @@ test('AULEVORA Module Presentation PDF Endpoint: enforces auth, per-course autho
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
 });
+
+test('AULEVORA 9-Course Paywall Lock: ALL 9 courses (including TikTok & Literatura) return 401 unauth and 403 COURSE_NOT_AUTHORIZED for unpaid students across docs, PDFs, and quizzes', async () => {
+  const { app } = createTestCollectionServer();
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    assert.equal(ORDERED_COURSE_CODES.length, 9);
+    assert.ok(ORDERED_COURSE_CODES.includes('NX-TK-101'));
+    assert.ok(ORDERED_COURSE_CODES.includes('NX-LR-101'));
+
+    for (const code of ORDERED_COURSE_CODES) {
+      // Unauthenticated -> 401 on doc & PDF
+      const unauthDoc = await fetch(`${baseUrl}/api/collection/${code}/doc/01_MODULO_1`);
+      assert.equal(unauthDoc.status, 401, `${code} doc must require auth`);
+
+      const unauthPdf = await fetch(`${baseUrl}/api/collection/${code}/presentation/01_MODULO_1`);
+      assert.equal(unauthPdf.status, 401, `${code} presentation must require auth`);
+
+      // Signed-in unpaid student_b -> 403 COURSE_NOT_AUTHORIZED on doc, PDF, and quiz submit
+      const unpaidDoc = await fetch(`${baseUrl}/api/collection/${code}/doc/01_MODULO_1`, {
+        headers: { Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}` },
+      });
+      assert.equal(unpaidDoc.status, 403, `${code} doc must block unpaid student`);
+      const unpaidDocBody = (await unpaidDoc.json()) as { code?: string };
+      assert.equal(unpaidDocBody.code, 'COURSE_NOT_AUTHORIZED');
+
+      const unpaidPdf = await fetch(`${baseUrl}/api/collection/${code}/presentation/01_MODULO_1`, {
+        headers: { Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}` },
+      });
+      assert.equal(unpaidPdf.status, 403, `${code} presentation must block unpaid student`);
+
+      const unpaidQuiz = await fetch(`${baseUrl}/api/collection/${code}/submit-quiz`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ quizId: 'MODULO_1', answers: ['A'] }),
+      });
+      assert.equal(unpaidQuiz.status, 403, `${code} quiz submission must block unpaid student`);
+    }
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('AULEVORA Payment Refund & Rejection Auto-Revocation: PATCH /api/admin/sales-requests/:id/payment immediately revokes active course authorization while preserving progress', async () => {
+  const docs = new Map<string, FirestoreRestDocument>();
+  const committedWrites: FirestoreCommitWrite[] = [];
+
+  docs.set('salesRequests/req_refund_1', {
+    fields: {
+      studentEmail: { stringValue: 'student.a@test.invalid' },
+      courseId: { stringValue: 'ai-intro-ia-cero' },
+      courseCode: { stringValue: 'NX-AI-101' },
+      linkedStudentUid: { stringValue: 'uid_test_student_a' },
+      paymentStatus: { stringValue: 'confirmed' },
+      accessStatus: { stringValue: 'acceso_concedido' },
+      paymentReference: { stringValue: 'MP-9911' },
+      paymentMethod: { stringValue: 'Tarjeta (enlace externo)' },
+      exemptionAuthorized: { booleanValue: false },
+      notes: { stringValue: '' },
+    },
+  });
+  docs.set('users/uid_test_student_a/authorizedCourses/ai-intro-ia-cero', {
+    fields: {
+      status: { stringValue: 'active' },
+      courseId: { stringValue: 'ai-intro-ia-cero' },
+    },
+  });
+
+  const app = express();
+  app.use(express.json());
+  registerSalesRoutes(app, {
+    requireAuth: (req, _res, next) => {
+      (req as AuthenticatedRequest).rbac = TEST_USERS.super_admin;
+      next();
+    },
+    requireSuperAdmin: (_req, _res, next) => next(),
+    firestoreGet: async (docPath) => docs.get(docPath) ?? null,
+    firestoreCommit: async (writes) => {
+      committedWrites.push(...writes);
+      for (const w of writes) {
+        if (!w.update?.name) continue;
+        const rel = w.update.name.split('/documents/')[1];
+        if (!rel) continue;
+        const existing = docs.get(rel)?.fields ?? {};
+        docs.set(rel, { fields: { ...existing, ...(w.update.fields ?? {}) } });
+      }
+    },
+  });
+
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    const refundRes = await fetch(`${baseUrl}/api/admin/sales-requests/req_refund_1/payment`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ paymentStatus: 'refunded', notes: 'Reembolso confirmado' }),
+    });
+    assert.equal(refundRes.status, 200);
+    const refundBody = (await refundRes.json()) as {
+      ok: boolean;
+      accessStatus: string;
+      accessRevoked: boolean;
+    };
+    assert.equal(refundBody.ok, true);
+    assert.equal(refundBody.accessStatus, 'reembolso_registrado');
+    assert.equal(refundBody.accessRevoked, true);
+
+    const revokedStudentDoc = docs.get('users/uid_test_student_a/authorizedCourses/ai-intro-ia-cero');
+    assert.equal(
+      revokedStudentDoc?.fields?.status && 'stringValue' in revokedStudentDoc.fields.status
+        ? revokedStudentDoc.fields.status.stringValue
+        : '',
+      'revoked'
+    );
+    const revokedCourseDoc = docs.get('courses/ai-intro-ia-cero/authorizations/uid_test_student_a');
+    assert.equal(
+      revokedCourseDoc?.fields?.status && 'stringValue' in revokedCourseDoc.fields.status
+        ? revokedCourseDoc.fields.status.stringValue
+        : '',
+      'revoked'
+    );
+    assert.ok(
+      committedWrites.some(
+        (w) =>
+          w.update?.fields?.action &&
+          'stringValue' in w.update.fields.action &&
+          w.update.fields.action.stringValue === 'SALES_ACCESS_REVOKED'
+      ),
+      'Auto-revocation must write SALES_ACCESS_REVOKED audit log'
+    );
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('AULEVORA Payment Link Deactivation: pausing general & course payment links removes them immediately from public /api/store/config', async () => {
+  const docs = new Map<string, FirestoreRestDocument>();
+
+  const app = express();
+  app.use(express.json());
+  registerSalesRoutes(app, {
+    requireAuth: (req, _res, next) => {
+      (req as AuthenticatedRequest).rbac = TEST_USERS.super_admin;
+      next();
+    },
+    requireSuperAdmin: (_req, _res, next) => next(),
+    firestoreGet: async (docPath) => docs.get(docPath) ?? null,
+    firestoreGetPublic: async (docPath) => docs.get(docPath) ?? null,
+    firestoreList: async (collection) =>
+      Array.from(docs.entries())
+        .filter(([k]) => k.startsWith(`${collection}/`))
+        .map(([k, v]) => ({ ...v, name: `projects/test/databases/(default)/documents/${k}` })),
+    firestoreCommit: async (writes) => {
+      for (const w of writes) {
+        if (!w.update?.name) continue;
+        const rel = w.update.name.split('/documents/')[1];
+        if (!rel) continue;
+        docs.set(rel, { fields: { ...(w.update.fields ?? {}) } });
+      }
+    },
+  });
+
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    // Activate general payment link -> appears in public store config
+    const activateRes = await fetch(`${baseUrl}/api/admin/general-payment-link`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        providerName: 'Mercado Pago',
+        paymentUrl: 'https://mpago.la/aulevora-general',
+        priceMxn: 250,
+        acceptedMethods: 'Tarjeta',
+        status: 'active',
+        supportsDynamicMetadata: false,
+        description: 'Enlace general activo',
+      }),
+    });
+    assert.equal(activateRes.status, 200);
+
+    const activeStoreRes = await fetch(`${baseUrl}/api/store/config`);
+    const activeStore = (await activeStoreRes.json()) as {
+      generalPaymentLink: { paymentUrl: string } | null;
+    };
+    assert.equal(activeStore.generalPaymentLink?.paymentUrl, 'https://mpago.la/aulevora-general');
+
+    // Pause general payment link -> immediately disappears from public store config
+    const pauseRes = await fetch(`${baseUrl}/api/admin/general-payment-link`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        providerName: 'Mercado Pago',
+        paymentUrl: 'https://mpago.la/aulevora-general',
+        priceMxn: 250,
+        acceptedMethods: 'Tarjeta',
+        status: 'paused',
+        supportsDynamicMetadata: false,
+        description: 'Enlace pausado temporalmente',
+      }),
+    });
+    assert.equal(pauseRes.status, 200);
+
+    const pausedStoreRes = await fetch(`${baseUrl}/api/store/config`);
+    const pausedStore = (await pausedStoreRes.json()) as {
+      generalPaymentLink: { paymentUrl: string } | null;
+    };
+    assert.equal(pausedStore.generalPaymentLink, null);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('AULEVORA Smart Lab Feedback Endpoint: blocks unpaid students with 403 COURSE_NOT_AUTHORIZED and allows paid students', async () => {
+  const app = express();
+  app.use(express.json());
+  registerSmartLabRoutes(app, {
+    requireAuth: (req, res, next) => {
+      const auth = String(req.headers.authorization || '');
+      if (auth === `Bearer ${TEST_USERS.student_a.bearerToken}`) {
+        (req as AuthenticatedRequest).rbac = TEST_USERS.student_a;
+        next();
+        return;
+      }
+      if (auth === `Bearer ${TEST_USERS.student_b.bearerToken}`) {
+        (req as AuthenticatedRequest).rbac = TEST_USERS.student_b;
+        next();
+        return;
+      }
+      res.status(401).json({ error: 'AUTH_REQUIRED' });
+    },
+    checkStudentCourseAuthorization: async (uid, courseId) =>
+      uid === TEST_USERS.student_a.uid && courseId === COLLECTION_TO_CATALOG_ID['NX-AI-101'],
+  });
+
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    // 1. Unpaid student_b -> 403 COURSE_NOT_AUTHORIZED
+    const forbiddenRes = await fetch(`${baseUrl}/api/smart-labs/feedback`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        courseCode: 'NX-AI-101',
+        moduleDocKey: '01_MODULO_1',
+        studentResponse: 'Prompt de prueba para cliente de cafetería local.',
+      }),
+    });
+    assert.equal(forbiddenRes.status, 403);
+    const forbiddenBody = (await forbiddenRes.json()) as { code?: string };
+    assert.equal(forbiddenBody.code, 'COURSE_NOT_AUTHORIZED');
+
+    // 2. Paid student_a -> 200
+    const okRes = await fetch(`${baseUrl}/api/smart-labs/feedback`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        courseCode: 'NX-AI-101',
+        moduleDocKey: '01_MODULO_1',
+        studentResponse: 'Rol experto, contexto de cafetería y formato en 3 pasos claros.',
+      }),
+    });
+    assert.equal(okRes.status, 200);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
 

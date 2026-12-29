@@ -72,6 +72,34 @@ Cuando ya entregas una imagen base, **no repitas párrafos enteros describiendo 
 - **Prompt dirigido (limpio y realizable):**
   > *"El barista vierte lentamente leche vaporizada en la taza blanca con movimiento constante de la mano derecha. Vapor ligero asciende desde la taza. Cámara en acercamiento frontal muy lento y estable. Luz cálida constante de mañana, movimiento natural en tiempo real."*
 
+
+#### Profundización aplicada: Transformación de un prompt estático en una instrucción cinematográfica de movimiento
+
+Al animar un fotograma de un tren llegando a una estación neblinosa, una alumna escribió "tren bonito en estación con neblina estilo cine" y obtuvo un clip prácticamente congelado donde apenas temblaba el cielo. Al reescribir la instrucción enfocada en física y movimiento —"La locomotora avanza suavemente hacia la cámara atravesando la neblina; vapor blanco asciende lentamente desde las ruedas mientras la cámara realiza un leve *dolly-in* estable; las farolas permanecen fijas"—, logró un plano fluido, creíble y atmosférico en el primer intento.
+
+#### Matriz comparativa y criterios de decisión: Instrucciones de movimiento ineficaces frente a prompts cinematográficos efectivos
+
+En video con IA, describir verbos de acción concretos, velocidad y elementos estables da resultados infinitamente mejores:
+
+| Componente del prompt de video | Formulación pobre | Formulación efectiva para movimiento |
+| :--- | :--- | :--- |
+| Acción del sujeto | "Se mueve normal" | Verbo físico concreto + ritmo ("gira despacio la cabeza hacia la ventana") |
+| Dinámica ambiental | Omitida (fondo rígido o derretido) | Detalles sutiles verosímiles (vapor, hojas con brisa leve, reflejos) |
+| Velocidad y estabilidad | Acciones frenéticas simultáneas | Un movimiento principal claro a velocidad controlada |
+
+#### Análisis paso a paso en la práctica: Estructura de cuatro partes para redactar instrucciones de movimiento
+
+1. **Sujeto + acción única principal:** especifica qué se mueve exactamente y en qué dirección.
+2. **Movimiento de cámara acotado:** nombra una sola trayectoria (estática, paneo lento, *dolly-in* suave) evitando acrobacias imposibles.
+3. **Microdinámica ambiental:** suma un detalle sutil (viento en tela, parpadeo, polvo en rayo de luz) que aporte vida natural.
+4. **Restricción de estabilidad:** aclara velocidad moderada y continuidad de forma para evitar deformaciones bruscas.
+
+#### Reflexión guiada y autochequeo
+
+Pides en un solo clip de 5 segundos que el personaje corra, salte una barda, se quite la chamarra, abra una mochila y hable a cámara mientras la cámara da un giro de 360 grados. ¿Por qué fallará la generación?
+
+**Análisis guiado:** Acumular cinco acciones secuenciales y un giro completo de cámara en cinco segundos supera la capacidad de coherencia temporal y física de los modelos actuales, causando fusiones de extremidades y caos espacial. Cada clip de 4–5 segundos debe resolver una sola acción clara y un solo movimiento de cámara.
+
 #### 5. Errores frecuentes o confusiones
 - **Pedir cambios de escena o cortes dentro de un mismo prompt de video:** Los cortes los haces tú en el editor; cada generación debe ser **un solo plano continuo**.
 - **Usar lenguaje abstracto en lugar de acciones visibles:** Decir *"se siente muy motivado y exitoso"* no indica un movimiento físico; en cambio, *"levanta la mirada hacia la ventana y esboza una sonrisa tranquila"* sí es filmable.
@@ -121,6 +149,35 @@ En lenguaje audiovisual, la cámara no se mueve "para que no se aburra la gente"
 - **Escena de apertura (establecer calma):** *Plano general, cámara en alejamiento muy lento (*pull back*) mostrando una azotea verde al amanecer; plantas meciéndose ligeramente con la brisa; luz dorada suave lateral.*
 - **Escena central (enfatizar concentración):** *Primer plano, cámara fija estable; la persona pasa una página lentamente con luz cálida de lámpara lateral y fondo desenfocado.*
 - **Escena de cierre (sensación de logro):** *Plano medio, acercamiento muy suave (*push in*); la persona mira su proyecto terminado sobre la mesa y sonríe con calma.*
+
+
+#### Profundización aplicada: Uso expresivo del movimiento de cámara y la luz en una escena de descubrimiento
+
+En una cápsula documental recreada sobre el hallazgo de un manuscrito antiguo, el realizador diseñó tres planos consecutivos variando intención óptica y lumínica: primero un plano general con cámara fija y luz cenital fría que establecía silencio en el archivo; luego un *dolly-in* lento hacia las manos abriendo la caja mientras una luz cálida lateral revelaba la textura del papel; y finalmente un leve paneo ascendente hacia la expresión de asombro del investigador. Ningún movimiento fue decorativo: cada uno subrayó el arco emocional del descubrimiento.
+
+#### Matriz comparativa y criterios de decisión: Movimientos de cámara, iluminación y su significado narrativo
+
+Cada decisión de cámara e iluminación comunica emoción al espectador sin necesidad de explicarla con palabras:
+
+| Recurso visual | Ejemplo concreto | Sensación narrativa habitual |
+| :--- | :--- | :--- |
+| Cámara fija en trípode | Encuadre estable bien compuesto | Serenidad, objetividad, observación limpia o tensión contenida |
+| Dolly-in lento (acercamiento) | Cámara avanza suavemente hacia el rostro u objeto | Intimidad, revelación importante o foco psicológico |
+| Paneo / Travelling lateral | Cámara acompaña el desplazamiento o recorre el espacio | Descubrimiento espacial, continuidad y fluidez |
+| Luz lateral / contraluz suave | Volumen en rostro y silueta recortada del fondo | Profundidad cinematográfica, misterio o dramatismo |
+
+#### Análisis paso a paso en la práctica: Dirección integrada de cámara, acción y luz en cuatro decisiones
+
+1. **Justificar cada movimiento de cámara:** si el plano funciona mejor con cámara estática y movimiento interno del sujeto, no fuerces desplazamientos innecesarios.
+2. **Alinear composición con regla de tercios y aire de mirada:** deja espacio libre hacia donde mira o camina el personaje.
+3. **Sostener coherencia lumínica entre planos de la misma escena:** no cambies repentinamente de luz fría difusa a luz cálida dura sin motivo narrativo.
+4. **Controlar el ritmo de cámara:** en generación IA, los movimientos lentos y constantes generan muchos menos artefactos que los movimientos rápidos.
+
+#### Reflexión guiada y autochequeo
+
+Si tu personaje camina mirando hacia el borde derecho del encuadre, pero lo colocas pegado al borde derecho casi chocando contra el límite de la pantalla, ¿qué sensación visual produce y cómo se corrige?
+
+**Análisis guiado:** Produce sensación de encierro o bloqueo visual por falta de "aire de mirada" (*lead room*). Salvo que busques deliberadamente transmitir opresión, se corrige ubicando al personaje en el tercio izquierdo con espacio abierto hacia la derecha en la dirección de su mirada o desplazamiento.
 
 #### 6. Errores frecuentes o confusiones
 - **Combinar dos o tres movimientos de cámara en un mismo clip:** Pedir *"paneo a la derecha + zoom rápido + giro orbital + cámara lenta"* suele producir imágenes distorsionadas. Elige **un solo movimiento** por plano.
@@ -183,6 +240,36 @@ Proyecto_NX-AV-101_MiVideo/
 | `E01_P01_v1.mp4` | Ventana con luz matutina | 4 s | Cortina se mueve natural, luz estable, sin fallos. | **Aprobado** |
 | `E01_P02_v1.mp4` | Mano sirviendo café | 4 s | En el segundo 3.2 aparece un dedo extra en el asa. | **Recortar (usar 0.0–2.8 s)** |
 | `E01_P03_v1.mp4` | Protagonista leyendo | 4 s | Cambia color de suéter y el libro se derrite. | **Regenerar (simplificar movimiento)** |
+
+
+#### Profundización aplicada: Sistema de control de calidad y nomenclatura que salvó un proyecto de 45 clips
+
+Un equipo generó 45 clips de prueba para un video institucional de 90 segundos y dejó todos los archivos en la carpeta de Descargas con nombres aleatorios (`gen_98234.mp4`, `video(12).mp4`). Al abrir el editor pasaron dos horas buscando cuáles eran las tomas sin fallos y accidentalmente incluyeron un clip descartado donde una mano tenía siete dedos.
+
+Al implantar un flujo de control de calidad y organización —carpetas por fase (`01_Keyframes`, `02_Clips_Aprobados`, `03_Descartes`, `04_Audio`), nomenclatura exacta `E02_P03_v2_OK.mp4` y revisión fotograma a fotograma en pantalla grande—, eliminaron todos los artefactos antes de editar y redujeron el tiempo de montaje a la mitad.
+
+#### Matriz comparativa y criterios de decisión: Lista de control de calidad (QA) para clasificar clips generados con IA
+
+Clasificar con rigor qué clip sirve, cuál se recorta y cuál se descarta eleva drásticamente el nivel final de tu obra:
+
+| Hallazgo en revisión | Clasificación | Acción recomendada |
+| :--- | :--- | :--- |
+| Clip limpio con movimiento natural y estable | Aprobado (`_OK`) | Mover a carpeta de montaje definitivo |
+| Primeros 3 s impecables y deformación en el segundo 4 | Aprobado parcial (`_REC`) | Conservar y recortar estrictamente antes del segundo 3 en edición |
+| Rostro distinto, física absurda o texto corrupto central | Descartado (`_NO`) | Mover a descartes y ajustar prompt o keyframe antes de regenerar |
+
+#### Análisis paso a paso en la práctica: Organización y auditoría de clips en cuatro pasos disciplinados
+
+1. **Inspeccionar a pantalla completa al 100 %:** las miniaturas esconden ojos asimétricos, parpadeos y dedos fundidos.
+2. **Anotar el rango limpio utilizable:** muchas veces 2.5 segundos limpios de un clip de 5 segundos son oro puro si se corta a tiempo.
+3. **Renombrar apenas descargas:** aplica `E[escena]_P[plano]_v[intento]` para encontrar cualquier toma en dos segundos.
+4. **Guardar respaldo de prompts exitosos junto al proyecto** para poder regenerar variaciones coherentes si el cliente pide un ajuste.
+
+#### Reflexión guiada y autochequeo
+
+Tienes un clip de 5 segundos donde los primeros 3.2 segundos lucen cinematográficos e impecables, pero en el segundo 3.5 el fondo comienza a doblarse. ¿Debes descartarlo completo o puedes aprovecharlo profesionalmente?
+
+**Análisis guiado:** Puedes aprovecharlo profesionalmente sin ningún problema: en montaje audiovisual la mayoría de los planos duran entre 2 y 3.5 segundos. Recortar el clip estrictamente en el segundo 3.0 (con margen antes del fallo) rescata una toma excelente y ahorra tiempo y créditos.
 
 #### 6. Errores frecuentes o confusiones
 - **Revisar clips únicamente en miniatura pequeña:** Muchos defectos faciales o de manos solo se notan al ver el clip en pantalla completa.

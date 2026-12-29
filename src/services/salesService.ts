@@ -293,6 +293,7 @@ export async function updateSalesPaymentApi(
   paymentStatus: SalesPaymentStatus;
   accessStatus: SalesAccessStatus;
   reviewedBy: string;
+  accessRevoked?: boolean;
 }> {
   const headers = await getBearerHeaders();
   const res = await fetch(`/api/admin/sales-requests/${encodeURIComponent(requestId)}/payment`, {

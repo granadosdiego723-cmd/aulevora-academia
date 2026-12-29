@@ -70,6 +70,34 @@ Un **editor de video en línea de tiempo** (como DaVinci Resolve gratuito, CapCu
 - **Plano 2 (0:03.5–0:07.5):** Plano detalle de manos; se ajusta ligeramente la temperatura hacia cálido (+5) para empatar con el Plano 1.
 - **Plano 3 (0:07.5–0:12.0):** Plano de cierre con acercamiento suave; fundido breve a negro en los últimos 0.5 s junto con la caída suave de la música.
 
+
+#### Profundización aplicada: Montaje comparativo: cómo el ritmo de cortes transformó una escena estática
+
+Dos editores recibieron exactamente los mismos 14 clips generados con IA sobre un taller de robótica. El primero dejó cada clip entero de 5 segundos pegado uno tras otro con disolvencias lentas entre todos, resultando en 70 segundos pesados y soporíferos. El segundo construyó un montaje rítmico de 42 segundos: abrió con un corte directo contundente en acción, recortó cada clip a sus mejores 2 a 3.5 segundos, cortó sobre el movimiento y el pulso musical, aplicó un ajuste de color unificado (LUT sutil y nivelación de contraste) para igualar tonos entre clips y dejó respiro breve solo en el clímax. Parecían dos películas completamente distintas.
+
+#### Matriz comparativa y criterios de decisión: Unión mecánica de clips frente a montaje audiovisual profesional
+
+La edición es donde una colección de clips generados se convierte verdaderamente en lenguaje audiovisual:
+
+| Decisión de montaje | Ensamblaje mecánico amateur | Montaje profesional con ritmo |
+| :--- | :--- | :--- |
+| Duración de planos | Deja cada clip completo (5 s exactos siempre) | Varía duración (1.8 a 4 s) según tensión, pausa e importancia |
+| Transiciones | Efectos llamativos distintos en cada corte | Corte directo limpio como norma; disolvencia solo para paso de tiempo |
+| Coherencia visual | Clips con distinto brillo, nitidez y color | Corrección básica de exposición, color y grano unificador |
+
+#### Análisis paso a paso en la práctica: Flujo de montaje y coherencia visual en cuatro pasadas
+
+1. **Armar el corte en bruto siguiendo el guion:** prioriza la comprensión de la historia antes de embellecer detalles.
+2. **Afinar ritmo y recortar extremos débiles:** entra justo cuando la acción ya fluye y sal antes de que aparezca cualquier artefacto IA.
+3. **Igualar color y textura entre clips:** ajusta balance de blancos, contraste y saturación para que todos los clips pertenezcan al mismo mundo.
+4. **Ver la pieza completa sin pausar:** detecta momentos donde tu propia atención decaiga y recorta sin piedad.
+
+#### Reflexión guiada y autochequeo
+
+Si un clip generado con IA tiene una paleta mucho más fría y saturada que los dos clips vecinos dentro de la misma escena interior, ¿qué ajuste de postproducción corrige esa ruptura sin tener que regenerar el video?
+
+**Análisis guiado:** Una corrección primaria de color en el editor (calentar ligeramente la temperatura de color, reducir saturación y emparejar luminancia/sombras respecto a los planos adyacentes) más un grano sutil compartido suele unificar perfectamente los clips dentro de la misma escena.
+
 #### 6. Errores frecuentes o confusiones
 - **Abusar de transiciones llamativas entre cada plano:** Distraen del mensaje y hacen que el video se vea saturado y amateur.
 - **Dejar espacios muertos o silencios accidentales al cortar:** Produce sensación de lentitud involuntaria.
@@ -115,6 +143,35 @@ De acuerdo con las guías de accesibilidad de medios del W3C (WAI):
 #### 5. Ejemplo concreto: revisión de mezcla y subtítulos
 - **Problema detectado:** En la primera prueba, la música con batería fuerte tapa la voz en el segundo 15 y los subtítulos blancos sin sombra se pierden sobre una mesa blanca.
 - **Corrección aplicada:** Se cambia a una pista instrumental suave sin percusión invasiva, se baja la música `-20 dB` bajo la voz, se agrega una caja oscura semitransparente detrás de los subtítulos y se corrigen tres tildes omitidas por la transcripción automática.
+
+
+#### Profundización aplicada: Diseño sonoro y subtítulos accesibles que elevaron la retención en 26 puntos
+
+Un documental corto generado con IA sobre arrecifes mexicanos tenía imágenes espectaculares pero resultaba frío y distante porque únicamente llevaba una pista musical genérica plana de principio a fin. Al diseñar una arquitectura sonora en cuatro capas —narración humana cálida y limpia, paisaje sonoro submarino sutil, efectos discretos en transiciones de escena y música emotiva con atenuación automática bajo la voz—, más subtítulos accesibles revisados ortográficamente con alto contraste, el video ganó profundidad cinematográfica real y mantuvo la comprensión intacta incluso al reproducirse sin sonido en redes.
+
+#### Matriz comparativa y criterios de decisión: Capas de diseño sonoro y criterios de accesibilidad audiovisual
+
+En video, el 50 % de la inmersión emocional entra por el oído, y el 100 % de accesibilidad exige subtítulos cuidados:
+
+| Capa audiovisual | Función emocional o técnica | Estándar profesional de mezcla/diseño |
+| :--- | :--- | :--- |
+| Voz / Narración | Conduce sentido y emoción humana | Clara, sin eco, normalizada alrededor de -6 a -3 dB pico |
+| Ambiente y SFX | Da realismo físico y disimula cortes IA | Sutiles, realistas y coherentes con el espacio mostrado |
+| Música | Sostiene ritmo y arco afectivo | Atenuada (-18 a -24 dB bajo voz) y con licencia válida |
+| Subtítulos accesibles | Inclusión auditiva y consumo móvil sin audio | Alto contraste, máximo 2 líneas breves, ortografía impecable |
+
+#### Análisis paso a paso en la práctica: Postproducción sonora y subtitulado en cuatro pasos
+
+1. **Limpiar y nivelar primero la voz principal** antes de añadir música o efectos.
+2. **Construir un colchón ambiental continuo** que cosa auditivamente los cortes visuales entre clips generados.
+3. **Respetar silencios dramáticos:** bajar o pausar la música justo antes de una frase clave multiplica su impacto.
+4. **Corregir manualmente los subtítulos automáticos** verificando acentos, nombres propios, sincronización y zona segura.
+
+#### Reflexión guiada y autochequeo
+
+Colocas una música épica a volumen alto que compite con la voz del narrador y dejas los subtítulos automáticos sin revisar llenos de errores ortográficos. ¿Cómo afecta esto a la percepción profesional del video?
+
+**Análisis guiado:** La competencia sonora fatiga al oyente y vuelve confuso el mensaje, mientras los errores ortográficos en pantalla destruyen la autoridad de todo el proyecto aunque las imágenes sean sobresalientes. Voz inteligible y subtítulos revisados son no negociables.
 
 #### 6. Errores frecuentes o confusiones
 - **Música demasiado alta que compite con la voz:** Si el espectador tiene que esforzarse para entender lo que dices, abandonará el video.
@@ -168,6 +225,34 @@ Basados en las especificaciones técnicas oficiales de plataformas como YouTube 
 - **Archivo:** `NX-AV-101_RitualLectura_9x16_v1.mp4`
 - **Especificaciones verificadas:** MP4 (H.264), `1080 × 1920`, `30 fps`, duración `42 s`, audio AAC `48 kHz`.
 - **Nota de transparencia:** *"Escenas visuales asistidas con herramientas de IA generativa; guion, dirección, narración y edición realizados por [Nombre del estudiante]. Música ambiental libre de derechos con licencia verificada."*
+
+
+#### Profundización aplicada: Exportación impecable en doble formato (16:9 y 9:16) para presentación y redes
+
+Una estudiante preparó un cortometraje de 90 segundos para entregarlo en su portafolio web (horizontal 16:9) y difundir un avance de 30 segundos en redes verticales (9:16). Al exportar por primera vez con parámetros predeterminados de baja tasa de bits, las escenas nocturnas mostraron bloques comprimidos (*banding*) en las sombras. Ajustó su exportación maestra a MP4 H.264 de alta calidad con tasa de bits adecuada (15–20 Mbps para 1080p), audio AAC 48 kHz a 192–320 kbps y versión vertical reencuadrada a mano con subtítulos en zona segura, verificando ambos archivos antes de su estreno.
+
+#### Matriz comparativa y criterios de decisión: Parámetros de exportación limpia para entrega profesional y web
+
+Un mal ajuste de exportación puede arruinar horas de generación, montaje y colorización en el último minuto:
+
+| Destino | Resolución y formato | Audio y tasa de bits sugerida | Verificación clave |
+| :--- | :--- | :--- | :--- |
+| Maestro horizontal (YouTube / Portafolio) | 1920 × 1080 px (16:9) MP4 H.264 | 15–20 Mbps · AAC 48 kHz 256 kbps | Revisar sombras sin bloques ni cortes de audio |
+| Vertical móvil (Reels / TikTok / Shorts) | 1080 × 1920 px (9:16) MP4 H.264 | 12–16 Mbps · AAC 48 kHz 192 kbps | Comprobar márgenes de zona segura y subtítulos |
+| Archivo maestro de archivo | Alta calidad sin recompresión excesiva | Conservar proyecto y activos ordenados | Guardar copia segura para futuras adaptaciones |
+
+#### Análisis paso a paso en la práctica: Cierre de exportación y presentación final en cuatro verificaciones
+
+1. **Revisar los extremos de la línea de tiempo:** elimina clips olvidados al final que dejan 20 segundos en negro tras el cierre.
+2. **Probar el MP4 exportado completo en computadora y teléfono:** confirma sincronía de audio, nitidez y legibilidad de créditos.
+3. **Preparar presentación contextual del proyecto:** acompaña tu obra con título, sinopsis breve, créditos claros y transparencia sobre herramientas empleadas.
+4. **Archivar el proyecto completo de forma limpia:** conserva guion, fotogramas clave, clips aprobados y video final en una carpeta maestra.
+
+#### Reflexión guiada y autochequeo
+
+Al reproducir tu video exportado notas que las zonas oscuras muestran manchas cuadriculadas y el audio suena metálico y apagado. ¿Qué dos parámetros de exportación debes revisar y subir de inmediato?
+
+**Análisis guiado:** Debes revisar la tasa de bits de video (*bitrate*), subiéndola a un rango saludable para 1080p (por ejemplo, 12–20 Mbps en H.264) para evitar compresión agresiva en sombras, y verificar que el audio esté exportado en AAC a 48 kHz con al menos 192 kbps y sin doble compresión.
 
 #### 6. Errores frecuentes o confusiones
 - **Enviar o subir el archivo de proyecto del editor (`.drp`, `.mlt`, etc.) en lugar del video exportado `.mp4`:** Un archivo de proyecto solo guarda instrucciones internas y no puede reproducirse en otras computadoras sin los archivos originales.

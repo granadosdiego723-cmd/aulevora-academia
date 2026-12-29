@@ -82,6 +82,34 @@ Una instrucción vaga produce respuestas vagas. Para obtener ayuda realmente apr
 
   *Por qué funciona:* En vez de pedirle a la IA que "escriba por ti", la conviertes en un espejo crítico que fortalece tu propio criterio narrativo.
 
+
+#### Profundización aplicada: Comparación de dos prompts narrativos para destrabar una escena tensa
+
+Un novelista atascado en el capítulo 9 escribió a una IA: "Escríbeme una escena dramática donde Ana descubre que su hermano le mintió". La salida fue un melodrama genérico lleno de clichés ("sus ojos se llenaron de lágrimas mientras el silencio cortaba el aire"). En su segundo intento ejerció criterio autoral con un *prompt* narrativo preciso: compartió la ficha psicológica de Ana (contenida, irónica, odia llorar en público), el contexto exacto del capítulo anterior y pidió únicamente **cuatro posibles subtextos y objetos cotidianos** mediante los cuales Ana podría revelar que ya sabe la verdad sin levantar la voz. Obtuvo material fresco sobre el que escribió la escena con su propia prosa.
+
+#### Matriz comparativa y criterios de decisión: Prompt narrativo genérico frente a instrucción con criterio autoral
+
+La inteligencia artificial tiende al cliché literario por defecto; tu dirección autoral es lo que evita prosa genérica:
+
+| Elemento del prompt narrativo | Instrucción débil | Instrucción con criterio autoral |
+| :--- | :--- | :--- |
+| Rol de la IA | "Escribe el capítulo completo por mí" | "Actúa como editor de desarrollo / mesa de rebotes creativos" |
+| Biblia de contexto | Omitida | Incluye tono, POV, rasgos de voz y restricciones de estilo |
+| Tipo de pedido | Texto definitivo largo | Alternativas de conflicto, subtexto, preguntas críticas o diagnóstico |
+
+#### Análisis paso a paso en la práctica: Diseño de prompts narrativos útiles en cuatro reglas
+
+1. **Alimentar restricciones negativas claras:** prohíbe explícitamente melodrama, metáforas gastadas y resúmenes moralizantes al final de escena.
+2. **Pedir divergencia controlada:** solicita 3 o 4 enfoques distintos en vez de uno solo para estimular tu propio criterio selector.
+3. **Respetar POV y tono en la instrucción:** especifica siempre quién focaliza la escena y qué sabe o desconoce.
+4. **Reservar la redacción literaria definitiva para tu propia voz humana.**
+
+#### Reflexión guiada y autochequeo
+
+¿Por qué pedirle a una IA "escribe un diálogo emotivo de despedida entre dos amigos" casi siempre devuelve frases intercambiables que podrían pertenecer a cualquier película comercial?
+
+**Análisis guiado:** Porque sin historia compartida, heridas específicas, objetos concretos ni subtexto propio de tus personajes, el modelo genera el promedio estadístico más frecuente de despedidas en sus datos de entrenamiento (clichés seguros). La singularidad nace de detalles humanos específicos que solo tú decides.
+
 #### 6. Errores frecuentes o confusiones
 - **Pegar información sin contexto:** Preguntar *"¿te parece buena esta escena?"* sin explicar quiénes son los personajes ni qué género escribes suele generar elogios vacíos (*"¡Excelente escena, muy emotiva!"*). Pide siempre crítica específica.
 - **Aceptar la primera respuesta como verdad absoluta:** Los modelos pueden equivocarse, inventar datos históricos o dar consejos contradictorios. Verifica siempre cualquier dato real (fechas, geografía, oficios) en fuentes confiables.
@@ -136,6 +164,34 @@ Observa que la herramienta no escribe tu novela; te ayuda a **ver ángulos ciego
     > Cuando llegó a la esquina, alcanzó a oír el crujido de la puerta al abrirse detrás de ella.
 
   *Análisis:* La IA ayudó a destrabar el abanico de opciones, pero la sensibilidad, el gesto de la ficha de biblioteca, el ritmo de las frases y la imagen final del crujido de la puerta son 100 % autoría humana.
+
+
+#### Profundización aplicada: Exploración de tres caminos alternativos para un nudo sin ceder la escritura
+
+Al redactar una escena de interrogatorio en una novela de misterio, la autora sentía que el diálogo sonaba demasiado directo y obvio. Usó la IA como sala de guionistas para probar alternativas sin ceder el control: le presentó su borrador propio y pidió analizar qué pasaría si cambiaba una sola variable en tres pruebas —opción A: la escena transcurre en un lugar público con testigos; opción B: el entrevistado lleva la iniciativa haciendo preguntas; opción C: existe un límite de tiempo físico de cinco minutos—. Eligió la combinación de espacio público + cuenta regresiva y reescribió íntegramente la escena logrando el mejor capítulo del libro.
+
+#### Matriz comparativa y criterios de decisión: Delegación creativa frente a desarrollo asistido de escenas
+
+Usar IA para multiplicar opciones estructurales y pruebas de tensión fortalece tu novela sin arrebatarte la autoría:
+
+| Tarea en desarrollo de escena | Ceder el control (riesgoso) | Mantener control autoral (productivo) |
+| :--- | :--- | :--- |
+| Destrabar un bloqueo | Pegar texto generado directo en el manuscrito | Pedir 5 complicaciones inesperadas coherentes con la biblia |
+| Mejorar tensión | Pedir "hazlo más emocionante" | Solicitar diagnóstico de dónde falta obstáculo o subtexto |
+| Revisar verosimilitud | Confiar sin verificar detalles reales | Contrastar escenarios, tiempos o profesiones y verificar fuentes reales |
+
+#### Análisis paso a paso en la práctica: Dinámica de laboratorio de escenas en cuatro pasos
+
+1. **Escribir siempre primero tu intento humano** (aunque sea en borrador imperfecto) para anclar intención e instinto propio.
+2. **Pedir pruebas de estrés sobre tu escena:** "¿Qué decisión parecería incoherente con la psicología de este personaje?".
+3. **Explorar variaciones de espacio, subtexto o ritmo** y tomar solo chispas estructurales.
+4. **Volver al procesador limpio para reescribir con tu oído y sensibilidad.**
+
+#### Reflexión guiada y autochequeo
+
+Usas la IA para sugerir tres giros alternativos para el capítulo 12 y uno parece espectacular, pero contradice una regla clave que estableciste en el capítulo 2. ¿Cuál es el criterio correcto del autor?
+
+**Análisis guiado:** Descartar ese giro o adaptarlo para que respete la coherencia interna de la novela (o revisar conscientemente el capítulo 2 si el giro realmente transforma para mejor toda la obra). Un giro brillante que rompe la lógica del libro debilita la confianza del lector.
 
 #### 6. Errores frecuentes o confusiones
 - **Copiar y pegar escenas completas generadas por la IA:** Además de romper el tono de tu libro, genera capítulos desiguales que el lector percibe de inmediato como artificiales y desconectados.
@@ -193,6 +249,34 @@ Si en algún ejercicio de prueba o sugerencia notas estos rasgos, detente y rees
     > "Mateo apoyó los codos sobre el banco de madera y dejó la carta abierta junto al destornillador más fino. Afuera subía el rumor de la callejoneada por el callejón de al lado; adentro, solo se oía el péndulo roto golpeando en falso. Si esa fecha era real, su abuelo le había mentido durante veintisiete años."
 
   *Análisis:* La segunda versión elimina todas las frases hechas, usa detalles físicos reales (banco de madera, destornillador, callejoneada, péndulo golpeando en falso), confía en la inteligencia del lector y suena a un autor humano de carne y hueso.
+
+
+#### Profundización aplicada: Revisión asistida de una novela preservando la cadencia irónica de la autora
+
+Una novelista concluyó su primer borrador de 55,000 palabras y quiso aprovechar la IA como lectora de diagnóstico sin perder su estilo seco, poético e irónico. Configuró una rutina estricta de revisión asistida: capítulo por capítulo pidió señalar exclusivamente problemas concretos (repeticiones cercanas de palabras, saltos de POV, dudas de claridad espacial y pasajes donde se explica en vez de mostrar) bajo la regla absoluta de **no reescribir sus párrafos**. Cada corrección la ejecutó personalmente en su manuscrito, conservando intacta su huella literaria mientras elevaba la nitidez técnica.
+
+#### Matriz comparativa y criterios de decisión: Aplanamiento estilístico por IA frente a revisión que protege tu voz
+
+La revisión asistida mal guiada vuelve todos los libros iguales; bien dirigida afina tu instrumento sin borrarlo:
+
+| Señal de revisión | Riesgo de homogeneización | Práctica que preserva voz propia |
+| :--- | :--- | :--- |
+| Reescritura automática | Cambia metáforas únicas por fórmulas neutras de manual | Pedir comentarios y preguntas al margen, nunca sustitución masiva |
+| Diálogos | Vuelve a todos los personajes igual de elocuentes y formales | Proteger ritmo oral, silencios, modismos e interrupciones propias |
+| Cadencia narrativa | Estandariza longitud de todas las frases | Mantener deliberadamente frases cortas o largas según pulso emocional |
+
+#### Análisis paso a paso en la práctica: Protocolo para conservar tu voz literaria durante la corrección asistida
+
+1. **Crear un glosario de tus sellos estilísticos** (qué tono, humor, léxico y ritmo NO se negocian).
+2. **Usar preguntas de diagnóstico específicas** ("marca verbos débiles repetidos", "indica dónde decae la tensión") en lugar de "mejora este texto".
+3. **Leer siempre tus diálogos en voz alta** para garantizar que cada personaje suena distinto y vivo.
+4. **Confiar en tu criterio final:** si una sugerencia suena correcta en teoría pero apaga la emoción de tu escena, recházala sin dudar.
+
+#### Reflexión guiada y autochequeo
+
+Al pasar un capítulo por un asistente de corrección, notas que el texto quedó gramaticalmente impecable pero todos tus personajes ahora hablan exactamente igual y desapareció tu ironía sutil. ¿Qué pasó y cómo lo revertirías?
+
+**Análisis guiado:** Ocurrió homogeneización estilística: el modelo sustituyó los matices individuales por prosa promedio estándar. Se revierte volviendo a tu borrador previo, aplicando únicamente correcciones objetivas puntuales (erratas o ambigüedades reales) y reescribiendo cualquier ajuste con tu propia voz.
 
 #### 6. Errores frecuentes o confusiones
 - **Pedir "reescribe mi capítulo para que suene más profesional":** Borra tu personalidad literaria y homogeiniza tu novela con miles de textos idénticos.

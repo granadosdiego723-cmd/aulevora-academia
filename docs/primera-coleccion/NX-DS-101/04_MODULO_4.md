@@ -68,6 +68,34 @@ Comprender estas tres dimensiones te da un control inmediato sobre cualquier edi
 - **Creación de variaciones de un mismo color de marca:** A partir de un único color principal, generar un tinte muy claro para fondos suaves y una sombra oscura para textos o encabezados mantiene la armonía sin añadir tonos ajenos.
 - **Documentación técnica entre plataformas:** Anotar los códigos HEX de tu paleta garantiza que tu tarjeta hecha en Inkscape coincida exactamente con tu presentación en Canva y tu prototipo en Figma.
 
+
+#### Profundización aplicada: Reevaluación cultural del color en una campaña de salud preventiva en México
+
+Un equipo diseñó una campaña de salud mental comunitaria usando verde fosforescente y negro puro porque "el verde significa salud y el negro elegancia". En pruebas con vecinos, el cartel fue percibido como anuncio de bebidas energéticas o evento nocturno y generó desconfianza. Al estudiar las tres propiedades del color —matiz, saturación y luminosidad— junto a su psicología contextual, bajaron la saturación hacia un verde salvia sereno combinado con crema cálido y azul marino profundo para el texto. El cambio de saturación y valor transformó por completo la respuesta emocional sin siquiera abandonar la familia del verde.
+
+#### Matriz comparativa y criterios de decisión: Las tres propiedades del color y cómo controlan la emoción
+
+Hablar solo de "azul" o "rojo" es incompleto: luminosidad y saturación cambian radicalmente el significado de un mismo matiz:
+
+| Propiedad cromática | Qué controla exactamente | Impacto visual y emocional |
+| :--- | :--- | :--- |
+| Matiz (*Hue*) | La familia del color (rojo, azul, verde, ámbar) | Referencia cultural y asociación temática inicial |
+| Saturación (*Chroma*) | Pureza o intensidad frente al gris | Alta = energía o alerta; baja/media = sobriedad y madurez |
+| Luminosidad (*Value*) | Claridad u oscuridad (cercanía al blanco o negro) | Determina contraste real, legibilidad y profundidad espacial |
+
+#### Análisis paso a paso en la práctica: Uso contextual del color en cuatro verificaciones
+
+1. **Controlar primero el valor (escala de grises):** si tu diseño no funciona claramente en blanco y negro, el color no lo salvará.
+2. **Modular la saturación:** reserva colores altamente saturados solo para acentos pequeños y botones, evitando fondos chillones que cansan la vista.
+3. **Evaluar códigos culturales y del sector:** verifica qué significan ciertos colores en tu industria y cultura local (por ejemplo, colores de alerta vs. calma).
+4. **Probar en distintos dispositivos:** un tono sutil puede verse distinto en una pantalla barata con brillo alto o en papel mate.
+
+#### Reflexión guiada y autochequeo
+
+¿Por qué es engañoso memorizar tablas rígidas como "el rojo siempre significa peligro" o "el amarillo siempre significa alegría" al diseñar en proyectos reales?
+
+**Análisis guiado:** Porque el significado del color depende siempre del contexto cultural, del sector y de su combinación con saturación, luminosidad y tipografía: un rojo vino desaturado en una etiqueta gastronómica evoca tradición y calidez, mientras un rojo puro brillante con triángulo negro en señalética indica prohibición o peligro.
+
 #### 7. Errores frecuentes o confusiones
 - **Usar todos los colores al 100 % de saturación simultáneamente:** Produce fatiga visual y un aspecto estridente; los colores muy saturados funcionan mejor como acentos pequeños.
 - **Creer que el valor (luminosidad) no importa si los tonos son distintos:** Un rojo saturado y un verde saturado de luminosidad parecida pueden vibrar molestamente y resultar indistinguibles para personas con daltonismo rojo-verde.
@@ -127,6 +155,35 @@ Sin embargo, elegir una armonía en la rueda de color es solo la mitad del traba
 - **Construcción de mood boards y extracción desde fotos:** Subir una fotografía que capture la atmósfera deseada a *Adobe Color → Extraer tema* permite obtener un punto de partida armónico y luego depurar los tonos para asegurar contraste.
 - **Consistencia en campañas multicanal:** Definir claramente cuál es el color de fondo, cuál el de texto y cuál el de acento impide que cada nueva publicación parezca pertenecer a una marca distinta.
 
+
+#### Profundización aplicada: Aplicación de la regla 60-30-10 en el rediseño de una marca de panadería
+
+Una panadería artesanal quería usar los cinco colores de su tablero de inspiración en partes iguales dentro de sus publicaciones digitales. El resultado parecía un mosaico ruidoso donde el ojo no sabía dónde posarse. Al estructurar una armonía análoga cálida con acento complementario sutil bajo la regla proporcional 60-30-10 —60 % fondo neutro crema suave, 30 % marrón cacao profundo para textos y bloques estructurales, y 10 % terracota vivo reservado solo para precios, etiquetas clave y llamados a la acción—, sus piezas ganaron equilibrio, apetitosidad y reconocimiento inmediato.
+
+#### Matriz comparativa y criterios de decisión: Armonías cromáticas clásicas y su personalidad comunicativa
+
+Elegir una armonía da estructura; aplicar proporciones (60-30-10) evita que los colores peleen entre sí:
+
+| Armonía cromática | Relación en el círculo | Personalidad y recomendación de uso |
+| :--- | :--- | :--- |
+| Monocromática | Un matiz variando luminosidad y saturación | Elegante, sobria y libre de choque visual; cuidar contraste suficiente |
+| Análoga | Colores vecinos en el círculo | Armoniosa, natural y serena; ideal para marcas editoriales o bienestar |
+| Complementaria | Opuestos en el círculo | Alto dinamismo y foco; usar uno dominante y el opuesto solo como acento |
+| Triádica / Complementaria dividida | Equilibrio en triángulo abierto | Vibrante y juvenil; exige neutrales amplios para no saturar |
+
+#### Análisis paso a paso en la práctica: Construcción de una paleta equilibrada en cuatro pasos
+
+1. **Elegir los neutros primero:** define tu blanco/crema o fondo oscuro y tus tonos de texto antes de escoger acentos llamativos.
+2. **Definir 1 color de marca principal y máximo 1 acento activo:** la disciplina cromática genera mayor recordación que el exceso de colores.
+3. **Aplicar la proporción 60-30-10:** deja que el color dominante respire, usa el secundario para estructura y guarda el 10 % para focos de acción.
+4. **Probar combinaciones reales en una tarjeta de muestra:** valida botones, títulos, fondo y texto secundario antes de aprobar la paleta.
+
+#### Reflexión guiada y autochequeo
+
+Usas una armonía complementaria (azul intenso y naranja intenso) repartida 50 % y 50 % a máxima saturación con texto naranja sobre fondo azul. ¿Por qué esta combinación produce vibración óptica incómoda?
+
+**Análisis guiado:** Dos colores opuestos a máxima saturación y luminosidad similar compiten al mismo nivel visual generando fatiga y vibración en los bordes (*chromostereopsis*). La solución es desaturar y oscurecer uno como soporte neutro (por ejemplo, azul marino muy oscuro), usar blanco/gris claro para el texto y reservar el naranja solo como acento del 10 %.
+
 #### 7. Errores frecuentes o confusiones
 - **Olvidar incluir neutros en la paleta:** Una paleta compuesta únicamente por 5 colores brillantes (rojo, amarillo, verde, azul y morado) casi nunca permite diseñar piezas legibles porque falta dónde apoyar el texto y descansar la vista.
 - **Usar el color de acento por todas partes:** Si pintas el fondo, el título, los bordes y todos los íconos con el color de acento, deja de destacar el botón o dato más importante.
@@ -180,6 +237,37 @@ El estándar internacional de referencia para medir objetivamente el contraste e
 #### 6. Aplicaciones en situaciones reales
 - **Publicaciones en redes sociales y presentaciones:** Verificar el contraste garantiza que las personas lean tu diseño incluso en un teléfono móvil con brillo bajo o en un proyector antiguo con poca luminosidad.
 - **Identidad visual profesional:** Entregar al cliente una tabla de combinaciones "aprobadas" y "no recomendadas" (por ejemplo, *"No usar texto blanco sobre el amarillo secundario; usar siempre texto #0F172A"*) eleva drásticamente el valor profesional de tu trabajo.
+
+
+#### Profundización aplicada: Auditoría WCAG 2.2 que hizo utilizable un sitio escolar bajo luz solar
+
+El portal de horarios de una preparatoria usaba texto celeste pastel sobre fondo blanco y diferenciaba materias aprobadas de reprobadas únicamente cambiando el texto de verde claro a rojo claro. Dos estudiantes con daltonismo rojo-verde y decenas de alumnos que consultaban horarios en el patio bajo el sol reportaron que no podían leer la tabla.
+
+Al auditar bajo estándares W3C WCAG 2.2 nivel AA —elevando el contraste del texto normal por encima de 4.5:1, usando al menos 3:1 en iconos y bordes interactivos y añadiendo etiquetas explícitas e iconos (palomita / alerta) junto al color—, la plataforma se volvió plenamente legible para toda la comunidad estudiantil sin perder atractivo visual.
+
+#### Matriz comparativa y criterios de decisión: Umbrales mínimos de contraste W3C WCAG 2.2 para diseño inclusivo
+
+El diseño accesible no es un extra opcional: beneficia a personas con baja visión, daltonismo y a cualquier usuario móvil al aire libre:
+
+| Elemento gráfico o textual | Nivel AA mínimo (estándar profesional) | Nivel AAA (máxima legibilidad) |
+| :--- | :--- | :--- |
+| Texto normal (menor a 18 pt o 14 pt negrita) | Relación mínima 4.5:1 | Relación mínima 7:1 |
+| Texto grande (≥ 18 pt regular o ≥ 14 pt bold) | Relación mínima 3:1 | Relación mínima 4.5:1 |
+| Componentes UI, iconos y bordes funcionales | Relación mínima 3:1 | Contraste reforzado y foco visible |
+| Estados (error, éxito, alerta) | Nunca depender solo del color | Color + icono + texto descriptivo claro |
+
+#### Análisis paso a paso en la práctica: Verificación rápida de accesibilidad cromática en cuatro pasos
+
+1. **Medir numéricamente cada pareja fondo-texto:** usa un verificador de contraste gratuito en lugar de confiar solo en tu monitor calibrado.
+2. **Simular daltonismo (deuteranopía y protanopía):** comprueba que gráficos, mapas y avisos sigan distinguiéndose con claridad sin depender del rojo/verde.
+3. **Asegurar contraste sobre fotografías:** cuando coloques texto sobre una imagen, añade un degradado o velo oscuro sólido detrás del texto.
+4. **Probar en brillo medio en celular:** confirma legibilidad cómoda sin forzar la vista.
+
+#### Reflexión guiada y autochequeo
+
+Un diseñador coloca texto gris claro (#A8A8A8) sobre fondo blanco (#FFFFFF) porque "se ve minimalista y moderno", alcanzando apenas un contraste de 2.3:1. ¿Por qué esta decisión contradice el diseño profesional?
+
+**Análisis guiado:** Porque incumple por amplio margen el mínimo de 4.5:1 de WCAG 2.2 AA para texto normal, excluyendo a lectores con baja visión, adultos mayores y usuarios en exteriores. Un minimalismo verdaderamente profesional logra sobriedad mediante espacio, tipografía y jerarquía manteniendo siempre contraste accesible.
 
 #### 7. Errores frecuentes o confusiones
 - **Colocar texto gris muy claro sobre fondo blanco por "estética minimalista":** Es uno de los fallos de accesibilidad más frecuentes en diseño moderno; lo minimalista debe seguir siendo legible (≥ 4.5:1).

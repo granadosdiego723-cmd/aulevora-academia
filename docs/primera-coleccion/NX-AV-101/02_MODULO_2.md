@@ -80,6 +80,34 @@ Aprovecha la fuerza del medio audiovisual:
 - **Desarrollo (12–32 s):** Tres escenas breves: abrir un libro de papel, respirar tranquilo junto a una taza de té de manzanilla, pasar una página sin prisa.
 - **Cierre (32–40 s):** La lámpara se apaga suavemente; texto limpio en pantalla: *"15 minutos de lectura, mejor descanso"*.
 
+
+#### Profundización aplicada: Estructura de tres actos comprimidos en un cortometraje IA de 50 segundos
+
+Una realizadora quería contar una microhistoria futurista sobre un repartidor en bicicleta en una Guadalajara lluviosa del año 2060. Su primer montaje era una galería bonita de calles iluminadas con neón sin rumbo ni conflicto; los espectadores admiraban los primeros 6 segundos y abandonaban. Al reconstruir la idea en tres actos comprimidos —Planteamiento (segundos 0–10: paquete frágil con cuenta regresiva y puente cerrado), Desarrollo (segundos 11–35: ruta alternativa por azoteas y falla de batería bajo la tormenta) y Desenlace (segundos 36–50: entrega a tiempo y revelación emotiva de que el paquete era una flor viva para un invernadero escolar)—, el video retuvo al 58 % hasta el último segundo.
+
+#### Matriz comparativa y criterios de decisión: Galería visual sin historia frente a narrativa audiovisual corta efectiva
+
+Incluso en piezas de 30 a 60 segundos, la estructura dramática convierte imágenes bonitas en una experiencia memorable:
+
+| Elemento narrativo | Montaje estético sin trama | Video corto con estructura narrativa |
+| :--- | :--- | :--- |
+| Inicio (0–8 s) | Planos lentos aleatorios sin conflicto | Presenta personaje, meta concreta o pregunta visual |
+| Desarrollo | Acumulación de escenas intercambiables | Escalada de obstáculos o hallazgos con causalidad |
+| Clímax y cierre | Se corta cuando acaba la música | Giro, resolución emocional o revelación que da sentido al inicio |
+
+#### Análisis paso a paso en la práctica: Validación de una idea narrativa breve en cuatro preguntas
+
+1. **¿Quién protagoniza y qué quiere lograr?** un objetivo visible genera empatía inmediata.
+2. **¿Qué obstáculo o contraste crea tensión?** sin fricción no hay historia, solo catálogo visual.
+3. **¿Se entiende gran parte de la historia sin palabras?** el video es un medio visual antes que radio ilustrada.
+4. **¿El final transforma o resignifica el comienzo?** ese eco es lo que provoca que el espectador comparta la pieza.
+
+#### Reflexión guiada y autochequeo
+
+Tienes diez planos espectaculares generados con IA de un astronauta caminando por distintos planetas, pero todos muestran exactamente la misma acción pasiva. ¿Qué elemento mínimo añadirías para convertir esa secuencia en una historia real?
+
+**Análisis guiado:** Añadirías un motivo concreto y un punto de giro: por ejemplo, el astronauta lleva una brújula o fotografía rota buscando una señal en distintos planetas vacíos, la señal parpadea con urgencia en el segundo planeta y en el cierre encuentra una pequeña cápsula o planta brotando que responde a su búsqueda.
+
 #### 6. Errores frecuentes o confusiones
 - **Empezar con una introducción lenta e innecesaria:** Frases como *"Hola amigos, bienvenidos a este video donde hoy les voy a hablar sobre..."* consumen los valiosos primeros 5 segundos sin aportar interés visual.
 - **Querer abarcar tres temas distintos en un solo minuto:** Si una idea necesita explicación extensa, divídela en una serie de videos en lugar de saturar uno solo.
@@ -131,6 +159,33 @@ Puedes apoyarte en un asistente de texto para proponer variaciones del gancho o 
   - **P2 (4 s):** Plano medio de manos lijando suavemente una estructura geométrica de madera. *(SFX: lijado suave. Voz: "...moldeada a mano en nuestro taller...")*
   - **P3 (4 s):** Plano general de una sala acogedora al atardecer iluminada por la lámpara terminada. *(Voz: "...para dar luz cálida que dura años.")*
 
+
+#### Profundización aplicada: Desglose técnico que evitó generar 40 clips innecesarios
+
+Un equipo escribió un guion literario evocador de media página pero omitió hacer desglose de escenas y lista de planos. Al sentarse frente al generador de video, improvisaron planos sobre la marcha y terminaron produciendo 52 clips inconexos de los cuales solo usaron 9. En su siguiente pieza tradujeron el guion literario a un desglose técnico preciso en tabla de 11 planos numerados (número de escena, duración exacta en segundos, tipo de plano, acción visible, texto de narración y recurso de audio). Generaron únicamente 14 clips para montar 11 planos sólidos y terminaron en una tercera parte del tiempo.
+
+#### Matriz comparativa y criterios de decisión: Guion literario frente a desglose técnico de producción con IA
+
+Cada documento cumple una función indispensable en la cadena audiovisual:
+
+| Documento | Qué resuelve | Contenido esencial |
+| :--- | :--- | :--- |
+| Guion literario | Historia, tono, emociones y diálogos | Escenas, acciones visibles y voz hablada sin exceso técnico |
+| Desglose de escenas / Lista de planos | Planificación exacta de generación y montaje | Código de plano, duración (s), encuadre, movimiento y prompt base |
+
+#### Análisis paso a paso en la práctica: Conversión de guion a desglose ejecutable en cuatro pasos
+
+1. **Dividir el guion por unidades de sentido de 3 a 5 segundos:** cada cambio de idea o acción merece su propia fila numerada.
+2. **Estimar duración real de voz en off:** lee en voz alta a ritmo natural para saber cuántos segundos ocupa cada bloque.
+3. **Asignar función visual a cada plano:** define si establece espacio, muestra acción o revela reacción emocional.
+4. **Numerar archivos desde el desglose (`E01_P02`):** esa nomenclatura ordenará automáticamente imágenes, clips y edición.
+
+#### Reflexión guiada y autochequeo
+
+En tu guion escribes "Juan recuerda tristemente su infancia mientras piensa en el futuro". ¿Por qué esa frase literaria no sirve directamente para generar un plano audiovisual y cómo la traducirías a acción filmable?
+
+**Análisis guiado:** Una cámara (o un modelo de video) no puede filmar pensamientos abstractos como "recordar tristemente". Hay que traducirlo a conducta visual concreta: "Plano detalle de las manos de Juan sosteniendo un juguete de madera desgastado junto a una ventana lluviosa; corte a su mirada fija hacia el horizonte nocturno".
+
 #### 6. Errores frecuentes o confusiones
 - **Escribir solo la voz en off y dejar la columna de Imagen vacía o genérica** (*"poner algo bonito"*): retrasa todo el proceso y obliga a improvisar al generar.
 - **No indicar tiempos por plano:** Si tienes 10 planos de 6 segundos, ya estás en 60 segundos; medir la duración desde el papel evita producir material de sobra o quedarte corto.
@@ -181,6 +236,35 @@ La **continuidad visual** es la coherencia lógica entre planos consecutivos par
 - **Viñeta 4 (PP — 4 s):** Taza blanca humeante en primer plano, fondo cálido desenfocado; espacio libre en tercio inferior para título final.
 
 *Observa cómo los 4 planos varían en escala (PG → PD → PM → PP), mantienen la misma luz cálida y el mismo objeto puente (la taza blanca).*
+
+
+#### Profundización aplicada: Storyboard rápido en bocetos simples antes de gastar créditos de video
+
+Una creadora evitaba hacer *storyboards* porque "no sabía dibujar bien". Como resultado, sus primeros videos tenían saltos bruscos de dirección (un personaje caminaba hacia la derecha en el plano 2 y repentinamente hacia la izquierda en el plano 3) y repetían el mismo plano medio cinco veces seguidas. Cuando empezó a trazar viñetas sencillas con figuras de palitos y flechas de dirección de mirada y cámara antes de abrir la IA, detectó al instante errores de eje, variedad de escalas (plano general, medio, detalle) y continuidad visual, logrando montajes mucho más fluidos y cinematográficos.
+
+#### Matriz comparativa y criterios de decisión: Escala básica de encuadres y continuidad en storyboard
+
+Alternar conscientemente la distancia de cámara evita monotonía y guía la emoción del espectador:
+
+| Encuadre | Qué muestra | Función narrativa en storyboard |
+| :--- | :--- | :--- |
+| Plano general (PG) | Entorno completo y ubicación del sujeto | Sitúa época, espacio y escala atmosférica |
+| Plano medio (PM) | Sujeto de cintura para arriba y gesto corporal | Conduce acción principal y relación con el espacio |
+| Primer plano (PP) | Rostro y mirada con alta cercanía | Transmite emoción íntima, duda o decisión |
+| Plano detalle (PD) | Objeto pequeño, mano, reloj, pista clave | Subraya símbolos y facilita cortes limpios entre escenas |
+
+#### Análisis paso a paso en la práctica: Diseño de un storyboard útil en cuatro reglas prácticas
+
+1. **Claridad funcional antes que dibujo bonito:** figuras geométricas simples, horizonte y flechas bastan para validar encuadre y movimiento.
+2. **Respetar la regla del eje (180°) y dirección de movimiento:** si un sujeto avanza de izquierda a derecha, mantén esa dirección en planos consecutivos salvo transición explícita.
+3. **Evitar cortes entre planos demasiado parecidos:** alterna escalas (por ejemplo, de PG a PM o de PM a PD) para que cada corte se sienta intencional.
+4. **Revisar la secuencia completa en miniatura:** recorre tus viñetas en orden leyendo el guion en voz alta antes de generar el primer fotograma.
+
+#### Reflexión guiada y autochequeo
+
+En tu storyboard tienes cuatro planos medios frontales consecutivos del mismo personaje exactamente a la misma distancia. ¿Qué efecto visual incómodo producirá al editarlos y cómo lo corregirías?
+
+**Análisis guiado:** Producirá saltos visuales abruptos (*jump cuts* accidentales) y monotonía visual que además delatan pequeñas variaciones del rostro generado por IA entre clips. Se corrige variando escala y ángulo: abrir en plano medio, cortar a un plano detalle de lo que hace o mira, pasar a un primer plano ligeramente angulado y cerrar en un plano más abierto.
 
 #### 6. Errores frecuentes o confusiones
 - **Saltarse el storyboard por "no saber dibujar":** Un rectángulo con la proporción correcta (vertical u horizontal), tres líneas simples y una flecha ya evitan errores graves de encuadre.

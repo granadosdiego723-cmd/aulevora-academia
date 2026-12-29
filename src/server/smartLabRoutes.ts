@@ -1,4 +1,4 @@
-import type { Express } from 'express';
+import type { Express, RequestHandler } from 'express';
 import { GoogleGenAI } from '@google/genai';
 import { getModuleLab } from '../data/moduleLabs/index.ts';
 import {
@@ -6,7 +6,16 @@ import {
   evaluateMicroPracticeDeterministic,
   type SmartLabHelpLevel,
 } from '../lib/smartLabEngine.ts';
-import { requireAuth } from './firebaseAuthVerify.ts';
+import {
+  COLLECTION_TO_CATALOG_ID,
+  resolveInternalCourseCode,
+} from './collectionQuizEngine.ts';
+import {
+  firestoreRestGet,
+  readFsString,
+  requireAuth as defaultRequireAuth,
+  type AuthenticatedRequest,
+} from './firebaseAuthVerify.ts';
 
 const SMART_LAB_GEMINI_MODEL = 'gemini-2.5-flash';
 
@@ -17,7 +26,59 @@ function hasRealGeminiKey(): boolean {
 
 const VALID_HELP_LEVELS = new Set<SmartLabHelpLevel>(['pista', 'paso', 'ejemplo', 'mejorar']);
 
-export function registerSmartLabRoutes(app: Express): void {
+export interface SmartLabRouteDeps {
+  requireAuth?: RequestHandler;
+  checkInstructorCourseAssignment?: (
+    instructorUid: string,
+    catalogCourseId: string,
+    bearerToken: string
+  ) => Promise<boolean>;
+  checkStudentCourseAuthorization?: (
+    studentUid: string,
+    catalogCourseId: string,
+    bearerToken: string
+  ) => Promise<boolean>;
+}
+
+async function defaultCheckInstructorCourseAssignment(
+  instructorUid: string,
+  catalogCourseId: string,
+  bearerToken: string
+): Promise<boolean> {
+  try {
+    const assignmentDoc = await firestoreRestGet(
+      `instructorAssignments/${instructorUid}_${catalogCourseId}`,
+      bearerToken
+    );
+    return Boolean(assignmentDoc && readFsString(assignmentDoc, 'status') === 'active');
+  } catch {
+    return false;
+  }
+}
+
+async function defaultCheckStudentCourseAuthorization(
+  studentUid: string,
+  catalogCourseId: string,
+  bearerToken: string
+): Promise<boolean> {
+  try {
+    const authDoc = await firestoreRestGet(
+      `users/${studentUid}/authorizedCourses/${catalogCourseId}`,
+      bearerToken
+    );
+    return Boolean(authDoc && readFsString(authDoc, 'status') === 'active');
+  } catch {
+    return false;
+  }
+}
+
+export function registerSmartLabRoutes(app: Express, deps: SmartLabRouteDeps = {}): void {
+  const requireAuth = deps.requireAuth ?? defaultRequireAuth;
+  const checkInstructorCourseAssignment =
+    deps.checkInstructorCourseAssignment ?? defaultCheckInstructorCourseAssignment;
+  const checkStudentCourseAuthorization =
+    deps.checkStudentCourseAuthorization ?? defaultCheckStudentCourseAuthorization;
+
   app.get('/api/smart-labs/status', (_req, res) => {
     const aiConfigured = hasRealGeminiKey();
     res.json({
@@ -27,8 +88,17 @@ export function registerSmartLabRoutes(app: Express): void {
     });
   });
 
-  app.post('/api/smart-labs/feedback', requireAuth, async (req, res) => {
+  app.post('/api/smart-labs/feedback', requireAuth, async (req: AuthenticatedRequest, res) => {
     try {
+      const rbac = req.rbac!;
+      if (rbac.status === 'suspended') {
+        res.status(403).json({
+          error: 'Tu cuenta se encuentra suspendida. Contacta a la administración de AULEVORA.',
+          code: 'ACCOUNT_SUSPENDED',
+        });
+        return;
+      }
+
       const courseCode = typeof req.body?.courseCode === 'string' ? req.body.courseCode.trim() : '';
       const moduleDocKey =
         typeof req.body?.moduleDocKey === 'string' ? req.body.moduleDocKey.trim() : '';
@@ -45,6 +115,42 @@ export function registerSmartLabRoutes(app: Express): void {
         return;
       }
 
+      const internalCode = resolveInternalCourseCode(courseCode);
+      if (!internalCode) {
+        res.status(404).json({ error: 'Curso no encontrado en el catálogo oficial de AULEVORA.' });
+        return;
+      }
+
+      // Per-course paywall & RBAC authorization check
+      if (rbac.role !== 'SUPER_ADMIN') {
+        const catalogCourseId = COLLECTION_TO_CATALOG_ID[internalCode];
+        let authorized = false;
+
+        if (rbac.role === 'INSTRUCTOR') {
+          authorized = await checkInstructorCourseAssignment(
+            rbac.uid,
+            catalogCourseId,
+            rbac.bearerToken
+          );
+        }
+        if (!authorized) {
+          authorized = await checkStudentCourseAuthorization(
+            rbac.uid,
+            catalogCourseId,
+            rbac.bearerToken
+          );
+        }
+
+        if (!authorized) {
+          res.status(403).json({
+            error:
+              'Aún no tienes autorización activa en este curso para utilizar el laboratorio guiado.',
+            code: 'COURSE_NOT_AUTHORIZED',
+          });
+          return;
+        }
+      }
+
       if (studentResponse.length > 1500) {
         res.status(400).json({
           error: 'Tu práctica es demasiado extensa para una micropráctica (máximo 1500 caracteres).',
@@ -52,7 +158,7 @@ export function registerSmartLabRoutes(app: Express): void {
         return;
       }
 
-      const lab = getModuleLab(courseCode, moduleDocKey);
+      const lab = getModuleLab(internalCode, moduleDocKey);
       if (!lab) {
         res.status(404).json({ error: 'Micropráctica no encontrada para ese módulo.' });
         return;

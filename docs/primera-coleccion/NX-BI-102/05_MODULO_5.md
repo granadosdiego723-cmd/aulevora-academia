@@ -70,6 +70,34 @@ Para un principiante, un lanzamiento exitoso de **30 días** no depende de "hace
 - *(Ejemplo didáctico)* **Lanzamiento controlado de "Taller Raíz y Papel" (Mérida):**
   - Semana 1: Fotos con luz natural y catálogo en WhatsApp Business. Semana 2: Aviso a entrevistados y docentes conocidos. Semana 3: Entrega de primer lote piloto de 12 libretas personalizadas. Semana 4: 8 reseñas reales recopiladas con autorización y ajuste del empaque para envíos foráneos.
 
+
+#### Profundización aplicada: Plan de lanzamiento de 30 días sin presupuesto millonario para un curso de costura
+
+Una modista en Toluca quiso lanzar un taller práctico sabatino de arreglos y confección básica ($1,200 MXN por cuatro sesiones) con cupo piloto de 12 lugares. En vez de anunciarlo de sorpresa tres días antes del inicio, ejecutó un plan ordenado de 30 días: Días 1–10 (pre-lanzamiento: mostró preparativos reales, resolvió dudas en video y abrió lista prioritaria sin compromiso); Días 11–20 (apertura piloto: contactó primero a la lista con cupo transparente y pruebas de proyectos reales que lograrían); Días 21–30 (cierre y bienvenida: resolvió objeciones frecuentes, confirmó pagos y entregó guía previa a las 12 inscritas). Llenó el 100 % del cupo piloto con calma y cero improvisación.
+
+#### Matriz comparativa y criterios de decisión: Lanzamiento sorpresivo de un día frente a lanzamiento escalonado en 30 días
+
+Preparar atención y resolver dudas antes de abrir ventas multiplica la conversión de cualquier emprendimiento:
+
+| Fase de 30 días | Enfoque principal | Acciones clave concretas |
+| :--- | :--- | :--- |
+| Días 1–10: Pre-lanzamiento | Calentar interés y validar objeciones | Mostrar proceso, problema que resuelves y abrir lista de espera |
+| Días 11–20: Apertura piloto | Cerrar primeros clientes fundadores | Contacto directo a interesados, oferta clara y prueba social temprana |
+| Días 21–30: Consolidación | Entregar impecablemente y documentar | Cumplir al 100 %, recabar testimonios reales y ajustar detalles |
+
+#### Análisis paso a paso en la práctica: Ejecución ordenada de tu lanzamiento de 30 días en cuatro pasos
+
+1. **Fijar fecha de apertura y cupo piloto realista** que puedas atender con excelencia.
+2. **Preparar con antelación tus piezas base** (catálogo, preguntas frecuentes, link de pago y mensajes de seguimiento).
+3. **Activar primero tu círculo cercano y red relevante** sin presión incómoda, pidiendo conexiones con personas que sí tengan el problema.
+4. **Registrar cada objeción escuchada durante los 30 días** para afinar precios, explicación o entrega.
+
+#### Reflexión guiada y autochequeo
+
+Anuncias tu nuevo negocio por primera vez un viernes por la noche esperando vender veinte unidades el sábado por la mañana, y al ver solo dos consultas concluyes que "el negocio no sirve". ¿Qué error de planificación cometiste?
+
+**Análisis guiado:** Omitiste la fase de pre-lanzamiento, construcción de confianza y resolución de objeciones. Los compradores necesitan exposición repetida, claridad y prueba antes de abrir su cartera; evaluar un negocio tras 12 horas sin preparación invalida el experimento.
+
 #### 6. Errores frecuentes o confusiones
 - **Aceptar más pedidos de los que puedes cumplir bien:** Vender 50 unidades cuando solo puedes fabricar 15 genera retrasos y clientes insatisfechos que frenan el boca a boca.
 - **Esperar ventas pasivas sin conversar con nadie:** Publicar una sola imagen en una cuenta recién creada rara vez genera pedidos solos; el lanzamiento inicial requiere conversaciones directas, seguimiento amable y presencia activa en comunidades pertinentes.
@@ -116,6 +144,34 @@ El mecanismo para sostener ese progreso es el **ciclo Construir → Medir → Ap
   - *Diagnóstico:* Al revisar los chats, vio que 11 personas dejaron de responder al preguntar si debían llevar la laptop a un taller lejano.
   - *Iteración aplicada en Semana 3:* Incorporó recolección y entrega programada en un radio de 3 km (ajustando el precio en $80 MXN para cubrir traslado).
   - *Resultado hipotético Semana 3–4:* Recibió 18 consultas y cerró 7 servicios (tasa de cierre: 38.9 %), con 3 reseñas de cinco estrellas en Google Maps.
+
+
+#### Profundización aplicada: Decisión basada en aprendizaje validado: iterar el formato en vez de abandonar todo
+
+Dos emprendedores lanzaron un kit físico de huerto urbano en $690 MXN y tras un mes lograron 90 conversaciones pero solo 6 ventas. Al revisar sus datos tempranos y encuestar a quienes no compraron, hallaron un aprendizaje validado claro: la gente quería cultivar especias en su cocina, pero $690 MXN parecía alto para una primera prueba y temían que se murieran las plantas. En lugar de abandonar el negocio o insistir terco con el mismo kit, iteraron su oferta: crearon un kit de inicio de 3 hierbas en $295 MXN con tarjeta QR de guía de riego semanal. La conversión saltó del 6 % al 24 % y la mitad compró después semillas adicionales.
+
+#### Matriz comparativa y criterios de decisión: Cuándo perseverar, cuándo iterar y cuándo pivotar con evidencia
+
+Distinguir una falla menor de ejecución de una falla estructural de mercado ahorra meses de desgaste:
+
+| Señal de evidencia temprana | Interpretación probable | Decisión recomendada |
+| :--- | :--- | :--- |
+| Alto interés, buenas ventas y clientes satisfechos | Encaje validado | Perseverar y optimizar adquisición y operación |
+| Mucho interés en el problema pero baja compra por precio/formato | Problema real con oferta mejorable | **Iterar** empaque, precio, mensaje o canal manteniendo el núcleo |
+| Cero tracción repetida pese a 3 ajustes distintos de oferta | Supuesto central de mercado inválido | **Pivotar** hacia otro segmento, problema adyacente o modelo |
+
+#### Análisis paso a paso en la práctica: Ritual de aprendizaje validado al cerrar tus primeros 30 días
+
+1. **Separar métricas de vanidad (vistas/likes) de métricas de aprendizaje** (tasa de respuesta, cotizaciones, conversión y recompra).
+2. **Entrevistar tanto a quienes compraron como a quienes casi compran y se detuvieron.**
+3. **Cambiar una hipótesis grande a la vez** para saber qué ajuste produjo la mejora.
+4. **Fijar una fecha de revisión honesta** para decidir con datos y sin apego emocional ciego si iteras o pivotas.
+
+#### Reflexión guiada y autochequeo
+
+¿Cuál es la diferencia práctica entre un pivote inteligente basado en datos y cambiar de idea de negocio cada semana por impaciencia?
+
+**Análisis guiado:** Un pivote inteligente conserva el aprendizaje acumulado con clientes reales y cambia deliberadamente una pieza estructural (segmento, canal o modelo) tras probar seriamente una hipótesis; cambiar cada semana por impulso no deja tiempo suficiente para recolectar evidencia ni aprender nada transferible.
 
 #### 6. Errores frecuentes o confusiones
 - **Medir veinte indicadores complejos y no leer ninguno:** Con 4 o 5 métricas accionables actualizadas cada viernes es más que suficiente para tomar decisiones inteligentes.
@@ -164,6 +220,35 @@ Además de ordenar tu plan en papel, la sostenibilidad de un emprendimiento en s
   - Viernes (18:00 a 19:30 h): Registro de cobros y gastos en Google Sheets, revisión de tasa de cierre y preparación de 2 contenidos educativos cortos para la siguiente semana.
   - Sábado por la mañana (1 hora): Diagnósticos iniciales gratuitos para nuevos interesados.
   - Domingo: Descanso completo con mensaje automático de horario en WhatsApp Business.
+
+
+#### Profundización aplicada: Dossier de lanzamiento vivo que ordenó la operación de un negocio unipersonal
+
+Un emprendedor de diseño web para pequeños consultorios tenía precios en un chat, guiones de venta en su cabeza, costos en recibos sueltos y metas difusas. Al integrar su Dossier de Lanzamiento en un único documento operativo limpio —resumen del negocio, *buyer persona*, propuesta de valor, costos y punto de equilibrio en MXN, mapa de canales, plan de 30 días y ritual semanal de indicadores—, ganó claridad ejecutiva, pudo delegar tareas puntuales a un colaborador externo y sostuvo el proyecto con salud mental y financiera.
+
+#### Matriz comparativa y criterios de decisión: Operación improvisada en la cabeza frente a Dossier de Lanzamiento integrado
+
+Documentar las piezas esenciales de tu emprendimiento te permite tomar decisiones serenas y sostener el proyecto a largo plazo:
+
+| Elemento del Dossier | Beneficio operativo inmediato |
+| :--- | :--- |
+| Identidad, cliente y propuesta | Mantiene coherencia en ventas, redes y servicio |
+| Números base (costos, margen, equilibrio) | Impide vender a pérdida o gastar sin liquidez |
+| Ecosistema y plan de 30 días | Traduce estrategia en tareas semanales ejecutables |
+| Indicadores y rutina sostenible | Protege continuidad evitando agotamiento del fundador |
+
+#### Análisis paso a paso en la práctica: Mantenimiento sostenible del emprendimiento en cuatro hábitos
+
+1. **Dedicar 30 minutos cada lunes a revisar tu tablero:** ventas, efectivo en caja, prospectos activos y entregas pendientes.
+2. **Proteger tiempo semanal para ventas y marketing,** incluso cuando estés ocupado atendiendo clientes (evita la montaña rusa de ingresos).
+3. **Reiniciar metas cada 90 días** actualizando tu Dossier con aprendizajes reales.
+4. **Cuidar márgenes y descanso:** un emprendimiento que destruye tu salud o tus finanzas personales no es sostenible.
+
+#### Reflexión guiada y autochequeo
+
+¿Por qué muchos emprendedores independientes sufren ciclos de "un mes saturado de trabajo y al mes siguiente cero clientes nuevos"?
+
+**Análisis guiado:** Porque mientras tienen pedidos dejan por completo de prospectar, publicar y dar seguimiento a interesados, y solo retoman la comercialización cuando se quedan vacíos. Integrar una rutina semanal fija de visibilidad y seguimiento en el Dossier suaviza esos altibajos.
 
 #### 6. Errores frecuentes o confusiones
 - **Entregar apartados desconectados en el dossier:** Por ejemplo, prometer entrega nacional en el Canvas pero olvidar el costo de envío en la tabla de costos del Módulo 3.

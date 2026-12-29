@@ -20,6 +20,7 @@ import {
   type AuthenticatedRequest,
   type FirestoreCommitWrite,
   type FirestoreRestDocument,
+  type FirestoreRestValue,
 } from './firebaseAuthVerify.ts';
 import type {
   SalesAccessStatus,
@@ -241,7 +242,12 @@ function mapPaymentToAccessStatus(
     if (currentAccessStatus === 'acceso_concedido') return 'acceso_concedido';
     return 'pago_confirmado';
   }
-  if (paymentStatus === 'rejected') return 'pago_pendiente';
+  if (paymentStatus === 'rejected') {
+    if (currentAccessStatus === 'acceso_concedido' || currentAccessStatus === 'acceso_revocado') {
+      return 'acceso_revocado';
+    }
+    return 'pago_pendiente';
+  }
   return 'pago_pendiente';
 }
 
@@ -1346,47 +1352,128 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
         const nextAccessStatus = mapPaymentToAccessStatus(paymentStatus, currentAccessStatus);
         const studentEmail = readFsString(existing, 'studentEmail') || '';
         const courseCode = readFsString(existing, 'courseCode') || '';
+        const linkedStudentUid = readFsString(existing, 'linkedStudentUid') || '';
+        const courseId = readFsString(existing, 'courseId') || '';
+
+        const shouldRevokeActiveAccess =
+          paymentStatus === 'refunded' ||
+          paymentStatus === 'rejected' ||
+          ((paymentStatus === 'pending' || paymentStatus === 'in_review') &&
+            currentAccessStatus === 'acceso_concedido');
+
+        let accessRevoked = false;
+        const revocationWrites: FirestoreCommitWrite[] = [];
+
+        if (
+          shouldRevokeActiveAccess &&
+          linkedStudentUid &&
+          courseId &&
+          SAFE_ID_REGEX.test(linkedStudentUid) &&
+          SAFE_ID_REGEX.test(courseId)
+        ) {
+          const existingAuth = await fsGet(
+            `users/${linkedStudentUid}/authorizedCourses/${courseId}`,
+            rbac.bearerToken
+          );
+          if (existingAuth && readFsString(existingAuth, 'status') === 'active') {
+            accessRevoked = true;
+            const revokeMask = { fieldPaths: ['status', 'grantedBy'] };
+            revocationWrites.push(
+              {
+                currentDocument: { exists: true },
+                update: {
+                  name: firestoreDocName(`users/${linkedStudentUid}/authorizedCourses/${courseId}`),
+                  fields: {
+                    status: toFsString('revoked'),
+                    grantedBy: toFsString(rbac.email),
+                  },
+                },
+                updateMask: revokeMask,
+                updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+              },
+              {
+                currentDocument: { exists: true },
+                update: {
+                  name: firestoreDocName(`courses/${courseId}/authorizations/${linkedStudentUid}`),
+                  fields: {
+                    status: toFsString('revoked'),
+                    grantedBy: toFsString(rbac.email),
+                  },
+                },
+                updateMask: revokeMask,
+                updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+              }
+            );
+          }
+        }
+
+        const saleUpdateFields: Record<string, FirestoreRestValue> = {
+          paymentStatus: toFsString(paymentStatus),
+          accessStatus: toFsString(nextAccessStatus),
+          paymentReference: toFsString(paymentReference),
+          paymentMethod: toFsString(paymentMethod),
+          exemptionAuthorized: toFsBool(exemptionAuthorized),
+          notes: toFsString(notes),
+          reviewedBy: toFsString(rbac.email),
+        };
+        const saleUpdateFieldPaths = [
+          'paymentStatus',
+          'accessStatus',
+          'paymentReference',
+          'paymentMethod',
+          'exemptionAuthorized',
+          'notes',
+          'reviewedBy',
+        ];
+        const saleUpdateTransforms: Array<{ fieldPath: string; setToServerValue: 'REQUEST_TIME' }> =
+          [
+            { fieldPath: 'reviewedAt', setToServerValue: 'REQUEST_TIME' },
+            { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+          ];
+
+        if (accessRevoked) {
+          saleUpdateFields.revokedBy = toFsString(rbac.email);
+          saleUpdateFieldPaths.push('revokedBy');
+          saleUpdateTransforms.push({ fieldPath: 'revokedAt', setToServerValue: 'REQUEST_TIME' });
+        }
 
         const writes: FirestoreCommitWrite[] = [
           {
             currentDocument: { exists: true },
             update: {
               name: firestoreDocName(`salesRequests/${requestId}`),
-              fields: {
-                paymentStatus: toFsString(paymentStatus),
-                accessStatus: toFsString(nextAccessStatus),
-                paymentReference: toFsString(paymentReference),
-                paymentMethod: toFsString(paymentMethod),
-                exemptionAuthorized: toFsBool(exemptionAuthorized),
-                notes: toFsString(notes),
-                reviewedBy: toFsString(rbac.email),
-              },
+              fields: saleUpdateFields,
             },
             updateMask: {
-              fieldPaths: [
-                'paymentStatus',
-                'accessStatus',
-                'paymentReference',
-                'paymentMethod',
-                'exemptionAuthorized',
-                'notes',
-                'reviewedBy',
-              ],
+              fieldPaths: saleUpdateFieldPaths,
             },
-            updateTransforms: [
-              { fieldPath: 'reviewedAt', setToServerValue: 'REQUEST_TIME' },
-              { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
-            ],
+            updateTransforms: saleUpdateTransforms,
           },
+          ...revocationWrites,
           makeAuditLogWrite({
             actorUid: rbac.uid,
             actorEmail: rbac.email,
             action: 'SALES_PAYMENT_UPDATED',
             targetCollection: 'salesRequests',
             targetId: requestId,
-            summary: `Pago ${paymentStatus} para ${studentEmail} en ${courseCode} (ref: ${paymentReference || 'sin ref'})`,
+            summary: `Pago ${paymentStatus} para ${studentEmail} en ${courseCode} (ref: ${paymentReference || 'sin ref'})${
+              accessRevoked ? ' — acceso activo revocado automáticamente' : ''
+            }`,
           }),
         ];
+
+        if (accessRevoked) {
+          writes.push(
+            makeAuditLogWrite({
+              actorUid: rbac.uid,
+              actorEmail: rbac.email,
+              action: 'SALES_ACCESS_REVOKED',
+              targetCollection: 'salesRequests',
+              targetId: requestId,
+              summary: `Acceso revocado automáticamente tras pago "${paymentStatus}" para ${studentEmail} en ${courseCode} (progreso histórico preservado)`,
+            })
+          );
+        }
 
         await fsCommit(writes, rbac.bearerToken);
         res.json({
@@ -1395,6 +1482,7 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
           paymentStatus,
           accessStatus: nextAccessStatus,
           reviewedBy: rbac.email,
+          accessRevoked,
         });
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'No se pudo actualizar el estado del pago.';

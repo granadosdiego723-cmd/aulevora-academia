@@ -82,6 +82,34 @@ El modelo más claro y versátil para tu primera novela es la **estructura en tr
   - **Acto II (Capítulos 3–6):** Mateo contacta a Elena, nieta de don Anselmo. Investigan el archivo notarial (complicaciones). En el **punto medio**, hallan un plano original que demuestra que el taller mismo se edificó sobre el terreno en disputa, pero un incendio en la bodega destruye parte de los documentos y su tío Raúl corta relación con él (crisis).
   - **Acto III (Capítulos 7–8):** Mateo reconstruye la segunda pista oculta en la maquinaria del reloj y la presenta públicamente ante el notario y Salgado, renunciando a quedarse con el predio entero para proponer un acuerdo justo con Elena (clímax). Meses después, el taller reabre en sociedad transparente y el reloj de 1912 vuelve a dar la hora (resolución).
 
+
+#### Profundización aplicada: Diagnóstico del "valle del segundo acto" en un manuscrito de 18 capítulos
+
+Un novelista terminó un primer acto emocionante y tenía claro el desenlace, pero entre los capítulos 6 y 13 sus personajes daban vueltas repitiendo conversaciones sin avanzar: el clásico hundimiento del segundo acto. Al revisar la estructura en tres actos y el punto medio (*midpoint*), reordenó ese tramo central con causalidad estricta ("pero / por lo tanto" en vez de "y luego"): introdujo un giro de punto medio que cambió la meta del protagonista de defensiva a activa y cerró el acto 2 con una pérdida real que obligaba a replantear todo antes del clímax.
+
+#### Matriz comparativa y criterios de decisión: Arquitectura clásica en tres actos y función de cada punto de giro
+
+La estructura no es una jaula mecánica, sino la columna vertebral que sostiene tensión y satisfacción emocional:
+
+| Bloque estructural | Proporción orientativa | Función dramática indispensable |
+| :--- | :--- | :--- |
+| Acto I: Planteamiento y detonante | ~20–25 % | Mundo ordinario, promesa, incidente incitador y cruce sin retorno |
+| Acto II: Desarrollo, punto medio y crisis | ~50 % | Obstáculos crecientes, revelación de punto medio y derrota aparente |
+| Acto III: Clímax y desenlace | ~25–30 % | Decisión definitiva bajo máxima presión y nueva realidad resultante |
+
+#### Análisis paso a paso en la práctica: Prueba estructural de causalidad en cuatro pasos
+
+1. **Aplicar la prueba "pero / por lo tanto":** cada gran bloque debe ser consecuencia o choque del anterior, no una suma accidental de episodios.
+2. **Asegurar un punto medio con peso real:** alrededor de la mitad de la novela algo debe elevar la apuesta o revelar una verdad decisiva.
+3. **Ganar el clímax con semillas previas:** la solución final debe apoyarse en recursos y aprendizaje sembrados antes, nunca en azar.
+4. **Dejar un desenlace breve y resonante** que muestre el eco emocional de la transformación vivida.
+
+#### Reflexión guiada y autochequeo
+
+Si al revisar tu borrador descubres que el protagonista resuelve el clímax final exactamente igual a como habría actuado en el capítulo 1 sin haber cambiado ni arriesgado nada, ¿qué señal estructural te da esto?
+
+**Análisis guiado:** Indica que el segundo acto no ejerció presión suficiente ni forzó transformación real en el protagonista. Conviene subir el costo del conflicto central para que el desenlace exija una decisión valiente imposible al comienzo de la historia.
+
 #### 6. Errores frecuentes o confusiones
 - **El "valle caído" del Acto II:** Escribir varios capítulos intermedios donde los personajes solo conversan o dan vueltas sin que suba la dificultad ni cambie nada.
 - **Resolver el clímax con un golpe de suerte (*deus ex machina*):** Hacer que un desconocido aparezca mágicamente en el último capítulo con la solución. El clímax debe nacer de decisiones y pistas sembradas previamente.
@@ -132,6 +160,34 @@ La mayoría de las escenas narrativas siguen un ciclo sencillo de tres pasos:
   - **Capítulo 1 (El aviso en la boya):** Valeria registra una caída anómala de temperatura marina frente a Ensenada. Intenta enviar la alerta automática, **pero** el sistema corporativo bloquea la transmisión por "revisión de gerencia". *Cambio:* de rutina técnica a alarma contenida.
   - **Capítulo 2 (La puerta cerrada):** Valeria lleva los gráficos impresos al director Ramiro Ibáñez. Él le explica que detener el puerto arruinaría a trescientas familias y le exige esperar siete días, **pero** esa misma noche Tomás, el pescador veterano, le muestra peces de aguas profundas varados en la playa. *Cambio:* la amenaza deja de ser una gráfica y se vuelve real.
   - **Capítulo 3 (Dos caminos):** Valeria y Tomás discuten si filtrar los datos a la prensa o alertar primero a las cooperativas pesqueras. Mientras preparan copias, un supervisor confisca el servidor de la estación. *Cambio:* ya no tienen respaldo oficial; deben actuar con los registros manuales antes del amanecer.
+
+
+#### Profundización aplicada: Uso de escaleta flexible por fichas para destrabar una novela de 22 capítulos
+
+Una escritora "brújula" (que escribía sin plan previo) abandonó dos novelas en la página 80 al perder el hilo de subtramas; luego intentó un esquema rígido de cuarenta páginas que le quitó toda emoción al redactar. Encontró el equilibrio en una escaleta flexible de capítulos basada en fichas breves: para cada capítulo definía únicamente objetivo de escena, conflicto central, giro/resultado y qué cambia al cerrar, dejando total libertad creativa para diálogos y hallazgos durante la escritura. Terminó su primer manuscrito completo en cinco meses.
+
+#### Matriz comparativa y criterios de decisión: Escena bien estructurada frente a capítulo de mero tránsito
+
+Cada capítulo existe para mover trama, revelar carácter o tensar relaciones; si nada cambia al final, sobra o debe fusionarse:
+
+| Elemento del capítulo | Capítulo flojo de relleno | Capítulo diseñado con escaleta viva |
+| :--- | :--- | :--- |
+| Apertura | Descripción larga desconectada del conflicto | Ancla rápido personaje, lugar y pregunta activa |
+| Conflicto de escena | Conversación amable sin fricción ni objetivo | Choque de metas, secreto, urgencia o duda real |
+| Cambio de polaridad | Termina en el mismo estado emocional que inició | Termina en un valor nuevo (éxito con costo, revelación o revés) |
+
+#### Análisis paso a paso en la práctica: Diseño de una escaleta de capítulos útil en cuatro pasos
+
+1. **Dividir la novela en 3 actos y 6 a 8 hitos mayores** antes de detallar capítulos individuales.
+2. **Definir en 3 líneas el propósito de cada capítulo** verificando qué cambia al final respecto a su inicio.
+3. **Intercalar subtramas y respiros rítmicos** de forma intencional para evitar monotonía emocional.
+4. **Tratar la escaleta como documento vivo:** si durante la escritura descubres una escena mucho mejor, ajusta los capítulos siguientes con coherencia.
+
+#### Reflexión guiada y autochequeo
+
+Tienes un capítulo entero donde dos personajes desayunan y resumen durante diez páginas lo que el lector ya vio en los capítulos 1 y 2 sin que ocurra nada nuevo. ¿Qué deberías hacer con ese capítulo en tu escaleta?
+
+**Análisis guiado:** Eliminarlo o integrarle un conflicto activo nuevo (por ejemplo, una sospecha oculta o una decisión urgente que cambie la alianza entre ambos). Repetir información ya conocida frena el ritmo y aburre al lector.
 
 #### 6. Errores frecuentes o confusiones
 - **Capítulos de puro relleno o transición:** Dedicar un capítulo completo a que dos personajes desayunen y resuman lo que el lector ya leyó en el capítulo anterior.
@@ -191,6 +247,34 @@ La continuidad garantiza que los detalles coincidan de principio a fin: fechas, 
 - *(Ejemplo didáctico — Error de salto de cabeza vs. tercera persona limitada limpia):*
   - *Con salto de cabeza (confuso):* "Mateo observó a su tío con desconfianza. Raúl pensó que su sobrino jamás entendería los sacrificios de 1912 y temió perder la casa."
   - *Tercera persona limitada coherente (desde Mateo):* "Mateo observó a su tío con desconfianza. Raúl evitó mirarlo a los ojos y apretó las llaves de la bodega hasta ponerse pálido."
+
+
+#### Profundización aplicada: Corrección de saltos accidentales de punto de vista ("salto de cabezas")
+
+En una escena de discusión familiar, el manuscrito comenzaba narrando los pensamientos internos de la madre en tercera persona limitada y, en el párrafo siguiente dentro de la misma escena, saltaba repentinamente a los pensamientos secretos del hijo y luego de la vecina (*head-hopping*). El lector perdía anclaje emocional y cercanía. Al elegir un único punto de vista focalizado por escena (la madre) y mostrar las emociones del hijo únicamente a través de su voz, postura y gestos observables, la escena ganó inmersión intensa, misterio y continuidad impecable.
+
+#### Matriz comparativa y criterios de decisión: Control de ritmo, punto de vista y continuidad narrativa
+
+Ritmo y perspectiva regulan la velocidad con que respira el lector y a través de qué conciencia experimenta la historia:
+
+| Recurso narrativo | Descuido común | Dominio profesional |
+| :--- | :--- | :--- |
+| Punto de vista (POV) | Saltar de mente en mente dentro de la misma escena | Un POV claro por escena/capítulo con filtro perceptivo fiel |
+| Ritmo sintáctico y escénico | Todo rápido sin respiro o todo lento y descriptivo | Oraciones breves en acción/tensión; cadencia amplia en reflexión |
+| Continuidad narrativa | Olvidar heridas, clima, edades o fechas entre capítulos | Hoja de continuidad (biblia de datos) actualizada capítulo a capítulo |
+
+#### Análisis paso a paso en la práctica: Control de tensión, POV y continuidad en cuatro prácticas
+
+1. **Filtrar todo por la mente del personaje focalizado:** solo narra lo que ese personaje puede ver, oír, saber o deducir en ese momento.
+2. **Modular el ritmo combinando escena y sumario:** dilata los instantes decisivos y resume en dos líneas los traslados rutinarios.
+3. **Cerrar capítulos con pregunta o resonancia abierta** que invite naturalmente a pasar la página.
+4. **Mantener una hoja de continuidad** con fechas, edades, nombres de lugares, objetos clave y líneas de tiempo.
+
+#### Reflexión guiada y autochequeo
+
+En una escena contada en primera persona por Elena, el narrador escribe: "Elena cerró la puerta sin saber que, detrás de ella, Marcos pensaba en traicionarla aquella misma noche". ¿Qué fallo técnico de punto de vista ocurrió?
+
+**Análisis guiado:** Ocurrió una ruptura del límite epistémico del narrador en primera persona (o tercera limitada): si la historia está anclada en Elena, el texto no puede acceder a los pensamientos privados de Marcos detrás de una puerta cerrada. Habría que mostrar una pista observable para Elena o cambiar de POV en una escena aparte.
 
 #### 6. Errores frecuentes o confusiones
 - **Saltar de mente en mente dentro de la misma escena (*head-hopping*):** Desorienta al lector y debilita la empatía con el protagonista.

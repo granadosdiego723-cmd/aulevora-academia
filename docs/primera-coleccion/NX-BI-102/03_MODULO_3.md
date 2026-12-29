@@ -79,6 +79,34 @@ Todo emprendimiento consume recursos para producir y entregar valor. Para tomar 
 - *(Ejemplo didáctico)* **"ProfeMate en Línea" (Querétaro):**
   - Al ser un servicio digital desde casa, sus costos variables por clase son casi nulos (energía eléctrica marginal o material en PDF), mientras que sus principales costos fijos son internet estable, amortización de la computadora y el valor por hora del docente.
 
+
+#### Profundización aplicada: El descubrimiento del "costo invisible" del propio tiempo en una diseñadora freelance
+
+Una emprendedora vendía tazas personalizadas en $130 MXN porque la taza en blanco, tinta y empaque le costaban $68 MXN, creyendo que ganaba $62 MXN netos por pieza. Al separar rigurosamente costos fijos (internet, electricidad del equipo, renta proporcional, software), costos variables (insumos, comisiones de pago, merma del 5 %) y asignar un valor real por hora a su propio trabajo (diseño, atención de mensajes, prensado y entrega), descubrió que en realidad estaba ganando menos de $28 MXN por hora. Al transparentar su estructura real y ofrecer paquetes corporativos desde 12 piezas a precio justo, volvió rentable su tiempo.
+
+#### Matriz comparativa y criterios de decisión: Clasificación esencial de costos y remuneración del emprendedor
+
+Omitir el valor de tu propio trabajo crea la ilusión peligrosa de un negocio rentable que en realidad solo te autoexplota:
+
+| Categoría de costo | Comportamiento al vender más | Ejemplos concretos |
+| :--- | :--- | :--- |
+| Costo variable unitario | Crece proporcionalmente con cada unidad vendida | Materia prima, empaque, comisión bancaria (3.5 %), envío subsidiado |
+| Costo fijo mensual | Se paga vendas 1 unidad o vendas 100 | Internet, suscripciones, renta, servicios, sueldo base asignado |
+| Valor de tu trabajo | Debe presupuestarse como costo real del negocio | Horas de producción, venta y administración valuadas en MXN/hora |
+
+#### Análisis paso a paso en la práctica: Cálculo honesto de tu estructura de costos en cuatro pasos
+
+1. **Listar cada insumo y comisión por unidad vendida** sin olvidar bolsas, etiquetas, merma ni comisiones de pasarelas de pago.
+2. **Sumar todos los gastos fijos mensuales** incluyendo herramientas digitales y un sueldo mínimo base realista por tu trabajo.
+3. **Medir horas reales invertidas en un pedido típico** durante una semana con cronómetro.
+4. **Separar finanzas personales y del negocio** para ver utilidad genuina y no confundir ventas con ganancia.
+
+#### Reflexión guiada y autochequeo
+
+Un emprendedor calcula el precio de sus pasteles sumando únicamente harina, huevos y caja ($140 MXN) y los vende en $180 MXN sin incluir gas, electricidad, desgaste de horno ni sus 3 horas de trabajo. ¿Qué pasará cuando necesite contratar ayuda o reponer equipo?
+
+**Análisis guiado:** Descubrirá que no tiene margen para pagar a un ayudante ni para reparar o reponer su horno; su negocio no puede crecer porque el precio solo sobrevivía subsidiando ocultamente su propio tiempo y equipo.
+
 #### 6. Errores frecuentes o confusiones
 - **Usar todo el dinero que entra por ventas como si fuera ganancia:** Si cobras $140 MXN por un frasco, $60 MXN pertenecen a reponer insumos y empaque; gastarlos en asuntos personales te deja sin capital para surtir el siguiente pedido.
 - **Asumir costos fijos altos desde el día uno:** Rentar un local o contratar suscripciones costosas antes de validar ventas eleva peligrosamente el riesgo de cerrar en pocos meses.
@@ -134,6 +162,34 @@ Con esos datos claros, dos indicadores sencillos se convierten en el tablero de 
     - Costos totales por 75 frascos: `$6,000 (fijos) + (75 × $60 variables) = $6,000 + $4,500 = $10,500 MXN`.
     - Saldo en punto de equilibrio: `$10,500 − $10,500 = $0 MXN` (con la remuneración base del emprendedor ya cubierta dentro de los $6,000 MXN). A partir del frasco 76, cada frasco aporta $80 MXN de utilidad neta para reinversión o ahorro del negocio.
 - **Prueba de realidad operativa:** Pregúntate siempre: *"¿Realmente puedo producir, empacar y vender 75 frascos al mes en mi tiempo disponible?"*. Si el punto de equilibrio te pide vender 500 unidades mensuales y solo puedes fabricar 100, el modelo no es viable así y debes ajustar precio, bajar costos fijos o cambiar el formato (por ejemplo, paquetes de 3 frascos).
+
+
+#### Profundización aplicada: Cálculo práctico de margen de contribución y punto de equilibrio en MXN
+
+Una tienda digital de cuadernos artesanales vendía cada pieza en $280 MXN con costo variable unitario de $120 MXN (papel, encuadernado, empaque y comisión de cobro), generando un margen de contribución de $160 MXN por cuaderno (57.1 % sobre precio de venta). Con costos fijos mensuales de $6,400 MXN (incluyendo herramientas, promoción básica y su asignación base), calculó su punto de equilibrio exacto: `$6,400 / $160 = 40 cuadernos al mes`. Saber que necesitaba vender 10 cuadernos por semana para cubrir todos sus costos fijos convirtió la ansiedad financiera en una meta comercial clara y accionable.
+
+#### Matriz comparativa y criterios de decisión: Conceptos financieros clave para fijar precios con rigor
+
+Confundir margen sobre costo con margen sobre precio de venta es uno de los errores más costosos al dar descuentos:
+
+| Indicador | Fórmula clara | Para qué sirve exactamente |
+| :--- | :--- | :--- |
+| Margen de contribución unitario | Precio de venta − Costo variable unitario | Dinero real que aporta cada venta para pagar costos fijos y utilidad |
+| Porcentaje de margen sobre venta | (Margen de contribución / Precio de venta) × 100 | Saber qué descuento máximo puedes ofrecer sin perder dinero |
+| Punto de equilibrio (unidades) | Costos fijos mensuales / Margen de contribución unitario | Volumen mínimo mensual necesario para no perder dinero |
+
+#### Análisis paso a paso en la práctica: Fijación profesional de precios en cuatro pasos
+
+1. **Calcular el piso absoluto de costo variable** más margen mínimo necesario.
+2. **Evaluar el valor percibido y referencias del mercado** para no cobrar por debajo de lo que vale tu diferenciación.
+3. **Calcular tu punto de equilibrio en unidades y en pesos MXN** verificando si ese volumen es alcanzable con tu capacidad real.
+4. **Simular antes de lanzar promociones:** un descuento del 20 % sobre un margen del 40 % obliga a vender el doble de unidades solo para ganar lo mismo.
+
+#### Reflexión guiada y autochequeo
+
+Vendes un servicio digital en $500 MXN con costo variable de $100 MXN y costos fijos mensuales de $8,000 MXN. ¿Cuál es tu margen de contribución unitario y cuántos servicios debes vender al mes para alcanzar el punto de equilibrio?
+
+**Análisis guiado:** Tu margen de contribución unitario es `$500 − $100 = $400 MXN`. Dividiendo tus costos fijos entre ese margen (`$8,000 / $400`), necesitas vender exactamente **20 servicios al mes** para cubrir todos tus costos y alcanzar el punto de equilibrio; a partir del servicio 21 generas utilidad neta.
 
 #### 6. Errores frecuentes o confusiones
 - **Fijar precios solo duplicando el costo de insumos sin mirar los costos fijos:** Puede ser insuficiente si tus costos fijos son altos o tu volumen mensual es pequeño.
@@ -192,6 +248,34 @@ El **flujo de efectivo** registra el dinero que **realmente entra** a tu caja y 
 | **Saldo final de caja** | **$3,100** | **$4,400** | **$6,400** |
 
 *Lectura práctica:* Arrancando con $2,500 MXN de capital propio y vendiendo bajo pedido (con anticipo del 50 %), el saldo de caja nunca cae en negativo y genera un fondo creciente para comprar insumos por volumen o formalizar el siguiente paso.
+
+
+#### Profundización aplicada: Por qué un negocio con ventas crecientes quebró por mal flujo de efectivo
+
+Un proveedor de regalos corporativos en Querétaro cerró un contrato grande por $60,000 MXN con excelente utilidad teórica, pero aceptó cobrar a 60 días mientras tuvo que pagar a sus proveedores de insumos al contado el día 1. Al día 30 no tuvo liquidez para pagar luz, empaques ni atender nuevos pedidos rentables. Aprendió la regla de oro del flujo de efectivo (*cash flow*): las ganancias en papel no pagan cuentas hoy; pedir anticipo del 50 % al confirmar pedidos, iniciar con capital semilla austero sin deudas tóxicas y formalizar progresivamente su alta fiscal en México (RFC, facturación CFDI y asesoría contable adecuada al régimen vigente) blindó su liquidez y le permitió trabajar con clientes empresariales serios.
+
+#### Matriz comparativa y criterios de decisión: Utilidad contable frente a flujo de efectivo real y formalidad inicial
+
+Cuidar el dinero disponible en caja y ordenar tu situación formal desde etapas tempranas evita crisis innecesarias:
+
+| Principio financiero | Error frecuente del principiante | Gestión sana desde el inicio |
+| :--- | :--- | :--- |
+| Flujo de efectivo (*cash flow*) | Dar crédito largo y pagar insumos al contado | Cobrar anticipos (50 %), controlar fechas y mantener reserva de liquidez |
+| Capital semilla realista | Endeudarse fuerte antes de validar demanda | Arrancar ligero, reinvertir utilidades y separar fondo de 2–3 meses |
+| Formalidad en México | Postergar RFC/facturación hasta perder un gran cliente | Orientación contable temprana (SAT, CFDI, aviso de privacidad y marca IMPI) |
+
+#### Análisis paso a paso en la práctica: Control semanal de flujo y formalidad responsable en cuatro pasos
+
+1. **Llevar calendario simple de entradas y salidas reales de efectivo** semana a semana en MXN.
+2. **Establecer políticas claras de cobro y anticipo** por escrito antes de iniciar producción o servicios.
+3. **Consultar a un contador en México** para elegir el régimen fiscal pertinente (por ejemplo, evaluando requisitos vigentes de RESICO u otros regímenes según tu actividad) y cumplir sin sobresaltos.
+4. **Revisar disponibilidad de nombre y registro de marca** ante el IMPI antes de invertir fuerte en empaques o publicidad.
+
+#### Reflexión guiada y autochequeo
+
+Un cliente corporativo te pide un pedido urgente que requiere $14,000 MXN en materiales hoy y te ofrece pagar el 100 % noventa días después de entregar, pero solo tienes $15,000 MXN totales en tu cuenta. ¿Qué riesgo crítico corres y qué condiciones negociarías?
+
+**Análisis guiado:** Corres riesgo inmediato de iliquidez total: cualquier imprevisto o retraso de pago paralizaría toda tu operación durante tres meses. Debes negociar un anticipo del 50 % al 60 % al confirmar el pedido (que cubra íntegros los materiales) y liquidación contra entrega o máximo a 15–30 días.
 
 #### 6. Errores frecuentes o confusiones
 - **Financiar un emprendimiento no validado con tarjeta de crédito:** Los intereses altos pueden hundir un proyecto antes de lograr sus primeras ventas estables (CONDUSEF, s. f.).

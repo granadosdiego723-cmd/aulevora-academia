@@ -25,6 +25,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
+  getSubtopicDidacticAngles,
   MarkdownArticle,
   splitMarkdownIntoSubtopics,
 } from '../components/MarkdownArticle';
@@ -57,6 +58,10 @@ import { FinalQuizExperience } from '../components/FinalQuizExperience';
 import { ModulePresentationCard } from '../components/ModulePresentationCard';
 import { getModulePresentation } from '../data/modulePresentations';
 import { extractStudentManualSections } from '../utils/courseDocParser';
+import {
+  parseModuleQuizFromMarkdown,
+  splitModuleDocumentAroundPartE,
+} from '../utils/moduleQuizParser';
 import type { PageRoute } from '../types/academy';
 
 interface CollectionDocMeta {
@@ -350,7 +355,8 @@ export function CollectionPage({
 
   // Idempotent visit tracking: records consulted subtopic ONLY once (no duplicate Firestore writes)
   useEffect(() => {
-    if (!user || !progress || progressLoading || !isModuleArea(activeArea)) return;
+    if (!user || !progress || progressLoading || accessLocked !== 'none' || !isModuleArea(activeArea))
+      return;
     const unitKey = makeCanonicalUnitKey(activeArea, activeSubtopicIdx);
     if (!unitKey || progress.visitedUnits.includes(unitKey)) return;
     void persistProgressUpdate({
@@ -358,7 +364,15 @@ export function CollectionPage({
       lastArea: activeArea,
       lastSubtopicIndex: activeSubtopicIdx,
     });
-  }, [user, progress, progressLoading, activeArea, activeSubtopicIdx, persistProgressUpdate]);
+  }, [
+    user,
+    progress,
+    progressLoading,
+    accessLocked,
+    activeArea,
+    activeSubtopicIdx,
+    persistProgressUpdate,
+  ]);
 
   const handleToggleSubtopicComplete = useCallback(
     (area: StudentViewArea, subtopicIndex: number) => {
@@ -640,11 +654,24 @@ export function CollectionPage({
 
   const handleSelectArea = useCallback(
     (area: StudentViewArea) => {
+      if (area !== activeArea) {
+        setActiveSubtopicIdx(0);
+        const nextDocKey =
+          area === 'OVERVIEW' || area === 'PROJECT_EVAL'
+            ? '00_MANUAL_GENERAL'
+            : area === 'RESOURCES'
+            ? '08_GLOSARIO_Y_BIBLIOGRAFIA'
+            : area;
+        if (nextDocKey !== backendDocKey) {
+          setDocLoading(true);
+          setDocMarkdown('');
+        }
+      }
       setActiveArea(area);
       if (isModuleArea(area)) setLastModuleVisited(area);
       requestAnimationFrame(() => scrollToContentPanel());
     },
-    [scrollToContentPanel]
+    [activeArea, backendDocKey, scrollToContentPanel]
   );
 
   const courseAreaOrder = useMemo<StudentViewArea[]>(() => {
@@ -1391,7 +1418,7 @@ export function CollectionPage({
                           : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
                       }`}
                     >
-                      {finalQuizPassed ? (
+                      {allModulesCompleted && finalQuizPassed ? (
                         <Award className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
                       ) : allModulesCompleted ? (
                         <ClipboardList className="w-4 h-4 shrink-0 mt-0.5 text-[#60A5FA]" />
@@ -1401,17 +1428,17 @@ export function CollectionPage({
                       <span className="leading-snug">
                         <span
                           className={`font-mono-tabular text-[10px] block ${
-                            finalQuizPassed
+                            allModulesCompleted && finalQuizPassed
                               ? 'text-emerald-400'
                               : allModulesCompleted
                               ? 'text-[#60A5FA]'
                               : 'text-[#9BA3BE]'
                           }`}
                         >
-                          {finalQuizPassed
+                          {allModulesCompleted && finalQuizPassed
                             ? `Aprobado (${progress?.quizScores.EXAMEN_FINAL}%) · Constancia lista`
                             : allModulesCompleted
-                            ? 'Desbloqueado · 10 preguntas'
+                            ? 'Desbloqueado · 10 preguntas (opción múltiple)'
                             : `Bloqueado (${progress?.completedModules.length ?? 0}/${selectedCourse.modulesCount} mód.)`}
                         </span>
                         Evaluación final y Constancia
@@ -1617,7 +1644,7 @@ export function CollectionPage({
                       onClick={() => onNavigate('inscripciones')}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-medium cursor-pointer"
                     >
-                      Solicitar inscripción ($250 MXN)
+                      Comprar programa ($250 MXN)
                     </button>
                   </div>
                 </div>
@@ -1853,47 +1880,114 @@ export function CollectionPage({
 
                   {readingMode === 'subtopics' && activeSubtopic ? (
                     <div className="space-y-6">
-                      <div className="space-y-2 pb-4 border-b border-[rgba(244,245,250,0.08)]">
-                        <span
-                          className="inline-block font-mono-tabular text-xs uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#0A0E1E] border"
-                          style={{
-                            color: selectedCourse.accentHex,
-                            borderColor: `${selectedCourse.accentHex}44`,
-                          }}
-                        >
-                          {activeSubtopic.badge}
-                        </span>
-                        <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#F4F5FA] tracking-tight leading-snug">
-                          {activeSubtopic.fullTitle}
-                        </h2>
-                      </div>
+                      {(() => {
+                        const didacticAngles = getSubtopicDidacticAngles(activeSubtopic.markdown);
+                        return (
+                          <div className="space-y-2.5 pb-4 border-b border-[rgba(244,245,250,0.08)]">
+                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono-tabular">
+                              <span
+                                className="uppercase tracking-[0.14em] font-semibold"
+                                style={{ color: selectedCourse.accentHex }}
+                              >
+                                {activeSubtopic.badge}
+                              </span>
+                              <span className="text-[#4B5578]" aria-hidden="true">·</span>
+                              <span className="inline-flex items-center gap-1 text-[#CBD2E8]">
+                                <Clock className="w-3.5 h-3.5 text-[#9BA3BE]" />
+                                ~{activeSubtopic.estimatedMinutes} min de lectura
+                              </span>
+                              {didacticAngles.length > 0 && (
+                                <>
+                                  <span className="text-[#4B5578]" aria-hidden="true">·</span>
+                                  <span className="text-[#9BA3BE]">
+                                    {didacticAngles.join(' · ')}
+                                  </span>
+                                </>
+                              )}
+                            </div>
+                            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#F4F5FA] tracking-tight leading-snug">
+                              {activeSubtopic.fullTitle}
+                            </h2>
+                          </div>
+                        );
+                      })()}
 
-                      <MarkdownArticle
-                        markdown={activeSubtopic.markdown}
-                        accentHex={selectedCourse.accentHex}
-                        chunkSubcards
-                      />
-
-                      {/* Server-Graded Module Quiz Form (Parte E) */}
-                      {isModuleArea(activeArea) &&
-                        isValidCollectionCourseCode(selectedCourse.code) &&
-                        /parte\s*e|evaluaci/i.test(
+                      {(() => {
+                        const isPartEHeading = /parte\s*e|evaluaci/i.test(
                           `${activeSubtopic.badge} ${activeSubtopic.fullTitle}`
-                        ) && (() => {
-                          const modQuizCount = selectedCourse.code === 'NX-LR-101' || selectedCourse.code === 'NX-TK-101' ? 10 : 5;
+                        );
+                        if (
+                          !isModuleArea(activeArea) ||
+                          !isValidCollectionCourseCode(selectedCourse.code) ||
+                          !isPartEHeading
+                        ) {
                           return (
-                            <ServerGradedQuizWidget
-                              courseCode={selectedCourse.code}
-                              quizId={activeArea as CollectionQuizId}
-                              title={`Evaluación ${getAreaShortLabel(activeArea)} (${modQuizCount} preguntas)`}
-                              questionCount={modQuizCount}
-                              isSignedIn={Boolean(user)}
-                              savedScore={progress?.quizScores[activeArea]}
-                              onGoToSignIn={() => onNavigate('acceso')}
-                              onGraded={handleServerQuizGraded}
+                            <MarkdownArticle
+                              markdown={activeSubtopic.markdown}
+                              accentHex={selectedCourse.accentHex}
+                              chunkSubcards
                             />
                           );
-                        })()}
+                        }
+                        const courseCode = selectedCourse.code;
+                        const modQuizCount =
+                          courseCode === 'NX-LR-101' || courseCode === 'NX-TK-101' ? 10 : 5;
+                        const parsedQuiz = parseModuleQuizFromMarkdown(activeSubtopic.markdown);
+                        const hasCleanMultipleChoice =
+                          parsedQuiz.questions.length === modQuizCount;
+
+                        return (
+                          <div className="space-y-6">
+                            {hasCleanMultipleChoice ? (
+                              <>
+                                {parsedQuiz.introMarkdown && (
+                                  <MarkdownArticle
+                                    markdown={parsedQuiz.introMarkdown}
+                                    accentHex={selectedCourse.accentHex}
+                                  />
+                                )}
+                                <ServerGradedQuizWidget
+                                  key={`${courseCode}-${activeArea}-subtopics`}
+                                  courseCode={courseCode}
+                                  quizId={activeArea as CollectionQuizId}
+                                  title={`Evaluación ${getAreaShortLabel(activeArea)} (${modQuizCount} preguntas de opción múltiple)`}
+                                  questionCount={modQuizCount}
+                                  questions={parsedQuiz.questions}
+                                  isSignedIn={Boolean(user)}
+                                  savedScore={progress?.quizScores[activeArea]}
+                                  onGoToSignIn={() => onNavigate('acceso')}
+                                  onGraded={handleServerQuizGraded}
+                                />
+                                {parsedQuiz.outroMarkdown && (
+                                  <MarkdownArticle
+                                    markdown={parsedQuiz.outroMarkdown}
+                                    accentHex={selectedCourse.accentHex}
+                                  />
+                                )}
+                              </>
+                            ) : (
+                              <>
+                                <MarkdownArticle
+                                  markdown={activeSubtopic.markdown}
+                                  accentHex={selectedCourse.accentHex}
+                                  chunkSubcards
+                                />
+                                <ServerGradedQuizWidget
+                                  key={`${courseCode}-${activeArea}-subtopics-fallback`}
+                                  courseCode={courseCode}
+                                  quizId={activeArea as CollectionQuizId}
+                                  title={`Evaluación ${getAreaShortLabel(activeArea)} (${modQuizCount} preguntas de opción múltiple)`}
+                                  questionCount={modQuizCount}
+                                  isSignedIn={Boolean(user)}
+                                  savedScore={progress?.quizScores[activeArea]}
+                                  onGoToSignIn={() => onNavigate('acceso')}
+                                  onGraded={handleServerQuizGraded}
+                                />
+                              </>
+                            )}
+                          </div>
+                        );
+                      })()}
 
                       {/* Subtopic completion toggle inside subtopics mode */}
                       {user && isModuleArea(activeArea) && (() => {
@@ -1924,11 +2018,94 @@ export function CollectionPage({
                     </div>
                   ) : (
                     <div className="space-y-8">
-                      <MarkdownArticle
-                        markdown={docMarkdown}
-                        accentHex={selectedCourse.accentHex}
-                        chunkSubcards
-                      />
+                      {(() => {
+                        if (
+                          isModuleArea(activeArea) &&
+                          isValidCollectionCourseCode(selectedCourse.code)
+                        ) {
+                          const splitDoc = splitModuleDocumentAroundPartE(docMarkdown);
+                          const modQuizCount =
+                            selectedCourse.code === 'NX-LR-101' ||
+                            selectedCourse.code === 'NX-TK-101'
+                              ? 10
+                              : 5;
+                          if (splitDoc) {
+                            const parsedQuiz = parseModuleQuizFromMarkdown(splitDoc.partEMarkdown);
+                            const hasCleanMultipleChoice =
+                              parsedQuiz.questions.length === modQuizCount;
+                            return (
+                              <>
+                                {splitDoc.beforePartE && (
+                                  <MarkdownArticle
+                                    markdown={splitDoc.beforePartE}
+                                    accentHex={selectedCourse.accentHex}
+                                    chunkSubcards
+                                  />
+                                )}
+                                <div className="space-y-4">
+                                  <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#F4F5FA] tracking-tight">
+                                    E. Evaluación del módulo
+                                  </h2>
+                                  {hasCleanMultipleChoice ? (
+                                    <>
+                                      {parsedQuiz.introMarkdown && (
+                                        <MarkdownArticle
+                                          markdown={parsedQuiz.introMarkdown}
+                                          accentHex={selectedCourse.accentHex}
+                                        />
+                                      )}
+                                      <ServerGradedQuizWidget
+                                        key={`${selectedCourse.code}-${activeArea}-full`}
+                                        courseCode={selectedCourse.code}
+                                        quizId={activeArea as CollectionQuizId}
+                                        title={`Evaluación ${getAreaShortLabel(activeArea)} (${modQuizCount} preguntas de opción múltiple)`}
+                                        questionCount={modQuizCount}
+                                        questions={parsedQuiz.questions}
+                                        isSignedIn={Boolean(user)}
+                                        savedScore={progress?.quizScores[activeArea]}
+                                        onGoToSignIn={() => onNavigate('acceso')}
+                                        onGraded={handleServerQuizGraded}
+                                      />
+                                    </>
+                                  ) : (
+                                    <>
+                                      <MarkdownArticle
+                                        markdown={splitDoc.partEMarkdown}
+                                        accentHex={selectedCourse.accentHex}
+                                      />
+                                      <ServerGradedQuizWidget
+                                        key={`${selectedCourse.code}-${activeArea}-full-fallback`}
+                                        courseCode={selectedCourse.code}
+                                        quizId={activeArea as CollectionQuizId}
+                                        title={`Evaluación ${getAreaShortLabel(activeArea)} (${modQuizCount} preguntas de opción múltiple)`}
+                                        questionCount={modQuizCount}
+                                        isSignedIn={Boolean(user)}
+                                        savedScore={progress?.quizScores[activeArea]}
+                                        onGoToSignIn={() => onNavigate('acceso')}
+                                        onGraded={handleServerQuizGraded}
+                                      />
+                                    </>
+                                  )}
+                                </div>
+                                {splitDoc.afterPartE && (
+                                  <MarkdownArticle
+                                    markdown={splitDoc.afterPartE}
+                                    accentHex={selectedCourse.accentHex}
+                                    chunkSubcards
+                                  />
+                                )}
+                              </>
+                            );
+                          }
+                        }
+                        return (
+                          <MarkdownArticle
+                            markdown={docMarkdown}
+                            accentHex={selectedCourse.accentHex}
+                            chunkSubcards
+                          />
+                        );
+                      })()}
                     </div>
                   )}
 
@@ -1991,12 +2168,17 @@ export function CollectionPage({
                             {isModCompleted && allModulesCompleted ? (
                               <button
                                 type="button"
+                                disabled={progressSaving}
                                 onClick={() => handleSelectArea('PROJECT_EVAL')}
-                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer"
+                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-55"
                               >
-                                <Award className="w-4 h-4" />
-                                Ir a la Evaluación final
-                                <ArrowRight className="w-4 h-4" />
+                                {progressSaving ? (
+                                  <Loader2 className="w-4 h-4 animate-spin" />
+                                ) : (
+                                  <Award className="w-4 h-4" />
+                                )}
+                                {progressSaving ? 'Guardando avance...' : 'Ir a la Evaluación final'}
+                                {!progressSaving && <ArrowRight className="w-4 h-4" />}
                               </button>
                             ) : isModCompleted && nextMod ? (
                               <button
@@ -2017,7 +2199,7 @@ export function CollectionPage({
               )}
 
               {/* Bottom Prev / Next Stepper */}
-              {!docLoading && !docError && (
+              {!docLoading && !docError && accessLocked === 'none' && (
                 <div className="pt-6 border-t border-[rgba(244,245,250,0.1)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   {activeArea === 'OVERVIEW' && safeOverviewIdx > 0 ? (
                     <button

@@ -78,6 +78,37 @@ Las guías oficiales de diseño de *prompts* (Google AI for Developers, s.f.; Op
 - **Comunicación laboral y académica:** redactar borradores de correos formales, cartas de presentación o resúmenes ejecutivos adaptados a la audiencia correcta.
 - **Organización de información dispersa:** transformar notas desordenadas de una reunión o clase en una tabla de acuerdos, responsables y fechas.
 
+
+#### Profundización aplicada: Comparación real de un prompt de una línea frente a un prompt de cinco componentes
+
+Un docente pidió primero: "Hazme una actividad sobre energía solar". Recibió una lista escolar genérica e inutilizable para su grupo real. En su segundo intento aplicó la anatomía completa de cinco componentes: rol (docente de física de secundaria en México), contexto (grupo de 35 estudiantes sin laboratorio equipado y con 45 minutos de clase), tarea exacta (diseñar una demostración participativa y tres preguntas de análisis), restricciones (sin materiales costosos ni lenguaje universitario abstracto) y formato de salida (tabla con tiempos, materiales y guía docente).
+
+La segunda salida requirió apenas cinco minutos de ajuste personal y funcionó impecablemente en el aula.
+
+#### Matriz comparativa y criterios de decisión: Anatomía de cinco bloques de un prompt efectivo
+
+Cada bloque elimina una fuente distinta de ambigüedad y reduce rondas innecesarias de corrección:
+
+| Bloque del prompt | Ambigüedad que elimina | Ejemplo concreto |
+| :--- | :--- | :--- |
+| Rol | Tono y profundidad inadecuados | "Actúa como asesor de finanzas personales para jóvenes" |
+| Contexto | Respuestas ajenas a tu país o realidad | "Público en México con ingresos quincenales en MXN" |
+| Tarea | Salida vaga o incompleta | "Diseña 3 escenarios de ahorro de emergencia en 6 meses" |
+| Restricciones | Extensión excesiva, jerga o inventos | "Máximo 300 palabras, sin tecnicismos ni productos bancarios ficticios" |
+| Formato | Bloque denso difícil de usar | "Entrega en tabla comparativa + lista de 4 pasos" |
+
+#### Análisis paso a paso en la práctica: Método rápido para depurar cualquier prompt que dio mal resultado
+
+1. **Leer la salida defectuosa como espejo de tu instrucción:** pregúntate qué dejaste sin especificar.
+2. **Agregar una restricción negativa clara:** indica qué debe evitar (relleno, saludos largos, suposiciones).
+3. **Ajustar el formato de salida:** pedir tablas, viñetas o pasos numerados ordena inmediatamente el pensamiento del modelo.
+
+#### Reflexión guiada y autochequeo
+
+Escribes un prompt de cinco líneas muy bien estructurado, pero olvidas indicar el público destinatario y el país. ¿Qué tipo de errores aparecerán con alta probabilidad en la respuesta?
+
+**Análisis guiado:** Aparecerán ejemplos en monedas extranjeras, referencias legales o culturales ajenas a tu entorno y un nivel de vocabulario demasiado elemental o excesivamente técnico respecto a quien realmente leerá el resultado.
+
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Un prompt más largo siempre es mejor."** Realidad: agregar relleno o instrucciones contradictorias confunde al modelo; lo que importa es la precisión, no el tamaño.
 - **Confusión 2: "Si el primer resultado no me gusta, la IA no sirve para esta tarea."** Realidad: refinar el prompt indicando qué ajustar (*"acorta a la mitad"*, *"cambia la tabla por 3 ejemplos concretos"*) es parte normal del método iterativo.
@@ -136,6 +167,36 @@ Una vez que dominas la anatomía básica de un prompt, puedes emplear cuatro té
 - **Preparación de materiales didácticos o resúmenes:** usar *few-shot* para que todas las fichas de un curso mantengan exactamente el mismo formato y nivel de claridad.
 - **Análisis de normativas, convocatorias o guías extensas:** aplicar *grounding* pegando el texto oficial de una convocatoria pública para extraer requisitos, fechas límite y documentos necesarios sin inventar condiciones.
 - **Planificación de proyectos personales:** descomponer la organización de un taller comunitario en subtareas sucesivas (definición de audiencia → cronograma → lista de materiales → mensaje de invitación).
+
+
+#### Profundización aplicada: Encadenamiento de subtareas para analizar una convocatoria oficial de 25 páginas
+
+Una emprendedora pegó una convocatoria extensa de financiamiento y pidió en un solo paso "dime todo lo que debo hacer y escribe mi solicitud completa". El modelo omitió dos requisitos eliminatorios escondidos en el anexo B y redactó un texto genérico.
+
+Al aplicar técnicas avanzadas de prompting —división en subtareas (*prompt chaining*), texto de referencia acotado y ejemplos de formato (*few-shot*)—, dividió el trabajo en tres turnos limpios: primero pidió extraer únicamente requisitos, fechas y exclusiones citando la sección exacta del documento; segundo pidió detectar vacíos respecto a los datos reales de su negocio; y tercero redactó cada apartado con ejemplos previos de su tono sobrio. No se escapó ningún requisito.
+
+#### Matriz comparativa y criterios de decisión: Selección de técnica de prompting según complejidad de la tarea
+
+Cambiar de *zero-shot* a ejemplos o división en pasos transforma drásticamente la confiabilidad de la salida:
+
+| Técnica | Cuándo resulta ideal | Ventaja principal |
+| :--- | :--- | :--- |
+| Zero-shot (instrucción directa) | Tareas sencillas y bien definidas | Rapidez con mínima preparación |
+| Few-shot (con 2–3 ejemplos) | Cuando importa mucho el formato, tono o clasificación | Alinea estilo y estructura con altísima precisión |
+| División en subtareas | Análisis complejos, documentos largos o planes | Reduce omisiones y permite validar cada paso intermedio |
+| Anclaje a texto de referencia | Resúmenes, extracción de datos o estudio documental | Minimiza invenciones al restringir la base factual |
+
+#### Análisis paso a paso en la práctica: Aplicación práctica de prompting iterativo en tres turnos
+
+1. **Turno 1 (Comprensión y esquema):** pide al modelo que estructure primero el índice o los criterios antes de redactar nada extenso.
+2. **Turno 2 (Ejecución con ejemplo):** entrega una muestra breve de cómo quieres que luzca la respuesta (*few-shot*).
+3. **Turno 3 (Crítica y refinamiento):** solicita al propio modelo que señale debilidades o lagunas frente a tus restricciones antes de tu edición final.
+
+#### Reflexión guiada y autochequeo
+
+Necesitas clasificar 40 comentarios de clientes en tres categorías muy específicas de tu negocio y el prompt directo (*zero-shot*) confunde dos categorías similares. ¿Qué técnica específica resuelve ese problema de inmediato?
+
+**Análisis guiado:** La técnica *few-shot*: proporcionar dos o tres ejemplos reales de comentarios ambiguos ya clasificados correctamente en cada categoría con una breve explicación de por qué pertenecen ahí calibra de inmediato el criterio del modelo.
 
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Dar ejemplos few-shot hace trampa o limita la inteligencia de la IA."** Realidad: proporcionar ejemplos claros es una buena práctica recomendada oficialmente para alinear formato y calidad (Google AI for Developers, s.f.; Anthropic, s.f.).
@@ -196,6 +257,36 @@ Exploremos cuatro áreas prácticas de alto valor para principiantes, todas real
 - **Docentes y formadores:** creación de ejemplos variados para explicar un mismo concepto, adaptación de lecturas a diferentes niveles de dificultad y diseño de rúbricas preliminares sujetas a revisión pedagógica (Microsoft Learn, s.f.).
 - **Pequeños emprendimientos:** redacción de respuestas modelo a preguntas frecuentes, organización de inventarios mediante ayuda en fórmulas de hojas de cálculo y preparación de descripciones claras de productos.
 - **Estudiantes autodidactas:** traducción comentada de documentación técnica, creación de planes de estudio semanales y revisión de coherencia argumentativa en ensayos propios.
+
+
+#### Profundización aplicada: Uso cotidiano de IA como tutor socrático y asistente operativo sin atajos
+
+Un estudiante de contabilidad usó la IA de dos formas opuestas en dos materias distintas. En la primera materia pegó sus tareas para que la herramienta las resolviera directamente; obtuvo buenas entregas momentáneas pero reprobó el examen presencial porque no había asimilado los conceptos. En la segunda materia cambió completamente de estrategia: configuró a la IA como tutor socrático ("hazme preguntas de diagnóstico sobre estados financieros, no me des la solución de inmediato y explícame mis errores cuando me equivoque").
+
+En el trabajo también automatizó resúmenes de minutas propias y borradores de correos rutinarios, ahorrando cuatro horas semanales que invirtió en análisis estratégico y trato directo con clientes.
+
+#### Matriz comparativa y criterios de decisión: Atajo que atrofia habilidades frente a uso que amplifica productividad y aprendizaje
+
+La misma herramienta puede volver más frágil o más capaz a quien la usa según el grado de participación cognitiva:
+
+| Ámbito cotidiano | Uso pasivo (sustituye esfuerzo) | Uso activo (potencia capacidad humana) |
+| :--- | :--- | :--- |
+| Estudio | Pedir respuestas terminadas para copiar | Simular exámenes, pedir analogías y explicar errores propios |
+| Productividad personal | Delegar decisiones sin leer resultados | Ordenar agendas, sintetizar notas propias y vencer hoja en blanco |
+| Trabajo cotidiano | Enviar correos o informes sin verificar | Preparar borradores rápidos, listas de control y revisar claridad |
+
+#### Análisis paso a paso en la práctica: Cuatro reglas para integrar IA a tu rutina sin perder criterio propio
+
+1. **Delegar fricción, nunca comprensión:** usa la IA para organizar, contrastar y acelerar tareas repetitivas, no para dejar de pensar en lo esencial de tu oficio.
+2. **Aprender activamente pidiendo retroalimentación:** exige explicaciones paso a paso y ejemplos aplicados a tu contexto real.
+3. **Medir ahorro real de tiempo:** si corregir una salida genérica te toma más que hacerlo tú desde cero, cambia de método o hazlo manualmente.
+4. **Conservar siempre responsabilidad profesional:** tu firma avala cada documento, correo o análisis que entregas.
+
+#### Reflexión guiada y autochequeo
+
+Un profesional utiliza IA para resumir diez informes largos cada lunes y reenvía los resúmenes a su jefatura sin leer los originales ni comprobar las cifras. ¿Qué riesgo laboral serio está asumiendo?
+
+**Análisis guiado:** Se expone a respaldar con su nombre cifras distorsionadas, matices omitidos o riesgos legales ocultos en los informes originales. Un resumen asistido sirve para orientar la lectura rápida, pero todo dato crítico que afecte decisiones debe verificarse directamente en el documento fuente.
 
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Copiar y pegar un ensayo completo generado por IA ahorra esfuerzo sin consecuencias."** Realidad: además de constituir falta de integridad académica cuando se presenta como trabajo propio, impide desarrollar las habilidades cognitivas que el estudiante necesitará en exámenes y entornos laborales reales (UNESCO, 2024).

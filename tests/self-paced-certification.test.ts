@@ -10,8 +10,15 @@ import {
   OFFICIAL_AU_CODES,
   ORDERED_COURSE_CODES,
   calculateCanonicalProgressPercent,
+  getExpectedQuizQuestionCount,
+  sanitizePublicCourseMarkdown,
   type CollectionCourseCode,
+  type CollectionDocKey,
 } from '../src/server/collectionQuizEngine.ts';
+import {
+  parseModuleQuizFromMarkdown,
+  splitModuleDocumentAroundPartE,
+} from '../src/utils/moduleQuizParser.ts';
 import {
   FINAL_QUIZ_BANK,
   FINAL_QUIZ_MIN_PASSING_CORRECT,
@@ -79,6 +86,7 @@ async function createSelfPacedTestServer(
     }
   >();
   const attemptsStore = new Map<string, number>();
+  const passedFinalAttempts = new Set<string>();
 
   const defaultProgress = (): StudentProgressSnapshot => ({
     completedModules: [],
@@ -128,10 +136,16 @@ async function createSelfPacedTestServer(
     readExistingCertificate: async (certDocId) => {
       return certStore.get(certDocId) ?? null;
     },
+    hasPassedFinalQuizAttempt: async (uid, courseCode) => {
+      return passedFinalAttempts.has(`${uid}::${courseCode}`);
+    },
     persistFinalQuizAndCertificate: async (params) => {
       const key = `${params.uid}::${params.courseCode}`;
       const attemptNumber = (attemptsStore.get(key) ?? 0) + 1;
       attemptsStore.set(key, attemptNumber);
+      if (params.passed) {
+        passedFinalAttempts.add(key);
+      }
 
       const prev = progressStore.get(key) ?? defaultProgress();
       const nextScores = {
@@ -729,3 +743,81 @@ test('Zero legacy mandatory project / deliverable phrases remain in any of the 8
 
   assert.deepEqual(violations, []);
 });
+
+test('All 54 modules across all 9 courses sanitize with 100% intact multiple-choice questions and A/B/C/D options', () => {
+  const collectionRoot = path.resolve(process.cwd(), 'docs', 'primera-coleccion');
+  for (const code of ORDERED_COURSE_CODES) {
+    for (let m = 1; m <= COURSE_MODULE_COUNTS[code]; m++) {
+      const docKey = `0${m}_MODULO_${m}` as CollectionDocKey;
+      const raw = fs.readFileSync(path.join(collectionRoot, code, `${docKey}.md`), 'utf8');
+      const sanitized = sanitizePublicCourseMarkdown(docKey, raw);
+      const split = splitModuleDocumentAroundPartE(sanitized);
+      assert.ok(split, `${code}/${docKey} must contain Parte E`);
+      assert.equal(
+        /respuesta correcta\s*:/i.test(split.partEMarkdown),
+        false,
+        `${code}/${docKey} must NEVER leak answer keys`
+      );
+      const parsed = parseModuleQuizFromMarkdown(split.partEMarkdown);
+      const expectedCount = getExpectedQuizQuestionCount(code, docKey as any);
+      assert.equal(
+        parsed.questions.length,
+        expectedCount,
+        `${code}/${docKey} must parse all ${expectedCount} multiple-choice questions`
+      );
+      for (const q of parsed.questions) {
+        assert.ok(q.prompt.length > 8, `${code}/${docKey} Q${q.number} must have prompt text`);
+        assert.deepEqual(
+          q.options.map((o) => o.key),
+          ['A', 'B', 'C', 'D'],
+          `${code}/${docKey} Q${q.number} must have A/B/C/D options`
+        );
+        for (const opt of q.options) {
+          assert.ok(
+            opt.text.length > 2,
+            `${code}/${docKey} Q${q.number} option ${opt.key} must have non-empty text`
+          );
+        }
+      }
+    }
+  }
+});
+
+test('POST /api/certificates/ensure strictly rejects minting a certificate when modules are done without a verified passed EXAMEN_FINAL attempt', async () => {
+  const harness = await createSelfPacedTestServer({
+    'tok-diego': {
+      uid: 'uid-diego-003',
+      displayName: 'Diego Alejandro Torres Vega',
+      email: 'diego@example.com',
+      role: 'STUDENT',
+      emailVerified: true,
+      status: 'active',
+      authorizedCatalogIds: new Set([COLLECTION_TO_CATALOG_ID['NX-LR-101']]),
+    },
+  });
+
+  try {
+    // Even if all 6 modules are complete (and even if quizScores.EXAMEN_FINAL had a stale/unverified 100),
+    // WITHOUT a verified server-graded EXAMEN_FINAL attempt, certificate issuance MUST be blocked (403).
+    harness.setProgress('uid-diego-003', 'NX-LR-101', {
+      completedModules: getRequiredModuleKeys('NX-LR-101'),
+      quizScores: { EXAMEN_FINAL: 100 },
+    });
+
+    const ensureRes = await fetch(`${harness.baseUrl}/api/certificates/ensure`, {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer tok-diego',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ courseCode: 'AU-LR-101' }),
+    });
+    assert.equal(ensureRes.status, 403);
+    const body = (await ensureRes.json()) as { code: string };
+    assert.equal(body.code, 'FINAL_QUIZ_NOT_PASSED');
+    assert.equal(harness.getPublicRegistrySize(), 0);
+  } finally {
+    await harness.close();
+  }
+});
+

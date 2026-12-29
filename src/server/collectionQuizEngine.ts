@@ -128,11 +128,12 @@ function stripInlineAnswerBlocks(sectionMarkdown: string): string {
     const line = lines[i];
     const trimmed = line.trim();
 
-    // Stop skipping when a new question heading or horizontal rule begins
+    // Stop skipping when a new question heading, numbered question, or horizontal rule begins
     if (
       skippingAnswerBlock &&
       (/^#{2,4}\s+/.test(trimmed) ||
         /^\*\*\d+\.\s+/.test(trimmed) ||
+        /^\d+\.\s+/.test(trimmed) ||
         /^---\s*$/.test(trimmed))
     ) {
       skippingAnswerBlock = false;
@@ -159,6 +160,7 @@ function stripInlineAnswerBlocks(sectionMarkdown: string): string {
           !nextTrimmed ||
           /^#{2,4}\s+/.test(nextTrimmed) ||
           /^\*\*\d+\.\s+/.test(nextTrimmed) ||
+          /^\d+\.\s+/.test(nextTrimmed) ||
           /^---\s*$/.test(nextTrimmed)
         ) {
           skippingAnswerBlock = false;

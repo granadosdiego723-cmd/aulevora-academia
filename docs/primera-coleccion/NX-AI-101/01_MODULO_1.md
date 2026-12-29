@@ -72,6 +72,35 @@ En la actualidad, los sistemas de IA operan de manera cotidiana en:
 - **Salud (como apoyo al profesional):** sistemas entrenados para ayudar a especialistas a señalar anomalías potenciales en imágenes médicas, siempre bajo diagnóstico final humano.
 - **Educación y productividad:** asistentes que ayudan a resumir apuntes extensos, practicar un idioma extranjero o estructurar borradores iniciales.
 
+
+#### Profundización aplicada: Lectura crítica de una herramienta clínica con lenguaje no antropomórfico
+
+Un consultorio dental en Monterrey probó un sistema de análisis de radiografías promocionado en folletos como "un asistente inteligente que piensa y diagnostica mejor que un humano". Al examinar su documentación técnica real, la directora comprobó que se trataba de un modelo de visión computacional entrenado para señalar zonas probables de caries con una puntuación de confianza, sin conciencia ni juicio clínico integral.
+
+Al redefinir el lenguaje interno del equipo —hablar de "detección probabilística de alertas" en lugar de "el sistema piensa"—, los odontólogos pasaron de confiar ciegamente en sus marcas a utilizarlo como doble verificación eficaz que redujo omisiones sin reemplazar el diagnóstico profesional.
+
+#### Matriz comparativa y criterios de decisión: Lenguaje antropomórfico engañoso frente a descripción técnica precisa
+
+Las palabras con que describimos un sistema de IA moldean cuánto confiamos en él y qué riesgos anticipamos:
+
+| Expresión antropomórfica | Realidad técnica exacta | Riesgo de usar el mito |
+| :--- | :--- | :--- |
+| "La IA entendió mi situación" | Procesó patrones estadísticos en el texto de entrada | Asumir empatía o comprensión moral real |
+| "El modelo decidió mentir" | Generó una continuación probable pero falsa | Atribuir intención consciente en vez de error estadístico |
+| "La IA sabe la respuesta" | Predice salida con base en su entrenamiento y contexto | Omitir verificación humana en datos críticos |
+
+#### Análisis paso a paso en la práctica: Evaluación lúcida de cualquier herramienta anunciada "con IA"
+
+1. **Identificar la tarea específica:** distingue si el sistema clasifica, recomienda, transcribe, traduce o genera texto/imagen.
+2. **Ubicar el margen de error aceptable:** pregunta qué ocurre si el sistema acierta el 90 % de las veces pero falla el 10 % restante.
+3. **Definir dónde interviene la persona:** establece siempre qué decisión sigue siendo exclusivamente humana.
+
+#### Reflexión guiada y autochequeo
+
+Un comercial anuncia que su aplicación financiera "piensa como un asesor experto y garantiza decisiones sin error". ¿Qué dos señales de alerta conceptual detectas de inmediato?
+
+**Análisis guiado:** Combina antropomorfismo engañoso ("piensa como un experto") con una promesa técnicamente imposible en sistemas probabilísticos ("sin error"). Toda herramienta basada en IA opera con incertidumbre y requiere criterios claros de supervisión humana.
+
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Si un sistema de IA responde con seguridad, significa que entiende el tema."** Realidad: el tono seguro refleja patrones de escritura aprendidos, no certeza verificada.
 - **Confusión 2: "La IA es autónoma en sentido moral y decide por sí sola."** Realidad: los objetivos, parámetros y decisiones de uso dependen siempre de personas y organizaciones (UNESCO, 2021; 2024).
@@ -135,6 +164,35 @@ En la industria y la educación modernas, estos tres enfoques suelen combinarse 
 - Un sistema de biblioteca puede usar **programación tradicional** para calcular días de retraso y multas exactas, **automatización** para enviar avisos tres días antes del vencimiento, e **IA** para recomendar libros similares según los temas consultados por el lector.
 - Un asistente de correo puede combinar **filtros automáticos por remitente** (regla fija) con un **detector de phishing basado en IA** que analiza patrones nuevos de suplantación de identidad.
 
+
+#### Profundización aplicada: Regla fija de facturación frente a detección adaptable de correos fraudulentos
+
+Una pequeña empresa de logística en Querétaro intentaba frenar correos de suplantación (*phishing*) programando reglas rígidas ("bloquear si el asunto contiene la palabra premio"). Los atacantes cambiaban dos letras y burlaban la regla al instante. En cambio, para emitir sus facturas automáticas con el 16 % de IVA sí necesitaban programación determinista exacta, donde no cabe ninguna aproximación probabilística.
+
+Comprendieron así el criterio práctico de ingeniería: programación tradicional y automatización por reglas para procesos exactos, repetitivos y auditables; aprendizaje automático para problemas ruidosos, cambiantes y difíciles de reducir a un listado fijo de condiciones.
+
+#### Matriz comparativa y criterios de decisión: Cuándo conviene automatización clásica frente a inteligencia artificial
+
+Usar IA donde basta una regla sencilla desperdicia recursos e introduce incertidumbre innecesaria:
+
+| Tipo de problema | Enfoque óptimo | Razón técnica principal |
+| :--- | :--- | :--- |
+| Calcular nómina, IVA o inventario exacto | Programación tradicional determinista | Exige 100 % de exactitud reproducible |
+| Enviar recordatorio automático cada lunes | Automatización por reglas (*if-then*) | Flujo estable sin necesidad de inferencia |
+| Clasificar correos de soporte ambiguos o spam | Inteligencia artificial (aprendizaje de patrones) | El lenguaje varía demasiado para reglas fijas |
+
+#### Análisis paso a paso en la práctica: Filtro de tres preguntas para decidir si un caso requiere IA
+
+1. **¿Se puede escribir una fórmula o tabla fija exacta?** Si la respuesta es sí, usa programación o automatización clásica.
+2. **¿Los datos de entrada varían con ambigüedad (texto libre, voz, imágenes)?** Aquí la IA aporta valor real.
+3. **¿El costo de un error ocasional es manejable con revisión?** Si no lo es, mantén control determinista o validación humana obligatoria.
+
+#### Reflexión guiada y autochequeo
+
+Un negocio quiere usar un modelo generativo de lenguaje para sumar las ventas diarias de su caja en lugar de una hoja de cálculo tradicional. ¿Por qué es una decisión técnica equivocada?
+
+**Análisis guiado:** La suma contable es un cálculo determinista que una hoja de cálculo resuelve con 100 % de exactitud instantánea y costo mínimo; delegarla a un modelo probabilístico de lenguaje introduce riesgo innecesario de error aritmético.
+
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Si un software funciona solo sin que yo haga clic, entonces tiene IA."** Realidad: ejecutar tareas sin intervención manual es automatización; solo hay IA cuando existe inferencia o aprendizaje de patrones complejos.
 - **Confusión 2: "La IA reemplazará toda la programación tradicional."** Realidad: la IA se ejecuta sobre software programado de forma tradicional y coexiste con él; las reglas exactas siguen siendo insustituibles en contabilidad, seguridad crítica y control determinista.
@@ -189,6 +247,36 @@ Asimismo, la UNESCO (2024) propone una progresión en tres niveles —**Comprend
 - **Educación y aprendizaje continuo:** personalización de prácticas de idiomas, generación de cuestionarios de autoevaluación a partir de apuntes propios y apoyo a la accesibilidad lectora.
 - **Comercio y servicios digitales:** recomendaciones personalizadas, detección temprana de transacciones fraudulentas y clasificación automática de tickets de soporte al cliente.
 - **Comunicación cotidiana:** transcripción de notas de voz a texto, traducción instantánea de señalizaciones mediante la cámara móvil y filtros de reducción de ruido en videollamadas.
+
+
+#### Profundización aplicada: Mapa de contacto cotidiano con IA en una jornada laboral estándar
+
+Durante un taller de alfabetización digital, veinte asistentes registraron durante un solo día cuántas veces interactuaron con sistemas basados en IA sin abrir siquiera un chat generativo: desbloqueo facial del teléfono, teclado predictivo, rutas de tráfico en tiempo real, alertas bancarias antifraude, subtítulos automáticos de video y recomendaciones de música.
+
+Al hacer visible esa infraestructura silenciosa, dejaron de percibir la IA como ciencia ficción futura y adoptaron hábitos concretos de alfabetización: revisar permisos de datos, cuestionar burbujas de recomendación y aprovechar herramientas de apoyo con criterio propio.
+
+#### Matriz comparativa y criterios de decisión: Consumo pasivo frente a alfabetización crítica en IA
+
+Estar rodeado de sistemas algorítmicos no equivale a comprenderlos; la alfabetización construye autonomía:
+
+| Situación cotidiana | Usuario pasivo | Ciudadano alfabetizado en IA |
+| :--- | :--- | :--- |
+| Recomendaciones de redes o compras | Acepta el flujo sin notar filtros | Reconoce optimización de retención y diversifica fuentes |
+| Herramientas de apoyo escolar/laboral | Copia resultados sin auditarlos | Usa la IA para explorar y verifica hechos y lógica |
+| Privacidad de datos | Acepta permisos y sube datos sensibles | Protege información personal, financiera y de terceros |
+
+#### Análisis paso a paso en la práctica: Cuatro hábitos de alfabetización en IA para la vida diaria
+
+1. **Nombrar el sistema que usas:** identifica qué algoritmo ordena tu feed, filtra tu correo o sugiere respuestas.
+2. **Contrastar siempre la primera salida:** acostúmbrate a verificar datos clave en fuentes independientes.
+3. **Configurar privacidad básica:** revisa ajustes de historial y entrenamiento en las plataformas que empleas.
+4. **Actualizar criterio sin ansiedad:** enfócate en principios durables (datos, sesgo, verificación) antes que en perseguir cada app de moda.
+
+#### Reflexión guiada y autochequeo
+
+¿Por qué la alfabetización en IA es hoy una competencia transversal necesaria para docentes, médicos, diseñadores y emprendedores, y no solo para ingenieros de software?
+
+**Análisis guiado:** Porque las decisiones de mayor impacto ético y práctico —qué tareas delegar, cómo validar errores, cómo proteger datos de clientes o estudiantes y cómo evitar sesgos— ocurren precisamente en el punto de uso cotidiano por profesionales de todas las áreas.
 
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "La IA empezó hace apenas dos años con los chats generativos."** Realidad: el campo existe desde hace décadas y muchos sistemas de recomendación, visión y clasificación llevan años integrados en dispositivos cotidianos.

@@ -74,6 +74,34 @@ Para proteger tu obra y actuar con integridad editorial conviene dominar cuatro 
 - **Contratos editoriales y plataformas digitales:** Leer siempre las cláusulas de cesión de derechos, territorialidad, duración y declaraciones sobre contenido generado con IA antes de subir o firmar cualquier acuerdo.
 - **Obras compartidas gratuitamente:** Si deseas distribuir una novela corta en un blog o repositorio universitario manteniendo el crédito, las licencias Creative Commons (por ejemplo, `CC BY-NC-ND`) permiten fijar condiciones transparentes.
 
+
+#### Profundización aplicada: Protección de obra literaria y transparencia editorial ante convocatorias actuales
+
+Antes de difundir su novela en México y plataformas internacionales, una autora investigó el marco actual de derechos de autor (registro voluntario declarativo ante INDAUTOR en México como respaldo probatorio adicional, además de la protección automática que otorga la creación original humana) y las políticas vigentes de plataformas de autopublicación respecto a la declaración de contenido asistido por IA. Como su novela fue concebida, estructurada y redactada por ella misma —usando IA solo para revisar dudas ortográficas y lluvia de ideas inicial—, pudo responder con tranquilidad, veracidad y respaldo documental a todos los requisitos editoriales.
+
+#### Matriz comparativa y criterios de decisión: Autoría humana protegible frente a riesgos de derechos de autor con IA
+
+Entender la relación entre creación humana, registro y transparencia protege el valor patrimonial y moral de tu libro:
+
+| Dimensión legal y ética | Práctica vulnerable | Conducta editorial protegida |
+| :--- | :--- | :--- |
+| Aportación creativa humana | Publicar textos generados íntegramente por IA como propios | Concepción, estructura, prosa y decisiones autorales genuinamente humanas |
+| Registro y prueba de autoría | Ningún respaldo ni orden de archivos | Registro formal (ej. INDAUTOR en México) + trazabilidad de borradores |
+| Declaración en plataformas | Mentir en cuestionarios de divulgación editorial | Responder con precisión según si hubo asistencia menor o generación sustancial |
+
+#### Análisis paso a paso en la práctica: Blindaje ético y de derechos de autor en cuatro pasos
+
+1. **Distinguir derechos morales (paternidad e integridad) de derechos patrimoniales (explotación económica)** antes de firmar cualquier contrato editorial.
+2. **Revisar cláusulas de cesión de derechos y duración** con cuidado antes de aceptar ofertas de publicación (evitando cesiones abusivas indefinidas sin condiciones claras).
+3. **Conocer las políticas actualizadas de cada plataforma o concurso** sobre herramientas de IA antes de enviar tu obra.
+4. **Respetar siempre derechos de terceros** en epígrafes, letras de canciones citadas o imágenes de portada.
+
+#### Reflexión guiada y autochequeo
+
+Una autora incluye en su novela comercial la letra completa de tres canciones pop famosas actuales sin pedir permiso a las editoras musicales porque "le dan mucha atmósfera a la escena". ¿Qué problema legal puede frenar la publicación de su libro?
+
+**Análisis guiado:** Las letras de canciones contemporáneas están estrictamente protegidas por derechos de autor; reproducirlas sin licencia escrita constituye infracción y puede impedir la publicación o generar reclamos. En ficción se puede mencionar el título de la canción y describir la emoción que provoca sin transcribir la letra protegida.
+
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Si un modelo de IA escribió tres capítulos completos a partir de mi prompt, automáticamente tengo derechos exclusivos sobre ese texto."** Realidad: los criterios actuales en múltiples jurisdicciones exigen autoría humana directa sobre la expresión literaria; los fragmentos generados automáticamente pueden quedar fuera de protección.
 - **Confusión 2: "Publicar gratis en internet significa renunciar a todos mis derechos."** Realidad: el autor conserva sus derechos salvo que los ceda o licencie explícitamente; además, las condiciones de cada plataforma deben revisarse antes de subir el texto.
@@ -134,6 +162,34 @@ Un libro profesional sigue una anatomía editorial ordenada que puedes armar con
 - **Validación técnica antes de subir archivos:** Abrir tu archivo `.epub` en al menos dos visores gratuitos (por ejemplo, Calibre E-book Viewer y una app móvil) y revisar tu `.pdf` página por página detecta viudas, huérfanas, rayas mal convertidas o saltos extraños antes de que lleguen al lector.
 - **Gestión del ISBN en México:** El ISBN para autores independientes y editoriales en México se tramita oficialmente a través de la Agencia Nacional del ISBN operada por el INDAUTOR (`indautor.gob.mx`), asignando un número distinto por cada formato (impreso vs. electrónico) cuando se requiere distribución comercial formal.
 
+
+#### Profundización aplicada: Maquetación profesional en PDF de impresión y EPUB adaptable sin errores técnicos
+
+Un escritor independiente maquetó su novela de 240 páginas copiando el mismo archivo de Word directo a EPUB y a impresión bajo demanda. El libro impreso salió con el texto metido dentro del lomo interior (margen interno demasiado estrecho), números de página sobre el título de capítulo y el EPUB mostraba saltos de página rotos en teléfonos. Al separar ambos maestros —PDF de impresión con caja tipográfica clásica, margen interior (*medianil*) generoso, sangría de primera línea limpia y páginas impares para inicios de capítulo; y EPUB reflujo validado con tabla de contenido navegable, portada de alto impacto y metadatos precisos (categorías, palabras clave y sinopsis)—, su libro compitió visualmente al nivel de cualquier editorial consolidada.
+
+#### Matriz comparativa y criterios de decisión: Maquetación impresa (PDF) frente a maquetación digital adaptable (EPUB)
+
+Cada formato responde a leyes físicas distintas; tratar ambos igual garantiza defectos visibles para el lector:
+
+| Elemento de maquetación | Libro impreso (PDF final) | Libro digital (EPUB reflujo) |
+| :--- | :--- | :--- |
+| Márgenes y páginas | Fijos, con margen interior amplio para el lomo y folios | Fluido sin números de página fijos; se adapta a cada pantalla |
+| Tipografía y tamaño | Serif clásica 10.5–11.5 pt, interlineado ~1.35–1.45 | Respeta preferencia de fuente y tamaño del lector electrónico |
+| Portada y metadatos | Portada + lomo calculado por páginas + contraportada con código | Portada vertical nítida en miniatura + metadatos SEO editoriales |
+
+#### Análisis paso a paso en la práctica: Control de calidad de maquetación y metadatos en cuatro pasos
+
+1. **Limpiar el manuscrito fuente con estilos consistentes** (Título de capítulo, Primer párrafo sin sangría, Párrafo normal con sangría, Separador de escena).
+2. **Validar el archivo EPUB** con un validador técnico y revisarlo en al menos dos aplicaciones lectoras reales (móvil y tableta/e-reader).
+3. **Revisar la prueba impresa física antes de lanzar** cuando publiques en papel para confirmar márgenes, tinta y lomo.
+4. **Cuidar metadatos y portada profesional:** portada clara incluso en tamaño diminuto, categorías pertinentes (no engañosas) e ISBN cuando corresponda.
+
+#### Reflexión guiada y autochequeo
+
+Al preparar el archivo EPUB de tu novela, introduces treinta pulsaciones de la tecla Enter entre capítulo y capítulo para "empujar el título a la página siguiente". ¿Qué fallo grave aparecerá en el lector electrónico del comprador?
+
+**Análisis guiado:** Como el tamaño de letra cambia en cada dispositivo, esos treinta renglones vacíos provocarán pantallas completamente en blanco en mitad del libro o títulos apareciendo en lugares aleatorios. Siempre se deben usar saltos de página/sección estructurales y estilos de encabezado reales.
+
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Puedo subir un PDF tal cual a cualquier tienda de libros electrónicos para teléfonos."** Realidad: un PDF rígido obliga a hacer zoom constante en pantallas pequeñas; para lectura digital fluida el estándar adecuado es EPUB.
 - **Confusión 2: "Centrar títulos con la barra espaciadora o bajar capítulos con diez pulsaciones de Enter funciona igual que usar estilos."** Realidad: los espacios manuales y saltos repetidos destruyen el diseño al convertir el manuscrito a EPUB.
@@ -192,6 +248,34 @@ Comparativa práctica para elegir tu ruta con criterio realista:
 #### 6. Aplicaciones en situaciones reales
 - **Evaluación de contratos y convocatorias:** Antes de enviar un manuscrito a un concurso o editorial, verifica trayectoria real, libros publicados recientemente, cláusulas de cesión de derechos y que no existan cobros ocultos.
 - **Sostenibilidad del oficio escritor:** Establecer metas semanales realistas de escritura y lectura (por ejemplo, 1,000 a 2,000 palabras semanales) convierte la escritura en un hábito duradero compatible con estudios o trabajo.
+
+
+#### Profundización aplicada: Elección realista de ruta de publicación y construcción paciente de comunidad lectora
+
+Al terminar su primera novela de fantasía urbana, una autora evaluó serenamente las tres rutas reales de publicación (editorial tradicional, autopublicación independiente y coedición/híbrida evitando siempre editoriales "depredadoras" que cobran cifras altas sin distribución ni edición real). Eligió la autopublicación cuidada para conservar derechos y control, invirtió en una portada profesional y corrección externa sobria, y comenzó a construir su comunidad lectora cuatro meses antes del lanzamiento: compartió fragmentos, mapa ilustrado de su ciudad ficticia y un boletín mensual con un relato precuela gratuito. El día del estreno ya contaba con 380 lectores entusiastas que compraron, reseñaron y recomendaron la novela de boca en boca.
+
+#### Matriz comparativa y criterios de decisión: Comparativa honesta de rutas de publicación para un autor novel
+
+No existe una única ruta "superior"; la decisión depende de tus objetivos de control, tiempos, inversión y respaldo:
+
+| Ruta de publicación | Ventaja principal | Contraparte real a considerar |
+| :--- | :--- | :--- |
+| Editorial tradicional | Respaldo de sello, edición, distribución física y cero pago del autor | Proceso lento, alta selectividad y menor porcentaje de regalías (8 %–12 %) |
+| Autopublicación independiente | Control total, rapidez, derechos propios y regalías altas (hasta 60 %–70 % digital) | Asumes coordinación, inversión en edición/portada y difusión propia |
+| Coedición / Servicios editoriales | Acompañamiento modular opcional | Extremar cuidado ante falsas editoriales que cobran mucho sin vender ni editar |
+
+#### Análisis paso a paso en la práctica: Construcción sostenible de comunidad lectora en cuatro pasos
+
+1. **Empezar antes de tener el libro terminado:** comparte tu sensibilidad, lecturas afines y universo creativo con autenticidad sin spammear "compra mi libro".
+2. **Construir un canal directo propio (boletín o club lector):** es el puente más fiel para avisar cada estreno futuro sin depender solo de algoritmos.
+3. **Activar lectores anticipados (ARC) y reseñas honestas:** diez reseñas genuinas al lanzamiento generan confianza real para nuevos lectores.
+4. **Pensar en carrera de largo plazo y catálogo:** el mejor impulso para vender tu primer libro suele ser escribir y publicar con excelencia el segundo.
+
+#### Reflexión guiada y autochequeo
+
+Una supuesta "editorial" te escribe entusiasmada a los dos días de recibir tu manuscrito diciéndote que tu novela es una obra maestra, pero te pide pagar $38,000 MXN para "publicarla", sin detallar distribución real en librerías ni corrección profesional verificable. ¿Qué señal de alerta debes reconocer?
+
+**Análisis guiado:** Es el patrón clásico de una editorial de vanidad o autopublicación encubierta costosa. Una editorial tradicional genuina invierte su propio capital asumiendo el riesgo porque confía en vender el libro; si decides pagar servicios editoriales independientes, conviene contratar directamente a profesionales transparentes (corrector, maquetador, diseñador de portada) conservando el 100 % de tus derechos y regalías.
 
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Si una empresa me escribe elogiando mi novela y pidiéndome miles de pesos para imprimirla, significa que conseguí contrato editorial."** Realidad: las editoriales tradicionales invierten en las obras que seleccionan; pagar por publicar sin conservar derechos ni distribución verificable suele ser un esquema de vanidad.

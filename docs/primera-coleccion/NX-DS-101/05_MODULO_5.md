@@ -67,6 +67,34 @@ Una buena integración fotográfica respeta tres reglas fundamentales: elegir im
 - **Portadas de redes sociales, YouTube o blogs:** Aplicar composición dividida o veladura degradada asegura que el título se lea incluso en miniaturas pequeñas de teléfono móvil.
 - **Catálogos y tiendas locales:** Usar recortes consistentes (todos los productos a la misma escala y orientación) genera sensación inmediata de orden y profesionalismo.
 
+
+#### Profundización aplicada: Integración limpia de fotografía y titular en una campaña de turismo local
+
+Un cartel promocional sobre pueblos mágicos de Michoacán colocaba un titular blanco fino directamente encima de una fotografía llena de fachadas claras, cables y sombras duras; el texto resultaba casi invisible. En el rediseño se eligió una fotografía encuadrada con aire negativo natural en el cielo superior siguiendo la regla de tercios, se orientó la mirada de la artesana hacia el titular para guiar el ojo y se aplicó un degradado sutil de oscurecimiento en el borde superior. Fotografía y tipografía dejaron de pelear y formaron una sola escena coherente.
+
+#### Matriz comparativa y criterios de decisión: Técnicas seguras para resolver la relación texto-imagen
+
+Cuando combinas fotografía y tipografía, la legibilidad del texto nunca puede quedar a merced del azar del fondo:
+
+| Estrategia texto-imagen | Cuándo funciona mejor | Precaución clave |
+| :--- | :--- | :--- |
+| Espacio negativo natural | Foto con cielo, pared o desenfoque limpio | Alinear texto al flujo visual y mirada del sujeto |
+| Velo o degradado direccional | Fotografías ricas en detalle y contraste | Degradado suave (0 % a 75 % oscuro) sin tapar el rostro |
+| División en planos separados | Infografías, fichas y anuncios informativos | Mantener armonía cromática entre foto y bloque sólido |
+
+#### Análisis paso a paso en la práctica: Curaduría y encuadre fotográfico para diseño en cuatro pasos
+
+1. **Buscar dirección visual y aire antes de descargar o disparar:** piensa desde la toma dónde vivirá el texto.
+2. **Respetar cortes anatómicos y proporciones:** jamás deformes ni estires una fotografía desproporcionadamente para llenar un recuadro.
+3. **Unificar tratamiento tonal:** si combinas tres fotos en una misma pieza, iguala temperatura de color y contraste para que pertenezcan al mismo universo.
+4. **Verificar licencia libre de derechos o autorización real:** evita tomar imágenes sin permiso de buscadores genéricos.
+
+#### Reflexión guiada y autochequeo
+
+Colocas un bloque de texto de cuarenta palabras directamente encima del rostro de una persona fotografiada en primer plano. ¿Qué doble error compositivo y comunicativo estás cometiendo?
+
+**Análisis guiado:** Obstaculizas el foco emocional más fuerte de la fotografía (los ojos y la expresión facial, que atraen automáticamente la atención humana) y al mismo tiempo vuelves ilegible el texto por el contraste cambiante de los rasgos faciales.
+
 #### 7. Errores frecuentes o confusiones
 - **Usar fotos con marcas de agua o descargadas en miniatura borrosa:** Proyecta falta de cuidado y posibles infracciones de derechos de autor.
 - **Deformar la imagen al ajustar el marco:** En lugar de aplastar una foto vertical dentro de un banner horizontal, recórtala o sustitúyela por una fotografía con orientación horizontal nativa.
@@ -122,6 +150,34 @@ De igual manera, el color no se produce del mismo modo en la pantalla luminosa d
 #### 6. Aplicaciones en situaciones reales
 - **Preparación de identidades visuales:** Crear siempre el logotipo principal en formato vectorial (Inkscape, Penpot o Figma) y a partir de ese maestro vectorial generar las copias raster (PNG/JPG) necesarias para redes sociales.
 - **Control de calidad antes de imprimir:** Confirmar tamaño físico real (cm/mm), resolución equivalente a 300 DPI, sangrado (*bleed*) cuando el fondo llega al borde del papel y perfil de color requerido por el proveedor de impresión.
+
+
+#### Profundización aplicada: Evitando la pixelación y el cambio de color al imprimir una lona y un menú
+
+Un restaurante diseñó su logotipo en un editor de mapa de bits a 72 PPI en modo RGB con un verde neón vibrante. Cuando enviaron ese archivo a imprenta para una lona de dos metros y folletos a color, el logotipo salió dentado/pixelado y el verde neón se imprimió apagado y opaco. Al rehacer el logotipo en formato vectorial escalable (SVG/PDF vectorial) y preparar las piezas impresas en modo CMYK a 300 PPI con sangrado de 3 mm, tanto la pantalla digital como el impreso final salieron impecables y previsibles.
+
+#### Matriz comparativa y criterios de decisión: Mapa de bits (raster) frente a gráficos vectoriales y RGB frente a CMYK
+
+Configurar bien el modelo de color y la naturaleza del archivo desde el minuto uno ahorra reimpresiones costosas:
+
+| Dimensión técnica | Entorno digital (pantallas) | Entorno impreso (papel, lona, empaque) |
+| :--- | :--- | :--- |
+| Modelo de color | RGB (luz aditiva: rojo, verde, azul) | CMYK (tintas sustractivas: cian, magenta, amarillo, negro) |
+| Resolución de imágenes raster | 72–150 PPI en tamaño real en píxeles | 300 PPI a tamaño físico real (100–150 PPI en gran formato lejano) |
+| Logotipos, iconos y texto | Vectorial (SVG) siempre que sea posible | Vectorial (PDF/EPS/AI) para bordes nítidos a cualquier escala |
+
+#### Análisis paso a paso en la práctica: Checklist técnico al crear un nuevo lienzo de diseño
+
+1. **Definir destino final primero (pantalla o impreso):** nunca diseñes un folleto impreso en medidas aleatorias de pantalla.
+2. **Construir marcas e iconos en vectores:** un logotipo vectorial sirve igual para un ícono de 24 px que para un espectacular de 10 metros.
+3. **Respetar márgenes de seguridad y sangrado en impreso:** añade 3 mm de sangrado (*bleed*) en fondos que llegan al borde para evitar filos blancos tras la guillotina.
+4. **Hacer prueba de color antes de tirajes grandes:** los colores fluorescentes de RGB no existen en tinta CMYK estándar.
+
+#### Reflexión guiada y autochequeo
+
+Si tomas una foto pequeña descargada de WhatsApp de 400 × 400 píxeles y simplemente cambias su ajuste a 300 PPI estirándola para imprimir un póster tamaño carta, ¿recuperará nitidez real?
+
+**Análisis guiado:** No. Aumentar artificialmente la resolución de una imagen raster pequeña solo inventa píxeles intermedios (*interpolación*), produciendo borrosidad y artefactos. La nitidez real exige partir de una fotografía original de alta resolución o de gráficos vectoriales.
 
 #### 7. Errores frecuentes o confusiones
 - **Creer que renombrar un archivo `.jpg` a `.svg` lo vuelve vectorial:** Cambiar la extensión no convierte píxeles en curvas matemáticas; el archivo simplemente quedará dañado o seguirá conteniendo un mapa de bits incrustado.
@@ -180,6 +236,35 @@ Además, en el ecosistema actual conviene conocer las diferencias verificadas en
 #### 6. Aplicaciones en situaciones reales
 - **Entrega profesional a clientes o equipos:** Entregar una carpeta organizada (`01_Logo_Vector`, `02_Digital_PNG_JPG`, `03_Impresion_PDF`) con cada formato en su lugar distingue inmediatamente un trabajo estructurado de uno improvisado.
 - **Optimización para redes sociales y web:** Elegir JPG optimizado para fotografías evita sitios lentos, mientras que SVG asegura íconos y logotipos impecables en pantallas Retina o 4K.
+
+
+#### Profundización aplicada: Optimización de entregas digitales e impresas sin archivos gigantes ni fondos blancos
+
+Una diseñadora freelance envió a su cliente una carpeta con cinco versiones idénticas del mismo volante guardadas al azar como PNG de 18 MB cada una. El sitio web del cliente cargó lentísimo y la imprenta rechazó el archivo por falta de sangrado y fuentes sin incrustar. Al estandarizar una matriz de exportación profesional con herramientas gratuitas (como Figma, Photopea, Inkscape o Canva bien configurado), entregó SVG ligero para el logotipo web, JPG/WebP optimizado de 180 KB para fotografías web, PNG con transparencia solo donde era necesario y PDF/X de impresión con marcas de corte.
+
+#### Matriz comparativa y criterios de decisión: Selección exacta del formato de archivo según uso final
+
+Cada formato fue creado para un propósito técnico distinto; elegir el correcto garantiza nitidez y velocidad:
+
+| Formato | Naturaleza | Transparencia | Uso óptimo |
+| :--- | :--- | :--- | :--- |
+| SVG | Vectorial ligero | Sí | Logotipos, iconos y gráficos nítidos en web |
+| JPG / WebP | Raster con compresión | No (JPG) / Sí (WebP) | Fotografías en web y redes con peso optimizado |
+| PNG | Raster sin pérdida | Sí | Gráficos con transparencia, capturas UI y logotipos raster |
+| PDF editorial / imprenta | Híbrido (vector + raster) | Sí (en capas) | Documentos multipágina, portafolios y entrega a imprenta |
+
+#### Análisis paso a paso en la práctica: Ritual de exportación y entrega ordenada al cliente en cuatro pasos
+
+1. **Nombrar archivos con claridad profesional:** usa `marca_pieza_uso_medida.ext` en lugar de `final_final2.png`.
+2. **Comprimir imágenes web sin perder nitidez visible:** mantén imágenes de redes y web ligeras para carga rápida en datos móviles.
+3. **Incrustar o convertir fuentes a curvas en PDF de imprenta** para evitar sustituciones tipográficas inesperadas en el taller.
+4. **Abrir y probar cada archivo exportado** antes de enviarlo en una carpeta clara separada en `Digital` e `Impresión`.
+
+#### Reflexión guiada y autochequeo
+
+Necesitas entregar el logotipo de una marca para que el desarrollador web lo coloque en la cabecera del sitio y se vea ultra nítido tanto en celulares modernos como en monitores 4K pesando menos de 10 KB. ¿Qué formato eliges y por qué?
+
+**Análisis guiado:** SVG, porque almacena trazos matemáticos vectoriales en lugar de píxeles: escala de forma infinitamente nítida a cualquier densidad de pantalla, admite transparencia nativa y pesa apenas unos pocos kilobytes.
 
 #### 7. Errores frecuentes o confusiones
 - **Entregar solo una captura de pantalla en lugar del archivo exportado:** Reduce drásticamente la resolución y arruina el encuadre.

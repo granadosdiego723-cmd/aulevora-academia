@@ -68,6 +68,34 @@ Tanto en estudios profesionales como en grabaciones caseras, las decisiones de i
 - Grabaciones de productos o manualidades junto a una ventana usando cartulina blanca como reflector lateral.
 - Grabación en exteriores buscando sombra abierta (debajo de un pórtico o junto a un edificio que bloquee el sol directo del mediodía) para evitar sombras duras en el rostro.
 
+
+#### Profundización aplicada: Iluminación profesional con una ventana y una cartulina blanca de $25 MXN
+
+Un profesor grababa de espaldas a una ventana soleada: su rostro salía en silueta oscura mientras el fondo quedaba completamente quemado en blanco. Con una reubicación de 90 grados resolvió el problema sin comprar focos costosos: giró su escritorio para recibir la luz natural de la ventana a 45 grados frente a su rostro (luz principal suave), colocó una cartulina blanca económica del lado opuesto para rebotar luz y suavizar la sombra (luz de relleno) y encendió una pequeña lámpara cálida detrás en el librero para separar sus hombros del fondo (luz de contra o separación). El resultado rivalizaba con un set iluminado profesionalmente.
+
+#### Matriz comparativa y criterios de decisión: Esquema clásico de tres puntos adaptado a recursos cotidianos
+
+Entender la función de cada luz permite iluminar bien tanto con focos profesionales como con una ventana y reflectores caseros:
+
+| Punto de luz | Función visual | Equivalente accesible sin equipo caro |
+| :--- | :--- | :--- |
+| Luz principal (*Key light*) | Modela rostro, volumen y dirección dominante | Ventana lateral con cortina blanca difusora a 45° |
+| Luz de relleno (*Fill light*) | Controla dureza de sombras sin borrar volumen | Cartulina blanca o reflector plegable en el lado opuesto |
+| Contraluz (*Back / Rim light*) | Separa cabeza y hombros del fondo dando relieve | Lámpara práctica de fondo o luz suave elevada atrás |
+
+#### Análisis paso a paso en la práctica: Configuración rápida de buena iluminación en cuatro pasos
+
+1. **Nunca colocar al sujeto frente a una ventana brillante sin compensar:** la cámara expondrá el fondo y oscurecerá el rostro.
+2. **Suavizar fuentes duras:** entre más grande y difusa sea la fuente de luz respecto al sujeto, más favorecedora será para la piel.
+3. **Evitar mezclar temperaturas de color opuestas sobre la cara** (por ejemplo, foco fluorescente verdoso arriba + ventana azul + lámpara amarilla); apaga la luz del techo si contamina la escena.
+4. **Revisar brillo en rostro y reflejos en lentes:** eleva ligeramente la fuente de luz a 45° para evitar reflejos blancos en gafas.
+
+#### Reflexión guiada y autochequeo
+
+Grabando de noche en una oficina, enciendes únicamente un foco de techo directamente sobre tu cabeza. ¿Por qué esa luz cenital produce ojeras marcadas y aspecto cansado, y cómo lo corriges fácilmente?
+
+**Análisis guiado:** La luz directamente desde arriba proyecta sombras profundas en las cuencas de los ojos, bajo la nariz y el mentón. Apagar la luz cenital directa y colocar una lámpara difusa frontal-lateral ligeramente por encima de la línea de ojos (a 45°) modela el rostro con naturalidad y elimina las sombras duras.
+
 #### 7. Errores frecuentes o confusiones
 - **Grabar de espaldas a la ventana** pensando que "hay mucha luz en el cuarto".
 - **Quedarse en penumbra confiando en que "se arregla en edición":** subir artificialmente el brillo de un video oscuro en postproducción introduce ruido digital (grano de colores) y pérdida de nitidez.
@@ -119,6 +147,35 @@ Afortunadamente, lograr buen sonido no exige un estudio insonorizado profesional
 - Entrevistas en interiores o exteriores controlando viento (protegiendo el micrófono con espuma cortaviento o dando la espalda a las ráfagas).
 - Clases grabadas y presentaciones académicas donde la inteligibilidad del discurso es prioritaria.
 
+
+#### Profundización aplicada: Comparativa real de distancia de micrófono en una habitación cotidiana
+
+Un realizador grabó dos pruebas de la misma frase en su sala: primero con el micrófono interno de la cámara a dos metros de distancia (sonido hueco, eco de sala y ruido de refrigerador) y después acercando un segundo teléfono o micrófono de solapa a 20 centímetros del hablante, con cortinas cerradas y una alfombra en el piso. Sin ningún filtro milagroso de edición, la segunda toma sonó cálida, cercana e inteligible al instante. La física acústica manda: acercar el micrófono a la fuente mejora la relación señal-ruido mucho más que cualquier ajuste posterior.
+
+#### Matriz comparativa y criterios de decisión: Principios de captura de audio limpio en entornos no tratados
+
+Prevenir problemas de audio en rodaje ahorra frustraciones imposibles de arreglar del todo en postproducción:
+
+| Problema sonoro | Causa frecuente | Prevención directa en grabación |
+| :--- | :--- | :--- |
+| Eco o reverberación hueca | Cuarto vacío con paredes lisas y micrófono lejos | Acercar micrófono (< 30 cm) y rodearse de telas/cortinas/sillones |
+| Saturación (*clipping*) | Ganancia demasiado alta al reír o enfatizar | Ajustar niveles con picos entre -12 y -6 dB y probar antes |
+| Ruido constante de fondo | Ventilador, aire acondicionado, refrigerador o ventana abierta | Apagar aparatos ruidosos 10 min durante la toma y cerrar ventanas |
+| Golpes de viento o "p" explosivas | Aire directo sobre la cápsula del micrófono | Usar filtro antiviento (*deadcat* / espuma) y colocar cápsula levemente lateral |
+
+#### Análisis paso a paso en la práctica: Rutina de verificación de audio en cuatro pasos antes de cada toma
+
+1. **Escuchar la habitación 10 segundos en silencio** antes de grabar para identificar zumbidos ocultos que tu cerebro suele ignorar.
+2. **Monitorear con audífonos** siempre que sea posible y comprobar los medidores de nivel en pantalla.
+3. **Hacer una prueba corta de 5 segundos y reproducirla** antes de grabar una entrevista irrepetible.
+4. **Grabar 15 segundos de ambiente puro (*room tone*)** al terminar para suavizar cualquier corte en edición.
+
+#### Reflexión guiada y autochequeo
+
+Terminas de grabar una entrevista excelente de veinte minutos pero olvidaste conectar bien el micrófono y todo quedó saturado y distorsionado. ¿Se puede "restaurar a perfecto" en edición o qué hábito de rodaje evita que esto pase jamás?
+
+**Análisis guiado:** La distorsión severa por saturación (*clipping*) recorta físicamente la onda sonora y no puede recuperarse limpiamente en edición. El hábito obligatorio que impide esa catástrofe es hacer siempre una prueba de 5 segundos, escucharla con audífonos y vigilar los niveles antes de comenzar la grabación real.
+
 #### 7. Errores frecuentes o confusiones
 - **Confiar en "quitar el eco y la distorsión en edición":** aunque los editores tienen filtros de ruido, el eco fuerte y el *clipping* severo deterioran irreversiblemente la voz.
 - **Tapar accidentalmente el micrófono del teléfono con los dedos** al sostenerlo horizontalmente.
@@ -166,6 +223,35 @@ Dominar seis hábitos técnicos sencillos antes de presionar el botón rojo conv
 #### 6. Aplicaciones en situaciones reales
 - Preparación de rodajes rápidos con un solo teléfono para proyectos escolares, reportes comunitarios o cápsulas de divulgación.
 - Grabaciones colaborativas donde dos personas graban con teléfonos distintos y acuerdan previamente los mismos parámetros (1080p, 30 fps, horizontal) para que todos los clips coincidan en edición.
+
+
+#### Profundización aplicada: Configuración manual controlada en un teléfono inteligente frente al modo automático
+
+Al grabar un recorrido por una cafetería con teléfono en modo automático, cada vez que el sujeto pasaba frente a una ventana el brillo saltaba bruscamente, el color viraba de cálido a frío y el foco saltaba al fondo desenfocando la cara. Al bloquear exposición, enfoque y balance de blancos en una aplicación de cámara manual (o manteniendo presionado bloqueo AE/AF), limpiar el lente, fijar resolución 1080p a 30 fps y usar un trípode básico, el mismo celular entregó tomas estables, consistentes y fáciles de igualar en edición.
+
+#### Matriz comparativa y criterios de decisión: Modo automático improvisado frente a grabación controlada con celular o cámara básica
+
+Bloquear cuatro parámetros básicos elimina el 90 % de los defectos que delatan una grabación amateur:
+
+| Parámetro de cámara | Comportamiento en automático | Control recomendado |
+| :--- | :--- | :--- |
+| Exposición y ISO | Cambia de brillo a mitad de la frase si te mueves | Bloquear exposición priorizando luz correcta en el rostro e ISO bajo |
+| Enfoque | "Respira" buscando objetos detrás del sujeto | Bloquear foco en los ojos cuando la distancia es estable |
+| Balance de blancos | Cambia tinte azul/naranja entre tomas | Fijar temperatura acorde a la luz dominante (ej. 5600K luz día) |
+| Resolución y FPS | Mezcla 24, 30 y 60 fps sin criterio | Unificar 1080p (o 4K) a 30 fps constantes en todo el proyecto |
+
+#### Análisis paso a paso en la práctica: Checklist de configuración del teléfono antes de grabar
+
+1. **Activar Modo Avión / No Molestar:** evita que una llamada o notificación corte la mejor toma.
+2. **Limpiar el lente con paño de microfibra:** la grasa dactilar crea halos borrosos que arruinan la nitidez.
+3. **Verificar espacio libre y batería** (idealmente más del 40 % y memoria suficiente para grabar sin interrupción).
+4. **Fijar orientación, cuadrícula y bloqueo AE/AF** antes de dar inicio a la toma.
+
+#### Reflexión guiada y autochequeo
+
+Usas el zoom digital al 4x en tu teléfono para acercarte a un entrevistado al otro lado de la sala en vez de mover el trípode dos metros hacia adelante. ¿Qué consecuencia técnica inmediata sufrirá la imagen?
+
+**Análisis guiado:** El zoom digital recorta y amplía electrónicamente los píxeles del sensor, degradando severamente la nitidez, aumentando el ruido digital y amplificando cualquier microtemblor. Acercarte físicamente con la cámara (o usar un lente óptico real) conserva el 100 % de la calidad del sensor.
 
 #### 7. Errores frecuentes o confusiones
 - **Cambiar entre horizontal y vertical a mitad del rodaje.**

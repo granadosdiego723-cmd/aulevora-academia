@@ -70,6 +70,36 @@ Por esta razón, una parte muy importante del trabajo real en proyectos de IA no
 - **Atención al cliente:** organización de historiales de mensajes escritos (texto no estructurado) junto con fechas y categorías de incidencia (datos estructurados) para identificar los problemas más frecuentes.
 - **Gestión energética:** lectura continua de consumo eléctrico por hora para detectar picos anómalos y optimizar la distribución en redes urbanas.
 
+
+#### Profundización aplicada: Cómo una base de datos sucia arruinó el pronóstico de ventas de una cadena local
+
+Una cadena de seis panaderías en Puebla quiso predecir la demanda semanal por sucursal. Cargaron dos años de registros sin depurar: algunas sucursales escribían "concha", otras "Concha V." y otras dejaban celdas vacías en días festivos que el sistema leyó como "cero ventas reales". El modelo generó pronósticos disparatados que provocaron merma de producto.
+
+Cuando dedicaron dos semanas a limpiar duplicados, unificar categorías, marcar correctamente días cerrados y separar datos estructurados de comentarios de texto libre, la precisión del pronóstico mejoró de inmediato. Comprobaron en carne propia la regla fundamental: ningún algoritmo compensa datos deficientes.
+
+#### Matriz comparativa y criterios de decisión: Tipos de datos y calidad mínima requerida antes de entrenar o analizar
+
+Entender la naturaleza y limpieza de tus datos determina la confiabilidad de cualquier resultado posterior:
+
+| Tipo de dato | Ejemplo cotidiano | Riesgo de calidad frecuente |
+| :--- | :--- | :--- |
+| Estructurado (tabular) | Hoja de ventas con fecha, SKU y precio en MXN | Valores faltantes, unidades mezcladas o duplicados |
+| No estructurado | Audios, fotografías, reseñas escritas, correos | Ruido ambiental, baja resolución o ambigüedad |
+| Semiestructurado | Registros JSON, etiquetas de formularios web | Campos opcionales mal etiquetados o incompletos |
+
+#### Análisis paso a paso en la práctica: Limpieza elemental de datos en cuatro verificaciones
+
+1. **Estandarizar nombres y formatos:** unifica fechas, monedas y categorías desde el origen.
+2. **Distinguir "cero real" de "dato faltante":** un campo vacío no equivale a cero y distorsiona promedios y modelos.
+3. **Detectar valores atípicos (*outliers*):** revisa cifras imposibles producto de errores de captura antes de entrenar.
+4. **Verificar representatividad:** comprueba que los datos reflejen a toda la población que se pretende atender y no solo a un subgrupo cómodo.
+
+#### Reflexión guiada y autochequeo
+
+Una tienda en línea recopila únicamente datos de clientes que compran con tarjeta de crédito y entrena un sistema de recomendación para todo su mercado mexicano. ¿Qué punto ciego de datos acaba de introducir?
+
+**Análisis guiado:** Dejó fuera a una gran parte de compradores que prefieren efectivo en tiendas de conveniencia o transferencia SPEI, sesgando el conjunto de datos hacia un solo perfil socioeconómico y limitando la utilidad del sistema para el resto de la audiencia.
+
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Mientras más datos tenga un sistema, automáticamente será mejor."** Realidad: una gran cantidad de datos erróneos, duplicados o sesgados produce un sistema consistentemente equivocado; la calidad y representatividad importan tanto como el volumen.
 - **Confusión 2: "Los datos son objetivos por naturaleza y nunca contienen prejuicios."** Realidad: los datos son registrados por personas y procesos sociales; si las decisiones históricas tuvieron desigualdades, los datos reflejarán esas desigualdades (UNESCO, 2021; NIST, 2023).
@@ -124,6 +154,36 @@ Veamos esta distinción en acción: antes de entrenar, el algoritmo solo sabe *c
 - **Reconocimiento de voz:** modelos acústicos y de lenguaje que convierten ondas de sonido en texto escrito en teléfonos y sistemas de dictado.
 - **Mantenimiento preventivo industrial:** modelos que procesan vibraciones y temperatura de maquinaria para anticipar fallas antes de que ocurra una avería costosa.
 
+
+#### Profundización aplicada: Contraste real entre filtros por palabras clave y modelos basados en patrones
+
+Un centro de atención al cliente recibía 1,200 mensajes semanales por WhatsApp. Al principio usaron reglas explícitas ("si dice factura, mandar a contabilidad"), pero mensajes como "necesito el CFDI de mi compra del martes" no activaban la regla. Al entrenar un clasificador basado en patrones con ejemplos históricos etiquetados, el modelo aprendió asociaciones semánticas entre "CFDI", "constancia fiscal", "RFC" y "factura", reduciendo en 68 % los reenvíos equivocados.
+
+El caso mostró la diferencia central: un algoritmo es el procedimiento de aprendizaje o cálculo, mientras que el modelo es el artefacto resultante con parámetros ajustados a partir de los datos.
+
+#### Matriz comparativa y criterios de decisión: Algoritmo, modelo y parámetros: desambiguación práctica
+
+Usar estos tres conceptos con propiedad evita confusiones frecuentes al leer documentación o evaluar proveedores:
+
+| Concepto | Analogía clara | Qué cambia con la experiencia (datos) |
+| :--- | :--- | :--- |
+| Algoritmo | La receta o método de estudio | Permanece fijo como procedimiento matemático |
+| Datos de entrenamiento | Los ejercicios resueltos con los que estudia | Determinan la calidad y alcance del aprendizaje |
+| Modelo entrenado | El conocimiento consolidado listo para examinar casos nuevos | Sus parámetros internos se ajustan durante el entrenamiento |
+
+#### Análisis paso a paso en la práctica: Lectura del ciclo completo desde datos hasta predicción
+
+1. **Definir entrada y salida esperada:** especifica qué información recibe el modelo y qué clasificación o valor debe producir.
+2. **Entrenar ajustando parámetros:** el algoritmo reduce progresivamente el error comparando sus predicciones contra ejemplos conocidos.
+3. **Evaluar con casos nunca vistos:** mide desempeño real en datos separados de prueba, nunca solo sobre los datos ya memorizados.
+4. **Monitorear deriva en producción:** revisa periódicamente si los hábitos del mundo real cambiaron y el modelo perdió precisión.
+
+#### Reflexión guiada y autochequeo
+
+Si alguien te dice "este software ya aprendió una vez y nunca más necesita actualizarse aunque cambien los clientes y el mercado", ¿por qué esa afirmación contradice cómo operan los modelos basados en patrones?
+
+**Análisis guiado:** Los modelos reflejan los patrones del periodo en que fueron entrenados. Cuando cambian productos, vocabulario, precios o comportamientos (deriva de datos), un modelo estático pierde precisión progresivamente y requiere monitoreo y reentrenamiento periódico.
+
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Algoritmo y modelo son exactamente lo mismo."** Realidad: el algoritmo es el procedimiento o receta de aprendizaje; el modelo es el artefacto entrenado (con sus parámetros ya ajustados) que produce predicciones.
 - **Confusión 2: "Cada vez que escribo algo en un chatbot, el modelo se vuelve a entrenar inmediatamente desde cero con mi mensaje."** Realidad: cuando usas un asistente estás en fase de *inferencia*; el modelo responde usando parámetros previamente entrenados y el contexto de tu conversación actual (aunque conviene revisar las políticas de privacidad de cada plataforma sobre el uso posterior de conversaciones, tema del Módulo 6).
@@ -171,6 +231,36 @@ Finalmente, existe un desafío de enorme impacto social y técnico: el **sesgo (
 - **Evaluación de herramientas médicas y financieras:** antes de autorizar un modelo de apoyo en hospitales o bancos, se realizan pruebas con datos independientes de distintas poblaciones para verificar tanto generalización como ausencia de sesgos discriminatorios (NIST, 2023).
 - **Tecnología educativa multilingüe:** incorporación deliberada de diversas variantes del español y lenguas locales en conjuntos de prueba para evitar brechas de calidad entre regiones.
 - **Sistemas de conducción asistida:** evaluación en climas diversos (niebla, lluvia nocturna, señalización desgastada) para evitar modelos sobreajustados únicamente a carreteras soleadas.
+
+
+#### Profundización aplicada: Sobreajuste y sesgo histórico en un sistema piloto de selección de becas
+
+Una institución probó un modelo para predecir deserción escolar usando datos de un solo campus urbano durante un año atípico. El modelo obtuvo 99 % de acierto en los datos de entrenamiento (memorizó coincidencias locales irrelevantes como códigos postales), pero al probarlo en otro plantel su precisión cayó al 56 %: un caso clásico de sobreajuste (*overfitting*). Además, al reproducir desigualdades históricas presentes en los datos pasados, penalizó injustamente a estudiantes con jornadas mixtas.
+
+Al separar correctamente conjuntos de entrenamiento y prueba, eliminar variables proxy discriminatorias y auditar errores por subgrupo, el equipo construyó una alerta temprana mucho más justa y útil para ofrecer tutorías de apoyo.
+
+#### Matriz comparativa y criterios de decisión: Generalización sana frente a sobreajuste y sesgo algorítmico
+
+Un modelo con calificación perfecta en el laboratorio puede fracasar rotundamente o discriminar al salir al mundo real:
+
+| Fenómeno | Síntoma observable | Causa raíz | Mitigación esencial |
+| :--- | :--- | :--- | :--- |
+| Generalización sana | Buen desempeño en datos nuevos diversos | Aprendió patrones relevantes y estables | Datos variados y validación cruzada |
+| Sobreajuste (*overfitting*) | 99 % en entrenamiento, desplome en prueba | Memorizó ruido particular de la muestra | Más diversidad, simplificar modelo y probar aparte |
+| Sesgo en datos | Errores sistemáticos contra ciertos grupos | Muestra desbalanceada o prejuicios históricos | Auditoría por subgrupos y revisión humana |
+
+#### Análisis paso a paso en la práctica: Auditoría básica de generalización y equidad en cuatro pasos
+
+1. **Separar siempre datos de prueba intactos:** nunca evalúes un modelo únicamente con los mismos ejemplos que vio durante el entrenamiento.
+2. **Desagregar métricas por subgrupos:** un promedio global del 90 % puede ocultar un 55 % de precisión en un grupo subrepresentado.
+3. **Revisar variables indirectas (*proxies*):** elimina o audita atributos que puedan filtrar discriminación encubierta.
+4. **Diseñar recurso de revisión humana:** ante decisiones que afecten oportunidades de personas, garantiza siempre explicación y apelación humana.
+
+#### Reflexión guiada y autochequeo
+
+Un modelo de reconocimiento de voz logra 96 % de precisión con acentos del centro del país pero falla en el 38 % de frases con acentos regionales del sur y norte. ¿Qué problema técnico ocurrió en su entrenamiento?
+
+**Análisis guiado:** Ocurrió sesgo de representación en los datos de entrenamiento: la muestra estuvo concentrada en una sola variante dialectal, impidiendo que el modelo generalizara con equidad a la diversidad lingüística real de sus usuarios.
 
 #### 7. Errores frecuentes o confusiones
 - **Confusión 1: "Si un modelo tiene 99 % de acierto en sus datos de entrenamiento, ya está listo para usarse."** Realidad: sin probarlo en datos independientes y diversos, un puntaje altísimo en entrenamiento puede ser señal de sobreajuste.

@@ -1810,11 +1810,11 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
     },
     {
       id: 'wr101-q10',
-      moduleRef: 'Módulo 5',
+      moduleRef: 'Módulo 6',
       scenario:
         'Al preparar la publicación de tu novela asistida con herramientas de IA, consideras copiar el estilo y los personajes reconocibles de un autor vivo muy famoso y ocultar cualquier uso de herramientas si una plataforma pide declararlo.',
       question:
-        '¿Qué principio de ética de autoría del Módulo 5 debes respetar?',
+        '¿Qué principio de ética de autoría del Módulo 6 debes respetar?',
       options: [
         {
           key: 'A',
@@ -2048,7 +2048,7 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
     },
     {
       id: 'av101-q08',
-      moduleRef: 'Módulo 5',
+      moduleRef: 'Módulo 6',
       scenario:
         'Debes entregar el mismo proyecto audiovisual con IA en dos versiones: una para Shorts/Reels/TikTok y otra para YouTube o pantalla de escritorio.',
       question:
