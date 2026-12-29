@@ -32,6 +32,7 @@ COPY --from=builder --chown=node:node /app/dist ./dist
 COPY --from=builder --chown=node:node /app/server.ts ./server.ts
 COPY --from=builder --chown=node:node /app/firebase-applet-config.json ./firebase-applet-config.json
 COPY --from=builder --chown=node:node /app/src/server ./src/server
+COPY --from=builder --chown=node:node /app/src/lib ./src/lib
 COPY --from=builder --chown=node:node /app/src/data ./src/data
 COPY --from=builder --chown=node:node /app/src/types ./src/types
 COPY --from=builder --chown=node:node /app/src/utils ./src/utils
