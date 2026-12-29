@@ -63,6 +63,7 @@ export function SmartLabCompanionPanel({ lab }: SmartLabCompanionPanelProps) {
   const starterTemplate = useMemo(() => buildSmartLabStarterTemplate(lab), [lab]);
 
   const [draftText, setDraftText] = useState(starterTemplate);
+  const [guideStep, setGuideStep] = useState<1 | 2 | 3>(1);
   const [activeHelp, setActiveHelp] = useState<SmartLabHelpLevel | null>(null);
   const [feedback, setFeedback] = useState<SmartLabFeedbackStructured | null>(null);
   const [evaluating, setEvaluating] = useState(false);
@@ -85,6 +86,7 @@ export function SmartLabCompanionPanel({ lab }: SmartLabCompanionPanelProps) {
     setHasSavedCreation(Boolean(existingCreation));
     setVersionsCount(existingCreation?.versions.length ?? 0);
     setFeedback(null);
+    setGuideStep(existingCreation ? 2 : 1);
     setActiveHelp(null);
     setSavedNotice(null);
   }, [workspaceUid, lab.activity.activityId, starterTemplate]);
@@ -164,6 +166,7 @@ export function SmartLabCompanionPanel({ lab }: SmartLabCompanionPanelProps) {
           })
         );
       }
+      setGuideStep(3);
     } finally {
       setEvaluating(false);
     }
@@ -194,10 +197,28 @@ export function SmartLabCompanionPanel({ lab }: SmartLabCompanionPanelProps) {
     );
   };
 
+  const handleApplyGuidedReference = () => {
+    setDraftText(
+      `Ejemplo guiado (${lab.moduleTitle}):\n${lab.guidedCase.rightExample}\n\nMi ajuste personal: [cambia un detalle por tu caso real]`
+    );
+    setGuideStep(2);
+    setSavedNotice(null);
+  };
+
+  const handleAppendChecklistTip = (tip: string) => {
+    setDraftText((prev) => {
+      const base = prev.trim();
+      if (base.includes(tip)) return prev;
+      return `${base}\n• ${tip}`.slice(0, 1500);
+    });
+    setGuideStep(2);
+  };
+
   const handleResetTemplate = () => {
     setDraftText(starterTemplate);
     setFeedback(null);
     setSavedNotice(null);
+    setGuideStep(1);
   };
 
   return (
@@ -278,19 +299,100 @@ export function SmartLabCompanionPanel({ lab }: SmartLabCompanionPanelProps) {
         )}
       </div>
 
-      {/* Compact Guided Micro-Editor (Never starts from a blank page) */}
-      <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
+      {/* Guided 3-Step Interactive Stepper */}
+      <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Pasos guiados de la micropráctica">
+        {[
+          { step: 1 as const, label: '1. Ve el ejemplo' },
+          { step: 2 as const, label: '2. Ajusta con guía' },
+          { step: 3 as const, label: '3. Revisa y guarda' },
+        ].map((item) => {
+          const active = guideStep === item.step;
+          return (
+            <button
+              key={item.step}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setGuideStep(item.step)}
+              className={`px-3 py-2 rounded-xl text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer text-center ${
+                active
+                  ? 'bg-[#2563EB]/25 text-[#FFFFFF] border-[#60A5FA]'
+                  : 'bg-[#0C1428] text-[#9BA3BE] border-white/10 hover:text-[#FFFFFF]'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Step 1: Side-by-side concrete example so the learner is never alone */}
+      {guideStep === 1 && (
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: AULEVORA_EASE }}
+          className="rounded-xl bg-[#0C1428] border border-white/10 p-4 space-y-3"
+        >
+          <p className="text-xs font-semibold text-[#93C5FD]">
+            Paso 1 — Primero observa cómo se resuelve este caso en la vida real
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div className="rounded-lg bg-[#050814] border border-rose-500/25 p-3 space-y-1">
+              <p className="font-semibold text-[#FCA5A5]">Evita esto ({lab.guidedCase.wrongLabel})</p>
+              <p className="text-[#C4CAD4] leading-relaxed">{lab.guidedCase.wrongExample}</p>
+            </div>
+            <div className="rounded-lg bg-[#050814] border border-emerald-500/30 p-3 space-y-1">
+              <p className="font-semibold text-[#34D399]">Mejor hazlo así ({lab.guidedCase.rightLabel})</p>
+              <p className="text-[#E2E8F5] leading-relaxed">{lab.guidedCase.rightExample}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={handleApplyGuidedReference}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              Usar este ejemplo como guía →
+            </button>
+            <button
+              type="button"
+              onClick={() => setGuideStep(2)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs font-medium cursor-pointer"
+            >
+              Prefiero la plantilla corta
+            </button>
+          </div>
+        </motion.div>
+      )}
+
+      {/* Step 2: Compact Guided Micro-Editor with 1-click starter chips */}
+      <div className={`space-y-2.5 pt-2 border-t border-white/[0.08] ${guideStep === 1 ? 'opacity-80' : ''}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label
             htmlFor={`smart-lab-editor-${lab.activity.activityId}`}
             className="inline-flex items-center gap-1.5 text-xs font-mono-tabular uppercase tracking-wider text-[#F4F5FA]"
           >
             <Wrench className="w-3.5 h-3.5 text-[#F87171]" />
-            Editor guiado breve (plantilla inicial lista)
+            Paso 2 — Editor guiado (toca un atajo o edita 2 líneas)
           </label>
           <span className="font-mono-tabular text-[11px] text-[#9BA3BE]">
             {draftText.length}/1500 caracteres
           </span>
+        </div>
+
+        {/* 1-click guided chips from module checklist so nobody gets stuck */}
+        <div className="flex flex-wrap gap-1.5">
+          {lab.reflectionChallenge.checklist.map((criterion) => (
+            <button
+              key={criterion}
+              type="button"
+              onClick={() => handleAppendChecklistTip(criterion)}
+              className="px-2.5 py-1 rounded-lg bg-[#0C1428] hover:bg-[#152242] border border-[#3B82F6]/30 text-[11px] text-[#93C5FD] transition-colors cursor-pointer text-left"
+            >
+              + {criterion}
+            </button>
+          ))}
         </div>
 
         <textarea
