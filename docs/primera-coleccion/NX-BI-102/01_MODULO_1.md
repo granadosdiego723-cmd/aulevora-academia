@@ -340,6 +340,56 @@ Al finalizar un experimento de validación de 10 días con un formulario gratuit
 - **Respuesta correcta:** **B**
 - **Justificación:** La validación temprana busca generar aprendizaje útil; cuando el problema es real pero el formato no encaja, corresponde iterar o pivotar una variable y probar nuevamente antes de invertir.
 
+### Pregunta 6
+¿Por qué es un error común iniciar un emprendimiento digital construyendo primero el producto completo a partir de una ocurrencia personal?
+- A) Porque las plataformas digitales bloquean productos desarrollados en menos de seis meses.
+- B) Porque los clientes nunca compran productos nuevos en internet.
+- C) Porque primero es obligatorio rentar una oficina física.
+- D) Porque se invierte tiempo y dinero antes de comprobar si el problema realmente existe y si alguien está dispuesto a pagar por resolverlo.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Validar primero el problema y la disposición real de pago evita construir soluciones que nadie necesita.
+
+### Pregunta 7
+Al realizar entrevistas exploratorias con potenciales clientes, ¿qué tipo de pregunta aporta información más confiable?
+- A) Preguntas sobre hechos pasados y cómo resuelven hoy el problema, evitando preguntas hipotéticas complacientes como «¿me comprarías esto?».
+- B) Preguntas que oculten el tema del problema.
+- C) Encuestas enviadas únicamente a familiares cercanos para recibir elogios.
+- D) Preguntas cerradas diseñadas para que el entrevistado diga siempre que sí por cortesía.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Indagar comportamientos reales pasados revela frustraciones verdaderas y evita el sesgo de cortesía.
+
+### Pregunta 8
+¿Qué caracteriza a una señal fuerte de demanda durante una validación temprana sin gastar dinero?
+- A) Que la idea le parezca emocionante al fundador.
+- B) Que un prospecto dedique tiempo real, deje sus datos para una prueba piloto o realice una reserva/anticipo verificable.
+- C) Tener un logotipo terminado en cinco colores.
+- D) Recibir diez «me gusta» de conocidos sin ninguna consulta sobre el producto.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El compromiso tangible (tiempo, registro interesado, prueba o pago) es evidencia mucho más sólida que un halago verbal.
+
+### Pregunta 9
+¿Qué elementos debe contener una hipótesis de negocio bien formulada antes de experimentar?
+- A) Un pronóstico de ventas a diez años sin supuestos.
+- B) Únicamente el nombre comercial del proyecto.
+- C) Segmento específico de cliente, problema o necesidad concreta, solución propuesta y un criterio claro que confirme o refute la hipótesis.
+- D) Un lema publicitario inspiracional sin métricas.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Una hipótesis clara y falsable permite diseñar experimentos rápidos que produzcan aprendizaje accionable.
+
+### Pregunta 10
+¿Cuál de los siguientes experimentos sirve para validar demanda inicial con inversión mínima o nula?
+- A) Contratar publicidad en televisión nacional desde la primera semana.
+- B) Comprar inventario masivo para todo un año antes de hablar con el primer cliente.
+- C) Publicar una página sencilla o catálogo con la propuesta clara y medir cuántas personas solicitan información o reservan la primera versión.
+- D) Desarrollar una aplicación móvil nativa compleja durante doce meses en secreto.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Las pruebas ligeras (páginas de aterrizaje, preventas piloto o prototipos manuales) validan interés real con riesgo mínimo.
+
 ---
 
 ## F. Cierre

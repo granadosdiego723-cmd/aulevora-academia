@@ -406,6 +406,56 @@ De acuerdo con el **Semáforo de Datos** y los principios de privacidad de la UN
   - *B es incorrecta:* usar modelos masivos para tareas triviales incrementa el gasto energético sin beneficio.
   - *D es incorrecta:* el mayor consumo ocurre en la infraestructura de centros de datos, no solo en el dispositivo del usuario.
 
+### Pregunta 6
+¿Qué es una alucinación o confabulación en un modelo de IA generativa?
+- A) Un error de pantalla causado por falta de batería.
+- B) Una función diseñada para ahorrar memoria RAM.
+- C) La traducción literal de un párrafo del inglés al español.
+- D) La generación de datos, citas, leyes o hechos falsos presentados con tono seguro y redacción verosímil.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Como el modelo predice texto plausible y no verifica la realidad por sí mismo, puede fabricar datos o referencias inexistentes con apariencia convincente.
+
+### Pregunta 7
+¿Qué tipo de información NUNCA debe pegarse en un chat público de IA sin controles empresariales de privacidad?
+- A) Datos personales sensibles, contraseñas, historiales médicos, claves bancarias o secretos confidenciales de clientes.
+- B) Un ejercicio ficticio de matemáticas básicas.
+- C) Un esquema público sobre tipos de energías renovables.
+- D) Una duda general sobre ortografía del español.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Proteger datos personales y confidenciales evita filtraciones y cumple principios básicos de seguridad y privacidad digital.
+
+### Pregunta 8
+¿Por qué es indispensable la supervisión humana (human-in-the-loop) antes de publicar o usar información generada con apoyo de IA en decisiones importantes?
+- A) Porque sin supervisión el archivo no puede guardarse en formato PDF.
+- B) Porque la responsabilidad legal, ética y técnica del resultado final recae siempre en la persona u organización que lo utiliza.
+- C) Solo es necesaria si el texto supera las diez mil palabras.
+- D) Porque las herramientas digitales exigen firmar a mano cada párrafo.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Un sistema de IA no asume responsabilidad legal ni moral; la verificación y decisión final corresponden al ser humano.
+
+### Pregunta 9
+¿Qué preocupación ambiental se asocia al crecimiento acelerado de los grandes modelos de inteligencia artificial?
+- A) La emisión directa de humo desde los teléfonos personales.
+- B) La imposibilidad de reciclar pantallas LED.
+- C) El elevado consumo eléctrico y de agua para refrigeración en los centros de datos durante el entrenamiento y la inferencia a gran escala.
+- D) La desaparición inmediata del correo electrónico.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** El cómputo intensivo en centros de datos implica una huella energética e hídrica relevante que motiva el uso consciente y proporcionado de la tecnología.
+
+### Pregunta 10
+Al utilizar textos o imágenes asistidos por IA en un trabajo académico o profesional, ¿qué buena práctica ética debes aplicar?
+- A) Atribuir citas inventadas por el chat a universidades reales.
+- B) Publicar el primer borrador automático sin editarlo.
+- C) Verificar hechos y fuentes primarias, respetar derechos de autor y declarar transparentemente el uso de apoyo generativo cuando corresponda.
+- D) Ocultar cualquier verificación de datos para entregar más rápido.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** La transparencia, la verificación factual y el respeto a la propiedad intelectual son pilares del uso responsable de la IA.
+
 ---
 
 ## F. Cierre

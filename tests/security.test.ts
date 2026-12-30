@@ -181,7 +181,7 @@ test('Phase 1 & 3: All 9 active courses have valid JSON schemas and 100% extract
     '06_MODULO_6',
   ];
 
-  assert.equal(ORDERED_COURSE_CODES.length, 10, 'Exactly 10 active courses must be registered');
+  assert.equal(ORDERED_COURSE_CODES.length, 11, 'Exactly 11 active courses must be registered');
 
   for (const code of ORDERED_COURSE_CODES) {
     // Validate JSON schema parses cleanly
@@ -198,22 +198,20 @@ test('Phase 1 & 3: All 9 active courses have valid JSON schemas and 100% extract
     for (let i = 0; i < modCount; i++) {
       const qid = allModuleIds[i];
       const keys = extractQuizAnswerKey(code, qid);
-      const expectedModQ =
-        code === 'NX-LR-101' || code === 'NX-TK-101' || code === 'NX-SA-101' ? 10 : 5;
-      assert.equal(keys.length, expectedModQ, `${code} ${qid} must have ${expectedModQ} answers`);
+      assert.equal(keys.length, 10, `${code} ${qid} must have 10 answers`);
     }
     const finalKeys = extractQuizAnswerKey(code, 'EXAMEN_FINAL');
     assert.equal(finalKeys.length, 20, `${code} EXAMEN_FINAL must have 20 answers`);
   }
 });
 
-test('Commercial Catalog & Privacy: Exactly 10 active programs at $250 MXN, 35 archived preserved, visual kits active, zero founder PII in public source', () => {
-  assert.equal(COURSES.length, 10, 'Public catalog must expose exactly 10 active programs');
+test('Commercial Catalog & Privacy: Exactly 11 active programs at $250 MXN, 35 archived preserved, visual kits active, zero founder PII in public source', () => {
+  assert.equal(COURSES.length, 11, 'Public catalog must expose exactly 11 active programs');
   assert.equal(ARCHIVED_COURSES.length, 35, 'Legacy 35 courses must remain archived without deletion');
-  assert.equal(ALL_COURSES.length, 45);
+  assert.equal(ALL_COURSES.length, 46);
 
   const uniqueIds = new Set(COURSES.map((c) => c.id));
-  assert.equal(uniqueIds.size, 10, 'No duplicate course IDs');
+  assert.equal(uniqueIds.size, 11, 'No duplicate course IDs');
 
   for (const c of COURSES) {
     assert.equal(/laboratorio/i.test(c.title), false, `${c.code} title must not contain Laboratorio`);
@@ -348,6 +346,73 @@ test('Phase 1: Authorized student endpoints NEVER expose teacher answer keys, in
   }
 });
 
+test('Public Free Preview: GET /api/collection/:code/preview serves ONLY Lesson 1.1 for all 10 courses without leaking paid lessons or quiz keys', async () => {
+  const { app } = createTestCollectionServer();
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    for (const code of ORDERED_COURSE_CODES) {
+      const auCode = code.replace(/^NX-/, 'AU-');
+      const res = await fetch(`${baseUrl}/api/collection/${auCode}/preview`);
+      assert.equal(res.status, 200, `${auCode} preview must return 200`);
+      const body = (await res.json()) as {
+        code: string;
+        officialCode: string;
+        isFreePreview: boolean;
+        lessonTitle: string;
+        previewMarkdown: string;
+      };
+      assert.equal(body.code, code);
+      assert.equal(body.officialCode, auCode);
+      assert.equal(body.isFreePreview, true);
+      assert.ok(body.previewMarkdown.length >= 400, `${auCode} preview must contain real Lesson 1.1 content`);
+      assert.equal(/^###\s+Lecci[oó]n\s+1\.2/im.test(body.previewMarkdown), false, `${auCode} preview must NOT leak Lección 1.2`);
+      assert.equal(/^###\s+Lecci[oó]n\s+1\.3/im.test(body.previewMarkdown), false, `${auCode} preview must NOT leak Lección 1.3`);
+      assert.equal(/^##\s+E\./im.test(body.previewMarkdown), false, `${auCode} preview must NOT leak Parte E quiz`);
+      assert.equal(/respuesta correcta\s*:/i.test(body.previewMarkdown), false, `${auCode} preview must NOT leak answer keys`);
+    }
+
+    // Reject unknown / path traversal codes cleanly
+    const invalidRes = await fetch(`${baseUrl}/api/collection/AU-INVALID-999/preview`);
+    assert.equal(invalidRes.status, 404);
+    const traversalRes = await fetch(`${baseUrl}/api/collection/..%2F..%2Fetc/preview`);
+    assert.equal(traversalRes.status, 404);
+
+    // Full module document MUST remain strictly paywalled (401 unauth, 403 unpaid)
+    assert.equal((await fetch(`${baseUrl}/api/collection/AU-SA-101/doc/01_MODULO_1`)).status, 401);
+    assert.equal(
+      (
+        await fetch(`${baseUrl}/api/collection/AU-SA-101/doc/01_MODULO_1`, {
+          headers: { Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}` },
+        })
+      ).status,
+      403
+    );
+    assert.equal((await fetch(`${baseUrl}/api/collection/AU-AC-101/doc/01_MODULO_1`)).status, 401);
+    assert.equal(
+      (
+        await fetch(`${baseUrl}/api/collection/AU-AC-101/doc/01_MODULO_1`, {
+          headers: { Authorization: `Bearer ${TEST_USERS.student_b.bearerToken}` },
+        })
+      ).status,
+      403
+    );
+
+    // Firestore rules must include NX-SA-101, NX-AC-101 and hardened formativeActivities subcollection
+    const rulesText = fs.readFileSync(path.resolve(process.cwd(), 'firestore.rules'), 'utf8');
+    assert.match(rulesText, /'NX-SA-101'/, 'firestore.rules must allow NX-SA-101 in isValidCollectionCode');
+    assert.match(rulesText, /'NX-AC-101'/, 'firestore.rules must allow NX-AC-101 in isValidCollectionCode');
+    assert.match(rulesText, /match \/formativeActivities\/\{courseCode\}/, 'firestore.rules must guard formativeActivities');
+    assert.match(rulesText, /function isValidFormativeActivitiesProgress\(data\)/, 'firestore.rules must validate formativeActivities schema');
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
 test('Phase 1 & 8: RBAC Matrix on protected faculty doc endpoint (Unauth, Student A/B, Assigned vs Unassigned Instructor, Super Admin)', async () => {
   const { app } = createTestCollectionServer();
   const server = http.createServer(app);
@@ -463,7 +528,10 @@ test('Phase 3 & 8: POST /api/collection/:code/submit-quiz enforces auth, validat
         Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ quizId: '01_MODULO_1', answers: ['A', 'Z', 'B', 'C', 'D'] }),
+      body: JSON.stringify({
+        quizId: '01_MODULO_1',
+        answers: ['A', 'Z', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A'],
+      }),
     });
     assert.equal(badLetter.status, 400);
 
@@ -1417,8 +1485,8 @@ test('AULEVORA Module Presentation PDF Endpoint: enforces auth, per-course autho
         modules: Array<{ docKey: string; presentationPdf: { filename: string; pageCount: number } | null }>;
       }>;
     };
-    assert.equal(indexPayload.totals.courses, 10);
-    assert.equal(indexPayload.totals.modules, 60);
+    assert.equal(indexPayload.totals.courses, 11);
+    assert.equal(indexPayload.totals.modules, 66);
     for (const c of indexPayload.courses) {
       assert.equal(c.modulesCount, 6, `${c.code} must expose exactly 6 modules`);
       assert.equal(c.modules.length, 6);
@@ -1432,7 +1500,7 @@ test('AULEVORA Module Presentation PDF Endpoint: enforces auth, per-course autho
   }
 });
 
-test('AULEVORA 9-Course Paywall Lock: ALL 9 courses (including TikTok & Literatura) return 401 unauth and 403 COURSE_NOT_AUTHORIZED for unpaid students across docs, PDFs, and quizzes', async () => {
+test('AULEVORA 11-Course Paywall Lock: ALL 11 courses (including TikTok, Literatura, Series Animadas & Cine Stop Motion e IA) return 401 unauth and 403 COURSE_NOT_AUTHORIZED for unpaid students across docs, PDFs, and quizzes', async () => {
   const { app } = createTestCollectionServer();
   const server = http.createServer(app);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -1441,9 +1509,11 @@ test('AULEVORA 9-Course Paywall Lock: ALL 9 courses (including TikTok & Literatu
   const baseUrl = `http://127.0.0.1:${addr.port}`;
 
   try {
-    assert.equal(ORDERED_COURSE_CODES.length, 10);
+    assert.equal(ORDERED_COURSE_CODES.length, 11);
     assert.ok(ORDERED_COURSE_CODES.includes('NX-TK-101'));
     assert.ok(ORDERED_COURSE_CODES.includes('NX-LR-101'));
+    assert.ok(ORDERED_COURSE_CODES.includes('NX-SA-101'));
+    assert.ok(ORDERED_COURSE_CODES.includes('NX-AC-101'));
 
     for (const code of ORDERED_COURSE_CODES) {
       // Unauthenticated -> 401 on doc & PDF

@@ -397,6 +397,56 @@ Un pequeño negocio tiene una tabla limpia de 300 filas con ventas mensuales y q
   - *C es incorrecta:* el reconocimiento facial no tiene relación con pronosticar ventas tabulares.
   - *D es incorrecta:* ningún algoritmo compensa datos ausentes o corruptos.
 
+### Pregunta 6
+¿Qué diferencia principal existe entre el aprendizaje supervisado y el aprendizaje no supervisado?
+- A) Ambos son sinónimos exactos de programación tradicional.
+- B) El supervisado no requiere datos y el no supervisado solo funciona con texto.
+- C) El no supervisado siempre requiere un profesor presencial revisando cada clic.
+- D) El supervisado usa ejemplos etiquetados con la respuesta esperada; el no supervisado busca agrupaciones o estructuras sin etiquetas previas.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** En el aprendizaje supervisado cada entrada viene acompañada de su etiqueta objetivo; en el no supervisado el modelo descubre patrones o segmentos por sí mismo.
+
+### Pregunta 7
+Un agente digital aprende a jugar un videojuego recibiendo puntos positivos cuando avanza y penalizaciones cuando pierde vidas, sin recibir instrucciones paso a paso. ¿Qué paradigma de aprendizaje automático se está aplicando?
+- A) Aprendizaje por refuerzo.
+- B) Clasificación binaria supervisada.
+- C) Regresión lineal simple.
+- D) Limpieza manual de hojas de cálculo.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** El aprendizaje por refuerzo optimiza decisiones secuenciales mediante señales de recompensa y penalización al interactuar con un entorno.
+
+### Pregunta 8
+En una red neuronal profunda (Deep Learning), ¿qué función cumplen las capas ocultas sucesivas?
+- A) Almacenar contraseñas de usuarios.
+- B) Transformar los datos progresivamente desde rasgos simples (como bordes o sílabas) hasta representaciones más abstractas y complejas.
+- C) Impedir que el usuario pueda ver la salida final del modelo.
+- D) Reemplazar por completo la necesidad de conjuntos de datos.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El aprendizaje profundo apila múltiples capas que construyen jerarquías de características cada vez más ricas a partir de los datos brutos.
+
+### Pregunta 9
+¿Para qué sirven los embeddings (representaciones vectoriales semánticas) en sistemas modernos de búsqueda y lenguaje?
+- A) Para comprimir videos 4K en archivos de texto plano.
+- B) Para encriptar correos electrónicos con firma notarial.
+- C) Para convertir palabras, frases o documentos en vectores numéricos donde los conceptos con significado similar quedan cerca entre sí.
+- D) Para cambiar el idioma del teclado del sistema operativo.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Los embeddings permiten comparar similitud por significado y contexto, no solo por coincidencia literal de palabras clave.
+
+### Pregunta 10
+Una tienda en línea quiere agrupar a sus clientes según hábitos de compra similares sin tener categorías predefinidas de antemano. ¿Qué tarea de aprendizaje automático es la más adecuada?
+- A) Regresión supervisada de temperatura.
+- B) Aprendizaje por refuerzo en robótica industrial.
+- C) Agrupamiento (clustering) dentro del aprendizaje no supervisado.
+- D) Traducción automática de audio.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** El clustering descubre segmentos naturales dentro de los datos cuando no existen etiquetas previas.
+
 ---
 
 ## F. Cierre

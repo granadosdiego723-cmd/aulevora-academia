@@ -54,6 +54,13 @@ const COURSES_CONFIG: CourseConfig[] = [
     accentRgb: [234, 88, 12],
   },
   {
+    internalCode: 'NX-AC-101',
+    officialCode: 'AU-AC-101',
+    title: 'Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido',
+    school: 'AULEVORA Media & Production',
+    accentRgb: [217, 119, 6],
+  },
+  {
     internalCode: 'NX-MP-101',
     officialCode: 'AU-MP-101',
     title: 'Creación de Videos Digitales desde Cero',
@@ -653,16 +660,64 @@ function parseLessonBlock(rawBlock: string, fallbackIndex: number): ParsedLesson
     }
   }
 
+  const bodyWithoutCode = rawBlock
+    .replace(/^###\s+[^\n]+\n?/m, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .trim();
+
+  const fallbackParagraphs = extractParagraphs(bodyWithoutCode);
+  const fallbackConcepts: Array<{ term: string; detail: string }> = [];
+  if (cleanedConceptBullets.length === 0 && conceptBullets.length === 0) {
+    for (const line of bodyWithoutCode.split(/\r?\n/)) {
+      const m = line.match(/^\s*(?:[-*]|\d+\.)\s+\*\*([^*:]+):?\*\*:?\s*(.+)$/);
+      if (m) {
+        const term = cleanText(m[1]).replace(/:$/, '');
+        const detail = cleanText(m[2]);
+        if (term.length >= 2 && detail.length >= 12) {
+          fallbackConcepts.push({ term, detail });
+        }
+      }
+    }
+  }
+
+  const fallbackErrors: Array<{ myth: string; reality: string }> = [];
+  if (commonErrors.length === 0) {
+    const errBlock = extractSection(bodyWithoutCode, /^####\s*Soluci[oó]n a los 3 errores[^\n]*$/im, /^####\s+/im);
+    if (errBlock) {
+      const errMatches = [...errBlock.matchAll(/^\d+\.\s+\*\*Error:\s*([^*]+)\*\*\s*\n([\s\S]*?)(?=^\d+\.\s+\*\*Error:|$)/gim)];
+      for (const em of errMatches) {
+        const myth = cleanQuotedStatement(em[1]);
+        const solMatch = em[2].match(/\*Soluci[oó]n:\*\s*(.+)/i);
+        const reality = cleanQuotedStatement(solMatch ? solMatch[1] : em[2]);
+        if (myth && reality) fallbackErrors.push({ myth, reality });
+      }
+    }
+  }
+
+  const fallbackChecklist = extractSection(bodyWithoutCode, /^####\s*Checklist de avance[^\n]*$/im, /^####\s+|$/im);
+  const fallbackSummary =
+    summaryPoints.length > 0
+      ? summaryPoints
+      : extractBullets(fallbackChecklist).map((b) => b.replace(/^\[[ xX]?\]\s*/, '').trim());
+
+  const finalExplanation = extractParagraphs(sec3);
+  const finalConcepts =
+    cleanedConceptBullets.length > 0
+      ? cleanedConceptBullets
+      : conceptBullets.length > 0
+        ? conceptBullets
+        : fallbackConcepts;
+
   return {
     numberLabel,
     title: rawTitle,
-    objective: cleanText(sec2.split(/\n\s*\n/)[0] || ''),
-    explanationParagraphs: extractParagraphs(sec3),
-    conceptBullets: cleanedConceptBullets.length > 0 ? cleanedConceptBullets : conceptBullets,
-    examples,
-    applications,
-    commonErrors,
-    summaryPoints,
+    objective: cleanText(sec2.split(/\n\s*\n/)[0] || fallbackParagraphs[0] || ''),
+    explanationParagraphs: finalExplanation.length > 0 ? finalExplanation : fallbackParagraphs,
+    conceptBullets: finalConcepts,
+    examples: examples.length > 0 ? examples : extractBullets(bodyWithoutCode).slice(0, 4),
+    applications: applications.length > 0 ? applications : fallbackParagraphs.slice(1, 3),
+    commonErrors: commonErrors.length > 0 ? commonErrors : fallbackErrors,
+    summaryPoints: fallbackSummary,
     references,
     markdownTables: extractMarkdownTables(rawBlock),
   };
@@ -684,10 +739,18 @@ function parseModuleMarkdown(
   const secC = extractSection(raw, /^##\s+C\./im, /^##\s+[DEF]\./im);
   const secF = extractSection(raw, /^##\s+F\./im, /$/);
 
-  const objMatch = secA.match(/\*\*Objetivo particular:\*\*\s*([^\n]+)/i);
-  const objective = cleanText(
-    objMatch ? objMatch[1] : typeof schemaModule?.objective === 'string' ? schemaModule.objective : ''
-  );
+  const objMatch =
+    secA.match(/\*\*Objetivo particular:\*\*\s*([^\n]+)/i) ||
+    secA.match(/^###\s+Objetivo pr[aá]ctico del m[oó]dulo\s*\n+([^\n]+)/im);
+  const rawObj = objMatch ? cleanText(objMatch[1]) : '';
+  const schemaDesc =
+    typeof schemaModule?.objective === 'string'
+      ? cleanText(schemaModule.objective)
+      : typeof schemaModule?.description === 'string'
+        ? cleanText(schemaModule.description)
+        : '';
+  const objective =
+    rawObj && (rawObj.length <= 210 || !schemaDesc) ? rawObj : schemaDesc || rawObj;
 
   let learningOutcomes: string[] = [];
   const resBlock = extractSection(secA, /Resultados de aprendizaje[^\n]*$/im, /$/);
@@ -714,9 +777,15 @@ function parseModuleMarkdown(
   const masteryBlock = extractSection(secF, /^###\s+Qu[eé] debe dominar/im, /^###\s+/im);
   const refsBlock = extractSection(secF, /^###\s+Referencias/im, /^###\s+|$/im);
 
-  const synthesis = cleanText(synthBlock);
-  const keyConceptsList = extractBullets(conceptsBlock);
-  const masteryChecklist = extractBullets(masteryBlock);
+  const synthesis = cleanText(synthBlock || extractParagraphs(secF)[0] || '');
+  const keyConceptsList =
+    extractBullets(conceptsBlock).length > 0
+      ? extractBullets(conceptsBlock)
+      : lessons.flatMap((l) => l.conceptBullets.map((c) => `${c.term}: ${c.detail}`)).slice(0, 6);
+  const masteryChecklist =
+    extractBullets(masteryBlock).length > 0
+      ? extractBullets(masteryBlock)
+      : lessons.flatMap((l) => l.summaryPoints).slice(0, 6);
 
   const moduleRefs: ParsedReference[] = [];
   for (const line of refsBlock.split(/\r?\n/)) {
@@ -2594,7 +2663,14 @@ function main() {
     highlights: string[];
   }> = [];
 
-  for (const course of COURSES_CONFIG) {
+  const onlyCourseEnv = (process.env.ONLY_COURSE || '').trim().toUpperCase();
+  const targetCourses = onlyCourseEnv
+    ? COURSES_CONFIG.filter(
+        (c) => c.internalCode === onlyCourseEnv || c.officialCode === onlyCourseEnv
+      )
+    : COURSES_CONFIG;
+
+  for (const course of targetCourses) {
     const courseDir = path.join(COLLECTION_ROOT, course.internalCode);
     const schemaPath = path.join(courseDir, 'nexus-campus-schema.json');
     const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8')) as Record<string, unknown>;
@@ -2670,6 +2746,24 @@ function main() {
     }
   }
 
+  let finalManifestEntries = manifestEntries;
+  if (onlyCourseEnv && fs.existsSync(MANIFEST_PATH)) {
+    const existingRaw = fs.readFileSync(MANIFEST_PATH, 'utf8');
+    const arrMatch = existingRaw.match(/export const MODULE_PRESENTATIONS[^=]*=\s*(\[[\s\S]*?\]);/);
+    if (arrMatch) {
+      const existingEntries = JSON.parse(arrMatch[1]) as typeof manifestEntries;
+      const targetCodes = new Set(targetCourses.map((c) => c.internalCode));
+      const kept = existingEntries.filter((e) => !targetCodes.has(e.courseCode));
+      const orderIndex = new Map(COURSES_CONFIG.map((c, idx) => [c.internalCode, idx]));
+      finalManifestEntries = [...kept, ...manifestEntries].sort((a, b) => {
+        const ca = orderIndex.get(a.courseCode) ?? 999;
+        const cb = orderIndex.get(b.courseCode) ?? 999;
+        if (ca !== cb) return ca - cb;
+        return a.moduleNumber - b.moduleNumber;
+      });
+    }
+  }
+
   const manifestSource = `// Auto-generated by scripts/generateModulePresentations.ts — DO NOT EDIT MANUALLY
 export interface ModulePresentationMeta {
   courseCode: string;
@@ -2684,7 +2778,7 @@ export interface ModulePresentationMeta {
   highlights: string[];
 }
 
-export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = ${JSON.stringify(manifestEntries, null, 2)};
+export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = ${JSON.stringify(finalManifestEntries, null, 2)};
 
 export function getModulePresentation(
   courseCode: string,

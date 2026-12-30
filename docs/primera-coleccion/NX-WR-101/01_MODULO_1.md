@@ -362,6 +362,56 @@ De acuerdo con el principio rector del curso `AU-WR-101`, ¿qué papel debe ocup
 - **Respuesta correcta:** **B**
 - **Justificación:** La IA es una herramienta de apoyo creativo y editorial; la intención narrativa, la selección de la premisa y el criterio literario pertenecen siempre al autor.
 
+### Pregunta 6
+¿Cuál es la diferencia fundamental entre una «semilla narrativa» (idea inicial) y una «premisa» capaz de sostener una novela completa?
+- A) La semilla es un destello o situación breve; la premisa articula protagonista, conflicto central, obstáculo principal y lo que está en juego a lo largo de la obra.
+- B) La premisa es únicamente el título provisional de la portada.
+- C) La semilla siempre ocupa cien páginas y la premisa una sola palabra.
+- D) No existe diferencia práctica al planear una novela.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Una premisa completa contiene motor dramático suficiente para desplegar decenas de escenas con tensión sostenida.
+
+### Pregunta 7
+¿Qué significa la «promesa al lector» asociada al género literario y al tono de una novela?
+- A) Es una garantía legal de que el libro será adaptado al cine.
+- B) Es el pacto implícito sobre el tipo de experiencia emocional, ritmo, atmósfera y resolución coherente que la obra ofrece desde sus primeras páginas.
+- C) Significa copiar palabra por palabra la trama de una novela famosa.
+- D) Impide incorporar giros inesperados dentro de la historia.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Cumplir y enriquecer las expectativas del género y el tono genera satisfacción lectora sin caer en clichés.
+
+### Pregunta 8
+¿Por qué conviene definir al lector objetivo antes de redactar el primer borrador de una novela?
+- A) Porque obliga a escribir únicamente novelas infantiles.
+- B) Porque reemplaza la creación de personajes.
+- C) Porque ayuda a calibrar registro, complejidad, ritmo, sensibilidad temática y referentes culturales sin perder autenticidad autoral.
+- D) Solo sirve cuando la novela ya está impresa.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Conocer para quién resuena mejor la historia orienta decisiones narrativas y futuras estrategias editoriales.
+
+### Pregunta 9
+¿Qué elemento vuelve más potente a una pregunta dramática («¿qué pasaría si...?») al explorar ideas de ficción?
+- A) Evitar cualquier obstáculo para que todo salga perfecto desde el capítulo uno.
+- B) Acumular veinte personajes sin objetivos claros.
+- C) Describir únicamente paisajes sin acciones ni decisiones.
+- D) Incorporar un dilema humano concreto con consecuencias significativas y un conflicto que impida una solución fácil.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** El conflicto y el costo emocional de las decisiones son el combustible que mantiene al lector pasando páginas.
+
+### Pregunta 10
+¿Cómo interactúan género y tono en una misma historia de ficción?
+- A) El tono determina únicamente el número de páginas del libro.
+- B) El género orienta las convenciones estructurales y expectativas narrativas; el tono define la actitud emocional y estilística (íntimo, irónico, sombrío, luminoso) con que se cuenta.
+- C) Una novela de misterio solo puede tener un tono humorístico.
+- D) Género y tono son exactamente el mismo concepto.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Combinar conscientemente género y tono da personalidad única a la novela y mantiene coherencia de principio a fin.
+
 ---
 
 ## F. Cierre

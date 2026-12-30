@@ -304,7 +304,7 @@ Tienes un clip de 5 segundos donde los primeros 3.2 segundos lucen cinematográf
 
 ## E. Evaluación del módulo
 
-Responde las siguientes 5 preguntas seleccionando una sola opción (A, B, C o D).
+Responde las siguientes 10 preguntas seleccionando una sola opción (A, B, C o D).
 
 ### Pregunta 1
 ¿Por qué el modo **imagen a video (*image-to-video*)** suele ofrecer mayor consistencia visual que *text-to-video* cuando trabajas con un personaje y una dirección artística definidos?
@@ -355,6 +355,56 @@ Si la capa gratuita de una plataforma de generación de video llega a su límite
 
 - **Respuesta correcta:** **B**
 - **Justificación:** Animar imágenes base limpias con movimientos suaves en el editor es una técnica audiovisual legítima, elegante y completamente gratuita que conserva la dirección artística.
+
+### Pregunta 6
+¿Qué estructura suele producir instrucciones (prompts) más efectivas para generar secuencias de video en movimiento?
+- A) Una lista suelta de cincuenta adjetivos sin verbo ni acción.
+- B) Copiar un párrafo filosófico abstracto sin elementos visuales.
+- C) Sujeto principal + acción concreta y acotada + entorno e iluminación + tipo de plano y movimiento de cámara + estilo visual.
+- D) Escribir solamente «haz un video genial y viral».
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Indicar quién hace qué, dónde, bajo qué luz y cómo se mueve la cámara traduce la dirección cinematográfica al lenguaje del modelo.
+
+### Pregunta 7
+Al especificar movimiento de cámara en un prompt de video con IA (por ejemplo, dolly in suave o paneo lento), ¿qué regla mejora la estabilidad del clip?
+- A) Pedir simultáneamente zoom extremo, giro 360 grados y cámara temblorosa rápida.
+- B) Omitir cualquier indicación de acción del sujeto.
+- C) Solicitar diez cambios de locación dentro de un clip de cuatro segundos.
+- D) Solicitar un solo movimiento de cámara claro y moderado por clip en lugar de combinar múltiples giros rápidos simultáneos.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Los movimientos simples y controlados reducen deformaciones geométricas y ofrecen tomas mucho más aprovechables en edición.
+
+### Pregunta 8
+¿Qué son los «artefactos visuales» durante el control de calidad de clips generados con IA?
+- A) Anomalías como dedos extra, objetos que se derriten, parpadeos (flickering), física imposible o deformación facial que deben descartarse, recortarse o regenerarse.
+- B) Los subtítulos añadidos en el editor final.
+- C) Las carpetas ordenadas del proyecto.
+- D) Los micrófonos y trípodes usados en un set físico.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Inspeccionar cada clip en pantalla completa y descartar o recortar segmentos con artefactos separa un resultado amateur de uno profesional.
+
+### Pregunta 9
+¿Cómo conviene nombrar y organizar los clips generados cuando haces varias iteraciones por escena?
+- A) Borrar las versiones anteriores antes de comprobar cuál funciona mejor en montaje.
+- B) Usar nomenclatura clara por número de escena, plano y versión (p. ej., E02_P01_v2.mp4) dentro de carpetas estructuradas para localizar de inmediato la mejor toma.
+- C) Guardar todos los clips con exactamente el mismo nombre sobrescribiéndolos.
+- D) Dejar todos los archivos en Descargas con nombres aleatorios asignados por la web.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Una nomenclatura sistemática agiliza la selección de tomas y evita confusiones al ensamblar la línea de tiempo.
+
+### Pregunta 10
+Si un clip de cinco segundos se ve impecable durante los primeros tres segundos pero presenta una deformación al cuarto segundo, ¿qué solución práctica aplica un editor con criterio?
+- A) Tapar toda la pantalla con un sticker gigante.
+- B) Publicar los cinco segundos completos esperando que nadie lo note.
+- C) Descartar todo el proyecto completo.
+- D) Aprovechar únicamente los primeros tres segundos limpios cortando antes de que aparezca el artefacto, en lugar de publicar la falla.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Recortar en los instantes de mayor estabilidad es una técnica esencial del montaje de video generado con IA.
 
 ---
 

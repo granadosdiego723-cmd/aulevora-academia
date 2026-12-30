@@ -382,6 +382,56 @@ Durante una grabación con smartphone en modo automático, cada vez que levantas
   - *C:* Grabar un clip adicional no reduce el tamaño del archivo de video.
   - *D:* Es un registro sonoro sin relación con los megapíxeles del sensor óptico.
 
+### Pregunta 6
+En el esquema clásico de iluminación de tres puntos, ¿cuál es la función de la luz de relleno (fill light)?
+- A) Suavizar las sombras proyectadas por la luz principal sin eliminarlas por completo, controlando el contraste.
+- B) Apagar la luz principal durante la entrevista.
+- C) Generar reflejos directos hacia el lente de la cámara.
+- D) Iluminar únicamente el techo de la habitación.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** La luz principal modela el sujeto, la de relleno regula la densidad de las sombras y la contraluz separa al sujeto del fondo.
+
+### Pregunta 7
+Si grabas con luz natural cerca de una ventana, ¿dónde conviene ubicar al sujeto para obtener iluminación favorecedora en lugar de una silueta oscura?
+- A) Debajo de una lámpara fluorescente parpadeante lejos de la ventana.
+- B) De frente o a unos 45 grados respecto a la ventana, usando la luz difusa sobre el rostro.
+- C) En completa oscuridad usando el flash directo del teléfono.
+- D) De espaldas a la ventana con el sol directo detrás.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Colocar la ventana de frente o a tres cuartos aprovecha una fuente amplia y suave sin provocar contraluz excesivo.
+
+### Pregunta 8
+¿Cuál es el factor más determinante para capturar voz clara y profesional en un entorno cotidiano sin estudio acústico?
+- A) Grabar en un cuarto completamente vacío con paredes lisas de azulejo.
+- B) Confiar únicamente en filtros automáticos para rescatar audio saturado.
+- C) Acercar el micrófono a la fuente de voz y elegir un espacio con superficies que absorban eco (cortinas, alfombras, muebles), minimizando ruido ambiente.
+- D) Colocar el teléfono a cinco metros de distancia y subir la ganancia al máximo en edición.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** La cercanía del micrófono mejora la relación señal-ruido mucho más que cualquier corrección posterior.
+
+### Pregunta 9
+Al grabar video con un teléfono inteligente, ¿qué dos ajustes básicos previenen cambios bruscos de brillo y encuadre inestable?
+- A) Dejar la exposición automática oscilando frente a una ventana.
+- B) Grabar siempre con la cámara frontal en baja resolución.
+- C) Activar todos los filtros de belleza al máximo y grabar a pulso con zoom digital 10x.
+- D) Bloquear exposición/enfoque (AE/AF Lock) y apoyar el teléfono en un trípode o superficie firme limpiando previamente el lente.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Limpiar el lente, estabilizar el dispositivo y bloquear exposición y enfoque elevan de inmediato la consistencia técnica de la imagen.
+
+### Pregunta 10
+¿Por qué es importante vigilar los niveles de grabación para evitar que el audio «clipee» (supere 0 dB)?
+- A) Porque cambia los colores del archivo MP4.
+- B) Porque la distorsión digital por saturación recorta la onda de sonido de forma irreversible y resulta muy molesta para el oyente.
+- C) No importa porque cualquier editor elimina el clipping sin pérdida.
+- D) Porque hace que el video se reproduzca en cámara lenta.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El audio distorsionado por saturación no puede reconstruirse limpiamente; lo correcto es grabar con margen de seguridad (picos alrededor de -12 a -6 dB).
+
 ---
 
 ## F. Cierre

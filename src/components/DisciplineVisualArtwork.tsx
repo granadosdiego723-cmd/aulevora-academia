@@ -11,7 +11,8 @@ export type DisciplineKey =
   | 'writing'
   | 'ai-video'
   | 'literature'
-  | 'tiktok-lab';
+  | 'tiktok-lab'
+  | 'stop-motion';
 
 export function resolveDisciplineKey(code: string): DisciplineKey {
   const upper = code.toUpperCase();
@@ -19,6 +20,7 @@ export function resolveDisciplineKey(code: string): DisciplineKey {
   if (upper.includes('ED-101')) return 'study';
   if (upper.includes('DS-101')) return 'design';
   if (upper.includes('SA-101')) return 'video';
+  if (upper.includes('AC-101')) return 'stop-motion';
   if (upper.includes('MP-101')) return 'video';
   if (upper.includes('BI-103')) return 'marketing';
   if (upper.includes('BI-102')) return 'business';
@@ -397,6 +399,74 @@ export function DisciplineVisualArtwork({
             transition={drawTransition}
           />
           <circle cx="336" cy="32" r="2.6" fill="#22F3FF" />
+        </g>
+      )}
+
+      {/* 11. CINE STOP MOTION E INTELIGENCIA ARTIFICIAL (AU-AC-101): Tira 12fps + esqueleto articulado + haz de estudio + visor macro */}
+      {discipline === 'stop-motion' && (
+        <g opacity={isHeader ? 0.62 : 0.5}>
+          {/* Tira de película stop motion superior (cuadros on twos) */}
+          <rect
+            x="194"
+            y="18"
+            width="148"
+            height="28"
+            rx="4"
+            fill="none"
+            stroke={accentHex}
+            strokeWidth="1.15"
+            strokeOpacity="0.8"
+          />
+          {[206, 232, 258, 284, 310].map((fx) => (
+            <g key={fx}>
+              <rect x={fx} y="22" width="18" height="20" rx="2" fill="none" stroke={accentHex} strokeWidth="0.75" strokeOpacity="0.55" />
+              <circle cx={fx + 9} cy="15" r="1.4" fill="#FBBF24" fillOpacity="0.75" />
+              <circle cx={fx + 9} cy="49" r="1.4" fill="#FBBF24" fillOpacity="0.75" />
+            </g>
+          ))}
+          {/* Haz de luz clave tungsteno hacia el mini-set */}
+          <path
+            d="M326 60 L256 128 L296 138 Z"
+            fill={accentHex}
+            fillOpacity="0.14"
+          />
+          <circle cx="326" cy="60" r="5" fill="none" stroke="#FBBF24" strokeWidth="1.2" />
+          {/* Visor macro circular con retícula */}
+          <circle cx="248" cy="96" r="30" fill="none" stroke={accentHex} strokeWidth="1.1" strokeDasharray="4 3" strokeOpacity="0.75" />
+          <path
+            d="M214 96 L224 96 M272 96 L282 96 M248 62 L248 72 M248 120 L248 130"
+            stroke="#F4F5FA"
+            strokeWidth="1"
+            strokeOpacity="0.65"
+          />
+          {/* Esqueleto articulado (armature) en arco de movimiento */}
+          <motion.path
+            d="M248 77 L248 100 M236 86 L248 84 L261 80 M248 100 L238 117 M248 100 L259 115"
+            fill="none"
+            stroke="#FBBF24"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={prefersReduced ? false : { pathLength: 0, opacity: 0.35 }}
+            whileInView={{ pathLength: 1, opacity: 0.95 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={drawTransition}
+          />
+          <circle cx="248" cy="73" r="4.2" fill="none" stroke="#F4F5FA" strokeWidth="1.3" />
+          {/* Arco de animación onion-skin (trayectoria de salto) */}
+          <motion.path
+            d="M204 128 Q248 62 298 118"
+            fill="none"
+            stroke={accentHex}
+            strokeWidth="1.2"
+            strokeDasharray="3 4"
+            initial={prefersReduced ? false : { pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={drawTransition}
+          />
+          <circle cx="204" cy="128" r="2.2" fill={accentHex} />
+          <circle cx="298" cy="118" r="2.2" fill="#FBBF24" />
         </g>
       )}
     </svg>

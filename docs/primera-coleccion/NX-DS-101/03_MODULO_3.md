@@ -394,6 +394,51 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
 > - *C:* 0.5 hace que los renglones se encimen y pierdan legibilidad.  
 > - *D:* El interlineado impacta fuertemente la unidad óptica de cualquier título multilínea.
 
+**6. ¿Qué distingue a una tipografía con serifas (Serif) frente a una sin serifas (Sans-Serif)?**
+- A) Las Serif incluyen pequeños remates o terminaciones en los extremos de los trazos; las Sans-Serif prescinden de esos remates ofreciendo trazos limpios.
+- B) Las Serif únicamente pueden usarse en color negro.
+- C) Las Sans-Serif solo sirven para titulares decorativos manuscritos.
+- D) Las Sans-Serif no tienen letras mayúsculas.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** Reconocer la anatomía básica de Serif y Sans-Serif ayuda a seleccionar fuentes adecuadas según soporte, tono y legibilidad.
+
+**7. ¿Qué mide el concepto de longitud de línea (medida) y por qué importa en párrafos largos?**
+- A) Mide la altura total del monitor en centímetros.
+- B) Mide cuántos caracteres caben por renglón; líneas demasiado largas o demasiado estrechas fatigan la vista y rompen el ritmo de lectura.
+- C) Indica únicamente cuántas páginas tiene el documento.
+- D) Mide el peso en kilobytes del archivo de fuente.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Mantener un rango cómodo (alrededor de 50 a 75 caracteres por línea en cuerpo de texto) permite que el ojo regrese sin perder el renglón.
+
+**8. ¿Cuál es la diferencia técnica entre kerning y tracking en tipografía?**
+- A) Son exactamente lo mismo en cualquier programa.
+- B) El kerning solo existe para números romanos.
+- C) El kerning ajusta el espacio específico entre un par concreto de letras; el tracking ajusta uniformemente el espaciado en todo un bloque o palabra.
+- D) El tracking cambia el color de las letras y el kerning cambia la altura del párrafo.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** El kerning corrige ópticamente pares problemáticos (como AV o To), mientras que el tracking abre o cierra de manera global una selección.
+
+**9. ¿Por qué es desaconsejable justificar a ambos lados un párrafo colocado dentro de una columna muy estrecha?**
+- A) Porque impide usar letras con tilde.
+- B) Porque convierte el texto en imagen pixelada.
+- C) Porque los navegadores borran automáticamente el texto justificado.
+- D) Porque genera huecos irregulares excesivos entre palabras («ríos tipográficos») que dificultan la lectura fluida.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** En columnas estrechas y en web, la alineación a la izquierda mantiene un espaciado uniforme entre palabras y mejora la lecturabilidad.
+
+**10. ¿Para qué tipo de contenido resulta más apropiado reservar una tipografía de estilo Display o Script muy expresiva?**
+- A) Para los términos legales de diez páginas en 10 px.
+- B) Para titulares breves, portadas o acentos puntuales de gran tamaño, evitando usarla en párrafos largos.
+- C) Para tablas numéricas financieras de seis columnas.
+- D) Para subtítulos rápidos de video en teléfonos pequeños.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Las fuentes Display y Script aportan personalidad en dosis cortas y grandes, pero pierden legibilidad en bloques extensos o tamaños reducidos.
+
 ---
 
 ## F. Cierre

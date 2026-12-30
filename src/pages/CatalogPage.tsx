@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Clock, Layers, RotateCcw, Search, ShoppingBag } from 'lucide-react';
+import { BookOpen, Clock, Layers, RotateCcw, Search, ShoppingBag } from 'lucide-react';
 import { ACADEMIC_TRANSPARENCY_NOTICE, COURSES, SCHOOLS } from '../data/academyData';
 import type { SchoolId } from '../types/academy';
 import { CourseVisualBanner } from '../components/MotionPrimitives';
+import { CourseFreePreviewModal } from '../components/CourseFreePreviewModal';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import {
   buildCourseWhatsAppMessage,
@@ -29,6 +30,11 @@ export function CatalogPage({
     checkoutLinks: {},
     generalPaymentLink: null,
   });
+  const [previewTarget, setPreviewTarget] = useState<{
+    code: string;
+    catalogCourseId: string;
+    title: string;
+  } | null>(null);
 
   useEffect(() => {
     void fetchPublicStoreConfig().then(setStoreConfig);
@@ -150,7 +156,7 @@ export function CatalogPage({
               No encontramos programas con ese criterio
             </p>
             <p className="text-sm text-[#C4CAD4]">
-              Prueba otra palabra clave o muestra los 9 programas oficiales de AULEVORA.
+              Prueba otra palabra clave o muestra los 11 programas oficiales de AULEVORA.
             </p>
             <button
               type="button"
@@ -160,7 +166,7 @@ export function CatalogPage({
               }}
               className="px-4 py-2 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
             >
-              Ver los 9 programas
+              Ver los 11 programas
             </button>
           </div>
         ) : (
@@ -243,6 +249,21 @@ export function CatalogPage({
                         </button>
                       </div>
 
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewTarget({
+                            code: course.code,
+                            catalogCourseId: course.id,
+                            title: course.title,
+                          })
+                        }
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-semibold text-[#38BDF8] hover:text-[#FFFFFF] bg-[#0B1428] hover:bg-[#132245] border border-[#38BDF8]/30 hover:border-[#38BDF8]/55 transition-colors cursor-pointer"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        Ver muestra gratis (Lección 1.1)
+                      </button>
+
                       {waUrl && (
                         <a
                           href={waUrl}
@@ -266,6 +287,14 @@ export function CatalogPage({
           {ACADEMIC_TRANSPARENCY_NOTICE}
         </div>
       </div>
+
+      <CourseFreePreviewModal
+        courseCode={previewTarget?.code ?? null}
+        catalogCourseId={previewTarget?.catalogCourseId ?? null}
+        courseTitle={previewTarget?.title}
+        onClose={() => setPreviewTarget(null)}
+        onStartEnrollment={onStartEnrollment}
+      />
     </div>
   );
 }

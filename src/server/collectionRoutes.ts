@@ -10,6 +10,7 @@ import {
   OFFICIAL_AU_CODES,
   ORDERED_COURSE_CODES,
   calculateCanonicalProgressPercent,
+  extractFreeLessonPreview,
   gradeQuizSubmission,
   isAllowedCourseCode,
   isAllowedDocKey,
@@ -45,6 +46,7 @@ const SCHOOL_ACCENTS: Record<CollectionCourseCode, { accentHex: string; schoolId
   'NX-AI-101': { accentHex: '#60A5FA', schoolId: 'ai-technology' },
   'NX-DS-101': { accentHex: '#F87171', schoolId: 'design-creative' },
   'NX-SA-101': { accentHex: '#F97316', schoolId: 'media-production' },
+  'NX-AC-101': { accentHex: '#D97706', schoolId: 'media-production' },
   'NX-MP-101': { accentHex: '#38BDF8', schoolId: 'media-production' },
   'NX-BI-103': { accentHex: '#34D399', schoolId: 'business-innovation' },
   'NX-BI-102': { accentHex: '#10B981', schoolId: 'business-innovation' },
@@ -427,7 +429,7 @@ export function registerCollectionRoutes(
           lessonsCount: resolvedLessonsCount,
           activitiesCount: activitiesRaw.length,
           assessmentsCount: modulesRaw.length + 2,
-          questionsCount: modulesRaw.length * 5 + 30,
+          questionsCount: modulesRaw.length * 10 + 30,
           glossaryCount: glossaryRaw.length,
           referencesCount: referencesRaw.length,
           finalProjectName: String(finalProject.name || finalProject.title || ''),
@@ -477,6 +479,47 @@ export function registerCollectionRoutes(
       });
     } catch {
       res.status(500).json({ error: 'No se pudo cargar el índice de cursos en este momento.' });
+    }
+  });
+
+  // Public free 1-lesson preview endpoint (strictly Lesson 1.1 only — zero paid lessons, zero quizzes, zero answer keys)
+  app.get('/api/collection/:code/preview', (req, res) => {
+    try {
+      const code = resolveInternalCourseCode(String(req.params.code || ''));
+      if (!code) {
+        res.status(404).json({ error: 'Programa no encontrado en el catálogo activo.' });
+        return;
+      }
+
+      const resolvedPath = path.resolve(COLLECTION_ROOT, code, '01_MODULO_1.md');
+      if (!resolvedPath.startsWith(COLLECTION_ROOT + path.sep) || !fs.existsSync(resolvedPath)) {
+        res.status(404).json({ error: 'Vista previa no disponible para este programa.' });
+        return;
+      }
+
+      const schema = readCourseSchema(code);
+      const rawMarkdown = fs.readFileSync(resolvedPath, 'utf8');
+      const preview = extractFreeLessonPreview(rawMarkdown);
+      const meta = SCHOOL_ACCENTS[code];
+
+      res.json({
+        code,
+        officialCode: OFFICIAL_AU_CODES[code],
+        catalogCourseId: COLLECTION_TO_CATALOG_ID[code],
+        title: String(schema?.title || code),
+        school: String(schema?.school || '').replace(/^NEXUS\s+/i, 'AULEVORA '),
+        accentHex: meta.accentHex,
+        moduleTitle: preview.moduleTitle,
+        lessonTitle: preview.lessonTitle,
+        estimatedReadMinutes: preview.estimatedReadMinutes,
+        previewMarkdown: preview.previewMarkdown,
+        isFreePreview: true,
+        totalModules: COURSE_MODULE_COUNTS[code],
+        totalLessonsInModule: 3,
+        priceMxn: 250,
+      });
+    } catch {
+      res.status(500).json({ error: 'No se pudo cargar la muestra gratuita en este momento.' });
     }
   });
 

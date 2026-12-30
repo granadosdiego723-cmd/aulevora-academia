@@ -121,6 +121,41 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       },
     ],
   },
+  'AU-AC-101': {
+    code: 'AU-AC-101',
+    disciplineTag: 'Stop Motion e IA Híbrida',
+    accentVariant: 'red',
+    heroFocus:
+      'Dirige cine stop motion táctil al estilo de Wildwood (LAIKA) combinando captura física a 12 fps con IA para previsualización, prototipado 3D, borrado de rigs y foley.',
+    deliverableLabel: 'Microcorto Stop Motion híbrido (30–60 s) + Making-Of de estudio',
+    transferablePrinciple:
+      'La IA en stop motion potencia la preproducción, el prototipado 3D y la limpieza de rigs sin sustituir jamás la textura artesanal, la cadencia on twos (12 fps) ni la actuación física cuadro a cuadro.',
+    tools: [
+      {
+        name: 'Dragonframe 5 / Stop Motion Studio Pro',
+        tier: 'De pago (con alternativa gratuita)',
+        role: 'Captura cuadro a cuadro con onion skinning, control manual anti-flicker, guías de arcos y Dope Sheet.',
+        alternative: 'Stop Motion Studio (versión gratuita en móvil) o qStopMotion',
+      },
+      {
+        name: 'IA Generativa 2D/3D (Meshy / Tripo3D) + Blender',
+        tier: 'Gratuita con límites',
+        role: 'Turnarounds táctiles, biblias visuales sin aspecto plástico y prototipado 3D de cabezas y caras de reemplazo.',
+        alternative: 'Blender (100 % gratuito y código abierto)',
+      },
+      {
+        name: 'DaVinci Resolve + Meta SAM 2 / Inpainting',
+        tier: 'Gratuita con límites',
+        role: 'Borrado de rigs con Clean Plate, composición práctico-digital, cuantización a 12 fps y grano fílmico unificador.',
+        alternative: 'DaVinci Resolve Free + Blender Compositor',
+      },
+      {
+        name: 'Foley Casero + SFX con IA (-16/-14 LUFS)',
+        tier: 'Gratuita',
+        role: 'Grabación de texturas físicas reales combinadas con atmósferas sonoras generativas y mezcla profesional.',
+      },
+    ],
+  },
   'AU-MP-101': {
     code: 'AU-MP-101',
     disciplineTag: 'Producción Audiovisual',

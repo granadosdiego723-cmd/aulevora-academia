@@ -913,7 +913,9 @@ service cloud.firestore {
         'NX-AV-101',
         'NX-VC-101',
         'NX-TK-101',
-        'NX-LR-101'
+        'NX-LR-101',
+        'NX-SA-101',
+        'NX-AC-101'
       ];
     }
 
@@ -1134,6 +1136,45 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    // Collection: users/{userId}/formativeActivities/{courseCode}
+    // Independent formative practice progress for "ACTIVIDADES DE APRENDIZAJE" (never affects official 80/20 grades or certificates)
+    function isValidFormativeActivitiesProgress(data) {
+      return data.keys().hasOnly([
+          'userId',
+          'courseCode',
+          'catalogCourseId',
+          'completedIds',
+          'passedIds',
+          'bestScores',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'userId',
+          'courseCode',
+          'catalogCourseId',
+          'completedIds',
+          'passedIds',
+          'bestScores',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && isValidCollectionCode(data.courseCode)
+        && isValidId(data.catalogCourseId)
+        && data.catalogCourseId.size() <= 64
+        && data.completedIds is list
+        && data.completedIds.size() <= 24
+        && (data.completedIds.size() == 0 || data.completedIds[0] is string)
+        && data.passedIds is list
+        && data.passedIds.size() <= 24
+        && (data.passedIds.size() == 0 || data.passedIds[0] is string)
+        && data.bestScores is map
+        && data.bestScores.size() <= 24
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // =========================================================================
     // 1. User Profiles & RBAC Role Governance
     // =========================================================================
@@ -1296,6 +1337,46 @@ service cloud.firestore {
           && incoming().userId == request.auth.uid
           && incoming().createdAt == request.time;
         allow update, delete: if false;
+      }
+
+      // 1e. Student formative learning activities sync (owner-scoped, strictly independent of official grades/certificates)
+      match /formativeActivities/{courseCode} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidCollectionCode(courseCode)
+          && (userId == request.auth.uid || isSuperAdmin());
+        allow list: if isSignedIn()
+          && isValidId(userId)
+          && (userId == request.auth.uid || isSuperAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && userId == request.auth.uid
+          && isValidCollectionCode(courseCode)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidFormativeActivitiesProgress(incoming())
+          && (isAuthorizedStudentForCourse(incoming().catalogCourseId) || isSuperAdmin())
+          && incoming().userId == request.auth.uid
+          && incoming().courseCode == courseCode
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && userId == request.auth.uid
+          && isValidCollectionCode(courseCode)
+          && isValidFormativeActivitiesProgress(incoming())
+          && (isAuthorizedStudentForCourse(existing().catalogCourseId) || isSuperAdmin())
+          && incoming().userId == existing().userId
+          && incoming().courseCode == existing().courseCode
+          && incoming().catalogCourseId == existing().catalogCourseId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'completedIds',
+            'passedIds',
+            'bestScores',
+            'updatedAt'
+          ]);
+        allow delete: if isSuperAdmin();
       }
     }
 

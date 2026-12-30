@@ -80,7 +80,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
 
         <nav
           aria-label="Navegación principal"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#C4CAD4]"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-[#C4CAD4]"
         >
           {PRIMARY_LINKS.map((item) => {
             const isActive =
@@ -121,7 +121,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs font-semibold whitespace-nowrap"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs font-semibold whitespace-nowrap"
             >
               <WhatsAppIcon className="w-3.5 h-3.5 text-[#60A5FA]" />
               <span>WhatsApp</span>
@@ -130,7 +130,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleNav('contacto')}
-              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs font-semibold whitespace-nowrap cursor-pointer"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs font-semibold whitespace-nowrap cursor-pointer"
             >
               <WhatsAppIcon className="w-3.5 h-3.5 text-[#60A5FA]" />
               <span>WhatsApp</span>
@@ -188,6 +188,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 { route: 'catalogo' as PageRoute, label: `Programas Académicos (${COURSES.length})` },
                 { route: 'escuelas' as PageRoute, label: 'Áreas de Formación' },
                 { route: 'inscripciones' as PageRoute, label: 'Comprar programa ($250 MXN)' },
+                { route: 'verificar' as PageRoute, label: 'Verificar constancia' },
                 { route: 'contacto' as PageRoute, label: 'Hablar por WhatsApp' },
               ].map((item) => {
                 const isActive = currentRoute === item.route;

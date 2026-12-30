@@ -59,7 +59,7 @@ export interface FinalQuizGradingResult {
 
 /**
  * Banco autoritativo de cuestionarios finales (exclusivo del servidor).
- * 9 programas × 10 preguntas aplicadas y basadas en el contenido real de cada programa.
+ * 11 programas × 10 preguntas aplicadas y basadas en el contenido real de cada programa.
  * NUNCA importar este módulo desde código del navegador.
  */
 export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuestion[]> = {
@@ -2890,6 +2890,302 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
       correctKey: 'B',
       explanation:
         'Tanto los ingresos monetarios como los canjes en especie deben organizarse y declararse conforme al régimen fiscal aplicable en México, manteniendo total transparencia comercial.',
+    },
+  ],
+
+  // =========================================================================
+  // 11. AU-AC-101 — Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido
+  // =========================================================================
+  'NX-AC-101': [
+    {
+      id: 'ac101-q01',
+      moduleRef: 'Módulo 1',
+      scenario:
+        'Tras concluir tu microcorto de 40 segundos animado a 12 fps (on twos) con marionetas de fieltro y plastilina, un amigo te recomienda pasarlo completo por un interpolador neuronal (RIFE) a 60 fps para que luzca «más suave y moderno».',
+      question:
+        'Según el enfoque estético de estudios como LAIKA (Wildwood) y Aardman estudiado en el Módulo 1, ¿qué debes hacer?',
+      options: [
+        {
+          key: 'A',
+          text: 'Rechazar la interpolación ciega a 60 fps porque destruye la cadencia táctil on twos e introduce deformaciones gelatinosas (morphing) que borran la autenticidad física.',
+        },
+        {
+          key: 'B',
+          text: 'Aplicar interpolación a 120 fps sobre todas las caras y manos de la marioneta.',
+        },
+        {
+          key: 'C',
+          text: 'Eliminar la textura de plastilina con un filtro de desenfoque gaussiano extremo.',
+        },
+        {
+          key: 'D',
+          text: 'Regrabar todo a 2 fps para que parezca una presentación de diapositivas.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'La cadencia on twos (12 poses por segundo dentro de 24 fps) y el boil táctil son la firma visual del stop motion; la interpolación global de IA arruina esa estética.',
+    },
+    {
+      id: 'ac101-q02',
+      moduleRef: 'Módulo 1',
+      scenario:
+        'Quieres diseñar un microcorto de fantasía boscosa inspirado en Wildwood (LAIKA, 2026), pero trabajas solo en una mesa de 1 metro de ancho con presupuesto indie.',
+      question:
+        '¿Qué decisión de alcance y flujo híbrido maximiza la calidad sin abandonar el proyecto a mitad de camino?',
+      options: [
+        {
+          key: 'A',
+          text: 'Escribir un guion de 15 minutos con ocho personajes y cuatro castillos distintos.',
+        },
+        {
+          key: 'B',
+          text: 'Planificar un microcorto de 30–45 segundos (360–540 poses a 12 fps) con 1 protagonista físico, 1 mini-set profundo y apoyo de IA solo para previs, limpieza de rigs y extensión de fondo.',
+        },
+        {
+          key: 'C',
+          text: 'Abandonar las marionetas físicas y generar un video aleatorio sin dirección artística.',
+        },
+        {
+          key: 'D',
+          text: 'Animar únicamente en 2D plano sin iluminación ni profundidad.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'A 12 fps, 30–45 segundos concentran el esfuerzo en dirección de arte, iluminación y actuación real mientras el flujo híbrido resuelve escalas imposibles en mesa.',
+    },
+    {
+      id: 'ac101-q03',
+      moduleRef: 'Módulo 2',
+      scenario:
+        'Al construir tu primera marioneta de 18 cm, notas dos fallos graves: el brazo hecho con alambre de acero galvanizado rebota varios milímetros al soltarlo (spring-back) y la cara pintada con barniz brillante refleja las lámparas LED como plástico barato.',
+      question:
+        '¿Qué corrección técnica del Módulo 2 resuelve ambos problemas?',
+      options: [
+        {
+          key: 'A',
+          text: 'Sustituir el esqueleto por alambre de aluminio recocido trenzado (1.5–2 mm), añadir anclajes (tie-downs/imanes) en los pies y aplicar acabado mate reservando el brillo solo para los ojos.',
+        },
+        {
+          key: 'B',
+          text: 'Añadir tres capas más de barniz brillante y pegar los pies con cinta transparente débil.',
+        },
+        {
+          key: 'C',
+          text: 'Quitar el esqueleto interno para que la plastilina se sostenga sola.',
+        },
+        {
+          key: 'D',
+          text: 'Iluminar con flash frontal directo para ocultar el reflejo.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'El aluminio recocido trenzado elimina el spring-back y los acabados mate conservan la credibilidad de escala miniatura (dejando el catchlight brillante solo en los ojos).',
+    },
+    {
+      id: 'ac101-q04',
+      moduleRef: 'Módulo 2',
+      scenario:
+        'Quieres replicar a escala independiente la técnica de caras de reemplazo (Rapid Prototyping) con la que LAIKA imprimió ~142,000 rostros en Wildwood, partiendo de una hoja de personaje creada con IA.',
+      question:
+        '¿Cuál es la secuencia técnica correcta antes de imprimir o moldear tu set de expresiones?',
+      options: [
+        {
+          key: 'A',
+          text: 'Enviar la imagen 2D directamente a una impresora de papel y pegarla con pegamento escolar.',
+        },
+        {
+          key: 'B',
+          text: 'Generar un turnaround ortográfico mate, crear la malla base en Meshy/Tripo3D, limpiarla en Blender para separar boca/cejas en 6–12 visemas con cavidades para imanes de neodimio y verificar medidas reales.',
+        },
+        {
+          key: 'C',
+          text: 'Imprimir la malla cruda sin revisar escala, grosor ni polaridad de imanes.',
+        },
+        {
+          key: 'D',
+          text: 'Usar únicamente un rostro fijo sin boca ni ojos para evitar cambios.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'El prototipado rápido indie exige limpiar la malla generada por IA en Blender, separar las placas de visemas y preparar encajes magnéticos precisos.',
+    },
+    {
+      id: 'ac101-q05',
+      moduleRef: 'Módulo 3',
+      scenario:
+        'Tu mini-bosque de madera balsa y espuma XPS luce plano y «recién salido de papelería»; además, al revisar tus primeras 20 fotografías descubres un parpadeo molesto de brillo y color (flicker) entre cuadros.',
+      question:
+        '¿Qué combinación de acciones en set del Módulo 3 transforma la escena y erradica el flicker?',
+      options: [
+        {
+          key: 'A',
+          text: 'Activar ISO automático, abrir la ventana para aprovechar la luz del sol y pintar todo con un solo tono brillante.',
+        },
+        {
+          key: 'B',
+          text: 'Aplicar weathering (base oscura, wash en grietas y dry brush en bordes), construir 3 capas con perspectiva forzada, bloquear luz solar con blackout, vestir ropa oscura y fijar cámara 100 % en Manual (f/5.6–f/11).',
+        },
+        {
+          key: 'C',
+          text: 'Poner la luz principal pegada de frente a la cámara y abrir el lente a f/1.4.',
+        },
+        {
+          key: 'D',
+          text: 'Disparar tocando el botón físico de la cámara con el dedo en cada foto.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'El weathering y las 3 capas con perspectiva forzada crean escala cinematográfica, mientras el bloqueo 100 % manual sin luz solar ni reflejos de ropa clara elimina el flicker de raíz.',
+    },
+    {
+      id: 'ac101-q06',
+      moduleRef: 'Módulo 4',
+      scenario:
+        'Vas a filmar una secuencia de 5 segundos inspirada en el vuelo del águila de Wildwood donde tu marioneta salta sostenida por un brazo metálico articulado (rig).',
+      question:
+        '¿Qué protocolo obligatorio en set te asegura una actuación fluida y un borrado limpio del rig en posproducción?',
+      options: [
+        {
+          key: 'A',
+          text: 'Cruzar el rig frente al rostro del personaje y omitir la fotografía del set vacío para ahorrar tiempo.',
+        },
+        {
+          key: 'B',
+          text: 'Capturar primero 3–5 fotos de Clean Plate con el escenario vacío, sujetar el rig por la espalda evitando sombras sobre la cara, y animar anticipación + arco con ease-in/out verificado con onion skinning.',
+        },
+        {
+          key: 'C',
+          text: 'Mover el trípode a pulso siguiendo el salto mientras la marioneta permanece fija.',
+        },
+        {
+          key: 'D',
+          text: 'Mover el muñeco en saltos iguales de 4 cm por cuadro sin anticipación ni pausas.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'La Regla de Oro del Clean Plate, la sujeción trasera del rig y el espaciado físico en milímetros con anticipación y arcos garantizan un plano profesional.',
+    },
+    {
+      id: 'ac101-q07',
+      moduleRef: 'Módulo 4',
+      scenario:
+        'En mitad de la foto número 58 golpeas accidentalmente una farola del mini-set y notas además que tu personaje parece «robotizado» cuando se detiene a mirar un mapa.',
+      question:
+        '¿Qué dos recursos de Dragonframe y actuación física resuelven ambos detalles en set?',
+      options: [
+        {
+          key: 'A',
+          text: 'Reiniciar el cortometraje completo desde el cuadro 1 y eliminar todas las pausas del guion.',
+        },
+        {
+          key: 'B',
+          text: 'Ignorar la farola movida y acelerar la secuencia al 250 %.',
+        },
+        {
+          key: 'C',
+          text: 'Usar conmutación rápida (toggle) contra la foto 57 para realinear la farola al milímetro exacto, y añadir micro-acting durante la pausa (parpadeo de 2–3 poses y respiración de 1 mm).',
+        },
+        {
+          key: 'D',
+          text: 'Apagar la luz principal para que la farola desaparezca en la oscuridad.',
+        },
+      ],
+      correctKey: 'C',
+      explanation:
+        'El toggle reubica decorados golpeados con precisión milimétrica, y el micro-acting (parpadeos breves y respiración sutil) da vida psicológica durante los holds.',
+    },
+    {
+      id: 'ac101-q08',
+      moduleRef: 'Módulo 5',
+      scenario:
+        'En posproducción necesitas borrar el brazo metálico de un plano de cámara fija e integrar una extensión de bosque con neblina asistida por IA detrás de tu marioneta animada a 12 fps.',
+      question:
+        '¿Qué técnica de composición híbrida logra una integración invisible estilo LAIKA?',
+      options: [
+        {
+          key: 'A',
+          text: 'Colocar el Clean Plate debajo y perforar el rig con Magic Mask / SAM 2, igualar dirección de luz y bokeh en el fondo extendido, cuantizar la neblina a 12 fps (Posterize Time) y aplicar una capa uniforme de grano fílmico.',
+        },
+        {
+          key: 'B',
+          text: 'Dejar la neblina a 60 fps ultra-suaves sin grano encima de la marioneta a 12 fps.',
+        },
+        {
+          key: 'C',
+          text: 'Cubrir el brazo metálico con un rectángulo negro opaco y subir la saturación al 250 %.',
+        },
+        {
+          key: 'D',
+          text: 'Activar Optical Flow global para convertir toda la escena a 60 fps.',
+        },
+      ],
+      correctKey: 'A',
+      explanation:
+        'Clean Plate + máscara neuronal, coherencia lumínica/óptica, Posterize Time a 12 fps y grano compartido unifican el mundo físico con los VFX/IA.',
+    },
+    {
+      id: 'ac101-q09',
+      moduleRef: 'Módulo 5',
+      scenario:
+        'Quieres complementar tu microcorto con un plano breve de 4 segundos generado con un modelo Imagen-a-Video (I2V) mostrando viento sobre un bosque lejano en miniatura, evitando que las texturas se «derritan» (morphing).',
+      question:
+        '¿Qué práctica de dirección controlada con IA debes aplicar?',
+      options: [
+        {
+          key: 'A',
+          text: 'Usar texto puro sin foto de referencia pidiendo diez personajes luchando durante 30 segundos.',
+        },
+        {
+          key: 'B',
+          text: 'Anclar el modelo subiendo una fotografía real de tu mini-set o Biblia Material, pedir una acción física simple y breve con luz bloqueada, y cuantizar el resultado a 12 fps en edición.',
+        },
+        {
+          key: 'C',
+          text: 'Solicitar estética CGI plástica brillante para que contraste con la marioneta.',
+        },
+        {
+          key: 'D',
+          text: 'Desactivar cualquier corrección de color y dejar el clip a 60 fps nativos.',
+        },
+      ],
+      correctKey: 'B',
+      explanation:
+        'Partir de un fotograma real de tu estética, limitar la complejidad del movimiento y aplicar Posterize Time a 12 fps preserva la cohesión artesanal sin morphing.',
+    },
+    {
+      id: 'ac101-q10',
+      moduleRef: 'Módulo 6',
+      scenario:
+        'Tu microcorto híbrido (marionetas reales + borrado de rig con IA + SFX complementario) está listo para mezclarse, enviarse a StopTrik/Pixelatl y estrenarse en Reels y TikTok.',
+      question:
+        '¿Qué cierre técnico y ético del Módulo 6 asegura el mejor resultado profesional?',
+      options: [
+        {
+          key: 'A',
+          text: 'Exportar a 1 Mbps sin cama de ambiente para ahorrar peso y negar cualquier herramienta digital en el formulario del festival.',
+        },
+        {
+          key: 'B',
+          text: 'Dejar silencio digital absoluto entre cortes y omitir los créditos finales.',
+        },
+        {
+          key: 'C',
+          text: 'Combinar foley casero con cama continua de ambiente (-28 dB) masterizada a -16/-14 LUFS, exportar máster 16:9 de alto bitrate (20–35 Mbps / ProRes) + versión 9:16 tras la auditoría de 10 puntos, declarar con transparencia el apoyo técnico de IA y publicar un making-of de 20 s.',
+        },
+        {
+          key: 'D',
+          text: 'Publicar únicamente una captura fija sin sonido porque el audio no influye en stop motion.',
+        },
+      ],
+      correctKey: 'C',
+      explanation:
+        'El foley orgánico, una mezcla equilibrada (-16/-14 LUFS), alto bitrate para conservar grano/texturas, transparencia ética en festivales y un making-of breve maximizan prestigio y alcance.',
     },
   ],
 };

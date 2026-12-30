@@ -385,6 +385,51 @@ Si un cliente te proporcionó su correo electrónico únicamente para recibir su
 > - *Por qué es correcta:* Integra las obligaciones esenciales de transparencia, consentimiento, derechos ARCO (LFPDPPP) y respeto a la voluntad del consumidor frente a publicidad comercial (LFPC, Art. 76 Bis).
 > - *Por qué son incorrectas las demás:* **A**, **C** y **D** incumplen los principios básicos del marco mexicano de protección de datos y consumo.
 
+**6. ¿Qué es la intención de búsqueda (search intent) en SEO y por qué debe guiar la redacción de una página?**
+- A) Es el nombre del dominio elegido por la empresa.
+- B) Es la cantidad de veces exactas que debe repetirse una palabra clave en un mismo párrafo.
+- C) Es el objetivo real detrás de la consulta del usuario (informarse, comparar, ubicar un lugar o comprar); responderla con precisión determina la utilidad y posicionamiento del contenido.
+- D) Es el presupuesto diario pagado a Google Ads.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** Los buscadores priorizan páginas que satisfacen genuinamente lo que el usuario busca, no textos saturados artificialmente de palabras clave.
+
+**7. ¿Por qué la práctica de repetir excesivamente una palabra clave sin sentido natural (keyword stuffing) perjudica el SEO?**
+- A) Aumenta la tasa de apertura del correo electrónico.
+- B) Acelera la indexación automática al doble de velocidad.
+- C) Mejora la velocidad de carga del sitio web.
+- D) Empobrece la experiencia del lector e incumple las políticas de spam de los buscadores, reduciendo visibilidad.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** El SEO moderno premia la claridad, la profundidad temática y el lenguaje natural orientado a personas.
+
+**8. En SEO local, ¿qué acciones concretas ayudan a un negocio con atención en una ciudad a aparecer mejor en búsquedas cercanas?**
+- A) Completar y actualizar Google Business Profile, elegir categorías precisas, mantener datos coherentes y fomentar reseñas reales respondiendo a ellas.
+- B) Ocultar la dirección y el horario para generar misterio.
+- C) Crear veinte fichas duplicadas con nombres falsos.
+- D) Publicar únicamente en inglés aunque el público sea local.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** La relevancia, cercanía y prominencia respaldadas por información veraz y reseñas genuinas impulsan el SEO local.
+
+**9. En la estructura de un correo de email marketing efectivo, ¿qué función cumplen el asunto (subject) y el texto de preencabezado?**
+- A) Reemplazar el enlace obligatorio de cancelación de suscripción.
+- B) Anticipar con claridad y honestidad el valor del correo para motivar la apertura sin recurrir al engaño (clickbait).
+- C) Incluir todo el catálogo completo en una sola línea.
+- D) Ocultar quién envía el mensaje.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Un asunto claro y un preencabezado complementario mejoran la apertura genuina y reducen reportes de spam.
+
+**10. ¿Por qué conviene segmentar una lista de correo electrónico en lugar de enviar siempre el mismo mensaje masivo a todos los contactos?**
+- A) Porque la segmentación elimina la necesidad de pedir permiso previo.
+- B) Porque las plataformas prohíben enviar correos a más de diez personas.
+- C) Para evitar colocar un llamado a la acción.
+- D) Porque enviar contenido relevante según intereses o etapa del suscriptor aumenta clics y conversiones y reduce las bajas.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** La pertinencia del mensaje es el principal motor de resultados sostenibles en email marketing.
+
 ---
 
 ## F. Cierre

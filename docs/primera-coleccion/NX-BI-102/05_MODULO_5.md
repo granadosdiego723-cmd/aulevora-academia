@@ -333,6 +333,56 @@ Al revisar la coherencia final del **Dossier de Lanzamiento de un Emprendimiento
 - **Respuesta correcta:** **A**
 - **Justificación:** Todas las promesas del Canvas y de los canales digitales deben reflejarse fielmente en los costos y precios del Módulo 3; omitir costos de entrega compromete la viabilidad financiera real.
 
+### Pregunta 6
+En un plan de lanzamiento de 30 días, ¿qué papel cumple la etapa de pre-lanzamiento?
+- A) Cambiar el nombre del negocio todos los días.
+- B) Omitir las pruebas de enlace de pago y atención.
+- C) Permanecer en silencio absoluto hasta el último día del mes.
+- D) Despertar interés, educar sobre el problema, reunir una lista inicial de interesados y validar dudas frecuentes antes de abrir ventas piloto.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Construir anticipación y preparar canales y respuestas durante el pre-lanzamiento evita lanzar ante una audiencia fría.
+
+### Pregunta 7
+¿Qué diferencia existe entre «iterar» y «pivotar» tras analizar resultados tempranos?
+- A) Iterar implica realizar mejoras incrementales sobre la propuesta o canal actual; pivotar implica cambiar una hipótesis estructural (segmento, problema, modelo de ingresos o canal principal) ante evidencia clara.
+- B) Ambos términos significan exactamente lo mismo.
+- C) Pivotar significa cerrar definitivamente cualquier negocio y rendirse.
+- D) Iterar significa ignorar las métricas y repetir lo que falló.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Distinguir cuándo afinar (iterar) y cuándo redirigir un supuesto central (pivotar) ahorra recursos y acelera el aprendizaje validado.
+
+### Pregunta 8
+¿Qué es el «aprendizaje validado» durante la apertura piloto de un emprendimiento?
+- A) Un cálculo teórico que nunca se contrastó con el mercado.
+- B) Conocimiento respaldado por datos y comportamiento real de clientes (conversiones, retención, retroalimentación directa) que confirma o corrige decisiones del negocio.
+- C) Una lista de opiniones positivas sin ninguna medición.
+- D) El número de horas que el fundador pasó diseñando el logotipo.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El aprendizaje validado sustituye corazonadas por evidencia real obtenida del contacto con el mercado.
+
+### Pregunta 9
+Si durante el piloto muchas personas preguntan por tu oferta pero casi nadie concreta el pago al ver el proceso de cobro, ¿qué acción de diagnóstico es prioritaria?
+- A) Cambiar el segmento hacia un mercado completamente desconocido sin investigar.
+- B) Aumentar el gasto en anuncios sin corregir el proceso de cobro.
+- C) Revisar fricciones en el proceso de pago, claridad del valor frente al precio, métodos disponibles y señales de confianza en el cierre.
+- D) Eliminar toda la información de precios para siempre.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** El alto interés inicial indica atractivo del tema; el abandono en el cierre apunta a barreras de confianza, claridad o fricción de pago.
+
+### Pregunta 10
+¿Qué valor aporta integrar un Dossier de Lanzamiento consolidado para un emprendimiento digital?
+- A) Exige contratar una consultora externa para redactarlo.
+- B) Sirve únicamente para guardarlo archivado y no consultarlo jamás.
+- C) Reúne en un documento vivo la propuesta de valor, modelo de negocio, números clave, PMV, canales y plan de acción de 30 días para ejecutar con disciplina y evaluar avances.
+- D) Reemplaza la necesidad de hablar con clientes reales.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Contar con una hoja de ruta estructurada alinea prioridades y facilita ajustar el rumbo con base en resultados.
+
 ---
 
 ## F. Cierre

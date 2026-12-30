@@ -390,6 +390,51 @@ Selecciona la opción correcta en cada pregunta:
 > - *Por qué es correcta:* Conecta un punto de contacto físico (el empaque) con activos digitales útiles (menú y ficha local), fortaleciendo tanto la experiencia como la trazabilidad.
 > - *Por qué son incorrectas las demás:* **A** desaprovecha el tráfico peatonal local; **B** omite un llamado a la acción medible; **D** rompe la comunicación bidireccional del entorno digital.
 
+**6. Dentro de la mezcla de marketing (4P), ¿a qué elemento corresponden las decisiones sobre tienda física, tienda en línea, entrega a domicilio y cobertura de distribución?**
+- A) Precio.
+- B) Producto.
+- C) Plaza (distribución).
+- D) Promoción.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** La P de Plaza abarca los canales, logística y disponibilidad mediante los cuales el producto o servicio llega al cliente.
+
+**7. ¿Cuál de los siguientes ejemplos representa un «medio ganado» (Earned Media) para una marca local?**
+- A) El sitio web oficial administrado por la empresa.
+- B) Un volante impreso repartido por el dueño.
+- C) Un anuncio pagado en Instagram Ads.
+- D) Reseñas espontáneas positivas, recomendaciones de clientes y menciones orgánicas compartidas por la comunidad.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** Los medios ganados son la exposición orgánica que los usuarios y terceros otorgan gracias a la calidad y reputación de la marca.
+
+**8. En el recorrido del cliente (buyer’s journey), ¿qué tipo de contenido resulta más pertinente durante la etapa de Descubrimiento (Awareness)?**
+- A) Contenido educativo que ayude a la persona a comprender su necesidad o problema sin presión agresiva de venta.
+- B) Un manual técnico avanzado para clientes que ya compraron hace años.
+- C) Un contrato legal de compra inmediata sin explicar el problema.
+- D) Una factura de renovación anual.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** En la etapa de Descubrimiento el potencial cliente aún identifica su problema; el contenido útil genera confianza y apertura.
+
+**9. ¿Qué ventaja clave ofrece el marketing digital frente al marketing exclusivamente tradicional en un negocio con presupuesto limitado?**
+- A) No requiere planificación ni consistencia.
+- B) Permite segmentar audiencias específicas, medir interacciones en tiempo real y ajustar campañas con inversiones piloto controladas.
+- C) Garantiza ventas automáticas sin necesidad de ofrecer un buen producto.
+- D) Elimina por completo el valor de la atención presencial y las recomendaciones boca a boca.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** La medibilidad, la segmentación y la capacidad de iterar rápido hacen del marketing digital un aliado estratégico para pequeños negocios.
+
+**10. Cuando una persona ya comparó opciones y consulta específicamente precios, garantías y condiciones de entrega de tu servicio, ¿en qué etapa del recorrido del cliente se encuentra?**
+- A) Postventa de segundo año.
+- B) Descubrimiento inicial.
+- C) Desconocimiento total.
+- D) Decisión.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** En la etapa de Decisión el prospecto busca certeza, pruebas de confianza y claridad comercial para concretar la compra.
+
 ---
 
 ## F. Cierre

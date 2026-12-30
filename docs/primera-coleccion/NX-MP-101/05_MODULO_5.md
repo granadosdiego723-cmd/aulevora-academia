@@ -395,6 +395,56 @@ Al pasar de un plano medio de alguien vertiendo agua en un vaso a un plano detal
   - *C:* Las transiciones llamativas dentro de una misma acción continua distraen y rompen la invisibilidad del montaje.
   - *D:* Interrumpir el audio en seco genera un salto sonoro artificial e incómodo.
 
+### Pregunta 6
+¿Por qué se recomienda establecer una estructura fija de carpetas (video, audio, gráficos, proyectos, exportaciones) antes de abrir el editor no lineal?
+- A) Porque evita archivos desconectados («media offline»), acelera la localización de clips y facilita respaldos seguros.
+- B) Solo sirve si trabajas en cine de 35 mm.
+- C) Para incrementar el peso total del disco duro.
+- D) Porque los editores no abren archivos si no hay al menos veinte carpetas vacías.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Los editores no lineales enlazan los archivos originales sin copiarlos; mover o desordenar clips rompe los vínculos del proyecto.
+
+### Pregunta 7
+¿Qué significa que la edición digital moderna sea «no destructiva»?
+- A) Que el archivo exportado no puede volver a editarse jamás.
+- B) Que cortar, reordenar o aplicar efectos en la línea de tiempo no altera ni borra los archivos originales grabados en el disco.
+- C) Que el software repara automáticamente grabaciones borrosas.
+- D) Que las computadoras no se apagan mientras editas.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El editor guarda instrucciones de edición referenciando los medios originales, permitiéndote experimentar y deshacer cambios sin dañar tus tomas.
+
+### Pregunta 8
+¿Qué ventaja ofrece realizar primero un «corte grueso» (rough cut) enfocado en estructura y mensaje antes de aplicar efectos, música y corrección de color?
+- A) Hace innecesario revisar la ortografía de los rótulos.
+- B) Reduce automáticamente la resolución a 480p.
+- C) Asegura que la historia funcione en su columna vertebral y evita desperdiciar tiempo puliendo fragmentos que finalmente se recortarán.
+- D) Permite omitir la revisión de audio al final.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Editar de lo macro (estructura y sentido) a lo micro (ritmo fino, sonido, color y gráficos) es la base del flujo profesional.
+
+### Pregunta 9
+¿Para qué se utilizan un corte en J (J-cut) o un corte en L (L-cut) en el montaje?
+- A) Para silenciar por completo la pista de voz.
+- B) Para insertar destellos de neón entre escenas.
+- C) Para girar el video 90 grados en pantalla.
+- D) Para adelantar o prolongar el audio de un plano sobre el plano anterior o siguiente, creando transiciones más orgánicas y fluidas.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Desfasar sutilmente el corte de audio respecto al corte de imagen suaviza los cambios de plano y mantiene el hilo narrativo.
+
+### Pregunta 10
+¿Qué regla básica de respaldo protege tu material audiovisual frente a fallas de tarjeta SD o disco duro?
+- A) Formatear la tarjeta apenas se previsualiza un segundo del clip.
+- B) Mantener copias redundantes (como la regla 3-2-1: al menos en más de un soporte y respaldo externo/nube) antes de formatear tarjetas.
+- C) Guardar todo únicamente en la papelera temporal del teléfono.
+- D) Confiar en que las memorias nunca fallan.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Nunca borrar los archivos originales de la cámara hasta comprobar que el material fue copiado y respaldado íntegramente.
+
 ---
 
 ## F. Cierre

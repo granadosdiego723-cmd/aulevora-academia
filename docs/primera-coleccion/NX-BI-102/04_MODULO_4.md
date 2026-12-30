@@ -328,6 +328,56 @@ Al concretar un pedido por canales digitales en México, ¿qué práctica reflej
 - **Respuesta correcta:** **D**
 - **Justificación:** La confirmación transparente previa al pago y el uso limitado de datos personales conforme a permiso y Aviso de Privacidad protegen al cliente y fortalecen la reputación del emprendimiento.
 
+### Pregunta 6
+¿Qué es un Producto Mínimo Viable (PMV) bien diseñado?
+- A) La versión final con todas las funciones imaginables tras dos años de desarrollo.
+- B) Un simple folleto sin plan de entrega.
+- C) Un producto defectuoso e incompleto que no resuelve nada para ahorrar trabajo.
+- D) La versión funcional más sencilla que entrega el valor central prometido al cliente real y permite aprender de su uso con inversión acotada.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** El PMV equilibra «mínimo» (sin sobreinvertir) con «viable» (debe resolver realmente el problema clave del primer cliente).
+
+### Pregunta 7
+¿Qué funciones clave ofrece WhatsApp Business de forma gratuita para profesionalizar un canal de ventas inicial?
+- A) Perfil comercial con horarios y ubicación, catálogo de productos/servicios, respuestas rápidas, etiquetas de seguimiento y mensajes de bienvenida o ausencia.
+- B) Posicionamiento pagado garantizado en televisión.
+- C) Procesamiento automático de impuestos ante el SAT.
+- D) Creación automática de inventario físico en bodega.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** WhatsApp Business permite organizar conversaciones, mostrar la oferta claramente y atender prospectos con agilidad desde cero.
+
+### Pregunta 8
+¿Cómo influye la transparencia comercial (precios claros, tiempos de entrega reales y políticas de cambio o reembolso visibles) en la experiencia del primer cliente?
+- A) Hace innecesario cumplir lo prometido.
+- B) Reduce dudas y desconfianza antes de comprar, disminuye reclamos y aumenta la probabilidad de recomendación.
+- C) Ahuyenta a todos los clientes serios.
+- D) Solo es necesaria cuando el negocio supera mil ventas diarias.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La claridad previa al pago es uno de los factores más valorados en compras digitales, especialmente en negocios nuevos.
+
+### Pregunta 9
+¿Por qué conviene conectar un ecosistema sencillo pero integrado (por ejemplo, ficha local o red social → página clara → WhatsApp Business) en lugar de dispersarse en herramientas costosas desde el inicio?
+- A) Para ocultar la información de contacto.
+- B) Porque las herramientas gratuitas impiden crecer después.
+- C) Porque reduce costos fijos, facilita la atención oportuna y guía al cliente por un camino corto y sin fricción hacia la compra.
+- D) Porque los clientes prefieren llenar diez formularios distintos antes de preguntar.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Un recorrido simple, claro y bien atendido convierte mejor que una infraestructura compleja mal operada.
+
+### Pregunta 10
+Al atender a los primeros diez clientes de un PMV, ¿qué hábito genera insumos invaluables para mejorar la oferta?
+- A) Desaparecer inmediatamente después de recibir el pago.
+- B) Ignorar comentarios porque el producto ya está publicado.
+- C) Dar seguimiento posterior a la entrega, escuchar sus dudas y registrar fricciones o sugerencias reales en una bitácora.
+- D) Responder solo una vez al mes.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Los primeros clientes actúan como fuente directa de aprendizaje sobre valor percibido, objeciones y oportunidades de mejora.
+
 ---
 
 ## F. Cierre

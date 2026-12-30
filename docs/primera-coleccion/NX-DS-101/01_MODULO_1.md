@@ -398,6 +398,51 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
 > - *B:* Es una línea funcional usada para ordenar información.  
 > - *D:* Es una forma funcional que destaca claramente la llamada a la acción.
 
+**6. ¿Qué distingue principalmente al diseño gráfico profesional de la simple decoración visual?**
+- A) El diseño gráfico resuelve un problema de comunicación con objetivo, público y jerarquía claros; decorar solo añade adornos sin función comunicativa.
+- B) La decoración es obligatoria en medios digitales y el diseño gráfico solo aplica a imprenta.
+- C) No existe diferencia mientras la pieza llame la atención.
+- D) El diseño gráfico exige usar siempre un mínimo de ocho colores brillantes.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** Todo elemento en diseño gráfico debe cumplir una función comunicativa: informar, guiar, persuadir o facilitar la lectura.
+
+**7. En el proceso básico de comunicación visual, ¿qué ocurre si el diseñador ignora quién es el receptor y en qué contexto verá la pieza?**
+- A) El tamaño de archivo se reduce a la mitad.
+- B) El mensaje corre el riesgo de malinterpretarse o resultar ilegible, aunque el diseño sea estéticamente elaborado.
+- C) Solo afecta si se imprime en blanco y negro.
+- D) La pieza se vuelve automáticamente universal.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Conocer al receptor, el canal y la distancia o pantalla de lectura determina tipografía, contraste, síntesis y tono visual.
+
+**8. ¿Cuál es el papel del espacio negativo (espacio en blanco o libre) en una pieza gráfica bien construida?**
+- A) Solo sirve cuando el fondo es de color blanco puro.
+- B) Se utiliza exclusivamente en libros antiguos impresos.
+- C) Es un elemento activo de diseño que da respiro, separa grupos de información y dirige la atención hacia lo importante.
+- D) Es espacio desperdiciado que siempre debe llenarse con íconos o texto.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** El espacio negativo (de cualquier color de fondo) mejora la comprensión, reduce la fatiga visual y refuerza la jerarquía.
+
+**9. Al recibir un encargo de diseño, ¿qué documento inicial evita retrabajos al alinear objetivo, público, mensaje clave, formatos y plazos?**
+- A) El historial del navegador.
+- B) El archivo comprimido de fuentes sin licencia.
+- C) La paleta hexadecimal aleatoria.
+- D) El brief de diseño.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** El brief sintetiza los requerimientos comunicativos y técnicos antes de bocetar, evitando decisiones basadas en suposiciones.
+
+**10. ¿Qué sensación visual suelen transmitir las líneas diagonales pronunciadas frente a las líneas horizontales en una composición?**
+- A) Las líneas no influyen en la dirección de la mirada.
+- B) Las diagonales transmiten dinamismo, acción y movimiento; las horizontales sugieren calma y estabilidad.
+- C) Las diagonales transmiten quietud absoluta y las horizontales tensión extrema.
+- D) Ambas producen exactamente la misma percepción psicológica.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** La orientación de las líneas guía el recorrido visual y aporta carga expresiva coherente con el mensaje.
+
 ---
 
 ## F. Cierre

@@ -359,6 +359,56 @@ En la construcción de una **escena narrativa funcional**, ¿qué criterio indic
 - **Respuesta correcta:** **D**
 - **Justificación:** El buen ritmo nace del contraste: acelerar en los picos de conflicto mediante sintaxis ágil y conceder breves pausas emocionales que den sentido humano a lo ocurrido.
 
+### Pregunta 6
+En la estructura narrativa clásica en tres actos, ¿qué papel desempeña el incidente incitador en el primer acto?
+- A) Rompe el equilibrio inicial del protagonista y pone en marcha el conflicto principal que lo obliga a reaccionar.
+- B) Resuelve definitivamente todos los misterios de la obra.
+- C) Presenta los créditos y agradecimientos del autor.
+- D) Introduce un personaje que no volverá a mencionarse.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** El incidente incitador desestabiliza el mundo ordinario y detona la pregunta central de la novela.
+
+### Pregunta 7
+¿Qué utilidad práctica ofrece diseñar una escaleta de capítulos antes o durante el borrador de una novela?
+- A) Encierra al autor impidiéndole ajustar la trama si surge una idea mejor.
+- B) Permite visualizar la progresión causal de escenas, detectar tramos planos o cabos sueltos y dosificar revelaciones y giros.
+- C) Reemplaza la escritura de escenas y diálogos.
+- D) Solo funciona para ensayos científicos y nunca para ficción.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La escaleta funciona como mapa flexible que protege la coherencia estructural de obras extensas.
+
+### Pregunta 8
+¿Qué ocurre si un escritor cambia de punto de vista narrativo (focalización) de manera accidental dentro de la misma escena sin transición clara?
+- A) Aumenta automáticamente el suspenso literario.
+- B) Corrige los errores de ritmo del capítulo.
+- C) Provoca confusión y ruptura de inmersión («salto de cabeza»), debilitando la cercanía emocional con el personaje focal.
+- D) Es obligatorio hacerlo en cada párrafo de diálogo.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Mantener disciplina en el punto de vista elegido fortalece la claridad, la tensión y la empatía lectora.
+
+### Pregunta 9
+¿Cómo se regula eficazmente el ritmo narrativo a lo largo de una novela?
+- A) Manteniendo persecuciones ininterrumpidas en todas las páginas sin pausa alguna.
+- B) Escribiendo exclusivamente párrafos de treinta líneas de descripción estática.
+- C) Eliminando los cierres de capítulo con gancho.
+- D) Alternando escenas de alta intensidad o acción con momentos de respiro, reflexión y consecuencias para que la tensión tenga contraste y significado.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** El ritmo vive del contraste entre aceleración (acción, conflicto agudo) y desaceleración (resonancia emocional, decisión).
+
+### Pregunta 10
+¿Por qué es valioso llevar una hoja o biblia de continuidad mientras escribes capítulos sucesivos?
+- A) Para evitar leer el borrador completo durante la revisión.
+- B) Para registrar detalles de personajes, fechas, objetos, heridas, lugares y pistas plantadas, evitando contradicciones en capítulos posteriores.
+- C) Solo se necesita en novelas de menos de cinco páginas.
+- D) Para repetir exactamente las mismas descripciones en todos los capítulos.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Controlar la continuidad preserva la credibilidad del relato y facilita el sembrado y cosecha de pistas narrativas.
+
 ---
 
 ## F. Cierre

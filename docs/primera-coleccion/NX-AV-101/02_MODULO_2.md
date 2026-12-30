@@ -299,7 +299,7 @@ En tu storyboard tienes cuatro planos medios frontales consecutivos del mismo pe
 
 ## E. Evaluación del módulo
 
-Responde las siguientes 5 preguntas seleccionando una sola opción (A, B, C o D).
+Responde las siguientes 10 preguntas seleccionando una sola opción (A, B, C o D).
 
 ### Pregunta 1
 Para un video corto narrado de 45 segundos en español, ¿qué rango aproximado de extensión y práctica de verificación resulta más recomendable para mantener un ritmo natural?
@@ -350,6 +350,56 @@ En el Plano 1 de una escena, tu protagonista lleva una chaqueta verde bajo luz c
 
 - **Respuesta correcta:** **A**
 - **Justificación:** La continuidad visual exige coherencia en vestuario, iluminación, objetos y estilo entre planos consecutivos de una misma escena.
+
+### Pregunta 6
+En un video corto (30 a 90 segundos) generado con apoyo de IA, ¿qué función cumple el gancho inicial durante los primeros tres segundos?
+- A) Mostrar una pantalla negra con créditos largos de diez segundos.
+- B) Explicar la biografía completa del creador antes de abordar el tema.
+- C) Captar la atención visual y narrativa de inmediato planteando una pregunta, contraste o promesa clara que motive a seguir viendo.
+- D) Omitir toda relación con el resto del video.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** En entornos digitales de consumo rápido, los primeros segundos definen si la audiencia permanece o desliza.
+
+### Pregunta 7
+¿Por qué el desglose de escenas (dividir el guion en planos cortos de 3 a 6 segundos) funciona mucho mejor con generadores de video actuales?
+- A) Porque los editores de video no aceptan más de dos planos.
+- B) Porque elimina la necesidad de tener un guion.
+- C) Para reducir la nitidez de cada escena.
+- D) Porque los modelos mantienen mayor estabilidad visual y calidad de movimiento en planos breves con una sola acción clara por toma.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Desglosar el relato en tomas breves y concretas minimiza artefactos y aporta ritmo dinámico en el montaje.
+
+### Pregunta 8
+¿Qué aporta elaborar un storyboard (guion gráfico) antes de generar secuencias de video?
+- A) Permite visualizar encuadres, variedad de planos y transiciones de escena a escena, detectando vacíos de continuidad antes de gastar créditos de generación.
+- B) Reemplaza la pista de audio y los subtítulos.
+- C) Aumenta el tiempo de renderizado del video final.
+- D) Sirve únicamente si eres ilustrador profesional tradicional.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Incluso un storyboard sencillo con bocetos o imágenes fijas de referencia alinea encuadres y narrativa desde el inicio.
+
+### Pregunta 9
+Al escribir un guion audiovisual destinado a producción con IA, ¿por qué conviene separar claramente lo que dice la narración de lo que ocurre visualmente en cada plano?
+- A) Porque los generadores leen el guion entero de una sola vez automáticamente.
+- B) Porque permite redactar prompts visuales enfocados en acciones observables sin sobrecargar la imagen con ideas abstractas difíciles de representar.
+- C) Solo sirve para videos mudos sin voz en off.
+- D) Porque la voz nunca debe tener relación con las imágenes.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Traducir conceptos abstractos a acciones visuales concretas mejora drásticamente la precisión de los clips generados.
+
+### Pregunta 10
+¿Qué ayuda a mantener continuidad visual cuando pasas de un plano al siguiente en un video corto?
+- A) Modificar la vestimenta del personaje en cada segundo.
+- B) Usar encuadres idénticos sin variar jamás la escala de plano.
+- C) Cambiar de estilo 3D a acuarela y luego a foto realista en cada corte sin motivo narrativo.
+- D) Conservar paleta cromática, estilo artístico, iluminación y rasgos distintivos del sujeto consistentes en el desglose de escenas.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** La coherencia estética entre planos consecutivos permite que el espectador perciba una obra unitaria en lugar de clips sueltos.
 
 ---
 

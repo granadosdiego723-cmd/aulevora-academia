@@ -402,6 +402,56 @@ Al elegir una herramienta gratuita de IA generativa para apoyar tus estudios, ¿
   - *B es incorrecta:* las condiciones de las plataformas evolucionan constantemente; conviene desarrollar criterio independiente de una sola marca.
   - *D es incorrecta:* aprender y aplicar IA a nivel inicial no exige gastos obligatorios.
 
+### Pregunta 6
+¿Cuál es la diferencia esencial entre un modelo discriminativo y un modelo de IA generativa?
+- A) El discriminativo está prohibido en aplicaciones comerciales.
+- B) El discriminativo solo procesa imágenes y el generativo solo procesa números enteros.
+- C) El generativo siempre garantiza 100% de exactitud factual sin verificación.
+- D) El discriminativo clasifica o predice etiquetas sobre entradas existentes; el generativo produce contenido nuevo (texto, imagen, audio o código) siguiendo patrones aprendidos.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Los modelos discriminativos trazan fronteras para clasificar o estimar valores, mientras que los generativos sintetizan nuevas muestras coherentes con los patrones del entrenamiento.
+
+### Pregunta 7
+¿Qué es un token dentro de un Modelo Grande de Lenguaje (LLM)?
+- A) La unidad básica de texto (palabra completa, fragmento de palabra o signo) en la que el modelo segmenta y procesa la información.
+- B) Una contraseña bancaria requerida para abrir el chat.
+- C) Un archivo PDF completo de mínimo cien páginas.
+- D) Un botón físico del servidor.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Los LLM no leen letras sueltas ni solo palabras completas: convierten el texto en secuencias de tokens para calcular probabilidades.
+
+### Pregunta 8
+¿Qué implica la ventana de contexto de un LLM durante una conversación larga?
+- A) Es el tamaño en pulgadas del monitor del estudiante.
+- B) Es el límite de tokens que el modelo puede mantener activos y atender simultáneamente al generar su siguiente respuesta.
+- C) Es el número máximo de días que la cuenta permanece abierta.
+- D) Es la velocidad de descarga de archivos en el navegador.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Cuando una conversación o documento excede la ventana de contexto, los fragmentos más antiguos quedan fuera de la atención directa del modelo.
+
+### Pregunta 9
+¿Por qué un LLM puede dar dos respuestas ligeramente distintas ante exactamente la misma instrucción en dos intentos separados?
+- A) Porque el modelo cambia de estado de ánimo según la hora del día.
+- B) Porque borra su entrenamiento cada cinco minutos.
+- C) Porque su generación es probabilística: muestrea el siguiente token según distribuciones de probabilidad y parámetros como la temperatura.
+- D) Porque el navegador altera aleatoriamente el texto recibido.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Los modelos de lenguaje predicen probabilidades para los siguientes tokens; al muestrear con cierta variación, las formulaciones pueden diferir entre intentos.
+
+### Pregunta 10
+¿Qué significa que una herramienta de IA generativa sea multimodal?
+- A) Que únicamente traduce entre dos idiomas.
+- B) Que solo puede usarse desde teléfonos móviles.
+- C) Que puede recibir, combinar o generar más de un tipo de información, como texto, imágenes, audio o video.
+- D) Que exige instalar diez programas distintos antes de escribir una frase.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** La multimodalidad permite trabajar de forma integrada con múltiples formatos de entrada y salida dentro del mismo sistema.
+
 ---
 
 ## F. Cierre

@@ -281,7 +281,7 @@ Cuando animas a partir de un fotograma clave (*image-to-video*), vuelves a escri
 
 ## E. Evaluación del módulo
 
-Responde las siguientes 5 preguntas seleccionando una sola opción (A, B, C o D).
+Responde las siguientes 10 preguntas seleccionando una sola opción (A, B, C o D).
 
 ### Pregunta 1
 ¿Por qué escribir únicamente el nombre propio de un personaje (por ejemplo, *"Elena caminando"*) en distintas instrucciones no garantiza consistencia visual en un generador de imágenes?
@@ -332,6 +332,56 @@ Detectas que uno de tus fotogramas clave tiene seis dedos y un objeto distorsion
 
 - **Respuesta correcta:** **D**
 - **Justificación:** Alternar escalas de plano (planos detalle, planos medios y generales) mantiene la fluidez narrativa y visual al apoyarse en vestuario, objetos y luz consistentes.
+
+### Pregunta 6
+¿Qué técnica mejora significativamente la consistencia de un mismo personaje a lo largo de varias escenas generadas con IA?
+- A) Escribir únicamente «una persona feliz» en cada prompt.
+- B) Cambiar los adjetivos de vestuario y estilo en cada toma.
+- C) Definir una ficha descriptiva fija con rasgos repetibles (edad, peinado, vestuario y paleta específica) y apoyarse en imágenes de referencia (image-to-image / character reference).
+- D) Generar todas las escenas desde cero sin guardar referencias previas.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Combinar descriptores constantes y referencias visuales ancla la identidad del personaje entre tomas.
+
+### Pregunta 7
+¿Qué elementos conviene fijar en una guía breve de dirección artística para los escenarios de un video con IA?
+- A) Únicamente la duración en segundos de la música.
+- B) Solo el nombre del software de edición.
+- C) Palabras contradictorias como «minimalista hiperrecargado oscuro y blanco brillante».
+- D) Estilo visual, paleta dominante, tipo de iluminación, época o arquitectura del entorno y nivel de detalle del fondo.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Una dirección artística definida evita que cada escena parezca pertenecer a una película diferente.
+
+### Pregunta 8
+¿Qué papel cumplen los keyframes (fotogramas clave de imagen fija de alta calidad) en un flujo moderno imagen-a-video (Image-to-Video)?
+- A) Sirven como punto de partida visual controlado para animar la escena, logrando mucha mayor precisión de composición y personaje que generar directo desde texto.
+- B) Eliminan la posibilidad de indicar movimiento de cámara.
+- C) Solo se utilizan en fotografía impresa.
+- D) Sirven exclusivamente para bajar el volumen de la música.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Separar diseño visual (imagen fija) de animación (imagen-a-video) otorga control creativo muy superior.
+
+### Pregunta 9
+¿Por qué conviene evitar descripciones demasiado recargadas con diez elementos contradictorios al diseñar un personaje o escenario?
+- A) Porque los detalles claros siempre empeoran la calidad.
+- B) Porque saturan la atención del modelo, provocan mezclas incoherentes y dificultan reproducir los rasgos clave en planos posteriores.
+- C) Solo es un problema en videos en formato cuadrado.
+- D) Porque los modelos se apagan si el prompt supera cinco palabras.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Tres a cinco rasgos visuales distintivos y consistentes se reproducen con mucha mayor fidelidad que listas caóticas.
+
+### Pregunta 10
+Si una escena necesita mostrar al mismo personaje primero en plano medio y luego en primer plano, ¿qué práctica ayuda a mantener la continuidad?
+- A) Pedir un estilo visual nuevo en el segundo plano.
+- B) Omitir la descripción del vestuario porque el modelo ya la adivinará.
+- C) Cambiar la iluminación de noche lluviosa a mediodía soleado sin transición.
+- D) Reutilizar la imagen base o hoja de personaje como referencia y conservar intactos vestuario, iluminación y fondo mientras ajustas únicamente el encuadre.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Variar solo el encuadre manteniendo constantes las variables de identidad y luz preserva la ilusión de continuidad.
 
 ---
 

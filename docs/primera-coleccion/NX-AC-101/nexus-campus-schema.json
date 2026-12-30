@@ -1,0 +1,223 @@
+{
+  "schema_version": "2.0",
+  "institution": "AULEVORA — Academia Digital",
+  "collection": "Oferta Oficial AULEVORA",
+  "course_id": "NX-AC-101",
+  "official_code": "AU-AC-101",
+  "catalog_course_id": "med-stop-motion-ia",
+  "title": "Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido",
+  "school": "AULEVORA Media & Production",
+  "school_id": "media-production",
+  "level": "AULEVORA 01 — STARTER",
+  "modality": "100 % Asíncrona",
+  "duration_hours": 12,
+  "price_mxn": 250,
+  "language": "es",
+  "accent_hex": "#D97706",
+  "summary": "Aprende a crear cine stop motion con estética artesanal al estilo de Wildwood (LAIKA), Pinocchio y Wallace & Gromit combinando captura física cuadro a cuadro con IA para previsualización, prototipado 3D, borrado de rigs, VFX táctiles y foley.",
+  "modules": [
+    {
+      "module_id": "01_MODULO_1",
+      "module_number": 1,
+      "title": "Anatomía del Stop Motion Moderno y la Revolución Híbrida (El Caso Wildwood)",
+      "description": "Analiza el caso real de Wildwood (LAIKA, 2026), domina el ritmo on twos (12 fps) sin arruinarlo con interpolación IA y diseña tu plan de microcorto táctil.",
+      "estimated_hours": 2,
+      "lessons": [
+        {
+          "lesson_id": "1.1",
+          "title": "Por qué el stop motion táctil conquista la era digital (El hito de Wildwood)",
+          "is_free_preview": true
+        },
+        {
+          "lesson_id": "1.2",
+          "title": "Lenguaje cinemático cuadro a cuadro: on twos (12 fps), boil y la trampa de la interpolación con IA"
+        },
+        {
+          "lesson_id": "1.3",
+          "title": "Los tres ecosistemas de producción Stop Motion + IA en 2026"
+        },
+        {
+          "lesson_id": "1.4",
+          "title": "Hoja de ruta de tu microcorto táctil (30 a 60 segundos) y ética artesanal"
+        }
+      ],
+      "references": [
+        "LAIKA Studios — Official Filmography & Wildwood Production Showcase (https://www.laika.com)",
+        "Aardman Animations — Claymation Heritage & Behind the Scenes (https://www.aardman.com)",
+        "ShadowMachine — Guillermo del Toro's Pinocchio Production Studio (https://www.shadowmachine.com)",
+        "Purves, Barry J. C. — Stop Motion: Passion, Process and Performance (https://www.routledge.com)"
+      ],
+      "quiz_questions_count": 10
+    },
+    {
+      "module_id": "02_MODULO_2",
+      "module_number": 2,
+      "title": "Dirección de Arte Táctil, Personajes y Prototipado 3D con IA",
+      "description": "Diseña personajes con identidad material real, genera turnarounds sin aspecto plástico, crea rostros de reemplazo 3D asistidos por IA y construye esqueletos sin spring-back.",
+      "estimated_hours": 2,
+      "lessons": [
+        {
+          "lesson_id": "2.1",
+          "title": "Diseño de personajes con identidad material (Plastilina, fieltro, madera y silicona)"
+        },
+        {
+          "lesson_id": "2.2",
+          "title": "Previsualización y biblias visuales con IA generativa sin aspecto plástico"
+        },
+        {
+          "lesson_id": "2.3",
+          "title": "Del concepto 2D al prototipo 3D imprimible y las Caras de Reemplazo estilo LAIKA"
+        },
+        {
+          "lesson_id": "2.4",
+          "title": "Esqueletos articulados (armatures), imanes de neodimio y sincronización labial (visemas)"
+        }
+      ],
+      "references": [
+        "LAIKA Studios — Rapid Prototyping & Replacement Faces Craft (https://www.laika.com)",
+        "Blender Foundation — Open-Source 3D Sculpting & 3D Printing Docs (https://docs.blender.org)",
+        "Shaw, Susannah — Stop Motion: Craft Skills for Model Animation (https://www.routledge.com)",
+        "Aardman Animations — Character Sculpting & Armature Heritage (https://www.aardman.com)"
+      ],
+      "quiz_questions_count": 10
+    },
+    {
+      "module_id": "03_MODULO_3",
+      "module_number": 3,
+      "title": "Escenografía en Miniatura, Óptica Macro e Iluminación Cinematográfica",
+      "description": "Construye mini-sets con perspectiva forzada y weathering, bloquea cámara y luz para lograr cero flicker y prepara fondos listos para set extension con IA.",
+      "estimated_hours": 2,
+      "lessons": [
+        {
+          "lesson_id": "3.1",
+          "title": "Escala de sets y perspectiva forzada (Cómo Wildwood construyó un bosque infinito en estudio)"
+        },
+        {
+          "lesson_id": "3.2",
+          "title": "Materiales cotidianos con acabado de cine y técnica de weathering"
+        },
+        {
+          "lesson_id": "3.3",
+          "title": "Cámara, óptica macro y control total anti-flicker (cero parpadeo)"
+        },
+        {
+          "lesson_id": "3.4",
+          "title": "Iluminación narrativa en miniatura y Set Extension con IA"
+        }
+      ],
+      "references": [
+        "LAIKA Studios — Miniature Set Construction & Wildwood Wilderness (https://www.laika.com)",
+        "Dragonframe — Camera Exposure, Manual Lens & DMX Lighting Guide (https://www.dragonframe.com)",
+        "VFX Voice — Practical Miniatures & Set Extension in Hybrid Cinema (https://www.vfxvoice.com)",
+        "Shaw, Susannah — Stop Motion: Craft Skills for Model Animation (https://www.routledge.com)"
+      ],
+      "quiz_questions_count": 10
+    },
+    {
+      "module_id": "04_MODULO_4",
+      "module_number": 4,
+      "title": "Animación Cuadro a Cuadro, Captura en Dragonframe y Actuación Física",
+      "description": "Anima secuencias expresivas a 12 fps con arcos y ease-in/out en milímetros, opera Dragonframe o móvil, domina rigs de vuelo con Clean Plate y dirige micro-acting.",
+      "estimated_hours": 2,
+      "lessons": [
+        {
+          "lesson_id": "4.1",
+          "title": "Principios de animación aplicados a la física real (Espaciado, peso y arcos en milímetros)"
+        },
+        {
+          "lesson_id": "4.2",
+          "title": "Flujo profesional con Dragonframe 5 y alternativas accesibles en móvil"
+        },
+        {
+          "lesson_id": "4.3",
+          "title": "Rigs de vuelo, sujeción y la Regla de Oro del Clean Plate (Placa Limpia)"
+        },
+        {
+          "lesson_id": "4.4",
+          "title": "Actuación física, micro-acting y el poder de las pausas (holds)"
+        }
+      ],
+      "references": [
+        "Dragonframe — Stop Motion Animation Software Official Documentation (https://www.dragonframe.com)",
+        "Stop Motion Studio — Mobile & Desktop Capture Guide (https://www.cateater.com)",
+        "Williams, Richard — The Animator's Survival Kit (https://www.theanimatorssurvivalkit.com)",
+        "Purves, Barry J. C. — Stop Motion: Passion, Process and Performance (https://www.routledge.com)"
+      ],
+      "quiz_questions_count": 10
+    },
+    {
+      "module_id": "05_MODULO_5",
+      "module_number": 5,
+      "title": "Posproducción Híbrida con IA: Borrado de Rigs, Composición y Efectos Táctiles",
+      "description": "Elimina soportes metálicos y costuras faciales con Clean Plate e inpainting neuronal, integra efectos cuantizados a 12 fps y aplica etalonaje fílmico con grano unificador.",
+      "estimated_hours": 2,
+      "lessons": [
+        {
+          "lesson_id": "5.1",
+          "title": "Borrado inteligente de rigs, soportes y costuras faciales (Clean Plate + IA)"
+        },
+        {
+          "lesson_id": "5.2",
+          "title": "Integración práctico-digital estilo Wildwood (Cielos, niebla, agua y luz interactiva)"
+        },
+        {
+          "lesson_id": "5.3",
+          "title": "Animación táctil-generativa controlada con IA (Cómo evitar el derretimiento plástico)"
+        },
+        {
+          "lesson_id": "5.4",
+          "title": "Deflicker inteligente, color fílmico y preservación del carácter hecho a mano"
+        }
+      ],
+      "references": [
+        "Blackmagic Design — DaVinci Resolve & Fusion Compositing Training (https://www.blackmagicdesign.com/products/davinciresolve)",
+        "Meta AI — Segment Anything Model 2 (SAM 2) Video Segmentation (https://ai.meta.com/sam2/)",
+        "VFX Voice — Hybrid Practical-Digital VFX in Stop Motion Features (https://www.vfxvoice.com)",
+        "Blender Foundation — Compositor & Color Management Reference (https://docs.blender.org)"
+      ],
+      "quiz_questions_count": 10
+    },
+    {
+      "module_id": "06_MODULO_6",
+      "module_number": 6,
+      "title": "Diseño Sonoro Táctil, Montaje Final y Estreno Profesional",
+      "description": "Combina foley casero con SFX de IA, masteriza a -16/-14 LUFS, aprueba la auditoría técnica de 10 puntos y prepara tu microcorto y making-of para festivales y redes.",
+      "estimated_hours": 2,
+      "lessons": [
+        {
+          "lesson_id": "6.1",
+          "title": "Foley físico y diseño sonoro asistido por IA (El 50 % invisible de la magia táctil)"
+        },
+        {
+          "lesson_id": "6.2",
+          "title": "Dirección de voces, música atmosférica y mezcla profesional (-16 LUFS / -14 LUFS)"
+        },
+        {
+          "lesson_id": "6.3",
+          "title": "Montaje final, formatos 16:9 / 9:16 y Auditoría Técnica de 10 Puntos"
+        },
+        {
+          "lesson_id": "6.4",
+          "title": "Estreno en festivales internacionales, redes sociales y el poder del Making-Of"
+        }
+      ],
+      "references": [
+        "ITU-R BS.1770 / EBU R128 — Estándares internacionales de sonoridad LUFS (https://tech.ebu.ch/loudness)",
+        "Annecy International Animation Film Festival — Official Portal (https://www.annecyfestival.com)",
+        "StopTrik International Film Festival — Dedicated Stop Motion Festival (https://www.stoptrik.com)",
+        "Pixelatl — Festival de Animación, Videojuegos y Cómic en México (https://pixelatl.com)"
+      ],
+      "quiz_questions_count": 10
+    }
+  ],
+  "assessments": {
+    "modular_quizzes_count": 6,
+    "questions_per_module": 10,
+    "final_exam_questions": 10,
+    "passing_score_percent": 70,
+    "weight_modules_percent": 80,
+    "weight_final_percent": 20
+  },
+  "glossary_count": 37,
+  "references_count": 16
+}

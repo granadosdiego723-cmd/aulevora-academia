@@ -673,6 +673,35 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
     ],
   },
   {
+    id: 'med-stop-motion-ia',
+    code: 'AU-AC-101',
+    title: 'Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido',
+    schoolId: 'media-production',
+    category: 'Cine Stop Motion e Inteligencia Artificial',
+    durationWeeks: 6,
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Crea cine stop motion con estética táctil al estilo de Wildwood (LAIKA), Pinocchio y Wallace & Gromit combinando captura física cuadro a cuadro (12 fps) con IA para previsualización, prototipado 3D, borrado de rigs, VFX híbridos y foley.',
+    description:
+      'Programa completo diseñado para dominar el stop motion contemporáneo integrando la artesanía física con herramientas de IA 2026 sin perder textura real. Estudiarás casos reales como Wildwood (LAIKA, 132 minutos, ~142,000 caras impresas en 3D), Guillermo del Toro’s Pinocchio y Aardman; construirás personajes y mini-sets con perspectiva forzada y cero flicker, animarás en Dragonframe 5 o móvil con Clean Plates, borrarás rigs con SAM 2 e inpainting temporal, cuantizarás efectos a 12 fps y estrenarás tu microcorto con mezcla -16/-14 LUFS.',
+    objectives: [
+      'Analizar el flujo híbrido práctico-digital de largometrajes modernos como Wildwood (LAIKA) y proteger la cadencia táctil on twos (12 fps) evitando la interpolación artificial a 60 fps.',
+      'Diseñar personajes con identidad material real, turnarounds asistidos por IA sin aspecto plástico, rostros de reemplazo 3D y esqueletos articulados sin spring-back.',
+      'Construir mini-sets con perspectiva forzada y weathering, controlar exposición manual anti-flicker y preparar fondos para set extension con IA.',
+      'Animar cuadro a cuadro en Dragonframe 5 o móvil, borrar rigs con Clean Plate e inpainting neuronal, diseñar foley táctil (-16/-14 LUFS) y preparar el estreno en festivales y redes.',
+    ],
+    modules: [
+      { title: 'Anatomía del Stop Motion Moderno y la Revolución Híbrida (El Caso Wildwood)', topics: ['Caso real Wildwood (LAIKA)', 'Cadencia on twos (12 fps) vs RIFE 60 fps', '3 ecosistemas Stop Motion + IA 2026'] },
+      { title: 'Dirección de Arte Táctil, Personajes y Prototipado 3D con IA', topics: ['Plastilina, fieltro, madera y silicona', 'Turnarounds IA y Caras de Reemplazo 3D', 'Armatures, imanes de neodimio y visemas'] },
+      { title: 'Escenografía en Miniatura, Óptica Macro e Iluminación Cinematográfica', topics: ['Perspectiva forzada y weathering', 'Bloqueo manual anti-flicker y lentes macro', 'Iluminación narrativa y Set Extension IA'] },
+      { title: 'Animación Cuadro a Cuadro, Captura en Dragonframe y Actuación Física', topics: ['Arcos y ease-in/out en milímetros', 'Dragonframe 5 y Stop Motion Studio', 'Rigs de vuelo, Clean Plate y micro-acting'] },
+      { title: 'Posproducción Híbrida con IA: Borrado de Rigs, Composición y Efectos Táctiles', topics: ['Clean Plate + SAM 2 e inpainting temporal', 'Cielos, niebla y agua estilo Wildwood', 'Posterize Time 12 fps, deflicker y grano fílmico'] },
+      { title: 'Diseño Sonoro Táctil, Montaje Final y Estreno Profesional', topics: ['Foley físico casero + SFX de IA', 'Mezcla profesional -16 / -14 LUFS', 'Auditoría de 10 puntos, Making-Of y festivales'] },
+    ],
+  },
+  {
     id: 'med-imagenes-ia',
     code: 'NX-MD-0102',
     title: 'Creación de Imágenes con IA',
@@ -2136,6 +2165,29 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
       { code: 'M6', title: 'Montaje Seriado, Subtítulos de Personaje y Temporadas', topics: ['Jerarquía sonora', 'Subtítulos en zona segura', 'Archivo y transparencia IA'] },
     ],
   },
+  'med-stop-motion-ia': {
+    activeOrder: 11,
+    collectionCode: 'NX-AC-101',
+    code: 'AU-AC-101',
+    title: 'Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido',
+    schoolId: 'media-production',
+    category: 'Cine Stop Motion e Inteligencia Artificial',
+    durationWeeks: 6,
+    durationLabel: '12 horas · 6 módulos',
+    totalHours: 12,
+    modality: 'A tu ritmo guiado',
+    publicationStatus: 'Publicado — Catálogo Inicial',
+    summary:
+      'Crea cine stop motion con estética táctil al estilo de Wildwood (LAIKA), Pinocchio y Wallace & Gromit combinando captura física cuadro a cuadro (12 fps) con IA para previsualización, prototipado 3D, borrado de rigs, VFX híbridos y foley.',
+    modules: [
+      { code: 'M1', title: 'Anatomía del Stop Motion Moderno y la Revolución Híbrida (El Caso Wildwood)', topics: ['Caso real Wildwood (LAIKA)', 'Cadencia on twos (12 fps)', 'Ecosistemas Stop Motion + IA'] },
+      { code: 'M2', title: 'Dirección de Arte Táctil, Personajes y Prototipado 3D con IA', topics: ['Materiales táctiles reales', 'Turnarounds IA y rostros 3D', 'Armatures y visemas'] },
+      { code: 'M3', title: 'Escenografía en Miniatura, Óptica Macro e Iluminación Cinematográfica', topics: ['Perspectiva forzada y weathering', 'Bloqueo manual anti-flicker', 'Iluminación y Set Extension IA'] },
+      { code: 'M4', title: 'Animación Cuadro a Cuadro, Captura en Dragonframe y Actuación Física', topics: ['Arcos y ease-in/out físicos', 'Dragonframe 5 y móvil', 'Rigs de vuelo, Clean Plate y holds'] },
+      { code: 'M5', title: 'Posproducción Híbrida con IA: Borrado de Rigs, Composición y Efectos Táctiles', topics: ['Clean Plate + SAM 2 / inpainting', 'VFX prácticos estilo Wildwood', 'Cuantización 12 fps y grano fílmico'] },
+      { code: 'M6', title: 'Diseño Sonoro Táctil, Montaje Final y Estreno Profesional', topics: ['Foley físico + SFX de IA', 'Mezcla -16 / -14 LUFS', 'Auditoría 10 puntos y festivales'] },
+    ],
+  },
   'med-edicion-principiantes': {
     activeOrder: 3,
     collectionCode: 'NX-MP-101',
@@ -2712,7 +2764,7 @@ export const WORKSHOPS: WorkshopEvent[] = [
     durationLabel: '90 minutos',
     modality: 'Streaming interactivo',
     description:
-      'Presentación abierta del ecosistema AULEVORA — Academia Digital, recorrido por los 9 programas oficiales 100 % asíncronos ($250 MXN), muestra de AULEVORA Free Lab y espacio de preguntas.',
+      'Presentación abierta del ecosistema AULEVORA — Academia Digital, recorrido por los 11 programas oficiales 100 % asíncronos ($250 MXN), muestra de AULEVORA Free Lab y espacio de preguntas.',
     publicationStatus: 'Pre-registro de interés',
     audienceNote: 'Evento abierto de orientación académica',
   },
@@ -2792,12 +2844,12 @@ export const INSTITUTIONAL_FAQ = [
   {
     question: '¿Necesito conocimientos previos para empezar en AULEVORA — Academia Digital?',
     answer:
-      'No. Nuestros 9 programas oficiales están diseñados específicamente para público general sin experiencia previa, en modalidad 100 % asíncrona, priorizando explicaciones claras y práctica paso a paso.',
+      'No. Nuestros 11 programas oficiales están diseñados específicamente para público general sin experiencia previa, en modalidad 100 % asíncrona, priorizando explicaciones claras y práctica paso a paso.',
   },
   {
     question: '¿Cuál es el precio de los programas y cómo se realiza la compra?',
     answer:
-      'Cada uno de los 9 programas oficiales tiene un precio individual único de $250 MXN y se cursa 100 % a tu propio ritmo. Puedes adquirir tu programa mediante enlace de pago autorizado o coordinar atención directa por WhatsApp al +52 220 469 8077; una vez confirmado tu pago, el programa queda habilitado en tu AULEVORA CAMPUS.',
+      'Cada uno de los 11 programas oficiales tiene un precio individual único de $250 MXN y se cursa 100 % a tu propio ritmo. Puedes adquirir tu programa mediante enlace de pago autorizado o coordinar atención directa por WhatsApp al +52 220 469 8077; una vez confirmado tu pago, el programa queda habilitado en tu AULEVORA CAMPUS.',
   },
   {
     question: '¿Los programas cuentan con RVOE o acreditación universitaria oficial?',

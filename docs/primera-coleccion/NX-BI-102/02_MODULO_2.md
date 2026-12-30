@@ -335,6 +335,56 @@ Un emprendimiento de comida casera semanal (*ejemplo didáctico*) cambia de vend
 - **Respuesta correcta:** **A**
 - **Justificación:** Competir únicamente por precio destruye la rentabilidad de los negocios pequeños; es más sostenible diferenciarse mediante especialización, conveniencia, transparencia o atención personalizada.
 
+### Pregunta 6
+En el Lienzo de Propuesta de Valor (Value Proposition Canvas), ¿qué representan las «frustraciones» (pains) del cliente?
+- A) Los pasatiempos recreativos del emprendedor.
+- B) Los impuestos corporativos de grandes multinacionales.
+- C) Las características técnicas que nadie solicitó.
+- D) Los obstáculos, riesgos, costos excesivos, pérdidas de tiempo o resultados no deseados que el cliente enfrenta al intentar realizar una tarea.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Identificar frustraciones específicas permite diseñar aliviadores concretos que el cliente valora de inmediato.
+
+### Pregunta 7
+En el Business Model Canvas, ¿qué diferencia existe entre el bloque de «Canales» y el bloque de «Relación con clientes»?
+- A) Canales describe por qué medios se comunica, vende y entrega la propuesta; Relación con clientes define el tipo de vínculo y acompañamiento que se mantiene con ellos.
+- B) Canales únicamente lista cuentas bancarias y Relación con clientes lista costos fijos.
+- C) Son sinónimos opcionales que pueden dejarse vacíos.
+- D) Ambos bloques repiten exactamente la lista de proveedores.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Cada uno de los nueve bloques del Business Model Canvas cumple una función distinta que asegura coherencia sistémica del negocio.
+
+### Pregunta 8
+¿Cuál de los siguientes modelos de ingresos digitales se basa en pagos recurrentes periódicos a cambio de acceso continuo o actualizaciones?
+- A) Trueque ocasional sin registro.
+- B) Modelo de suscripción o membresía.
+- C) Donación anónima esporádica.
+- D) Venta única de liquidación.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La suscripción genera ingresos recurrentes previsibles siempre que el cliente perciba valor continuo en cada periodo.
+
+### Pregunta 9
+¿Qué vuelve verdaderamente sostenible a una diferenciación comercial frente a competidores?
+- A) Copiar literalmente los anuncios del competidor más grande.
+- B) Cambiar de giro cada quince días.
+- C) Respaldarla en especialización real, calidad consistente, servicio superior o procesos difíciles de imitar, en lugar de competir únicamente bajando el precio.
+- D) Bajar el precio por debajo del costo real hasta perder dinero en cada venta.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Competir solo por precio erosiona márgenes; la diferenciación genuina protege la rentabilidad y fideliza clientes.
+
+### Pregunta 10
+¿Por qué conviene revisar el encaje (fit) entre el perfil del cliente y el mapa de valor antes de lanzar?
+- A) Porque garantiza automáticamente financiamiento bancario.
+- B) Solo aplica a empresas tecnológicas con más de cien empleados.
+- C) Para verificar que los productos, aliviadores y creadores de alegrías respondan a las prioridades reales más importantes del segmento elegido.
+- D) Para llenar más diapositivas sin hablar con usuarios.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** El encaje problema-solución ocurre cuando lo que ofreces ataca directamente los dolores y deseos prioritarios del cliente.
+
 ---
 
 ## F. Cierre

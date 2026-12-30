@@ -81,25 +81,28 @@ function buildSystemInstruction(): string {
     (f) => `P: ${f.question}\nR: ${f.answer}`
   ).join('\n');
 
+  const officialCodesList = COURSES.map((c) => c.code).join(', ');
+
   return [
     'Eres el asistente oficial de orientación académica de AULEVORA — Academia Digital (eslogan: "Aprende. Crea. Transforma.").',
-    'La academia ofrece exclusivamente 8 programas académicos oficiales en modalidad 100 % asíncrona (sin horarios fijos ni clases en vivo), con un precio individual único de $250 MXN por programa.',
+    `La academia ofrece exclusivamente ${COURSES.length} programas académicos oficiales en modalidad 100 % asíncrona (sin horarios fijos ni clases en vivo), con un precio individual único de $250 MXN por programa.`,
     'Responde siempre en español con tono editorial, cercano, claro y profesional. Sé conciso (máximo 2-3 párrafos cortos o una lista breve fácil de leer).',
     'REGLAS ESTRICTAS DE VERACIDAD Y TRANSPARENCIA:',
-    '1. Usa exclusivamente la información real del catálogo oficial de los 8 programas proporcionado abajo.',
+    `1. Usa exclusivamente la información real del catálogo oficial de los ${COURSES.length} programas proporcionado abajo.`,
     '2. PROHIBIDO inventar certificaciones o acreditaciones oficiales (RVOE), clases en vivo, talleres síncronos, rutas inexistentes, descuentos o mensualidades.',
     `3. Recuerda con claridad cuando corresponda: ${ACADEMIC_TRANSPARENCY_NOTICE}`,
     '4. El precio único de cada programa es $250 MXN (precio individual por programa). Canal oficial de atención: WhatsApp +52 220 469 8077.',
-    '5. Cuando recomiendes programas activos, incluye su código oficial exacto (AU-AI-101, AU-ED-101, AU-DS-101, AU-MP-101, AU-BI-103, AU-BI-102, AU-WR-101 o AU-AV-101).',
+    `5. Cuando recomiendes programas activos, incluye su código oficial exacto (${officialCodesList}).`,
     '',
     'CINCO ESCUELAS:',
     schoolsText,
     '',
-    'CATÁLOGO ACTIVO — 8 PROGRAMAS OFICIALES AULEVORA ($250 MXN CADA UNO, 100 % ASÍNCRONOS):',
+    `CATÁLOGO ACTIVO — ${COURSES.length} PROGRAMAS OFICIALES AULEVORA ($250 MXN CADA UNO, 100 % ASÍNCRONOS):`,
     coursesText,
     '',
-    'MODALIDAD ÚNICA:',
-    '- 100 % En línea y 100 % Autogestiva: acceso individual por programa sin horarios fijos, sin clases en vivo y sin proyectos finales obligatorios ni espera de revisión docente. Al completar todos los módulos, el estudiante presenta un cuestionario final de 10 preguntas (aprobación con mínimo 7/10, intentos ilimitados gratuitos) y obtiene automáticamente su constancia institucional descargable en PDF.',
+    'MODALIDAD ÚNICA Y EXPERIENCIA POR MÓDULO:',
+    '- 100 % En línea y 100 % Autogestiva: cada programa incluye 6 módulos completos con lecciones desarrolladas, actividades interactivas de aprendizaje con retroalimentación inmediata, presentación resumida descargable en PDF y evaluación modular de opción múltiple.',
+    '- Sin proyectos finales obligatorios ni espera de revisión docente: al completar los 6 módulos, el estudiante presenta el cuestionario final de 10 preguntas (aprobación con mínimo 7/10, intentos ilimitados gratuitos) y obtiene automáticamente su constancia institucional descargable en PDF con folio verificable.',
     '',
     'METODOLOGÍA AULEVORA:',
     methodologyText,
@@ -130,40 +133,64 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('inscrip') || q.includes('admisi') || q.includes('precio') || q.includes('pago') || q.includes('costo')) {
     return {
       reply:
-        'Cada uno de los 8 programas oficiales de AULEVORA — Academia Digital tiene un precio individual único de $250 MXN y se cursa en modalidad 100 % asíncrona (a tu propio ritmo). Puedes adquirir el programa desde la sección Comprar o escribirnos por WhatsApp oficial al +52 220 469 8077.',
-      recommendedCourseIds: ['ai-intro-ia-cero', 'biz-emprendimiento-digital', 'med-novelas-con-ia'],
+        `Cada uno de los ${COURSES.length} programas oficiales de AULEVORA — Academia Digital tiene un precio individual único de $250 MXN y se cursa en modalidad 100 % asíncrona (a tu propio ritmo). Incluye 6 módulos con lecciones, actividades interactivas, presentaciones PDF, cuestionario final y constancia institucional automática. Puedes adquirir tu programa en Comprar o escribirnos por WhatsApp al +52 220 469 8077.`,
+      recommendedCourseIds: ['ai-intro-ia-cero', 'ai-tiktok-ia', 'med-series-animadas-ia'],
+    };
+  }
+
+  if (q.includes('stop motion') || q.includes('stopmotion') || q.includes('wildwood') || q.includes('laika') || q.includes('dragonframe') || q.includes('plastilina') || q.includes('marionet') || q.includes('miniatura')) {
+    return {
+      reply:
+        'Nuestro programa Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido (AU-AC-101, $250 MXN, 100 % asíncrono) estudia casos reales como Wildwood (LAIKA), Pinocchio y Aardman, combinando captura física a 12 fps (Dragonframe o móvil), prototipado 3D con IA, mini-sets anti-flicker, borrado de rigs con Clean Plate + SAM 2 y foley táctil.',
+      recommendedCourseIds: ['med-stop-motion-ia', 'med-series-animadas-ia'],
+    };
+  }
+
+  if (q.includes('serie') || q.includes('animad') || q.includes('frutinovela') || q.includes('caricatur')) {
+    return {
+      reply:
+        'En animación con IA dispones de Creación de Series Animadas con IA para Redes Sociales (AU-SA-101) y Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido (AU-AC-101), ambos 100 % asíncronos por $250 MXN cada uno.',
+      recommendedCourseIds: ['med-stop-motion-ia', 'med-series-animadas-ia', 'med-videos-ia-cero'],
+    };
+  }
+
+  if (q.includes('tiktok') || q.includes('viral') || q.includes('creador') || q.includes('monetiz')) {
+    return {
+      reply:
+        'Nuestro programa Creación de Contenido para TikTok con Inteligencia Artificial (AU-TK-101, $250 MXN, 100 % asíncrono) cubre estrategia de nicho, guiones de alta retención, producción vertical 9:16 con IA, analítica en TikTok Studio y monetización real en México.',
+      recommendedCourseIds: ['ai-tiktok-ia', 'med-stop-motion-ia', 'med-series-animadas-ia'],
+    };
+  }
+
+  if (q.includes('literatur') || q.includes('redacci') || q.includes('poes') || q.includes('ensayo') || q.includes('crónica') || q.includes('cronica')) {
+    return {
+      reply:
+        'En Humanidades y Escritura dispones de Literatura y Redacción Creativa con Inteligencia Artificial (AU-LR-101, $250 MXN, 100 % asíncrono), que abarca análisis literario, poesía, cuento breve, ensayo, crónica, redacción profesional, edición y publicación asistida con IA.',
+      recommendedCourseIds: ['lit-literatura-redaccion-ia', 'med-novelas-con-ia'],
     };
   }
 
   if (q.includes('novela') || q.includes('escritur') || q.includes('historia') || q.includes('libro')) {
     return {
       reply:
-        'Nuestro programa Creación de Novelas con Inteligencia Artificial (AU-WR-101, $250 MXN, 100 % asíncrono) te guía desde la premisa, personajes y estructura narrativa hasta la edición de tu primer manuscrito, usando la IA como apoyo creativo sin sustituir tu voz literaria.',
-      recommendedCourseIds: ['med-novelas-con-ia'],
+        'Para escribir ficción extensa te recomendamos Escritura de Novelas de Ficción con Inteligencia Artificial (AU-WR-101) y, si buscas dominar múltiples géneros (poesía, ensayo, crónica y redacción profesional), Literatura y Redacción Creativa con Inteligencia Artificial (AU-LR-101). Cada uno cuesta $250 MXN en modalidad 100 % asíncrona.',
+      recommendedCourseIds: ['med-novelas-con-ia', 'lit-literatura-redaccion-ia'],
     };
   }
 
-  if (q.includes('media') || q.includes('video') || q.includes('edici') || q.includes('reel') || q.includes('youtube') || q.includes('guion')) {
+  if (q.includes('media') || q.includes('video') || q.includes('edici') || q.includes('reel') || q.includes('youtube') || q.includes('guion') || q.includes('cine')) {
     return {
       reply:
-        'En el área de Producción Audiovisual y Medios de AULEVORA dispones de dos programas 100 % asíncronos ($250 MXN cada uno): Creación de Videos Digitales desde Cero (AU-MP-101) y Creación de Videos con Inteligencia Artificial (AU-AV-101).',
-      recommendedCourseIds: ['med-edicion-principiantes', 'med-videos-ia-cero'],
+        'En Producción Audiovisual y Medios de AULEVORA dispones de cuatro programas 100 % asíncronos ($250 MXN cada uno): Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Creación de Series Animadas con IA para Redes Sociales (AU-SA-101), Creación de Videos Digitales desde Cero (AU-MP-101) y Creación de Videos con Inteligencia Artificial (AU-AV-101).',
+      recommendedCourseIds: ['med-stop-motion-ia', 'med-series-animadas-ia', 'med-edicion-principiantes', 'med-videos-ia-cero'],
     };
   }
 
   if (q.includes('diseñ') || q.includes('canva') || q.includes('gráfic') || q.includes('grafic') || q.includes('marca')) {
     return {
       reply:
-        'En el área de Diseño y Creatividad de AULEVORA puedes empezar sin experiencia previa con Fundamentos del Diseño Gráfico desde Cero (AU-DS-101, $250 MXN, 100 % asíncrono), donde aprenderás composición, jerarquía visual, tipografía, color y proyecto de identidad visual.',
+        'En el área de Diseño y Creatividad de AULEVORA puedes empezar sin experiencia previa con Fundamentos del Diseño Gráfico desde Cero (AU-DS-101, $250 MXN, 100 % asíncrono), donde aprenderás composición, jerarquía visual, tipografía, color accesible e identidad visual.',
       recommendedCourseIds: ['des-intro-diseno-grafico'],
-    };
-  }
-
-  if (q.includes('educa') || q.includes('estudio') || q.includes('memoria') || q.includes('aprender')) {
-    return {
-      reply:
-        'El área de Educación y Aprendizaje de AULEVORA ofrece Técnicas de Estudio y Aprendizaje Efectivo (AU-ED-101, $250 MXN, 100 % asíncrono), con estrategias basadas en evidencia como práctica de recuperación, repaso espaciado y organización semanal.',
-      recommendedCourseIds: ['edu-tecnicas-estudio'],
     };
   }
 
@@ -178,15 +205,15 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('ia') || q.includes('inteligencia') || q.includes('prompt')) {
     return {
       reply:
-        'Para comenzar con inteligencia artificial desde cero en AULEVORA te recomendamos Introducción a la Inteligencia Artificial desde Cero (AU-AI-101), Creación de Videos con Inteligencia Artificial (AU-AV-101) y Creación de Novelas con Inteligencia Artificial (AU-WR-101), cada uno por $250 MXN en modalidad 100 % asíncrona.',
-      recommendedCourseIds: ['ai-intro-ia-cero', 'med-videos-ia-cero', 'med-novelas-con-ia'],
+        'Para comenzar con inteligencia artificial en AULEVORA te recomendamos Introducción a la Inteligencia Artificial desde Cero (AU-AI-101), Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Creación de Videos con IA (AU-AV-101), Creación de Contenido para TikTok con IA (AU-TK-101) o Series Animadas con IA (AU-SA-101), cada uno por $250 MXN.',
+      recommendedCourseIds: ['ai-intro-ia-cero', 'med-stop-motion-ia', 'med-videos-ia-cero', 'ai-tiktok-ia'],
     };
   }
 
   return {
     reply:
-      'AULEVORA — Academia Digital (Aprende. Crea. Transforma.) ofrece 8 programas oficiales 100 % asíncronos por un precio único de $250 MXN cada uno: Inteligencia Artificial (AU-AI-101), Técnicas de Estudio (AU-ED-101), Diseño Gráfico (AU-DS-101), Videos Digitales (AU-MP-101), Marketing Digital (AU-BI-103), Emprendimiento Digital (AU-BI-102), Novelas con IA (AU-WR-101) y Videos con IA (AU-AV-101). También puedes escribirnos por WhatsApp al +52 220 469 8077.',
-    recommendedCourseIds: ['ai-intro-ia-cero', 'med-novelas-con-ia', 'med-videos-ia-cero'],
+      `AULEVORA — Academia Digital (Aprende. Crea. Transforma.) ofrece ${COURSES.length} programas oficiales 100 % asíncronos por un precio único de $250 MXN cada uno: Inteligencia Artificial (AU-AI-101), Diseño Gráfico (AU-DS-101), Series Animadas con IA (AU-SA-101), Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Videos Digitales (AU-MP-101), Marketing Digital (AU-BI-103), Emprendimiento Digital (AU-BI-102), Novelas con IA (AU-WR-101), Videos con IA (AU-AV-101), TikTok con IA (AU-TK-101) y Literatura y Redacción Creativa con IA (AU-LR-101). También puedes escribirnos por WhatsApp al +52 220 469 8077.`,
+    recommendedCourseIds: ['med-stop-motion-ia', 'ai-intro-ia-cero', 'med-series-animadas-ia'],
   };
 }
 

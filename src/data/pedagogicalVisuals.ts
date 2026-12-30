@@ -369,6 +369,69 @@ export const COURSE_PEDAGOGICAL_KITS: Record<CollectionCourseCode, CoursePedagog
     },
   },
 
+  'NX-AC-101': {
+    courseCode: 'NX-AC-101',
+    diagramId: 'video_storyboard',
+    diagramTitle: 'Flujo híbrido Stop Motion + IA (Del taller físico a la pantalla)',
+    diagramSubtitle: 'De la biblia táctil y el mini-set anti-flicker al borrado de rigs con Clean Plate y mezcla -16 LUFS',
+    diagramTakeaways: [
+      'Protege siempre la cadencia on twos (12 poses por segundo dentro de 24 fps): evita interpolar a 60 fps con IA.',
+      'Bloquea exposición, foco, balance de blancos y luz antes del cuadro 1, y captura siempre un Clean Plate del set vacío.',
+      'Cuantiza cualquier efecto digital o de IA a 12 fps (Posterize Time) y aplica grano fílmico unificador al final.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Un taller de relojería iluminado como cine clásico',
+      concept: 'Stop Motion híbrido práctico-digital',
+      everydayImage: 'Tallar una escultura en madera real a mano y usar un microscopio digital solo para retirar el polvo y los alambres invisibles.',
+      explanation: 'Igual que LAIKA en Wildwood, la emoción nace de materiales físicos y micro-movimientos reales; la IA solo acelera el prototipado, el borrado de soportes y la extensión de fondos.',
+      limitNote: 'Límite: delegar el movimiento completo del personaje a video generativo sin control de cuadros produce derretimiento plástico y rompe la magia táctil.',
+    },
+    comparison: {
+      title: 'Interpolación ciega a 60 fps vs. Cadencia artesanal on twos (12 fps)',
+      scenario: 'Terminaste una escena en plastilina de 8 segundos a 12 fps y quieres que luzca con calidad de largometraje.',
+      wrongLabel: 'Aplicar interpolación IA (RIFE) a 60 fps',
+      wrongExample: 'Forzar fotogramas sintéticos intermedios para suavizar todo el movimiento al estilo videojuego.',
+      wrongWhy: 'Genera artefactos fantasma, derrite las texturas y destruye la estética artesanal que distingue al stop motion.',
+      rightLabel: 'Mantener 12 fps on twos + Clean Plate + grano fílmico',
+      rightExample: 'Retirar el rig metálico usando el Clean Plate, igualar cualquier VFX a 12 fps y añadir foley físico real.',
+      rightWhy: 'Conserva la huella táctil, el peso físico y el ritmo cinematográfico de obras como Wildwood y Pinocchio.',
+    },
+    flashcards: [
+      { front: '¿Qué es un Clean Plate (Placa Limpia)?', back: 'Una fotografía del set vacío con la misma luz y encuadre que permite borrar rigs y soportes en segundos sin reconstruir píxeles a ciegas.', hint: 'Regla de oro antes de animar.' },
+      { front: '¿Por qué los estudios como LAIKA usan Caras de Reemplazo 3D?', back: 'Para intercambiar expresiones y visemas precisos con imanes de neodimio manteniendo volumen táctil y continuidad perfecta.', hint: 'Rapid Prototyping en Wildwood.' },
+      { front: '¿Cómo evitar el flicker (parpadeo) en rodaje?', back: 'Bloqueando exposición manual, ISO fijo, balance de blancos, foco manual, tapando ventanas exteriores y usando disparador remoto.', hint: 'Estabilidad cuadro a cuadro.' },
+    ],
+    orderActivity: {
+      title: 'Ordena el flujo de producción Stop Motion + IA',
+      instruction: 'Organiza las etapas desde la dirección de arte hasta el estreno.',
+      correctOrder: [
+        { id: 'ac-1', text: 'Diseñar biblia táctil, prototipos 3D con IA y esqueleto articulado sin spring-back.' },
+        { id: 'ac-2', text: 'Montar mini-set con perspectiva forzada, bloquear cámara en manual y capturar Clean Plate.' },
+        { id: 'ac-3', text: 'Animar cuadro a cuadro on twos (12 fps) en Dragonframe o móvil cuidando arcos y pausas.' },
+        { id: 'ac-4', text: 'Borrar rigs con Clean Plate + SAM 2, cuantizar VFX a 12 fps y mezclar foley a -16/-14 LUFS.' },
+      ],
+      successExplanation: 'Exacto: la disciplina física en set hace que la posproducción con IA sea limpia, rápida y fiel al cine artesanal.',
+    },
+    classifyActivity: {
+      title: 'Clasifica cada práctica en Artesanía Física o Posproducción Híbrida IA',
+      instruction: 'Asigna cada acción a su departamento correspondiente.',
+      categories: ['Artesanía física en set', 'Posproducción híbrida con IA'],
+      items: [
+        { id: 'ac-c1', item: 'Envejecimiento (weathering) con acrílicos mate, alambre trenzado e imanes de neodimio.', correctCategory: 'Artesanía física en set', explanation: 'Aporta peso, textura real y estabilidad mecánica antes de fotografiar.' },
+        { id: 'ac-c2', item: 'Segmentación con SAM 2 + Clean Plate para borrar el rig de vuelo y las costuras faciales.', correctCategory: 'Posproducción híbrida con IA', explanation: 'Limpia soportes invisibles sin alterar la luz ni la textura real del muñeco.' },
+        { id: 'ac-c3', item: 'Cuantizar niebla y extensión de cielo a 12 fps (Posterize Time) más grano fílmico unificador.', correctCategory: 'Posproducción híbrida con IA', explanation: 'Integra el elemento digital con la cadencia y textura del set físico.' },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error que arruina la toma en set y posproducción',
+      scenario: 'Un realizador deja la ventana abierta con sol cambiante, activa el balance de blancos automático y luego pasa su corto por un interpolador IA a 60 fps.',
+      options: [
+        { id: 'ac-e1', label: 'La luz solar cambiante + AWB generan flicker severo y la interpolación a 60 fps destruye la cadencia táctil on twos.', isError: true, explanation: 'Siempre bloquea luz y cámara en manual, usa luz artificial estable y preserva los 12 fps.' },
+        { id: 'ac-e2', label: 'Capturar un Clean Plate del escenario vacío antes de colocar el muñeco.', isError: false, explanation: 'El Clean Plate es la práctica profesional indispensable para borrar rigs limpiamente.' },
+      ],
+    },
+  },
+
   'NX-MP-101': {
     courseCode: 'NX-MP-101',
     diagramId: 'video_storyboard',
@@ -1266,6 +1329,34 @@ export const COURSE_DECISION_SIMULATIONS: Record<CollectionCourseCode, DecisionS
         isOptimal: false,
         feedback:
           'Eliminar márgenes genera saturación visual; sintetizar el mensaje es siempre mejor que apretar texto.',
+      },
+    ],
+  },
+  'NX-AC-101': {
+    title: 'Auditoría de estudio: Rescata una toma de salto con rig antes de posproducción',
+    purpose: 'Aplicar control anti-flicker, Clean Plate y cadencia táctil on twos (12 fps) estilo Wildwood.',
+    scenario:
+      'Vas a animar a tu marioneta saltando entre dos ramas en miniatura sujetada por un brazo metálico (rig). La habitación tiene una ventana lateral y luego añadirás niebla generada con IA.',
+    choices: [
+      {
+        id: 'ac-s1',
+        label: 'Grabar con luz natural de ventana, cámara en automático y suavizar el salto con interpolación IA a 60 fps.',
+        isOptimal: false,
+        feedback: 'La luz cambiante producirá flicker severo y la interpolación a 60 fps derretirá la estética táctil del stop motion.',
+      },
+      {
+        id: 'ac-s2',
+        label:
+          'Bloquear la ventana, fijar exposición/foco/WB en manual, capturar primero un Clean Plate del set vacío, animar a 12 fps y cuantizar la niebla IA también a 12 fps con grano fílmico.',
+        isOptimal: true,
+        feedback:
+          '¡Decisión de estudio profesional! El bloqueo manual elimina el flicker, el Clean Plate borra el rig sin costuras y cuantizar el VFX a 12 fps integra el efecto con total naturalidad.',
+      },
+      {
+        id: 'ac-s3',
+        label: 'Reemplazar al muñeco físico por un video 100 % generado con IA sin usar cámara ni set.',
+        isOptimal: false,
+        feedback: 'Pierde la autenticidad táctil, la continuidad de personajes y el propósito artesanal del flujo híbrido.',
       },
     ],
   },

@@ -426,6 +426,7 @@ export async function listAllStudentCourseProgress(
     'NX-TK-101',
     'NX-LR-101',
     'NX-SA-101',
+    'NX-AC-101',
   ];
   for (const code of allCodes) {
     const pending = readPendingOfflineSnapshot(userId, code);

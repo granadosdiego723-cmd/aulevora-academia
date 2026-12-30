@@ -314,7 +314,7 @@ Si tu proyecto se estrenará principalmente en YouTube en formato 16:9 pero tamb
 
 ## E. Evaluación del módulo
 
-Responde las siguientes 5 preguntas seleccionando una sola opción (A, B, C o D).
+Responde las siguientes 10 preguntas seleccionando una sola opción (A, B, C o D).
 
 ### Pregunta 1
 ¿Cuál de las siguientes afirmaciones describe con mayor precisión el papel de la inteligencia artificial en la producción audiovisual actual?
@@ -365,6 +365,56 @@ Al revisar un clip generado con IA, notas que un letrero en el fondo tiene palab
 
 - **Respuesta correcta:** **C**
 - **Justificación:** Los modelos de video suelen distorsionar texto pequeño o complejo dentro de la escena; incorporar tipografía y subtítulos desde el editor garantiza nitidez y legibilidad.
+
+### Pregunta 6
+¿Cuál es una limitación técnica frecuente que debes anticipar al planear un proyecto con herramientas actuales de generación de video con IA?
+- A) Que las plataformas prohíben editar los clips generados en un editor tradicional.
+- B) La imposibilidad de exportar videos de más de un fotograma.
+- C) La pérdida de coherencia física en clips largos, deformaciones en manos/texto pequeño y variaciones inesperadas entre tomas si no se controla el flujo.
+- D) Que los modelos solo generan videos en blanco y negro.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Conocer los límites reales de la IA audiovisual permite diseñar escenas cortas, controladas y fáciles de ensamblar profesionalmente.
+
+### Pregunta 7
+Al evaluar herramientas de generación audiovisual con IA en capas gratuitas frente a planes de pago, ¿qué criterio estratégico resulta más acertado al comenzar?
+- A) Elegir una herramienta solo por moda sin verificar si sirve para tu formato.
+- B) Contratar cinco suscripciones anuales el primer día sin tener un concepto de video.
+- C) Asumir que toda herramienta gratuita incluye licencia comercial ilimitada sin leer sus términos.
+- D) Probar el flujo de trabajo con capas gratuitas comprendiendo sus límites (créditos, marca de agua, cola o licencia comercial) antes de invertir en suscripciones.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Validar conceptos con planes gratuitos y revisar términos de uso y licencias evita gastos innecesarios y problemas legales.
+
+### Pregunta 8
+¿Qué relación de aspecto corresponde a videos verticales pensados para Reels, TikTok o Shorts, frente a videos panorámicos para YouTube o pantalla horizontal?
+- A) 9:16 para video vertical móvil y 16:9 para video horizontal panorámico.
+- B) 16:9 para vertical y 9:16 para cine horizontal.
+- C) 1:1 exclusivamente para cine y 4:3 para TikTok.
+- D) La relación de aspecto no influye en cómo se recorta la imagen.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Definir desde el concepto si la pieza es 9:16 o 16:9 determina composición, encuadre y ubicación de elementos clave.
+
+### Pregunta 9
+¿Qué principio ético es indispensable al crear contenido audiovisual sintético con IA?
+- A) Clonar voces de figuras públicas sin permiso para anuncios comerciales.
+- B) No suplantar la identidad, rostro o voz de personas reales sin consentimiento expreso y evitar desinformación haciendo pasar material sintético por documental real.
+- C) Presentar escenas generadas como grabaciones periodísticas reales.
+- D) Ocultar siempre que una pieza utiliza medios sintéticos cuando el contexto exige transparencia.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El respeto a la identidad de las personas y la honestidad frente a la audiencia son bases del uso ético de medios generativos.
+
+### Pregunta 10
+¿Por qué es fundamental definir el concepto, público y duración objetivo antes de generar el primer clip con IA?
+- A) Para evitar usar música o narración después.
+- B) Solo importa en videos de más de treinta minutos.
+- C) Porque los modelos cobran el doble si no subes un PDF antes.
+- D) Porque evita desperdiciar créditos generando planos desconectados y garantiza que cada escena sirva a un propósito narrativo claro.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** La planificación previa ahorra créditos, tiempo y frustración, transformando pruebas dispersas en una pieza coherente.
 
 ---
 

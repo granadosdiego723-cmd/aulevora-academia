@@ -390,6 +390,56 @@ De acuerdo con las guías de la **Iniciativa de Accesibilidad Web del W3C (W3C W
   - *C:* Los *captions* intralingüísticos son esenciales para personas sordas o con discapacidad auditiva y entornos sin sonido, incluso en el mismo idioma.
   - *D:* Una transcripción descriptiva es un documento de texto completo que incluye diálogos, sonidos relevantes y descripciones de información visual clave.
 
+### Pregunta 6
+Al incorporar música de fondo debajo de una narración hablada, ¿qué balance de mezcla garantiza inteligibilidad?
+- A) Mantener la voz claramente al frente y reducir la música de fondo (p. ej., entre -24 y -18 dB por debajo o con ducking) evitando canciones con letra que compitan con el locutor.
+- B) Usar canciones con coros cantados muy fuertes detrás de la explicación.
+- C) Eliminar la pista de voz y dejar solo la música.
+- D) Colocar música y voz exactamente al mismo volumen máximo.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** La música acompaña el tono emocional pero nunca debe competir en volumen ni en rango vocal con la narración principal.
+
+### Pregunta 7
+¿Por qué es riesgoso utilizar música comercial popular descargada sin licencia en videos publicados en plataformas digitales?
+- A) Solo es problema si el video dura más de dos horas.
+- B) Porque infringe derechos de autor, exponiendo el video a reclamos, desmonetización, silenciamiento de audio o bloqueo del contenido.
+- C) Basta con escribir «sin intención de infringir» en la descripción para quedar legalmente cubierto.
+- D) Porque el formato MP3 no es compatible con YouTube.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Usar bibliotecas libres de regalías o licencias Creative Commons verificadas (respetando atribución) evita sanciones y bloqueos.
+
+### Pregunta 8
+¿Cuál es la diferencia entre un contenedor (como MP4) y un códec (como H.264)?
+- A) El códec define únicamente el idioma de los subtítulos.
+- B) El contenedor determina la calidad del micrófono usado en rodaje.
+- C) El contenedor es la «caja» que agrupa pistas de video, audio y subtítulos; el códec es el algoritmo que comprime y descomprime los datos dentro de esa caja.
+- D) Son exactamente lo mismo en cualquier sistema.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Entender contenedor (MP4/MOV) y códec (H.264/H.265) permite exportar archivos ligeros, nítidos y altamente compatibles.
+
+### Pregunta 9
+¿Por qué es una buena práctica adaptar el encuadre (16:9 horizontal vs. 9:16 vertical) y revisar zonas seguras al distribuir un mismo contenido en distintas plataformas?
+- A) Porque todas las plataformas exigen exclusivamente video cuadrado.
+- B) Para reducir la nitidez de la imagen intencionalmente.
+- C) Para obligar al usuario a girar su monitor de escritorio.
+- D) Para evitar recortes incómodos del sujeto y asegurar que textos o subtítulos no queden tapados por los botones e interfaces de cada aplicación.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Respetar la relación de aspecto y las zonas seguras de interfaz mejora la experiencia y retención en cada canal.
+
+### Pregunta 10
+¿Por qué incorporar subtítulos claros y revisados aporta valor tanto de accesibilidad como de desempeño digital?
+- A) Reemplaza la necesidad de grabar una buena locución.
+- B) Permite que personas sordas o con hipoacusia accedan al contenido y atiende a usuarios que consumen videos sin audio en entornos móviles o públicos.
+- C) Sirve únicamente para decorar la parte inferior con animaciones rápidas.
+- D) Solo es útil si el video está en un idioma extranjero.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Los subtítulos precisos cumplen estándares de accesibilidad y aumentan la comprensión y permanencia en redes sociales.
+
 ---
 
 ## F. Cierre

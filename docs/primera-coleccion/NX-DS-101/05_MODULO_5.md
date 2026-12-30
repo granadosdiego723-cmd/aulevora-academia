@@ -395,6 +395,51 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
 > - *C:* Produce una imagen raster opaca y de baja calidad.  
 > - *D:* Existen excelentes herramientas gratuitas y de código abierto con soporte completo de transparencia y vectores.
 
+**6. ¿Qué diferencia estructural existe entre una imagen de mapa de bits (ráster) y un gráfico vectorial?**
+- A) El mapa de bits se compone de una cuadrícula fija de píxeles que puede pixelarse al ampliarse; el gráfico vectorial se define mediante trazados matemáticos escalables sin pérdida de nitidez.
+- B) El mapa de bits nunca pierde calidad aunque se amplíe mil veces.
+- C) Ambos formatos funcionan exactamente con la misma tecnología de píxeles.
+- D) El gráfico vectorial solo puede mostrar fotografías realistas.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** Por su base matemática, los vectores (SVG, PDF vectorial) son ideales para logotipos e íconos; los mapas de bits (JPG, PNG, WebP) son ideales para fotografías.
+
+**7. ¿Qué indica la resolución de 300 ppp (DPI) en el contexto del diseño gráfico?**
+- A) Es el número obligatorio de palabras en un cartel.
+- B) Es el estándar de densidad habitual para imágenes destinadas a impresión nítida a tamaño real.
+- C) Es la cantidad de colores que admite el formato SVG.
+- D) Es la velocidad mínima de internet para abrir Canva.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Los medios impresos requieren alta densidad (habitualmente 300 ppp al tamaño físico final), mientras que en pantallas mandan las dimensiones en píxeles.
+
+**8. ¿Cuándo conviene elegir PNG en lugar de JPG para exportar un gráfico digital?**
+- A) Cuando necesitas entregar un archivo vectorial editable por nodos.
+- B) Cuando preparas una placa CMYK con sangrado para imprenta offset.
+- C) Cuando necesitas transparencia en el fondo o nitidez limpia en gráficos con bordes definidos y texto.
+- D) Cuando buscas la compresión con pérdida más agresiva para una fotografía enorme sin transparencia.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** PNG soporta canal alfa (transparencia) y compresión sin pérdida, lo que evita los artefactos borrosos del JPG alrededor de bordes y texto.
+
+**9. ¿Por qué es un error grave estirar desproporcionadamente una fotografía (modificando solo su ancho o solo su alto) para que encaje en un recuadro?**
+- A) Porque elimina los metadatos de autoría.
+- B) Solo es un problema si la foto está en blanco y negro.
+- C) Porque cambia automáticamente el espacio de color de RGB a CMYK.
+- D) Porque deforma objetos y rostros, destruyendo de inmediato la credibilidad visual; lo correcto es recortar (crop) o reencuadrar manteniendo la proporción.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** Respetar la relación de aspecto original y usar recorte inteligente preserva la naturalidad y calidad profesional de cualquier imagen.
+
+**10. ¿Qué verificación ética y legal debes hacer antes de incluir una fotografía encontrada en internet dentro de un diseño comercial?**
+- A) Cualquier imagen visible en un buscador es legalmente gratuita para fines comerciales.
+- B) Comprobar su licencia de uso (dominio público, Creative Commons compatible o banco con licencia autorizada) y atribución requerida.
+- C) Cambiarle el brillo elimina los derechos del fotógrafo.
+- D) Basta con recortarle los bordes para que sea libre de derechos.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Usar recursos con licencia clara y verificable protege legalmente al diseñador y al cliente.
+
 ---
 
 ## F. Cierre

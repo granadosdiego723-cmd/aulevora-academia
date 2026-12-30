@@ -360,6 +360,56 @@ Cuando la IA menciona un dato histórico, geográfico o técnico durante una llu
 - **Respuesta correcta:** **C**
 - **Justificación:** Los modelos de lenguaje pueden cometer imprecisiones factuales; la verificación humana en fuentes fiables respalda la verosimilitud y el rigor ético (UNESCO, 2023).
 
+### Pregunta 6
+Al usar un asistente de IA durante la escritura de ficción, ¿por qué conviene incluir contexto concreto de tu escena (personajes, conflicto, tono y restricciones) en el prompt?
+- A) Porque sin contexto específico la IA tiende a producir respuestas genéricas, clichés y diálogos planos ajenos a tu universo narrativo.
+- B) Porque el modelo rechaza instrucciones que duren más de una línea.
+- C) Para que la IA decida por completo el final de la novela sin consultarte.
+- D) Para eliminar la necesidad de revisar el estilo.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Prompts narrativos bien acotados con tono, conflicto y restricciones producen sugerencias mucho más pertinentes que el autor luego evalúa y reescribe.
+
+### Pregunta 7
+¿Cuál es una forma productiva de usar la IA para desbloquear una escena atascada sin ceder el control autoral?
+- A) Aceptar y pegar la primera página completa generada automáticamente sin modificarla.
+- B) Pedir tres alternativas distintas de obstáculo o giro coherentes con las motivaciones del personaje, analizarlas críticamente y redactar la escena con tu propia voz.
+- C) Pedirle que cambie la personalidad de tu protagonista para resolver el problema rápido.
+- D) Dejar de planear la escaleta y generar capítulos al azar.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Usar la IA como caja de resonancia creativa amplía opciones mientras las decisiones dramáticas y la prosa siguen siendo tuyas.
+
+### Pregunta 8
+¿Qué señal suele delatar que un fragmento narrativo fue copiado de una IA sin intervención estilística humana?
+- A) Uso preciso de detalles concretos vinculados a la historia personal del protagonista.
+- B) Diálogos con subtexto y cadencia diferenciada para cada personaje.
+- C) Abuso de clichés emocionales abstractos, adjetivación inflada y repetitiva, ritmo monótono y pérdida de la voz singular de los personajes.
+- D) Coherencia estricta con pistas sembradas en capítulos previos.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Detectar el tono genérico automatizado permite podar clichés y reescribir desde imágenes concretas y voz propia.
+
+### Pregunta 9
+Durante la revisión asistida de un borrador propio, ¿qué tipo de consulta aprovecha mejor la IA sin borrar tu estilo?
+- A) Ordenarle «reescribe todo el capítulo para que suene completamente diferente y borra mis metáforas».
+- B) Confiarle ciegamente datos históricos o geográficos sin comprobar fuentes.
+- C) Aceptar todas las sugerencias automáticamente sin leerlas.
+- D) Pedir un diagnóstico de claridad, repeticiones léxicas, ritmo de diálogo o posibles incoherencias lógicas, conservando tú la decisión final sobre cada cambio.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Usar la IA como lector crítico de diagnóstico respeta tu voz literaria mientras ilumina puntos ciegos del borrador.
+
+### Pregunta 10
+¿Qué define la «voz literaria propia» de un autor que trabaja en la era de la IA?
+- A) El modelo de inteligencia artificial que tenga contratado.
+- B) Su mirada particular del mundo, selección léxica, cadencia sintáctica, obsesiones temáticas y sensibilidad emocional plasmadas de forma deliberada en el texto.
+- C) Usar siempre las palabras más rebuscadas del diccionario.
+- D) Evitar cualquier proceso de revisión o corrección.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La voz autoral surge del criterio, la experiencia y las elecciones conscientes de lenguaje que ninguna fórmula automática reemplaza.
+
 ---
 
 ## F. Cierre

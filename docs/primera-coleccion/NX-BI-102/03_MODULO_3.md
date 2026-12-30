@@ -365,6 +365,56 @@ Un emprendedor fabrica un producto con costo variable de **$100 MXN** y lo vende
 - **Respuesta correcta:** **C**
 - **Justificación:** El flujo de efectivo controla la liquidez real disponible en caja en cada momento; administrar tiempos de cobro y pago es esencial para no detener la operación.
 
+### Pregunta 6
+¿Cuál es la diferencia esencial entre costos fijos y costos variables en un emprendimiento digital?
+- A) Los costos variables nunca cambian y los fijos solo existen si vendes más de mil unidades.
+- B) Los costos digitales siempre son cero.
+- C) Solo los costos variables se registran en el flujo de efectivo.
+- D) Los costos fijos se mantienen estables mes a mes sin importar cuánto vendas (p. ej., dominio, internet); los variables aumentan o disminuyen directamente con cada unidad vendida (p. ej., comisiones por cobro, empaque o envío).
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Distinguir costos fijos y variables es indispensable para calcular margen de contribución y punto de equilibrio.
+
+### Pregunta 7
+Un emprendimiento tiene costos fijos mensuales de $6,000 MXN, vende un servicio digital en $400 MXN y tiene costos variables de $100 MXN por cliente. ¿Cuál es su punto de equilibrio mensual?
+- A) 20 clientes al mes (margen de contribución de $300 MXN por venta; $6,000 / $300 = 20).
+- B) 60 clientes al mes.
+- C) 6 clientes al mes.
+- D) 15 clientes al mes.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** El margen de contribución unitario es $400 - $100 = $300 MXN; dividir los costos fijos ($6,000) entre $300 arroja exactamente 20 ventas para cubrir todos los costos.
+
+### Pregunta 8
+¿Por qué es fundamental incluir una remuneración realista por tu propio tiempo de trabajo dentro de la estructura financiera?
+- A) Solo importa después del quinto año de operación.
+- B) Porque omitir tu tiempo crea una falsa sensación de ganancia y vuelve insostenible el negocio cuando necesitas escalar o delegar.
+- C) Para inflar artificialmente los precios sin relación con el mercado.
+- D) Porque el tiempo del fundador nunca tiene valor económico.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Valorar correctamente las horas invertidas permite fijar precios sanos y evaluar la rentabilidad real del emprendimiento.
+
+### Pregunta 9
+¿Qué mide el flujo de efectivo (cash flow) y por qué puede quebrar un negocio que en papel parecía rentable?
+- A) Es un reporte opcional que solo usan bancos internacionales.
+- B) Garantiza que no existan costos variables.
+- C) Mide las entradas y salidas reales de dinero en el tiempo; si los pagos de clientes se retrasan mientras los gastos vencen hoy, el negocio se queda sin liquidez.
+- D) Mide únicamente el número de seguidores en redes sociales.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Controlar el calendario real de cobros y pagos protege la liquidez y evita crisis operativas.
+
+### Pregunta 10
+Al formalizar progresivamente un emprendimiento en México, ¿qué práctica financiera básica separa desde el día uno las finanzas personales de las del negocio?
+- A) Mezclar todo el efectivo personal y del negocio sin llevar bitácora.
+- B) Ignorar comprobantes y recibos hasta el cierre del año.
+- C) Llevar registro separado de ingresos y gastos del negocio (y cuenta o control dedicado) y conocer las obligaciones fiscales básicas aplicables según tu régimen.
+- D) Gastar el total de los ingresos brutos antes de cubrir costos variables.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Separar cuentas y llevar un registro ordenado brinda claridad real sobre utilidades, reinversión y cumplimiento formal.
+
 ---
 
 ## F. Cierre

@@ -547,6 +547,22 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["whatsappNumber", "checkoutLinksJson", "updatedBy", "updatedAt"]
+    },
+    "FormativeActivitiesProgress": {
+      "title": "FormativeActivitiesProgress",
+      "description": "Avance formativo sincronizado de las actividades interactivas de aprendizaje por curso; independiente de la calificación oficial y de las constancias.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "enum": ["NX-AI-101", "NX-ED-101", "NX-DS-101", "NX-MP-101", "NX-BI-103", "NX-BI-102", "NX-WR-101", "NX-AV-101", "NX-VC-101", "NX-TK-101", "NX-LR-101", "NX-SA-101", "NX-AC-101"] },
+        "catalogCourseId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedIds": { "type": "array", "maxItems": 24, "items": { "type": "string", "maxLength": 80 } },
+        "passedIds": { "type": "array", "maxItems": 24, "items": { "type": "string", "maxLength": 80 } },
+        "bestScores": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseCode", "catalogCourseId", "completedIds", "passedIds", "bestScores", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -557,6 +573,10 @@
     "/users/{userId}/authorizedCourses/{courseId}": {
       "schema": { "$ref": "#/entities/CourseAuthorization" },
       "description": "Cursos autorizados del estudiante visibles en AULEVORA CAMPUS; escritura exclusiva de SUPER_ADMIN."
+    },
+    "/users/{userId}/formativeActivities/{courseCode}": {
+      "schema": { "$ref": "#/entities/FormativeActivitiesProgress" },
+      "description": "Avance formativo sincronizado de ACTIVIDADES DE APRENDIZAJE por estudiante y programa; aislado del cálculo oficial 80/20 y de las constancias."
     },
     "/courses/{courseId}/authorizations/{studentUid}": {
       "schema": { "$ref": "#/entities/CourseAuthorization" },

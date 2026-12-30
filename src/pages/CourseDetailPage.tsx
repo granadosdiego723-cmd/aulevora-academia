@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, FileDown, ShoppingBag, Wrench } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Eye, FileDown, ShoppingBag, Wrench } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
 import { getBridgeByCatalogCourseId, type CollectionCourseCode } from '../data/collectionBridge';
 import { getProgramProfile, openToolsGuidePdf } from '../data/programProfiles';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { MaskedEditorialHeading, NEXUS_EASE } from '../components/MotionPrimitives';
 import { DisciplineVisualArtwork } from '../components/DisciplineVisualArtwork';
+import { CourseFreePreviewModal } from '../components/CourseFreePreviewModal';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { buildCourseWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
 
@@ -27,6 +28,7 @@ export function CourseDetailPage({
 }: CourseDetailPageProps) {
   const course = getCourseById(courseId);
   const [openModule, setOpenModule] = useState<number | null>(0);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   if (!course) {
     return (
@@ -94,11 +96,11 @@ export function CourseDetailPage({
                 <button
                   type="button"
                   onClick={() => onStartEnrollment(course.id)}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl au-btn-red cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm font-semibold rounded-xl au-btn-red cursor-pointer sm:whitespace-nowrap max-w-full"
                 >
-                  <ShoppingBag className="w-4 h-4" />
-                  Comprar ahora · {course.priceLabel ?? '$250 MXN'}
-                  <ArrowRight className="w-4 h-4" />
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
+                  <span>Comprar ahora · {course.priceLabel ?? '$250 MXN'}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               )}
 
@@ -106,20 +108,31 @@ export function CourseDetailPage({
                 href={buildWhatsAppUrl(buildCourseWhatsAppMessage(course.title))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl nexus-btn-primary whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl nexus-btn-primary sm:whitespace-nowrap max-w-full"
               >
-                <WhatsAppIcon className="w-4 h-4" />
-                CONTACTAR POR WHATSAPP
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>CONTACTAR POR WHATSAPP</span>
               </a>
+
+              {collectionBridge && (
+                <button
+                  type="button"
+                  onClick={() => setPreviewOpen(true)}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl bg-[#0D1A34] hover:bg-[#14264C] text-[#38BDF8] hover:text-[#FFFFFF] border border-[#38BDF8]/40 transition-colors cursor-pointer sm:whitespace-nowrap max-w-full"
+                >
+                  <Eye className="w-4 h-4 shrink-0" />
+                  <span>Ver muestra gratis (Lección 1.1)</span>
+                </button>
+              )}
 
               {collectionBridge && onOpenCollectionCourse && (
                 <button
                   type="button"
                   onClick={() => onOpenCollectionCourse(collectionBridge.collectionCode)}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl nexus-btn-secondary cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl nexus-btn-secondary cursor-pointer sm:whitespace-nowrap max-w-full"
                 >
-                  <BookOpen className="w-4 h-4 text-[#60A5FA]" />
-                  Entrar al curso ({collectionBridge.officialCode})
+                  <BookOpen className="w-4 h-4 text-[#60A5FA] shrink-0" />
+                  <span>Entrar al curso ({collectionBridge.officialCode})</span>
                 </button>
               )}
             </div>
@@ -198,9 +211,21 @@ export function CourseDetailPage({
 
             {/* Syllabus & Modules */}
             <div className="space-y-5">
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#F4F5FA]">
-                Temario y módulos
-              </h2>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#F4F5FA]">
+                  Temario y módulos
+                </h2>
+                {collectionBridge && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#38BDF8] hover:text-[#FFFFFF] bg-[#0C172E] border border-[#38BDF8]/35 hover:border-[#38BDF8]/60 transition-colors cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    Leer Lección 1.1 gratis
+                  </button>
+                )}
+              </div>
               <div className="divide-y divide-[rgba(244,245,250,0.09)] border-y border-[rgba(244,245,250,0.09)]">
                 {course.modules.map((mod, idx) => {
                   const isOpen = openModule === idx;
@@ -353,6 +378,13 @@ export function CourseDetailPage({
           </aside>
         </section>
       </div>
+      <CourseFreePreviewModal
+        courseCode={previewOpen && collectionBridge ? collectionBridge.collectionCode : null}
+        catalogCourseId={course.id}
+        courseTitle={course.title}
+        onClose={() => setPreviewOpen(false)}
+        onStartEnrollment={onStartEnrollment}
+      />
     </div>
   );
 }

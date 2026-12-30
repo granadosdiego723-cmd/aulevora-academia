@@ -8,7 +8,8 @@ export type CollectionCourseCode =
   | 'NX-AV-101'
   | 'NX-TK-101'
   | 'NX-LR-101'
-  | 'NX-SA-101';
+  | 'NX-SA-101'
+  | 'NX-AC-101';
 
 export interface CollectionCourseBridge {
   /** Internal canonical storage key (preserved for 100% Firestore backward compatibility) */
@@ -77,6 +78,21 @@ export const COLLECTION_COURSE_BRIDGES: CollectionCourseBridge[] = [
     schoolName: 'AULEVORA Media & Production',
     schoolId: 'media-production',
     accentHex: '#F97316',
+    totalModules: 6,
+    durationHours: 12,
+    priceMxn: COURSE_PRICE_MXN,
+    priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
+  },
+  {
+    collectionCode: 'NX-AC-101',
+    officialCode: 'AU-AC-101',
+    catalogCourseId: 'med-stop-motion-ia',
+    catalogCode: 'AU-AC-101',
+    title: 'Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido',
+    schoolName: 'AULEVORA Media & Production',
+    schoolId: 'media-production',
+    accentHex: '#D97706',
     totalModules: 6,
     durationHours: 12,
     priceMxn: COURSE_PRICE_MXN,

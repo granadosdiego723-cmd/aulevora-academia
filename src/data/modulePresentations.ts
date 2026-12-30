@@ -302,6 +302,102 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     ]
   },
   {
+    "courseCode": "NX-AC-101",
+    "officialCode": "AU-AC-101",
+    "docKey": "01_MODULO_1",
+    "moduleNumber": 1,
+    "moduleTitle": "Anatomía del Stop Motion Moderno y la Revolución Híbrida (El Caso Wildwood)",
+    "filename": "AU-AC-101_Modulo_1_Anatomia_Del_Stop_Motion_Moderno.pdf",
+    "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_1_Anatomia_Del_Stop_Motion_Moderno.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 230,
+    "highlights": [
+      "Por qué el stop motion táctil conquista la era digital (El hito de Wildwood)",
+      "Lenguaje cinemático cuadro a cuadro: on twos (12 fps), boil y la trampa de la interpolación con IA",
+      "Los tres ecosistemas de producción Stop Motion + IA en 2026"
+    ]
+  },
+  {
+    "courseCode": "NX-AC-101",
+    "officialCode": "AU-AC-101",
+    "docKey": "02_MODULO_2",
+    "moduleNumber": 2,
+    "moduleTitle": "Dirección de Arte Táctil, Personajes y Prototipado 3D con IA",
+    "filename": "AU-AC-101_Modulo_2_Direccion_De_Arte_Tactil_Personajes.pdf",
+    "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_2_Direccion_De_Arte_Tactil_Personajes.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 226,
+    "highlights": [
+      "Diseño de personajes con identidad material (Plastilina, fieltro, madera y silicona)",
+      "Previsualización y biblias visuales con IA generativa sin aspecto \"plástico\"",
+      "Del concepto 2D al prototipo 3D imprimible y las Caras de Reemplazo estilo LAIKA"
+    ]
+  },
+  {
+    "courseCode": "NX-AC-101",
+    "officialCode": "AU-AC-101",
+    "docKey": "03_MODULO_3",
+    "moduleNumber": 3,
+    "moduleTitle": "Escenografía en Miniatura, Óptica Macro e Iluminación Cinematográfica",
+    "filename": "AU-AC-101_Modulo_3_Escenografia_En_Miniatura_Optica_Macro.pdf",
+    "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_3_Escenografia_En_Miniatura_Optica_Macro.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 228,
+    "highlights": [
+      "Escala de sets y perspectiva forzada (Cómo Wildwood construyó un bosque infinito en estudio)",
+      "Materiales cotidianos con acabado de cine y técnica de weathering",
+      "Cámara, óptica macro y control total anti-flicker (cero parpadeo)"
+    ]
+  },
+  {
+    "courseCode": "NX-AC-101",
+    "officialCode": "AU-AC-101",
+    "docKey": "04_MODULO_4",
+    "moduleNumber": 4,
+    "moduleTitle": "Animación Cuadro a Cuadro, Captura en Dragonframe y Actuación Física",
+    "filename": "AU-AC-101_Modulo_4_Animacion_Cuadro_A_Cuadro_Captura.pdf",
+    "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_4_Animacion_Cuadro_A_Cuadro_Captura.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 228,
+    "highlights": [
+      "Principios de animación aplicados a la física real (Espaciado, peso y arcos en milímetros)",
+      "Flujo profesional con Dragonframe 5 y alternativas accesibles en móvil",
+      "Rigs de vuelo, sujeción y la Regla de Oro del Clean Plate (Placa Limpia)"
+    ]
+  },
+  {
+    "courseCode": "NX-AC-101",
+    "officialCode": "AU-AC-101",
+    "docKey": "05_MODULO_5",
+    "moduleNumber": 5,
+    "moduleTitle": "Posproducción Híbrida con IA: Borrado de Rigs, Composición y Efectos Táctiles",
+    "filename": "AU-AC-101_Modulo_5_Posproduccion_Hibrida_Con_Ia_Borrado.pdf",
+    "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_5_Posproduccion_Hibrida_Con_Ia_Borrado.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 229,
+    "highlights": [
+      "Borrado inteligente de rigs, soportes y costuras faciales (Clean Plate + IA)",
+      "Integración práctico-digital estilo Wildwood (Cielos, niebla, agua y luz interactiva)",
+      "Animación táctil-generativa controlada con IA (Cómo evitar el \"derretimiento plástico\")"
+    ]
+  },
+  {
+    "courseCode": "NX-AC-101",
+    "officialCode": "AU-AC-101",
+    "docKey": "06_MODULO_6",
+    "moduleNumber": 6,
+    "moduleTitle": "Diseño Sonoro Táctil, Montaje Final y Estreno Profesional",
+    "filename": "AU-AC-101_Modulo_6_Diseno_Sonoro_Tactil_Montaje_Final.pdf",
+    "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_6_Diseno_Sonoro_Tactil_Montaje_Final.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 230,
+    "highlights": [
+      "Foley físico y diseño sonoro asistido por IA (El 50 % invisible de la magia táctil)",
+      "Dirección de voces, música atmosférica y mezcla profesional (-16 LUFS / -14 LUFS)",
+      "Montaje final, formatos 16:9 / 9:16 y Auditoría Técnica de 10 Puntos"
+    ]
+  },
+  {
     "courseCode": "NX-MP-101",
     "officialCode": "AU-MP-101",
     "docKey": "01_MODULO_1",

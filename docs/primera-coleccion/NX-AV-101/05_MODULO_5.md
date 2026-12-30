@@ -288,7 +288,7 @@ Al reproducir tu video exportado notas que las zonas oscuras muestran manchas cu
 
 ## E. Evaluación del módulo
 
-Responde las siguientes 5 preguntas seleccionando una sola opción (A, B, C o D).
+Responde las siguientes 10 preguntas seleccionando una sola opción (A, B, C o D).
 
 ### Pregunta 1
 Al ensamblar clips generados con IA en la línea de tiempo, ¿qué práctica de montaje suele ofrecer un acabado más profesional y limpio?
@@ -339,6 +339,56 @@ Según buenas prácticas de accesibilidad audiovisual (W3C WAI / WCAG), ¿qué c
 
 - **Respuesta correcta:** **A**
 - **Justificación:** Revisar el archivo exportado completo detecta fallos de renderizado o sincronización a tiempo, y verificar licencias/transparencia asegura una publicación ética y profesional.
+
+### Pregunta 6
+¿Por qué el montaje y el ritmo de cortes son decisivos para que un video creado con clips de IA se sienta dinámico y profesional?
+- A) Porque unir clips sin recortar nada siempre produce el mejor ritmo.
+- B) Porque agregar diez transiciones llamativas distintas en cada corte mejora la claridad.
+- C) Porque recortar entradas y salidas muertas, sincronizar cortes con la narración o el pulso sonoro y variar escalas de plano da fluidez cinematográfica.
+- D) Porque el montaje sustituye la coherencia del guion.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Un montaje limpio con cortes precisos disimula la naturaleza fragmentada de los clips y sostiene la atención del espectador.
+
+### Pregunta 7
+¿Qué aporta incorporar diseño sonoro (ambiente sutil y efectos de sonido pertinentes) además de la voz y la música?
+- A) Hace innecesario regular el volumen de la voz.
+- B) Distorsiona intencionalmente la narración principal.
+- C) Solo funciona en videos sin imágenes.
+- D) Da realismo, textura y credibilidad sensorial a imágenes sintéticas que originalmente se generan en silencio.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** El sonido ambiental y los efectos puntuales anclan las imágenes generadas en un mundo creíble y envolvente.
+
+### Pregunta 8
+Al incluir subtítulos accesibles en un video vertical u horizontal, ¿qué criterios visuales debes cuidar?
+- A) Alto contraste frente al fondo, tipografía legible, frases breves sincronizadas con la voz, ortografía revisada y ubicación dentro de las zonas seguras de pantalla.
+- B) Dejar errores de transcripción automática sin corregir.
+- C) Colocar párrafos enteros de seis líneas tapando el rostro del personaje.
+- D) Letras muy pequeñas sin contraste pegadas al borde inferior donde van los botones de la app.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Subtítulos limpios, precisos y bien ubicados mejoran la accesibilidad y elevan la retención en reproducción sin audio.
+
+### Pregunta 9
+¿Qué ventaja ofrece trabajar con cortes directos limpios en la mayoría de cambios de plano frente a abusar de transiciones extravagantes?
+- A) Impide usar música de fondo.
+- B) Mantiene el foco en la historia y la fluidez visual, reservando transiciones especiales solo cuando marcan un cambio claro de tiempo, lugar o sección.
+- C) Obliga a exportar en baja resolución.
+- D) Aumenta artificialmente el peso del archivo exportado.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La sobriedad en las transiciones transmite criterio audiovisual maduro y evita distraer al espectador.
+
+### Pregunta 10
+Antes de dar por terminada la exportación final de un video, ¿qué verificación de control de calidad previene fallas públicas?
+- A) Verificar únicamente que el archivo exista en la carpeta.
+- B) Revisar solo el primer segundo sin audio.
+- C) Publicar directamente sin reproducir el archivo exportado.
+- D) Revisar el archivo exportado completo de principio a fin con audífonos y en altavoz (sincronía audio-video, niveles, subtítulos, ortografía y encuadre).
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Ver el render final completo detecta desincronizaciones, cortes negros o errores de volumen antes de que los vea la audiencia.
 
 ---
 

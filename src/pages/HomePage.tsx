@@ -67,7 +67,7 @@ const HOME_FAQS = [
   },
   {
     q: '¿Cuánto cuesta cada programa y qué incluye?',
-    a: 'Cada uno de los 9 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, prácticas interactivas, evaluación final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.',
+    a: 'Cada uno de los 11 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, prácticas interactivas, evaluación final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.',
   },
   {
     q: '¿Qué métodos de pago se aceptan?',
@@ -627,7 +627,7 @@ export function HomePage({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { step: '01', title: 'Explorar programas', desc: 'Revisa los 9 programas oficiales ($250 MXN c/u) y sus temarios.' },
+              { step: '01', title: 'Explorar programas', desc: 'Revisa los 11 programas oficiales ($250 MXN c/u) y sus temarios.' },
               { step: '02', title: 'Elegir un curso', desc: 'Selecciona el programa que mejor se adapte a tus metas actuales.' },
               { step: '03', title: 'Iniciar sesión con Google', desc: 'Accede en un clic sin crear contraseñas ni formularios locales.' },
               { step: '04', title: 'Realizar el pago', desc: 'Paga con tarjeta o transferencia vía proveedor externo o WhatsApp.' },

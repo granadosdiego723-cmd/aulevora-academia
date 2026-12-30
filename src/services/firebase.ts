@@ -697,7 +697,7 @@ export async function getPlatformSettings(): Promise<PlatformSettingsRecord> {
         admissionsOpen: true,
         facultyPublishingEnabled: true,
         governanceNotice:
-          'Catálogo oficial AULEVORA (9 programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.',
+          'Catálogo oficial AULEVORA (11 programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.',
         updatedBy: 'Sin modificar aún',
         updatedAt: null,
       };

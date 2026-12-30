@@ -320,7 +320,7 @@ Un análisis satisfactorio demuestra que el estudiante dejó de ver el video com
 
 ## E. Evaluación del módulo
 
-Responde las siguientes cinco preguntas de opción múltiple seleccionando la mejor respuesta:
+Responde las siguientes diez preguntas de opción múltiple seleccionando la mejor respuesta:
 
 ### Pregunta 1
 Un creador graba una cápsula educativa sobre ahorro de energía en casa. Mientras su voz explica por qué conviene desconectar cargadores sin uso, la pantalla muestra únicamente un fondo blanco con el texto completo de lo que está leyendo palabra por palabra. ¿Qué principio de la comunicación audiovisual se está desaprovechando principalmente?
@@ -391,6 +391,56 @@ Al editar una entrevista grabada con una sola cámara fija, eliminas una pausa d
   - *A:* El sonido sigue siendo un componente fundamental e insustituible del audiovisual.
   - *C:* Las plataformas digitales conservan el audio; simplemente muchos usuarios navegan inicialmente con el volumen desactivado.
   - *D:* La prueba visual nunca sustituye la obligación técnica de capturar audio limpio.
+
+### Pregunta 6
+En el lenguaje audiovisual, ¿qué relación jerárquica correcta existe entre plano, escena y secuencia?
+- A) Un plano es la unidad mínima de grabación continua; varios planos en una misma unidad de espacio-tiempo forman una escena; y un conjunto de escenas con unidad narrativa integra una secuencia.
+- B) Una escena dura siempre un segundo y un plano equivale a toda la película.
+- C) Secuencia y plano son sinónimos exactos.
+- D) Un plano se compone de cinco secuencias completas.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Comprender la jerarquía plano → escena → secuencia permite planificar y editar historias con estructura clara.
+
+### Pregunta 7
+¿Por qué es importante definir con precisión el objetivo comunicativo y el público antes de presionar el botón de grabar?
+- A) Porque la cámara no graba si no se sube un guion previo.
+- B) Porque determina el tono, la duración, el vocabulario, el tipo de planos y el ritmo necesarios para que el mensaje cumpla su propósito.
+- C) Para evitar usar cualquier tipo de iluminación.
+- D) Solo es necesario en largometrajes de cine comercial.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Sin objetivo ni audiencia definidos, la grabación se vuelve improvisada y el montaje pierde dirección.
+
+### Pregunta 8
+¿Qué función cumple la continuidad (raccord) entre planos consecutivos de una misma escena?
+- A) Hacer que el espectador note deliberadamente cada corte brusco.
+- B) Aumentar el peso del archivo de video final.
+- C) Mantener coherencia de dirección de mirada, luz, vestuario y acción para que los cortes resulten fluidos y no desorienten al espectador.
+- D) Sustituir la necesidad de grabar audio.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** La continuidad hace invisible la mecánica técnica del montaje y mantiene a la audiencia sumergida en el mensaje.
+
+### Pregunta 9
+¿Cuál es el papel del ritmo audiovisual en un video educativo o informativo?
+- A) Acelerar todos los planos a medio segundo sin pausas para explicar nada.
+- B) Dejar un solo plano fijo sin ningún cambio durante cuarenta minutos.
+- C) Colocar música más fuerte que la voz del presentador.
+- D) Equilibrar la duración de planos, cortes, voz y silencios para sostener el interés dando tiempo suficiente para comprender cada idea.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** El buen ritmo acompasa la velocidad visual con la carga cognitiva del mensaje: ni aburre por lentitud ni satura por prisa.
+
+### Pregunta 10
+¿Qué demuestra la interacción entre imagen y sonido en la construcción de sentido audiovisual?
+- A) Que el sonido es un adorno prescindible que no cambia lo que se ve.
+- B) Que imagen y sonido se potencian mutuamente: la voz, el ambiente y la música pueden aclarar, enfatizar o transformar el significado de un mismo plano.
+- C) Que el espectador solo recuerda lo visual y nunca lo auditivo.
+- D) Que basta con repetir exactamente en voz alta cada objeto obvio en pantalla.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El lenguaje audiovisual nace de la suma creativa de imagen y sonido, donde ambos canales se complementan.
 
 ---
 

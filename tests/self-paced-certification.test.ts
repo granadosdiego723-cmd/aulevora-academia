@@ -248,7 +248,7 @@ function buildAnswersForScore(
 // ===========================================================================
 // ESCENARIO 4: Banco real de 90 preguntas (10 por cada uno de los 9 programas)
 // ===========================================================================
-test('Scenario 4: Final quiz bank has 10 unique scenario-based questions per program across all 9 programs (90 total) with zero leaked keys', () => {
+test('Scenario 4: Final quiz bank has 10 unique scenario-based questions per program across all 11 programs (110 total) with zero leaked keys', () => {
   const globalIds = new Set<string>();
   const globalPrompts = new Set<string>();
   let totalQuestions = 0;
@@ -291,8 +291,8 @@ test('Scenario 4: Final quiz bank has 10 unique scenario-based questions per pro
     }
   }
 
-  assert.equal(ORDERED_COURSE_CODES.length, 10);
-  assert.equal(totalQuestions, 100);
+  assert.equal(ORDERED_COURSE_CODES.length, 11);
+  assert.equal(totalQuestions, 110);
 });
 
 // ===========================================================================
@@ -744,7 +744,7 @@ test('Zero legacy mandatory project / deliverable phrases remain in any of the 8
   assert.deepEqual(violations, []);
 });
 
-test('All 54 modules across all 9 courses sanitize with 100% intact multiple-choice questions and A/B/C/D options', () => {
+test('All 66 modules across all 11 courses sanitize with 100% intact multiple-choice questions and A/B/C/D options', () => {
   const collectionRoot = path.resolve(process.cwd(), 'docs', 'primera-coleccion');
   for (const code of ORDERED_COURSE_CODES) {
     for (let m = 1; m <= COURSE_MODULE_COUNTS[code]; m++) {
