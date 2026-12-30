@@ -43,8 +43,9 @@ const PRESENTATIONS_ROOT = fs.existsSync(path.resolve(process.cwd(), 'public', '
 
 const SCHOOL_ACCENTS: Record<CollectionCourseCode, { accentHex: string; schoolId: string }> = {
   'NX-AI-101': { accentHex: '#60A5FA', schoolId: 'ai-technology' },
+  'NX-NV-101': { accentHex: '#0EA5E9', schoolId: 'media-production' },
   'NX-DS-101': { accentHex: '#F87171', schoolId: 'design-creative' },
-  'NX-SA-101': { accentHex: '#F97316', schoolId: 'media-production' },
+  'NX-EV-101': { accentHex: '#F97316', schoolId: 'media-production' },
   'NX-MP-101': { accentHex: '#38BDF8', schoolId: 'media-production' },
   'NX-BI-103': { accentHex: '#34D399', schoolId: 'business-innovation' },
   'NX-BI-102': { accentHex: '#10B981', schoolId: 'business-innovation' },

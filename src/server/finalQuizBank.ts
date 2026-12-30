@@ -360,8 +360,151 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
   ],
 
   // =========================================================================
-  // 3. AU-SA-101 — Creación de Series Animadas con IA para Redes Sociales
+  // 3. AU-EV-101 — Edición de Video con Ayuda de IA
   // =========================================================================
+  'NX-NV-101': [
+    {
+      id: 'nv101-q01',
+      moduleRef: 'Módulo 1',
+      scenario: 'Quieres crear una micro-novela viral que retenga audiencia capítulo tras capítulo sin parecer un clip suelto.',
+      question: '¿Qué combinación narrativa construye mejor el universo de una novela costumbrista/surrealista?',
+      options: [
+        { key: 'A', text: '2 a 3 arquetipos opuestos en 1 a 2 locaciones fijas cotidianas viviendo un conflicto absurdo.' },
+        { key: 'B', text: 'Cambiar de protagonistas y país cada 5 segundos.' },
+        { key: 'C', text: 'Evitar conflictos y usar únicamente paisajes vacíos.' },
+        { key: 'D', text: 'Mostrar solo un logotipo girando 30 segundos.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Pocas locaciones y arquetipos contrastados generan reconocimiento instantáneo y hábito episódico.',
+    },
+    {
+      id: 'nv101-q02',
+      moduleRef: 'Módulo 1',
+      scenario: 'El episodio piloto empieza con 6 segundos de saludo lento y el público abandona antes de entender la historia.',
+      question: '¿Qué fórmula corrige los primeros 3 segundos?',
+      options: [
+        { key: 'A', text: 'Premisa clara en 3 s + conflicto inmediato + corte en suspenso (cliffhanger) al cierre.' },
+        { key: 'B', text: 'Créditos iniciales más largos con música suave.' },
+        { key: 'C', text: 'Explicar la biografía de los personajes desde su infancia.' },
+        { key: 'D', text: 'Dejar la pantalla en negro los primeros 4 segundos.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Entrar directo al conflicto detiene el scroll y da sentido a la Parte 2.',
+    },
+    {
+      id: 'nv101-q03',
+      moduleRef: 'Módulo 2',
+      scenario: 'En el Plano 2 tu protagonista cambia de rostro y su mandil azul se vuelve rojo brillante.',
+      question: '¿Qué herramienta de continuidad faltó antes de generar las escenas?',
+      options: [
+        { key: 'A', text: 'Hoja de personaje (Character Sheet) con vestuario ancla y referencias de personaje/estilo bloqueadas.' },
+        { key: 'B', text: 'Subir el volumen de los subtítulos.' },
+        { key: 'C', text: 'Cambiar la orientación de vertical a cuadrada.' },
+        { key: 'D', text: 'Quitar toda descripción de iluminación.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Las referencias fijas y el vestuario ancla mantienen identidad constante entre tomas y capítulos.',
+    },
+    {
+      id: 'nv101-q04',
+      moduleRef: 'Módulo 2',
+      scenario: 'Tus imágenes de una cocina rústica parecen de plástico perfecto en lugar de grabadas con cámara real.',
+      question: '¿Qué ajuste en el prompt devuelve fotorrealismo 9:16?',
+      options: [
+        { key: 'A', text: 'Describir luz natural o doméstica lateral, textura real de piel/paredes y encuadre de cámara cotidiana.' },
+        { key: 'B', text: 'Pedir simetría perfecta y piel ultra lisa brillante.' },
+        { key: 'C', text: 'Eliminar el contexto de la habitación.' },
+        { key: 'D', text: 'Usar únicamente colores neón saturados.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Las imperfecciones cotidianas y la luz coherente eliminan el aspecto artificial.',
+    },
+    {
+      id: 'nv101-q05',
+      moduleRef: 'Módulo 3',
+      scenario: 'Un diálogo escrito con IA suena rígido y como traducción literal del inglés.',
+      question: '¿Cómo lo vuelves natural para una audiencia hispanohablante?',
+      options: [
+        { key: 'A', text: 'Acortando frases y usando modismos cotidianos coherentes con la edad y región del personaje.' },
+        { key: 'B', text: 'Agregando tecnicismos formales en cada oración.' },
+        { key: 'C', text: 'Multiplicando el texto al triple de extensión.' },
+        { key: 'D', text: 'Dejando el texto en inglés sin subtítulos.' },
+      ],
+      correctKey: 'A',
+      explanation: 'El habla breve y con giro local auténtico vende el humor y la cercanía emocional.',
+    },
+    {
+      id: 'nv101-q06',
+      moduleRef: 'Módulo 3',
+      scenario: 'Necesitas detonar el conflicto en pocos segundos sin narrador explicativo.',
+      question: '¿Qué disparador visual funciona de inmediato en una micro-novela costumbrista?',
+      options: [
+        { key: 'A', text: 'Una tele vieja anunciando una «Noticia de Última Hora» disparatada o una visita sobrenatural en plena cena.' },
+        { key: 'B', text: 'Una diapositiva llena de texto pequeño.' },
+        { key: 'C', text: 'Un silencio visual de 25 segundos.' },
+        { key: 'D', text: 'Un párrafo de advertencia técnica al inicio.' },
+      ],
+      correctKey: 'A',
+      explanation: 'El contraste absurdo dentro de un entorno cotidiano dispara curiosidad instantánea.',
+    },
+    {
+      id: 'nv101-q07',
+      moduleRef: 'Módulo 4',
+      scenario: 'En un clip Image-to-Video de 4 segundos, un personaje tiene una mano extra en el último segundo.',
+      question: '¿Cómo rescatas la toma sin gastar créditos innecesarios?',
+      options: [
+        { key: 'A', text: 'Recortando el tramo defectuoso en edición y cubriendo con un plano de reacción.' },
+        { key: 'B', text: 'Publicándola así y ocultando los comentarios.' },
+        { key: 'C', text: 'Repitiendo el mismo prompt caótico diez veces.' },
+        { key: 'D', text: 'Borrando todo el proyecto.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Cortar en el mejor fotograma y pasar a reacción es técnica profesional y ahorra presupuesto.',
+    },
+    {
+      id: 'nv101-q08',
+      moduleRef: 'Módulo 5',
+      scenario: 'Necesitas que Doña Martha conserve exactamente el sarcasmo y la pausa cómica que grabaste con tu celular.',
+      question: '¿Qué técnica de voz es la más adecuada?',
+      options: [
+        { key: 'A', text: 'Speech-to-Speech (STS), transformando tu grabación en el timbre fijo del personaje.' },
+        { key: 'B', text: 'Text-to-Speech plano sin dirección.' },
+        { key: 'C', text: 'Eliminar el audio y dejar solo música alta.' },
+        { key: 'D', text: 'Acelerar la voz al doble.' },
+      ],
+      correctKey: 'A',
+      explanation: 'STS preserva ritmo, acento e intención actoral humana.',
+    },
+    {
+      id: 'nv101-q09',
+      moduleRef: 'Módulo 5',
+      scenario: 'Al sincronizar labios en una discusión, dos personajes hablan en el mismo encuadre y el lip-sync falla.',
+      question: '¿Qué decisión resuelve el problema?',
+      options: [
+        { key: 'A', text: 'Dividir en plano-contraplano con un solo hablante visible por clip.' },
+        { key: 'B', text: 'Subir la música para ocultar los errores.' },
+        { key: 'C', text: 'Reducir la resolución a 360p.' },
+        { key: 'D', text: 'Añadir un tercer hablante al fondo.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Un solo hablante por plano evita que el modelo confunda rostros y bocas.',
+    },
+    {
+      id: 'nv101-q10',
+      moduleRef: 'Módulo 6',
+      scenario: 'Publicas la Parte 1 de una micro-novela fotorrealista generada con IA en TikTok y Reels.',
+      question: '¿Qué paquete de publicación respeta retención, interfaz y transparencia?',
+      options: [
+        { key: 'A', text: 'Cortes J/L, subtítulos en zona segura 9:16, Playlist «Parte 1 / Parte 2» y etiqueta de contenido IA/C2PA.' },
+        { key: 'B', text: 'Subtítulos tapados por botones, sin numeración y ocultando el uso de IA.' },
+        { key: 'C', text: 'Pausas muertas largas entre diálogos y música comercial sin licencia.' },
+        { key: 'D', text: 'Subir 10 episodios de golpe y desaparecer meses.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Fluidez J/L, zona segura, playlists y transparencia C2PA consolidan audiencias fieles y sostenibles.',
+    },
+  ],
+
   'NX-DS-101': [
     {
       id: 'ds101-q01',
@@ -658,172 +801,149 @@ export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuesti
   // =========================================================================
   // 4. AU-MP-101 — Creación de Videos Digitales desde Cero
   // =========================================================================
-  'NX-SA-101': [
+  'NX-EV-101': [
     {
-      id: 'sa101-q01',
+      id: 'ev101-q01',
       moduleRef: 'Módulo 1',
-      scenario:
-        'Quieres lanzar una frutinovela vertical de 45 segundos y piensas presentar 10 personajes nuevos con sus historias de infancia desde el episodio piloto.',
-      question:
-        '¿Qué decisión narrativa favorece mejor la retención en el primer capítulo?',
+      scenario: 'Recibes una entrevista 4K de 40 minutos en archivos sueltos y tu laptop se traba al reproducirla.',
+      question: '¿Qué combinación inicial acelera el armado sin perder calidad al exportar?',
       options: [
-        { key: 'A', text: 'Presentar entre 2 y 4 personajes con personalidades opuestas y conflicto claro desde el segundo 1.' },
-        { key: 'B', text: 'Agregar 12 personajes secundarios sin relación entre sí.' },
-        { key: 'C', text: 'Eliminar el conflicto para dedicarse solo a créditos iniciales.' },
-        { key: 'D', text: 'Cambiar de universo visual en cada toma.' },
+        { key: 'A', text: 'Carpetas ordenadas, proxies temporales ligeros y edición basada en texto (Descript / Premiere).' },
+        { key: 'B', text: 'Reducir definitivamente la resolución del archivo original a 480p.' },
+        { key: 'C', text: 'Aplicar filtros de color antes de escuchar la entrevista.' },
+        { key: 'D', text: 'Importar todo en una sola pista sin nombres.' },
       ],
       correctKey: 'A',
-      explanation: 'La economía visual de un elenco corto facilita recordar nombres, rasgos y conflictos en menos de un minuto.',
+      explanation: 'Proxies + transcripción permiten editar con fluidez manteniendo el original intacto para el render final.',
     },
     {
-      id: 'sa101-q02',
+      id: 'ev101-q02',
       moduleRef: 'Módulo 1',
-      scenario:
-        'Tu episodio 1 tuvo buena respuesta, pero el episodio 2 cambia completamente de escenario, tono y elenco sin conexión con el anterior.',
-      question:
-        '¿Qué elemento esencial de una micro-serie animada se rompió?',
+      scenario: 'Usas eliminación automática de silencios y ahora las palabras quedan pegadas sin respiración.',
+      question: '¿Qué ajuste técnico resuelve ese corte robótico?',
       options: [
-        { key: 'A', text: 'La compresión del archivo MP4.' },
-        { key: 'B', text: 'La continuidad y promesa episódica que convierte espectadores en audiencia recurrente.' },
-        { key: 'C', text: 'La duración mínima de 3 horas.' },
-        { key: 'D', text: 'El contraste del logotipo en PDF.' },
+        { key: 'A', text: 'Conservar un padding de 80–150 ms alrededor de cada frase.' },
+        { key: 'B', text: 'Ejecutar el filtro 3 veces más al máximo.' },
+        { key: 'C', text: 'Eliminar todas las consonantes iniciales.' },
+        { key: 'D', text: 'Acelerar el video al doble.' },
       ],
-      correctKey: 'B',
-      explanation: 'Una micro-serie retiene público porque mantiene personajes, universo y arcos conectados entre capítulos.',
+      correctKey: 'A',
+      explanation: 'El margen breve conserva la cadencia humana natural al hablar.',
     },
     {
-      id: 'sa101-q03',
+      id: 'ev101-q03',
       moduleRef: 'Módulo 2',
-      scenario:
-        'En el episodio 3, tu protagonista Fresa luce otro color, perdió su moño característico y habla con frases formales que no corresponden a su personalidad.',
-      question:
-        '¿Qué herramienta de preproducción evita este problema durante toda la temporada?',
+      scenario: 'En un video hablando a cámara la gráfica de retención cae fuerte entre el segundo 10 y el 20.',
+      question: '¿Qué recurso visual mejora directamente ese tramo?',
       options: [
-        { key: 'A', text: 'Improvisar todo el día de publicación.' },
-        { key: 'B', text: 'Una biblia de serie con ficha visual, ancla visual (accesorio fijo) y firma verbal por personaje.' },
-        { key: 'C', text: 'Usar siempre el mismo diálogo para todos los personajes.' },
-        { key: 'D', text: 'Quitar los subtítulos del episodio.' },
-      ],
-      correctKey: 'B',
-      explanation: 'La biblia de temporada preserva consistencia visual y verbal capítulo tras capítulo.',
-    },
-    {
-      id: 'sa101-q04',
-      moduleRef: 'Módulo 2',
-      scenario:
-        'Necesitas producir 6 episodios semanales sin invertir horas creando 18 fondos diferentes desde cero.',
-      question:
-        '¿Cuál es la estrategia más eficiente y coherente para una temporada inicial?',
-      options: [
-        { key: 'A', text: 'Definir de 2 a 3 escenarios fijos reutilizables con iluminación consistente.' },
-        { key: 'B', text: 'Diseñar 5 locaciones distintas para cada minuto de video.' },
-        { key: 'C', text: 'Dejar siempre fondo negro vacío.' },
-        { key: 'D', text: 'Cambiar de hora del día cada dos segundos sin motivo.' },
+        { key: 'A', text: 'Insertar B-roll relevante, gráficos breves o un punch-in suave (10–15 %) para renovar la atención.' },
+        { key: 'B', text: 'Mantener el plano completamente inmóvil sin texto.' },
+        { key: 'C', text: 'Bajar la voz a la mitad.' },
+        { key: 'D', text: 'Añadir una cortinilla negra de 3 segundos.' },
       ],
       correctKey: 'A',
-      explanation: 'Pocas locaciones bien definidas refuerzan la identidad de la serie y aceleran la producción por lotes.',
+      explanation: 'Renovar el estímulo visual con propósito sostiene la retención donde cae la curva.',
     },
     {
-      id: 'sa101-q05',
+      id: 'ev101-q04',
       moduleRef: 'Módulo 3',
-      scenario:
-        'El borrador del episodio 2 abre con 12 segundos de saludos cordiales y explicación del clima antes de que ocurra el malentendido principal.',
-      question:
-        '¿Cómo mejorar el arranque siguiendo la estructura vertical de 4 tiempos?',
+      scenario: 'Activas mejora vocal IA al 100 % sobre una grabación con ruido y la voz suena metálica.',
+      question: '¿Cuál es el ajuste profesional correcto?',
       options: [
-        { key: 'A', text: 'Iniciar in medias res en los primeros 3 segundos con la acusación, reacción o frase detonante.' },
-        { key: 'B', text: 'Añadir 15 segundos extra de música de espera.' },
-        { key: 'C', text: 'Poner el conflicto únicamente al final de los créditos.' },
-        { key: 'D', text: 'Duplicar los saludos iniciales.' },
+        { key: 'A', text: 'Moderar la mezcla de limpieza (40–65 %) y equilibrar con ecualización suave y normalización -14 LUFS.' },
+        { key: 'B', text: 'Aplicar la limpieza al 100 % dos veces más.' },
+        { key: 'C', text: 'Subir la música para ocultar el timbre robótico.' },
+        { key: 'D', text: 'Exportar el audio a 8 kHz.' },
       ],
       correctKey: 'A',
-      explanation: 'Abrir directamente en la tensión detiene el deslizamiento rápido y sostiene la atención.',
+      explanation: 'Dosificar la reducción de ruido elimina el fondo sin destruir la naturalidad de la voz.',
     },
     {
-      id: 'sa101-q06',
+      id: 'ev101-q05',
       moduleRef: 'Módulo 3',
-      scenario:
-        'Quieres que los espectadores regresen por la Parte 3 sin sentir que fueron engañados con un corte abrupto sin sentido.',
-      question:
-        '¿Qué cierre funciona mejor como cliffhanger limpio?',
+      scenario: 'Generaste subtítulos automáticos con IA para un video técnico con nombres propios.',
+      question: '¿Qué paso es obligatorio antes de publicar?',
       options: [
-        { key: 'A', text: 'Cortar el audio a mitad de una sílaba aleatoria.' },
-        { key: 'B', text: 'Resolver el micro-chiste de la escena pero abrir una pregunta o revelación concreta para el siguiente capítulo.' },
-        { key: 'C', text: 'No mostrar ningún personaje en los últimos 20 segundos.' },
-        { key: 'D', text: 'Publicar un cuadro en blanco sin texto.' },
-      ],
-      correctKey: 'B',
-      explanation: 'Un cliffhanger limpio recompensa al espectador y genera curiosidad genuina por continuar la serie.',
-    },
-    {
-      id: 'sa101-q07',
-      moduleRef: 'Módulo 4',
-      scenario:
-        'Al generar los planos del episodio 4, cambias los sinónimos que describen a tu protagonista y ahora su estilo varía drásticamente entre escenas.',
-      question:
-        '¿Qué técnica de prompting corrige esta pérdida de consistencia?',
-      options: [
-        { key: 'A', text: 'Inventar una descripción poética distinta en cada imagen.' },
-        { key: 'B', text: 'Usar un prompt maestro modular con Bloque Fijo (estilo/identidad) y Bloque Variable (acción/emoción/plano).' },
-        { key: 'C', text: 'Quitar el nombre del objeto o personaje del prompt.' },
-        { key: 'D', text: 'Mezclar estilos 2D, óleo y fotorrealismo en un mismo diálogo.' },
-      ],
-      correctKey: 'B',
-      explanation: 'Repetir textualmente el bloque fijo reduce variaciones aleatorias entre escenas y capítulos.',
-    },
-    {
-      id: 'sa101-q08',
-      moduleRef: 'Módulo 4',
-      scenario:
-        'En un diálogo en plano y contraplano, ambos personajes miran hacia la derecha de la pantalla y el espectador siente que hablan a la pared.',
-      question:
-        '¿Qué ajuste de continuidad espacial soluciona la escena?',
-      options: [
-        { key: 'A', text: 'Cuidar el eje de mirada: si A mira a la derecha, B debe mirar hacia la izquierda.' },
-        { key: 'B', text: 'Oscurecer ambos planos hasta no distinguir los rostros.' },
-        { key: 'C', text: 'Acelerar el video al triple.' },
-        { key: 'D', text: 'Poner música más alta.' },
+        { key: 'A', text: 'Revisión humana de ortografía, nombres, sincronía y ubicación en zona segura (W3C WAI).' },
+        { key: 'B', text: 'Publicarlos sin leer para ahorrar 2 minutos.' },
+        { key: 'C', text: 'Esconderlos detrás de los botones laterales.' },
+        { key: 'D', text: 'Usar texto gris claro sin contraste.' },
       ],
       correctKey: 'A',
-      explanation: 'Las miradas cruzadas construyen la sensación de conversación real frente a frente.',
+      explanation: 'La IA acelera el subtitulado, pero la revisión humana asegura exactitud y accesibilidad.',
     },
     {
-      id: 'sa101-q09',
+      id: 'ev101-q06',
+      moduleRef: 'Módulo 4',
+      scenario: 'Al usar Auto Cutout / Magic Mask sin pantalla verde, el borde del cabello parpadea.',
+      question: '¿Cómo corriges el recorte?',
+      options: [
+        { key: 'A', text: 'Suavizando el borde (feather), afinando fotogramas complejos y cuidando contraste con el nuevo fondo.' },
+        { key: 'B', text: 'Subiendo el bitrate a 150 Mbps.' },
+        { key: 'C', text: 'Eliminando la pista de diálogo.' },
+        { key: 'D', text: 'Reduciendo la pantalla a 320p.' },
+      ],
+      correctKey: 'A',
+      explanation: 'El refinamiento de bordes y la coherencia de fondo estabilizan la rotoscopia.',
+    },
+    {
+      id: 'ev101-q07',
+      moduleRef: 'Módulo 4',
+      scenario: 'Auto Reframe convierte un tutorial 16:9 a 9:16 pero oscila entre tu rostro y la pantalla.',
+      question: '¿Cuál es la mejor decisión?',
+      options: [
+        { key: 'A', text: 'Ajustar keyframes manualmente o usar pantalla dividida (arriba demostración, abajo rostro).' },
+        { key: 'B', text: 'Dejar la oscilación aunque maree al espectador.' },
+        { key: 'C', text: 'Recortar la pantalla donde se ve el tutorial.' },
+        { key: 'D', text: 'Desactivar los subtítulos.' },
+      ],
+      correctKey: 'A',
+      explanation: 'El encuadre dividido preserva claridad tanto en el contenido como en la expresión.',
+    },
+    {
+      id: 'ev101-q08',
       moduleRef: 'Módulo 5',
-      scenario:
-        'Intentas animar un clip de 4 segundos pidiendo que el personaje corra, gire, llore, cambie de ropa y hable al mismo tiempo, pero su rostro se deforma.',
-      question:
-        '¿Qué regla práctica de animación imagen-a-video evita esas deformaciones?',
+      scenario: 'Debes exportar un Reel 1080×1920 con máxima compatibilidad y nitidez tras recompresión.',
+      question: '¿Qué configuración estándar de entrega corresponde?',
       options: [
-        { key: 'A', text: 'Pedir un solo gesto claro por clip y alternar con planos de reacción y zoom dramático en edición.' },
-        { key: 'B', text: 'Agregar 8 acciones adicionales en el mismo prompt.' },
-        { key: 'C', text: 'Publicar el rostro deformado sin revisarlo.' },
-        { key: 'D', text: 'Eliminar toda la voz del capítulo.' },
+        { key: 'A', text: 'MP4, códec H.264, 30 fps, bitrate 8–14 Mbps, audio AAC 48 kHz a -14 LUFS / -1.0 dBTP.' },
+        { key: 'B', text: 'Archivo BMP sin sonido.' },
+        { key: 'C', text: 'GIF animado de 100 MB.' },
+        { key: 'D', text: 'Audio a 8 kHz y 12 fps.' },
       ],
       correctKey: 'A',
-      explanation: 'La regla de un solo gesto protege la estabilidad visual y entrega un mejor ritmo cómico/dramático.',
+      explanation: 'MP4/H.264/AAC 48 kHz con bitrate balanceado mantiene calidad óptima en todas las redes.',
     },
     {
-      id: 'sa101-q10',
+      id: 'ev101-q09',
       moduleRef: 'Módulo 6',
-      scenario:
-        'Estás listo para publicar el capítulo 1 de tu serie animada generada con apoyo de IA en una red social vertical.',
-      question:
-        '¿Cuál es la combinación correcta de montaje y publicación responsable?',
+      scenario: 'Quieres comprobar con datos cuál de dos inicios funciona mejor en un anuncio corto.',
+      question: '¿Cómo diseñas la prueba A/B correctamente?',
       options: [
-        { key: 'A', text: 'Música alta sobre la voz, subtítulos pegados al borde inferior y ocultar el uso de IA.' },
-        { key: 'B', text: 'Voz clara al frente, subtítulos por personaje en zona segura, música libre de derechos y etiqueta de contenido IA.' },
-        { key: 'C', text: 'Exportar sin revisar el audio ni los subtítulos.' },
-        { key: 'D', text: 'Usar canciones comerciales sin permiso y clonar voces ajenas.' },
+        { key: 'A', text: 'Cambiar únicamente el gancho de los primeros 3 segundos manteniendo igual todo lo demás.' },
+        { key: 'B', text: 'Cambiar música, color, guion, oferta y duración al mismo tiempo.' },
+        { key: 'C', text: 'Borrar el video antes de medir retención.' },
+        { key: 'D', text: 'No guardar versión ni nombre de archivo.' },
       ],
-      correctKey: 'B',
-      explanation: 'La jerarquía sonora, la legibilidad en zona segura y la transparencia de IA consolidan una serie sostenible.',
+      correctKey: 'A',
+      explanation: 'Aislar una sola variable permite saber con certeza qué causó la mejora en retención.',
+    },
+    {
+      id: 'ev101-q10',
+      moduleRef: 'Módulo 6',
+      scenario: 'Concluyes un proyecto comercial con clips asistidos por IA y necesitas proteger los archivos.',
+      question: '¿Qué prácticas cierran el flujo profesional?',
+      options: [
+        { key: 'A', text: 'Respaldo 3-2-1, nomenclatura con fecha ISO/versión, licencias válidas y etiquetado C2PA/IA cuando aplique.' },
+        { key: 'B', text: 'Guardar una sola copia en USB sin nombre y borrar originales.' },
+        { key: 'C', text: 'Usar canciones comerciales sin permiso.' },
+        { key: 'D', text: 'Ocultar deliberadamente contenido sintético realista.' },
+      ],
+      correctKey: 'A',
+      explanation: 'Respaldo 3-2-1, nomenclatura clara y transparencia de IA protegen al editor y al cliente.',
     },
   ],
 
-  // =========================================================================
-  // 4. AU-MP-101 — Creación de Videos Digitales desde Cero
-  // =========================================================================
   'NX-MP-101': [
     {
       id: 'mp101-q01',

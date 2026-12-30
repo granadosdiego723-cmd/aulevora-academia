@@ -23,7 +23,12 @@ import {
   Play,
   ShieldCheck,
   Sparkles,
+  Wrench,
 } from 'lucide-react';
+import {
+  CourseInteractiveLab,
+  COURSE_LAB_META,
+} from '../components/labs/CourseLabRegistry';
 import {
   getSubtopicDidacticAngles,
   MarkdownArticle,
@@ -138,6 +143,7 @@ type StudentViewArea =
   | '04_MODULO_4'
   | '05_MODULO_5'
   | '06_MODULO_6'
+  | 'INTERACTIVE_LAB'
   | 'PROJECT_EVAL'
   | 'RESOURCES';
 
@@ -149,6 +155,7 @@ const MODULE_AREA_ORDER: StudentViewArea[] = [
   '04_MODULO_4',
   '05_MODULO_5',
   '06_MODULO_6',
+  'INTERACTIVE_LAB',
   'PROJECT_EVAL',
   'RESOURCES',
 ];
@@ -520,7 +527,11 @@ export function CollectionPage({
   }, [indexData, selectedCode]);
 
   const backendDocKey = useMemo(() => {
-    if (activeArea === 'OVERVIEW' || activeArea === 'PROJECT_EVAL') {
+    if (
+      activeArea === 'OVERVIEW' ||
+      activeArea === 'INTERACTIVE_LAB' ||
+      activeArea === 'PROJECT_EVAL'
+    ) {
       return '00_MANUAL_GENERAL';
     }
     if (activeArea === 'RESOURCES') return '08_GLOSARIO_Y_BIBLIOGRAFIA';
@@ -647,17 +658,18 @@ export function CollectionPage({
   }, [onSelectCourseCode]);
 
   const scrollToContentPanel = useCallback(() => {
-    if (typeof window === 'undefined' || !contentPanelRef.current) return;
-    const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
-    contentPanelRef.current.scrollIntoView({ behavior, block: 'start' });
-  }, [prefersReducedMotion]);
+    // Keep reading view calmly anchored without jumping the viewport up on every switch.
+    return;
+  }, []);
 
   const handleSelectArea = useCallback(
     (area: StudentViewArea) => {
       if (area !== activeArea) {
         setActiveSubtopicIdx(0);
         const nextDocKey =
-          area === 'OVERVIEW' || area === 'PROJECT_EVAL'
+          area === 'OVERVIEW' ||
+          area === 'INTERACTIVE_LAB' ||
+          area === 'PROJECT_EVAL'
             ? '00_MANUAL_GENERAL'
             : area === 'RESOURCES'
             ? '08_GLOSARIO_Y_BIBLIOGRAFIA'
@@ -669,9 +681,8 @@ export function CollectionPage({
       }
       setActiveArea(area);
       if (isModuleArea(area)) setLastModuleVisited(area);
-      requestAnimationFrame(() => scrollToContentPanel());
     },
-    [activeArea, backendDocKey, scrollToContentPanel]
+    [activeArea, backendDocKey]
   );
 
   const courseAreaOrder = useMemo<StudentViewArea[]>(() => {
@@ -692,6 +703,7 @@ export function CollectionPage({
 
   const getAreaShortLabel = (area: StudentViewArea): string => {
     if (area === 'OVERVIEW') return 'Ficha del curso';
+    if (area === 'INTERACTIVE_LAB') return 'Laboratorio interactivo';
     if (area === 'PROJECT_EVAL') return 'Evaluación final y Constancia';
     if (area === 'RESOURCES') return 'Bibliografía y recursos';
     const m = area.match(/^0([1-6])_MODULO_\d$/);
@@ -708,7 +720,7 @@ export function CollectionPage({
             AULA DE ESTUDIO · $250 MXN POR PROGRAMA
           </span>
           <span>
-            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · 9 programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
+            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · 11 programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
           </span>
         </div>
 
@@ -730,7 +742,7 @@ export function CollectionPage({
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              Ver los 9 programas
+              Ver los 11 programas
             </button>
           )}
         </div>
@@ -743,7 +755,7 @@ export function CollectionPage({
               MODO PRUEBA DEL PROPIETARIO ACTIVO (SUPER_ADMIN)
             </p>
             <p className="text-xs sm:text-sm text-[#D6DEEC] leading-relaxed">
-              Tienes acceso completo a los <strong className="text-[#FFFFFF]">9 programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
+              Tienes acceso completo a los <strong className="text-[#FFFFFF]">11 programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
             </p>
           </div>
           {indexData && !selectedCourse && (
@@ -1246,6 +1258,7 @@ export function CollectionPage({
                   </option>
                 );
               })}
+              <option value="INTERACTIVE_LAB">★ Laboratorio interactivo (Aprende haciendo)</option>
               <option value="PROJECT_EVAL">
                 {finalQuizPassed
                   ? '✓ Evaluación final y Constancia'
@@ -1404,9 +1417,33 @@ export function CollectionPage({
 
                     <div className="pt-2 pb-1 px-2">
                       <p className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE]/80">
-                        Evaluación final y recursos
+                        Práctica activa y evaluación
                       </p>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArea('INTERACTIVE_LAB')}
+                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                        activeArea === 'INTERACTIVE_LAB'
+                          ? 'bg-[#192142] text-[#F4F5FA] border border-[#00E5FF]/55 font-medium'
+                          : 'text-[#E8ECFA] hover:bg-[#141D38] border border-[#00E5FF]/20 bg-[#0B1426]/70'
+                      }`}
+                    >
+                      <Wrench
+                        className="w-4 h-4 shrink-0 mt-0.5"
+                        style={{ color: selectedCourse.accentHex }}
+                      />
+                      <span className="leading-snug min-w-0">
+                        <span className="font-mono-tabular text-[10px] text-[#22F3FF] block">
+                          Aprende haciendo · Nuevo
+                        </span>
+                        <span className="block">
+                          {isValidCollectionCourseCode(selectedCourse.code)
+                            ? COURSE_LAB_META[selectedCourse.code].labTitle
+                            : 'Laboratorio interactivo'}
+                        </span>
+                      </span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => handleSelectArea('PROJECT_EVAL')}
@@ -1542,17 +1579,44 @@ export function CollectionPage({
 
               <motion.div
                 key={`${selectedCourse.code}-${activeArea}-${readingMode === 'subtopics' ? safeSubtopicIdx : 'full'}`}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
+                initial={false}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.14 }}
                 className="space-y-8"
               >
+              {/* Clear Breadcrumbs: Inicio > Curso > Sección */}
+              <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-tabular text-[#9BA3BE] pb-2 border-b border-[rgba(244,245,250,0.06)]">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('inicio')}
+                  className="hover:text-[#F4F5FA] transition-colors cursor-pointer"
+                >
+                  Inicio
+                </button>
+                <span aria-hidden="true">›</span>
+                <button
+                  type="button"
+                  onClick={() => handleSelectArea('OVERVIEW')}
+                  className="hover:text-[#F4F5FA] transition-colors cursor-pointer truncate max-w-[200px]"
+                >
+                  {selectedCourse.officialCode || toOfficialAuCode(selectedCourse.code)}
+                </button>
+                <span aria-hidden="true">›</span>
+                <span className="text-[#93C5FD] font-semibold">
+                  {getAreaShortLabel(activeArea)}
+                </span>
+              </nav>
               {docLoading ? (
-                <div className="py-16 text-center space-y-2">
-                  <p className="font-display text-lg text-[#F4F5FA]">Cargando contenido…</p>
-                  <p className="text-xs text-[#9BA3BE]">
-                    Organizando las secciones del curso para una lectura clara.
-                  </p>
+                <div className="py-8 space-y-5 animate-pulse" role="status" aria-label="Cargando contenido del módulo">
+                  <div className="h-4 w-40 rounded bg-[#1A2444]" />
+                  <div className="h-8 w-3/4 rounded-lg bg-[#1A2444]" />
+                  <div className="h-4 w-full rounded bg-[#141D38]" />
+                  <div className="h-4 w-5/6 rounded bg-[#141D38]" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div className="h-28 rounded-xl bg-[#111932]" />
+                    <div className="h-28 rounded-xl bg-[#111932]" />
+                  </div>
+                  <div className="h-4 w-2/3 rounded bg-[#141D38]" />
                 </div>
               ) : accessLocked !== 'none' ? (
                 <div className="rounded-2xl border border-[#00E5FF]/30 bg-[#0B1020] p-6 sm:p-8 space-y-6">
@@ -1740,6 +1804,30 @@ export function CollectionPage({
                   )}
 
                   {/* Dynamic Campus Tracking Notice (Replaces Static Manual Tracking Sheet) */}
+                  <div className="rounded-xl border border-[#22F3FF]/30 bg-gradient-to-r from-[#0B152A] to-[#111A36] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <p className="font-mono-tabular text-xs text-[#22F3FF]">
+                        NUEVO · LABORATORIO INTERACTIVO (APRENDE HACIENDO)
+                      </p>
+                      <p className="text-sm font-semibold text-[#F4F5FA]">
+                        {isValidCollectionCourseCode(selectedCourse.code)
+                          ? COURSE_LAB_META[selectedCourse.code].labTitle
+                          : 'Mini-herramienta práctica del programa'}
+                      </p>
+                      <p className="text-xs text-[#CBD2E8] leading-relaxed">
+                        Practica con controles reales y retroalimentación inmediata en vivo sin salir del curso.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArea('INTERACTIVE_LAB')}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#00E5FF]/15 hover:bg-[#00E5FF]/25 text-[#22F3FF] border border-[#00E5FF]/40 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <Wrench className="w-3.5 h-3.5" />
+                      Abrir laboratorio
+                    </button>
+                  </div>
+
                   <div className="rounded-xl border border-[#22F3FF]/20 bg-[#0B1426]/85 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <p className="font-mono-tabular text-xs text-[#22F3FF]">
@@ -1759,6 +1847,11 @@ export function CollectionPage({
                     </button>
                   </div>
                 </div>
+              ) : activeArea === 'INTERACTIVE_LAB' ? (
+                <CourseInteractiveLab
+                  courseCode={selectedCourse.code}
+                  accentHex={selectedCourse.accentHex}
+                />
               ) : activeArea === 'PROJECT_EVAL' ? (
                 <FinalQuizExperience
                   courseCode={selectedCourse.code}
@@ -2281,7 +2374,7 @@ export function CollectionPage({
                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
-                      Volver a los 9 programas
+                      Volver a los 11 programas
                     </button>
                   )}
                 </div>

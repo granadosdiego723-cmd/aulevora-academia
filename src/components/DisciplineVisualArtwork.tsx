@@ -18,7 +18,7 @@ export function resolveDisciplineKey(code: string): DisciplineKey {
   if (upper.includes('AI-101')) return 'ai';
   if (upper.includes('ED-101')) return 'study';
   if (upper.includes('DS-101')) return 'design';
-  if (upper.includes('SA-101')) return 'video';
+  if (upper.includes('EV-101') || upper.includes('NV-101')) return 'video';
   if (upper.includes('MP-101')) return 'video';
   if (upper.includes('BI-103')) return 'marketing';
   if (upper.includes('BI-102')) return 'business';

@@ -63,3 +63,19 @@
 2. **Profundiza en edición y sonido gratuitos:** Explora los módulos oficiales gratuitos de **DaVinci Resolve Training** y el **Manual de Audacity** para perfeccionar ritmo, corrección de color y limpieza de voz.
 3. **Integra accesibilidad desde el guion:** Revisa periódicamente la guía de **W3C WAI** sobre medios audiovisuales para que tus subtítulos y descripciones visuales sean cada vez más inclusivos.
 4. **Mantén actualizado tu criterio ético:** Consulta las políticas de divulgación de contenido sintético de cada plataforma donde publiques y respeta siempre licencias Creative Commons y derechos de imagen.
+
+---
+
+## 4. Estándares y plataformas oficiales complementarias (actualización 2026-12-30)
+
+| # | Institución / Plataforma | Tema | URL oficial verificada |
+| :-: | :--- | :--- | :--- |
+| 9 | **Runway Academy & Docs** | *Gen-4 References*, consistencia visual y *Act-Two* | https://academy.runwayml.com/ |
+| 10 | **ElevenLabs Documentation** | *Voice Design*, *Speech-to-Speech* y etiquetas expresivas | https://elevenlabs.io/docs |
+| 11 | **OpenAI Help Center** | Estructuración de prompts y uso seguro | https://help.openai.com/ |
+| 12 | **TikTok Support** | Etiquetado oficial de contenido generado por IA y C2PA | https://support.tiktok.com/ |
+| 13 | **YouTube Help** | Divulgación de contenido sintético o alterado | https://support.google.com/youtube/ |
+| 14 | **Meta Business Help Center** | Política de etiquetado *AI info* en Reels | https://www.facebook.com/business/help/ |
+| 15 | **C2PA Specification** | Credenciales criptográficas de procedencia (*Content Credentials*) | https://spec.c2pa.org/ |
+| 16 | **U.S. Copyright Office** | *Copyright and AI — Part 2: Copyrightability* (2025) | https://www.copyright.gov/ai/ |
+| 17 | **WIPO / OMPI** | Propiedad intelectual y creaciones asistidas por IA | https://www.wipo.int/ |

@@ -1,5 +1,6 @@
 export type CollectionCourseCode =
   | 'NX-AI-101'
+  | 'NX-NV-101'
   | 'NX-DS-101'
   | 'NX-MP-101'
   | 'NX-BI-103'
@@ -8,7 +9,7 @@ export type CollectionCourseCode =
   | 'NX-AV-101'
   | 'NX-TK-101'
   | 'NX-LR-101'
-  | 'NX-SA-101';
+  | 'NX-EV-101';
 
 export interface CollectionCourseBridge {
   /** Internal canonical storage key (preserved for 100% Firestore backward compatibility) */
@@ -54,6 +55,21 @@ export const COLLECTION_COURSE_BRIDGES: CollectionCourseBridge[] = [
     modalityLabel: COURSE_MODALITY_LABEL,
   },
   {
+    collectionCode: 'NX-NV-101',
+    officialCode: 'AU-NV-101',
+    catalogCourseId: 'med-micro-novelas-ia',
+    catalogCode: 'AU-NV-101',
+    title: 'Producción de Micro-Novelas y Series Virales con IA (Formato Episódico)',
+    schoolName: 'AULEVORA Media & Production',
+    schoolId: 'media-production',
+    accentHex: '#0EA5E9',
+    totalModules: 6,
+    durationHours: 12,
+    priceMxn: COURSE_PRICE_MXN,
+    priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
+  },
+  {
     collectionCode: 'NX-DS-101',
     officialCode: 'AU-DS-101',
     catalogCourseId: 'des-intro-diseno-grafico',
@@ -69,11 +85,11 @@ export const COLLECTION_COURSE_BRIDGES: CollectionCourseBridge[] = [
     modalityLabel: COURSE_MODALITY_LABEL,
   },
   {
-    collectionCode: 'NX-SA-101',
-    officialCode: 'AU-SA-101',
-    catalogCourseId: 'med-series-animadas-ia',
-    catalogCode: 'AU-SA-101',
-    title: 'Creación de Series Animadas con IA para Redes Sociales',
+    collectionCode: 'NX-EV-101',
+    officialCode: 'AU-EV-101',
+    catalogCourseId: 'med-edicion-video-ia',
+    catalogCode: 'AU-EV-101',
+    title: 'Edición de Video con Ayuda de IA',
     schoolName: 'AULEVORA Media & Production',
     schoolId: 'media-production',
     accentHex: '#F97316',

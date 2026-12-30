@@ -291,8 +291,8 @@ test('Scenario 4: Final quiz bank has 10 unique scenario-based questions per pro
     }
   }
 
-  assert.equal(ORDERED_COURSE_CODES.length, 10);
-  assert.equal(totalQuestions, 100);
+  assert.equal(ORDERED_COURSE_CODES.length, 11);
+  assert.equal(totalQuestions, 110);
 });
 
 // ===========================================================================

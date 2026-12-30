@@ -66,3 +66,15 @@ Al concluir **AU-BI-102: Emprendimiento Digital desde Cero**, puedes consolidar 
 2. **Complementa tu formación dentro de AULEVORA Business & Innovation:** Si deseas profundizar en atracción de audiencia, contenidos, SEO, email marketing y analítica, el curso **`AU-BI-103: Marketing Digital para Principiantes`** es el complemento natural de tu Dossier de Lanzamiento.
 3. **Consulta orientación oficial al formalizar tu operación:** Cuando tus ventas sean constantes, revisa directamente los portales oficiales de la **Secretaría de Economía** (`gob.mx/se`), **PROFECO** (`gob.mx/profeco`) y el **SAT** (`sat.gob.mx`), y apóyate en un profesional contable para elegir el régimen adecuado a tu actividad.
 4. **Actualiza tu Business Model Canvas cada trimestre:** Tu emprendimiento cambiará conforme escuches a tus compradores; revisar tus 9 bloques y tu punto de equilibrio cada 90 días mantiene el rumbo claro y financieramente sano.
+
+---
+
+## 4. Recursos oficiales complementarios para operación digital (actualización 2026-12-30)
+
+| # | Institución / Recurso | Aplicación práctica | URL oficial verificada |
+| :-: | :--- | :--- | :--- |
+| 13 | **Google Analytics Help** | Medición de tráfico, eventos y conversiones reales | https://support.google.com/analytics/ |
+| 14 | **W3C Web Accessibility Initiative** | Redacción clara y accesible para páginas de venta | https://www.w3.org/WAI/tips/writing/ |
+| 15 | **Creative Commons** | Uso legal de imágenes y recursos abiertos para marcas nuevas | https://creativecommons.org/share-your-work/cclicenses/ |
+| 16 | **Stripe Documentation** | Buenas prácticas de enlaces de pago y prevención de fraude | https://docs.stripe.com/ |
+| 17 | **IMPI (Instituto Mexicano de la Propiedad Industrial)** | Consulta pública y registro de marcas comerciales en México | https://www.gob.mx/impi |

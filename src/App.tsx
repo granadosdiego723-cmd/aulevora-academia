@@ -469,7 +469,7 @@ function NexusAppShell() {
 
       {/* Persistent AULEVORA AI Assistant Launcher (compact & non-intrusive across devices) */}
       {!isPortalRoute && route !== 'asistente' && !assistantOpen && (
-        <div className="fixed bottom-[4.25rem] right-3 sm:right-4 z-40 no-print">
+        <div className="fixed bottom-[3.65rem] sm:bottom-[4.25rem] right-3 sm:right-4 z-40 no-print">
           <MagneticButton>
             <motion.button
               type="button"
@@ -478,10 +478,10 @@ function NexusAppShell() {
               transition={{ duration: 0.25, ease: NEXUS_EASE }}
               onClick={() => setAssistantOpen(true)}
               aria-label="Abrir Asistente AULEVORA"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full nexus-surface-interactive border border-[#3B82F6]/50 text-[#F4F5FA] shadow-[0_10px_24px_-10px_rgba(37,99,235,0.55)] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 p-2.5 sm:px-3 sm:py-2 rounded-full nexus-surface-interactive border border-[#3B82F6]/50 text-[#F4F5FA] shadow-[0_10px_24px_-10px_rgba(37,99,235,0.55)] cursor-pointer whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#60A5FA]" />
-              <span className="font-accent text-xs font-semibold tracking-wide text-[#FFFFFF]">
+              <Sparkles className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#60A5FA]" />
+              <span className="hidden sm:inline font-accent text-xs font-semibold tracking-wide text-[#FFFFFF]">
                 <span className="xl:hidden">Asistente</span>
                 <span className="hidden xl:inline">Asistente AULEVORA</span>
               </span>

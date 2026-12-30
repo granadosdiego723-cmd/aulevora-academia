@@ -1,0 +1,557 @@
+{
+  "schema_version": "2.0",
+  "course_id": "med-edicion-video-ia",
+  "internal_code": "NX-EV-101",
+  "course_code": "AU-EV-101",
+  "title": "Edición de Video con Ayuda de IA",
+  "school": "AULEVORA Media & Production",
+  "school_id": "media-production",
+  "area": "Postproducción Digital, Montaje Asistido por IA y Entrega Multiplataforma",
+  "level": "AULEVORA 01 — STARTER",
+  "modality": "100 % Asíncrona",
+  "price_mxn": 250,
+  "duration_hours": 12,
+  "description": "Edita más rápido y con acabado profesional usando IA (CapCut, DaVinci Resolve, Premiere Pro y Descript): texto-a-corte, ritmo, audio -14 LUFS, subtítulos W3C WAI, color, rotoscopia sin pantalla verde, reencuadre 16:9 a 9:16 y exportación multiplataforma.",
+  "prerequisites": [
+    "No se requieren conocimientos previos de postproducción avanzada ni licencias de pago obligatorias."
+  ],
+  "objectives": [
+    "Estructurar proyectos audiovisuales modernos con nomenclatura profesional, proxies, edición basada en texto y plantillas de 2026 para reducir tiempos muertos y preparar cortes maestros sólidos.",
+    "Diseñar ganchos efectivos, ritmo acorde al formato, *B-roll* estratégico y variaciones visuales apoyadas en *J-cut/L-cut* y datos de retención para sostener atención.",
+    "Aplicar limpieza vocal, mezcla normalizada, música adaptativa y subtítulos accesibles con IA para producir video digital claro, legal y listo para publicación multiplataforma.",
+    "Aplicar corrección de color, recorte inteligente, reencuadre automático y restauración visual con IA para elevar consistencia estética sin artefactos de sobre-procesamiento.",
+    "Configurar exportaciones limpias sin pérdida visible, auditar la calidad cuadro por cuadro y automatizar salidas multiplataforma listas para publicación inmediata.",
+    "Integrar un flujo completo con IA, optimizar retención mediante pruebas A/B, aplicar transparencia ética y licencias, y respaldar proyectos de forma escalable."
+  ],
+  "modules": [
+    {
+      "module_id": "01_MODULO_1",
+      "number": 1,
+      "title": "Fundamentos de Edición Moderna y Flujo de Trabajo con IA",
+      "duration": "2 horas",
+      "description": "Estructurar proyectos audiovisuales modernos con nomenclatura profesional, proxies, edición basada en texto y plantillas de 2026 para reducir tiempos muertos y preparar cortes maestros sólidos.",
+      "lessons": [
+        {
+          "lesson_id": "1.1",
+          "title": "Organización profesional de metraje, proxies, nomenclatura y carpetas antes de editar"
+        },
+        {
+          "lesson_id": "1.2",
+          "title": "Edición basada en texto (estilo Descript / Premiere Pro Text-Based Editing) para armar cortes maestros rápido"
+        },
+        {
+          "lesson_id": "1.3",
+          "title": "Eliminación automática de silencios, muletillas y tomas falsas sin cortar respiraciones naturales"
+        },
+        {
+          "lesson_id": "1.4",
+          "title": "Preparación de la línea de tiempo (*timeline*), pistas ordenadas y plantillas reutilizables para proyectos de 2026"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "01_MODULO_1",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "02_MODULO_2",
+      "number": 2,
+      "title": "Ritmo, Narrativa y Retención",
+      "duration": "2 horas",
+      "description": "Diseñar ganchos efectivos, ritmo acorde al formato, *B-roll* estratégico y variaciones visuales apoyadas en *J-cut/L-cut* y datos de retención para sostener atención.",
+      "lessons": [
+        {
+          "lesson_id": "2.1",
+          "title": "Estructura del gancho en los primeros 3 segundos: apertura visual, sonora y verbal con intención"
+        },
+        {
+          "lesson_id": "2.2",
+          "title": "Cortes dinámicos, ritmo de montaje y eliminación de tiempos muertos según formato (`9:16` vs. `16:9`)"
+        },
+        {
+          "lesson_id": "2.3",
+          "title": "Selección e inserción inteligente de *B-roll* (metraje real, gráficos y apoyo con IA) para sostener atención"
+        },
+        {
+          "lesson_id": "2.4",
+          "title": "Control del ritmo visual mediante variación de escala (*punch-in*), *J-cut/L-cut* y lectura de curvas de retención"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "02_MODULO_2",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "03_MODULO_3",
+      "number": 3,
+      "title": "Audio Profesional y Subtítulos Automatizados con IA",
+      "duration": "2 horas",
+      "description": "Aplicar limpieza vocal, mezcla normalizada, música adaptativa y subtítulos accesibles con IA para producir video digital claro, legal y listo para publicación multiplataforma.",
+      "lessons": [
+        {
+          "lesson_id": "3.1",
+          "title": "Limpieza y mejora de voz con IA (reducción de ruido, eco de cuarto, aislamiento vocal y prevención del efecto «robótico»)"
+        },
+        {
+          "lesson_id": "3.2",
+          "title": "Balance de audio, compresión suave, *ducking* y normalización real (`ITU-R BS.1770` / `EBU R128`, `-14 LUFS` social vs. `-16/-23 LUFS`, `-1.0 dBTP`, `48 kHz`)"
+        },
+        {
+          "lesson_id": "3.3",
+          "title": "Selección y edición de música adaptativa con IA (*auto-remix*, ajuste de duración, licencias seguras y *Creative Commons*)"
+        },
+        {
+          "lesson_id": "3.4",
+          "title": "Subtítulos dinámicos automatizados, revisión ortográfica humana, zonas seguras `9:16` / `16:9` y accesibilidad `W3C WAI`"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "03_MODULO_3",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "04_MODULO_4",
+      "number": 4,
+      "title": "Color, Efectos Visuales y Reencuadre Inteligente",
+      "duration": "2 horas",
+      "description": "Aplicar corrección de color, recorte inteligente, reencuadre automático y restauración visual con IA para elevar consistencia estética sin artefactos de sobre-procesamiento.",
+      "lessons": [
+        {
+          "lesson_id": "4.1",
+          "title": "Corrección de color asistida por IA (balance de blancos, exposición, *Color Match* entre cámaras y consistencia natural de piel)"
+        },
+        {
+          "lesson_id": "4.2",
+          "title": "Recorte de fondo y rotoscopia inteligente sin pantalla verde (*Magic Mask* en DaVinci, *Auto Cutout* en CapCut, máscaras de seguimiento)"
+        },
+        {
+          "lesson_id": "4.3",
+          "title": "Reencuadre automático `16:9 → 9:16` (*Auto Reframe* / *Smart Reframe*): seguimiento de rostro, corrección de cortes incómodos y márgenes móviles"
+        },
+        {
+          "lesson_id": "4.4",
+          "title": "Mejora de resolución (*upscaling*), reducción de ruido visual y estabilización inteligente sin artefactos de sobre-procesamiento"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "04_MODULO_4",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "05_MODULO_5",
+      "number": 5,
+      "title": "Exportación Profesional y Flujo de Entrega Rápido",
+      "duration": "2 horas",
+      "description": "Configurar exportaciones limpias sin pérdida visible, auditar la calidad cuadro por cuadro y automatizar salidas multiplataforma listas para publicación inmediata.",
+      "lessons": [
+        {
+          "lesson_id": "5.1",
+          "title": "Códecs, contenedores, resolución y tasa de fotogramas (`MP4`, `H.264`/`H.265`, `AAC`, `48 kHz`, `24/30/60 fps`) sin pérdida visible"
+        },
+        {
+          "lesson_id": "5.2",
+          "title": "Configuración exacta de *bitrate* según plataforma (TikTok, Instagram Reels, YouTube Shorts, YouTube `16:9` 1080p/4K y anuncios)"
+        },
+        {
+          "lesson_id": "5.3",
+          "title": "Control de calidad final (QC) cuadro por cuadro: picos de audio, desfase labial, errores de subtítulos, zonas seguras y compresión móvil"
+        },
+        {
+          "lesson_id": "5.4",
+          "title": "Automatización de versiones multiplataforma, *presets* de exportación y empaquetado rápido para entrega profesional"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "05_MODULO_5",
+        "questions_count": 10
+      }
+    },
+    {
+      "module_id": "06_MODULO_6",
+      "number": 6,
+      "title": "Flujo Integral, Transparencia IA y Gestión de Proyectos de Edición",
+      "duration": "2 horas",
+      "description": "Integrar un flujo completo con IA, optimizar retención mediante pruebas A/B, aplicar transparencia ética y licencias, y respaldar proyectos de forma escalable.",
+      "lessons": [
+        {
+          "lesson_id": "6.1",
+          "title": "Integración de un *pipeline* completo (de archivo bruto a master + versiones verticales) optimizando tiempo y revisiones"
+        },
+        {
+          "lesson_id": "6.2",
+          "title": "Pruebas A/B de ganchos, portadas y versiones cortas para optimizar retención real con datos"
+        },
+        {
+          "lesson_id": "6.3",
+          "title": "Ética, divulgación transparente de IA (**C2PA**, TikTok, YouTube, Meta) y licencias de música/metraje (**Creative Commons**, uso comercial)"
+        },
+        {
+          "lesson_id": "6.4",
+          "title": "Archivo escalable, respaldo en regla 3-2-1, nomenclatura limpia y documentación de criterios para clientes o canales propios"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "06_MODULO_6",
+        "questions_count": 10
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "1.1",
+      "module_id": "01_MODULO_1",
+      "title": "Organización profesional de metraje, proxies, nomenclatura y carpetas antes de editar"
+    },
+    {
+      "lesson_id": "1.2",
+      "module_id": "01_MODULO_1",
+      "title": "Edición basada en texto (estilo Descript / Premiere Pro Text-Based Editing) para armar cortes maestros rápido"
+    },
+    {
+      "lesson_id": "1.3",
+      "module_id": "01_MODULO_1",
+      "title": "Eliminación automática de silencios, muletillas y tomas falsas sin cortar respiraciones naturales"
+    },
+    {
+      "lesson_id": "1.4",
+      "module_id": "01_MODULO_1",
+      "title": "Preparación de la línea de tiempo (*timeline*), pistas ordenadas y plantillas reutilizables para proyectos de 2026"
+    },
+    {
+      "lesson_id": "2.1",
+      "module_id": "02_MODULO_2",
+      "title": "Estructura del gancho en los primeros 3 segundos: apertura visual, sonora y verbal con intención"
+    },
+    {
+      "lesson_id": "2.2",
+      "module_id": "02_MODULO_2",
+      "title": "Cortes dinámicos, ritmo de montaje y eliminación de tiempos muertos según formato (`9:16` vs. `16:9`)"
+    },
+    {
+      "lesson_id": "2.3",
+      "module_id": "02_MODULO_2",
+      "title": "Selección e inserción inteligente de *B-roll* (metraje real, gráficos y apoyo con IA) para sostener atención"
+    },
+    {
+      "lesson_id": "2.4",
+      "module_id": "02_MODULO_2",
+      "title": "Control del ritmo visual mediante variación de escala (*punch-in*), *J-cut/L-cut* y lectura de curvas de retención"
+    },
+    {
+      "lesson_id": "3.1",
+      "module_id": "03_MODULO_3",
+      "title": "Limpieza y mejora de voz con IA (reducción de ruido, eco de cuarto, aislamiento vocal y prevención del efecto «robótico»)"
+    },
+    {
+      "lesson_id": "3.2",
+      "module_id": "03_MODULO_3",
+      "title": "Balance de audio, compresión suave, *ducking* y normalización real (`ITU-R BS.1770` / `EBU R128`, `-14 LUFS` social vs. `-16/-23 LUFS`, `-1.0 dBTP`, `48 kHz`)"
+    },
+    {
+      "lesson_id": "3.3",
+      "module_id": "03_MODULO_3",
+      "title": "Selección y edición de música adaptativa con IA (*auto-remix*, ajuste de duración, licencias seguras y *Creative Commons*)"
+    },
+    {
+      "lesson_id": "3.4",
+      "module_id": "03_MODULO_3",
+      "title": "Subtítulos dinámicos automatizados, revisión ortográfica humana, zonas seguras `9:16` / `16:9` y accesibilidad `W3C WAI`"
+    },
+    {
+      "lesson_id": "4.1",
+      "module_id": "04_MODULO_4",
+      "title": "Corrección de color asistida por IA (balance de blancos, exposición, *Color Match* entre cámaras y consistencia natural de piel)"
+    },
+    {
+      "lesson_id": "4.2",
+      "module_id": "04_MODULO_4",
+      "title": "Recorte de fondo y rotoscopia inteligente sin pantalla verde (*Magic Mask* en DaVinci, *Auto Cutout* en CapCut, máscaras de seguimiento)"
+    },
+    {
+      "lesson_id": "4.3",
+      "module_id": "04_MODULO_4",
+      "title": "Reencuadre automático `16:9 → 9:16` (*Auto Reframe* / *Smart Reframe*): seguimiento de rostro, corrección de cortes incómodos y márgenes móviles"
+    },
+    {
+      "lesson_id": "4.4",
+      "module_id": "04_MODULO_4",
+      "title": "Mejora de resolución (*upscaling*), reducción de ruido visual y estabilización inteligente sin artefactos de sobre-procesamiento"
+    },
+    {
+      "lesson_id": "5.1",
+      "module_id": "05_MODULO_5",
+      "title": "Códecs, contenedores, resolución y tasa de fotogramas (`MP4`, `H.264`/`H.265`, `AAC`, `48 kHz`, `24/30/60 fps`) sin pérdida visible"
+    },
+    {
+      "lesson_id": "5.2",
+      "module_id": "05_MODULO_5",
+      "title": "Configuración exacta de *bitrate* según plataforma (TikTok, Instagram Reels, YouTube Shorts, YouTube `16:9` 1080p/4K y anuncios)"
+    },
+    {
+      "lesson_id": "5.3",
+      "module_id": "05_MODULO_5",
+      "title": "Control de calidad final (QC) cuadro por cuadro: picos de audio, desfase labial, errores de subtítulos, zonas seguras y compresión móvil"
+    },
+    {
+      "lesson_id": "5.4",
+      "module_id": "05_MODULO_5",
+      "title": "Automatización de versiones multiplataforma, *presets* de exportación y empaquetado rápido para entrega profesional"
+    },
+    {
+      "lesson_id": "6.1",
+      "module_id": "06_MODULO_6",
+      "title": "Integración de un *pipeline* completo (de archivo bruto a master + versiones verticales) optimizando tiempo y revisiones"
+    },
+    {
+      "lesson_id": "6.2",
+      "module_id": "06_MODULO_6",
+      "title": "Pruebas A/B de ganchos, portadas y versiones cortas para optimizar retención real con datos"
+    },
+    {
+      "lesson_id": "6.3",
+      "module_id": "06_MODULO_6",
+      "title": "Ética, divulgación transparente de IA (**C2PA**, TikTok, YouTube, Meta) y licencias de música/metraje (**Creative Commons**, uso comercial)"
+    },
+    {
+      "lesson_id": "6.4",
+      "module_id": "06_MODULO_6",
+      "title": "Archivo escalable, respaldo en regla 3-2-1, nomenclatura limpia y documentación de criterios para clientes o canales propios"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Auto Cutout / Rotoscopia IA",
+      "definition": "Recorte automático del sujeto principal sin pantalla verde mediante segmentación de video en tiempo real (presente en CapCut, DaVinci Resolve *Magic Mask* y Premiere Pro)."
+    },
+    {
+      "term": "Auto Reframe (Smart Reframe)",
+      "definition": "Herramienta que convierte secuencias horizontales (`16:9`) a verticales (`9:16`) o cuadradas siguiendo automáticamente al sujeto con *keyframes* editables."
+    },
+    {
+      "term": "Auto-Remix (Música adaptativa)",
+      "definition": "Ajuste automático de la duración de una pista musical conservando compases, estructura y cierre limpio sin cortes bruscos."
+    },
+    {
+      "term": "Bitrate (Tasa de bits)",
+      "definition": "Cantidad de datos de video procesados por segundo (Mbps); controla el equilibrio entre nitidez frente a la compresión de plataformas y peso del archivo."
+    },
+    {
+      "term": "B-Roll inteligente",
+      "definition": "Planos complementarios (tomas de apoyo, gráficos o recursos contextuales) que ilustran la voz en off y ocultan cortes en la imagen principal."
+    },
+    {
+      "term": "C2PA (Content Credentials)",
+      "definition": "Estándar abierto de metadatos firmados criptográficamente que documenta el origen e historial de edición de un archivo audiovisual."
+    },
+    {
+      "term": "Códec (`H.264` / `H.265` / `AAC`)",
+      "definition": "Algoritmo que comprime y descomprime video y audio; `H.264` + `AAC 48 kHz` dentro de `.MP4` es el estándar de mayor compatibilidad en web."
+    },
+    {
+      "term": "Color Match",
+      "definition": "Igualación automática o asistida de balance de blancos, contraste y tonos de piel entre clips grabados con distintas cámaras o luces."
+    },
+    {
+      "term": "Corte en acción / Jump cut",
+      "definition": "Transición rápida dentro del mismo encuadre; útil para dinamismo si se acompaña de variación de escala (*punch-in*) o *B-roll*."
+    },
+    {
+      "term": "dBTP (Decibels True Peak)",
+      "definition": "Límite de pico real del audio; fijar `-1.0 dBTP` evita distorsión entre muestras durante la compresión hacia AAC/Opus."
+    },
+    {
+      "term": "Ducking",
+      "definition": "Reducción controlada del volumen musical (`-24` a `-32 dB` debajo de la voz) para garantizar inteligibilidad en altavoces de teléfono."
+    },
+    {
+      "term": "EBU R128 / ITU-R BS.1770",
+      "definition": "Estándares internacionales de medición de sonoridad percibida (`LUFS`), base técnica para calibrar mezclas digitales hacia `-14 LUFS`."
+    },
+    {
+      "term": "Edición basada en texto (Text-Based Editing)",
+      "definition": "Flujo donde el editor selecciona, reordena y elimina fragmentos del video editando directamente su transcripción automática."
+    },
+    {
+      "term": "Feather (Suavizado de borde)",
+      "definition": "Difuminado sutil del contorno de una máscara o recorte para integrar naturalmente al sujeto sobre el fondo."
+    },
+    {
+      "term": "FPS (Frames Per Second)",
+      "definition": "Fotogramas mostrados cada segundo (`24 fps` cinematográfico, `30 fps` digital estándar, `60 fps` alta fluidez para movimiento rápido)."
+    },
+    {
+      "term": "Gancho (0–3 s)",
+      "definition": "Apertura visual, verbal y sonora inmediata diseñada para detener el desplazamiento y presentar la promesa del video."
+    },
+    {
+      "term": "J-Cut y L-Cut",
+      "definition": "Cortes asincrónicos donde el audio del siguiente plano entra antes de su imagen (*J-cut*) o el audio actual continúa sobre el nuevo plano (*L-cut*)."
+    },
+    {
+      "term": "Línea de tiempo (Timeline)",
+      "definition": "Espacio principal de montaje donde se organizan pistas de video, *B-roll*, títulos, voz, efectos y música."
+    },
+    {
+      "term": "LUFS (Loudness Units relative to Full Scale)",
+      "definition": "Medida de sonoridad integrada percibida; objetivo habitual en redes sociales y YouTube: `-14 LUFS`."
+    },
+    {
+      "term": "Nomenclatura de archivos",
+      "definition": "Convención ordenada (ej. `AAAA-MM-DD_Proyecto_Formato_v01.mp4`) que evita confusiones entre borradores y masters finales."
+    },
+    {
+      "term": "Padding de silencio",
+      "definition": "Margen breve (`80–150 ms`) conservado alrededor de cada frase al borrar pausas automáticamente para evitar cortes robóticos."
+    },
+    {
+      "term": "Preset de exportación",
+      "definition": "Configuración guardada de resolución, códec, *bitrate* y audio para entregar múltiples formatos sin recalibrar cada vez."
+    },
+    {
+      "term": "Proxy",
+      "definition": "Copia temporal de baja resolución vinculada al archivo original `4K` para lograr edición fluida en computadoras ligeras."
+    },
+    {
+      "term": "Punch-in",
+      "definition": "Acercamiento digital ligero (`10–15 %`) sobre un plano para enfatizar una idea o suavizar un corte directo."
+    },
+    {
+      "term": "QC (Quality Control)",
+      "definition": "Revisión final completa del archivo exportado (audio, sincronía labial, subtítulos, zonas seguras y artefactos) antes de publicar."
+    },
+    {
+      "term": "Regla de respaldo `3-2-1`",
+      "definition": "Conservar 3 copias de tus archivos, en 2 tipos de almacenamiento distintos, con 1 copia fuera de sitio o en la nube."
+    },
+    {
+      "term": "Upscaling IA",
+      "definition": "Incremento inteligente de resolución asistido por algoritmos; debe dosificarse para no generar texturas enceradas o halos artificiales."
+    },
+    {
+      "term": "Zona segura (`9:16` / `16:9`)",
+      "definition": "Área central libre de elementos de interfaz de cada plataforma donde deben ubicarse rostros, títulos y subtítulos."
+    }
+  ],
+  "references": [
+    {
+      "citation": "Blackmagic Design. DaVinci Resolve Official Training. https://www.blackmagicdesign.com/products/davinciresolve/training",
+      "title": "DaVinci Resolve Official Training",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training"
+    },
+    {
+      "citation": "Adobe Learn. Creative Cloud Tutorials (Premiere Pro, Audio & Color). https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+      "title": "Creative Cloud Tutorials (Premiere Pro, Audio & Color)",
+      "url": "https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+    },
+    {
+      "citation": "Descript Help Center. Text-Based Video Editing & Studio Sound. https://help.descript.com/",
+      "title": "Text-Based Video Editing & Studio Sound",
+      "url": "https://help.descript.com/"
+    },
+    {
+      "citation": "CapCut Official. CapCut Editing & AI Features. https://www.capcut.com/",
+      "title": "CapCut Editing & AI Features",
+      "url": "https://www.capcut.com/"
+    },
+    {
+      "citation": "Audacity Team. Audacity Reference Manual. https://manual.audacityteam.org/",
+      "title": "Audacity Reference Manual",
+      "url": "https://manual.audacityteam.org/"
+    },
+    {
+      "citation": "YouTube Help (Google). Recommended upload encoding settings. https://support.google.com/youtube/answer/1722171",
+      "title": "Recommended upload encoding settings",
+      "url": "https://support.google.com/youtube/answer/1722171"
+    },
+    {
+      "citation": "YouTube Help (Google). Disclosing altered or synthetic content. https://support.google.com/youtube/",
+      "title": "Disclosing altered or synthetic content",
+      "url": "https://support.google.com/youtube/"
+    },
+    {
+      "citation": "TikTok Support. About AI-generated content. https://support.tiktok.com/",
+      "title": "About AI-generated content",
+      "url": "https://support.tiktok.com/"
+    },
+    {
+      "citation": "Meta Business Help Center. About AI info on ads and media. https://www.facebook.com/business/help/",
+      "title": "About AI info on ads and media",
+      "url": "https://www.facebook.com/business/help/"
+    },
+    {
+      "citation": "C2PA Specification. Content Credentials Open Technical Spec. https://spec.c2pa.org/",
+      "title": "Content Credentials Open Technical Spec",
+      "url": "https://spec.c2pa.org/"
+    },
+    {
+      "citation": "C2PA Portal. Coalition for Content Provenance. https://c2pa.org/",
+      "title": "Coalition for Content Provenance",
+      "url": "https://c2pa.org/"
+    },
+    {
+      "citation": "W3C WAI. Making Audio and Video Media Accessible. https://www.w3.org/WAI/media/av/",
+      "title": "Making Audio and Video Media Accessible",
+      "url": "https://www.w3.org/WAI/media/av/"
+    },
+    {
+      "citation": "Creative Commons. About CC Licenses. https://creativecommons.org/share-your-work/cclicenses/",
+      "title": "About CC Licenses",
+      "url": "https://creativecommons.org/share-your-work/cclicenses/"
+    },
+    {
+      "citation": "Pixar in a Box / Khan Academy. The Art of Storytelling. https://www.khanacademy.org/computing/pixar/storytelling",
+      "title": "The Art of Storytelling",
+      "url": "https://www.khanacademy.org/computing/pixar/storytelling"
+    },
+    {
+      "citation": "U.S. Copyright Office. Copyright and AI — Part 2 (2025). https://www.copyright.gov/ai/",
+      "title": "Copyright and AI — Part 2 (2025)",
+      "url": "https://www.copyright.gov/ai/"
+    },
+    {
+      "citation": "WIPO / OMPI. Intellectual Property and AI. https://www.wipo.int/",
+      "title": "Intellectual Property and AI",
+      "url": "https://www.wipo.int/"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "01_MODULO_1",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "02_MODULO_2",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "03_MODULO_3",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "04_MODULO_4",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "05_MODULO_5",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "06_MODULO_6",
+      "type": "module_quiz",
+      "questions_count": 10
+    },
+    {
+      "id": "EXAMEN_FINAL",
+      "type": "final_quiz",
+      "questions_count": 10
+    }
+  ]
+}

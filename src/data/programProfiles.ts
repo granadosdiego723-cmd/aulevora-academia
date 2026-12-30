@@ -58,6 +58,37 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       },
     ],
   },
+  'AU-NV-101': {
+    code: 'AU-NV-101',
+    disciplineTag: 'Micro-Novelas Fotorrealistas con IA',
+    accentVariant: 'blue',
+    heroFocus: 'Crea miniseries verticales fotorrealistas costumbristas/surrealistas con rostros estables, voces regionales y estructura Parte 1 / Parte 2.',
+    deliverableLabel: 'Miniserie vertical episódica lista para publicar',
+    transferablePrinciple:
+      'La retención episódica nace del contraste entre entorno cotidiano realista y conflicto absurdo, sostenido con vestuario ancla, planos individuales para lip-sync y cortes J/L.',
+    tools: [
+      {
+        name: 'ChatGPT / Gemini',
+        tier: 'Gratuita con límites',
+        role: 'Biblia de serie, escaleta de 4 tiempos y diálogos locales naturales.',
+      },
+      {
+        name: 'Runway Gen-4 References / generadores con semilla',
+        tier: 'Gratuita con límites',
+        role: 'Character Sheets consistentes, vestuario ancla e iluminación fotorrealista 9:16.',
+      },
+      {
+        name: 'ElevenLabs / voz propia (Speech-to-Speech)',
+        tier: 'Gratuita con límites',
+        role: 'Voces fijas regionales, actuación híbrida STS y lip-sync limpio.',
+      },
+      {
+        name: 'DaVinci Resolve / Audacity / CapCut',
+        tier: 'Gratuita',
+        role: 'Cortes J/L, capas ambientales/foley, mezcla -14 LUFS y subtítulos en zona segura.',
+      },
+    ],
+  },
   'AU-DS-101': {
     code: 'AU-DS-101',
     disciplineTag: 'Comunicación y Diseño Visual',
@@ -89,35 +120,36 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
       },
     ],
   },
-  'AU-SA-101': {
-    code: 'AU-SA-101',
-    disciplineTag: 'Series Animadas y Narrativa Episódica',
+  'AU-EV-101': {
+    code: 'AU-EV-101',
+    disciplineTag: 'Postproducción y Edición con IA',
     accentVariant: 'red',
     heroFocus:
-      'Crea micro-series animadas verticales por capítulos (tipo frutinovelas): personajes fijos, cliffhangers, voces expresivas y lip-sync.',
-    deliverableLabel: 'Mini-temporada vertical de capítulos animados',
+      'Transforma metraje real en piezas dinámicas con edición basada en texto, audio limpio, subtítulos, color y exportación multiplataforma.',
+    deliverableLabel: 'Pipeline de edición con IA y master multiplataforma',
     transferablePrinciple:
-      'El éxito de una serie corta depende de personajes contrastados, continuidad entre capítulos, voces distintas y claridad de audio antes que de efectos complejos.',
+      'La IA acelera cortes, limpieza y subtítulos, pero el ritmo narrativo, el criterio de retención y el control de calidad humano definen el acabado profesional.',
     tools: [
       {
-        name: 'ChatGPT / Gemini',
+        name: 'CapCut',
         tier: 'Gratuita con límites',
-        role: 'Biblia de temporada, escaleta de 6 capítulos y guiones cortos con acotaciones.',
+        role: 'Auto Cutout, subtítulos dinámicos y flujo rápido vertical 9:16.',
       },
       {
-        name: 'Generadores de imagen IA',
-        tier: 'Gratuita con límites',
-        role: 'Hojas de personaje (turnaround), expresiones clave y locaciones fijas.',
+        name: 'DaVinci Resolve',
+        tier: 'Gratuita',
+        role: 'Organización, proxies, corrección de color, Fairlight y presets de exportación.',
       },
       {
-        name: 'ElevenLabs / voz propia',
-        tier: 'Gratuita con límites',
-        role: 'Casting vocal contrastado y líneas numeradas por episodio.',
+        name: 'Premiere Pro (funciones IA)',
+        tier: 'De pago (con alternativa gratuita)',
+        role: 'Text-Based Editing, Auto Reframe, Remix musical y mejora vocal.',
+        alternative: 'DaVinci Resolve (edición y audio gratuitos).',
       },
       {
-        name: 'CapCut / DaVinci Resolve',
+        name: 'Descript',
         tier: 'Gratuita con límites',
-        role: 'Montaje seriado, zoom dramático, subtítulos por personaje y cortinillas.',
+        role: 'Edición basada en transcripción, borrado de silencios/muletillas y Studio Sound.',
       },
     ],
   },

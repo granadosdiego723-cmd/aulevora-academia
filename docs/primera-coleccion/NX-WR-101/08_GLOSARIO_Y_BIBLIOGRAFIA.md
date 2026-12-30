@@ -67,3 +67,17 @@
 2. **Lee como escritor:** Cada vez que termines una novela que te haya atrapado, anota en media página cómo presentó su premisa, qué deseaba el protagonista, cómo dosificó las pistas y por qué te importó el final.
 3. **Crea un círculo pequeño de lectura humana:** Intercambia borradores revisados con dos o tres lectores de confianza; ninguna herramienta de IA reemplaza la reacción emocional genuina de un lector real.
 4. **Mantén viva tu libreta de semillas:** Apunta frases escuchadas en la calle, oficios curiosos y preguntas *"¿Y si...?"* que alimentarán tus próximos proyectos literarios con tu propia mirada.
+
+---
+
+## 4. Fuentes complementarias verificadas (actualización 2026-12-30)
+
+| # | Institución / Recurso | Ámbito | URL oficial verificada |
+| :-: | :--- | :--- | :--- |
+| 11 | **U.S. Copyright Office** | *Copyright and AI — Part 2: Copyrightability* (autoría humana en obras híbridas) | https://www.copyright.gov/ai/ |
+| 12 | **WIPO / OMPI** | Propiedad intelectual e inteligencia artificial (referencia internacional e INDAUTOR) | https://www.wipo.int/ |
+| 13 | **Cámara de Diputados — México** | Ley Federal del Derecho de Autor (LFDA) | https://www.diputados.gob.mx/LeyesBiblio/ref/lfda.htm |
+| 14 | **Biblioteca Virtual Miguel de Cervantes** | Clásicos de literatura española e hispanoamericana | https://www.cervantesvirtual.com/ |
+| 15 | **Enciclopedia de la Literatura en México (ELEM)** | Contexto literario, autores y géneros en español | https://www.elem.mx/ |
+| 16 | **LibreOffice Documentation** | Guía oficial gratuita de maquetación y estilos editoriales | https://books.libreoffice.org/ |
+| 17 | **Creative Commons** | Licencias abiertas y atribución correcta en publicación independiente | https://creativecommons.org/share-your-work/cclicenses/ |

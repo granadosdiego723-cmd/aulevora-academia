@@ -1,0 +1,569 @@
+{
+  "schema_version": "2.0",
+  "course_id": "med-micro-novelas-ia",
+  "internal_code": "NX-NV-101",
+  "course_code": "AU-NV-101",
+  "title": "Producción de Micro-Novelas y Series Virales con IA (Formato Episódico)",
+  "school": "AULEVORA Media & Production",
+  "school_id": "media-production",
+  "area": "Micro-Novelas Fotorrealistas, Costumbrismo Surrealista y Narrativa Episódica Vertical",
+  "level": "AULEVORA 01 — STARTER",
+  "modality": "100 % Asíncrona",
+  "price_mxn": 250,
+  "duration_hours": 12,
+  "description": "Diseña, produce y publica una miniserie vertical con personajes recurrentes, consistencia visual, doblaje expresivo y estructura de capítulos (\"Parte 1 / Parte 2\") optimizada para retención en TikTok y Reels.",
+  "prerequisites": [
+    "No se requieren conocimientos previos de cine, actuación profesional ni suscripciones de pago obligatorias."
+  ],
+  "objectives": [
+    "Comprender la lógica dramática, cultural y de retención de las micro-novelas fotorrealistas costumbristas y surrealistas, para construir la arquitectura narrativa de una serie episódica viable: gancho de apertura, triángulo de arquetipos opuestos y locaciones fijas reconocibles.",
+    "Dominar el diseño de hojas de personaje, la orquestación de referencias visuales modernas y la fotografía doméstica vertical (`9:16`) para mantener rostros, vestuarios, iluminación y locaciones coherentes a lo largo de escenas y capítulos generados con IA.",
+    "Redactar guiones episódicos de 45 a 60 segundos para micro-novelas fotorrealistas de tono costumbrista y surrealista con inteligencia artificial, aplicando una estructura de cuatro tiempos calibrada para retención vertical, diálogos cortos con modismos naturales de raíz mexicana y latinoamericana, disparadores visuales dentro de escena y cierres honestos orientados a la conversación comunitaria y la continuidad hacia una Parte 2.",
+    "Transformar fotogramas clave consistentes de micro-novelas fotorrealistas en secuencias animadas fluidas mediante flujos *Image-to-Video*, redactando *prompts* de movimiento precisos que separen acción del sujeto y movimiento de cámara, alternando escalas televisivas clásicas, rescatando errores frecuentes sin agotar créditos y asegurando continuidad de dirección, luz y ritmo entre clips consecutivos.",
+    "Construir la identidad sonora fotorrealista de una micro-novela episódica mediante voces sintéticas consistentes y éticas, actuación vocal transformada por *Speech-to-Speech*, sincronización labial limpia en plano único y diseño de capas sonoras costumbristas que sostengan la verosimilitud dramática y cómica de cada episodio.",
+    "Ensamblar, normalizar, subtitular, empaquetar y publicar episodios verticales `9:16` de una micro-novela con IA aplicando ritmo ágil de edición, accesibilidad visual en zonas seguras, auditoría crítica de retención, etiquetado transparente de contenido sintético, respeto a los criterios vigentes de autoría y un calendario semanal sostenible."
+  ],
+  "modules": [
+    {
+      "module_id": "01_MODULO_1",
+      "number": 1,
+      "title": "Anatomía del Formato «Novela Viral con IA» y Creación del Universo",
+      "duration": "2 horas",
+      "description": "Comprender la lógica dramática, cultural y de retención de las micro-novelas fotorrealistas costumbristas y surrealistas, para construir la arquitectura narrativa de una serie episódica viable: gancho de apertura, triángulo de arquetipos opuestos y locaciones fijas reconocibles.",
+      "lessons": [
+        {
+          "lesson_id": "1.1",
+          "title": "Por qué las micro-novelas costumbristas y surrealistas retienen más que los clips aislados"
+        },
+        {
+          "lesson_id": "1.2",
+          "title": "La fórmula del gancho episódico (premisa en 3 s + conflicto inmediato + corte en suspenso)"
+        },
+        {
+          "lesson_id": "1.3",
+          "title": "Creación de la Biblia de Serie: 2 a 3 arquetipos opuestos (matriarca fuerte, ingenuo/comelón, vecino/esposo escéptico)"
+        },
+        {
+          "lesson_id": "1.4",
+          "title": "Elección y fijación de 1 a 2 locaciones reconocibles (sala rústica, patio, cocina)"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "01_MODULO_1",
+        "questions_count": 5
+      }
+    },
+    {
+      "module_id": "02_MODULO_2",
+      "number": 2,
+      "title": "Consistencia de Personajes y Escenarios (Sin que Cambien de Cara)",
+      "duration": "2 horas",
+      "description": "Dominar el diseño de hojas de personaje, la orquestación de referencias visuales modernas y la fotografía doméstica vertical (`9:16`) para mantener rostros, vestuarios, iluminación y locaciones coherentes a lo largo de escenas y capítulos generados con IA.",
+      "lessons": [
+        {
+          "lesson_id": "2.1",
+          "title": "Hojas de personaje (*Character Sheets*): frontal, perfil, expresiones base (enojo, asombro, burla) y vestuario ancla (mandil, vestido, camisa fija)"
+        },
+        {
+          "lesson_id": "2.2",
+          "title": "Referencias de personaje (*Character Reference*, *Style Reference*, semillas bloqueadas y LoRAs ligeros) en flujos 2026"
+        },
+        {
+          "lesson_id": "2.3",
+          "title": "Coherencia de iluminación, textura fotorrealista y encuadre vertical `9:16` para evitar aspecto «plástico» de IA"
+        },
+        {
+          "lesson_id": "2.4",
+          "title": "Diagnóstico visual y control de calidad de continuidad entre escenas y capítulos"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "02_MODULO_2",
+        "questions_count": 5
+      }
+    },
+    {
+      "module_id": "03_MODULO_3",
+      "number": 3,
+      "title": "Guionismo Episódico, Humor Local y Disparadores Narrativos",
+      "duration": "2 horas",
+      "description": "Redactar guiones episódicos de 45 a 60 segundos para micro-novelas fotorrealistas de tono costumbrista y surrealista con inteligencia artificial, aplicando una estructura de cuatro tiempos calibrada para retención vertical, diálogos cortos con modismos naturales de raíz mexicana y latinoamericana, disparadores visuales dentro de escena y cierres honestos orientados a la conversación comunitaria y la continuidad hacia una Parte 2.",
+      "lessons": [
+        {
+          "lesson_id": "3.1",
+          "title": "Estructura de guion de 45–60 s en 4 tiempos: Gancho (0–3 s) → Detonante (3–15 s) → Escalada (15–45 s) → Remate / «Parte 2» (45–60 s)"
+        },
+        {
+          "lesson_id": "3.2",
+          "title": "Diálogos cortos, naturales y con modismos locales sin sonar a traducción robótica"
+        },
+        {
+          "lesson_id": "3.3",
+          "title": "Disparadores visuales dentro de escena (TV vieja con «Noticia de Última Hora» absurda, objeto inesperado, visita sobrenatural cotidiana)"
+        },
+        {
+          "lesson_id": "3.4",
+          "title": "Escritura orientada a comentarios (*comment-bait* honesto): dilemas cotidianos, preguntas abiertas y puente a la Parte 2"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "03_MODULO_3",
+        "questions_count": 5
+      }
+    },
+    {
+      "module_id": "04_MODULO_4",
+      "number": 4,
+      "title": "Animación de Escenas (Image-to-Video) y Continuidad Cinematográfica",
+      "duration": "2 horas",
+      "description": "Transformar fotogramas clave consistentes de micro-novelas fotorrealistas en secuencias animadas fluidas mediante flujos *Image-to-Video*, redactando *prompts* de movimiento precisos que separen acción del sujeto y movimiento de cámara, alternando escalas televisivas clásicas, rescatando errores frecuentes sin agotar créditos y asegurando continuidad de dirección, luz y ritmo entre clips consecutivos.",
+      "lessons": [
+        {
+          "lesson_id": "4.1",
+          "title": "Prompts de movimiento controlados: separar acción del sujeto (señalar, comer, voltear a la TV) de movimiento de cámara (fija documental, ligero *zoom in* dramático, plano-contraplano)"
+        },
+        {
+          "lesson_id": "4.2",
+          "title": "Control televisivo de escalas: plano general (ubicación), plano medio (diálogo) y primer plano (remate cómico)"
+        },
+        {
+          "lesson_id": "4.3",
+          "title": "Diagnóstico y rescate de errores frecuentes en video IA (manos extrañas, objetos que desaparecen, física rota) sin quemar créditos"
+        },
+        {
+          "lesson_id": "4.4",
+          "title": "Flujo de continuidad entre clips consecutivos (raccord de dirección, luz, ritmo y corte desde el mejor fotograma)"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "04_MODULO_4",
+        "questions_count": 5
+      }
+    },
+    {
+      "module_id": "05_MODULO_5",
+      "number": 5,
+      "title": "Voces Regionales, Sincronización Labial (Lip-Sync) y Diseño Sonoro",
+      "duration": "2 horas",
+      "description": "Construir la identidad sonora fotorrealista de una micro-novela episódica mediante voces sintéticas consistentes y éticas, actuación vocal transformada por *Speech-to-Speech*, sincronización labial limpia en plano único y diseño de capas sonoras costumbristas que sostengan la verosimilitud dramática y cómica de cada episodio.",
+      "lessons": [
+        {
+          "lesson_id": "5.1",
+          "title": "Diseño de voces fijas con IA (edad, rasposidad, velocidad, emoción y acentos regionales sin caricaturizar) vs. consentimiento ético"
+        },
+        {
+          "lesson_id": "5.2",
+          "title": "Técnica híbrida *Speech-to-Speech* (grabar tu actuación con el celular y transformarla en la voz del personaje) vs. *Text-to-Speech*"
+        },
+        {
+          "lesson_id": "5.3",
+          "title": "*Lip-Sync* limpio sobre clips realistas (evitando dos personajes hablando a la vez en el mismo plano para no confundir al modelo)"
+        },
+        {
+          "lesson_id": "5.4",
+          "title": "Capas sonoras que venden realismo (grillos, tele vieja sonando, cocina, *foley* puntual y silencios estratégicos antes del remate)"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "05_MODULO_5",
+        "questions_count": 5
+      }
+    },
+    {
+      "module_id": "06_MODULO_6",
+      "number": 6,
+      "title": "Montaje, Subtítulos de Retención y Estrategia de Serie Viral",
+      "duration": "2 horas",
+      "description": "Ensamblar, normalizar, subtitular, empaquetar y publicar episodios verticales `9:16` de una micro-novela con IA aplicando ritmo ágil de edición, accesibilidad visual en zonas seguras, auditoría crítica de retención, etiquetado transparente de contenido sintético, respeto a los criterios vigentes de autoría y un calendario semanal sostenible.",
+      "lessons": [
+        {
+          "lesson_id": "6.1",
+          "title": "Edición de ritmo ágil: eliminar pausas muertas, cortes *J-cut/L-cut* y normalización práctica (`-14 LUFS`, `-1.0 dBTP`, `48 kHz`)"
+        },
+        {
+          "lesson_id": "6.2",
+          "title": "Subtítulos legibles de retención y zonas seguras `9:16` (TikTok/Reels/Shorts, pautas W3C WAI)"
+        },
+        {
+          "lesson_id": "6.3",
+          "title": "Empaquetado episódico: listas de reproducción (*Playlists*), numeración «Parte 1 / Parte 2», auditoría de caídas en 0–3 s"
+        },
+        {
+          "lesson_id": "6.4",
+          "title": "Etiquetado transparente de contenido generado por IA (TikTok, YouTube, Meta, **C2PA**), derechos de autor (**USCO Part 2 / SCJN Amparo Directo 6/2025 – INDAUTOR**) y calendario sostenible (2–3 episodios/semana)"
+        }
+      ],
+      "quiz": {
+        "quiz_id": "06_MODULO_6",
+        "questions_count": 5
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "lesson_id": "1.1",
+      "module_id": "01_MODULO_1",
+      "title": "Por qué las micro-novelas costumbristas y surrealistas retienen más que los clips aislados"
+    },
+    {
+      "lesson_id": "1.2",
+      "module_id": "01_MODULO_1",
+      "title": "La fórmula del gancho episódico (premisa en 3 s + conflicto inmediato + corte en suspenso)"
+    },
+    {
+      "lesson_id": "1.3",
+      "module_id": "01_MODULO_1",
+      "title": "Creación de la Biblia de Serie: 2 a 3 arquetipos opuestos (matriarca fuerte, ingenuo/comelón, vecino/esposo escéptico)"
+    },
+    {
+      "lesson_id": "1.4",
+      "module_id": "01_MODULO_1",
+      "title": "Elección y fijación de 1 a 2 locaciones reconocibles (sala rústica, patio, cocina)"
+    },
+    {
+      "lesson_id": "2.1",
+      "module_id": "02_MODULO_2",
+      "title": "Hojas de personaje (*Character Sheets*): frontal, perfil, expresiones base (enojo, asombro, burla) y vestuario ancla (mandil, vestido, camisa fija)"
+    },
+    {
+      "lesson_id": "2.2",
+      "module_id": "02_MODULO_2",
+      "title": "Referencias de personaje (*Character Reference*, *Style Reference*, semillas bloqueadas y LoRAs ligeros) en flujos 2026"
+    },
+    {
+      "lesson_id": "2.3",
+      "module_id": "02_MODULO_2",
+      "title": "Coherencia de iluminación, textura fotorrealista y encuadre vertical `9:16` para evitar aspecto «plástico» de IA"
+    },
+    {
+      "lesson_id": "2.4",
+      "module_id": "02_MODULO_2",
+      "title": "Diagnóstico visual y control de calidad de continuidad entre escenas y capítulos"
+    },
+    {
+      "lesson_id": "3.1",
+      "module_id": "03_MODULO_3",
+      "title": "Estructura de guion de 45–60 s en 4 tiempos: Gancho (0–3 s) → Detonante (3–15 s) → Escalada (15–45 s) → Remate / «Parte 2» (45–60 s)"
+    },
+    {
+      "lesson_id": "3.2",
+      "module_id": "03_MODULO_3",
+      "title": "Diálogos cortos, naturales y con modismos locales sin sonar a traducción robótica"
+    },
+    {
+      "lesson_id": "3.3",
+      "module_id": "03_MODULO_3",
+      "title": "Disparadores visuales dentro de escena (TV vieja con «Noticia de Última Hora» absurda, objeto inesperado, visita sobrenatural cotidiana)"
+    },
+    {
+      "lesson_id": "3.4",
+      "module_id": "03_MODULO_3",
+      "title": "Escritura orientada a comentarios (*comment-bait* honesto): dilemas cotidianos, preguntas abiertas y puente a la Parte 2"
+    },
+    {
+      "lesson_id": "4.1",
+      "module_id": "04_MODULO_4",
+      "title": "Prompts de movimiento controlados: separar acción del sujeto (señalar, comer, voltear a la TV) de movimiento de cámara (fija documental, ligero *zoom in* dramático, plano-contraplano)"
+    },
+    {
+      "lesson_id": "4.2",
+      "module_id": "04_MODULO_4",
+      "title": "Control televisivo de escalas: plano general (ubicación), plano medio (diálogo) y primer plano (remate cómico)"
+    },
+    {
+      "lesson_id": "4.3",
+      "module_id": "04_MODULO_4",
+      "title": "Diagnóstico y rescate de errores frecuentes en video IA (manos extrañas, objetos que desaparecen, física rota) sin quemar créditos"
+    },
+    {
+      "lesson_id": "4.4",
+      "module_id": "04_MODULO_4",
+      "title": "Flujo de continuidad entre clips consecutivos (raccord de dirección, luz, ritmo y corte desde el mejor fotograma)"
+    },
+    {
+      "lesson_id": "5.1",
+      "module_id": "05_MODULO_5",
+      "title": "Diseño de voces fijas con IA (edad, rasposidad, velocidad, emoción y acentos regionales sin caricaturizar) vs. consentimiento ético"
+    },
+    {
+      "lesson_id": "5.2",
+      "module_id": "05_MODULO_5",
+      "title": "Técnica híbrida *Speech-to-Speech* (grabar tu actuación con el celular y transformarla en la voz del personaje) vs. *Text-to-Speech*"
+    },
+    {
+      "lesson_id": "5.3",
+      "module_id": "05_MODULO_5",
+      "title": "*Lip-Sync* limpio sobre clips realistas (evitando dos personajes hablando a la vez en el mismo plano para no confundir al modelo)"
+    },
+    {
+      "lesson_id": "5.4",
+      "module_id": "05_MODULO_5",
+      "title": "Capas sonoras que venden realismo (grillos, tele vieja sonando, cocina, *foley* puntual y silencios estratégicos antes del remate)"
+    },
+    {
+      "lesson_id": "6.1",
+      "module_id": "06_MODULO_6",
+      "title": "Edición de ritmo ágil: eliminar pausas muertas, cortes *J-cut/L-cut* y normalización práctica (`-14 LUFS`, `-1.0 dBTP`, `48 kHz`)"
+    },
+    {
+      "lesson_id": "6.2",
+      "module_id": "06_MODULO_6",
+      "title": "Subtítulos legibles de retención y zonas seguras `9:16` (TikTok/Reels/Shorts, pautas W3C WAI)"
+    },
+    {
+      "lesson_id": "6.3",
+      "module_id": "06_MODULO_6",
+      "title": "Empaquetado episódico: listas de reproducción (*Playlists*), numeración «Parte 1 / Parte 2», auditoría de caídas en 0–3 s"
+    },
+    {
+      "lesson_id": "6.4",
+      "module_id": "06_MODULO_6",
+      "title": "Etiquetado transparente de contenido generado por IA (TikTok, YouTube, Meta, **C2PA**), derechos de autor (**USCO Part 2 / SCJN Amparo Directo 6/2025 – INDAUTOR**) y calendario sostenible (2–3 episodios/semana)"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Biblia de serie",
+      "definition": "Documento operativo que fija arquetipos, relaciones, vestuario ancla, tono vocal y locaciones recurrentes para preservar coherencia entre capítulos."
+    },
+    {
+      "term": "C2PA (Content Credentials)",
+      "definition": "Estándar técnico abierto de metadatos firmados criptográficamente que acredita origen e historial de edición digital; leído automáticamente por plataformas como TikTok y Meta."
+    },
+    {
+      "term": "Character Reference (Referencia de personaje)",
+      "definition": "Imagen base limpia usada por generadores actuales para fijar rasgos faciales y corporales al cambiar de pose o acción."
+    },
+    {
+      "term": "Character Sheet (Hoja de personaje)",
+      "definition": "Lámina con vistas frontal, perfil/tres cuartos y expresiones base (enojo, asombro, burla) sobre fondo neutro que sirve como ancla de continuidad."
+    },
+    {
+      "term": "Cliffhanger",
+      "definition": "Cierre en punto de tensión o pregunta emocional pendiente que impulsa el regreso hacia la «Parte 2»."
+    },
+    {
+      "term": "Comment-bait honesto",
+      "definition": "Estrategia de escritura que plantea un dilema cotidiano o situación identificable para motivar comentarios genuinos sin engaños."
+    },
+    {
+      "term": "Costumbrismo surrealista",
+      "definition": "Enfoque narrativo que inserta un hecho absurdo o sobrenatural dentro de una escena cotidiana sumamente realista y tratada con naturalidad."
+    },
+    {
+      "term": "dBTP (Decibels True Peak)",
+      "definition": "Límite de pico real del audio; `-1.0 dBTP` evita distorsión entre muestras al comprimir hacia AAC/Opus."
+    },
+    {
+      "term": "Disparador narrativo visual",
+      "definition": "Elemento concreto dentro del encuadre (ej. televisor antiguo con «Noticia de Última Hora», carta, visita inesperada) que detona el conflicto en segundos."
+    },
+    {
+      "term": "Ducking",
+      "definition": "Atenuación automática o manual de música y ambiente (`-24` a `-32 dB` bajo diálogo) para proteger claridad vocal en móvil."
+    },
+    {
+      "term": "EBU R128 / ITU-R BS.1770",
+      "definition": "Normativas de medición de sonoridad percibida (`LUFS`); base para ajustar mezclas digitales verticales hacia `-14 LUFS`."
+    },
+    {
+      "term": "Foley",
+      "definition": "Efectos de sonido cotidianos grabados o añadidos (taza, cuchara, pasos, puerta de madera) que anclan el realismo físico de escenas generadas con IA."
+    },
+    {
+      "term": "Gancho episódico (0–3 s)",
+      "definition": "Arranque visual y verbal inmediato que presenta premisa y conflicto antes de que el espectador deslice."
+    },
+    {
+      "term": "Image-to-Video",
+      "definition": "Técnica que anima una imagen consistente previamente aprobada separando la acción del sujeto del movimiento de cámara."
+    },
+    {
+      "term": "J-cut y L-cut",
+      "definition": "Cortes asincrónicos donde el audio entra antes que la imagen (*J-cut*) o permanece sobre el plano siguiente (*L-cut*) para lograr fluidez conversacional."
+    },
+    {
+      "term": "Lip-sync en plano individual",
+      "definition": "Sincronización labial aplicada a un solo hablante visible por clip (mediante plano-contraplano) para evitar artefactos faciales."
+    },
+    {
+      "term": "Locación fija",
+      "definition": "Uno o dos escenarios recurrentes (cocina, sala rústica, patio) que identifican al instante el universo de la novela."
+    },
+    {
+      "term": "LoRA ligero / Semilla bloqueada",
+      "definition": "Mecanismos de control visual que estabilizan rasgos, estilo o vestuario en flujos generativos de imagen compatibles."
+    },
+    {
+      "term": "LUFS (Loudness Units relative to Full Scale)",
+      "definition": "Unidad estándar de volumen integrado percibido; objetivo habitual para TikTok, Reels y Shorts: `-14 LUFS`."
+    },
+    {
+      "term": "Modismo natural",
+      "definition": "Giro regional cotidiano empleado con medida para que el diálogo suene humano y cercano, nunca a traducción literal o robótica."
+    },
+    {
+      "term": "Plano-contraplano",
+      "definition": "Alternancia de encuadres complementarios que muestra a cada hablante por separado respetando dirección de mirada."
+    },
+    {
+      "term": "Playlist de serie",
+      "definition": "Lista de reproducción ordenada en TikTok o Reels que agrupa «Parte 1», «Parte 2», «Parte 3» para consumo continuo (*binge*)."
+    },
+    {
+      "term": "Semilla (Seed)",
+      "definition": "Número que inicializa el ruido aleatorio en algunos generadores de imagen; fijarla ayuda a reproducir composición o iluminación similar."
+    },
+    {
+      "term": "Speech-to-Speech (STS)",
+      "definition": "Transformación de una actuación grabada con voz propia hacia el timbre de un personaje sintético conservando pausas, intención y acento."
+    },
+    {
+      "term": "Vestuario ancla",
+      "definition": "Prenda distintiva y constante (ej. mandil, camisa o vestido fijo) que mantiene la identidad inmediata del personaje incluso en planos medios o abiertos."
+    },
+    {
+      "term": "Zona segura `9:16`",
+      "definition": "Región central despejada de la pantalla vertical libre de botones laterales, nombre de cuenta y descripción."
+    }
+  ],
+  "references": [
+    {
+      "citation": "Pixar in a Box / Khan Academy. The Art of Storytelling. https://www.khanacademy.org/computing/pixar/storytelling",
+      "title": "The Art of Storytelling",
+      "url": "https://www.khanacademy.org/computing/pixar/storytelling"
+    },
+    {
+      "citation": "Frank Thomas & Ollie Johnston. The Illusion of Life. https://www.frankanollie.com/",
+      "title": "The Illusion of Life",
+      "url": "https://www.frankanollie.com/"
+    },
+    {
+      "citation": "Runway Academy & Docs. Gen-4 References & Act-Two. https://academy.runwayml.com/",
+      "title": "Gen-4 References & Act-Two",
+      "url": "https://academy.runwayml.com/"
+    },
+    {
+      "citation": "Google DeepMind. Veo — Generative Video Overview. https://deepmind.google/technologies/veo/",
+      "title": "Veo — Generative Video Overview",
+      "url": "https://deepmind.google/technologies/veo/"
+    },
+    {
+      "citation": "ElevenLabs Documentation. Voice Design, Speech-to-Speech & Audio Tags. https://elevenlabs.io/docs",
+      "title": "Voice Design, Speech-to-Speech & Audio Tags",
+      "url": "https://elevenlabs.io/docs"
+    },
+    {
+      "citation": "OpenAI Help Center. Prompt Engineering & Safety Practices. https://help.openai.com/",
+      "title": "Prompt Engineering & Safety Practices",
+      "url": "https://help.openai.com/"
+    },
+    {
+      "citation": "Adobe Learn. Creative Cloud Tutorials. https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+      "title": "Creative Cloud Tutorials",
+      "url": "https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+    },
+    {
+      "citation": "Blackmagic Design. DaVinci Resolve Official Training. https://www.blackmagicdesign.com/products/davinciresolve/training",
+      "title": "DaVinci Resolve Official Training",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training"
+    },
+    {
+      "citation": "Audacity Team. Audacity Reference Manual. https://manual.audacityteam.org/",
+      "title": "Audacity Reference Manual",
+      "url": "https://manual.audacityteam.org/"
+    },
+    {
+      "citation": "YouTube Help (Google). Recommended upload encoding settings. https://support.google.com/youtube/answer/1722171",
+      "title": "Recommended upload encoding settings",
+      "url": "https://support.google.com/youtube/answer/1722171"
+    },
+    {
+      "citation": "YouTube Help (Google). Disclosing altered or synthetic content. https://support.google.com/youtube/",
+      "title": "Disclosing altered or synthetic content",
+      "url": "https://support.google.com/youtube/"
+    },
+    {
+      "citation": "TikTok Support. About AI-generated content. https://support.tiktok.com/",
+      "title": "About AI-generated content",
+      "url": "https://support.tiktok.com/"
+    },
+    {
+      "citation": "Meta Business Help Center. About AI info on ads and media. https://www.facebook.com/business/help/",
+      "title": "About AI info on ads and media",
+      "url": "https://www.facebook.com/business/help/"
+    },
+    {
+      "citation": "C2PA. Content Credentials Specification. https://spec.c2pa.org/",
+      "title": "Content Credentials Specification",
+      "url": "https://spec.c2pa.org/"
+    },
+    {
+      "citation": "C2PA Portal. Coalition for Content Provenance. https://c2pa.org/",
+      "title": "Coalition for Content Provenance",
+      "url": "https://c2pa.org/"
+    },
+    {
+      "citation": "W3C WAI. Making Audio and Video Media Accessible. https://www.w3.org/WAI/media/av/",
+      "title": "Making Audio and Video Media Accessible",
+      "url": "https://www.w3.org/WAI/media/av/"
+    },
+    {
+      "citation": "Creative Commons. About CC Licenses. https://creativecommons.org/share-your-work/cclicenses/",
+      "title": "About CC Licenses",
+      "url": "https://creativecommons.org/share-your-work/cclicenses/"
+    },
+    {
+      "citation": "U.S. Copyright Office. Copyright and AI — Part 2: Copyrightability (2025). https://www.copyright.gov/ai/",
+      "title": "Copyright and AI — Part 2: Copyrightability (2025)",
+      "url": "https://www.copyright.gov/ai/"
+    },
+    {
+      "citation": "WIPO / OMPI. IP and AI (contexto SCJN Amparo Directo 6/2025 / INDAUTOR). https://www.wipo.int/",
+      "title": "IP and AI (contexto SCJN Amparo Directo 6/2025 / INDAUTOR)",
+      "url": "https://www.wipo.int/"
+    },
+    {
+      "citation": "UNESCO. Recommendation on the Ethics of AI. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+      "title": "Recommendation on the Ethics of AI",
+      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "01_MODULO_1",
+      "type": "module_quiz",
+      "questions_count": 5
+    },
+    {
+      "id": "02_MODULO_2",
+      "type": "module_quiz",
+      "questions_count": 5
+    },
+    {
+      "id": "03_MODULO_3",
+      "type": "module_quiz",
+      "questions_count": 5
+    },
+    {
+      "id": "04_MODULO_4",
+      "type": "module_quiz",
+      "questions_count": 5
+    },
+    {
+      "id": "05_MODULO_5",
+      "type": "module_quiz",
+      "questions_count": 5
+    },
+    {
+      "id": "06_MODULO_6",
+      "type": "module_quiz",
+      "questions_count": 5
+    },
+    {
+      "id": "EXAMEN_FINAL",
+      "type": "final_quiz",
+      "questions_count": 10
+    }
+  ]
+}

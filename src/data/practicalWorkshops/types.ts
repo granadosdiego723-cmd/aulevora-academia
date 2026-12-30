@@ -45,7 +45,7 @@ export interface WorkshopFeaturedArtifact {
 
 export interface PracticalWorkshopConfig {
   id: string;
-  courseCode: CollectionCourseCode | 'NX-DS-101';
+  courseCode: CollectionCourseCode | 'NX-DS-101' | 'NX-ED-101';
   officialAuCode: string;
   courseTitle: string;
   curricularPlacement: string;

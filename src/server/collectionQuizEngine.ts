@@ -9,6 +9,7 @@ export const COLLECTION_ROOT = path.resolve(__dirname, '../../docs/primera-colec
 
 export const ORDERED_COURSE_CODES = [
   'NX-AI-101',
+  'NX-NV-101',
   'NX-DS-101',
   'NX-MP-101',
   'NX-BI-103',
@@ -17,7 +18,7 @@ export const ORDERED_COURSE_CODES = [
   'NX-AV-101',
   'NX-TK-101',
   'NX-LR-101',
-  'NX-SA-101',
+  'NX-EV-101',
 ] as const;
 
 export type CollectionCourseCode = (typeof ORDERED_COURSE_CODES)[number];
@@ -52,6 +53,7 @@ export type QuizOptionLetter = 'A' | 'B' | 'C' | 'D';
 
 export const COLLECTION_TO_CATALOG_ID: Record<CollectionCourseCode, string> = {
   'NX-AI-101': 'ai-intro-ia-cero',
+  'NX-NV-101': 'med-micro-novelas-ia',
   'NX-DS-101': 'des-intro-diseno-grafico',
   'NX-MP-101': 'med-edicion-principiantes',
   'NX-BI-103': 'biz-marketing-principiantes',
@@ -60,11 +62,12 @@ export const COLLECTION_TO_CATALOG_ID: Record<CollectionCourseCode, string> = {
   'NX-AV-101': 'med-videos-ia-cero',
   'NX-TK-101': 'ai-tiktok-ia',
   'NX-LR-101': 'lit-literatura-redaccion-ia',
-  'NX-SA-101': 'med-series-animadas-ia',
+  'NX-EV-101': 'med-edicion-video-ia',
 };
 
 export const COURSE_MODULE_COUNTS: Record<CollectionCourseCode, number> = {
   'NX-AI-101': 6,
+  'NX-NV-101': 6,
   'NX-DS-101': 6,
   'NX-MP-101': 6,
   'NX-BI-103': 6,
@@ -73,11 +76,12 @@ export const COURSE_MODULE_COUNTS: Record<CollectionCourseCode, number> = {
   'NX-AV-101': 6,
   'NX-TK-101': 6,
   'NX-LR-101': 6,
-  'NX-SA-101': 6,
+  'NX-EV-101': 6,
 };
 
 export const OFFICIAL_AU_CODES: Record<CollectionCourseCode, string> = {
   'NX-AI-101': 'AU-AI-101',
+  'NX-NV-101': 'AU-NV-101',
   'NX-DS-101': 'AU-DS-101',
   'NX-MP-101': 'AU-MP-101',
   'NX-BI-103': 'AU-BI-103',
@@ -86,7 +90,7 @@ export const OFFICIAL_AU_CODES: Record<CollectionCourseCode, string> = {
   'NX-AV-101': 'AU-AV-101',
   'NX-TK-101': 'AU-TK-101',
   'NX-LR-101': 'AU-LR-101',
-  'NX-SA-101': 'AU-SA-101',
+  'NX-EV-101': 'AU-EV-101',
 };
 
 export function getExpectedQuizQuestionCount(
@@ -94,7 +98,7 @@ export function getExpectedQuizQuestionCount(
   quizId: CollectionQuizId
 ): number {
   if (quizId === 'EXAMEN_FINAL') return 20;
-  return courseCode === 'NX-LR-101' || courseCode === 'NX-TK-101' || courseCode === 'NX-SA-101'
+  return courseCode === 'NX-LR-101' || courseCode === 'NX-TK-101' || courseCode === 'NX-EV-101'
     ? 10
     : 5;
 }

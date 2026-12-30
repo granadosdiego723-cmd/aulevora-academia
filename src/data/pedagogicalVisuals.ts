@@ -193,6 +193,68 @@ export const COURSE_PEDAGOGICAL_KITS: Record<CollectionCourseCode, CoursePedagog
     },
   },
 
+  'NX-NV-101': {
+    courseCode: 'NX-NV-101',
+    diagramId: 'video_storyboard',
+    diagramTitle: 'Arquitectura de una micro-novela fotorrealista con IA',
+    diagramSubtitle: 'Del costumbrismo surrealista y vestuario ancla al corte J/L en 9:16',
+    diagramTakeaways: [
+      'Contrasta 1–2 locaciones cotidianas muy realistas con un hecho absurdo tratado con naturalidad.',
+      'Bloquea Character Sheet, vestuario ancla e iluminación antes de animar en Image-to-Video.',
+      'Separa hablantes en plano-contraplano para lip-sync limpio y usa cortes J/L + foley doméstico.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Una vecindad en una sola cámara',
+      concept: 'Locaciones fijas y continuidad episódica',
+      everydayImage: 'En las telenovelas clásicas, casi toda la tensión ocurre en la misma cocina o patio con vestuario reconocible.',
+      explanation: 'Mantener 1–2 escenarios cotidianos fijos ahorra créditos, estabiliza la luz y hace que la audiencia identifique la serie en el primer segundo.',
+      limitNote: 'Límite: la locación se repite, pero el conflicto, el disparador y la reacción deben escalar en cada capítulo.',
+    },
+    comparison: {
+      title: 'Clip aislado «plástico» vs. Micro-novela costumbrista consistente',
+      scenario: 'Quieres enganchar espectadores que pidan «Parte 2» en comentarios.',
+      wrongLabel: 'Escenas inconexas con estética artificial',
+      wrongExample: 'Piel ultra lisa, cambia de ropa y de cocina en cada toma, dos personas hablando en el mismo lip-sync.',
+      wrongWhy: 'Rompe la verosimilitud, confunde al modelo de labios y provoca abandono inmediato.',
+      rightLabel: 'Episodio continuo y realista',
+      rightExample: 'Doña Martha con mandil azul fijo en cocina rústica cálida, tele vieja dando noticia absurda y corte J/L en cliffhanger.',
+      rightWhy: 'Sostiene identidad inmediata, naturalidad vocal y hábito de seguimiento por listas de reproducción.',
+    },
+    flashcards: [
+      { front: '¿Qué es el vestuario ancla?', back: 'Una prenda fija distintiva (mandil, vestido, camisa) que estabiliza identidad visual entre planos y episodios.', hint: 'Identidad que no cambia.' },
+      { front: '¿Por qué usar Speech-to-Speech (STS)?', back: 'Conserva tu acento, pausas y picardía grabados con el celular al transformarlos en la voz del personaje.', hint: 'Actuación real + timbre sintético.' },
+      { front: '¿Qué es un corte J-cut?', back: 'El audio de la siguiente escena entra un instante antes que su imagen para agilizar el diálogo.', hint: 'Audio primero, imagen después.' },
+    ],
+    orderActivity: {
+      title: 'Ordena el flujo de producción de una micro-novela con IA',
+      instruction: 'Secuencia las etapas desde la idea hasta la publicación episódica.',
+      correctOrder: [
+        { id: 'nv-1', text: 'Crear Biblia de Serie, arquetipos opuestos y 1–2 locaciones fijas.' },
+        { id: 'nv-2', text: 'Generar Character Sheets con vestuario ancla e iluminación fotorrealista 9:16.' },
+        { id: 'nv-3', text: 'Escribir guion de 4 tiempos (45–60 s) con modismos locales y animar plano a plano.' },
+        { id: 'nv-4', text: 'Aplicar Speech-to-Speech, lip-sync individual, foley, cortes J/L y etiqueta IA.' },
+      ],
+      successExplanation: 'Correcto: bloquear universo y referencias antes de animar ahorra créditos y sostiene continuidad real.',
+    },
+    classifyActivity: {
+      title: 'Clasifica cada elemento técnico de la micro-novela',
+      instruction: 'Distingue qué pertenece al control visual y qué al audio/montaje.',
+      categories: ['Continuidad visual', 'Audio y montaje'],
+      items: [
+        { id: 'nvc1', item: 'Vestuario ancla (mandil azul fijo) y referencia de iluminación cálida.', correctCategory: 'Continuidad visual', explanation: 'Garantiza que el personaje y la cocina no cambien entre planos ni episodios.' },
+        { id: 'nvc2', item: 'Corte J-cut y mezcla de diálogo hacia -14 LUFS con foley doméstico.', correctCategory: 'Audio y montaje', explanation: 'Vende realismo físico y acelera la transición entre réplicas.' },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el fallo de consistencia',
+      scenario: 'En el Plano 1 la protagonista lleva mandil azul bajo luz cálida; en el Plano 2 aparece con suéter morado bajo luz blanca de estudio y dos bocas moviéndose mal.',
+      options: [
+        { id: 'nv-e1', label: 'Falta música electrónica más fuerte.', isError: false, explanation: 'La música no corrige cambios de vestuario, iluminación ni errores de lip-sync.' },
+        { id: 'nv-e2', label: 'No se fijó vestuario ancla/iluminación ni se usó plano-contraplano (1 hablante por clip).', isError: true, explanation: '¡Exacto! Referencias bloqueadas + un solo hablante visible resuelven ambos fallos.' },
+      ],
+    },
+  },
+
   'NX-DS-101': {
     courseCode: 'NX-DS-101',
     diagramId: 'design_hierarchy',
@@ -306,65 +368,64 @@ export const COURSE_PEDAGOGICAL_KITS: Record<CollectionCourseCode, CoursePedagog
     },
   },
 
-  'NX-SA-101': {
-    courseCode: 'NX-SA-101',
-    diagramId: 'design_hierarchy',
-    diagramTitle: 'Estructura de una micro-serie animada (Frutinovela)',
-    diagramSubtitle: 'Del elenco fijo y el cliffhanger al montaje vertical seriado',
+  'NX-EV-101': {
+    courseCode: 'NX-EV-101',
+    diagramId: 'video_storyboard',
+    diagramTitle: 'Pipeline de edición asistida por IA (30 % teoría / 70 % práctica)',
+    diagramSubtitle: 'De metraje bruto y edición basada en texto a entrega multiplataforma',
     diagramTakeaways: [
-      'Usa 2 a 4 personajes opuestos con ancla visual y firma verbal reconocible.',
-      'Mantén 2 o 3 escenarios fijos y separa Bloque Fijo / Bloque Variable en tus prompts.',
-      'Combina lip-sync focal con planos de reacción y subtítulos en zona segura.',
+      'Organiza carpetas y proxies antes de abrir la línea de tiempo; arma el corte maestro por texto.',
+      'Limpia voz moderadamente (40–65 %), normaliza a -14 LUFS / -1.0 dBTP y aplica subtítulos W3C WAI.',
+      'Revisa manualmente keyframes de Auto Reframe y realiza QC completo en móvil antes de exportar.',
     ],
     analogy: {
-      title: 'Analogía visual: Un set de comedia clásica',
-      concept: 'Biblia de serie y escenarios fijos',
-      everydayImage: 'En una sitcom, casi todo ocurre en el mismo café o sala con 3 o 4 personajes inolvidables.',
-      explanation: 'Mantener pocas locaciones y rasgos fijos permite reconocer la serie al instante y ahorra horas de producción.',
-      limitNote: 'Límite: no repitas el mismo conflicto plano; haz evolucionar secretos y relaciones.',
+      title: 'Analogía visual: Un asistente de montaje rápido',
+      concept: 'Edición asistida vs. reemplazo de criterio',
+      everydayImage: 'La IA prepara y ordena la mesa de trabajo (corta silencios, transcribe, limpia ruido), pero tú decides el ritmo y qué se queda.',
+      explanation: 'Combinar automatización en tareas repetitivas con criterio humano en ritmo y narrativa multiplica la velocidad sin sacrificar calidad.',
+      limitNote: 'Límite: publicar automáticamente sin revisión humana genera cortes robóticos, errores de subtítulos o encuadres descentrados.',
     },
     comparison: {
-      title: 'Video suelto vs. Micro-serie episódica',
-      scenario: 'Quieres construir una audiencia que regrese cada semana por tus personajes.',
-      wrongLabel: 'Clips aislados sin conexión',
-      wrongExample: 'Cambiar personajes, voces y estilo visual en cada publicación.',
-      wrongWhy: 'El público no recuerda quién es quién ni tiene motivos para seguir la historia.',
-      rightLabel: 'Mini-temporada con continuidad',
-      rightExample: 'Elenco fijo, 3 escenarios constantes, gancho en 0–3 s y cierre con «Continuará...».',
-      rightWhy: 'Crea reconocimiento inmediato y hábito de retorno capítulo tras capítulo.',
+      title: 'Exportación sin pipeline vs. Flujo profesional con IA (2026)',
+      scenario: 'Debes convertir una entrevista horizontal de 20 min en 3 Reels verticales.',
+      wrongLabel: 'Edición improvisada y sin QC',
+      wrongExample: 'Pausas largas, voz con eco, música tapando el diálogo, Auto Reframe oscilante y subtítulos tapados por botones.',
+      wrongWhy: 'Causa abandono en los primeros 3 segundos y da aspecto descuidado.',
+      rightLabel: 'Pipeline estructurado con IA + revisión humana',
+      rightExample: 'Corte por texto con padding 100 ms, voz limpia -14 LUFS, ducking -26 dB, pantalla dividida y subtítulos en zona segura 9:16.',
+      rightWhy: 'Sostiene atención móvil y permite reutilizar presets para entregar en minutos.',
     },
     flashcards: [
-      { front: '¿Qué es un ancla visual?', back: 'Un accesorio o color fijo que ayuda a reconocer al personaje entre capítulos.', hint: 'Continuidad de elenco.' },
-      { front: '¿Qué es la regla de un gesto?', back: 'Pedir una sola micro-acción por clip imagen-a-video para evitar deformaciones.', hint: 'Animación limpia.' },
-      { front: '¿Qué es un cliffhanger limpio?', back: 'Cerrar resolviendo el micro-momento pero abriendo una pregunta concreta hacia la Parte siguiente.', hint: 'Retención seriada.' },
+      { front: '¿Qué es el padding al borrar silencios?', back: 'Un margen breve (80–150 ms) antes y después de cada frase para conservar respiraciones naturales.', hint: 'Evita cortes robóticos.' },
+      { front: '¿Por qué usar proxies en 4K?', back: 'Son copias ligeras temporales para editar fluido sin perder la calidad original al exportar.', hint: 'Rendimiento sin pérdida.' },
+      { front: '¿Qué garantiza la regla 3-2-1?', back: '3 copias del proyecto, en 2 medios distintos y 1 copia fuera del sitio/nube.', hint: 'Respaldo profesional.' },
     ],
     orderActivity: {
-      title: 'Ordena el flujo de un episodio de serie animada',
-      instruction: 'Organiza las etapas de producción por lotes.',
+      title: 'Ordena el pipeline de edición con IA',
+      instruction: 'Secuencia desde la ingesta del archivo bruto hasta la entrega.',
       correctOrder: [
-        { id: 'sa-1', text: 'Escribir guion corto de 4 tiempos con acotaciones de emoción.' },
-        { id: 'sa-2', text: 'Generar imágenes con Bloque Fijo y revisar continuidad de miradas.' },
-        { id: 'sa-3', text: 'Grabar/generar voces contrastantes y animar gestos puntuales.' },
-        { id: 'sa-4', text: 'Montar con subtítulos por personaje, acentos sonoros y etiqueta de IA.' },
+        { id: 'ev-1', text: 'Organizar carpetas, crear proxies y transcribir para corte maestro basado en texto.' },
+        { id: 'ev-2', text: 'Pulir ritmo con gancho 0–3 s, B-roll inteligente, punch-ins y cortes J/L.' },
+        { id: 'ev-3', text: 'Limpiar voz, normalizar a -14 LUFS, adaptar música y revisar subtítulos W3C WAI.' },
+        { id: 'ev-4', text: 'Aplicar Color Match, reencuadre 16:9→9:16, QC final en móvil y exportar con presets.' },
       ],
-      successExplanation: 'Correcto: producir por lotes mantiene la continuidad visual y vocal entre capítulos.',
+      successExplanation: 'Exacto: este orden evita retrabajos costosos en color, audio y subtítulos.',
     },
     classifyActivity: {
-      title: 'Clasifica: Bloque Fijo vs. Bloque Variable',
-      instruction: 'Ubica cada dato del prompt maestro donde corresponde.',
-      categories: ['Bloque Fijo (toda la temporada)', 'Bloque Variable (cambia por plano)'],
+      title: 'Clasifica cada ajuste técnico de postproducción',
+      instruction: 'Asigna cada parámetro al área correcta.',
+      categories: ['Audio y subtítulos', 'Imagen y exportación'],
       items: [
-        { id: 'sa-c1', item: 'Accesorio insignia y color dominante del protagonista.', correctCategory: 'Bloque Fijo (toda la temporada)', explanation: 'Mantiene reconocible al personaje en cada capítulo.' },
-        { id: 'sa-c2', item: 'Emoción facial y dirección de mirada de la escena actual.', correctCategory: 'Bloque Variable (cambia por plano)', explanation: 'Varía según el diálogo y el plano/contraplano.' },
-        { id: 'sa-c3', item: 'Estética 3D estilizada y paleta global de iluminación.', correctCategory: 'Bloque Fijo (toda la temporada)', explanation: 'Unifica visualmente todos los episodios.' },
+        { id: 'evc1', item: 'Ducking de música (-24 a -32 dB) y normalización -14 LUFS / -1.0 dBTP.', correctCategory: 'Audio y subtítulos', explanation: 'Asegura voz clara e inteligible en altavoces de teléfono.' },
+        { id: 'evc2', item: 'MP4/H.264, bitrate 8–14 Mbps para vertical 1080p y revisión de Auto Reframe.', correctCategory: 'Imagen y exportación', explanation: 'Mantiene nitidez y composición tras la compresión de plataformas.' },
       ],
     },
     spotErrorActivity: {
-      title: 'Detecta el error de continuidad',
-      scenario: 'Escena 1: Fresa mira a la derecha. Escena 2 (contraplano): Aguacate también mira a la derecha.',
+      title: 'Detecta el fallo de postproducción',
+      scenario: 'La voz suena metálica/robótica por limpieza al 100 %, los subtítulos tienen nombres mal escritos y el corte se come la primera sílaba.',
       options: [
-        { id: 'sa-e1', label: 'El eje de mirada no se cruza: parece que ambos miran a la pared.', isError: true, explanation: 'En plano y contraplano, las miradas deben oponerse (derecha vs. izquierda).' },
-        { id: 'sa-e2', label: 'Usar subtítulos con buen contraste en zona segura.', isError: false, explanation: 'Eso mejora la legibilidad en móvil.' },
+        { id: 'ev-e1', label: 'Falta subir la saturación de color al máximo.', isError: false, explanation: 'El color no corrige sobre-procesamiento de audio ni errores de transcripción.' },
+        { id: 'ev-e2', label: 'Exceso de reducción de ruido, falta padding (80–150 ms) y faltó revisión humana de subtítulos.', isError: true, explanation: '¡Correcto! Moderar IA y revisar manualmente devuelve calidad natural y profesional.' },
       ],
     },
   },
@@ -1210,6 +1271,16 @@ export const COURSE_DECISION_SIMULATIONS: Record<CollectionCourseCode, DecisionS
       },
     ],
   },
+  'NX-NV-101': {
+    title: 'Rescate de capítulo: Consistencia y Lip-Sync',
+    purpose: 'Elegir el flujo correcto para evitar deriva visual y errores de boca sin quemar créditos.',
+    scenario: 'Una escena de cocina sale perfecta salvo los últimos 0.8 s donde se deforma una mano, y en la toma siguiente hablan dos personajes a la vez en el mismo cuadro.',
+    choices: [
+      { id: 'nv-s1', label: 'Publicar el defecto y pedir que el mismo lip-sync mueva dos bocas simultáneas.', isOptimal: false, feedback: 'Dos hablantes confunden al modelo y la mano deformada rompe el realismo costumbrista.' },
+      { id: 'nv-s2', label: 'Recortar los 0.8 s defectuosos, cubrir con reacción y usar plano-contraplano con un solo hablante por clip.', isOptimal: true, feedback: 'Exacto: ahorra créditos, preserva continuidad y entrega lip-sync limpio y ritmo televisivo.' },
+    ],
+  },
+
   'NX-DS-101': {
     title: 'Auditoría visual: Corrige un cartel saturado',
     purpose: 'Aplicar jerarquía visual, contraste y regla 60-30-10 en una pieza real.',
@@ -1240,35 +1311,16 @@ export const COURSE_DECISION_SIMULATIONS: Record<CollectionCourseCode, DecisionS
       },
     ],
   },
-  'NX-SA-101': {
-    title: 'Auditoría de episodio: Corrige una escena de frutinovela',
-    purpose: 'Aplicar continuidad de mirada, regla de un gesto y subtítulos en zona segura.',
-    scenario:
-      'En el capítulo 2 de tu serie animada, ambos personajes miran al mismo lado al discutir y los subtítulos quedan tapados por la descripción de la app.',
+  'NX-EV-101': {
+    title: 'Rescate rápido: Audio con ruido y Auto Reframe oscilante',
+    purpose: 'Elegir la intervención técnica más efectiva sin destruir la naturalidad del video.',
+    scenario: 'Editas un tutorial 16:9 grabado junto a una ventana ruidosa para convertirlo en Reel 9:16; al activar limpieza al 100 % la voz suena metálica y Auto Reframe brinca entre rostro y pantalla.',
     choices: [
-      {
-        id: 'ds-s1',
-        label: 'Agregar 3 colores neón más y acelerar el audio al doble.',
-        isOptimal: false,
-        feedback: 'Empeora la lectura y rompe la continuidad visual del episodio.',
-      },
-      {
-        id: 'ds-s2',
-        label:
-          'Limpiar el fondo con espacio en blanco (60%), definir 1 título protagonista, 1 dato clave destacado y máximo 2 familias tipográficas con alto contraste.',
-        isOptimal: true,
-        feedback:
-          '¡Decisión de diseño acertada! La jerarquía clara y el espacio negativo guían la mirada al mensaje principal en segundos.',
-      },
-      {
-        id: 'ds-s3',
-        label: 'Reducir los márgenes al mínimo para que quepa todo el texto.',
-        isOptimal: false,
-        feedback:
-          'Eliminar márgenes genera saturación visual; sintetizar el mensaje es siempre mejor que apretar texto.',
-      },
+      { id: 'ev-s1', label: 'Exportar tal cual con limpieza al 100 % y zoom automático oscilante.', isOptimal: false, feedback: 'El timbre robótico y la cámara inestable generan abandono inmediato en los primeros segundos.' },
+      { id: 'ev-s2', label: 'Bajar limpieza vocal a 40–60 %, usar composición dividida fija (pantalla arriba/rostro abajo) y revisar QC en móvil.', isOptimal: true, feedback: 'Exacto: conserva voz humana natural y hace legible tanto la demostración como al hablante.' },
     ],
   },
+
   'NX-MP-101': {
     title: 'Decisión de rodaje: Audio e iluminación con celular',
     purpose: 'Priorizar lo que más impacta la calidad percibida en un video digital.',

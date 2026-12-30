@@ -40,6 +40,13 @@ const COURSES_CONFIG: CourseConfig[] = [
     accentRgb: [37, 99, 235],
   },
   {
+    internalCode: 'NX-NV-101',
+    officialCode: 'AU-NV-101',
+    title: 'Producción de Micro-Novelas y Series Virales con IA',
+    school: 'AULEVORA Media & Production',
+    accentRgb: [14, 165, 233],
+  },
+  {
     internalCode: 'NX-DS-101',
     officialCode: 'AU-DS-101',
     title: 'Fundamentos del Diseño Gráfico desde Cero',
@@ -47,9 +54,9 @@ const COURSES_CONFIG: CourseConfig[] = [
     accentRgb: [2, 132, 199],
   },
   {
-    internalCode: 'NX-SA-101',
-    officialCode: 'AU-SA-101',
-    title: 'Creación de Series Animadas con IA para Redes Sociales',
+    internalCode: 'NX-EV-101',
+    officialCode: 'AU-EV-101',
+    title: 'Edición de Video con Ayuda de IA',
     school: 'AULEVORA Media & Production',
     accentRgb: [234, 88, 12],
   },

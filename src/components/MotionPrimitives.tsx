@@ -146,8 +146,8 @@ export function RevealBlock({
     <motion.div
       initial={initialOffset}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.56, delay, ease: NEXUS_EASE }}
+      viewport={{ once: true, amount: 0.01, margin: '0px 0px 120px 0px' }}
+      transition={{ duration: 0.34, delay: Math.min(delay, 0.16), ease: NEXUS_EASE }}
       className={className}
     >
       {children}

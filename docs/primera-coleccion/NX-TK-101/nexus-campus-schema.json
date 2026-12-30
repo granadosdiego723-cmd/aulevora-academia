@@ -164,19 +164,287 @@
     }
   ],
   "assessments": [
-    { "assessment_id": "diag-01", "type": "diagnostic", "title": "Examen Diagnóstico Inicial", "question_count": 10, "file": "07_EVALUACIONES_Y_PROYECTO.md" },
-    { "assessment_id": "quiz-m1", "type": "module_quiz", "module_id": "m1", "title": "Evaluación del Módulo 1", "question_count": 10, "file": "01_MODULO_1.md" },
-    { "assessment_id": "quiz-m2", "type": "module_quiz", "module_id": "m2", "title": "Evaluación del Módulo 2", "question_count": 10, "file": "02_MODULO_2.md" },
-    { "assessment_id": "quiz-m3", "type": "module_quiz", "module_id": "m3", "title": "Evaluación del Módulo 3", "question_count": 10, "file": "03_MODULO_3.md" },
-    { "assessment_id": "quiz-m4", "type": "module_quiz", "module_id": "m4", "title": "Evaluación del Módulo 4", "question_count": 10, "file": "04_MODULO_4.md" },
-    { "assessment_id": "quiz-m5", "type": "module_quiz", "module_id": "m5", "title": "Evaluación del Módulo 5", "question_count": 10, "file": "05_MODULO_5.md" },
-    { "assessment_id": "quiz-m6", "type": "module_quiz", "module_id": "m6", "title": "Evaluación del Módulo 6", "question_count": 10, "file": "06_MODULO_6.md" },
-    { "assessment_id": "final-exam", "type": "final_exam", "title": "Examen Final de Referencia", "question_count": 20, "file": "07_EVALUACIONES_Y_PROYECTO.md" }
+    {
+      "assessment_id": "diag-01",
+      "type": "diagnostic",
+      "title": "Examen Diagnóstico Inicial",
+      "question_count": 10,
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    },
+    {
+      "assessment_id": "quiz-m1",
+      "type": "module_quiz",
+      "module_id": "m1",
+      "title": "Evaluación del Módulo 1",
+      "question_count": 10,
+      "file": "01_MODULO_1.md"
+    },
+    {
+      "assessment_id": "quiz-m2",
+      "type": "module_quiz",
+      "module_id": "m2",
+      "title": "Evaluación del Módulo 2",
+      "question_count": 10,
+      "file": "02_MODULO_2.md"
+    },
+    {
+      "assessment_id": "quiz-m3",
+      "type": "module_quiz",
+      "module_id": "m3",
+      "title": "Evaluación del Módulo 3",
+      "question_count": 10,
+      "file": "03_MODULO_3.md"
+    },
+    {
+      "assessment_id": "quiz-m4",
+      "type": "module_quiz",
+      "module_id": "m4",
+      "title": "Evaluación del Módulo 4",
+      "question_count": 10,
+      "file": "04_MODULO_4.md"
+    },
+    {
+      "assessment_id": "quiz-m5",
+      "type": "module_quiz",
+      "module_id": "m5",
+      "title": "Evaluación del Módulo 5",
+      "question_count": 10,
+      "file": "05_MODULO_5.md"
+    },
+    {
+      "assessment_id": "quiz-m6",
+      "type": "module_quiz",
+      "module_id": "m6",
+      "title": "Evaluación del Módulo 6",
+      "question_count": 10,
+      "file": "06_MODULO_6.md"
+    },
+    {
+      "assessment_id": "final-exam",
+      "type": "final_exam",
+      "title": "Examen Final de Referencia",
+      "question_count": 20,
+      "file": "07_EVALUACIONES_Y_PROYECTO.md"
+    }
   ],
   "optional_projects": [
-    { "id": "opt-a", "title": "OPCIÓN A — Serie digital de 3 episodios con IA", "mandatory": false },
-    { "id": "opt-b", "title": "OPCIÓN B — Plan operativo de cuenta y analítica en TikTok Studio", "mandatory": false },
-    { "id": "opt-c", "title": "OPCIÓN C — Estrategia de monetización 2027 para México", "mandatory": false }
+    {
+      "id": "opt-a",
+      "title": "OPCIÓN A — Serie digital de 3 episodios con IA",
+      "mandatory": false
+    },
+    {
+      "id": "opt-b",
+      "title": "OPCIÓN B — Plan operativo de cuenta y analítica en TikTok Studio",
+      "mandatory": false
+    },
+    {
+      "id": "opt-c",
+      "title": "OPCIÓN C — Estrategia de monetización 2027 para México",
+      "mandatory": false
+    }
   ],
-  "glossary_file": "08_GLOSARIO_Y_BIBLIOGRAFIA.md"
+  "glossary_file": "08_GLOSARIO_Y_BIBLIOGRAFIA.md",
+  "lessons": [
+    {
+      "lesson_id": "1.1",
+      "module_id": "01_MODULO_1",
+      "title": "Ecosistema de redes sociales y rol estratégico de TikTok"
+    },
+    {
+      "lesson_id": "1.2",
+      "module_id": "01_MODULO_1",
+      "title": "Psicología de las audiencias y comportamiento de consumo móvil"
+    },
+    {
+      "lesson_id": "1.3",
+      "module_id": "01_MODULO_1",
+      "title": "Distribución y principios generales de los algoritmos"
+    },
+    {
+      "lesson_id": "1.4",
+      "module_id": "01_MODULO_1",
+      "title": "Identidad digital, nichos y propuesta de valor"
+    },
+    {
+      "lesson_id": "1.5",
+      "module_id": "01_MODULO_1",
+      "title": "Tendencias, escucha cultural y TikTok Creative Center"
+    },
+    {
+      "lesson_id": "1.6",
+      "module_id": "01_MODULO_1",
+      "title": "Estrategias de contenido y calendario editorial sostenible"
+    },
+    {
+      "lesson_id": "2.1",
+      "module_id": "02_MODULO_2",
+      "title": "Storytelling digital y narrativa en formato corto"
+    },
+    {
+      "lesson_id": "2.2",
+      "module_id": "02_MODULO_2",
+      "title": "Formatos populares de contenido viral (catálogo diverso)"
+    },
+    {
+      "lesson_id": "2.3",
+      "module_id": "02_MODULO_2",
+      "title": "Guionización para TikTok: estructura de tabla práctica"
+    },
+    {
+      "lesson_id": "2.4",
+      "module_id": "02_MODULO_2",
+      "title": "Hooks, cliffhangers, ritmo narrativo y recompensa final"
+    },
+    {
+      "lesson_id": "2.5",
+      "module_id": "02_MODULO_2",
+      "title": "Diseño de contenido seriado y continuidad narrativa"
+    },
+    {
+      "lesson_id": "2.6",
+      "module_id": "02_MODULO_2",
+      "title": "Inteligencia artificial aplicada a la escritura y mejora de guiones"
+    },
+    {
+      "lesson_id": "3.1",
+      "module_id": "03_MODULO_3",
+      "title": "Fundamentos de la IA generativa aplicada a medios visuales"
+    },
+    {
+      "lesson_id": "3.2",
+      "module_id": "03_MODULO_3",
+      "title": "Diseño de personajes digitales y consistencia visual"
+    },
+    {
+      "lesson_id": "3.3",
+      "module_id": "03_MODULO_3",
+      "title": "Escenarios, iluminación y universos digitales coherentes"
+    },
+    {
+      "lesson_id": "3.4",
+      "module_id": "03_MODULO_3",
+      "title": "Ingeniería de prompts visuales en 6 capas"
+    },
+    {
+      "lesson_id": "3.5",
+      "module_id": "03_MODULO_3",
+      "title": "Recursos audiovisuales con IA: animación, lip-sync, voces y SFX"
+    },
+    {
+      "lesson_id": "3.6",
+      "module_id": "03_MODULO_3",
+      "title": "Control de calidad, originalidad y divulgación de contenido sintético"
+    },
+    {
+      "lesson_id": "4.1",
+      "module_id": "04_MODULO_4",
+      "title": "Producción audiovisual vertical y estándares técnicos (`9:16`)"
+    },
+    {
+      "lesson_id": "4.2",
+      "module_id": "04_MODULO_4",
+      "title": "Edición creativa, ritmo visual y subtítulos legibles"
+    },
+    {
+      "lesson_id": "4.3",
+      "module_id": "04_MODULO_4",
+      "title": "Diseño de audio, voz y licencias musicales"
+    },
+    {
+      "lesson_id": "4.4",
+      "module_id": "04_MODULO_4",
+      "title": "Optimización para publicación: portadas, SEO en TikTok, hashtags y CTA"
+    },
+    {
+      "lesson_id": "4.5",
+      "module_id": "04_MODULO_4",
+      "title": "Adaptación multiplataforma (Reels y Shorts) y accesibilidad"
+    },
+    {
+      "lesson_id": "4.6",
+      "module_id": "04_MODULO_4",
+      "title": "Publicación profesional, normas de la comunidad y transparencia"
+    },
+    {
+      "lesson_id": "5.1",
+      "module_id": "05_MODULO_5",
+      "title": "Introducción a TikTok Studio (versión web vs. móvil)"
+    },
+    {
+      "lesson_id": "5.2",
+      "module_id": "05_MODULO_5",
+      "title": "Gestión de contenido, borradores, programación y comentarios"
+    },
+    {
+      "lesson_id": "5.3",
+      "module_id": "05_MODULO_5",
+      "title": "Analítica y estadísticas completas en TikTok Studio"
+    },
+    {
+      "lesson_id": "5.4",
+      "module_id": "05_MODULO_5",
+      "title": "Análisis de audiencias, demografía y horarios activos"
+    },
+    {
+      "lesson_id": "5.5",
+      "module_id": "05_MODULO_5",
+      "title": "Optimización basada en datos y experimentación controlada"
+    },
+    {
+      "lesson_id": "5.6",
+      "module_id": "05_MODULO_5",
+      "title": "Herramientas oficiales complementarias de TikTok"
+    },
+    {
+      "lesson_id": "6.1",
+      "module_id": "06_MODULO_6",
+      "title": "Panorama de la economía de creadores en 2027 (las 4 vías reales)"
+    },
+    {
+      "lesson_id": "6.2",
+      "module_id": "06_MODULO_6",
+      "title": "Programa de Recompensas para Creadores (*Creator Rewards Program*) en México"
+    },
+    {
+      "lesson_id": "6.3",
+      "module_id": "06_MODULO_6",
+      "title": "TikTok LIVE (Regalos virtuales y Suscripciones)"
+    },
+    {
+      "lesson_id": "6.4",
+      "module_id": "06_MODULO_6",
+      "title": "TikTok Series (colecciones de contenido premium)"
+    },
+    {
+      "lesson_id": "6.5",
+      "module_id": "06_MODULO_6",
+      "title": "TikTok One y Creator Marketplace (colaboraciones con marcas)"
+    },
+    {
+      "lesson_id": "6.6",
+      "module_id": "06_MODULO_6",
+      "title": "TikTok Shop y programa de afiliados en México"
+    },
+    {
+      "lesson_id": "6.7",
+      "module_id": "06_MODULO_6",
+      "title": "Monetización externa y ecosistemas propios"
+    },
+    {
+      "lesson_id": "6.8",
+      "module_id": "06_MODULO_6",
+      "title": "Administración económica y obligaciones fiscales generales en México (SAT)"
+    },
+    {
+      "lesson_id": "6.9",
+      "module_id": "06_MODULO_6",
+      "title": "Publicidad, transparencia y derechos de autor en la economía creativa"
+    },
+    {
+      "lesson_id": "6.10",
+      "module_id": "06_MODULO_6",
+      "title": "Plan de monetización 2027 (hoja de ruta realista por etapas)"
+    }
+  ]
 }

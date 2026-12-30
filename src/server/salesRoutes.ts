@@ -569,7 +569,7 @@ export function registerSalesRoutes(app: Express, deps: SalesRouteDeps = {}): vo
           paymentUrl: toFsString(paymentUrl),
           courseId: toFsString(GENERAL_PAYMENT_LINK_DOC_ID),
           courseCode: toFsString(GENERAL_PAYMENT_LINK_COURSE_CODE),
-          courseTitle: toFsString('Enlace General de Pago (9 programas AU)'),
+          courseTitle: toFsString('Enlace General de Pago (11 programas AU)'),
           priceMxn: toFsNumber(Math.round(priceMxn)),
           acceptedMethods: toFsString(acceptedMethods),
           status: toFsString(status),

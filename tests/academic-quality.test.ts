@@ -60,15 +60,15 @@ function collectMarkdownFiles(dir: string): string[] {
   return results.sort();
 }
 
-test('1. All 10 official courses have EXACTLY 6 modules (60 modules total) across schemas, markdown files, and quiz engine', () => {
+test('1. All 11 official courses have EXACTLY 6 modules (66 modules total) across schemas, markdown files, and quiz engine', () => {
   const courseDirs = fs
     .readdirSync(DOCS_ROOT)
     .filter((entry) => fs.statSync(path.join(DOCS_ROOT, entry)).isDirectory())
     .sort();
 
-  assert.equal(courseDirs.length, 10, 'Expected 10 course folders in docs/primera-coleccion');
-  assert.equal(ORDERED_COURSE_CODES.length, 10);
-  assert.equal(courseDirs.includes('NX-ED-101'), false, 'NX-ED-101 must be removed');
+  assert.equal(courseDirs.length, 11, 'Expected 11 course folders in docs/primera-coleccion');
+  assert.equal(ORDERED_COURSE_CODES.length, 11);
+  assert.equal(courseDirs.includes('NX-NV-101'), true, 'NX-NV-101 must be active in the 11-course catalog');
 
   let totalModules = 0;
   for (const code of ORDERED_COURSE_CODES) {
@@ -94,11 +94,11 @@ test('1. All 10 official courses have EXACTLY 6 modules (60 modules total) acros
     }
   }
 
-  assert.equal(totalModules, 60);
+  assert.equal(totalModules, 66);
 });
 
-test('2. Every single one of the 60 modules maps 1:1 to a real, unique, multi-page PDF presentation (8-15 pages)', () => {
-  assert.equal(MODULE_PRESENTATIONS.length, 60, 'Expected exactly 60 PDF presentations');
+test('2. Every single one of the 66 modules maps 1:1 to a real, unique, multi-page PDF presentation (8-15 pages)', () => {
+  assert.equal(MODULE_PRESENTATIONS.length, 66, 'Expected exactly 66 PDF presentations');
 
   const seenFilenames = new Set<string>();
   const seenPublicPaths = new Set<string>();
@@ -274,7 +274,7 @@ test('5. All 73 course Markdown documents render with ZERO leaked raw Markdown a
     }
   }
 
-  assert.equal(mdFiles.length, 91, `Expected 91 .md files under docs/primera-coleccion`);
+  assert.equal(mdFiles.length, 100, `Expected 100 .md files under docs/primera-coleccion`);
   assert.deepEqual(leaks, [], `Found leaked raw Markdown asterisks: ${JSON.stringify(leaks, null, 2)}`);
 });
 
@@ -388,7 +388,7 @@ test('7. Centralized General Payment Link enforces strict 3-tier priority and ne
       checkoutLinks: {},
       generalPaymentLink: null,
     },
-    'AU-SA-101'
+    'AU-EV-101'
   );
   assert.equal(r3, null);
 });

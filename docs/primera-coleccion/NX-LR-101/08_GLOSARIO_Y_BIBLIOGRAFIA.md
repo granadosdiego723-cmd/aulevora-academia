@@ -70,3 +70,20 @@
 20. W3C. *EPUB 3.3 Specification*. https://www.w3.org/TR/epub-33/
 21. LibreOffice Documentation Team. *LibreOffice Writer Guide*. https://books.libreoffice.org/
 22. Martínez de Sousa, J. (2014). *Manual de edición y autoedición*. Madrid: Pirámide.
+
+---
+
+## 3. Glosario complementario de estilo, edición e IA responsable (actualización 2026-12-30)
+
+1. **Voz activa:** construcción oracional donde el sujeto realiza directamente la acción verbal, aportando dinamismo y claridad frente a la pasiva perifrástica excesiva.
+2. **Concisión editorial:** eliminación deliberada de redundancias, rodeos y adverbios innecesarios (`-mente`) para preservar solo las palabras que sostienen sentido y ritmo.
+3. **Economía del lenguaje:** principio clásico según el cual una frase logra mayor impacto expresivo cuando dice más con menos palabras sin sacrificar matiz.
+4. **Cacofonía:** repetición sonora involuntaria de sílabas o terminaciones próximas que entorpece la lectura en voz alta y conviene corregir en revisión.
+5. **Pleonasmo defectuoso:** acumulación de términos innecesarios cuyo significado ya está contenido en el núcleo de la expresión (distinto del pleonasmo enfático literario).
+6. **Muletilla textual:** fórmula verbal automática (*básicamente*, *obviamente*, *en realidad*, *es importante mencionar*) que resta precisión al argumento o al relato.
+7. **Ritmo sintáctico:** alternancia consciente entre oraciones breves y períodos amplios para dosificar respiración, tensión y musicalidad del párrafo.
+8. **Lectura en voz alta:** técnica de revisión infalible para detectar tropiezos rítmicos, repeticiones ocultas, puntuación deficiente y diálogos poco naturales.
+9. **Transparencia de co-edición:** práctica ética de documentar qué fases de investigación, lluvia de ideas o corrección contaron con asistencia de IA, conservando siempre la autoría y verificación humana.
+10. **Derecho de cita y atribución:** obligación ética y legal de identificar con exactitud al autor y fuente original de toda idea, fragmento literal o dato externo incorporado al texto.
+11. **Jerarquía tipográfica:** ordenamiento visual de títulos, subtítulos, citas en bloque y notas para guiar la lectura en documentos digitales e impresos.
+12. **Verificación cruzada (*fact-checking*):** contraste de fechas, nombres propios, citas textuales y enlaces frente a fuentes primarias antes de dar por terminado un manuscrito.

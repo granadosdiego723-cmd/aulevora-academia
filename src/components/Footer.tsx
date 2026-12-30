@@ -47,7 +47,7 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
         }}
       />
 
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 pt-14 sm:pt-16 pb-28 sm:pb-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#243049]">
           <div className="md:col-span-4 space-y-4">
             <AulevoraLogo size="md" showText />

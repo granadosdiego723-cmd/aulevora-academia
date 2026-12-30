@@ -110,6 +110,102 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     ]
   },
   {
+    "courseCode": "NX-NV-101",
+    "officialCode": "AU-NV-101",
+    "docKey": "01_MODULO_1",
+    "moduleNumber": 1,
+    "moduleTitle": "Anatomía del Formato «Novela Viral con IA» y Creación del Universo",
+    "filename": "AU-NV-101_Modulo_1_Anatomia_Del_Formato_Novela_Viral.pdf",
+    "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_1_Anatomia_Del_Formato_Novela_Viral.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 275,
+    "highlights": [
+      "Por qué las micro-novelas costumbristas y surrealistas retienen más que los clips aislados",
+      "La fórmula del gancho episódico (premisa en 3 s + conflicto inmediato + corte en suspenso)",
+      "Creación de la Biblia de Serie: 2 a 3 arquetipos opuestos (matriarca fuerte, ingenuo/comelón, vecino/esposo escéptico)"
+    ]
+  },
+  {
+    "courseCode": "NX-NV-101",
+    "officialCode": "AU-NV-101",
+    "docKey": "02_MODULO_2",
+    "moduleNumber": 2,
+    "moduleTitle": "Consistencia de Personajes y Escenarios (Sin que Cambien de Cara)",
+    "filename": "AU-NV-101_Modulo_2_Consistencia_De_Personajes_Y_Escenarios.pdf",
+    "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_2_Consistencia_De_Personajes_Y_Escenarios.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 275,
+    "highlights": [
+      "Hojas de personaje (Character Sheets): frontal, perfil, expresiones base (enojo, asombro, burla) y vestuario ancla (mandil, vestido, camisa fija)",
+      "Referencias de personaje (Character Reference, Style Reference, semillas bloqueadas y LoRAs ligeros) en flujos 2026",
+      "Coherencia de iluminación, textura fotorrealista y encuadre vertical 9:16 para evitar aspecto «plástico» de IA"
+    ]
+  },
+  {
+    "courseCode": "NX-NV-101",
+    "officialCode": "AU-NV-101",
+    "docKey": "03_MODULO_3",
+    "moduleNumber": 3,
+    "moduleTitle": "Guionismo Episódico, Humor Local y Disparadores Narrativos",
+    "filename": "AU-NV-101_Modulo_3_Guionismo_Episodico_Humor_Local_Y.pdf",
+    "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_3_Guionismo_Episodico_Humor_Local_Y.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 276,
+    "highlights": [
+      "Estructura de guion de 45–60 s en 4 tiempos: Gancho (0–3 s) -> Detonante (3–15 s) -> Escalada (15–45 s) -> Remate / «Parte 2» (45–60 s)",
+      "Diálogos cortos, naturales y con modismos locales sin sonar a traducción robótica",
+      "Disparadores visuales dentro de escena (TV vieja con «Noticia de Última Hora» absurda, objeto inesperado, visita sobrenatural cotidiana)"
+    ]
+  },
+  {
+    "courseCode": "NX-NV-101",
+    "officialCode": "AU-NV-101",
+    "docKey": "04_MODULO_4",
+    "moduleNumber": 4,
+    "moduleTitle": "Animación de Escenas (Image-to-Video) y Continuidad Cinematográfica",
+    "filename": "AU-NV-101_Modulo_4_Animacion_De_Escenas_Image_To.pdf",
+    "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_4_Animacion_De_Escenas_Image_To.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 279,
+    "highlights": [
+      "Prompts de movimiento controlados: separar acción del sujeto (señalar, comer, voltear a la TV) de movimiento de cámara (fija documental, ligero zoom in dramático, plano-contraplano)",
+      "Control televisivo de escalas: plano general (ubicación), plano medio (diálogo) y primer plano (remate cómico)",
+      "Diagnóstico y rescate de errores frecuentes en video IA (manos extrañas, objetos que desaparecen, física rota) sin quemar créditos"
+    ]
+  },
+  {
+    "courseCode": "NX-NV-101",
+    "officialCode": "AU-NV-101",
+    "docKey": "05_MODULO_5",
+    "moduleNumber": 5,
+    "moduleTitle": "Voces Regionales, Sincronización Labial (Lip-Sync) y Diseño Sonoro",
+    "filename": "AU-NV-101_Modulo_5_Voces_Regionales_Sincronizacion_Labial_Lip.pdf",
+    "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_5_Voces_Regionales_Sincronizacion_Labial_Lip.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 278,
+    "highlights": [
+      "Diseño de voces fijas con IA (edad, rasposidad, velocidad, emoción y acentos regionales sin caricaturizar) vs. consentimiento ético",
+      "Técnica híbrida Speech-to-Speech (grabar tu actuación con el celular y transformarla en la voz del personaje) vs. Text-to-Speech",
+      "Lip-Sync limpio sobre clips realistas (evitando dos personajes hablando a la vez en el mismo plano para no confundir al modelo)"
+    ]
+  },
+  {
+    "courseCode": "NX-NV-101",
+    "officialCode": "AU-NV-101",
+    "docKey": "06_MODULO_6",
+    "moduleNumber": 6,
+    "moduleTitle": "Montaje, Subtítulos de Retención y Estrategia de Serie Viral",
+    "filename": "AU-NV-101_Modulo_6_Montaje_Subtitulos_De_Retencion_Y.pdf",
+    "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_6_Montaje_Subtitulos_De_Retencion_Y.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 281,
+    "highlights": [
+      "Edición de ritmo ágil: eliminar pausas muertas, cortes J-cut/L-cut y normalización práctica (-14 LUFS, -1.0 dBTP, 48 kHz)",
+      "Subtítulos legibles de retención y zonas seguras 9:16 (TikTok/Reels/Shorts, pautas W3C WAI)",
+      "Empaquetado episódico: listas de reproducción (Playlists), numeración «Parte 1 / Parte 2», auditoría de caídas en 0–3 s"
+    ]
+  },
+  {
     "courseCode": "NX-DS-101",
     "officialCode": "AU-DS-101",
     "docKey": "01_MODULO_1",
@@ -206,99 +302,99 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     ]
   },
   {
-    "courseCode": "NX-SA-101",
-    "officialCode": "AU-SA-101",
+    "courseCode": "NX-EV-101",
+    "officialCode": "AU-EV-101",
     "docKey": "01_MODULO_1",
     "moduleNumber": 1,
-    "moduleTitle": "Anatomía de las Micro-Series Animadas (Tipo Frutinovelas) y Estrategia Episódica",
-    "filename": "AU-SA-101_Modulo_1_Anatomia_De_Las_Micro_Series.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_1_Anatomia_De_Las_Micro_Series.pdf",
+    "moduleTitle": "Fundamentos de Edición Moderna y Flujo de Trabajo con IA",
+    "filename": "AU-EV-101_Modulo_1_Fundamentos_De_Edicion_Moderna_Y.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_1_Fundamentos_De_Edicion_Moderna_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 276,
     "highlights": [
-      "Origen, estética y economía visual de las frutinovelas y micro-series antropomórficas",
-      "Arquetipos caricaturizados, contrapunto dramático y roles del elenco reducido",
-      "Arquitectura de atención en 9:16: ritmo de planos, micro-recompensas y serialización"
+      "Organización profesional de metraje, proxies, nomenclatura y carpetas antes de editar",
+      "Edición basada en texto (estilo Descript / Premiere Pro Text-Based Editing) para armar cortes maestros rápido",
+      "Eliminación automática de silencios, muletillas y tomas falsas sin cortar respiraciones naturales"
     ]
   },
   {
-    "courseCode": "NX-SA-101",
-    "officialCode": "AU-SA-101",
+    "courseCode": "NX-EV-101",
+    "officialCode": "AU-EV-101",
     "docKey": "02_MODULO_2",
     "moduleNumber": 2,
-    "moduleTitle": "Biblia de Temporada, Elenco Antropomórfico y Escenarios Reutilizables",
-    "filename": "AU-SA-101_Modulo_2_Biblia_De_Temporada_Elenco_Antropomorfico.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_2_Biblia_De_Temporada_Elenco_Antropomorfico.pdf",
+    "moduleTitle": "Ritmo, Narrativa y Retención",
+    "filename": "AU-EV-101_Modulo_2_Ritmo_Narrativa_Y_Retencion.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_2_Ritmo_Narrativa_Y_Retencion.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 273,
+    "highlights": [
+      "Estructura del gancho en los primeros 3 segundos: apertura visual, sonora y verbal con intención",
+      "Cortes dinámicos, ritmo de montaje y eliminación de tiempos muertos según formato (9:16 vs. 16:9)",
+      "Selección e inserción inteligente de B-roll (metraje real, gráficos y apoyo con IA) para sostener atención"
+    ]
+  },
+  {
+    "courseCode": "NX-EV-101",
+    "officialCode": "AU-EV-101",
+    "docKey": "03_MODULO_3",
+    "moduleNumber": 3,
+    "moduleTitle": "Audio Profesional y Subtítulos Automatizados con IA",
+    "filename": "AU-EV-101_Modulo_3_Audio_Profesional_Y_Subtitulos_Automatizados.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_3_Audio_Profesional_Y_Subtitulos_Automatizados.pdf",
+    "pageCount": 13,
+    "fileSizeKb": 277,
+    "highlights": [
+      "Limpieza y mejora de voz con IA (reducción de ruido, eco de cuarto, aislamiento vocal y prevención del efecto «robótico»)",
+      "Balance de audio, compresión suave, ducking y normalización real (ITU-R BS.1770 / EBU R128, -14 LUFS social vs. -16/-23 LUFS, -1.0 dBTP, 48 kHz)",
+      "Selección y edición de música adaptativa con IA (auto-remix, ajuste de duración, licencias seguras y Creative Commons)"
+    ]
+  },
+  {
+    "courseCode": "NX-EV-101",
+    "officialCode": "AU-EV-101",
+    "docKey": "04_MODULO_4",
+    "moduleNumber": 4,
+    "moduleTitle": "Color, Efectos Visuales y Reencuadre Inteligente",
+    "filename": "AU-EV-101_Modulo_4_Color_Efectos_Visuales_Y_Reencuadre.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_4_Color_Efectos_Visuales_Y_Reencuadre.pdf",
     "pageCount": 13,
     "fileSizeKb": 275,
     "highlights": [
-      "Diseño de la biblia de serie operativa en una página (universo, tono y reglas de mundo)",
-      "Fichas visuales y psicológicas de personaje: silueta, paleta, defecto cómico y firma verbal",
-      "Mapa de relaciones dramáticas, secretos cruzados y motores de conflicto recurrente"
+      "Corrección de color asistida por IA (balance de blancos, exposición, Color Match entre cámaras y consistencia natural de piel)",
+      "Recorte de fondo y rotoscopia inteligente sin pantalla verde (Magic Mask en DaVinci, Auto Cutout en CapCut, máscaras de seguimiento)",
+      "Reencuadre automático 16:9 -> 9:16 (Auto Reframe / Smart Reframe): seguimiento de rostro, corrección de cortes incómodos y márgenes móviles"
     ]
   },
   {
-    "courseCode": "NX-SA-101",
-    "officialCode": "AU-SA-101",
-    "docKey": "03_MODULO_3",
-    "moduleNumber": 3,
-    "moduleTitle": "Guion Episódico, Comedia/Melodrama Breve y Diseño de Cliffhangers",
-    "filename": "AU-SA-101_Modulo_3_Guion_Episodico_Comedia_Melodrama_Breve.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_3_Guion_Episodico_Comedia_Melodrama_Breve.pdf",
-    "pageCount": 13,
-    "fileSizeKb": 279,
-    "highlights": [
-      "Estructura narrativa de 4 tiempos para capítulos de 40 a 65 segundos (adaptación del arco clásico)",
-      "Escritura de diálogos rápidos, réplicas económicas y subtexto humorístico/dramático",
-      "Ingeniería de ganchos de apertura (0–3 s) y cliffhangers honestos sin frustración"
-    ]
-  },
-  {
-    "courseCode": "NX-SA-101",
-    "officialCode": "AU-SA-101",
-    "docKey": "04_MODULO_4",
-    "moduleNumber": 4,
-    "moduleTitle": "Dirección de Arte, Hojas de Personaje y Continuidad Visual con IA",
-    "filename": "AU-SA-101_Modulo_4_Direccion_De_Arte_Hojas_De.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_4_Direccion_De_Arte_Hojas_De.pdf",
-    "pageCount": 13,
-    "fileSizeKb": 279,
-    "highlights": [
-      "Principios clásicos de animación aplicados a IA: Staging, Solid Drawing, Exaggeration y Appeal",
-      "Construcción de hojas de personaje (Character Turnarounds), referencias frontales y 3/4 (flujo tipo Gen-4 References)",
-      "Arquitectura de prompts modulares: Bloque Fijo vs. Bloque Variable para evitar deriva visual (drift)"
-    ]
-  },
-  {
-    "courseCode": "NX-SA-101",
-    "officialCode": "AU-SA-101",
+    "courseCode": "NX-EV-101",
+    "officialCode": "AU-EV-101",
     "docKey": "05_MODULO_5",
     "moduleNumber": 5,
-    "moduleTitle": "Casting Vocal Expresivo, Dirección con Audio Tags, Lip-Sync y Animación",
-    "filename": "AU-SA-101_Modulo_5_Casting_Vocal_Expresivo_Direccion_Con.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_5_Casting_Vocal_Expresivo_Direccion_Con.pdf",
+    "moduleTitle": "Exportación Profesional y Flujo de Entrega Rápido",
+    "filename": "AU-EV-101_Modulo_5_Exportacion_Profesional_Y_Flujo_De.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_5_Exportacion_Profesional_Y_Flujo_De.pdf",
     "pageCount": 13,
-    "fileSizeKb": 280,
+    "fileSizeKb": 281,
     "highlights": [
-      "Diseño de voces distintas por personaje: contraste tímbrico, registro, ritmo y voz propia vs. sintética",
-      "Dirección actoral en síntesis vocal: Voice Design, Speech-to-Speech y etiquetas expresivas ([whispers], [sighs], [excited])",
-      "Animación controlada de imagen a video: Anticipation, Squash & Stretch, regla de un solo gesto y flujos tipo Act-Two"
+      "Códecs, contenedores, resolución y tasa de fotogramas (MP4, H.264/H.265, AAC, 48 kHz, 24/30/60 fps) sin pérdida visible",
+      "Configuración exacta de bitrate según plataforma (TikTok, Instagram Reels, YouTube Shorts, YouTube 16:9 1080p/4K y anuncios)",
+      "Control de calidad final (QC) cuadro por cuadro: picos de audio, desfase labial, errores de subtítulos, zonas seguras y compresión móvil"
     ]
   },
   {
-    "courseCode": "NX-SA-101",
-    "officialCode": "AU-SA-101",
+    "courseCode": "NX-EV-101",
+    "officialCode": "AU-EV-101",
     "docKey": "06_MODULO_6",
     "moduleNumber": 6,
-    "moduleTitle": "Montaje Seriado, Mezcla de Audio (-14 LUFS), Subtítulos y Marco Legal/Ético",
-    "filename": "AU-SA-101_Modulo_6_Montaje_Seriado_Mezcla_De_Audio.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_6_Montaje_Seriado_Mezcla_De_Audio.pdf",
+    "moduleTitle": "Flujo Integral, Transparencia IA y Gestión de Proyectos de Edición",
+    "filename": "AU-EV-101_Modulo_6_Flujo_Integral_Transparencia_Ia_Y.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_6_Flujo_Integral_Transparencia_Ia_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 286,
+    "fileSizeKb": 277,
     "highlights": [
-      "Montaje vertical episódico: cortes en reacción, J-cut/L-cut, transiciones limpias y zoom dramático",
-      "Diseño sonoro y mezcla normalizada según ITU-R BS.1770 / EBU R128 (-14 LUFS, -1.0 dBTP, 48 kHz) y ducking",
-      "Subtítulos diferenciados por personaje en zona segura (9:16) y accesibilidad W3C WAI"
+      "Integración de un pipeline completo (de archivo bruto a master + versiones verticales) optimizando tiempo y revisiones",
+      "Pruebas A/B de ganchos, portadas y versiones cortas para optimizar retención real con datos",
+      "Ética, divulgación transparente de IA (C2PA, TikTok, YouTube, Meta) y licencias de música/metraje (Creative Commons, uso comercial)"
     ]
   },
   {
