@@ -61,7 +61,11 @@ import {
 import { ServerGradedQuizWidget } from '../components/ServerGradedQuizWidget';
 import { FinalQuizExperience } from '../components/FinalQuizExperience';
 import { ModulePresentationCard } from '../components/ModulePresentationCard';
+import { ModuleLearningActivities } from '../components/ModuleLearningActivities';
+import { ModuleVisualDiagramCard } from '../components/ModuleVisualDiagramCard';
 import { getModulePresentation } from '../data/modulePresentations';
+import { getModuleLearningActivities } from '../data/learningActivities';
+import { getModuleVisualDiagram } from '../data/moduleVisuals';
 import { extractStudentManualSections } from '../utils/courseDocParser';
 import {
   parseModuleQuizFromMarkdown,
@@ -164,6 +168,32 @@ function isModuleArea(area: StudentViewArea): boolean {
   return /^0[1-6]_MODULO_\d$/.test(area);
 }
 
+function isLessonSubtopic(badge?: string | null): boolean {
+  if (!badge) return false;
+  return /^Lecci[oó]n\s+\d/i.test(badge.trim());
+}
+
+function getLessonOrdinalIndex(badge?: string | null): number {
+  if (!badge) return 0;
+  const match = badge.match(/Lecci[oó]n\s+\d+\.(\d+)/i);
+  if (!match) return 0;
+  const num = Number.parseInt(match[1], 10);
+  return Number.isFinite(num) && num > 0 ? num - 1 : 0;
+}
+
+function splitBeforePartEAtLessons(beforePartE: string): {
+  beforeLessons: string;
+  lessonsAndPractice: string;
+} | null {
+  const match = beforePartE.match(/^##\s+C\.\s+[^\r\n]*/m);
+  if (!match || match.index === undefined) return null;
+  const headingEnd = match.index + match[0].length;
+  return {
+    beforeLessons: beforePartE.slice(0, headingEnd).trim(),
+    lessonsAndPractice: beforePartE.slice(headingEnd).trim(),
+  };
+}
+
 function formatShortCompletionDate(iso?: string): string {
   if (!iso) return '';
   const d = new Date(iso);
@@ -198,6 +228,7 @@ export function CollectionPage({
   const [activeOverviewIdx, setActiveOverviewIdx] = useState(0);
   const [readingMode, setReadingMode] = useState<'subtopics' | 'full'>('subtopics');
   const [activeSubtopicIdx, setActiveSubtopicIdx] = useState(0);
+  const [showActivitiesView, setShowActivitiesView] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const contentPanelRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -219,6 +250,7 @@ export function CollectionPage({
       setActiveArea('OVERVIEW');
       setActiveOverviewIdx(0);
       setActiveSubtopicIdx(0);
+      setShowActivitiesView(false);
     }
   }, [initialCourseCode]);
 
@@ -585,6 +617,7 @@ export function CollectionPage({
           setDocMarkdown(data.markdown);
           setActiveSubtopicIdx(0);
           setActiveOverviewIdx(0);
+          setShowActivitiesView(false);
           setDocLoading(false);
         }
       })
@@ -640,10 +673,31 @@ export function CollectionPage({
     return getModulePresentation(selectedCourse.code, activeArea);
   }, [selectedCourse, activeArea]);
 
+  // Unique interactive pedagogical visual diagram keyed by (courseCode, moduleDocKey)
+  const activeModuleVisualDiagram = useMemo(() => {
+    if (!selectedCourse || !isModuleArea(activeArea)) return null;
+    return getModuleVisualDiagram(selectedCourse.code, activeArea);
+  }, [selectedCourse, activeArea]);
+
+  // Interactive formative learning activities keyed by (courseCode, moduleDocKey)
+  const activeModuleActivities = useMemo(() => {
+    if (!selectedCourse || !isModuleArea(activeArea)) return [];
+    return getModuleLearningActivities(selectedCourse.code, activeArea);
+  }, [selectedCourse, activeArea]);
+
+  const partESubtopicIdx = useMemo(() => {
+    return moduleSubtopics.findIndex((sub) =>
+      /parte\s*e|evaluaci/i.test(`${sub.badge} ${sub.fullTitle}`)
+    );
+  }, [moduleSubtopics]);
+
+  const hasModuleActivities = isModuleArea(activeArea) && activeModuleActivities.length > 0;
+
   const handleOpenCourse = useCallback(
     (code: string, area: StudentViewArea = 'OVERVIEW') => {
       setSelectedCode(code);
       setActiveArea(area);
+      setShowActivitiesView(false);
       if (isModuleArea(area)) setLastModuleVisited(area);
       onSelectCourseCode(code);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -653,6 +707,7 @@ export function CollectionPage({
 
   const handleBackToOverview = useCallback(() => {
     setSelectedCode(null);
+    setShowActivitiesView(false);
     onSelectCourseCode(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [onSelectCourseCode]);
@@ -666,6 +721,7 @@ export function CollectionPage({
     (area: StudentViewArea) => {
       if (area !== activeArea) {
         setActiveSubtopicIdx(0);
+        setShowActivitiesView(false);
         const nextDocKey =
           area === 'OVERVIEW' ||
           area === 'INTERACTIVE_LAB' ||
@@ -720,7 +776,7 @@ export function CollectionPage({
             AULA DE ESTUDIO · $250 MXN POR PROGRAMA
           </span>
           <span>
-            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · 11 programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
+            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · {indexData?.courses.length ?? 13} programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
           </span>
         </div>
 
@@ -742,7 +798,7 @@ export function CollectionPage({
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              Ver los 11 programas
+              Ver los {indexData?.courses.length ?? 13} programas
             </button>
           )}
         </div>
@@ -755,7 +811,7 @@ export function CollectionPage({
               MODO PRUEBA DEL PROPIETARIO ACTIVO (SUPER_ADMIN)
             </p>
             <p className="text-xs sm:text-sm text-[#D6DEEC] leading-relaxed">
-              Tienes acceso completo a los <strong className="text-[#FFFFFF]">11 programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
+              Tienes acceso completo a los <strong className="text-[#FFFFFF]">{indexData?.courses.length ?? 13} programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
             </p>
           </div>
           {indexData && !selectedCourse && (
@@ -1229,7 +1285,7 @@ export function CollectionPage({
           </section>
 
           {/* Compact Sticky Mobile/Tablet Module Switcher (preserves reading space & 1-tap switching) */}
-          <div className="lg:hidden sticky top-16 z-30 -mx-2 px-3 py-2 rounded-xl border border-[#3B82F6]/30 bg-[#0A1022]/95 backdrop-blur-md flex items-center gap-2 shadow-lg">
+          <div className="lg:hidden sticky top-16 sm:top-[72px] z-30 px-3 py-2 rounded-xl border border-[#3B82F6]/30 bg-[#0A1022]/95 backdrop-blur-md flex items-center gap-2 shadow-lg">
             <label htmlFor="mobile-module-switcher" className="sr-only">
               Cambiar sección o módulo del curso
             </label>
@@ -1237,7 +1293,7 @@ export function CollectionPage({
               id="mobile-module-switcher"
               value={activeArea}
               onChange={(e) => handleSelectArea(e.target.value as StudentViewArea)}
-              className="flex-1 min-w-0 rounded-lg bg-[#111933] border border-white/15 px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] focus:outline-none focus:border-[#3B82F6]"
+              className="flex-1 min-w-0 min-h-[40px] rounded-lg bg-[#111933] border border-white/15 px-3 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC] focus:outline-none focus:border-[#3B82F6]"
             >
               <option value="OVERVIEW">Ficha del curso</option>
               {selectedCourse.modules.map((mod) => {
@@ -1268,24 +1324,24 @@ export function CollectionPage({
               </option>
               <option value="RESOURCES">Bibliografía y recursos</option>
             </select>
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 disabled={!prevArea}
                 onClick={() => prevArea && handleSelectArea(prevArea)}
                 aria-label="Sección anterior"
-                className="p-1.5 rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
+                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 disabled={!nextArea}
                 onClick={() => nextArea && handleSelectArea(nextArea)}
                 aria-label="Siguiente sección"
-                className="p-1.5 rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
+                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
               >
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -1878,13 +1934,21 @@ export function CollectionPage({
                         <div className="flex items-center gap-2.5 text-xs font-mono-tabular">
                           <span className="px-2.5 py-1 rounded-md bg-[#0A0F20] border border-[#22F3FF]/30 text-[#22F3FF]">
                             {readingMode === 'subtopics'
-                              ? `Subtema ${safeSubtopicIdx + 1} de ${moduleSubtopics.length}`
+                              ? showActivitiesView && hasModuleActivities
+                                ? 'Actividades de aprendizaje'
+                                : `Subtema ${safeSubtopicIdx + 1} de ${moduleSubtopics.length}`
                               : `${moduleSubtopics.length} subtemas en vista continua`}
                           </span>
-                          {readingMode === 'subtopics' && activeSubtopic && (
+                          {readingMode === 'subtopics' && !showActivitiesView && activeSubtopic && (
                             <span className="inline-flex items-center gap-1.5 text-[#9BA3BE]">
                               <Clock className="w-3.5 h-3.5" />
                               Lectura aprox. {activeSubtopic.estimatedMinutes} min
+                            </span>
+                          )}
+                          {readingMode === 'subtopics' && showActivitiesView && hasModuleActivities && (
+                            <span className="inline-flex items-center gap-1.5 text-[#9BA3BE]">
+                              <Sparkles className="w-3.5 h-3.5" />
+                              {activeModuleActivities.length} actividades interactivas
                             </span>
                           )}
                         </div>
@@ -1905,7 +1969,10 @@ export function CollectionPage({
                             </button>
                             <button
                               type="button"
-                              onClick={() => setReadingMode('full')}
+                              onClick={() => {
+                                setShowActivitiesView(false);
+                                setReadingMode('full');
+                              }}
                               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
                                 readingMode === 'full'
                                   ? 'bg-[#1D264C] text-[#22F3FF] font-medium'
@@ -1924,7 +1991,13 @@ export function CollectionPage({
                           <div
                             className="h-full rounded-full transition-all duration-300"
                             style={{
-                              width: `${((safeSubtopicIdx + 1) / moduleSubtopics.length) * 100}%`,
+                              width: `${
+                                ((showActivitiesView && partESubtopicIdx >= 0
+                                  ? partESubtopicIdx
+                                  : safeSubtopicIdx + 1) /
+                                  moduleSubtopics.length) *
+                                100
+                              }%`,
                               background: `linear-gradient(90deg, ${selectedCourse.accentHex} 0%, #A855F7 60%, #FF3B7F 100%)`,
                             }}
                           />
@@ -1934,28 +2007,71 @@ export function CollectionPage({
                       {readingMode === 'subtopics' && (
                         <div className="flex flex-wrap gap-2 pt-1">
                           {moduleSubtopics.map((sub, idx) => {
-                            const isCurrent = idx === safeSubtopicIdx;
+                            const isCurrent = !showActivitiesView && idx === safeSubtopicIdx;
+                            const shouldInsertActivitiesBefore =
+                              hasModuleActivities && partESubtopicIdx === idx;
                             return (
-                              <button
-                                key={sub.id}
-                                type="button"
-                                onClick={() => setActiveSubtopicIdx(idx)}
-                                className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer text-left ${
-                                  isCurrent
-                                    ? 'bg-[#1B2348] text-[#F4F5FA] border border-[#22F3FF]/50 shadow-[0_0_16px_-6px_rgba(34,243,255,0.45)]'
-                                    : 'bg-[#0A0E1E] text-[#9BA3BE] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.08)] hover:border-[rgba(244,245,250,0.2)]'
-                                }`}
-                              >
-                                <span
-                                  className="font-mono-tabular mr-1.5 font-semibold"
-                                  style={{ color: isCurrent ? selectedCourse.accentHex : '#7653D6' }}
+                              <div key={sub.id} className="contents">
+                                {shouldInsertActivitiesBefore && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setShowActivitiesView(true)}
+                                    className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer text-left inline-flex items-center gap-1.5 ${
+                                      showActivitiesView
+                                        ? 'bg-[#1B2348] text-[#F4F5FA] border border-[#22F3FF]/60 shadow-[0_0_16px_-6px_rgba(34,243,255,0.45)]'
+                                        : 'bg-[#0C142B] text-[#CBD2E8] hover:text-[#F4F5FA] border border-[#38BDF8]/30 hover:border-[#22F3FF]/55'
+                                    }`}
+                                  >
+                                    <Sparkles
+                                      className="w-3.5 h-3.5 shrink-0"
+                                      style={{ color: selectedCourse.accentHex }}
+                                    />
+                                    <span className="font-semibold">Actividades</span>
+                                    <span className="hidden sm:inline text-[#9BA3BE]">
+                                      de aprendizaje
+                                    </span>
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setShowActivitiesView(false);
+                                    setActiveSubtopicIdx(idx);
+                                  }}
+                                  className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer text-left ${
+                                    isCurrent
+                                      ? 'bg-[#1B2348] text-[#F4F5FA] border border-[#22F3FF]/50 shadow-[0_0_16px_-6px_rgba(34,243,255,0.45)]'
+                                      : 'bg-[#0A0E1E] text-[#9BA3BE] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.08)] hover:border-[rgba(244,245,250,0.2)]'
+                                  }`}
                                 >
-                                  {sub.badge}
-                                </span>
-                                <span className="hidden sm:inline">{sub.shortTitle}</span>
-                              </button>
+                                  <span
+                                    className="font-mono-tabular mr-1.5 font-semibold"
+                                    style={{ color: isCurrent ? selectedCourse.accentHex : '#7653D6' }}
+                                  >
+                                    {sub.badge}
+                                  </span>
+                                  <span className="hidden sm:inline">{sub.shortTitle}</span>
+                                </button>
+                              </div>
                             );
                           })}
+                          {hasModuleActivities && partESubtopicIdx === -1 && (
+                            <button
+                              type="button"
+                              onClick={() => setShowActivitiesView(true)}
+                              className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer text-left inline-flex items-center gap-1.5 ${
+                                showActivitiesView
+                                  ? 'bg-[#1B2348] text-[#F4F5FA] border border-[#22F3FF]/60 shadow-[0_0_16px_-6px_rgba(34,243,255,0.45)]'
+                                  : 'bg-[#0C142B] text-[#CBD2E8] hover:text-[#F4F5FA] border border-[#38BDF8]/30 hover:border-[#22F3FF]/55'
+                              }`}
+                            >
+                              <Sparkles
+                                className="w-3.5 h-3.5 shrink-0"
+                                style={{ color: selectedCourse.accentHex }}
+                              />
+                              <span className="font-semibold">Actividades de aprendizaje</span>
+                            </button>
+                          )}
                         </div>
                       )}
                     </div>
@@ -1971,7 +2087,27 @@ export function CollectionPage({
                     />
                   )}
 
-                  {readingMode === 'subtopics' && activeSubtopic ? (
+                  {readingMode === 'subtopics' && showActivitiesView && hasModuleActivities ? (
+                    <ModuleLearningActivities
+                      key={`${selectedCourse.code}-${activeArea}-activities-subtopics`}
+                      courseCode={selectedCourse.code}
+                      moduleDocKey={activeArea}
+                      moduleLabel={getAreaShortLabel(activeArea)}
+                      activities={activeModuleActivities}
+                      accentHex={selectedCourse.accentHex}
+                      userId={user?.uid}
+                      user={user}
+                      onGoToEvaluation={
+                        partESubtopicIdx >= 0
+                          ? () => {
+                              setShowActivitiesView(false);
+                              setActiveSubtopicIdx(partESubtopicIdx);
+                              scrollToContentPanel();
+                            }
+                          : undefined
+                      }
+                    />
+                  ) : readingMode === 'subtopics' && activeSubtopic ? (
                     <div className="space-y-6">
                       {(() => {
                         const didacticAngles = getSubtopicDidacticAngles(activeSubtopic.markdown);
@@ -2014,23 +2150,72 @@ export function CollectionPage({
                           !isValidCollectionCourseCode(selectedCourse.code) ||
                           !isPartEHeading
                         ) {
+                          const showLessonDiagram =
+                            isModuleArea(activeArea) &&
+                            isLessonSubtopic(activeSubtopic.badge) &&
+                            Boolean(activeModuleVisualDiagram);
+                          const lessonNodeIdx =
+                            showLessonDiagram && activeModuleVisualDiagram
+                              ? getLessonOrdinalIndex(activeSubtopic.badge) %
+                                activeModuleVisualDiagram.nodes.length
+                              : 0;
                           return (
-                            <MarkdownArticle
-                              markdown={activeSubtopic.markdown}
-                              accentHex={selectedCourse.accentHex}
-                              chunkSubcards
-                            />
+                            <>
+                              {showLessonDiagram && activeModuleVisualDiagram && (
+                                <ModuleVisualDiagramCard
+                                  key={`${activeModuleVisualDiagram.id}-${activeSubtopic.badge}`}
+                                  diagram={activeModuleVisualDiagram}
+                                  accentHex={selectedCourse.accentHex}
+                                  initialNodeIndex={lessonNodeIdx}
+                                  lessonContextLabel={activeSubtopic.badge}
+                                />
+                              )}
+                              <MarkdownArticle
+                                markdown={activeSubtopic.markdown}
+                                accentHex={selectedCourse.accentHex}
+                                chunkSubcards
+                              />
+                            </>
                           );
                         }
                         const courseCode = selectedCourse.code;
-                        const modQuizCount =
-                          courseCode === 'NX-LR-101' || courseCode === 'NX-TK-101' ? 10 : 5;
+                        const modQuizCount = 10;
                         const parsedQuiz = parseModuleQuizFromMarkdown(activeSubtopic.markdown);
                         const hasCleanMultipleChoice =
                           parsedQuiz.questions.length === modQuizCount;
 
                         return (
                           <div className="space-y-6">
+                            {hasModuleActivities && (
+                              <div className="rounded-xl border border-[rgba(244,245,250,0.12)] bg-[#0B1226] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div className="space-y-0.5">
+                                  <p className="text-xs font-mono-tabular uppercase tracking-wider text-[#9BA3BE]">
+                                    Recomendación previa a la evaluación
+                                  </p>
+                                  <p className="text-sm text-[#E2E8F5]">
+                                    ¿Quieres repasar antes de responder? Practica las{' '}
+                                    <strong className="text-[#F4F5FA]">
+                                      {activeModuleActivities.length} actividades interactivas
+                                    </strong>{' '}
+                                    de este módulo con retroalimentación inmediata.
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setShowActivitiesView(true);
+                                    scrollToContentPanel();
+                                  }}
+                                  className="min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#131F42] hover:bg-[#1B2B5C] text-[#F4F5FA] border border-[#38BDF8]/40 transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+                                >
+                                  <Sparkles
+                                    className="w-3.5 h-3.5"
+                                    style={{ color: selectedCourse.accentHex }}
+                                  />
+                                  Ir a Actividades de aprendizaje
+                                </button>
+                              </div>
+                            )}
                             {hasCleanMultipleChoice ? (
                               <>
                                 {parsedQuiz.introMarkdown && (
@@ -2117,22 +2302,57 @@ export function CollectionPage({
                           isValidCollectionCourseCode(selectedCourse.code)
                         ) {
                           const splitDoc = splitModuleDocumentAroundPartE(docMarkdown);
-                          const modQuizCount =
-                            selectedCourse.code === 'NX-LR-101' ||
-                            selectedCourse.code === 'NX-TK-101'
-                              ? 10
-                              : 5;
+                          const modQuizCount = 10;
                           if (splitDoc) {
                             const parsedQuiz = parseModuleQuizFromMarkdown(splitDoc.partEMarkdown);
                             const hasCleanMultipleChoice =
                               parsedQuiz.questions.length === modQuizCount;
                             return (
                               <>
-                                {splitDoc.beforePartE && (
-                                  <MarkdownArticle
-                                    markdown={splitDoc.beforePartE}
+                                {splitDoc.beforePartE && (() => {
+                                  const lessonsSplit = activeModuleVisualDiagram
+                                    ? splitBeforePartEAtLessons(splitDoc.beforePartE)
+                                    : null;
+                                  if (lessonsSplit && activeModuleVisualDiagram) {
+                                    return (
+                                      <>
+                                        <MarkdownArticle
+                                          markdown={lessonsSplit.beforeLessons}
+                                          accentHex={selectedCourse.accentHex}
+                                          chunkSubcards
+                                        />
+                                        <ModuleVisualDiagramCard
+                                          key={`${activeModuleVisualDiagram.id}-full`}
+                                          diagram={activeModuleVisualDiagram}
+                                          accentHex={selectedCourse.accentHex}
+                                          lessonContextLabel="Lecciones del módulo"
+                                        />
+                                        <MarkdownArticle
+                                          markdown={lessonsSplit.lessonsAndPractice}
+                                          accentHex={selectedCourse.accentHex}
+                                          chunkSubcards
+                                        />
+                                      </>
+                                    );
+                                  }
+                                  return (
+                                    <MarkdownArticle
+                                      markdown={splitDoc.beforePartE}
+                                      accentHex={selectedCourse.accentHex}
+                                      chunkSubcards
+                                    />
+                                  );
+                                })()}
+                                {hasModuleActivities && (
+                                  <ModuleLearningActivities
+                                    key={`${selectedCourse.code}-${activeArea}-activities-full`}
+                                    courseCode={selectedCourse.code}
+                                    moduleDocKey={activeArea}
+                                    moduleLabel={getAreaShortLabel(activeArea)}
+                                    activities={activeModuleActivities}
                                     accentHex={selectedCourse.accentHex}
-                                    chunkSubcards
+                                    userId={user?.uid}
+                                    user={user}
                                   />
                                 )}
                                 <div className="space-y-4">
@@ -2306,10 +2526,48 @@ export function CollectionPage({
                       <ArrowLeft className="w-4 h-4" />
                       Anterior: {studentOverviewSections[safeOverviewIdx - 1]?.shortLabel}
                     </button>
+                  ) : moduleSubtopics.length > 0 &&
+                    readingMode === 'subtopics' &&
+                    showActivitiesView &&
+                    hasModuleActivities ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowActivitiesView(false);
+                        if (partESubtopicIdx > 0) {
+                          setActiveSubtopicIdx(partESubtopicIdx - 1);
+                        }
+                        scrollToContentPanel();
+                      }}
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                      Anterior:{' '}
+                      {partESubtopicIdx > 0
+                        ? moduleSubtopics[partESubtopicIdx - 1]?.badge
+                        : moduleSubtopics[safeSubtopicIdx]?.badge}
+                    </button>
+                  ) : moduleSubtopics.length > 0 &&
+                    readingMode === 'subtopics' &&
+                    hasModuleActivities &&
+                    partESubtopicIdx >= 0 &&
+                    safeSubtopicIdx === partESubtopicIdx ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowActivitiesView(true);
+                        scrollToContentPanel();
+                      }}
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                      Anterior: Actividades de aprendizaje
+                    </button>
                   ) : moduleSubtopics.length > 0 && readingMode === 'subtopics' && safeSubtopicIdx > 0 ? (
                     <button
                       type="button"
                       onClick={() => {
+                        setShowActivitiesView(false);
                         setActiveSubtopicIdx((i) => Math.max(0, i - 1));
                         scrollToContentPanel();
                       }}
@@ -2345,10 +2603,47 @@ export function CollectionPage({
                     </button>
                   ) : moduleSubtopics.length > 0 &&
                     readingMode === 'subtopics' &&
+                    showActivitiesView &&
+                    hasModuleActivities &&
+                    partESubtopicIdx >= 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowActivitiesView(false);
+                        setActiveSubtopicIdx(partESubtopicIdx);
+                        scrollToContentPanel();
+                      }}
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                    >
+                      Siguiente: {moduleSubtopics[partESubtopicIdx]?.badge} (
+                      {moduleSubtopics[partESubtopicIdx]?.shortTitle})
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : moduleSubtopics.length > 0 &&
+                    readingMode === 'subtopics' &&
+                    !showActivitiesView &&
+                    hasModuleActivities &&
+                    partESubtopicIdx > 0 &&
+                    safeSubtopicIdx === partESubtopicIdx - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowActivitiesView(true);
+                        scrollToContentPanel();
+                      }}
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                    >
+                      Siguiente: Actividades de aprendizaje
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : moduleSubtopics.length > 0 &&
+                    readingMode === 'subtopics' &&
+                    !showActivitiesView &&
                     safeSubtopicIdx < moduleSubtopics.length - 1 ? (
                     <button
                       type="button"
                       onClick={() => {
+                        setShowActivitiesView(false);
                         setActiveSubtopicIdx((i) => Math.min(moduleSubtopics.length - 1, i + 1));
                         scrollToContentPanel();
                       }}
@@ -2374,7 +2669,7 @@ export function CollectionPage({
                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
-                      Volver a los 11 programas
+                      Volver a los {indexData?.courses.length ?? 13} programas
                     </button>
                   )}
                 </div>

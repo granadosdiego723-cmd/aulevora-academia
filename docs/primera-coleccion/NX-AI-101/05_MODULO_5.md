@@ -414,6 +414,56 @@ Necesitas extraer los requisitos exactos de una beca estudiantil publicada en un
   - *C es incorrecta:* omite la verificación indispensable de resultados y cálculos.
   - *D es incorrecta:* vulnera la privacidad y el consentimiento de terceros.
 
+### Pregunta 6
+¿Cuál de los siguientes elementos mejora sustancialmente la utilidad de un prompt complejo?
+- A) Escribir únicamente una palabra suelta sin contexto.
+- B) Repetir la misma pregunta cinco veces seguidas en mayúsculas.
+- C) Evitar indicar a qué público va dirigida la respuesta.
+- D) Especificar rol, contexto, tarea concreta, restricciones y formato de salida deseado.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Dar contexto, restricciones y formato reduce la ambigüedad y guía la generación probabilística hacia un resultado realmente útil.
+
+### Pregunta 7
+¿En qué consiste la técnica few-shot prompting?
+- A) En proporcionar al modelo dos o tres ejemplos concretos del patrón de entrada y salida esperado antes de pedirle el caso nuevo.
+- B) En pedir respuestas de máximo tres palabras siempre.
+- C) En eliminar todos los signos de puntuación de la instrucción.
+- D) En cerrar la sesión tras hacer una sola pregunta.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Incluir ejemplos breves (few-shot) alinea el tono, la estructura y el criterio del modelo con mucha mayor precisión que una orden genérica.
+
+### Pregunta 8
+Cuando necesitas resolver una tarea extensa (como investigar, estructurar y redactar un informe técnico), ¿por qué conviene dividirla en subtareas encadenadas?
+- A) Porque así se evita leer lo que produce la herramienta.
+- B) Porque permite revisar, corregir y controlar cada etapa antes de pasar a la siguiente, reduciendo errores acumulados.
+- C) Porque únicamente funciona si se cambia de cuenta en cada paso.
+- D) Porque los modelos no pueden generar más de dos líneas por respuesta.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La descomposición en subtareas facilita la supervisión humana paso a paso y mejora notablemente la coherencia del resultado.
+
+### Pregunta 9
+¿Qué ventaja aporta adjuntar o pegar un texto de referencia confiable dentro del prompt (grounding)?
+- A) Elimina el límite de la ventana de contexto para siempre.
+- B) Convierte automáticamente cualquier opinión en fuente científica.
+- C) Ancla la respuesta en información verificada proporcionada por el usuario, disminuyendo invenciones fuera de contexto.
+- D) Garantiza que el modelo se vuelva consciente del tema.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Proveer el material fuente reduce las confabulaciones porque el modelo trabaja directamente sobre los datos suministrados.
+
+### Pregunta 10
+¿Cuál es un uso productivo y ético de la IA para estudiar una materia nueva?
+- A) Usar la IA solo para decorar portadas sin estudiar los contenidos.
+- B) Pedirle que haga el examen oficial por ti sin leer el tema.
+- C) Solicitar explicaciones con analogías, autoevaluaciones de práctica y retroalimentación sobre tus propios resúmenes.
+- D) Copiar literalmente su respuesta sin verificar conceptos ni fuentes.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Usada como tutor de práctica y contraste, la IA refuerza la comprensión activa sin sustituir el aprendizaje del estudiante.
+
 ---
 
 ## F. Cierre

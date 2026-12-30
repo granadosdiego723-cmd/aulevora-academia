@@ -358,6 +358,56 @@ En el panel de analítica de un video publicado, observas que una gran proporci�
   - *C es incorrecta:* la organización de carpetas no altera la resolución de un archivo ya exportado.
   - *D es incorrecta:* la revisión ortográfica manual de los subtítulos sigue siendo indispensable antes de publicar.
 
+### Pregunta 6
+¿Qué comprende el «empaquetado audiovisual» al distribuir un video en plataformas digitales?
+- A) Únicamente subir el archivo con el nombre video_final_01.mp4.
+- B) Comprimir el video en un archivo ZIP antes de publicarlo.
+- C) Título claro, miniatura o fotograma de portada atractivo y honesto, descripción contextual, llamado a la acción y adaptación al formato de cada plataforma.
+- D) Publicar el mismo video horizontal sin ajustar en todas las redes verticales.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Un buen empaquetado invita al clic genuino y alinea la promesa inicial con lo que el espectador recibe al reproducir.
+
+### Pregunta 7
+Al analizar la gráfica de retención de audiencia de un video publicado, observas una caída abrupta en los primeros cinco segundos. ¿Qué indica principalmente esa evidencia?
+- A) Que los créditos finales eran demasiado cortos.
+- B) Que el video debe eliminarse sin analizar qué ocurrió.
+- C) Que las métricas no sirven para mejorar próximos guiones.
+- D) Que el gancho inicial no conectó lo suficiente o no correspondió con la expectativa generada por el título y la portada.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** La caída temprana señala oportunidad directa de mejora en apertura, claridad de promesa y ritmo de los primeros segundos.
+
+### Pregunta 8
+¿En qué consiste la iteración creativa basada en evidencia al producir contenido audiovisual recurrente?
+- A) Observar métricas clave (retención inicial, tiempo medio de visualización, guardados y comentarios), formular una hipótesis concreta y probar un ajuste medible en las siguientes piezas.
+- B) Ignorar por completo la respuesta de la audiencia.
+- C) Repetir exactamente la misma fórmula aunque la retención baje cada semana.
+- D) Cambiar todo el estilo y tema al azar tras cada publicación.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Iterar con método convierte cada publicación en aprendizaje acumulativo para elevar calidad e impacto.
+
+### Pregunta 9
+¿Por qué las principales plataformas digitales incorporan etiquetas o políticas de transparencia para contenido realista alterado o generado con IA?
+- A) Para reducir la resolución de todos los videos etiquetados.
+- B) Para proteger a la audiencia frente a engaños y fortalecer la confianza pública indicando cuándo una escena realista fue creada o modificada sintéticamente.
+- C) Únicamente para cobrar tarifas adicionales por subir videos.
+- D) Para prohibir todo tipo de animación o creación artística digital.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Cumplir las políticas de divulgación de medios sintéticos construye credibilidad profesional y evita penalizaciones en las plataformas.
+
+### Pregunta 10
+¿Qué caracteriza a un flujo profesional sostenible de producción audiovisual con IA a mediano plazo?
+- A) Depender de una sola herramienta sin respaldo ni metodología narrativa.
+- B) Publicar piezas sin revisar calidad ni derechos de música por prisa.
+- C) Improvisar cada video desde cero sin documentación ni control de archivos.
+- D) Combinar criterios transferibles de narrativa y montaje, bibliotecas propias de referencias y plantillas, licencias claras de audio/herramientas y presupuesto controlado.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Las herramientas cambian rápido, pero un flujo ordenado sustentado en narrativa, ética y control de calidad permanece vigente.
+
 ---
 
 ## F. Cierre

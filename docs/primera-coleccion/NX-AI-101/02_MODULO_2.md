@@ -389,6 +389,56 @@ Un sistema de reconocimiento de voz funciona con alta precisión para hablantes 
   - *C es incorrecta:* el problema descrito es la cobertura incompleta de acentos, no un exceso de privacidad.
   - *D es incorrecta:* el sistema sí utiliza algoritmos y modelos entrenados, pero alimentados con datos poco diversos.
 
+### Pregunta 6
+¿Cuál es un ejemplo claro de dato estructurado frente a un dato no estructurado?
+- A) Solo las imágenes en alta resolución se consideran datos estructurados.
+- B) Un audio de WhatsApp de tres minutos es estructurado y una hoja de cálculo con columnas fijas es no estructurada.
+- C) Ambos son idénticos porque se almacenan en computadoras.
+- D) Una tabla de ventas con columnas definidas de fecha, producto y monto es dato estructurado; una reseña libre en texto o una fotografía son datos no estructurados.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Los datos estructurados siguen un esquema tabular claro (filas y columnas), mientras que el texto libre, audio, imagen y video son no estructurados.
+
+### Pregunta 7
+Si entrenas un modelo con registros duplicados, fechas corruptas y categorías inconsistentes, ¿qué principio clásico de la ciencia de datos explica el resultado deficiente?
+- A) «Basura entra, basura sale» (la calidad del modelo depende directamente de la calidad y limpieza de sus datos).
+- B) La ley de la compresión infinita.
+- C) El principio de entropía visual.
+- D) La independencia total entre datos y predicciones.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Un algoritmo no puede compensar datos ruidosos, incompletos o sesgados; la preparación y limpieza previa resultan determinantes.
+
+### Pregunta 8
+Un modelo obtiene 99% de acierto con los ejemplos usados durante su entrenamiento, pero falla gravemente (54%) con casos nuevos reales. ¿Qué fenómeno está ocurriendo?
+- A) Generalización óptima.
+- B) Sobreajuste (overfitting): memorizó particularidades del conjunto de entrenamiento en vez de aprender patrones transferibles.
+- C) Submuestreo deliberado de prueba.
+- D) Cifrado automático de salida.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** El sobreajuste sucede cuando el modelo se adapta demasiado al ruido de los datos de entrenamiento y pierde capacidad de generalizar ante ejemplos inéditos.
+
+### Pregunta 9
+¿Por qué es esencial separar un conjunto de datos de prueba (test) que el modelo nunca haya visto durante el entrenamiento?
+- A) Para reducir el espacio en disco duro.
+- B) Porque los modelos se bloquean si reciben todos los datos juntos.
+- C) Para evaluar objetivamente si el modelo realmente generaliza ante casos nuevos y no solo memorizó las respuestas.
+- D) Para eliminar la necesidad de revisar sesgos en el conjunto original.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Evaluar sobre datos nunca vistos permite medir el desempeño real del modelo en escenarios semejantes a su uso práctico.
+
+### Pregunta 10
+Un algoritmo de selección de personal entrenado exclusivamente con contrataciones históricas de un solo perfil rechaza sistemáticamente a candidatas calificadas. ¿Dónde se origina principalmente este sesgo?
+- A) En el tamaño de fuente de la interfaz web.
+- B) En la ausencia de tarjetas de sonido en el equipo.
+- C) En el sesgo histórico y de representación contenido en los datos de entrenamiento.
+- D) En la velocidad de conexión a internet del servidor.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Cuando los datos históricos reflejan desigualdades o subrepresentación, el modelo aprende y reproduce esos patrones si no se auditan y corrigen.
+
 ---
 
 ## F. Cierre

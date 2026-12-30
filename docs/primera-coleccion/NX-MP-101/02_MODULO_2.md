@@ -393,6 +393,56 @@ Tienes un guion con 6 planos: los planos 1, 3 y 6 corresponden al presentador ha
   - *C:* Ambas son herramientas de preproducción y soporte directo durante el rodaje.
   - *D:* Ninguna de las dos suele sustituir los diálogos completos del guion; cumplen funciones estructurales y logísticas diferenciadas.
 
+### Pregunta 6
+¿Cuál es la ventaja principal del guion de dos columnas (imagen / audio) para videos educativos, corporativos o de redes sociales?
+- A) Permite visualizar en paralelo qué verá el espectador (planos, rótulos, recursos B-roll) y qué escuchará (locución, música, efectos) en cada momento.
+- B) Elimina la necesidad de revisar la duración del video.
+- C) Sirve únicamente para escribir canciones sin video.
+- D) Sustituye completamente el equipo de grabación.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** El formato de dos columnas sincroniza planificación visual y sonora desde la preproducción, ahorrando horas en rodaje y edición.
+
+### Pregunta 7
+¿Qué función cumple la escaleta durante la etapa de preproducción?
+- A) Corregir el color de los clips ya grabados.
+- B) Ordenar bloque por bloque los temas, escenas y tiempos aproximados del video antes de redactar el detalle completo.
+- C) Exportar el video en formato MP4.
+- D) Subir automáticamente los subtítulos a YouTube.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La escaleta ofrece el mapa estructural del video y ayuda a detectar vacíos o excesos antes de escribir o grabar.
+
+### Pregunta 8
+¿Para qué sirve una lista de planos (shot list) al preparar un rodaje con pocos recursos?
+- A) Para comprar cámaras más costosas.
+- B) Para anotar únicamente los créditos finales.
+- C) Para enumerar exactamente qué tomas se necesitan, agruparlas por locación o iluminación y asegurar que no falte material clave al editar.
+- D) Para sustituir el almacenamiento en tarjetas de memoria.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** La lista de planos convierte el guion en un checklist operativo que optimiza el tiempo de grabación y previene olvidos.
+
+### Pregunta 9
+¿Por qué conviene incluir material de apoyo visual (B-roll) planificado desde la preproducción?
+- A) Para rellenar minutos vacíos sin relación con el guion.
+- B) Para reemplazar completamente el sonido del micrófono.
+- C) Solo sirve en videos grabados con dron.
+- D) Para ilustrar lo que explica la voz, aportar dinamismo visual y ocultar cortes necesarios en la pista principal.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** El B-roll pertinente hace más comprensible la explicación y enriquece el montaje sin depender de un solo plano hablando a cámara.
+
+### Pregunta 10
+¿Qué elementos mínimos debe contemplar un plan de rodaje básico aunque trabajes en solitario?
+- A) Solo el nombre del canal donde se publicará el video.
+- B) Locaciones, horarios según luz disponible, equipo y baterías cargadas, orden de tomas y permisos o logística necesaria.
+- C) Únicamente la lista de hashtags finales.
+- D) El color de la miniatura antes de definir el guion.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Planificar logística, horarios de luz y checklist técnico evita contratiempos que arruinan una jornada de grabación.
+
 ---
 
 ## F. Cierre

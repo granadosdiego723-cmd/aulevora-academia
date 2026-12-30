@@ -13,7 +13,7 @@ import { COURSES } from '../src/data/academyData.ts';
 import { CoursePreviewModal } from '../src/components/CoursePreviewModal.tsx';
 
 test('All 11 active courses map 1:1 to a unique interactive lab and render cleanly in SSR', () => {
-  assert.equal(ORDERED_COURSE_CODES.length, 11, 'Expected 11 active courses');
+  assert.equal(ORDERED_COURSE_CODES.length, 13, 'Expected 13 active courses');
 
   const seenTitles = new Set<string>();
   for (const code of ORDERED_COURSE_CODES) {
@@ -46,7 +46,7 @@ test('Interactive lab source files contain zero TODO/FIXME/Lorem ipsum placehold
 });
 
 test('All 11 course previews render real executive summary, M1 free badge, locked M2-M6, and enroll CTA', () => {
-  assert.equal(COURSES.length, 11, 'Expected 11 active courses');
+  assert.equal(COURSES.length, 13, 'Expected 13 active courses');
   for (const course of COURSES) {
     const html = renderToStaticMarkup(
       createElement(CoursePreviewModal, {

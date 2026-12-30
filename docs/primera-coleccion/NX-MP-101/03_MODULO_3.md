@@ -380,6 +380,56 @@ Al encuadrar a un presentador de pie para una cápsula informativa, ¿cuál de e
   - *C:* El zoom digital degrada la nitidez y amplifica cualquier vibración de la mano.
   - *D:* El movimiento constante sin justificación distrae y genera fatiga visual.
 
+### Pregunta 6
+¿Cuál es la función narrativa habitual de un plano general (o plano de situación) al iniciar una escena?
+- A) Ubicar espacialmente al espectador mostrando el entorno y la relación de los sujetos con el lugar.
+- B) Mostrar detalles microscópicos de un objeto sin contexto.
+- C) Ocultar por completo dónde ocurre la acción.
+- D) Reemplazar cualquier diálogo explicativo.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** El plano general establece geografía, contexto y atmósfera antes de acercarse a planos más cerrados.
+
+### Pregunta 7
+¿Qué transmite principalmente un primer plano enfocado en el rostro de una persona?
+- A) Distancia fría y anonimato total.
+- B) Intimidad, cercanía emocional y foco en expresiones faciales clave.
+- C) Una vista panorámica de toda la ciudad.
+- D) Un recorrido acelerado por varias locaciones.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Los planos cerrados concentran la atención en las emociones y reacciones del sujeto.
+
+### Pregunta 8
+Al encuadrar a una persona que mira ligeramente hacia la derecha en una entrevista, ¿dónde debes dejar mayor espacio libre («aire de mirada»)?
+- A) Detrás de su nuca, pegando su rostro al borde derecho del cuadro.
+- B) Exclusivamente por encima de la cabeza dejando media pantalla vacía arriba.
+- C) Hacia el lado derecho, en la dirección hacia la que mira, para evitar sensación de encierro.
+- D) El aire de mirada no afecta la composición.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Respetar el aire de mirada genera equilibrio natural y acompaña la dirección visual del sujeto.
+
+### Pregunta 9
+¿Qué efecto psicológico suele sugerir un ángulo contrapicado (cámara por debajo de la línea de los ojos mirando hacia arriba)?
+- A) Minimiza al sujeto y lo vuelve visualmente vulnerable.
+- B) Equivale exactamente al ángulo a nivel de los ojos.
+- C) Elimina toda sensación de profundidad.
+- D) Hace percibir al sujeto u objeto como más imponente, alto o con mayor presencia.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** El contrapicado engrandece al sujeto, mientras que el picado tiende a reducirlo o mostrar vulnerabilidad.
+
+### Pregunta 10
+¿Qué regla práctica evita que los movimientos de cámara (como paneos o desplazamientos) distraigan o mareen al espectador?
+- A) Grabar siempre caminando a toda velocidad sin apoyo.
+- B) Usar movimientos solo con una intención narrativa clara, estabilizados y con inicio y final definidos.
+- C) Mover la cámara constantemente de un lado a otro aunque no haya acción.
+- D) Aplicar zoom digital rápido en cada frase.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Un movimiento justificado, firme y con reposo al inicio y al final facilita tanto la visualización como el corte en edición.
+
 ---
 
 ## F. Cierre

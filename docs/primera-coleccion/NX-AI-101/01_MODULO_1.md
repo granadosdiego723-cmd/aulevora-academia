@@ -414,6 +414,56 @@ De acuerdo con el *AI Competency Framework for Students* de la UNESCO (2024), ¿
   - *C es incorrecta:* la alfabetización inicial en IA no exige programar modelos desde cero para todos los estudiantes.
   - *D es incorrecta:* la historia es un apoyo contextual, pero la alfabetización requiere comprensión técnica básica, juicio ético y aplicación práctica.
 
+### Pregunta 6
+¿Por qué es recomendable utilizar lenguaje no antropomórfico al explicar cómo funciona un sistema de inteligencia artificial?
+- A) Porque la ley prohíbe describir cualquier software mediante metáforas educativas.
+- B) Porque los sistemas de IA actuales funcionan exactamente igual que el cerebro humano pero más despacio.
+- C) Porque usar términos técnicos impide que las personas sin ingeniería utilicen herramientas digitales.
+- D) Porque evita atribuir conciencia, emociones o intenciones humanas a procesos computacionales basados en datos y probabilidades.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Describir la IA sin atribuirle mente ni emociones fomenta un criterio técnico realista y evita depositar confianza ciega en sus respuestas.
+
+### Pregunta 7
+Una empresa configura una regla fija: «si la factura supera $5,000 MXN, enviar correo al supervisor». ¿A qué categoría corresponde este mecanismo?
+- A) Automatización basada en reglas explícitas (programación tradicional).
+- B) Aprendizaje por refuerzo autónomo.
+- C) Inteligencia artificial generativa multimodal.
+- D) Red neuronal profunda no supervisada.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Cuando el comportamiento depende de una condición fija escrita por una persona sin aprender patrones de datos, se trata de programación tradicional o automatización basada en reglas.
+
+### Pregunta 8
+¿Qué distingue a la IA estrecha (Narrow AI), presente en herramientas actuales, frente a la idea teórica de una IA general?
+- A) La IA estrecha solo funciona sin conexión a internet.
+- B) La IA estrecha resuelve tareas específicas bien delimitadas, sin comprensión universal ni autonomía general.
+- C) La IA estrecha posee autoconciencia pero está limitada por hardware doméstico.
+- D) No existe diferencia práctica entre ambas categorías.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Todos los sistemas comerciales actuales son IA estrecha: destacan en dominios concretos (texto, visión, recomendación), pero no poseen entendimiento general humano.
+
+### Pregunta 9
+¿Cuál de los siguientes ejemplos cotidianos ilustra un sistema que aprende patrones a partir de datos históricos en lugar de seguir solo una lista fija de reglas?
+- A) Una calculadora de escritorio que suma dos números.
+- B) Un temporizador de cocina programado a 15 minutos.
+- C) Un filtro antispam que ajusta su detección conforme analiza millones de correos reportados por usuarios.
+- D) Un interruptor de luz conectado a un reloj mecánico.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Los filtros antispam modernos utilizan modelos estadísticos entrenados con ejemplos para detectar patrones cambiantes de correo no deseado.
+
+### Pregunta 10
+¿Qué papel cumple la alfabetización en IA en la formación de cualquier profesional contemporáneo?
+- A) Memorizar marcas comerciales sin analizar cómo procesan la información.
+- B) Sustituir completamente el criterio humano por respuestas automáticas.
+- C) Comprender capacidades, límites, riesgos éticos y usos prácticos de la IA para tomar decisiones informadas.
+- D) Aprender únicamente el lenguaje ensamblador de tarjetas gráficas.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** La alfabetización en IA capacita a las personas para aprovechar estas herramientas de forma crítica, ética y productiva sin depender de una marca específica.
+
 ---
 
 ## F. Cierre

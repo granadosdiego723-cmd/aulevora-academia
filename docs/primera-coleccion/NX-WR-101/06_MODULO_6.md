@@ -368,6 +368,56 @@ Un autor novel recibe un correo de una supuesta editorial que acepta su novela e
   - *C es incorrecta:* firmar cesiones perpetuas sin leer compromete innecesariamente la propiedad intelectual del autor.
   - *D es incorrecta:* existen alternativas legítimas de autopublicación, concursos y editoriales transparentes.
 
+### Pregunta 6
+¿Por qué es clave comprender el criterio de autoría humana en el marco actual de derechos de autor frente a contenidos generados con IA?
+- A) Porque las legislaciones y oficinas de registro exigen expresión creativa humana sustancial para otorgar protección de derechos de autor, no simple generación automática sin control autoral.
+- B) Porque escribir en computadora anula automáticamente los derechos del autor.
+- C) Porque las leyes ya otorgan derechos de autor directos al software.
+- D) Porque el derecho de autor solo existe para libros impresos en papel.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Documentar el proceso creativo humano y mantener autoría genuina protege los derechos patrimoniales y morales de la obra.
+
+### Pregunta 7
+¿Cuál es la diferencia práctica principal entre publicar una novela en formato EPUB frente a un PDF fijo?
+- A) PDF adapta automáticamente el tamaño de letra en cualquier Kindle sin zoom.
+- B) EPUB es un formato fluido (reflowable) que adapta tipografía, tamaño y márgenes a cada lector electrónico o móvil; PDF conserva una maquetación fija pensada para impresión o pantallas grandes.
+- C) EPUB solo sirve para imprimir carteles de pared.
+- D) Ambos formatos se ven idénticos en cualquier dispositivo pequeño.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Elegir EPUB para lectura digital cómoda y PDF correctamente configurado para impresión responde a los estándares reales de la industria editorial.
+
+### Pregunta 8
+¿Qué papel cumplen los metadatos editoriales (título, subtítulo, categoría BISAC/temática, palabras clave y descripción) al publicar un libro digital?
+- A) Son únicamente datos técnicos ocultos sin impacto en el descubrimiento del libro.
+- B) Sustituyen la calidad de la historia y la portada.
+- C) Facilitan que librerías, catálogos y buscadores clasifiquen correctamente la obra y la conecten con lectores que buscan ese género.
+- D) Sirven para bloquear la búsqueda del libro por nombre de autor.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Unos metadatos precisos y honestos mejoran la visibilidad orgánica de la novela frente a su público lector.
+
+### Pregunta 9
+Al comparar autopublicación independiente frente a publicación tradicional, ¿qué ventaja y responsabilidad distintivas ofrece la autopublicación?
+- A) Garantiza automáticamente ventas masivas sin editar el texto ni diseñar portada.
+- B) Obliga a ceder todos los derechos de la obra de por vida.
+- C) Impide distribuir el libro en formato digital.
+- D) Otorga mayor control creativo, velocidad de publicación y mayor porcentaje de regalías, pero exige al autor gestionar edición, portada, maquetación y difusión profesional.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** La autopublicación profesional empodera al autor, siempre que asuma estándares editoriales serios en cada etapa.
+
+### Pregunta 10
+¿Cuál es una estrategia sostenible para construir comunidad lectora alrededor de tu obra de ficción?
+- A) Comprar reseñas falsas para engañar a nuevos lectores.
+- B) Compartir tu proceso creativo, muestras gratuitas o relatos afines, mantener un canal propio (como boletín de lectores) y dialogar genuinamente con quienes disfrutan tu género.
+- C) Enviar enlaces de compra masivos a desconocidos sin relación con la lectura.
+- D) Publicar el libro y no mencionarlo jamás en ningún espacio.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La comunidad lectora se construye con cercanía, constancia y propuestas de valor literario a largo plazo.
+
 ---
 
 ## F. Cierre

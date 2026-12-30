@@ -287,7 +287,7 @@ export function ServerGradedQuizWidget({
                             key={letter}
                             type="button"
                             onClick={() => handleSelect(qIdx, letter)}
-                            className={`w-7 h-7 rounded-md font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
+                            className={`w-9 h-9 rounded-lg font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
                               isSelected
                                 ? 'bg-[#22F3FF] text-[#050814]'
                                 : 'bg-[#10162B] text-[#9BA3BE] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.1)]'
@@ -336,7 +336,7 @@ export function ServerGradedQuizWidget({
             <span className="font-mono-tabular text-xs text-[#9BA3BE]">
               Respondidas: {answeredCount} / {questionCount}
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {answeredCount > 0 && (
                 <button
                   type="button"

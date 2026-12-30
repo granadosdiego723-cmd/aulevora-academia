@@ -19,6 +19,8 @@ export const ORDERED_COURSE_CODES = [
   'NX-TK-101',
   'NX-LR-101',
   'NX-EV-101',
+  'NX-SA-101',
+  'NX-AC-101',
 ] as const;
 
 export type CollectionCourseCode = (typeof ORDERED_COURSE_CODES)[number];
@@ -63,6 +65,8 @@ export const COLLECTION_TO_CATALOG_ID: Record<CollectionCourseCode, string> = {
   'NX-TK-101': 'ai-tiktok-ia',
   'NX-LR-101': 'lit-literatura-redaccion-ia',
   'NX-EV-101': 'med-edicion-video-ia',
+  'NX-SA-101': 'med-series-animadas-ia',
+  'NX-AC-101': 'med-stop-motion-ia',
 };
 
 export const COURSE_MODULE_COUNTS: Record<CollectionCourseCode, number> = {
@@ -77,6 +81,8 @@ export const COURSE_MODULE_COUNTS: Record<CollectionCourseCode, number> = {
   'NX-TK-101': 6,
   'NX-LR-101': 6,
   'NX-EV-101': 6,
+  'NX-SA-101': 6,
+  'NX-AC-101': 6,
 };
 
 export const OFFICIAL_AU_CODES: Record<CollectionCourseCode, string> = {
@@ -91,6 +97,8 @@ export const OFFICIAL_AU_CODES: Record<CollectionCourseCode, string> = {
   'NX-TK-101': 'AU-TK-101',
   'NX-LR-101': 'AU-LR-101',
   'NX-EV-101': 'AU-EV-101',
+  'NX-SA-101': 'AU-SA-101',
+  'NX-AC-101': 'AU-AC-101',
 };
 
 export function getExpectedQuizQuestionCount(
@@ -98,9 +106,8 @@ export function getExpectedQuizQuestionCount(
   quizId: CollectionQuizId
 ): number {
   if (quizId === 'EXAMEN_FINAL') return 20;
-  return courseCode === 'NX-LR-101' || courseCode === 'NX-TK-101' || courseCode === 'NX-EV-101'
-    ? 10
-    : 5;
+  if (courseCode === 'NX-NV-101') return 5;
+  return 10;
 }
 
 export function resolveInternalCourseCode(raw: string): CollectionCourseCode | null {
@@ -511,4 +518,68 @@ export function calculateCanonicalProgressPercent(
   const finalQuizPart = finalQuizPassed ? 20 : 0;
 
   return Math.max(0, Math.min(100, Math.round(modulesPart + finalQuizPart)));
+}
+
+export interface FreeLessonPreviewData {
+  moduleTitle: string;
+  lessonTitle: string;
+  estimatedReadMinutes: number;
+  previewMarkdown: string;
+}
+
+/**
+ * Extracts ONLY Parte A (ficha/objetivos), Parte B (introducción/mapa si existe),
+ * and Lección 1.1 from 01_MODULO_1.md for the public free-preview modal.
+ * Strictly cuts off before Lección 1.2, Parte D, Parte E, or Parte F so zero paid
+ * lessons, zero quiz items, and zero answer keys are ever exposed.
+ */
+export function extractFreeLessonPreview(rawMarkdown: string): FreeLessonPreviewData {
+  const sanitized = sanitizePublicCourseMarkdown('01_MODULO_1', rawMarkdown);
+  const lines = sanitized.split(/\r?\n/);
+
+  const h1Match = lines.find((l) => /^#\s+/.test(l));
+  const moduleTitle = h1Match ? h1Match.replace(/^#\s+/, '').trim() : 'Módulo 1';
+
+  const output: string[] = [];
+  let seenLesson11 = false;
+  let lessonTitle = 'Lección 1.1';
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+
+    // Hard stop at Lección 1.2 (or any second lesson heading) or Parte D/E/F
+    if (
+      /^###\s+(?:Lecci[oó]n\s+1\.[2-9]|Tema\s+1\.[2-9]|1\.[2-9]\b)/i.test(trimmed) ||
+      /^##\s+[DEF]\./i.test(trimmed)
+    ) {
+      break;
+    }
+
+    if (/^###\s+(?:Lecci[oó]n\s+1\.1|Tema\s+1\.1|1\.1\b)/i.test(trimmed)) {
+      seenLesson11 = true;
+      lessonTitle = trimmed.replace(/^###\s+/, '').trim();
+    } else if (seenLesson11 && /^###\s+/.test(trimmed)) {
+      // Stop if a new ### heading appears after Lección 1.1 that isn't a subheading
+      if (/^(?:###\s+Lecci[oó]n|###\s+Tema|###\s+Pregunta)/i.test(trimmed)) {
+        break;
+      }
+    }
+
+    output.push(line);
+  }
+
+  const previewMarkdown = stripInlineAnswerBlocks(output.join('\n'))
+    .replace(/\n---\s*$/, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  const words = previewMarkdown.split(/\s+/).filter(Boolean).length;
+  const estimatedReadMinutes = Math.max(3, Math.min(15, Math.round(words / 180)));
+
+  return {
+    moduleTitle,
+    lessonTitle,
+    estimatedReadMinutes,
+    previewMarkdown,
+  };
 }

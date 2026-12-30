@@ -356,6 +356,56 @@ Al diseñar un **elenco de personajes secundarios** para una primera novela, ¿c
 - **Respuesta correcta:** **A**
 - **Justificación:** Un elenco compacto con funciones diferenciadas (aliado con fricción, mentor imperfecto, contraste, catalizador) evita confusión al lector y enriquece la interacción dramática.
 
+### Pregunta 6
+En la construcción de un protagonista memorable, ¿qué diferencia existe entre su «deseo» (meta externa) y su «necesidad» (transformación interna)?
+- A) El deseo es el objetivo concreto que persigue en la trama; la necesidad es la verdad profunda o cambio interior que requiere asumir para superar su herida o limitación.
+- B) Ambos conceptos son idénticos y nunca entran en tensión.
+- C) El deseo corresponde solo al antagonista y la necesidad al narrador.
+- D) La necesidad se refiere únicamente al dinero que gana el personaje.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** La tensión entre lo que el protagonista cree querer y lo que realmente necesita produce arcos de transformación resonantes.
+
+### Pregunta 7
+¿Qué hace que un antagonista resulte convincente y narrativamente sólido?
+- A) Actuar con maldad caricaturesca sin motivo alguno ni inteligencia.
+- B) Tener motivaciones comprensibles dentro de su lógica, capacidad real de desafiar al protagonista y metas que chocan directamente con las del personaje principal.
+- C) Aparecer únicamente en las dos últimas páginas de la novela sin aviso previo.
+- D) Tener exactamente los mismos objetivos y cooperar siempre con el protagonista.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Un antagonista bien motivado y competente eleva la tensión dramática y obliga al protagonista a evolucionar.
+
+### Pregunta 8
+¿Cuál es el papel adecuado de los personajes secundarios dentro de una novela?
+- A) Rellenar páginas con conversaciones desconectadas de la historia.
+- B) Tener todos exactamente la misma voz y personalidad que el protagonista.
+- C) Cumplir funciones narrativas concretas (espejo, contraste, aliado, mentor, catalizador o fuente de subtrama) que iluminen el conflicto y al protagonista.
+- D) Resolver automáticamente todos los problemas principales para que el protagonista no decida nada.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Cada secundario debe aportar contraste, información, presión dramática o profundidad emocional al conjunto.
+
+### Pregunta 9
+En la creación de escenarios y universos narrativos (worldbuilding), ¿qué significa la verosimilitud interna?
+- A) Que toda novela de ficción deba transcurrir obligatoriamente en una ciudad real actual.
+- B) Que el autor deba explicar en el primer capítulo mil años de enciclopedia antes de iniciar la acción.
+- C) Que las reglas del universo puedan cambiar arbitrariamente en cada capítulo para salvar al héroe.
+- D) Que incluso en mundos fantásticos o futuristas, la historia respete coherentemente sus propias reglas físicas, sociales o mágicas sin contradecirlas por conveniencia.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** El lector acepta premisas extraordinarias siempre que el universo se comporte con consistencia interna.
+
+### Pregunta 10
+¿Cómo contribuye un escenario bien trabajado a la atmósfera y a la narrativa más allá de servir como «telón de fondo»?
+- A) Obliga a incluir mapas de cien páginas al inicio del libro.
+- B) Condiciona las acciones posibles, refleja o contrasta el estado emocional de los personajes y despierta detalles sensoriales que sumergen al lector.
+- C) Se limita a mencionar el nombre de una calle una sola vez.
+- D) Sustituye por completo la necesidad de diálogos y conflictos.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Cuando el entorno interactúa con el conflicto y los sentidos, el mundo narrativo cobra vida propia.
+
 ---
 
 ## F. Cierre

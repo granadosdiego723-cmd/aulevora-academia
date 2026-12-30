@@ -403,6 +403,51 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
 > - *B:* Las retículas facilitan enormemente las composiciones asimétricas equilibradas.  
 > - *D:* La retícula es una herramienta de maquetación, no de conversión de formato.
 
+**6. ¿Qué establece el principio de alineación en la composición gráfica?**
+- A) Que ningún elemento debe colocarse al azar; cada bloque debe mantener una conexión visual deliberada con otros elementos mediante ejes claros.
+- B) Que las imágenes deben ocupar siempre toda la pantalla.
+- C) Que las columnas deben tener anchos distintos en cada página.
+- D) Que todos los textos deben ir siempre centrados sin excepción.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** La alineación crea orden visual invisible, facilita el escaneo rápido y transmite solidez profesional.
+
+**7. En una presentación de diez diapositivas, mantienes el mismo estilo de títulos, retícula, iconos y acento cromático en todas las láminas. ¿Qué principio de composición estás aplicando?**
+- A) Aislamiento tipográfico.
+- B) Repetición (consistencia visual).
+- C) Saturación extrema.
+- D) Ruido cromático deliberado.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** La repetición coherente de patrones visuales unifica piezas multipágina y reduce el esfuerzo cognitivo del lector.
+
+**8. Según el principio de jerarquía visual, ¿qué debe suceder durante los primeros tres segundos en que alguien mira un cartel informativo?**
+- A) Todos los bloques deben tener exactamente el mismo tamaño y peso para ser equitativos.
+- B) El fondo debe destacar más que la información principal.
+- C) Su mirada debe identificar de inmediato el punto focal principal (título o mensaje clave) y luego descender ordenadamente a subtítulos y detalles.
+- D) Debe leer primero la letra pequeña del pie de página.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** La jerarquía organiza niveles de importancia (tamaño, contraste, peso y posición) para guiar el orden de lectura.
+
+**9. Según la ley de semejanza de la Gestalt, ¿cómo interpreta el ojo humano varios botones que comparten exactamente la misma forma, tamaño y color dentro de una interfaz?**
+- A) Como errores de renderizado.
+- B) Como decoración de fondo no interactiva.
+- C) Como elementos sin relación alguna entre sí.
+- D) Como elementos pertenecientes a la misma categoría o con una función equivalente.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** La Gestalt explica que nuestra percepción agrupa automáticamente los elementos que comparten atributos visuales similares.
+
+**10. ¿Qué diferencia existe entre el equilibrio simétrico y el equilibrio asimétrico?**
+- A) El simétrico solo existe en fotografía y nunca en diseño editorial.
+- B) El simétrico distribuye pesos visuales iguales a ambos lados de un eje; el asimétrico compensa pesos distintos (p. ej., un objeto grande frente a varios pequeños o espacio libre) logrando dinamismo.
+- C) El equilibrio no importa en diseños digitales.
+- D) El asimétrico significa que el diseño está desordenado y sin balance.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Ambos tipos buscan estabilidad compositiva: la simetría aporta formalidad clásica y la asimetría añade ritmo moderno sin perder balance.
+
 ---
 
 ## F. Cierre

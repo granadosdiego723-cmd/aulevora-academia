@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Clock, Eye, Layers, RotateCcw, Search, ShoppingBag, Sparkles, Wrench } from 'lucide-react';
+import { BookOpen, Clock, Eye, Layers, RotateCcw, Search, ShoppingBag, Sparkles, Wrench } from 'lucide-react';
 import { ACADEMIC_TRANSPARENCY_NOTICE, COURSES, SCHOOLS } from '../data/academyData';
 import type { Course, SchoolId } from '../types/academy';
 import { CourseVisualBanner } from '../components/MotionPrimitives';
@@ -31,6 +31,11 @@ export function CatalogPage({
     checkoutLinks: {},
     generalPaymentLink: null,
   });
+  const [previewTarget, setPreviewTarget] = useState<{
+    code: string;
+    catalogCourseId: string;
+    title: string;
+  } | null>(null);
 
   useEffect(() => {
     void fetchPublicStoreConfig().then(setStoreConfig);
@@ -261,6 +266,21 @@ export function CatalogPage({
                           Comprar ahora
                         </button>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewTarget({
+                            code: course.code,
+                            catalogCourseId: course.id,
+                            title: course.title,
+                          })
+                        }
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-semibold text-[#38BDF8] hover:text-[#FFFFFF] bg-[#0B1428] hover:bg-[#132245] border border-[#38BDF8]/30 hover:border-[#38BDF8]/55 transition-colors cursor-pointer"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        Ver muestra gratis (Lección 1.1)
+                      </button>
 
                       {waUrl && (
                         <a

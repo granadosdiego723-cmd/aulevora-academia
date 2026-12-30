@@ -379,6 +379,51 @@ Tu anuncio piloto lleva apenas 14 horas activo con $80 MXN gastados y todavía n
 > - *Por qué es correcta:* Cumple simultáneamente con la veracidad publicitaria (LFPC) y la obligación de informar mediante Aviso de Privacidad al recabar datos personales (LFPDPPP).
 > - *Por qué son incorrectas las demás:* **A** y **B** contradicen la LFPC; **D** desperdicia presupuesto fuera de la cobertura real.
 
+**6. ¿Qué diferencia operativa existe entre el tráfico orgánico y el tráfico pagado?**
+- A) Ambos son mutuamente excluyentes y nunca deben combinarse.
+- B) El tráfico orgánico siempre es más rápido que un anuncio pagado desde el primer día.
+- C) El tráfico orgánico se construye con contenido y optimización a mediano plazo sin pagar por cada clic; el pagado ofrece visibilidad inmediata mientras la campaña tenga presupuesto activo.
+- D) El tráfico pagado permanece activo gratis para siempre tras pausar la campaña.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** Combinar tracción rápida del tráfico pagado con activos duraderos de tráfico orgánico crea un ecosistema equilibrado.
+
+**7. En publicidad digital de búsqueda, ¿por qué importa la relevancia del anuncio y de la página de destino además de la puja económica?**
+- A) Porque los buscadores muestran anuncios únicamente por orden alfabético.
+- B) Porque la página de destino nunca influye en el rendimiento de un anuncio.
+- C) Solo importa si el presupuesto supera un millón de pesos.
+- D) Porque la subasta evalúa calidad y pertinencia para el usuario; una experiencia relevante puede lograr mejores posiciones y menor costo por clic.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** Alinear consulta, texto del anuncio y página de destino mejora el nivel de calidad y la tasa de conversión.
+
+**8. ¿Cuál es el propósito de lanzar primero una campaña con presupuesto piloto controlado antes de escalar la inversión?**
+- A) Validar mensajes, audiencias y página de destino con riesgo acotado, aprendiendo con datos reales qué funciona mejor.
+- B) Gastar todo el capital disponible en un solo día sin medir resultados.
+- C) Evitar configurar el objetivo de campaña.
+- D) Ocultar el anuncio al público objetivo.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** Las pruebas piloto permiten detectar fallas tempranas y optimizar el retorno antes de comprometer presupuestos mayores.
+
+**9. Al elegir el objetivo de una campaña en plataformas como Meta Ads (reconocimiento, tráfico, mensajes o clientes potenciales), ¿por qué esa elección es crucial?**
+- A) Porque solo cambia el color del botón dentro del panel administrador.
+- B) Porque el algoritmo optimiza la entrega del anuncio hacia usuarios con mayor probabilidad de ejecutar exactamente la acción elegida.
+- C) No tiene efecto alguno en quién ve el anuncio.
+- D) Porque determina automáticamente el precio del producto.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Elegir un objetivo alineado con la meta real del negocio evita pagar por clics superficiales cuando se necesitan conversaciones o registros.
+
+**10. ¿Qué principio de veracidad publicitaria protege tanto al consumidor como a la cuenta anunciante?**
+- A) Usar imágenes que no corresponden al producto entregado.
+- B) Omitir costos obligatorios hasta el último segundo.
+- C) Prometer resultados extremos y aclarar la verdad solo después del pago.
+- D) Comunicar precios, condiciones, restricciones y beneficios reales comprobables, evitando promesas engañosas o garantías milagrosas.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** La publicidad veraz cumple la normativa de protección al consumidor, previene bloqueos de cuentas y genera clientes satisfechos.
+
 ---
 
 ## F. Cierre

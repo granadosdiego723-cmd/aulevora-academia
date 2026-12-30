@@ -370,6 +370,51 @@ Si un negocio invierte en redes sociales muy cuidadas pero descuida responder me
 > - *Por qué es correcta:* Una presencia digital efectiva prioriza pocos canales coherentes y actualizados sobre la dispersión en perfiles abandonados.
 > - *Por qué son incorrectas las demás:* **B**, **C** y **D** no guardan relación con el problema de dispersión y desactualización descrito.
 
+**6. ¿Por qué es un error construir un buyer persona basándose únicamente en suposiciones sin hablar con clientes reales ni revisar datos?**
+- A) Porque las entrevistas a clientes están prohibidas en marketing digital.
+- B) No es un error: inventar el perfil siempre funciona igual.
+- C) Porque puede llevar a crear mensajes y ofertas alejadas de los problemas, objeciones y hábitos reales del comprador.
+- D) Porque el buyer persona exige obligatoriamente usar inteligencia artificial de pago.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** Un buyer persona útil se fundamenta en observaciones, conversaciones, preguntas frecuentes y datos reales de clientes.
+
+**7. ¿Qué elementos debe responder de forma clara y verificable una buena propuesta de valor?**
+- A) Promesas exageradas de resultados garantizados sin evidencia.
+- B) Una lista larga de tecnicismos internos incomprensibles para el cliente.
+- C) Únicamente el año en que se fundó la empresa y su logotipo.
+- D) Qué problema concreto resuelve, para quién es, qué beneficio distintivo ofrece y por qué elegirla frente a alternativas.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** La propuesta de valor comunica con claridad el valor diferencial percibido por el cliente objetivo.
+
+**8. Al optimizar los puntos de contacto digitales de un negocio (biografía, ficha local, WhatsApp Business y sitio web), ¿qué información crítica debe ser coherente en todos ellos?**
+- A) Nombre comercial, oferta clara, horarios reales, ubicación o cobertura y canales de contacto vigentes.
+- B) Ocultar horarios y métodos de pago hasta después de pedir datos personales.
+- C) Colores distintos en cada red para sorprender al usuario.
+- D) Precios diferentes según la red social sin aclaración.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** La consistencia (NAP y oferta clara) reduce fricción, genera confianza inmediata y favorece la visibilidad local.
+
+**9. ¿Qué criterio de segmentación clasifica a las personas según sus intereses, valores, estilo de vida y motivaciones de compra?**
+- A) Segmentación por sistema operativo del servidor.
+- B) Segmentación psicográfica.
+- C) Segmentación estrictamente geográfica.
+- D) Segmentación por código postal únicamente.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** La segmentación psicográfica profundiza en el porqué compran las personas, complementando datos demográficos y geográficos.
+
+**10. ¿Cuál es el riesgo de intentar hablarle «a todo el mundo» con un mensaje demasiado genérico?**
+- A) Aumenta la diferenciación frente a la competencia.
+- B) Mejora la precisión de la segmentación publicitaria.
+- C) Se multiplican automáticamente las conversiones sin esfuerzo.
+- D) El mensaje pierde relevancia y no conecta con nadie en particular, diluyendo tiempo y presupuesto.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** Enfocar el mensaje en segmentos claros vuelve la comunicación más persuasiva, relevante y rentable.
+
 ---
 
 ## F. Cierre

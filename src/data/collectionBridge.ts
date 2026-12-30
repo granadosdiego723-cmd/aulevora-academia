@@ -9,7 +9,9 @@ export type CollectionCourseCode =
   | 'NX-AV-101'
   | 'NX-TK-101'
   | 'NX-LR-101'
-  | 'NX-EV-101';
+  | 'NX-EV-101'
+  | 'NX-SA-101'
+  | 'NX-AC-101';
 
 export interface CollectionCourseBridge {
   /** Internal canonical storage key (preserved for 100% Firestore backward compatibility) */
@@ -90,6 +92,36 @@ export const COLLECTION_COURSE_BRIDGES: CollectionCourseBridge[] = [
     catalogCourseId: 'med-edicion-video-ia',
     catalogCode: 'AU-EV-101',
     title: 'Edición de Video con Ayuda de IA',
+    schoolName: 'AULEVORA Media & Production',
+    schoolId: 'media-production',
+    accentHex: '#F97316',
+    totalModules: 6,
+    durationHours: 12,
+    priceMxn: COURSE_PRICE_MXN,
+    priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
+  },
+  {
+    collectionCode: 'NX-AC-101',
+    officialCode: 'AU-AC-101',
+    catalogCourseId: 'med-stop-motion-ia',
+    catalogCode: 'AU-AC-101',
+    title: 'Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido',
+    schoolName: 'AULEVORA Media & Production',
+    schoolId: 'media-production',
+    accentHex: '#D97706',
+    totalModules: 6,
+    durationHours: 12,
+    priceMxn: COURSE_PRICE_MXN,
+    priceLabel: COURSE_PRICE_LABEL,
+    modalityLabel: COURSE_MODALITY_LABEL,
+  },
+  {
+    collectionCode: 'NX-SA-101',
+    officialCode: 'AU-SA-101',
+    catalogCourseId: 'med-series-animadas-ia',
+    catalogCode: 'AU-SA-101',
+    title: 'Creación de Series Animadas con IA para Redes Sociales',
     schoolName: 'AULEVORA Media & Production',
     schoolId: 'media-production',
     accentHex: '#F97316',

@@ -402,6 +402,51 @@ Terminas un plan de marketing impecable en enero, pero en marzo descubres que tu
 > - *Por qué es correcta:* Es Específico (solicitudes de clase muestra), Medible (30 registros), Alcanzable, Relevante para el negocio y Con límite de tiempo (60 días) (HubSpot Academy, 2026).
 > - *Por qué son incorrectas las demás:* **A**, **C** y **D** carecen de especificidad, realismo, indicador claro o plazo definido.
 
+**6. ¿Qué diferencia existe entre una métrica de vanidad y un KPI (Indicador Clave de Desempeño)?**
+- A) No existe diferencia mientras las cifras suban.
+- B) Los KPIs siempre son números más pequeños que cien.
+- C) Un KPI está vinculado directamente a un objetivo de negocio y orienta decisiones; una métrica de vanidad luce bien en números pero no indica progreso real hacia la meta.
+- D) Las métricas de vanidad son las únicas que mide Google Analytics 4.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** Medir clics calificados, registros o tasa de conversión aporta claridad estratégica mucho mayor que acumular vistas sin impacto.
+
+**7. Una página recibe 500 visitas desde una campaña y 25 personas completan el formulario de consulta. ¿Cuál es la tasa de conversión de esa página?**
+- A) 50%.
+- B) 25%.
+- C) 0.5%.
+- D) 5% (25 dividido entre 500 multiplicado por 100).
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** La tasa de conversión se calcula dividiendo las conversiones logradas entre el total de visitas (o clics) y multiplicando por 100: (25 / 500) × 100 = 5%.
+
+**8. ¿Para qué sirven los parámetros UTM añadidos a enlaces externos (por ejemplo, en un boletín de correo o publicación social)?**
+- A) Para identificar con precisión en Google Analytics 4 qué fuente, medio y campaña generaron cada visita y conversión.
+- B) Para cambiar el diseño visual de la página de destino.
+- C) Para cifrar las contraseñas de los visitantes.
+- D) Para duplicar automáticamente la velocidad de carga.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** Etiquetar consistentemente utm_source, utm_medium y utm_campaign permite atribuir correctamente qué esfuerzos producen resultados.
+
+**9. Si un anuncio tiene un CTR alto (muchas personas hacen clic), pero casi nadie completa la consulta al llegar a la página de destino, ¿dónde conviene diagnosticar primero?**
+- A) En cambiar el logotipo de la empresa de color.
+- B) En la página de destino: coherencia con la promesa del anuncio, velocidad de carga, claridad en móvil y fricción del formulario.
+- C) En apagar para siempre el sitio web sin revisarlo.
+- D) En eliminar el seguimiento analítico.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Un buen CTR demuestra interés en el anuncio; si la conversión falla después, el cuello de botella suele estar en la experiencia posterior al clic.
+
+**10. Al integrar un Plan Básico de Marketing Digital para un emprendimiento, ¿qué secuencia lógica asegura coherencia de principio a fin?**
+- A) Pagar anuncios masivos → diseñar logotipo → investigar al cliente al final del año.
+- B) Abrir ocho redes sociales → omitir métricas → esperar resultados.
+- C) Elegir herramientas de pago antes de definir el producto o cliente.
+- D) Diagnóstico y público objetivo → propuesta de valor y objetivos SMART → selección de canales y contenidos → presupuesto/acciones → medición y ciclos de mejora.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** Un plan ordenado conecta objetivos, audiencia, oferta, canales y métricas en un ciclo continuo de aprendizaje.
+
 ---
 
 ## F. Cierre

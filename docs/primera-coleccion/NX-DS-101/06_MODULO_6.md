@@ -400,6 +400,51 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
 > - *B:* Empeora aún más la legibilidad y oculta un error en lugar de solucionarlo.  
 > - *D:* El formato SVG no modifica ortografía ni corrige contraste de color.
 
+**6. ¿Por qué conviene incluir una zona de protección (área de resguardo) alrededor de un logotipo en un manual básico de identidad?**
+- A) Para asegurar que ningún texto, borde o gráfico invada el logotipo y reste claridad o reconocimiento visual.
+- B) Para impedir que el logotipo se use en redes sociales.
+- C) Para ocultar defectos de alineación en la tipografía.
+- D) Para aumentar artificialmente el tamaño del archivo PDF.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** El área de resguardo garantiza respiración visual y legibilidad constante del símbolo en cualquier soporte.
+
+**7. ¿Cuál es el propósito principal de crear plantillas reutilizables para un emprendimiento o marca?**
+- A) Hacer que todas las piezas sean idénticas sin adaptar el mensaje.
+- B) Agilizar la producción recurrente manteniendo consistencia en tipografías, colores, márgenes y tono visual.
+- C) Eliminar la necesidad de revisar la ortografía antes de publicar.
+- D) Evitar actualizar los textos y precios de cada publicación.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Las plantillas estructuradas multiplican la productividad y consolidan el reconocimiento de marca pieza tras pieza.
+
+**8. Al preparar archivos de una identidad visual para entregar a un cliente, ¿qué organización demuestra criterio profesional?**
+- A) Entregar únicamente archivos con nombres como final_final_2_nuevo.jpg.
+- B) Enviar enlaces temporales que caducan a las dos horas.
+- C) Organizar carpetas claras por uso (digital/web e impresión), nomenclatura legible, versiones principales y variantes (color, blanco, negro) en formatos apropiados.
+- D) Enviar una sola captura de pantalla comprimida por mensajería.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** Una entrega ordenada con versiones y formatos adecuados permite al cliente usar su identidad sin fricción ni pérdida de calidad.
+
+**9. ¿Qué aspecto clave distingue a un buen portafolio inicial de diseño gráfico?**
+- A) Mostrar únicamente capturas de la interfaz del programa utilizado.
+- B) Copiar trabajos famosos cambiando solamente el nombre de la marca.
+- C) Incluir decenas de piezas desordenadas sin contexto.
+- D) Presentar pocos proyectos bien seleccionados explicando el problema de comunicación, el proceso de decisión y el resultado visual en contexto.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** Explicar el porqué de cada decisión de diseño comunica pensamiento visual y madurez profesional mucho mejor que una galería sin contexto.
+
+**10. Durante una revisión final (preflight) de una pieza para redes sociales, ¿qué debes comprobar además del contraste y la ortografía?**
+- A) Que incluya al menos seis tipografías distintas.
+- B) Márgenes seguros frente a botones de la plataforma, legibilidad en pantalla móvil, jerarquía del llamado a la acción y nitidez de exportación.
+- C) Que la imagen esté en formato CMYK para imprenta.
+- D) Únicamente que el archivo pese más de 50 megabytes.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Validar la pieza en el tamaño real de consumo (móvil) y en su formato RGB correcto previene recortes inesperados y texto ilegible.
+
 ---
 
 ## F. Cierre

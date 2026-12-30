@@ -350,6 +350,56 @@ En narrativa en español, de acuerdo con las recomendaciones de la RAE y Fundéu
 - **Respuesta correcta:** **B**
 - **Justificación:** Un formato sobrio y consistente facilita la lectura, y la declaración de autoría y apoyos refleja rigor ético e integridad creativa.
 
+### Pregunta 6
+¿Por qué es recomendable realizar primero una revisión estructural (macro) del manuscrito antes de pulir comas y adjetivos (corrección micro)?
+- A) Porque no tiene sentido invertir horas perfeccionando frases de escenas que podrían reubicarse, fusionarse o eliminarse al corregir la trama y los arcos.
+- B) Porque la ortografía no importa en una novela.
+- C) Porque la revisión estructural la hace automáticamente el formato EPUB.
+- D) Porque el corrector ortográfico arregla agujeros de guion.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Revisar en capas (estructura → escenas/personajes → estilo → ortotipografía) ahorra tiempo y eleva la calidad integral de la obra.
+
+### Pregunta 7
+¿Qué distingue una «sinopsis editorial» (para agentes, editoriales o planificación) de la «contraportada o descripción comercial» dirigida al lector?
+- A) La contraportada siempre debe revelar el final secreto en el primer renglón.
+- B) La sinopsis editorial resume el arco completo incluyendo el desenlace; la descripción comercial presenta el gancho, el conflicto y el tono sin arruinar los giros finales.
+- C) La sinopsis editorial solo consiste en una frase de cinco palabras.
+- D) Son documentos idénticos que cumplen el mismo objetivo.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** Cada texto paratextual cumple una función distinta: la sinopsis demuestra solidez estructural y la contraportada despierta deseo de lectura.
+
+### Pregunta 8
+¿Qué práctica fortalece la corrección de estilo de un manuscrito de ficción?
+- A) Añadir tres adverbios terminados en «-mente» a cada oración.
+- B) Evitar que lectores de prueba (lectores beta) comenten partes confusas.
+- C) Leer en voz alta para detectar cacofonías y ritmo trabado, eliminar muletillas y redundancias, y potenciar verbos precisos y escenas vivas («mostrar» cuando conviene).
+- D) Publicar el primer borrador el mismo día en que se termina de escribir.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** La lectura en voz alta y el distanciamiento temporal revelan tropiezos de ritmo y repeticiones que el ojo suele pasar por alto.
+
+### Pregunta 9
+Al preparar el documento editorial limpio de un manuscrito, ¿qué detalles básicos garantizan orden y profesionalismo?
+- A) Usar espacios manuales y saltos de línea repetidos para centrar títulos.
+- B) Cambiar de tipografía en cada capítulo al azar.
+- C) Mezclar notas privadas del autor dentro de los capítulos finales.
+- D) Estilos de título y párrafo consistentes, uniformidad en rayas de diálogo y comillas, saltos de capítulo claros y control de versiones del archivo.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** Un manuscrito maquetado con estilos limpios facilita tanto la revisión profesional como la conversión posterior a PDF o EPUB.
+
+### Pregunta 10
+¿Qué principio de ética de autoría debe guiar al escritor que utiliza herramientas de apoyo con IA en su novela?
+- A) Generar novelas enteras sin leerlas y ocultar cualquier revisión.
+- B) Ejercer dirección creativa genuina, verificar hechos y originalidad, no plagiar obras ajenas y respetar políticas de transparencia de plataformas o editoriales.
+- C) Copiar tramas protegidas cambiando únicamente el nombre de los personajes.
+- D) Acreditar citas históricas inventadas por un modelo de lenguaje.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La integridad autoral protege tu reputación literaria y asegura cumplimiento ético y editorial.
+
 ---
 
 ## F. Cierre

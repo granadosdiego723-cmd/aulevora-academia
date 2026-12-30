@@ -401,6 +401,51 @@ Selecciona la única opción correcta (A, B, C o D) para cada pregunta.
 > - *A:* Las deficiencias rojo-verde son precisamente las más comunes en percepción cromática.  
 > - *C y D:* Cambiar la forma sin diferenciación entre estados o añadir más colores no resuelve la dependencia exclusiva del color.
 
+**6. ¿Cuáles son las tres propiedades fundamentales que describen cualquier color en el modelo HSL/HSB?**
+- A) Matiz (tono), saturación (pureza/intensidad) y luminosidad o brillo.
+- B) Resolución, compresión y velocidad.
+- C) Margen, retícula y kerning.
+- D) Ancho, alto y peso en megabytes.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** Dominar matiz, saturación y luminosidad permite ajustar paletas y contrastes con precisión sin perder coherencia cromática.
+
+**7. ¿Qué caracteriza a una armonía de colores complementarios en el círculo cromático?**
+- A) Colores adyacentes que pertenecen únicamente a la escala de grises.
+- B) Colores ubicados directamente uno frente al otro en el círculo cromático, generando alto contraste visual.
+- C) Cualquier combinación de diez colores al azar.
+- D) Tres tonalidades exactamente iguales con el mismo código hexadecimal.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Los complementarios ofrecen gran energía y contraste; funcionan mejor cuando uno actúa como dominante y el otro como acento dosificado.
+
+**8. ¿Cómo ayuda la regla orientativa 60-30-10 al aplicar una paleta de color en una pieza o interfaz?**
+- A) Define únicamente el porcentaje de compresión de archivos JPG.
+- B) Obliga a que el 60% de la pieza sea rojo saturado.
+- C) Distribuye aproximadamente 60% a un color dominante neutro o base, 30% a un color secundario de apoyo y 10% a un color de acento para llamadas a la acción.
+- D) Exige usar 60 colores distintos en cada pantalla.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** La proporción 60-30-10 evita la competencia visual y hace que el color de acento destaque justo donde el usuario debe actuar.
+
+**9. Al combinar colores cálidos y fríos, ¿qué precaución ayuda a evitar la vibración visual molesta en pantalla?**
+- A) Reducir el tamaño de la fuente por debajo de 9 px.
+- B) Eliminar el uso de colores neutros claros u oscuros.
+- C) Subir la saturación de ambos colores al 100% simultáneamente.
+- D) Evitar colocar texto saturado de un color complementario directamente sobre un fondo igual de saturado y con luminosidad casi idéntica.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** Dos colores complementarios muy saturados y con luminosidad parecida generan fatiga óptica y suelen reprobar los estándares de contraste.
+
+**10. ¿Por qué es recomendable verificar una paleta y sus textos con un comprobador de contraste antes de publicar?**
+- A) Porque únicamente aplica a personas que imprimen en periódicos.
+- B) Porque la percepción varía según pantallas, iluminación ambiental y condiciones visuales de las personas, y el contraste numérico asegura accesibilidad objetiva.
+- C) Porque solo así los archivos pueden guardarse en formato PNG.
+- D) Porque reemplaza la necesidad de revisar la ortografía.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Medir la relación de contraste garantiza legibilidad real para cualquier usuario y cumple los criterios WCAG.
+
 ---
 
 ## F. Cierre

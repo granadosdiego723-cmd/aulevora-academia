@@ -430,6 +430,132 @@ export const COURSE_PEDAGOGICAL_KITS: Record<CollectionCourseCode, CoursePedagog
     },
   },
 
+  'NX-SA-101': {
+    courseCode: 'NX-SA-101',
+    diagramId: 'design_hierarchy',
+    diagramTitle: 'Estructura de una micro-serie animada (Frutinovela)',
+    diagramSubtitle: 'Del elenco fijo y el cliffhanger al montaje vertical seriado',
+    diagramTakeaways: [
+      'Usa 2 a 4 personajes opuestos con ancla visual y firma verbal reconocible.',
+      'Mantén 2 o 3 escenarios fijos y separa Bloque Fijo / Bloque Variable en tus prompts.',
+      'Combina lip-sync focal con planos de reacción y subtítulos en zona segura.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Un set de comedia clásica',
+      concept: 'Biblia de serie y escenarios fijos',
+      everydayImage: 'En una sitcom, casi todo ocurre en el mismo café o sala con 3 o 4 personajes inolvidables.',
+      explanation: 'Mantener pocas locaciones y rasgos fijos permite reconocer la serie al instante y ahorra horas de producción.',
+      limitNote: 'Límite: no repitas el mismo conflicto plano; haz evolucionar secretos y relaciones.',
+    },
+    comparison: {
+      title: 'Video suelto vs. Micro-serie episódica',
+      scenario: 'Quieres construir una audiencia que regrese cada semana por tus personajes.',
+      wrongLabel: 'Clips aislados sin conexión',
+      wrongExample: 'Cambiar personajes, voces y estilo visual en cada publicación.',
+      wrongWhy: 'El público no recuerda quién es quién ni tiene motivos para seguir la historia.',
+      rightLabel: 'Mini-temporada con continuidad',
+      rightExample: 'Elenco fijo, 3 escenarios constantes, gancho en 0–3 s y cierre con «Continuará...».',
+      rightWhy: 'Crea reconocimiento inmediato y hábito de retorno capítulo tras capítulo.',
+    },
+    flashcards: [
+      { front: '¿Qué es un ancla visual?', back: 'Un accesorio o color fijo que ayuda a reconocer al personaje entre capítulos.', hint: 'Continuidad de elenco.' },
+      { front: '¿Qué es la regla de un gesto?', back: 'Pedir una sola micro-acción por clip imagen-a-video para evitar deformaciones.', hint: 'Animación limpia.' },
+      { front: '¿Qué es un cliffhanger limpio?', back: 'Cerrar resolviendo el micro-momento pero abriendo una pregunta concreta hacia la Parte siguiente.', hint: 'Retención seriada.' },
+    ],
+    orderActivity: {
+      title: 'Ordena el flujo de un episodio de serie animada',
+      instruction: 'Organiza las etapas de producción por lotes.',
+      correctOrder: [
+        { id: 'sa-1', text: 'Escribir guion corto de 4 tiempos con acotaciones de emoción.' },
+        { id: 'sa-2', text: 'Generar imágenes con Bloque Fijo y revisar continuidad de miradas.' },
+        { id: 'sa-3', text: 'Grabar/generar voces contrastantes y animar gestos puntuales.' },
+        { id: 'sa-4', text: 'Montar con subtítulos por personaje, acentos sonoros y etiqueta de IA.' },
+      ],
+      successExplanation: 'Correcto: producir por lotes mantiene la continuidad visual y vocal entre capítulos.',
+    },
+    classifyActivity: {
+      title: 'Clasifica: Bloque Fijo vs. Bloque Variable',
+      instruction: 'Ubica cada dato del prompt maestro donde corresponde.',
+      categories: ['Bloque Fijo (toda la temporada)', 'Bloque Variable (cambia por plano)'],
+      items: [
+        { id: 'sa-c1', item: 'Accesorio insignia y color dominante del protagonista.', correctCategory: 'Bloque Fijo (toda la temporada)', explanation: 'Mantiene reconocible al personaje en cada capítulo.' },
+        { id: 'sa-c2', item: 'Emoción facial y dirección de mirada de la escena actual.', correctCategory: 'Bloque Variable (cambia por plano)', explanation: 'Varía según el diálogo y el plano/contraplano.' },
+        { id: 'sa-c3', item: 'Estética 3D estilizada y paleta global de iluminación.', correctCategory: 'Bloque Fijo (toda la temporada)', explanation: 'Unifica visualmente todos los episodios.' },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error de continuidad',
+      scenario: 'Escena 1: Fresa mira a la derecha. Escena 2 (contraplano): Aguacate también mira a la derecha.',
+      options: [
+        { id: 'sa-e1', label: 'El eje de mirada no se cruza: parece que ambos miran a la pared.', isError: true, explanation: 'En plano y contraplano, las miradas deben oponerse (derecha vs. izquierda).' },
+        { id: 'sa-e2', label: 'Usar subtítulos con buen contraste en zona segura.', isError: false, explanation: 'Eso mejora la legibilidad en móvil.' },
+      ],
+    },
+  },
+
+  'NX-AC-101': {
+    courseCode: 'NX-AC-101',
+    diagramId: 'video_storyboard',
+    diagramTitle: 'Flujo híbrido Stop Motion + IA (Del taller físico a la pantalla)',
+    diagramSubtitle: 'De la biblia táctil y el mini-set anti-flicker al borrado de rigs con Clean Plate y mezcla -16 LUFS',
+    diagramTakeaways: [
+      'Protege siempre la cadencia on twos (12 poses por segundo dentro de 24 fps): evita interpolar a 60 fps con IA.',
+      'Bloquea exposición, foco, balance de blancos y luz antes del cuadro 1, y captura siempre un Clean Plate del set vacío.',
+      'Cuantiza cualquier efecto digital o de IA a 12 fps (Posterize Time) y aplica grano fílmico unificador al final.',
+    ],
+    analogy: {
+      title: 'Analogía visual: Un taller de relojería iluminado como cine clásico',
+      concept: 'Stop Motion híbrido práctico-digital',
+      everydayImage: 'Tallar una escultura en madera real a mano y usar un microscopio digital solo para retirar el polvo y los alambres invisibles.',
+      explanation: 'Igual que LAIKA en Wildwood, la emoción nace de materiales físicos y micro-movimientos reales; la IA solo acelera el prototipado, el borrado de soportes y la extensión de fondos.',
+      limitNote: 'Límite: delegar el movimiento completo del personaje a video generativo sin control de cuadros produce derretimiento plástico y rompe la magia táctil.',
+    },
+    comparison: {
+      title: 'Interpolación ciega a 60 fps vs. Cadencia artesanal on twos (12 fps)',
+      scenario: 'Terminaste una escena en plastilina de 8 segundos a 12 fps y quieres que luzca con calidad de largometraje.',
+      wrongLabel: 'Aplicar interpolación IA (RIFE) a 60 fps',
+      wrongExample: 'Forzar fotogramas sintéticos intermedios para suavizar todo el movimiento al estilo videojuego.',
+      wrongWhy: 'Genera artefactos fantasma, derrite las texturas y destruye la estética artesanal que distingue al stop motion.',
+      rightLabel: 'Mantener 12 fps on twos + Clean Plate + grano fílmico',
+      rightExample: 'Retirar el rig metálico usando el Clean Plate, igualar cualquier VFX a 12 fps y añadir foley físico real.',
+      rightWhy: 'Conserva la huella táctil, el peso físico y el ritmo cinematográfico de obras como Wildwood y Pinocchio.',
+    },
+    flashcards: [
+      { front: '¿Qué es un Clean Plate (Placa Limpia)?', back: 'Una fotografía del set vacío con la misma luz y encuadre que permite borrar rigs y soportes en segundos sin reconstruir píxeles a ciegas.', hint: 'Regla de oro antes de animar.' },
+      { front: '¿Por qué los estudios como LAIKA usan Caras de Reemplazo 3D?', back: 'Para intercambiar expresiones y visemas precisos con imanes de neodimio manteniendo volumen táctil y continuidad perfecta.', hint: 'Rapid Prototyping en Wildwood.' },
+      { front: '¿Cómo evitar el flicker (parpadeo) en rodaje?', back: 'Bloqueando exposición manual, ISO fijo, balance de blancos, foco manual, tapando ventanas exteriores y usando disparador remoto.', hint: 'Estabilidad cuadro a cuadro.' },
+    ],
+    orderActivity: {
+      title: 'Ordena el flujo de producción Stop Motion + IA',
+      instruction: 'Organiza las etapas desde la dirección de arte hasta el estreno.',
+      correctOrder: [
+        { id: 'ac-1', text: 'Diseñar biblia táctil, prototipos 3D con IA y esqueleto articulado sin spring-back.' },
+        { id: 'ac-2', text: 'Montar mini-set con perspectiva forzada, bloquear cámara en manual y capturar Clean Plate.' },
+        { id: 'ac-3', text: 'Animar cuadro a cuadro on twos (12 fps) en Dragonframe o móvil cuidando arcos y pausas.' },
+        { id: 'ac-4', text: 'Borrar rigs con Clean Plate + SAM 2, cuantizar VFX a 12 fps y mezclar foley a -16/-14 LUFS.' },
+      ],
+      successExplanation: 'Exacto: la disciplina física en set hace que la posproducción con IA sea limpia, rápida y fiel al cine artesanal.',
+    },
+    classifyActivity: {
+      title: 'Clasifica cada práctica en Artesanía Física o Posproducción Híbrida IA',
+      instruction: 'Asigna cada acción a su departamento correspondiente.',
+      categories: ['Artesanía física en set', 'Posproducción híbrida con IA'],
+      items: [
+        { id: 'ac-c1', item: 'Envejecimiento (weathering) con acrílicos mate, alambre trenzado e imanes de neodimio.', correctCategory: 'Artesanía física en set', explanation: 'Aporta peso, textura real y estabilidad mecánica antes de fotografiar.' },
+        { id: 'ac-c2', item: 'Segmentación con SAM 2 + Clean Plate para borrar el rig de vuelo y las costuras faciales.', correctCategory: 'Posproducción híbrida con IA', explanation: 'Limpia soportes invisibles sin alterar la luz ni la textura real del muñeco.' },
+        { id: 'ac-c3', item: 'Cuantizar niebla y extensión de cielo a 12 fps (Posterize Time) más grano fílmico unificador.', correctCategory: 'Posproducción híbrida con IA', explanation: 'Integra el elemento digital con la cadencia y textura del set físico.' },
+      ],
+    },
+    spotErrorActivity: {
+      title: 'Detecta el error que arruina la toma en set y posproducción',
+      scenario: 'Un realizador deja la ventana abierta con sol cambiante, activa el balance de blancos automático y luego pasa su corto por un interpolador IA a 60 fps.',
+      options: [
+        { id: 'ac-e1', label: 'La luz solar cambiante + AWB generan flicker severo y la interpolación a 60 fps destruye la cadencia táctil on twos.', isError: true, explanation: 'Siempre bloquea luz y cámara en manual, usa luz artificial estable y preserva los 12 fps.' },
+        { id: 'ac-e2', label: 'Capturar un Clean Plate del escenario vacío antes de colocar el muñeco.', isError: false, explanation: 'El Clean Plate es la práctica profesional indispensable para borrar rigs limpiamente.' },
+      ],
+    },
+  },
+
   'NX-MP-101': {
     courseCode: 'NX-MP-101',
     diagramId: 'video_storyboard',
@@ -1320,7 +1446,63 @@ export const COURSE_DECISION_SIMULATIONS: Record<CollectionCourseCode, DecisionS
       { id: 'ev-s2', label: 'Bajar limpieza vocal a 40–60 %, usar composición dividida fija (pantalla arriba/rostro abajo) y revisar QC en móvil.', isOptimal: true, feedback: 'Exacto: conserva voz humana natural y hace legible tanto la demostración como al hablante.' },
     ],
   },
-
+  'NX-SA-101': {
+    title: 'Auditoría de episodio: Corrige una escena de frutinovela',
+    purpose: 'Aplicar continuidad de mirada, regla de un gesto y subtítulos en zona segura.',
+    scenario:
+      'En el capítulo 2 de tu serie animada, ambos personajes miran al mismo lado al discutir y los subtítulos quedan tapados por la descripción de la app.',
+    choices: [
+      {
+        id: 'ds-s1',
+        label: 'Agregar 3 colores neón más y acelerar el audio al doble.',
+        isOptimal: false,
+        feedback: 'Empeora la lectura y rompe la continuidad visual del episodio.',
+      },
+      {
+        id: 'ds-s2',
+        label:
+          'Limpiar el fondo con espacio en blanco (60%), definir 1 título protagonista, 1 dato clave destacado y máximo 2 familias tipográficas con alto contraste.',
+        isOptimal: true,
+        feedback:
+          '¡Decisión de diseño acertada! La jerarquía clara y el espacio negativo guían la mirada al mensaje principal en segundos.',
+      },
+      {
+        id: 'ds-s3',
+        label: 'Reducir los márgenes al mínimo para que quepa todo el texto.',
+        isOptimal: false,
+        feedback:
+          'Eliminar márgenes genera saturación visual; sintetizar el mensaje es siempre mejor que apretar texto.',
+      },
+    ],
+  },
+  'NX-AC-101': {
+    title: 'Auditoría de estudio: Rescata una toma de salto con rig antes de posproducción',
+    purpose: 'Aplicar control anti-flicker, Clean Plate y cadencia táctil on twos (12 fps) estilo Wildwood.',
+    scenario:
+      'Vas a animar a tu marioneta saltando entre dos ramas en miniatura sujetada por un brazo metálico (rig). La habitación tiene una ventana lateral y luego añadirás niebla generada con IA.',
+    choices: [
+      {
+        id: 'ac-s1',
+        label: 'Grabar con luz natural de ventana, cámara en automático y suavizar el salto con interpolación IA a 60 fps.',
+        isOptimal: false,
+        feedback: 'La luz cambiante producirá flicker severo y la interpolación a 60 fps derretirá la estética táctil del stop motion.',
+      },
+      {
+        id: 'ac-s2',
+        label:
+          'Bloquear la ventana, fijar exposición/foco/WB en manual, capturar primero un Clean Plate del set vacío, animar a 12 fps y cuantizar la niebla IA también a 12 fps con grano fílmico.',
+        isOptimal: true,
+        feedback:
+          '¡Decisión de estudio profesional! El bloqueo manual elimina el flicker, el Clean Plate borra el rig sin costuras y cuantizar el VFX a 12 fps integra el efecto con total naturalidad.',
+      },
+      {
+        id: 'ac-s3',
+        label: 'Reemplazar al muñeco físico por un video 100 % generado con IA sin usar cámara ni set.',
+        isOptimal: false,
+        feedback: 'Pierde la autenticidad táctil, la continuidad de personajes y el propósito artesanal del flujo híbrido.',
+      },
+    ],
+  },
   'NX-MP-101': {
     title: 'Decisión de rodaje: Audio e iluminación con celular',
     purpose: 'Priorizar lo que más impacta la calidad percibida en un video digital.',

@@ -365,6 +365,56 @@ Un cliente reporta por mensaje que su pedido llegó incompleto. ¿Cuál es la re
   - *B es incorrecta:* endeudarse sin validación previa compromete la estabilidad financiera personal y del proyecto.
   - *D es incorrecta:* abandonar a clientes activos y elevar costos fijos abruptamente pone en riesgo la continuidad del negocio.
 
+### Pregunta 6
+¿Por qué suele ser más rentable invertir esfuerzos en retención y recompra que depender exclusivamente de adquirir clientes nuevos todo el tiempo?
+- A) Porque adquirir clientes nuevos está prohibido después del primer año.
+- B) Porque la retención no guarda relación con la experiencia de servicio.
+- C) Porque los clientes actuales nunca necesitan atención de calidad.
+- D) Porque los clientes existentes ya confían en tu marca, tienen menor costo de adquisición y, si quedan satisfechos, recompran y recomiendan orgánicamente.
+
+- **Respuesta correcta:** **D**
+- **Justificación:** La retención multiplica el valor de vida del cliente (LTV) y construye estabilidad financiera a largo plazo.
+
+### Pregunta 7
+¿Qué beneficio inmediato aporta documentar procedimientos operativos estándar (checklists, plantillas de respuesta y flujo de entrega) en un negocio pequeño?
+- A) Reduce errores repetitivos, asegura calidad constante en cada pedido y facilita delegar tareas o automatizar pasos sin perder el control.
+- B) Solo sirve en fábricas industriales con cientos de empleados.
+- C) Hace la operación más lenta y burocrática sin ventaja alguna.
+- D) Impide personalizar la atención cuando el cliente tiene una duda especial.
+
+- **Respuesta correcta:** **A**
+- **Justificación:** Estandarizar lo repetitivo libera tiempo creativo y estratégico mientras protege la calidad prometida.
+
+### Pregunta 8
+¿Cuál es un ejemplo sensato de automatización básica gratuita para un emprendedor digital?
+- A) Contratar cinco licencias empresariales costosas antes de tener ventas recurrentes.
+- B) Usar formularios en línea conectados a una hoja de cálculo y respuestas rápidas bien redactadas para agilizar registro y seguimiento sin perder trato humano.
+- C) Reemplazar toda atención de reclamos con un bot que repite siempre la misma frase irrelevante.
+- D) Enviar spam masivo no solicitado a miles de contactos desconocidos.
+
+- **Respuesta correcta:** **B**
+- **Justificación:** La buena automatización elimina tareas manuales repetitivas manteniendo empatía y supervisión humana en momentos críticos.
+
+### Pregunta 9
+¿Qué implica un escalamiento responsable de un emprendimiento digital?
+- A) Abandonar el producto principal que ya funciona para lanzar diez líneas sin foco.
+- B) Endeudarse agresivamente sin validar rentabilidad por unidad.
+- C) Crecer gradualmente asegurando capacidad operativa, márgenes positivos, control de caja y calidad de servicio antes de multiplicar volumen o compromisos fijos.
+- D) Aceptar cinco veces más pedidos de los que puedes entregar bien.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Escalar procesos sanos fortalece el negocio; escalar desorden o márgenes negativos multiplica las pérdidas.
+
+### Pregunta 10
+¿Cómo ayuda la diversificación progresiva y la gestión de riesgos a proteger un negocio digital?
+- A) Elimina la necesidad de llevar control administrativo.
+- B) Exige abandonar la relación directa con los clientes.
+- C) Evita depender de un solo canal de adquisición, un único cliente o una sola plataforma que pueda cambiar reglas o suspender alcance de un día para otro.
+- D) Consiste en abrir negocios totalmente ajenos cada semana sin consolidar ninguno.
+
+- **Respuesta correcta:** **C**
+- **Justificación:** Construir activos propios (como lista de contactos, reputación y procesos respaldados) y diversificar canales reduce vulnerabilidad operativa.
+
 ---
 
 ## F. Cierre

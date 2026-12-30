@@ -447,7 +447,7 @@ Los cambios a estos Términos se publicarán con número de versión y fecha de 
 La adquisición de cada programa oficial de {{COMMERCIAL_NAME}} ($250 MXN por curso) se perfecciona una vez confirmado el pago real mediante enlace de pago externo verificado o validación administrativa de transferencia bancaria. El acceso se habilita exclusivamente en la cuenta de Google del estudiante dentro de AULEVORA CAMPUS; no existen accesos automáticos sin pago confirmado.
 
 2. REQUISITOS DE ACCESO TÉCNICOS Y ACADÉMICOS
-• Académicos: Los 11 programas oficiales de AULEVORA (AU-AI-101, AU-NV-101, AU-DS-101, AU-MP-101, AU-BI-103, AU-BI-102, AU-WR-101, AU-AV-101, AU-TK-101 y AU-LR-101, AU-EV-101) están diseñados desde cero para público general sin conocimientos previos obligatorios.
+• Académicos: Los 13 programas oficiales de AULEVORA (AU-AI-101, AU-NV-101, AU-EV-101, AU-DS-101, AU-SA-101, AU-AC-101, AU-MP-101, AU-BI-103, AU-BI-102, AU-WR-101, AU-AV-101, AU-TK-101 y AU-LR-101) están diseñados desde cero para público general sin conocimientos previos obligatorios.
 • Técnicos: Cuenta de correo verificada compatible con Google Auth, conexión estable a internet, navegador web actualizado y computadora, tablet o celular.
 • Capacidad legal y menores de edad: Las personas menores de 18 años requieren aceptación y autorización expresa de su madre, padre o tutor legal para formalizar cualquier compra o inscripción.
 

@@ -10,6 +10,8 @@ import { AiKeyframeLab } from './AiKeyframeLab';
 import { TikTokHookLab } from './TikTokHookLab';
 import { ProseRhythmLab } from './ProseRhythmLab';
 import { VideoEditingPipelineLab } from './VideoEditingPipelineLab';
+import { AnimatedSeriesLab } from './AnimatedSeriesLab';
+import { StopMotionLab } from './StopMotionLab';
 
 export interface CourseLabMeta {
   code: CollectionCourseCode;
@@ -85,6 +87,18 @@ export const COURSE_LAB_META: Record<CollectionCourseCode, CourseLabMeta> = {
     labTitle: 'Pipeline de Edición con IA y Retención',
     principle: 'Andamiaje (Vygotsky) y Carga Cognitiva (Sweller)',
   },
+  'NX-SA-101': {
+    code: 'NX-SA-101',
+    officialCode: 'AU-SA-101',
+    labTitle: 'Estudio de Biblia y Prompts Modulares',
+    principle: 'Andamiaje de Vygotsky y Bandura',
+  },
+  'NX-AC-101': {
+    code: 'NX-AC-101',
+    officialCode: 'AU-AC-101',
+    labTitle: 'Cadencia Stop Motion (On Twos) y Pipeline Híbrido',
+    principle: 'Aprendizaje Experiencial y Carga Cognitiva',
+  },
 };
 
 export function CourseInteractiveLab({
@@ -118,6 +132,10 @@ export function CourseInteractiveLab({
       return <ProseRhythmLab accentHex={accentHex} />;
     case 'NX-EV-101':
       return <VideoEditingPipelineLab accentHex={accentHex} />;
+    case 'NX-SA-101':
+      return <AnimatedSeriesLab accentHex={accentHex} />;
+    case 'NX-AC-101':
+      return <StopMotionLab accentHex={accentHex} />;
     default:
       return null;
   }

@@ -613,7 +613,7 @@ function createMarkdownComponents(accentHex: string): Components {
         return <code className="font-mono-tabular text-[#D8E2FF]">{children}</code>;
       }
       return (
-        <code className="px-1.5 py-0.5 rounded bg-[#161C33] text-[#93C5FD] font-mono-tabular text-[0.86em] border border-[rgba(244,245,250,0.08)]">
+        <code className="px-1.5 py-0.5 rounded bg-[#161C33] text-[#93C5FD] font-mono-tabular text-[0.86em] border border-[rgba(244,245,250,0.08)] break-words">
           {children}
         </code>
       );
@@ -633,10 +633,10 @@ function createMarkdownComponents(accentHex: string): Components {
       <tr className="hover:bg-[#141A33]/60 transition-colors">{children}</tr>
     ),
     th: ({ children }) => (
-      <th className="px-4 py-3 font-semibold text-[#F4F5FA] whitespace-nowrap">{children}</th>
+      <th className="px-3 sm:px-4 py-3 font-semibold text-[#F4F5FA] whitespace-normal sm:whitespace-nowrap">{children}</th>
     ),
     td: ({ children }) => (
-      <td className="px-4 py-3 text-[#CBD2E8] align-top leading-relaxed">{children}</td>
+      <td className="px-3 sm:px-4 py-3 text-[#CBD2E8] align-top leading-relaxed">{children}</td>
     ),
   };
 }

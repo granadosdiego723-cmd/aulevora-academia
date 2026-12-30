@@ -393,6 +393,51 @@ Una tienda compra 10,000 seguidores falsos baratos y borra sistemáticamente cua
 > - *Por qué es correcta:* La reutilización inteligente multiplica el alcance de una buena idea adaptándola a cada formato y canal de forma ética.
 > - *Por qué son incorrectas las demás:* **A** daña el alcance real y las métricas; **C** vulnera derechos de autor y ética; **D** fatiga a la audiencia y omite etapas de Reconocimiento y Consideración.
 
+**6. ¿Para qué sirven los pilares de contenido dentro de una estrategia editorial?**
+- A) Para impedir responder comentarios de seguidores.
+- B) Para publicar únicamente promociones de descuento todos los días.
+- C) Para organizar los grandes ejes temáticos (p. ej., educación, casos/prueba social, proceso y oferta) manteniendo variedad alineada con los objetivos del negocio.
+- D) Para copiar exactamente el calendario de un competidor de otro sector.
+
+> **Respuesta correcta:** **C**.
+> **Justificación:** Definir pilares evita la improvisación diaria y equilibra contenido de valor, confianza y conversión.
+
+**7. ¿Qué papel cumple un llamado a la acción (CTA) claro al cierre de una publicación?**
+- A) Reemplazar el mensaje principal de la pieza.
+- B) Obligar al lector a comprar en el primer segundo sin contexto.
+- C) Añadir decenas de hashtags irrelevantes.
+- D) Indicar con precisión el siguiente paso deseado para el usuario (guardar, comentar, consultar guía o escribir por información).
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** Un CTA concreto y coherente con el objetivo de la publicación orienta la interacción del público.
+
+**8. ¿Por qué es contraproducente comprar seguidores falsos o usar bots de interacción para inflar el perfil de una marca?**
+- A) Daña la credibilidad, distorsiona las métricas reales, desploma la tasa de interacción orgánica y puede provocar sanciones de las plataformas.
+- B) Aumenta de inmediato las ventas reales en clientes locales.
+- C) Mejora la calidad de la segmentación en campañas futuras.
+- D) Es una práctica recomendada por los algoritmos sociales.
+
+> **Respuesta correcta:** **A**.
+> **Justificación:** Una comunidad pequeña pero genuina e interesada genera mucho más valor comercial que miles de cuentas inactivas o falsas.
+
+**9. ¿En qué consiste la reutilización inteligente de contenidos (repurposing)?**
+- A) Publicar exactamente la misma imagen borrosa cinco veces el mismo día.
+- B) Transformar una pieza profunda (como una guía o video explicativo) en varios formatos adaptados a cada canal (carrusel, video corto, boletín o preguntas frecuentes).
+- C) Copiar contenido de otros creadores sin permiso ni crédito.
+- D) Borrar las publicaciones antiguas cada semana.
+
+> **Respuesta correcta:** **B**.
+> **Justificación:** Reutilizar estratégicamente maximiza el retorno del esfuerzo creativo respetando el lenguaje nativo de cada plataforma.
+
+**10. ¿Qué práctica fortalece la comunicación ética y la confianza en una comunidad digital?**
+- A) Bloquear automáticamente a cualquier usuario que haga una pregunta sobre precios.
+- B) Publicar testimonios inventados para aparentar mayor trayectoria.
+- C) Prometer tiempos de entrega imposibles de cumplir.
+- D) Responder con respeto y transparencia, identificar colaboraciones pagadas cuando existan y no borrar críticas legítimas sino atenderlas con solución.
+
+> **Respuesta correcta:** **D**.
+> **Justificación:** La atención honesta y la transparencia construyen reputación duradera y convierten dudas en relaciones de confianza.
+
 ---
 
 ## F. Cierre
