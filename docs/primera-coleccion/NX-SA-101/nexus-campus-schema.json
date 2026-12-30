@@ -6,47 +6,46 @@
   "title": "Creación de Series Animadas con IA para Redes Sociales",
   "school": "AULEVORA Media & Production",
   "school_id": "media-production",
-  "area": "Series Animadas y Narrativa Episódica",
+  "area": "Series Animadas, Personajes Antropomórficos y Narrativa Episódica Vertical",
   "level": "AULEVORA 01 — STARTER",
   "modality": "100 % Asíncrona",
   "price_mxn": 250,
   "duration_hours": 12,
-  "description": "Aprende a crear micro-series animadas verticales por capítulos (tipo frutinovelas y personajes antropomórficos): biblia de temporada, guiones con cliffhangers, hojas de personaje consistentes, voces expresivas, lip-sync, subtítulos por personaje y montaje seriado para redes sociales.",
+  "description": "Aprende a diseñar y producir micro-series animadas verticales por capítulos (tipo frutinovelas y personajes antropomórficos): biblia de temporada, guiones de 4 tiempos con cliffhangers, hojas de personaje (flujo Gen-4 References), casting vocal expresivo (Voice Design, STS y Audio Tags), lip-sync focal, mezcla normalizada (-14 LUFS / -1.0 dBTP), subtítulos W3C WAI y marco de transparencia C2PA y derechos de autor.",
   "prerequisites": [
     "No se requieren conocimientos previos de dibujo tradicional ni de edición avanzada."
   ],
   "objectives": [
-    "Comprender qué diferencia a una micro-serie animada episódica en formato vertical (tipo frutinovelas, objetos con vida o personajes caricaturizados) de un video aislado, identificando sus códigos de humor, melodrama breve y retención por capítulos.",
-    "Construir una biblia de serie sencilla y operativa que documente personajes, relaciones, muletillas verbales y 2 a 3 escenarios reutilizables para mantener identidad durante toda la temporada.",
-    "Escribir micro-guiones verticales de 40 a 60 segundos con gancho inmediato, escalada de conflicto, diálogos rápidos y cierre en suspenso (cliffhanger) listos para animar.",
-    "Diseñar hojas de personaje consistentes (frente, perfil y expresiones dramáticas) y aplicar técnicas de prompts modulares para evitar que el elenco se deforme entre capítulos.",
-    "Dar vida y personalidad a los personajes mediante voces diferenciadas, sincronización labial (lip-sync), micro-animaciones gestuales y movimientos clásicos de melodrama vertical.",
-    "Integrar imagen, voz, efectos sonoros y subtítulos diferenciados por personaje en un montaje episódico limpio, organizando archivos de temporada y publicando con transparencia sobre el uso de IA."
+    "Analizar la arquitectura estética, dramática, rítmica y operativa de las micro-series animadas verticales —desde las *frutinovelas* hasta comedias y melodramas de objetos antropomórficos— para diseñar temporadas piloto coherentes y sostenibles con herramientas digitales accesibles.",
+    "Construir una biblia de serie operativa de una sola página que consolide reglas del universo, tono, fichas visuales y psicológicas del elenco, mapa de relaciones con secretos cruzados y dos a tres escenarios fijos reutilizables para preservar identidad y acelerar la producción episódica.",
+    "Diseñar micro-guiones episódicos de 40 a 65 segundos para series animadas verticales con inteligencia artificial, aplicando una estructura dramática de cuatro tiempos, diálogos ágiles con subtexto, ganchos de apertura honestos y una escaleta coherente de mini-temporada de seis capítulos.",
+    "Aplicar principios clásicos de dirección de arte y animación a la producción visual con inteligencia artificial para construir hojas de personaje consistentes, arquitecturas de *prompts* modulares libres de deriva visual (*drift*), kits de expresiones dramáticas y flujos de control de continuidad espacial cuadro por cuadro.",
+    "Dirigir la interpretación vocal y física de un elenco animado mediante contraste tímbrico, diseño y dirección de voces sintéticas o propias, animación controlada de imagen a video regida por principios clásicos y una estrategia inteligente de *lip-sync* focal alternado con planos de reacción silenciosos.",
+    "Integrar imagen animada, voces dirigidas, diseño sonoro normalizado bajo estándares internacionales (`-14 LUFS`, `-1.0 dBTP`, `48 kHz`), subtítulos accesibles diferenciados por personaje en zona segura vertical (`9:16`) y prácticas de transparencia sintética, criterio jurídico sobre autoría humana y archivo ordenado de temporada."
   ],
   "modules": [
     {
       "module_id": "01_MODULO_1",
       "number": 1,
-      "title": "Anatomía de las Micro-Series Animadas (Tipo Frutinovelas)",
+      "title": "Anatomía de las Micro-Series Animadas (Tipo Frutinovelas) y Estrategia Episódica",
       "duration": "2 horas",
-      "description": "Comprender qué diferencia a una micro-serie animada episódica en formato vertical (tipo frutinovelas, objetos con vida o personajes caricaturizados) de un video aislado, identificando sus códigos de humor, melodrama breve y retención por capítulos.",
-      "learning_objectives": [
-        "Diferenciar un clip viral aislado de una micro-serie animada con continuidad episódica.",
-        "Reconocer los códigos narrativos del humor/melodrama breve (arquetipos, exageración y ritmo de 30 a 75 segundos).",
-        "Definir una premisa de temporada viable para producir con recursos digitales accesibles y gratuitos o freemium."
-      ],
+      "description": "Analizar la arquitectura estética, dramática, rítmica y operativa de las micro-series animadas verticales —desde las *frutinovelas* hasta comedias y melodramas de objetos antropomórficos— para diseñar temporadas piloto coherentes y sostenibles con herramientas digitales accesibles.",
       "lessons": [
         {
           "lesson_id": "1.1",
-          "title": "¿Por qué enganchan las frutinovelas y micro-series verticales?"
+          "title": "Origen, estética y economía visual de las frutinovelas y micro-series antropomórficas"
         },
         {
           "lesson_id": "1.2",
-          "title": "Arquetipos caricaturizados y dinámica de comedia o drama"
+          "title": "Arquetipos caricaturizados, contrapunto dramático y roles del elenco reducido"
         },
         {
           "lesson_id": "1.3",
-          "title": "Duración, ritmo episódico y expectativas realistas de producción"
+          "title": "Arquitectura de atención en 9:16: ritmo de planos, micro-recompensas y serialización"
+        },
+        {
+          "lesson_id": "1.4",
+          "title": "Planificación sostenible de temporadas piloto, presupuesto de herramientas y métricas reales"
         }
       ],
       "quiz": {
@@ -57,26 +56,25 @@
     {
       "module_id": "02_MODULO_2",
       "number": 2,
-      "title": "Biblia de Temporada, Elenco Antropomórfico y Escenarios Fijos",
+      "title": "Biblia de Temporada, Elenco Antropomórfico y Escenarios Reutilizables",
       "duration": "2 horas",
-      "description": "Construir una biblia de serie sencilla y operativa que documente personajes, relaciones, muletillas verbales y 2 a 3 escenarios reutilizables para mantener identidad durante toda la temporada.",
-      "learning_objectives": [
-        "Redactar fichas claras de personaje con rasgos físicos, paleta, defecto cómico y forma de hablar.",
-        "Elaborar un mapa sencillo de relaciones dramáticas (alianzas, rivalidades y secretos).",
-        "Definir de 2 a 3 locaciones fijas reutilizables que aceleren la producción episódica."
-      ],
+      "description": "Construir una biblia de serie operativa de una sola página que consolide reglas del universo, tono, fichas visuales y psicológicas del elenco, mapa de relaciones con secretos cruzados y dos a tres escenarios fijos reutilizables para preservar identidad y acelerar la producción episódica.",
       "lessons": [
         {
           "lesson_id": "2.1",
-          "title": "Ficha de personaje para series con IA: silueta, color y actitud"
+          "title": "Diseño de la biblia de serie operativa en una página (universo, tono y reglas de mundo)"
         },
         {
           "lesson_id": "2.2",
-          "title": "Mapa de relaciones dramáticas y secretos de temporada"
+          "title": "Fichas visuales y psicológicas de personaje: silueta, paleta, defecto cómico y firma verbal"
         },
         {
           "lesson_id": "2.3",
-          "title": "Escenarios fijos reutilizables para producir más rápido"
+          "title": "Mapa de relaciones dramáticas, secretos cruzados y motores de conflicto recurrente"
+        },
+        {
+          "lesson_id": "2.4",
+          "title": "Escenarios fijos, utilería ancla y continuidad ambiental a lo largo de la temporada"
         }
       ],
       "quiz": {
@@ -87,26 +85,25 @@
     {
       "module_id": "03_MODULO_3",
       "number": 3,
-      "title": "Guion Episódico, Ganchos de Drama y Cliffhangers",
+      "title": "Guion Episódico, Comedia/Melodrama Breve y Diseño de Cliffhangers",
       "duration": "2 horas",
-      "description": "Escribir micro-guiones verticales de 40 a 60 segundos con gancho inmediato, escalada de conflicto, diálogos rápidos y cierre en suspenso (cliffhanger) listos para animar.",
-      "learning_objectives": [
-        "Aplicar la estructura de 4 tiempos (gancho 0–2 s, escalada, giro/remate y cliffhanger) en un episodio breve.",
-        "Escribir diálogos ágiles con subtexto y acotaciones de expresión pensados para voz sintética.",
-        "Organizar una escaleta de temporada de 6 capítulos conectando arcos cortos y un arco mayor."
-      ],
+      "description": "Diseñar micro-guiones episódicos de 40 a 65 segundos para series animadas verticales con inteligencia artificial, aplicando una estructura dramática de cuatro tiempos, diálogos ágiles con subtexto, ganchos de apertura honestos y una escaleta coherente de mini-temporada de seis capítulos.",
       "lessons": [
         {
           "lesson_id": "3.1",
-          "title": "La estructura vertical de 4 tiempos (40 a 60 segundos)"
+          "title": "Estructura narrativa de 4 tiempos para capítulos de 40 a 65 segundos (adaptación del arco clásico)"
         },
         {
           "lesson_id": "3.2",
-          "title": "Diálogos cortos con ritmo, pausas y acotaciones de actuación"
+          "title": "Escritura de diálogos rápidos, réplicas económicas y subtexto humorístico/dramático"
         },
         {
           "lesson_id": "3.3",
-          "title": "Escaleta de 6 capítulos: cómo conectar una mini-temporada"
+          "title": "Ingeniería de ganchos de apertura (0–3 s) y *cliffhangers* honestos sin frustración"
+        },
+        {
+          "lesson_id": "3.4",
+          "title": "Escaleta de mini-temporada de 6 capítulos, arcos de evolución y cierre de temporada"
         }
       ],
       "quiz": {
@@ -117,26 +114,25 @@
     {
       "module_id": "04_MODULO_4",
       "number": 4,
-      "title": "Hojas de Personaje, Expresiones y Continuidad Entre Capítulos",
+      "title": "Dirección de Arte, Hojas de Personaje y Continuidad Visual con IA",
       "duration": "2 horas",
-      "description": "Diseñar hojas de personaje consistentes (frente, perfil y expresiones dramáticas) y aplicar técnicas de prompts modulares para evitar que el elenco se deforme entre capítulos.",
-      "learning_objectives": [
-        "Redactar un prompt maestro modular con estilo, personaje fijo, paleta e iluminación separados por bloques.",
-        "Crear una hoja de expresiones básicas reutilizables para escenas de reacción tipo telenovela.",
-        "Auditar imágenes generadas para detectar deformaciones y errores de continuidad antes de animarlas."
-      ],
+      "description": "Aplicar principios clásicos de dirección de arte y animación a la producción visual con inteligencia artificial para construir hojas de personaje consistentes, arquitecturas de *prompts* modulares libres de deriva visual (*drift*), kits de expresiones dramáticas y flujos de control de continuidad espacial cuadro por cuadro.",
       "lessons": [
         {
           "lesson_id": "4.1",
-          "title": "Prompt maestro modular para mantener el mismo estilo visual"
+          "title": "Principios clásicos de animación aplicados a IA: *Staging*, *Solid Drawing*, *Exaggeration* y *Appeal*"
         },
         {
           "lesson_id": "4.2",
-          "title": "Hojas de personaje y kit de 5 expresiones dramáticas"
+          "title": "Construcción de hojas de personaje (*Character Turnarounds*), referencias frontales y 3/4 (flujo tipo Gen-4 References)"
         },
         {
           "lesson_id": "4.3",
-          "title": "Control de continuidad: eje de mirada, accesorios y deformaciones"
+          "title": "Arquitectura de prompts modulares: Bloque Fijo vs. Bloque Variable para evitar deriva visual (*drift*)"
+        },
+        {
+          "lesson_id": "4.4",
+          "title": "Kits de expresiones, eje de mirada, regla de los 180° y control de calidad cuadro por cuadro"
         }
       ],
       "quiz": {
@@ -147,26 +143,25 @@
     {
       "module_id": "05_MODULO_5",
       "number": 5,
-      "title": "Voces Expresivas, Lip-Sync y Animación de Reacciones",
+      "title": "Casting Vocal Expresivo, Dirección con Audio Tags, Lip-Sync y Animación",
       "duration": "2 horas",
-      "description": "Dar vida y personalidad a los personajes mediante voces diferenciadas, sincronización labial (lip-sync), micro-animaciones gestuales y movimientos clásicos de melodrama vertical.",
-      "learning_objectives": [
-        "Diferenciar timbres, velocidad y emoción de voz para cada personaje del elenco.",
-        "Aplicar flujo básico de lip-sync y elegir cuándo conviene plano de reacción en lugar de hablar a cámara.",
-        "Dirigir animaciones cortas (imagen a video) enfocadas en un solo gesto claro por plano."
-      ],
+      "description": "Dirigir la interpretación vocal y física de un elenco animado mediante contraste tímbrico, diseño y dirección de voces sintéticas o propias, animación controlada de imagen a video regida por principios clásicos y una estrategia inteligente de *lip-sync* focal alternado con planos de reacción silenciosos.",
       "lessons": [
         {
           "lesson_id": "5.1",
-          "title": "Diseño de voces distintas (actuación propia o síntesis expresiva)"
+          "title": "Diseño de voces distintas por personaje: contraste tímbrico, registro, ritmo y voz propia vs. sintética"
         },
         {
           "lesson_id": "5.2",
-          "title": "Lip-sync creíble y el poder del plano de reacción"
+          "title": "Dirección actoral en síntesis vocal: *Voice Design*, *Speech-to-Speech* y etiquetas expresivas (`[whispers]`, `[sighs]`, `[excited]`)"
         },
         {
           "lesson_id": "5.3",
-          "title": "Animación imagen-a-video: un solo gesto y cámara de telenovela"
+          "title": "Animación controlada de imagen a video: *Anticipation*, *Squash & Stretch*, regla de un solo gesto y flujos tipo Act-Two"
+        },
+        {
+          "lesson_id": "5.4",
+          "title": "*Lip-sync* focal, planos de reacción silenciosos y trucos de montaje que multiplican el realismo cómico"
         }
       ],
       "quiz": {
@@ -177,26 +172,25 @@
     {
       "module_id": "06_MODULO_6",
       "number": 6,
-      "title": "Montaje Seriado, Subtítulos de Personaje y Temporadas",
+      "title": "Montaje Seriado, Mezcla de Audio (-14 LUFS), Subtítulos y Marco Legal/Ético",
       "duration": "2 horas",
-      "description": "Integrar imagen, voz, efectos sonoros y subtítulos diferenciados por personaje en un montaje episódico limpio, organizando archivos de temporada y publicando con transparencia sobre el uso de IA.",
-      "learning_objectives": [
-        "Aplicar subtítulos legibles codificados por color/posición para identificar quién habla sin saturar la pantalla.",
-        "Usar efectos de sonido puntuales y cortinillas de serie («Continuará...») para reforzar la serialización.",
-        "Organizar carpetas de temporada y cumplir etiquetas de transparencia de IA al publicar en plataformas."
-      ],
+      "description": "Integrar imagen animada, voces dirigidas, diseño sonoro normalizado bajo estándares internacionales (`-14 LUFS`, `-1.0 dBTP`, `48 kHz`), subtítulos accesibles diferenciados por personaje en zona segura vertical (`9:16`) y prácticas de transparencia sintética, criterio jurídico sobre autoría humana y archivo ordenado de temporada.",
       "lessons": [
         {
           "lesson_id": "6.1",
-          "title": "Ritmo de montaje, efectos de comedia/drama y silencio estratégico"
+          "title": "Montaje vertical episódico: cortes en reacción, *J-cut/L-cut*, transiciones limpias y *zoom* dramático"
         },
         {
           "lesson_id": "6.2",
-          "title": "Subtítulos por personaje y cortinillas de serialización"
+          "title": "Diseño sonoro y mezcla normalizada según ITU-R BS.1770 / EBU R128 (`-14 LUFS`, `-1.0 dBTP`, `48 kHz`) y *ducking*"
         },
         {
           "lesson_id": "6.3",
-          "title": "Archivo de temporada, publicación y transparencia sobre IA"
+          "title": "Subtítulos diferenciados por personaje en zona segura (9:16) y accesibilidad W3C WAI"
+        },
+        {
+          "lesson_id": "6.4",
+          "title": "Transparencia de IA (TikTok, YouTube, Meta, C2PA), derechos de autor (USCO Parte 2 / SCJN Amparo Directo 6/2025 – INDAUTOR) y archivo de temporada"
         }
       ],
       "quiz": {
@@ -209,290 +203,346 @@
     {
       "lesson_id": "1.1",
       "module_id": "01_MODULO_1",
-      "title": "¿Por qué enganchan las frutinovelas y micro-series verticales?"
+      "title": "Origen, estética y economía visual de las frutinovelas y micro-series antropomórficas"
     },
     {
       "lesson_id": "1.2",
       "module_id": "01_MODULO_1",
-      "title": "Arquetipos caricaturizados y dinámica de comedia o drama"
+      "title": "Arquetipos caricaturizados, contrapunto dramático y roles del elenco reducido"
     },
     {
       "lesson_id": "1.3",
       "module_id": "01_MODULO_1",
-      "title": "Duración, ritmo episódico y expectativas realistas de producción"
+      "title": "Arquitectura de atención en 9:16: ritmo de planos, micro-recompensas y serialización"
+    },
+    {
+      "lesson_id": "1.4",
+      "module_id": "01_MODULO_1",
+      "title": "Planificación sostenible de temporadas piloto, presupuesto de herramientas y métricas reales"
     },
     {
       "lesson_id": "2.1",
       "module_id": "02_MODULO_2",
-      "title": "Ficha de personaje para series con IA: silueta, color y actitud"
+      "title": "Diseño de la biblia de serie operativa en una página (universo, tono y reglas de mundo)"
     },
     {
       "lesson_id": "2.2",
       "module_id": "02_MODULO_2",
-      "title": "Mapa de relaciones dramáticas y secretos de temporada"
+      "title": "Fichas visuales y psicológicas de personaje: silueta, paleta, defecto cómico y firma verbal"
     },
     {
       "lesson_id": "2.3",
       "module_id": "02_MODULO_2",
-      "title": "Escenarios fijos reutilizables para producir más rápido"
+      "title": "Mapa de relaciones dramáticas, secretos cruzados y motores de conflicto recurrente"
+    },
+    {
+      "lesson_id": "2.4",
+      "module_id": "02_MODULO_2",
+      "title": "Escenarios fijos, utilería ancla y continuidad ambiental a lo largo de la temporada"
     },
     {
       "lesson_id": "3.1",
       "module_id": "03_MODULO_3",
-      "title": "La estructura vertical de 4 tiempos (40 a 60 segundos)"
+      "title": "Estructura narrativa de 4 tiempos para capítulos de 40 a 65 segundos (adaptación del arco clásico)"
     },
     {
       "lesson_id": "3.2",
       "module_id": "03_MODULO_3",
-      "title": "Diálogos cortos con ritmo, pausas y acotaciones de actuación"
+      "title": "Escritura de diálogos rápidos, réplicas económicas y subtexto humorístico/dramático"
     },
     {
       "lesson_id": "3.3",
       "module_id": "03_MODULO_3",
-      "title": "Escaleta de 6 capítulos: cómo conectar una mini-temporada"
+      "title": "Ingeniería de ganchos de apertura (0–3 s) y *cliffhangers* honestos sin frustración"
+    },
+    {
+      "lesson_id": "3.4",
+      "module_id": "03_MODULO_3",
+      "title": "Escaleta de mini-temporada de 6 capítulos, arcos de evolución y cierre de temporada"
     },
     {
       "lesson_id": "4.1",
       "module_id": "04_MODULO_4",
-      "title": "Prompt maestro modular para mantener el mismo estilo visual"
+      "title": "Principios clásicos de animación aplicados a IA: *Staging*, *Solid Drawing*, *Exaggeration* y *Appeal*"
     },
     {
       "lesson_id": "4.2",
       "module_id": "04_MODULO_4",
-      "title": "Hojas de personaje y kit de 5 expresiones dramáticas"
+      "title": "Construcción de hojas de personaje (*Character Turnarounds*), referencias frontales y 3/4 (flujo tipo Gen-4 References)"
     },
     {
       "lesson_id": "4.3",
       "module_id": "04_MODULO_4",
-      "title": "Control de continuidad: eje de mirada, accesorios y deformaciones"
+      "title": "Arquitectura de prompts modulares: Bloque Fijo vs. Bloque Variable para evitar deriva visual (*drift*)"
+    },
+    {
+      "lesson_id": "4.4",
+      "module_id": "04_MODULO_4",
+      "title": "Kits de expresiones, eje de mirada, regla de los 180° y control de calidad cuadro por cuadro"
     },
     {
       "lesson_id": "5.1",
       "module_id": "05_MODULO_5",
-      "title": "Diseño de voces distintas (actuación propia o síntesis expresiva)"
+      "title": "Diseño de voces distintas por personaje: contraste tímbrico, registro, ritmo y voz propia vs. sintética"
     },
     {
       "lesson_id": "5.2",
       "module_id": "05_MODULO_5",
-      "title": "Lip-sync creíble y el poder del plano de reacción"
+      "title": "Dirección actoral en síntesis vocal: *Voice Design*, *Speech-to-Speech* y etiquetas expresivas (`[whispers]`, `[sighs]`, `[excited]`)"
     },
     {
       "lesson_id": "5.3",
       "module_id": "05_MODULO_5",
-      "title": "Animación imagen-a-video: un solo gesto y cámara de telenovela"
+      "title": "Animación controlada de imagen a video: *Anticipation*, *Squash & Stretch*, regla de un solo gesto y flujos tipo Act-Two"
+    },
+    {
+      "lesson_id": "5.4",
+      "module_id": "05_MODULO_5",
+      "title": "*Lip-sync* focal, planos de reacción silenciosos y trucos de montaje que multiplican el realismo cómico"
     },
     {
       "lesson_id": "6.1",
       "module_id": "06_MODULO_6",
-      "title": "Ritmo de montaje, efectos de comedia/drama y silencio estratégico"
+      "title": "Montaje vertical episódico: cortes en reacción, *J-cut/L-cut*, transiciones limpias y *zoom* dramático"
     },
     {
       "lesson_id": "6.2",
       "module_id": "06_MODULO_6",
-      "title": "Subtítulos por personaje y cortinillas de serialización"
+      "title": "Diseño sonoro y mezcla normalizada según ITU-R BS.1770 / EBU R128 (`-14 LUFS`, `-1.0 dBTP`, `48 kHz`) y *ducking*"
     },
     {
       "lesson_id": "6.3",
       "module_id": "06_MODULO_6",
-      "title": "Archivo de temporada, publicación y transparencia sobre IA"
+      "title": "Subtítulos diferenciados por personaje en zona segura (9:16) y accesibilidad W3C WAI"
+    },
+    {
+      "lesson_id": "6.4",
+      "module_id": "06_MODULO_6",
+      "title": "Transparencia de IA (TikTok, YouTube, Meta, C2PA), derechos de autor (USCO Parte 2 / SCJN Amparo Directo 6/2025 – INDAUTOR) y archivo de temporada"
     }
   ],
   "glossary": [
     {
-      "term": "Economía de presentación",
-      "definition": "Usar objetos o arquetipos familiares permite que el público entienda el rol del personaje en menos de dos segundos."
+      "term": "Act-Two / Captura de actuación generativa",
+      "definition": "Flujo de trabajo que transfiere gestos faciales, ritmo de habla y expresividad de una toma real breve hacia un personaje ilustrado o estilizado previamente definido por imagen de referencia."
     },
     {
-      "term": "Melodrama compacto",
-      "definition": "Exagerar dilemas cotidianos (traición en el refrigerador, chisme de oficina, competencia familiar) genera humor reconocible."
+      "term": "Anticipación (Anticipation)",
+      "definition": "Principio clásico de animación (Thomas y Johnston) que prepara visualmente al espectador antes de una acción principal (ej. inhalar antes de gritar o inclinar el torso antes de correr) para mejorar legibilidad y energía cómica."
     },
     {
-      "term": "Promesa episódica",
-      "definition": "Cada capítulo debe cumplir una mini-recompensa y sembrar la razón concreta para ver la Parte 2."
+      "term": "Antropomorfización",
+      "definition": "Recurso narrativo que otorga rasgos humanos (rostro, voz, gestos, emociones, conflictos cotidianos) a frutas, alimentos, objetos o animales para acelerar la identificación del público en segundos."
     },
     {
-      "term": "Protagonista con defecto visible",
-      "definition": "Un héroe perfecto aburre; una falla cómica (impaciencia, orgullo, despiste) dispara el conflicto."
+      "term": "Appeal (Carisma visual)",
+      "definition": "Principio clásico que refiere a un diseño legible, memorable y expresivo que captura el interés del espectador, aplicable tanto a protagonistas simpáticos como a antagonistas o villanos cómicos."
+    },
+    {
+      "term": "Arquetipo dramático",
+      "definition": "Perfil narrativo fácilmente reconocible (el realista amargado, el optimista ingenuo, la dramática impulsiva, el observador sarcástico) que permite presentar personajes complejos en clips muy cortos."
+    },
+    {
+      "term": "Audio Tags (Etiquetas expresivas de voz)",
+      "definition": "Indicaciones en lenguaje natural escritas entre corchetes dentro del guion vocal (como `[whispers]`, `[sighs]`, `[laughs]`, `[sarcastic]`, `[excited]`) para dirigir la emoción, respiración y ritmo en modelos modernos de síntesis de voz."
+    },
+    {
+      "term": "Biblia de serie (Biblia de temporada)",
+      "definition": "Documento operativo que concentra premisa, reglas del mundo, fichas visuales y verbales de personajes, mapa de relaciones, locaciones fijas y arco general para preservar coherencia entre episodios."
+    },
+    {
+      "term": "Bloque Fijo vs. Bloque Variable (Prompt modular)",
+      "definition": "Método de construcción de instrucciones donde el Bloque Fijo describe invariantes de identidad (silueta, color, textura, accesorio, estilo) y el Bloque Variable cambia únicamente pose, emoción, acción y plano."
+    },
+    {
+      "term": "C2PA (Content Credentials)",
+      "definition": "Estándar técnico abierto de la *Coalition for Content Provenance and Authenticity* que incrusta metadatos firmados criptográficamente en archivos digitales para documentar su origen e historial de edición, leído automáticamente por plataformas como TikTok y Meta."
+    },
+    {
+      "term": "Character Drift (Deriva visual)",
+      "definition": "Pérdida progresiva de consistencia de un personaje entre imágenes o episodios consecutivos (cambios de forma, color, ojos, vestuario o estilo artístico) causada por prompts vagos o ausencia de imágenes de referencia."
+    },
+    {
+      "term": "Cliffhanger",
+      "definition": "Cierre de capítulo en punto de tensión, revelación incompleta o pregunta emocional pendiente que recompensa la escena vista pero motiva al espectador a regresar por la siguiente parte."
     },
     {
       "term": "Contrapunto dramático",
-      "definition": "Un segundo personaje con energía opuesta multiplica los diálogos rápidos y las reacciones graciosas."
+      "definition": "Dinámica de comedia o tensión lograda al emparejar personajes con energías, valores o ritmos de habla opuestos dentro de una misma escena."
     },
     {
-      "term": "Testigo o comentarista",
-      "definition": "Un tercer personaje breve puede mirar a cámara o resumir lo absurdo de la escena para acentuar el remate."
+      "term": "dBTP (Decibels True Peak)",
+      "definition": "Unidad de medición del pico real de una señal de audio incluyendo posibles sobreoscilaciones entre muestras digitales; en video vertical se recomienda un techo de `-1.0 dBTP` para evitar distorsión al comprimir a AAC/Opus."
     },
     {
-      "term": "Cadencia de planos",
-      "definition": "Alternar reacciones y cambios de ángulo cada pocos segundos mantiene vivo el ritmo dramático."
+      "term": "Ducking de audio",
+      "definition": "Reducción controlada del volumen de la música de fondo (habitualmente entre `-24 dB` y `-32 dB` respecto a la voz) mientras un personaje habla para garantizar inteligibilidad en altavoces de teléfono."
     },
     {
-      "term": "Producción por lotes",
-      "definition": "Generar todas las imágenes del capítulo antes de pasar a voces y montaje ahorra horas de retrabajo."
+      "term": "EBU R128",
+      "definition": "Recomendación de la Unión Europea de Radiodifusión basada en el algoritmo ITU-R BS.1770 para medir sonoridad integrada, rango dinámico y picos reales; fija `-23 LUFS` para televisión, mientras que plataformas digitales adaptan la práctica hacia `-14 LUFS`."
     },
     {
-      "term": "Costo realista",
-      "definition": "Es posible prototipar episodios con capas gratuitas de herramientas de texto, imagen y audio antes de pagar suscripciones."
+      "term": "Eje de mirada (Eye-line Match) y regla de los 180°",
+      "definition": "Regla de continuidad espacial según la cual dos personajes que conversan deben mirar en direcciones opuestas coherentes entre contraplanos para que el público entienda que están frente a frente."
     },
     {
-      "term": "Silueta distintiva",
-      "definition": "Permitir reconocer al personaje incluso en sombra gracias a su forma y proporción."
+      "term": "Exageración (Exaggeration)",
+      "definition": "Principio de animación que lleva gestos, proporciones y reacciones más allá del realismo estricto para acentuar el humor, el melodrama y la claridad emocional en pantallas pequeñas."
     },
     {
-      "term": "Ancla visual",
-      "definition": "Un accesorio fijo y un color dominante que repites textualmente en cada generación."
+      "term": "Firma verbal / Muletilla",
+      "definition": "Expresión breve, cadencia o vocablo característico de un personaje que refuerza su identidad sonora y facilita el recuerdo inmediato entre episodios."
     },
     {
-      "term": "Firma verbal",
-      "definition": "Muletilla, ritmo o nivel de formalidad único que evita que todos los personajes suenen iguales."
+      "term": "Frutinovela",
+      "definition": "Subgénero popular de micro-series verticales de comedia o melodrama protagonizadas por frutas, verduras u objetos antropomórficos que viven conflictos cotidianos exagerados al estilo de una telenovela express."
     },
     {
-      "term": "Triángulo de tensión",
-      "definition": "Tres personajes donde A admira a B, B desconfía de C y C sabe un secreto de A."
+      "term": "Hoja de personaje (Character Turnaround / Reference Sheet)",
+      "definition": "Conjunto limpio de vistas del mismo personaje (frente, tres cuartos, perfil y expresiones clave) sobre fondo neutro, alta resolución (≥ 1024 px en el lado corto) e iluminación uniforme, utilizado como ancla visual."
     },
     {
-      "term": "Objetivo persistente",
-      "definition": "Una meta de temporada (ganar el puesto del frutero, esconder un mensaje, conquistar respeto)."
+      "term": "ITU-R BS.1770",
+      "definition": "Algoritmo internacional que mide la sonoridad percibida mediante ponderación frecuencial *K-weighting* y compuerta de silencios (*gating*), base matemática de las mediciones en LUFS."
     },
     {
-      "term": "Locación ancla",
-      "definition": "El espacio principal donde ocurre el 70 % de las escenas de la temporada."
-    },
-    {
-      "term": "Continuidad de iluminación",
-      "definition": "Definir si el escenario es de mañana luminosa, atardecer cálido o noche dramática."
-    },
-    {
-      "term": "Inicio in medias res",
-      "definition": "Empezar directamente en medio de la acción o frase clave sin saludos largos."
-    },
-    {
-      "term": "Escalada en tres golpes",
-      "definition": "Cada réplica del diálogo debe subir un peldaño la tensión o el absurdo."
-    },
-    {
-      "term": "Cliffhanger limpio",
-      "definition": "Cortar justo después de abrir una duda concreta (no a mitad de palabra sin sentido)."
-    },
-    {
-      "term": "Réplica económica",
-      "definition": "Mantener cada turno de diálogo entre 6 y 15 palabras siempre que sea posible."
-    },
-    {
-      "term": "Acotación actoral",
-      "definition": "Indicar la emoción y el gesto justo antes de la línea para alinear voz e imagen."
-    },
-    {
-      "term": "Arco de temporada",
-      "definition": "La pregunta principal que se mantiene viva desde el episodio 1 hasta el final."
-    },
-    {
-      "term": "Falso culpable o giro",
-      "definition": "Un desvío breve en mitad de la temporada que renueva la curiosidad del público."
-    },
-    {
-      "term": "Bloque fijo de identidad",
-      "definition": "Descripción literal invariable del personaje, su accesorio y el estilo de render."
-    },
-    {
-      "term": "Bloque variable de plano",
-      "definition": "Únicamente la acción, la emoción y el encuadre que cambian en esa toma específica."
-    },
-    {
-      "term": "Hoja de referencia (Turnaround)",
-      "definition": "Vista frontal, tres cuartos y lateral del mismo personaje sobre fondo liso."
-    },
-    {
-      "term": "Kit de reacciones",
-      "definition": "Banco de expresiones fuertes listas para recortar o animar en momentos clave."
-    },
-    {
-      "term": "Dirección de mirada",
-      "definition": "Si A mira hacia la derecha en su plano, B debe mirar hacia la izquierda en el contraplano."
-    },
-    {
-      "term": "Filtro previo de calidad",
-      "definition": "Descartar o regenerar imágenes con accesorios duplicados o extremidades deformadas antes de animar."
-    },
-    {
-      "term": "Contraste tímbrico",
-      "definition": "Combinar una voz grave y pausada con otra más aguda y acelerada."
-    },
-    {
-      "term": "Limpieza de pista",
-      "definition": "Grabar o exportar cada línea en archivos numerados (E01_L01_Fresa.wav) para ordenar el montaje."
+      "term": "J-Cut y L-Cut",
+      "definition": "Recursos de montaje donde el audio de la siguiente escena entra antes de su imagen (*J-cut*) o el audio de la escena actual continúa brevemente sobre el nuevo plano (*L-cut*), suavizando cortes en diálogos rápidos."
     },
     {
       "term": "Lip-sync focal",
-      "definition": "Reservar la sincronización labial para las frases más importantes y ganchos del capítulo."
+      "definition": "Estrategia de producción que concentra la sincronización labial precisa solo en los primeros planos o réplicas clave, cubriendo el resto del diálogo con planos de reacción silenciosos para ahorrar tiempo y evitar artefactos."
+    },
+    {
+      "term": "LUFS (Loudness Units relative to Full Scale)",
+      "definition": "Unidad que cuantifica la sonoridad integrada percibida por el oído humano en un archivo completo; el objetivo habitual para Shorts, Reels y TikTok ronda los `-14 LUFS`."
+    },
+    {
+      "term": "Melodrama compacto",
+      "definition": "Tono narrativo que eleva conflictos pequeños (un secreto en el refrigerador, un mensaje visto sin respuesta) con dramatismo exagerado y ritmo veloz para provocar risa e identificación."
     },
     {
       "term": "Plano de reacción",
-      "definition": "Mostrar al oyente abriendo los ojos o frunciendo el ceño mientras el diálogo continúa en off."
+      "definition": "Encuadre breve dedicado al rostro o postura del personaje que *escucha* mientras habla otro; resulta esencial en comedia y telenovela vertical para potenciar remates y disimular cortes."
     },
     {
-      "term": "Regla de un gesto",
-      "definition": "Una micro-acción por clip produce resultados mucho más limpios y controlables."
+      "term": "Speech-to-Speech (STS)",
+      "definition": "Tecnología de transformación vocal que toma una grabación humana propia (conservando intención, pausas y énfasis reales) y la convierte en el timbre de un personaje sintético distinto."
     },
     {
-      "term": "Zoom dramático en edición",
-      "definition": "Aplicar escala clave en el editor da exactitud rítmica al golpe cómico o dramático."
+      "term": "Squash and Stretch (Aplastar y estirar)",
+      "definition": "Principio de animación que deforma sutilmente un personaje conservando su volumen total para transmitir peso, elasticidad y energía física en saltos, impactos o sustos."
     },
     {
-      "term": "Jerarquía sonora",
-      "definition": "1) Voces nítidas, 2) efectos puntuales de acento, 3) música suave por debajo."
+      "term": "Utilería ancla (Anchor Props)",
+      "definition": "Objetos recurrentes y visualmente distinguibles (una taza rota, un sombrero, una nota doblada) que ayudan a reconocer escenas, disparar chistes internos y sostener continuidad entre capítulos."
     },
     {
-      "term": "Silencio cómico o dramático",
-      "definition": "Cortar la música un instante justo antes del giro o chiste para potenciar su impacto."
-    },
-    {
-      "term": "Subtítulo de personaje",
-      "definition": "Tipografía legible con acento de color constante por protagonista, ubicada en zona segura."
-    },
-    {
-      "term": "Cortinilla de cierre",
-      "definition": "Placa breve con «Capítulo X — Continuará...» que unifica visualmente toda la temporada."
-    },
-    {
-      "term": "Estructura de temporada",
-      "definition": "Separar activos compartidos (biblia, fondos, expresiones) de los archivos de cada capítulo."
-    },
-    {
-      "term": "Transparencia sintética",
-      "definition": "Utilizar las etiquetas oficiales de contenido creado con IA que exigen las plataformas."
+      "term": "Zona segura (Safe Zone `9:16`)",
+      "definition": "Área central del encuadre vertical (`1080 × 1920 px`) libre de superposiciones de interfaz (nombre de cuenta, descripción, botones laterales y barra de progreso) donde deben colocarse rostros clave y subtítulos."
     }
   ],
   "references": [
     {
-      "citation": "Pixar in a Box / Khan Academy. (s. f.). The Art of Storytelling. https://www.khanacademy.org/computing/pixar/storytelling",
-      "title": "Pixar in a Box / Khan Academy",
+      "citation": "Pixar in a Box / Khan Academy. The Art of Storytelling (arcos, personajes, estructura y mundo). https://www.khanacademy.org/computing/pixar/storytelling",
+      "title": "The Art of Storytelling (arcos, personajes, estructura y mundo)",
       "url": "https://www.khanacademy.org/computing/pixar/storytelling"
     },
     {
-      "citation": "Runway Research & Academy. (s. f.). Gen-3 & Character Consistency Guides. https://academy.runwayml.com/",
-      "title": "Runway Research & Academy",
+      "citation": "Frank Thomas & Ollie Johnston. Disney Animation: The Illusion of Life (referencia oficial de los 12 principios). https://www.frankanollie.com/",
+      "title": "Disney Animation: The Illusion of Life (referencia oficial de los 12 principios)",
+      "url": "https://www.frankanollie.com/"
+    },
+    {
+      "citation": "Runway Academy & Docs. Gen-4 References, Character Consistency & Act-Two Performance Guides. https://academy.runwayml.com/",
+      "title": "Gen-4 References, Character Consistency & Act-Two Performance Guides",
       "url": "https://academy.runwayml.com/"
     },
     {
-      "citation": "ElevenLabs Documentation. (s. f.). Voice Design & Expressive Speech Best Practices. https://elevenlabs.io/docs",
-      "title": "ElevenLabs Documentation",
+      "citation": "Google DeepMind. Veo — Generative Video Overview & Safety Principles. https://deepmind.google/technologies/veo/",
+      "title": "Veo — Generative Video Overview & Safety Principles",
+      "url": "https://deepmind.google/technologies/veo/"
+    },
+    {
+      "citation": "ElevenLabs Documentation. Voice Design, Speech-to-Speech, Audio Tags & Text-to-Dialogue. https://elevenlabs.io/docs",
+      "title": "Voice Design, Speech-to-Speech, Audio Tags & Text-to-Dialogue",
       "url": "https://elevenlabs.io/docs"
     },
     {
-      "citation": "OpenAI Help Center. (s. f.). Prompt Engineering & Safety Practices for Creative Media. https://help.openai.com/",
-      "title": "OpenAI Help Center",
+      "citation": "OpenAI Help Center. Prompt Engineering & Safety Practices for Creative Media. https://help.openai.com/",
+      "title": "Prompt Engineering & Safety Practices for Creative Media",
       "url": "https://help.openai.com/"
     },
     {
-      "citation": "YouTube Help. (s. f.). Disclosing altered or synthetic content. https://support.google.com/youtube/",
-      "title": "YouTube Help",
+      "citation": "Adobe Learn. Creative Cloud Tutorials — Editing, Composition & Audio Basics. https://helpx.adobe.com/creative-cloud/tutorials-explore.html",
+      "title": "Creative Cloud Tutorials — Editing, Composition & Audio Basics",
+      "url": "https://helpx.adobe.com/creative-cloud/tutorials-explore.html"
+    },
+    {
+      "citation": "Blackmagic Design. DaVinci Resolve Official Training. https://www.blackmagicdesign.com/products/davinciresolve/training",
+      "title": "DaVinci Resolve Official Training",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training"
+    },
+    {
+      "citation": "Audacity Team. Audacity Reference Manual. https://manual.audacityteam.org/",
+      "title": "Audacity Reference Manual",
+      "url": "https://manual.audacityteam.org/"
+    },
+    {
+      "citation": "YouTube Help (Google). Recommended upload encoding settings (`MP4`, `H.264`, `AAC`, `48 kHz`). https://support.google.com/youtube/answer/1722171",
+      "title": "Recommended upload encoding settings (`MP4`, `H.264`, `AAC`, `48 kHz`)",
+      "url": "https://support.google.com/youtube/answer/1722171"
+    },
+    {
+      "citation": "YouTube Help (Google). Disclosing use of altered or synthetic content. https://support.google.com/youtube/",
+      "title": "Disclosing use of altered or synthetic content",
       "url": "https://support.google.com/youtube/"
     },
     {
-      "citation": "TikTok Support. (s. f.). Labeling AI-generated content. https://support.tiktok.com/",
-      "title": "TikTok Support",
+      "citation": "TikTok Support. About AI-generated content & Labeling. https://support.tiktok.com/",
+      "title": "About AI-generated content & Labeling",
       "url": "https://support.tiktok.com/"
+    },
+    {
+      "citation": "Meta Business Help Center. About AI info on ads and media (Instagram Reels / Facebook). https://www.facebook.com/business/help/",
+      "title": "About AI info on ads and media (Instagram Reels / Facebook)",
+      "url": "https://www.facebook.com/business/help/"
+    },
+    {
+      "citation": "C2PA. Content Credentials Open Technical Specification. https://spec.c2pa.org/",
+      "title": "Content Credentials Open Technical Specification",
+      "url": "https://spec.c2pa.org/"
+    },
+    {
+      "citation": "C2PA. Coalition for Content Provenance and Authenticity Portal. https://c2pa.org/",
+      "title": "Coalition for Content Provenance and Authenticity Portal",
+      "url": "https://c2pa.org/"
+    },
+    {
+      "citation": "W3C Web Accessibility Initiative (WAI). Making Audio and Video Media Accessible. https://www.w3.org/WAI/media/av/",
+      "title": "Making Audio and Video Media Accessible",
+      "url": "https://www.w3.org/WAI/media/av/"
+    },
+    {
+      "citation": "Creative Commons. About CC Licenses. https://creativecommons.org/share-your-work/cclicenses/",
+      "title": "About CC Licenses",
+      "url": "https://creativecommons.org/share-your-work/cclicenses/"
+    },
+    {
+      "citation": "U.S. Copyright Office (USCO). Copyright and Artificial Intelligence — Part 2: Copyrightability (29 ene 2025). https://www.copyright.gov/ai/",
+      "title": "Copyright and Artificial Intelligence — Part 2: Copyrightability (29 ene 2025)",
+      "url": "https://www.copyright.gov/ai/"
+    },
+    {
+      "citation": "WIPO / OMPI. Intellectual Property and Artificial Intelligence (incluye contexto internacional e INDAUTOR/SCJN Amparo Directo 6/2025). https://www.wipo.int/",
+      "title": "Intellectual Property and Artificial Intelligence (incluye contexto internacional e INDAUTOR/SCJN Amparo Directo 6/2025)",
+      "url": "https://www.wipo.int/"
+    },
+    {
+      "citation": "UNESCO. Recommendation on the Ethics of Artificial Intelligence. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+      "title": "Recommendation on the Ethics of Artificial Intelligence",
+      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
     }
   ],
   "assessments": [

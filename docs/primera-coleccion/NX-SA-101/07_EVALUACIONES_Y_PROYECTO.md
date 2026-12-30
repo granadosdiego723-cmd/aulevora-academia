@@ -1,244 +1,256 @@
-> **Aviso institucional:** Instrumentos de evaluación internos de **AULEVORA — Academia Digital** para `AU-SA-101`. Sin RVOE.
+> **Aviso institucional:** Instrumentos de evaluación internos de **AULEVORA — Academia Digital** para `AU-SA-101` (*Creación de Series Animadas con IA para Redes Sociales*). La clave docente incluida en la Sección 5 se sirve exclusivamente a perfiles autorizados (`INSTRUCTOR` / `SUPER_ADMIN`) y se filtra automáticamente en servidor para estudiantes. Formación continua sin RVOE.
 
-# EVALUACIÓN FINAL Y DIAGNÓSTICO
+---
+
+# EVALUACIÓN FINAL Y DIAGNÓSTICO INTEGRAL (`AU-SA-101`)
+
+---
 
 ## 1. Examen diagnóstico (10 preguntas)
 
-**Pregunta 1.** ¿Cuál es la ventaja narrativa principal de usar personajes antropomórficos (como frutas u objetos) en una micro-serie vertical?
-- A) Eliminan la necesidad de escribir diálogos.
-- B) Ahorran tiempo de presentación porque su silueta y personalidad se reconocen al instante.
-- C) Garantizan millones de vistas en el primer día.
-- D) No requieren edición de sonido.
+> Propósito: identificar los conocimientos previos del estudiante antes de iniciar el Módulo 1. No afecta la calificación oficial ni bloquea el avance.
+
+**Pregunta 1.** ¿Cuál es la ventaja narrativa principal de protagonizar una micro-serie vertical con personajes antropomórficos (como frutas, alimentos u objetos con rostro)?
+- A) Eliminan por completo la necesidad de escribir conflictos o diálogos.
+- B) Reducen el tiempo de presentación porque el público entiende su silueta, contraste y rol cómico o dramático en los primeros segundos.
+- C) Garantizan por sí solos un número mínimo de visualizaciones en cualquier red social.
+- D) Sustituyen la edición de audio y la mezcla final.
 **Respuesta correcta:** B
 
-**Pregunta 2.** ¿Qué es la biblia de serie en una micro-serie animada?
-- A) Una novela de 500 páginas sin ilustraciones.
-- B) Un documento breve de referencia que fija personajes, relaciones, tono y escenarios.
-- C) El contrato con un banco.
-- D) La lista de hashtags del mes.
+**Pregunta 2.** ¿Qué distingue principalmente a una micro-serie episódica de un video viral aislado?
+- A) La micro-serie prohíbe el uso de subtítulos.
+- B) La micro-serie mantiene universo compartido, elenco estable y continuidad dramática entre capítulos.
+- C) El video aislado debe durar obligatoriamente más de diez minutos.
+- D) La micro-serie evita los ganchos de apertura.
 **Respuesta correcta:** B
 
-**Pregunta 3.** ¿Qué significa iniciar un capítulo «in medias res»?
-- A) Comenzar con saludos largos y créditos de 20 segundos.
-- B) Arrancar directamente en medio de la acción o el conflicto clave.
-- C) Empezar con una diapositiva vacía.
-- D) Terminar el capítulo antes de presentar personajes.
+**Pregunta 3.** ¿Qué documento breve evita que un personaje cambie de actitud, voz o escenario entre el episodio 1 y el episodio 4?
+- A) Un contrato bancario de patrocinio.
+- B) La biblia de temporada o biblia de serie.
+- C) Un listado aleatorio de hashtags populares.
+- D) Una factura fiscal electrónica.
 **Respuesta correcta:** B
 
-**Pregunta 4.** ¿Qué ventaja ofrece dividir el prompt en Bloque Fijo y Bloque Variable?
-- A) Permite cambiar el diseño del personaje en cada plano.
-- B) Estabiliza la identidad y el estilo mientras solo varían acción, emoción y encuadre.
-- C) Elimina la necesidad de revisar las imágenes.
-- D) Convierte video horizontal en audio.
+**Pregunta 4.** En la escritura de un capítulo corto de 45 segundos, ¿para qué sirve un *cliffhanger* honesto?
+- A) Para cortar el video a mitad de palabra sin contexto alguno.
+- B) Para cerrar una mini-escena pero sembrar una pregunta emocional o giro que motive a ver el siguiente episodio.
+- C) Para ocultar completamente de qué trata la serie.
+- D) Para evitar crear una escaleta de temporada.
 **Respuesta correcta:** B
 
-**Pregunta 5.** ¿Qué prueba rápida confirma que el casting vocal de tu elenco funciona?
-- A) Cerrar los ojos y reconocer quién habla solo por el contraste de voz y ritmo.
-- B) Poner la misma voz monótona a todos los personajes.
-- C) Eliminar el audio de los diálogos.
-- D) Bajar la voz por debajo de la música.
+**Pregunta 5.** ¿Qué significa la llamada *deriva visual* (*character drift*) en la generación de imágenes con IA?
+- A) Que el personaje cambia gradualmente de rasgos, color, vestuario o estilo entre planos o episodios.
+- B) Que la computadora se queda sin espacio en disco.
+- C) Que un video se reproduce en orientación vertical `9:16`.
+- D) Que el personaje utiliza un nombre ficticio en español.
 **Respuesta correcta:** A
 
-**Pregunta 6.** ¿Cuál es el orden de prioridad correcto en la mezcla sonora de una micro-serie animada?
-- A) Música al máximo, efectos al medio y voz casi inaudible.
-- B) Voces nítidas al frente, efectos puntuales y música suave debajo.
-- C) Solo efectos de sonido sin voz.
-- D) Todas las pistas saturadas al 100 %.
+**Pregunta 6.** Según la regla de continuidad de los 180° y el eje de mirada, si el Personaje A conversa con el Personaje B y A mira hacia la derecha del cuadro, ¿hacia dónde debe mirar B en el contraplano?
+- A) También hacia la derecha para mirar ambos al vacío.
+- B) Hacia la izquierda, para mantener la sensación coherente de estar frente a frente.
+- C) Directamente al techo en todos los planos.
+- D) Con los ojos cerrados todo el episodio.
 **Respuesta correcta:** B
 
-**Pregunta 7.** ¿Cuántos personajes principales conviene presentar en el episodio piloto de una serie de 45 segundos?
-- A) Entre 2 y 4 personajes claramente contrastados.
-- B) Al menos 12 personajes con sub-tramas.
-- C) Solo narración sin personajes.
-- D) Cambiar el elenco en cada plano.
-**Respuesta correcta:** A
-
-**Pregunta 8.** ¿Qué función cumple un accesorio fijo (ancla visual) como lentes o moño?
-- A) Dificulta el reconocimiento.
-- B) Ayuda a identificar rápido al personaje y sostener consistencia al generar nuevas escenas.
-- C) Solo sirve en escenas sin diálogo.
-- D) Obliga a cambiar de color en cada capítulo.
+**Pregunta 7.** ¿Para qué sirven las *etiquetas expresivas* (*Audio Tags*) como `[whispers]`, `[sighs]` o `[sarcastic]` en plataformas modernas de síntesis vocal?
+- A) Para borrar el guion y generar música instrumental.
+- B) Para dirigir la emoción, respiración, pausa y matiz actoral del personaje dentro del propio texto.
+- C) Para aumentar artificialmente la resolución de la imagen a 8K.
+- D) Para evitar mezclar la pista de voz con el video.
 **Respuesta correcta:** B
 
-**Pregunta 9.** ¿Cuántas palabras de diálogo se recomiendan aproximadamente para un episodio de 50 segundos?
-- A) Alrededor de 100 a 125 palabras leídas con ritmo natural.
-- B) Entre 900 y 1200 palabras.
-- C) Máximo 3 palabras en todo el minuto.
-- D) No importa la extensión.
-**Respuesta correcta:** A
-
-**Pregunta 10.** ¿Qué incluye una hoja de referencia (turnaround) básica?
-- A) Solo un párrafo sin imagen.
-- B) Vistas frontal, tres cuartos y lateral del mismo personaje sobre fondo limpio.
-- C) El archivo final de música.
-- D) Una tabla de costos mensuales.
+**Pregunta 8.** ¿Por qué conviene aplicar la *regla de un solo gesto por clip* al animar imagen-a-video?
+- A) Porque las redes sociales prohíben más de dos movimientos por cuenta.
+- B) Porque pedir demasiadas acciones simultáneas incrementa la probabilidad de deformaciones anatómicas y artefactos visuales.
+- C) Porque elimina la necesidad de usar planos de reacción.
+- D) Porque acelera la exportación a 60 fps automáticamente.
 **Respuesta correcta:** B
+
+**Pregunta 9.** ¿Cuál es el nivel de sonoridad integrada habitualmente recomendado como referencia práctica para publicar episodios verticales en YouTube Shorts, TikTok y Reels?
+- A) `0 LUFS` sin limitador.
+- B) `-14 LUFS` con techo de pico real `-1.0 dBTP` a `48 kHz`.
+- C) `-45 LUFS` para que el usuario deba usar audífonos al máximo.
+- D) `+6 dBTP` con distorsión intencional.
+**Respuesta correcta:** B
+
+**Pregunta 10.** De acuerdo con el criterio jurídico vigente tanto en EE. UU. (USCO *Part 2*, 2025) como en México (SCJN *Amparo Directo 6/2025* respaldando a INDAUTOR), ¿qué ocurre con una pieza generada *exclusivamente* mediante prompts de IA sin aporte creativo humano sustancial?
+- A) Obtiene registro automático de derechos morales a favor del algoritmo.
+- B) No es protegible por derechos de autor porque falta autoría humana original.
+- C) Permite prohibir el uso del género de comedia a otros creadores.
+- D) Exime al creador de revelar el uso de IA cuando las plataformas lo exigen.
+**Respuesta correcta:** B
+
+---
 
 ## 4. Examen final integrador (20 preguntas)
 
-**Pregunta 1.** ¿Qué diferencia a una micro-serie episódica de un clip viral aislado?
-- A) La serie nunca usa subtítulos.
-- B) La serie mantiene universo, personajes y continuidad entre capítulos.
-- C) El clip aislado siempre dura más de 10 minutos.
-- D) La serie no utiliza humor ni conflicto.
+> Nota operativa: El backend califica las 20 preguntas para la evaluación integradora interna y las 10 preguntas situacionales seleccionadas para la Evaluación final oficial autogestiva (aprobación mínima 70 %, intentos ilimitados).
+
+**Pregunta 1.** En una frutinovela de 50 segundos pensada para redes verticales, ¿cuál es el tamaño de elenco inicial más recomendable para evitar confusión en el episodio piloto?
+- A) Entre 2 y 4 personajes claramente contrastados en silueta, color y personalidad.
+- B) Entre 10 y 15 personajes con tramas paralelas desde el segundo uno.
+- C) Un narrador invisible sin ningún personaje en pantalla durante los seis capítulos.
+- D) Cambiar completamente de protagonistas en cada episodio para sorprender al público.
+**Respuesta correcta:** A
+
+**Pregunta 2.** Una creadora quiere diseñar una pareja cómica memorable entre el Aguacate y la Fresa. ¿Qué decisión aplica mejor el concepto de *contrapunto dramático*?
+- A) Hacer que ambos tengan la misma voz, la misma opinión y reaccionen exactamente igual.
+- B) Asignar al Aguacate un temperamento sereno y realista frente a una Fresa impulsiva y melodramática.
+- C) Evitar que aparezcan juntos en el mismo capítulo.
+- D) Escribir únicamente monólogos informativos sin conflicto entre ellos.
 **Respuesta correcta:** B
 
-**Pregunta 2.** ¿Qué es el contrapunto dramático entre dos personajes?
-- A) Que ambos digan exactamente la misma frase.
-- B) Que tengan energías opuestas (ej. impulsivo vs. prudente) para generar conflicto.
-- C) Que nunca aparezcan en la misma escena.
-- D) Que usen el mismo tono de voz plano.
+**Pregunta 3.** ¿Por qué es estratégicamente recomendable validar una serie nueva con una mini-temporada piloto de 4 a 6 capítulos en lugar de producir 40 episodios por adelantado?
+- A) Porque las plataformas eliminan automáticamente cualquier serie que supere 6 partes.
+- B) Porque permite comprobar con bajo costo de tiempo si el tono, el elenco y los ganchos conectan realmente antes de escalar la producción.
+- C) Porque la inteligencia artificial solo puede recordar 6 escenas por año calendario.
+- D) Porque así se evita definir escenarios fijos.
 **Respuesta correcta:** B
 
-**Pregunta 3.** ¿Por qué conviene validar primero con una mini-temporada de 4 a 6 capítulos?
-- A) Para comprobar si el tono y los personajes conectan antes de invertir demasiado tiempo.
-- B) Porque las plataformas prohíben más de 6 videos.
-- C) Porque la IA solo permite 6 imágenes por cuenta.
-- D) Para no usar escenarios fijos.
-**Respuesta correcta:** A
-
-**Pregunta 4.** ¿Qué es una firma verbal?
-- A) La resolución en píxeles del video.
-- B) La forma característica, ritmo o muletilla con la que habla un personaje.
-- C) Un efecto de transición circular.
-- D) El nombre del archivo MP4.
+**Pregunta 4.** ¿Qué elemento de una *biblia de serie en una página* resulta más útil para sostener la continuidad verbal de un personaje entre capítulos escritos en semanas distintas?
+- A) Un listado de canciones de moda del año pasado.
+- B) Su ficha de defecto cómico, ritmo de habla y firma verbal o muletilla característica.
+- C) La marca de teclado empleada para escribir el guion.
+- D) La fecha exacta en que se instaló el navegador.
 **Respuesta correcta:** B
 
-**Pregunta 5.** ¿Por qué un elenco de personajes demasiado parecidos entre sí afecta la serie?
-- A) Porque el público los confunde en los primeros segundos en pantalla pequeña.
-- B) Porque mejora la memoria visual.
-- C) Porque acelera el lip-sync.
-- D) Porque reduce el tamaño del archivo.
-**Respuesta correcta:** A
-
-**Pregunta 6.** ¿Cuál es el beneficio del triángulo de tensión en el mapa de relaciones?
-- A) Garantiza que no haya conflictos.
-- B) Genera dilemas, alianzas y giros recurrentes entre el mismo elenco.
-- C) Reemplaza la iluminación.
-- D) Evita usar subtítulos.
+**Pregunta 5.** ¿Cómo contribuyen los escenarios fijos (2 a 3 locaciones reutilizables) y la *utilería ancla* a una micro-serie animada?
+- A) Aburren al público e impiden contar historias variadas.
+- B) Refuerzan la identidad inmediata del universo, disparan continuidad visual y reducen drásticamente el tiempo de generación de fondos.
+- C) Obligan a utilizar cámaras profesionales de cine.
+- D) Eliminan la necesidad de respetar iluminación y paleta cromática.
 **Respuesta correcta:** B
 
-**Pregunta 7.** ¿Qué caracteriza a un buen cliffhanger en redes sociales?
-- A) Cortar el video en silencio sin mostrar ninguna pista.
-- B) Cerrar la escena abriendo una pregunta concreta hacia el siguiente capítulo.
-- C) Repetir la misma escena tres veces.
-- D) Agradecer con una lista de nombres durante 30 segundos.
+**Pregunta 6.** En un guion vertical de cuatro tiempos (45–60 s), ¿cuál es la secuencia correcta?
+- A) Créditos largos -> explicación histórica -> saludo -> despedida.
+- B) Gancho inmediato (0–3 s) -> escalada del conflicto -> giro o revelación -> cierre/cliffhanger.
+- C) Música instrumental de 30 s -> frase aislada -> pantalla negra.
+- D) Presentación de patrocinadores -> tabla de fuentes -> cierre plano.
 **Respuesta correcta:** B
 
-**Pregunta 8.** ¿Cuál es el largo ideal para cada turno de diálogo en una micro-serie ágil?
-- A) Entre 6 y 15 palabras.
-- B) Más de 80 palabras por intervención.
-- C) Párrafos académicos sin signos de puntuación.
-- D) Una sola letra por minuto.
-**Respuesta correcta:** A
-
-**Pregunta 9.** ¿Para qué sirven las acotaciones actorales como [indignado] o [pausa]?
-- A) Para confundir al editor.
-- B) Para guiar tanto la entonación de la voz como la expresión facial a animar.
-- C) Para alargar el archivo de texto.
-- D) No tienen utilidad fuera del teatro impreso.
+**Pregunta 7.** ¿Cuál de las siguientes réplicas aplica mejor el principio de *economía de diálogo* para comedia vertical?
+- A) «En verdad considero prudente informarte que ayer, tras analizar minuciosamente la situación en la despensa, noté tu ausencia.»
+- B) «¿Dónde estabas anoche? El refri no se abre solo.»
+- C) «Permitamos iniciar un debate prolongado respecto al comportamiento de los vegetales.»
+- D) «Como mencioné en el párrafo anterior del episodio previo, reitero mi preocupación.»
 **Respuesta correcta:** B
 
-**Pregunta 10.** ¿Por qué conviene crear un kit de 5 expresiones dramáticas?
-- A) Cubre rápidamente las reacciones clave típicas de comedia y melodrama corto.
-- B) Para evitar escribir guiones.
-- C) Porque las plataformas exigen 5 caras por segundo.
-- D) Para ocultar la iluminación.
+**Pregunta 8.** ¿Qué diferencia un *cliffhanger* honesto de un cierre manipulador (*clickbait*)?
+- A) El honesto ofrece una mini-recompensa o avance real en el episodio antes de abrir una pregunta concreta para la Parte 2.
+- B) El honesto corta abruptamente en silencio sin que haya ocurrido ningún evento en el capítulo.
+- C) El manipulador resuelve todos los conflictos y deja un final feliz cerrado.
+- D) No existe ninguna diferencia narrativa entre ambos.
 **Respuesta correcta:** A
 
-**Pregunta 11.** Si en un diálogo el personaje A mira hacia la derecha, ¿hacia dónde debe mirar B en su contraplano?
-- A) Hacia la derecha también.
-- B) Hacia la izquierda para simular que se miran entre sí.
-- C) Directo al piso en todo el capítulo.
-- D) No importa nunca la dirección de mirada.
+**Pregunta 9.** De los 12 principios clásicos documentados por Frank Thomas y Ollie Johnston (*The Illusion of Life*), ¿cuál se refiere a componer el encuadre y la silueta para que la emoción o acción principal sea inconfundible a primera vista?
+- A) *Staging* (puesta en escena).
+- B) *Render farm*.
+- C) *Bitrate variable*.
+- D) *Compresión MP3*.
+**Respuesta correcta:** A
+
+**Pregunta 10.** Según las recomendaciones oficiales de **Runway Gen-4 References**, ¿qué característica técnica debe cumplir la imagen principal de referencia de un personaje para minimizar la deriva visual?
+- A) Baja resolución, filtro pesado, varias personas juntas y luz muy oscura.
+- B) Un solo personaje nítido, ≥ 1024 px en su lado corto, iluminación uniforme, sin obstrucciones en el rostro y fondo limpio/neutro.
+- C) Una captura borrosa tomada de un video en movimiento con manos cubriendo la cara.
+- D) Recortar únicamente el fondo y ocultar al personaje.
 **Respuesta correcta:** B
 
-**Pregunta 12.** ¿Cuándo conviene corregir un accesorio faltante o mano deformada?
-- A) En la imagen fija antes de animarla.
-- B) Después de publicar el episodio.
-- C) Subiendo el volumen de la música.
-- D) Nunca, los errores se borran solos al animar.
-**Respuesta correcta:** A
-
-**Pregunta 13.** ¿Cuál es la regla de oro al pedir animación imagen-a-video para un plano?
-- A) Pedir 6 acciones y 3 giros de cámara en 3 segundos.
-- B) Pedir un solo gesto o micro-acción clara por clip.
-- C) No describir la emoción.
-- D) Dejar el fondo borroso a propósito.
+**Pregunta 11.** En la arquitectura de *prompts modulares*, ¿qué información pertenece al **Bloque Fijo**?
+- A) El ángulo de cámara temporal y la acción específica de un solo plano.
+- B) Los invariantes del personaje: silueta, color principal, textura, accesorio distintivo y estilo artístico general.
+- C) El texto del comentario fijado en TikTok.
+- D) La velocidad de descarga de internet del creador.
 **Respuesta correcta:** B
 
-**Pregunta 14.** ¿Dónde conviene hacer el clásico zoom dramático de telenovela?
-- A) Directamente en el editor de video mediante escala clave.
-- B) Nunca se puede hacer en un editor.
-- C) Dentro de una hoja de cálculo.
-- D) Solo tomando una foto a la pantalla.
+**Pregunta 12.** Dos personajes discuten en contraplano: en el plano 1 el Mango aparece mirando hacia la derecha; en el plano 2 la Fresa *también* aparece mirando hacia la derecha. ¿Qué error de continuidad ocurrió y cómo se corrige?
+- A) Ruptura del eje de mirada (regla de los 180°); debe voltearse u orientarse la toma de la Fresa para que mire hacia la izquierda.
+- B) Error de *ducking* de audio; se soluciona bajando la música.
+- C) Falta de metadatos C2PA; se corrige cambiando la tipografía de los subtítulos.
+- D) Exceso de `LUFS`; se arregla activando subtítulos automáticos.
 **Respuesta correcta:** A
 
-**Pregunta 15.** ¿Por qué es mala práctica clonar la voz de celebridades o terceros sin autorización?
-- A) Vulneraría derechos de voz/imagen y políticas de uso responsable.
-- B) Aumenta el contraste tímbrico.
-- C) Acelera el render gratis.
-- D) Mejora la ortografía de los subtítulos.
+**Pregunta 13.** Cuando se emplea un flujo tipo **Speech-to-Speech (STS)** o captura expresiva tipo **Act-Two** con voz y gestos propios, ¿qué ventaja fundamental se obtiene frente al texto plano sin dirección?
+- A) Se transfieren la cadencia, pausas cómicas, intención emocional y ritmo humano reales al personaje sintético.
+- B) Se elimina la necesidad de revisar el archivo antes de publicar.
+- C) Se adquiere automáticamente licencia comercial sobre música famosa con copyright.
+- D) Se suprime cualquier diferencia tímbrica entre personajes.
 **Respuesta correcta:** A
 
-**Pregunta 16.** ¿Qué ventaja tienen los subtítulos codificados por color según personaje?
-- A) Permiten seguir la conversación rápido incluso con el teléfono en silencio.
-- B) Eliminan la necesidad de usar contraste.
-- C) Sirven únicamente en pantallas de cine.
-- D) Desactivan la animación.
-**Respuesta correcta:** A
-
-**Pregunta 17.** ¿Por qué los subtítulos deben colocarse dentro de la zona segura?
-- A) Para evitar que los botones e interfaz de la plataforma tapen el texto.
-- B) Porque es obligatorio ponerlos encima de la cara del personaje.
-- C) Para que nadie pueda leerlos.
-- D) No existen botones en las aplicaciones móviles.
-**Respuesta correcta:** A
-
-**Pregunta 18.** ¿Qué aporta una cortinilla final breve de «Continuará...»?
-- A) Refuerza la identidad de serie y prepara al público para el siguiente episodio.
-- B) Borra las vistas anteriores.
-- C) Sustituye al guion.
-- D) Aumenta el peso del audio al triple.
-**Respuesta correcta:** A
-
-**Pregunta 19.** ¿Qué ritmo de planos ayuda a sostener la atención en un episodio corto vertical?
-- A) Un solo plano inmóvil de 60 segundos.
-- B) Cambios visuales o reacciones cada 3 a 5 segundos.
-- C) Cortes cada 0.1 segundos todo el video.
-- D) Pantalla negra entre cada frase.
+**Pregunta 14.** ¿Cuál es la forma más efectiva de evitar que una escena de diálogo parezca rígida o deformada al generar *lip-sync* con IA?
+- A) Dejar un solo plano fijo de 60 segundos con la boca moviéndose sin parar.
+- B) Aplicar *lip-sync* focal solo en primeros planos clave y cubrir frases puente con planos de reacción silenciosos y cambios de encuadre.
+- C) Pedir cinco gestos extremos, giros de 360° y cambio de vestuario dentro de un clip de 3 segundos.
+- D) Quitar completamente los efectos sonoros y las pausas.
 **Respuesta correcta:** B
 
-**Pregunta 20.** ¿Cuántos escenarios fijos se recomiendan para iniciar una mini-temporada?
-- A) Entre 2 y 3 locaciones recurrentes.
-- B) 25 locaciones distintas en cada capítulo.
-- C) Ninguna locación definida.
-- D) Cambiar el estilo visual en cada toma.
+**Pregunta 15.** En montaje episódico, ¿en qué consiste un **J-Cut**?
+- A) En iniciar el audio del siguiente plano ligeramente antes de que aparezca su imagen, logrando transiciones ágiles en diálogo.
+- B) En recortar el borde inferior del video vertical para eliminar los ojos del personaje.
+- C) En duplicar la misma toma diez veces seguidas en cámara lenta.
+- D) En sustituir todas las voces por pitidos agudos.
 **Respuesta correcta:** A
+
+**Pregunta 16.** Según las referencias de sonoridad basadas en **ITU-R BS.1770** y **EBU R128** aplicadas a video corto digital, ¿por qué se fija un techo de pico real (*True Peak*) de `-1.0 dBTP`?
+- A) Para evitar recortes y distorsión entre muestras al comprimir el audio hacia códecs como AAC u Opus en las plataformas.
+- B) Para que los videos se reproduzcan obligatoriamente en silencio.
+- C) Para transformar una pista estéreo en imagen PNG.
+- D) Para subir el ruido de fondo hasta igualar la voz.
+**Respuesta correcta:** A
+
+**Pregunta 17.** En una mezcla de frutinovela para escucharse en altavoces de teléfono móvil, ¿en qué rango aproximado conviene atenuar la música (*ducking*) bajo los diálogos?
+- A) Subir la música `+12 dB` por encima de las voces.
+- B) Reducir la música aproximadamente entre `-24 dB` y `-32 dB` por debajo de la voz principal para mantener inteligibilidad.
+- C) Dejar voz y música exactamente al mismo pico sin ecualización.
+- D) Exportar música en `22 kHz` y voz en `8 kHz`.
+**Respuesta correcta:** B
+
+**Pregunta 18.** ¿Qué criterio de accesibilidad (basado en **W3C WAI**) y zona segura (`9:16`) debe guiar los subtítulos diferenciados por personaje?
+- A) Colocarlos en el borde inferior derecho justo detrás de los botones de interacción y con texto gris claro sobre fondo blanco.
+- B) Ubicarlos en el área central despejada (zona segura), con alto contraste, sincronización precisa, máximo 1–2 líneas breves e identificación visual discreta por personaje.
+- C) Escribir todo el párrafo completo del episodio en una sola pantalla fija de letra minúscula.
+- D) Reemplazar las palabras por emojis aleatorios sin relación con el audio.
+**Respuesta correcta:** B
+
+**Pregunta 19.** ¿Qué función cumple el estándar **C2PA (*Content Credentials*)** en plataformas como TikTok y Meta (Instagram Reels)?
+- A) Incrustar metadatos firmados criptográficamente sobre el origen e historial de edición de un archivo, permitiendo a las plataformas reconocer y etiquetar automáticamente contenido generado con IA.
+- B) Ocultar deliberadamente el uso de IA para burlar las políticas comunitarias.
+- C) Clonar la voz de celebridades sin autorización.
+- D) Aumentar la duración máxima permitida de un Short a cinco horas.
+**Respuesta correcta:** A
+
+**Pregunta 20.** Al publicar una micro-serie animada que combina guion humano original, actuación vocal propia y visuales generados con apoyo de IA, ¿cuál es la práctica legal y ética más sólida?
+- A) Clonar voces reales sin permiso, usar canciones comerciales sin licencia y registrar los prompts como si fueran obra literaria de la IA.
+- B) Conservar borradores y pistas humanas que documenten la autoría creativa real, usar música con licencia válida (ej. Creative Commons compatible) y activar las etiquetas de divulgación de IA cuando corresponda.
+- C) Borrar todos los archivos editables inmediatamente después de subir el video.
+- D) Atribuir los derechos morales del capítulo directamente al modelo algorítmico.
+**Respuesta correcta:** B
+
+---
 
 ## 5. Clave de respuestas separada para el equipo docente
 
-### Clave Examen Final
+### Clave Examen Final Integrador (20 reactivos)
 
-| # | Respuesta | Justificación |
-|---|---|---|
-| 1 | B | La serialización genera hábito de retorno capítulo tras capítulo. |
-| 2 | B | El contraste entre personalidades alimenta diálogos vivos y reacciones cómicas. |
-| 3 | A | Probar en pequeño permite ajustar ritmo y personajes con bajo riesgo. |
-| 4 | B | Diferencia a cada personaje incluso cuando solo se escucha su voz. |
-| 5 | A | Siluetas y colores contrastantes son clave en formato vertical. |
-| 6 | B | Cruzar intereses entre 3 personajes alimenta varios episodios. |
-| 7 | B | Despierta curiosidad genuina para volver por la Parte siguiente. |
-| 8 | A | Mantiene dinamismo y facilita cortes de cámara frecuentes. |
-| 9 | B | Alinean intención emocional en audio e imagen. |
-| 10 | A | Acelera la producción manteniendo gestos consistentes. |
-| 11 | B | Mantiene la coherencia espacial de una conversación. |
-| 12 | A | Animar un fotograma con defectos suele amplificar el fallo. |
-| 13 | B | Un solo gesto mantiene estabilidad facial y continuidad. |
-| 14 | A | Da control exacto sobre el tiempo del efecto y no deforma la imagen. |
-| 15 | A | El respeto a la identidad y licencias es indispensable. |
-| 16 | A | Refuerzan identidad y comprensión inmediata en móvil. |
-| 17 | A | Protege la legibilidad real en TikTok, Reels y Shorts. |
-| 18 | A | Unifica visualmente toda la temporada. |
-| 19 | B | La variación visual moderada sostiene el interés sin marear. |
-| 20 | A | Pocas locaciones bien definidas dan identidad y aceleran la producción. |
+| # | Respuesta | Justificación técnica y pedagógica |
+| :---: | :---: | :--- |
+| 1 | **A** | Un elenco inicial de 2 a 4 personajes contrastados respeta la economía cognitiva en clips de 45–60 s y facilita el reconocimiento inmediato. |
+| 2 | **B** | El contrapunto dramático enfrenta energías opuestas (sereno/realista vs. impulsiva/melodramática) para disparar comedia sin explicaciones largas. |
+| 3 | **B** | La mini-temporada piloto (4–6 capítulos) permite validar tono, elenco y retención antes de invertir recursos masivos. |
+| 4 | **B** | Registrar defecto cómico, cadencia y firma verbal preserva la voz distintiva de cada personaje a lo largo del tiempo. |
+| 5 | **B** | Limitarse a 2–3 escenarios y utilería ancla fija identidad visual y reduce retrabajo de generación de fondos. |
+| 6 | **B** | La estructura de 4 tiempos responde al consumo móvil: captura atención en 0–3 s, escala, gira y deja gancho episódico. |
+| 7 | **B** | Las réplicas breves y con intención dramática respetan el ritmo vertical y dejan espacio al gesto y la reacción. |
+| 8 | **A** | El *cliffhanger* honesto recompensa la atención invertida y siembra una pregunta real para continuar la serie. |
+| 9 | **A** | En *The Illusion of Life* (Thomas y Johnston), *Staging* asegura que la idea o emoción central sea inequívoca en pantalla. |
+| 10 | **B** | Las guías oficiales de Runway Gen-4 recomiendan un solo sujeto nítido, ≥ 1024 px en lado corto, luz pareja y fondo neutro sin obstrucciones. |
+| 11 | **B** | Separar invariantes (Bloque Fijo) de acciones/planos (Bloque Variable) reduce el *character drift* entre escenas y capítulos. |
+| 12 | **A** | Mantener miradas opuestas coherentes (regla de los 180°) sostiene la percepción espacial de una conversación cara a cara. |
+| 13 | **A** | STS y flujos tipo Act-Two conservan actuación, pausas y expresividad humana al transferirlas al timbre o rostro del personaje. |
+| 14 | **B** | El *lip-sync* focal alternado con reacciones silenciosas y la regla de un solo gesto evitan artefactos y mejoran el ritmo cómico. |
+| 15 | **A** | Un *J-Cut* anticipa el audio del plano siguiente sobre el final del actual, haciendo fluidos los intercambios verbales. |
+| 16 | **A** | El techo `-1.0 dBTP` previene picos entre muestras (*inter-sample clipping*) al transcodificar a AAC u Opus. |
+| 17 | **B** | Atenuar la música entre `-24` y `-32 dB` respecto al diálogo protege la claridad vocal en altavoces pequeños de smartphone. |
+| 18 | **B** | La combinación de zona segura `9:16` y pautas W3C WAI garantiza lectura cómoda, contraste suficiente e inclusión para todo público. |
+| 19 | **A** | C2PA provee *Content Credentials* firmadas criptográficamente que TikTok y Meta detectan para aplicar etiquetas de transparencia. |
+| 20 | **B** | Tanto USCO *Part 2* (2025) como SCJN (*Amparo Directo 6/2025* / INDAUTOR) vinculan la protección autoral a la intervención creativa humana documentable, sumada a licencias válidas y transparencia de IA. |

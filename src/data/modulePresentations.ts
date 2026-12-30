@@ -210,15 +210,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-SA-101",
     "docKey": "01_MODULO_1",
     "moduleNumber": 1,
-    "moduleTitle": "Anatomía de las Micro-Series Animadas (Tipo Frutinovelas)",
+    "moduleTitle": "Anatomía de las Micro-Series Animadas (Tipo Frutinovelas) y Estrategia Episódica",
     "filename": "AU-SA-101_Modulo_1_Anatomia_De_Las_Micro_Series.pdf",
     "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_1_Anatomia_De_Las_Micro_Series.pdf",
     "pageCount": 13,
-    "fileSizeKb": 260,
+    "fileSizeKb": 274,
     "highlights": [
-      "¿Por qué enganchan las frutinovelas y micro-series verticales?",
-      "Arquetipos caricaturizados y dinámica de comedia o drama",
-      "Duración, ritmo episódico y expectativas realistas de producción"
+      "Origen, estética y economía visual de las frutinovelas y micro-series antropomórficas",
+      "Arquetipos caricaturizados, contrapunto dramático y roles del elenco reducido",
+      "Arquitectura de atención en 9:16: ritmo de planos, micro-recompensas y serialización"
     ]
   },
   {
@@ -226,15 +226,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-SA-101",
     "docKey": "02_MODULO_2",
     "moduleNumber": 2,
-    "moduleTitle": "Biblia de Temporada, Elenco Antropomórfico y Escenarios Fijos",
+    "moduleTitle": "Biblia de Temporada, Elenco Antropomórfico y Escenarios Reutilizables",
     "filename": "AU-SA-101_Modulo_2_Biblia_De_Temporada_Elenco_Antropomorfico.pdf",
     "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_2_Biblia_De_Temporada_Elenco_Antropomorfico.pdf",
     "pageCount": 13,
-    "fileSizeKb": 259,
+    "fileSizeKb": 275,
     "highlights": [
-      "Ficha de personaje para series con IA: silueta, color y actitud",
-      "Mapa de relaciones dramáticas y secretos de temporada",
-      "Escenarios fijos reutilizables para producir más rápido"
+      "Diseño de la biblia de serie operativa en una página (universo, tono y reglas de mundo)",
+      "Fichas visuales y psicológicas de personaje: silueta, paleta, defecto cómico y firma verbal",
+      "Mapa de relaciones dramáticas, secretos cruzados y motores de conflicto recurrente"
     ]
   },
   {
@@ -242,15 +242,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-SA-101",
     "docKey": "03_MODULO_3",
     "moduleNumber": 3,
-    "moduleTitle": "Guion Episódico, Ganchos de Drama y Cliffhangers",
-    "filename": "AU-SA-101_Modulo_3_Guion_Episodico_Ganchos_De_Drama.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_3_Guion_Episodico_Ganchos_De_Drama.pdf",
+    "moduleTitle": "Guion Episódico, Comedia/Melodrama Breve y Diseño de Cliffhangers",
+    "filename": "AU-SA-101_Modulo_3_Guion_Episodico_Comedia_Melodrama_Breve.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_3_Guion_Episodico_Comedia_Melodrama_Breve.pdf",
     "pageCount": 13,
-    "fileSizeKb": 259,
+    "fileSizeKb": 279,
     "highlights": [
-      "La estructura vertical de 4 tiempos (40 a 60 segundos)",
-      "Diálogos cortos con ritmo, pausas y acotaciones de actuación",
-      "Escaleta de 6 capítulos: cómo conectar una mini-temporada"
+      "Estructura narrativa de 4 tiempos para capítulos de 40 a 65 segundos (adaptación del arco clásico)",
+      "Escritura de diálogos rápidos, réplicas económicas y subtexto humorístico/dramático",
+      "Ingeniería de ganchos de apertura (0–3 s) y cliffhangers honestos sin frustración"
     ]
   },
   {
@@ -258,15 +258,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-SA-101",
     "docKey": "04_MODULO_4",
     "moduleNumber": 4,
-    "moduleTitle": "Hojas de Personaje, Expresiones y Continuidad Entre Capítulos",
-    "filename": "AU-SA-101_Modulo_4_Hojas_De_Personaje_Expresiones_Y.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_4_Hojas_De_Personaje_Expresiones_Y.pdf",
+    "moduleTitle": "Dirección de Arte, Hojas de Personaje y Continuidad Visual con IA",
+    "filename": "AU-SA-101_Modulo_4_Direccion_De_Arte_Hojas_De.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_4_Direccion_De_Arte_Hojas_De.pdf",
     "pageCount": 13,
-    "fileSizeKb": 260,
+    "fileSizeKb": 279,
     "highlights": [
-      "Prompt maestro modular para mantener el mismo estilo visual",
-      "Hojas de personaje y kit de 5 expresiones dramáticas",
-      "Control de continuidad: eje de mirada, accesorios y deformaciones"
+      "Principios clásicos de animación aplicados a IA: Staging, Solid Drawing, Exaggeration y Appeal",
+      "Construcción de hojas de personaje (Character Turnarounds), referencias frontales y 3/4 (flujo tipo Gen-4 References)",
+      "Arquitectura de prompts modulares: Bloque Fijo vs. Bloque Variable para evitar deriva visual (drift)"
     ]
   },
   {
@@ -274,15 +274,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-SA-101",
     "docKey": "05_MODULO_5",
     "moduleNumber": 5,
-    "moduleTitle": "Voces Expresivas, Lip-Sync y Animación de Reacciones",
-    "filename": "AU-SA-101_Modulo_5_Voces_Expresivas_Lip_Sync_Y.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_5_Voces_Expresivas_Lip_Sync_Y.pdf",
+    "moduleTitle": "Casting Vocal Expresivo, Dirección con Audio Tags, Lip-Sync y Animación",
+    "filename": "AU-SA-101_Modulo_5_Casting_Vocal_Expresivo_Direccion_Con.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_5_Casting_Vocal_Expresivo_Direccion_Con.pdf",
     "pageCount": 13,
-    "fileSizeKb": 259,
+    "fileSizeKb": 280,
     "highlights": [
-      "Diseño de voces distintas (actuación propia o síntesis expresiva)",
-      "Lip-sync creíble y el poder del plano de reacción",
-      "Animación imagen-a-video: un solo gesto y cámara de telenovela"
+      "Diseño de voces distintas por personaje: contraste tímbrico, registro, ritmo y voz propia vs. sintética",
+      "Dirección actoral en síntesis vocal: Voice Design, Speech-to-Speech y etiquetas expresivas ([whispers], [sighs], [excited])",
+      "Animación controlada de imagen a video: Anticipation, Squash & Stretch, regla de un solo gesto y flujos tipo Act-Two"
     ]
   },
   {
@@ -290,15 +290,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-SA-101",
     "docKey": "06_MODULO_6",
     "moduleNumber": 6,
-    "moduleTitle": "Montaje Seriado, Subtítulos de Personaje y Temporadas",
-    "filename": "AU-SA-101_Modulo_6_Montaje_Seriado_Subtitulos_De_Personaje.pdf",
-    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_6_Montaje_Seriado_Subtitulos_De_Personaje.pdf",
+    "moduleTitle": "Montaje Seriado, Mezcla de Audio (-14 LUFS), Subtítulos y Marco Legal/Ético",
+    "filename": "AU-SA-101_Modulo_6_Montaje_Seriado_Mezcla_De_Audio.pdf",
+    "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_6_Montaje_Seriado_Mezcla_De_Audio.pdf",
     "pageCount": 13,
-    "fileSizeKb": 260,
+    "fileSizeKb": 286,
     "highlights": [
-      "Ritmo de montaje, efectos de comedia/drama y silencio estratégico",
-      "Subtítulos por personaje y cortinillas de serialización",
-      "Archivo de temporada, publicación y transparencia sobre IA"
+      "Montaje vertical episódico: cortes en reacción, J-cut/L-cut, transiciones limpias y zoom dramático",
+      "Diseño sonoro y mezcla normalizada según ITU-R BS.1770 / EBU R128 (-14 LUFS, -1.0 dBTP, 48 kHz) y ducking",
+      "Subtítulos diferenciados por personaje en zona segura (9:16) y accesibilidad W3C WAI"
     ]
   },
   {
