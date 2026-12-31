@@ -236,6 +236,11 @@ export function CollectionPage({
 
   // Real Firestore student progress state (owner-scoped under users/{uid}/courseProgress/{code})
   const [progress, setProgress] = useState<StudentCourseProgressRecord | null>(null);
+  const progressRef = useRef<StudentCourseProgressRecord | null>(null);
+  const mountedRef = useRef(true);
+  const activeUserUidRef = useRef<string | null>(user?.uid ?? null);
+  const progressSaveCountRef = useRef(0);
+  const progressMutationIdRef = useRef(0);
   const [progressLoading, setProgressLoading] = useState(false);
   const [progressSaving, setProgressSaving] = useState(false);
   const [syncStatus, setSyncStatus] = useState<ProgressSyncStatus>('idle');
@@ -243,6 +248,23 @@ export function CollectionPage({
     type: 'ok' | 'warn';
     text: string;
   } | null>(null);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      progressMutationIdRef.current += 1;
+    };
+  }, []);
+
+  useEffect(() => {
+    activeUserUidRef.current = user?.uid ?? null;
+    progressRef.current = null;
+    progressSaveCountRef.current = 0;
+    progressMutationIdRef.current += 1;
+    setProgress(null);
+    setProgressSaving(false);
+  }, [user?.uid]);
 
   useEffect(() => {
     const normalized = initialCourseCode ? initialCourseCode.toUpperCase() : null;
@@ -270,10 +292,19 @@ export function CollectionPage({
       .then(async (loaded) => {
         if (cancelled) return;
         const record = loaded ?? createEmptyCourseProgress(user.uid, selectedCode);
+        progressRef.current = record;
         setProgress(record);
         setReadingMode(record.readingMode);
-        if (isModuleArea(record.lastArea as StudentViewArea)) {
-          setLastModuleVisited(record.lastArea as StudentViewArea);
+        const restoredArea = MODULE_AREA_ORDER.includes(record.lastArea as StudentViewArea)
+          ? (record.lastArea as StudentViewArea)
+          : 'OVERVIEW';
+        setActiveArea(restoredArea);
+        setActiveSubtopicIdx(
+          restoredArea === 'OVERVIEW' ? 0 : record.lastSubtopicIndex
+        );
+        setShowActivitiesView(false);
+        if (isModuleArea(restoredArea)) {
+          setLastModuleVisited(restoredArea);
         }
         if (record.hasPendingLocalChanges) {
           setSyncStatus('pending_offline');
@@ -295,6 +326,19 @@ export function CollectionPage({
         } else {
           setSyncStatus('idle');
         }
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        console.error('[CollectionPage] Could not restore saved course progress.', {
+          courseCode: selectedCode,
+          userIdSuffix: user.uid.slice(-6),
+          error,
+        });
+        setSyncStatus('error');
+        setProgressNotice({
+          type: 'warn',
+          text: 'No fue posible recuperar el avance de la nube. Se conservará cualquier respaldo local disponible.',
+        });
       })
       .finally(() => {
         if (!cancelled) setProgressLoading(false);
@@ -340,7 +384,8 @@ export function CollectionPage({
       successLabel?: string
     ) => {
       if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) return;
-      const base = progress ?? createEmptyCourseProgress(user.uid, selectedCode);
+      if (activeUserUidRef.current !== user.uid) return;
+      const base = progressRef.current ?? progress ?? createEmptyCourseProgress(user.uid, selectedCode);
       const merged = {
         completedUnits: nextValues.completedUnits ?? base.completedUnits,
         visitedUnits: nextValues.visitedUnits ?? base.visitedUnits,
@@ -359,35 +404,69 @@ export function CollectionPage({
         merged.projectSubmissionUrl,
         getModuleCountForCourse(selectedCode)
       );
-      setProgress({
+      const optimisticRecord = {
         ...base,
         ...merged,
         progressPercent: optimisticPercent,
         updatedAt: new Date(),
-      });
+      };
+      progressRef.current = optimisticRecord;
+      setProgress(optimisticRecord);
+
+      const mutationId = ++progressMutationIdRef.current;
+      progressSaveCountRef.current += 1;
       setProgressSaving(true);
       setSyncStatus('saving');
-      const result = await saveStudentCourseProgress(
-        user,
-        selectedCode as CollectionCourseCode,
-        merged,
-        base.quizScores
-      );
-      setProgressSaving(false);
-      setSyncStatus(result.syncStatus);
-      if (result.syncedToCloud) {
-        setProgress(result.record);
-        if (successLabel) {
-          setProgressNotice({ type: 'ok', text: successLabel });
+      try {
+        const result = await saveStudentCourseProgress(
+          user,
+          selectedCode as CollectionCourseCode,
+          merged,
+          base.quizScores
+        );
+        if (
+          !mountedRef.current ||
+          activeUserUidRef.current !== user.uid ||
+          mutationId !== progressMutationIdRef.current
+        ) {
+          return;
         }
-      } else {
+        progressRef.current = result.record;
         setProgress(result.record);
-        setProgressNotice({
-          type: 'warn',
-          text:
-            result.errorMessage ||
-            'Avance conservado temporalmente en este dispositivo; sincronización con Firestore pendiente.',
+        setSyncStatus(result.syncStatus);
+        if (result.syncedToCloud) {
+          if (successLabel) {
+            setProgressNotice({ type: 'ok', text: successLabel });
+          }
+        } else {
+          setProgressNotice({
+            type: 'warn',
+            text:
+              result.errorMessage ||
+              'Avance conservado temporalmente en este dispositivo; sincronización con Firestore pendiente.',
+          });
+        }
+      } catch (error) {
+        console.error('[CollectionPage] Unexpected error saving student progress.', {
+          courseCode: selectedCode,
+          error,
         });
+        if (
+          mountedRef.current &&
+          activeUserUidRef.current === user.uid &&
+          mutationId === progressMutationIdRef.current
+        ) {
+          setSyncStatus('error');
+          setProgressNotice({
+            type: 'warn',
+            text: 'No fue posible confirmar el guardado. Tu progreso local se mantiene mientras se restablece la sincronización.',
+          });
+        }
+      } finally {
+        progressSaveCountRef.current = Math.max(0, progressSaveCountRef.current - 1);
+        if (mountedRef.current && activeUserUidRef.current === user.uid) {
+          setProgressSaving(progressSaveCountRef.current > 0);
+        }
       }
     },
     [user, selectedCode, progress, activeArea, activeSubtopicIdx, readingMode]
@@ -616,9 +695,8 @@ export function CollectionPage({
         if (!cancelled && data) {
           setAccessLocked('none');
           setDocMarkdown(data.markdown);
-          setActiveSubtopicIdx(0);
-          setActiveOverviewIdx(0);
-          setShowActivitiesView(false);
+          // The course selection handler and saved-progress restoration own the current
+          // subtopic index. Resetting it here races with Firestore on initial page load.
           setDocLoading(false);
         }
       })
@@ -746,6 +824,18 @@ export function CollectionPage({
       }
       setActiveArea(area);
       if (isModuleArea(area)) setLastModuleVisited(area);
+      if (
+        area !== activeArea &&
+        user &&
+        progress &&
+        !progressLoading &&
+        accessLocked === 'none'
+      ) {
+        void persistProgressUpdate({
+          lastArea: area,
+          lastSubtopicIndex: 0,
+        });
+      }
       if (area !== activeArea && typeof window !== 'undefined') {
         window.scrollTo({
           top: 0,
@@ -753,7 +843,16 @@ export function CollectionPage({
         });
       }
     },
-    [activeArea, backendDocKey, prefersReducedMotion]
+    [
+      activeArea,
+      backendDocKey,
+      prefersReducedMotion,
+      user,
+      progress,
+      progressLoading,
+      accessLocked,
+      persistProgressUpdate,
+    ]
   );
 
   const courseAreaOrder = useMemo<StudentViewArea[]>(() => {
@@ -1920,6 +2019,7 @@ export function CollectionPage({
                 </div>
               ) : activeArea === 'INTERACTIVE_LAB' ? (
                 <CourseInteractiveLab
+                  key={selectedCourse.code}
                   courseCode={selectedCourse.code}
                   accentHex={selectedCourse.accentHex}
                 />
