@@ -48,6 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [sessionLoading, setSessionLoading] = useState(false);
   const [sessionError, setSessionError] = useState<string | null>(null);
   const requestSeqRef = useRef(0);
+  const authActionInFlightRef = useRef(false);
   const inFlightSessionRef = useRef<{
     uid: string;
     promise: Promise<RbacSessionInfo | null>;
@@ -168,6 +169,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const executeGoogleSignIn = useCallback(
     async (forceSelectAccount: boolean) => {
+      if (authActionInFlightRef.current) return null;
+      authActionInFlightRef.current = true;
       setAuthBusy(true);
       setAuthError(null);
       setSessionError(null);
@@ -212,6 +215,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setAuthError(message);
         return null;
       } finally {
+        authActionInFlightRef.current = false;
         setAuthBusy(false);
       }
     },
@@ -234,6 +238,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [signInAndResolveSession]);
 
   const signOut = useCallback(async () => {
+    if (authActionInFlightRef.current) return;
+    authActionInFlightRef.current = true;
     setAuthBusy(true);
     setAuthError(null);
     setSessionError(null);
@@ -242,10 +248,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     resolvedSessionCacheRef.current = null;
     try {
       await signOutUser();
+      setUser(null);
       setRbacSession(null);
+      setSessionError(null);
     } catch {
       setAuthError('No se pudo cerrar sesión correctamente. Intenta de nuevo.');
     } finally {
+      authActionInFlightRef.current = false;
       setAuthBusy(false);
     }
   }, []);
