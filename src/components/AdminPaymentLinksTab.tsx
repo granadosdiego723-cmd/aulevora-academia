@@ -27,6 +27,7 @@ import {
   saveTransferInstructionsApi,
 } from '../services/salesService';
 import { fetchPublicStoreConfig, OFFICIAL_WHATSAPP_NUMBER } from '../config/aulevoraConfig';
+import { copyTextToClipboard } from '../utils/clipboard';
 import type {
   PaymentLinkRecord,
   PaymentLinkStatus,
@@ -286,13 +287,13 @@ export function AdminPaymentLinksTab({
   };
 
   const handleCopy = async (id: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);
-    } catch {
+    const copied = await copyTextToClipboard(text);
+    if (!copied) {
       onError('No se pudo copiar al portapapeles. Cópialo manualmente.');
+      return;
     }
+    setCopiedId(id);
+    setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);
   };
 
   const handleSaveTransfer = async (e: React.FormEvent) => {
