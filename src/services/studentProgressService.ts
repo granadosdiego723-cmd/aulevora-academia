@@ -190,7 +190,20 @@ function writePendingOfflineSnapshot(
     if (typeof window === 'undefined' || !window.localStorage) return;
     const existing = readPendingOfflineSnapshot(userId, courseCode);
     const safeSnapshot = existing
-      ? mergeCourseProgressSafely(existing, snapshot, getModuleCountForCourse(courseCode))
+      ? {
+          ...mergeCourseProgressSafely(existing, snapshot, getModuleCountForCourse(courseCode)),
+          quizScores: Object.fromEntries(
+            Object.entries({
+              ...existing.quizScores,
+              ...Object.fromEntries(
+                Object.entries(snapshot.quizScores).map(([quizId, score]) => [
+                  quizId,
+                  Math.max(existing.quizScores[quizId] ?? 0, score),
+                ])
+              ),
+            }).filter(([, score]) => typeof score === 'number' && Number.isFinite(score))
+          ),
+        }
       : snapshot;
     window.localStorage.setItem(
       pendingStorageKey(userId, courseCode),
@@ -208,13 +221,18 @@ function writePendingOfflineSnapshot(
 function clearPendingOfflineSnapshot(
   userId: string,
   courseCode: CollectionCourseCode,
-  syncedThroughMs?: number
+  syncedSnapshot?: MergeableProgressSnapshot
 ): void {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return;
-    if (typeof syncedThroughMs === 'number') {
+    if (syncedSnapshot) {
       const currentPending = readPendingOfflineSnapshot(userId, courseCode);
-      if (currentPending && currentPending.updatedAtMs > syncedThroughMs) {
+      // A newer write can land while a previous transaction is in flight, even in the same
+      // millisecond. Only remove the exact snapshot whose transaction just committed.
+      if (
+        currentPending &&
+        JSON.stringify(currentPending) !== JSON.stringify(syncedSnapshot)
+      ) {
         return;
       }
     }
@@ -680,7 +698,7 @@ export async function saveStudentCourseProgress(
       hasPendingLocalChanges: false,
     });
 
-    clearPendingOfflineSnapshot(user.uid, courseCode, pendingSnapshot.updatedAtMs);
+    clearPendingOfflineSnapshot(user.uid, courseCode, pendingSnapshot);
     return {
       record: { ...localRecord, hasPendingLocalChanges: false },
       syncedToCloud: true,
