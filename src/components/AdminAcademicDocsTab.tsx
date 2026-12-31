@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Check,
@@ -83,6 +83,10 @@ export function AdminAcademicDocsTab() {
   const [loadingDoc, setLoadingDoc] = useState(false);
   const [docError, setDocError] = useState<string | null>(null);
   const [copiedJson, setCopiedJson] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -197,7 +201,13 @@ export function AdminAcademicDocsTab() {
     if (!schemaText) return;
     const copied = await copyTextToClipboard(schemaText);
     setCopiedJson(copied);
-    window.setTimeout(() => setCopiedJson(false), 1800);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    if (copied) {
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedJson(false);
+        copyTimerRef.current = null;
+      }, 1800);
+    }
   };
 
   const activeTabMeta = INTERNAL_DOC_TABS.find((t) => t.id === activeDoc);
