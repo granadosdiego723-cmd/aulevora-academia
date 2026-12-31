@@ -28,6 +28,7 @@ import {
   where,
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
+import { COURSES } from '../data/academyData';
 import type {
   AuditActionType,
   AuditLogRecord,
@@ -697,7 +698,7 @@ export async function getPlatformSettings(): Promise<PlatformSettingsRecord> {
         admissionsOpen: true,
         facultyPublishingEnabled: true,
         governanceNotice:
-          'Catálogo oficial AULEVORA (11 programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.',
+          `Catálogo oficial AULEVORA (${COURSES.length} programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.`,
         updatedBy: 'Sin modificar aún',
         updatedAt: null,
       };
