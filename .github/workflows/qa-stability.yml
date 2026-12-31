@@ -18,17 +18,17 @@ concurrency:
 
 jobs:
   quality:
-    name: TypeScript, security tests and production build
+    name: TypeScript, production build and security tests
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -37,8 +37,8 @@ jobs:
       - name: TypeScript strict check
         run: npm run lint
 
-      - name: Security and regression tests
-        run: npm run test:security
-
       - name: Production build
         run: npm run build
+
+      - name: Security and regression tests
+        run: npm run test:security
