@@ -59,6 +59,10 @@ export function ServerGradedQuizWidget({
     setAnswers(Array.from({ length: questionCount }, () => null));
     setResult(null);
     setErrorMsg(null);
+    return () => {
+      requestIdRef.current += 1;
+      submitRequestRef.current = false;
+    };
   }, [courseCode, quizId, questionCount]);
 
   const answeredCount = answers.filter(Boolean).length;
