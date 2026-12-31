@@ -18,8 +18,8 @@
 | **Área disciplinar** | Postproducción Digital, Montaje Asistido por IA y Entrega Multiplataforma |
 | **Nivel** | AULEVORA 01 — STARTER |
 | **Modalidad** | 100 % en línea · Autogestiva · Sin clases en vivo |
-| **Duración estimada** | 12 horas académicas (6 módulos de 2 horas + evaluaciones y laboratorio interactivo) |
-| **Extensión curricular** | 6 módulos · 24 lecciones desarrolladas · 60 reactivos modulares · 10 reactivos finales situacionales · 1 Laboratorio Interactivo |
+| **Duración estimada** | 12 horas académicas (6 módulos de 2 horas + flashcards de repaso activo y evaluaciones) |
+| **Extensión curricular** | 6 módulos · 24 lecciones desarrolladas · 60 reactivos modulares · Flashcards de Repaso Activo · 10 reactivos finales situacionales |
 | **Enfoque práctico** | 30 % teoría esencial / 70 % aplicación real paso a paso |
 | **Precio individual** | $250 MXN |
 | **Constancia** | Constancia institucional PDF verificable al aprobar la Evaluación final (mínimo 7/10, intentos ilimitados) |
@@ -69,6 +69,19 @@ Al concluir el programa serás capaz de:
 
 ## 7. Requisitos técnicos y ecosistema de herramientas (2026)
 
+### Requisitos mínimos indispensables
+
+Para cursar y acreditar `AU-EV-101` sin costos obligatorios adicionales necesitas únicamente:
+
+- **Conocimientos previos:** Ninguno en postproducción avanzada ni edición profesional; basta con manejo básico de archivos, carpetas y navegación web.
+- **Dispositivo:** Computadora portátil o de escritorio (Windows, macOS o Linux, recomendada para editar en línea de tiempo con comodidad) o teléfono/tableta moderno con al menos **3 GB de espacio libre** para clips de práctica, *proxies* y exportaciones.
+- **Conexión a internet:** Estable para consultar los módulos en línea, flashcards, evaluaciones y descargar software gratuito de edición.
+- **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
+- **Audio básico:** Audífonos convencionales para monitorear limpieza vocal, niveles de mezcla y sincronización de subtítulos.
+- **Costo adicional obligatorio:** **$0 MXN** (todas las prácticas pueden realizarse con editores gratuitos o capas gratuitas vigentes).
+
+### Herramientas recomendadas (gratuitas y opcionales)
+
 | Etapa del *pipeline* | Opciones gratuitas / código abierto | Opciones *freemium* / de pago | Principio transferible |
 | :--- | :--- | :--- | :--- |
 | **Organización, texto y cortes** | **DaVinci Resolve** (edición gratuita), Shotcut | **Descript**, **Premiere Pro** (Text-Based Editing), **CapCut** | Nomenclatura clara, corte maestro y pausas naturales |
@@ -94,12 +107,12 @@ Al concluir el programa serás capaz de:
 
 ---
 
-## 9. Sistema de evaluación y laboratorio interactivo
+## 9. Sistema de evaluación y flashcards de repaso activo
 
 | Componente | Descripción | Peso / Requisito |
 | :--- | :--- | :--- |
 | **1. Módulos obligatorios** | 6 módulos con lecturas, 6 presentaciones PDF de 13 páginas y 6 cuestionarios de escenario (10 preguntas c/u). | **80 %** del avance total |
-| **2. Laboratorio interactivo** | **Diseñador de Pipeline de Edición con IA y Diagnóstico de Retención** (Andamiaje de Vygotsky y Carga Cognitiva de Sweller). | Práctica activa complementaria |
+| **2. Flashcards de Repaso Activo** | **Mazo interactivo de 9 tarjetas aplicadas** (Práctica de Recuperación / Efecto de Prueba de Roediger y Karpicke, 2006) para consolidar criterios técnicos antes de la evaluación. | Repaso activo complementario |
 | **3. Evaluación final** | Cuestionario independiente de **10 preguntas situacionales** calificado en servidor. Mínimo **7 / 10**, intentos ilimitados. | **20 %** del avance · Constancia automática al aprobar |
 
 ### Advertencia sobre alcance legal y ético

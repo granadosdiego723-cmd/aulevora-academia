@@ -237,7 +237,7 @@ export function AdminAcademicDocsTab() {
               </span>
             </div>
             <h2 className="font-display text-lg sm:text-xl font-semibold text-[#F4F5FA]">
-              Documentación académica interna completa — Oferta Oficial (11 programas)
+              Documentación académica interna completa — Oferta Oficial ({collection.courses.length} programas)
             </h2>
             <p className="text-xs sm:text-sm text-[#9BA3BE] leading-relaxed max-w-3xl">
               Conserva íntegros la ficha técnica, justificación académica, perfil de egreso, mapa curricular con distribución horaria, evaluación final, clave de respuestas docente, hoja de seguimiento, resumen académico, bibliografía completa y esquemas JSON sin exponer apartados administrativos en la vista del estudiante.

@@ -61,7 +61,7 @@ export function CourseDetailPage({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm text-[#9BA3BE] hover:text-[#00E5FF] transition-colors cursor-pointer group"
+          className="inline-flex items-center gap-2 min-h-[44px] text-sm text-[#9BA3BE] hover:text-[#00E5FF] transition-colors cursor-pointer group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
           Volver al catálogo inicial
@@ -96,7 +96,7 @@ export function CourseDetailPage({
                 <button
                   type="button"
                   onClick={() => onStartEnrollment(course.id)}
-                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm font-semibold rounded-xl au-btn-red cursor-pointer sm:whitespace-nowrap max-w-full"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 sm:px-6 py-3 text-sm font-semibold rounded-xl au-btn-red cursor-pointer sm:whitespace-nowrap max-w-full"
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>Comprar ahora · {course.priceLabel ?? '$250 MXN'}</span>
@@ -108,7 +108,7 @@ export function CourseDetailPage({
                 href={buildWhatsAppUrl(buildCourseWhatsAppMessage(course.title))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl nexus-btn-primary sm:whitespace-nowrap max-w-full"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 text-sm font-semibold rounded-xl nexus-btn-primary sm:whitespace-nowrap max-w-full"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>CONTACTAR POR WHATSAPP</span>
@@ -118,10 +118,10 @@ export function CourseDetailPage({
                 <button
                   type="button"
                   onClick={() => setPreviewOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl bg-[#0D1A34] hover:bg-[#14264C] text-[#38BDF8] hover:text-[#FFFFFF] border border-[#38BDF8]/40 transition-colors cursor-pointer sm:whitespace-nowrap max-w-full"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 text-sm font-semibold rounded-xl bg-[#0D1A34] hover:bg-[#14264C] text-[#38BDF8] hover:text-[#FFFFFF] border border-[#38BDF8]/40 transition-colors cursor-pointer sm:whitespace-nowrap max-w-full"
                 >
                   <Eye className="w-4 h-4 shrink-0" />
-                  <span>Ver muestra gratis (Lección 1.1)</span>
+                  <span>Muestra gratis (Lección 1.1 + Flashcards)</span>
                 </button>
               )}
 
@@ -129,7 +129,7 @@ export function CourseDetailPage({
                 <button
                   type="button"
                   onClick={() => onOpenCollectionCourse(collectionBridge.collectionCode)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl nexus-btn-secondary cursor-pointer sm:whitespace-nowrap max-w-full"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 text-sm font-semibold rounded-xl nexus-btn-secondary cursor-pointer sm:whitespace-nowrap max-w-full"
                 >
                   <BookOpen className="w-4 h-4 text-[#60A5FA] shrink-0" />
                   <span>Entrar al curso ({collectionBridge.officialCode})</span>
@@ -219,10 +219,10 @@ export function CourseDetailPage({
                   <button
                     type="button"
                     onClick={() => setPreviewOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#38BDF8] hover:text-[#FFFFFF] bg-[#0C172E] border border-[#38BDF8]/35 hover:border-[#38BDF8]/60 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold text-[#38BDF8] hover:text-[#FFFFFF] bg-[#0C172E] border border-[#38BDF8]/35 hover:border-[#38BDF8]/60 transition-colors cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                    Leer Lección 1.1 gratis
+                    Probar Lección 1.1 + Flashcards
                   </button>
                 )}
               </div>
@@ -234,7 +234,7 @@ export function CourseDetailPage({
                       <button
                         type="button"
                         onClick={() => setOpenModule(isOpen ? null : idx)}
-                        className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                        className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left cursor-pointer group"
                         aria-expanded={isOpen}
                       >
                         <div className="space-y-1">
@@ -289,7 +289,7 @@ export function CourseDetailPage({
                   <button
                     type="button"
                     onClick={() => openToolsGuidePdf(profile, course.title)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
                   >
                     <FileDown className="w-4 h-4" />
                     Descargar PDF de herramientas

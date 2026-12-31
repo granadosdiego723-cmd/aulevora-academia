@@ -71,9 +71,18 @@ Al concluir el programa serás capaz de:
 
 ## 7. Requisitos técnicos y ecosistema de herramientas
 
-Para recorrer el programa basta una computadora, tablet o teléfono reciente con conexión estable a internet y un navegador actualizado.
+### Requisitos mínimos indispensables
 
-### Mapa neutral de herramientas (consulta: 2026-12-29)
+Para cursar y acreditar `AU-SA-101` sin barreras económicas ni equipo especializado necesitas únicamente:
+
+- **Conocimientos previos:** Ninguno en dibujo tradicional, animación avanzada ni edición de video; basta con manejo básico de navegador y organización de archivos.
+- **Dispositivo:** Computadora portátil o de escritorio (recomendada para organizar capítulos y editar en línea de tiempo), tableta o teléfono inteligente reciente con al menos **2 GB de espacio libre** para imágenes, voces y clips de prueba.
+- **Conexión a internet:** Estable para estudiar los módulos, repasar con flashcards, resolver evaluaciones y acceder a herramientas gratuitas en la nube.
+- **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
+- **Audio básico:** Audífonos convencionales y micrófono de celular o computadora (útil para revisar mezcla de audio y grabar voces propias si lo deseas).
+- **Costo adicional obligatorio:** **$0 MXN** (no se requieren suscripciones ni licencias de pago para estudiar ni obtener tu constancia).
+
+### Herramientas recomendadas (gratuitas y opcionales · consulta: 2026-12-29)
 
 | Etapa del flujo | Opciones gratuitas / código abierto | Opciones *freemium* / con plan de pago | Principio transferible que importa |
 | :--- | :--- | :--- | :--- |
@@ -100,17 +109,23 @@ Para recorrer el programa basta una computadora, tablet o teléfono reciente con
 
 ---
 
-## 9. Sistema de evaluación, competencias y marco ético
+## 9. Sistema de evaluación y marco ético
 
 ### Modelo 100 % autogestivo de evaluación
 
 | Componente | Descripción | Peso / Requisito |
 | :--- | :--- | :--- |
-| **1. Módulos obligatorios** | Recorrido completo de los 6 módulos (lecturas, 6 presentaciones PDF de 13 páginas y cuestionarios modulares de 10 reactivos para autoverificación). | **80 %** del avance total |
+| **1. Módulos obligatorios** | Recorrido completo de los 6 módulos (lecturas, 6 presentaciones PDF de 13 páginas, Flashcards de Repaso Activo y cuestionarios modulares de 10 reactivos para autoverificación). | **80 %** del avance total |
 | **2. Evaluación final** | Cuestionario independiente de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 correcta), calificado en servidor. Se desbloquea al completar los 6 módulos. | **20 %** del avance · Mínimo **7 / 10 (70 %)** · Intentos ilimitados |
 | **3. Constancia institucional** | PDF horizontal personalizado con folio verificable generado automáticamente al aprobar la Evaluación final. | Automática al aprobar |
 
-### Competencias que desarrollarás
+### Advertencia sobre alcance legal y ético
+
+La información sobre derechos de autor (U.S. Copyright Office *Part 2* de 2025 y criterio de la SCJN de México / INDAUTOR en el *Amparo Directo 6/2025*) y políticas de plataformas (TikTok, YouTube y Meta) se ofrece con fines exclusivamente educativos. No constituye asesoría jurídica ni garantiza protección registral o monetización. No clones voces de terceros sin consentimiento expreso ni publiques contenido sintético realista sin el etiquetado correspondiente.
+
+---
+
+## 10. Competencias que desarrollarás
 
 - Concepción de micro-series verticales con identidad propia y continuidad narrativa.
 - Documentación operativa de elencos antropomórficos, escenarios y continuidad visual.
@@ -118,7 +133,3 @@ Para recorrer el programa basta una computadora, tablet o teléfono reciente con
 - Dirección vocal expresiva, *lip-sync* selectivo y control de calidad cuadro por cuadro.
 - Edición episódica con mezcla normalizada de audio y subtítulos accesibles por personaje.
 - Criterio ético y legal básico sobre transparencia de IA (`C2PA`), licencias abiertas y autoría humana.
-
-### Advertencia sobre alcance legal y ético
-
-La información sobre derechos de autor (U.S. Copyright Office *Part 2* de 2025 y criterio de la SCJN de México / INDAUTOR en el *Amparo Directo 6/2025*) y políticas de plataformas (TikTok, YouTube y Meta) se ofrece con fines exclusivamente educativos. No constituye asesoría jurídica ni garantiza protección registral o monetización. No clones voces de terceros sin consentimiento expreso ni publiques contenido sintético realista sin el etiquetado correspondiente.

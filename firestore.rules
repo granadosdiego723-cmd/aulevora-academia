@@ -904,6 +904,7 @@ service cloud.firestore {
     function isValidCollectionCode(val) {
       return val is string && val in [
         'NX-AI-101',
+        'NX-NV-101',
         'NX-ED-101',
         'NX-DS-101',
         'NX-MP-101',
@@ -914,6 +915,7 @@ service cloud.firestore {
         'NX-VC-101',
         'NX-TK-101',
         'NX-LR-101',
+        'NX-EV-101',
         'NX-SA-101',
         'NX-AC-101'
       ];
@@ -928,6 +930,7 @@ service cloud.firestore {
         '04_MODULO_4',
         '05_MODULO_5',
         '06_MODULO_6',
+        'FLASHCARDS',
         'PROJECT_EVAL',
         'RESOURCES'
       ];
@@ -1016,6 +1019,10 @@ service cloud.firestore {
         && isValidModuleCompletedAtEntry(dates, '06_MODULO_6');
     }
 
+    function isValidFlashcardProgressMap(cards) {
+      return cards is map && cards.size() <= 30;
+    }
+
     function isValidStudentCourseProgress(data) {
       return data.keys().hasOnly([
           'userId',
@@ -1026,6 +1033,7 @@ service cloud.firestore {
           'completedModules',
           'moduleCompletedAt',
           'quizScores',
+          'flashcardProgress',
           'lastArea',
           'lastSubtopicIndex',
           'readingMode',
@@ -1056,6 +1064,7 @@ service cloud.firestore {
         && isValidCompletedUnitsList(data.completedUnits)
         && (!('visitedUnits' in data) || isValidCompletedUnitsList(data.visitedUnits))
         && (!('moduleCompletedAt' in data) || isValidModuleCompletedAtMap(data.moduleCompletedAt))
+        && (!('flashcardProgress' in data) || isValidFlashcardProgressMap(data.flashcardProgress))
         && (!('readingMode' in data) || data.readingMode in ['subtopics', 'full'])
         && data.completedModules is list
         && data.completedModules.size() <= 6
@@ -1198,8 +1207,12 @@ service cloud.firestore {
       allow update: if isVerifiedUser()
         && isValidId(userId)
         && isValidUserProfile(incoming())
-        && incoming().uid == existing().uid
-        && incoming().createdAt == existing().createdAt
+        && incoming().uid == userId
+        && (!('uid' in existing()) || incoming().uid == existing().uid)
+        && (
+          ('createdAt' in existing() && incoming().createdAt == existing().createdAt)
+          || (!('createdAt' in existing()) && incoming().createdAt == request.time)
+        )
         && incoming().updatedAt == request.time
         && (
           // Action 1: Owner updates own metadata (cannot self-escalate role/status or spoof email; verified SUPER_ADMIN owner may self-heal stale role)
@@ -1210,17 +1223,17 @@ service cloud.firestore {
                 && 'status' in existing()
                 && incoming().role == existing().role
                 && incoming().status == existing().status
-                && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'updatedAt']))
+                && incoming().diff(existing()).affectedKeys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt']))
               ||
               (isSuperAdmin()
                 && incoming().role == 'SUPER_ADMIN'
                 && incoming().status == 'active'
-                && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'role', 'status', 'updatedAt']))
+                && incoming().diff(existing()).affectedKeys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'role', 'status', 'createdAt', 'updatedAt']))
               ||
               (!('role' in existing())
                 && incoming().status == 'active'
                 && ((isSuperAdmin() && incoming().role == 'SUPER_ADMIN') || (!isSuperAdmin() && incoming().role == 'STUDENT'))
-                && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'role', 'status', 'updatedAt']))
+                && incoming().diff(existing()).affectedKeys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'role', 'status', 'createdAt', 'updatedAt']))
             ))
           ||
           // Action 2: Invited user atomically accepts a SUPER_ADMIN-issued pending invitation
@@ -1308,6 +1321,7 @@ service cloud.firestore {
             'completedModules',
             'moduleCompletedAt',
             'quizScores',
+            'flashcardProgress',
             'lastArea',
             'lastSubtopicIndex',
             'readingMode',

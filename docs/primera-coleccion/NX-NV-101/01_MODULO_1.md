@@ -24,7 +24,7 @@
 
 En el video vertical abundan demostraciones técnicas de inteligencia artificial que impresionan ocho segundos y se olvidan al deslizar el dedo. La micro-novela viral con IA nace cuando el centro deja de ser el efecto visual y pasa al **relato seriado arraigado en lo cotidiano**.
 
-A diferencia de `AU-EV-101` —enfocado en animación estilizada y *animación estilizada* de objetos antropomórficos—, en `AU-NV-101` trabajamos con **fotorrealismo costumbrista y surrealista en entornos reales**: una señora regañando a la Muerte por no ayudar a desgranar el maíz, una televisión vieja dando noticias disparatadas o un esposo escéptico cuestionando el absurdo desde su sillón frente al lavadero. Ese contraste entre lo extraordinario y lo doméstico desarma al espectador y despierta familiaridad inmediata.
+A diferencia de `AU-SA-101` —enfocado en series animadas estilizadas con personajes antropomórficos—, en `AU-NV-101` trabajamos con **fotorrealismo costumbrista y surrealista en entornos reales**: una señora regañando a la Muerte por no ayudar a desgranar el maíz, una televisión vieja dando noticias disparatadas o un esposo escéptico cuestionando el absurdo desde su sillón frente al lavadero. Ese contraste entre lo extraordinario y lo doméstico desarma al espectador y despierta familiaridad inmediata.
 
 **Importancia del módulo:** Antes de generar un solo fotograma o ajustar referencias faciales, necesitas reglas narrativas claras. Este módulo establece el plano estructural de la serie para que cada decisión visual posterior responda a una necesidad dramática concreta.
 
@@ -56,9 +56,9 @@ La regla central es la **normalización de lo insólito**. Lejos del terror o la
 - **Costumbrismo como ancla sensorial:** Mobiliario real, luz doméstica y lenguaje coloquial vuelven habitable el mundo en menos de dos segundos.
 - **Normalización de lo insólito:** Cuanto más absurdo sea el evento sobrenatural, más pragmática y terrenal debe ser la reacción humana.
 - **Memoria de conversación:** El público comenta en clave de juego colectivo («así sería mi abuela»), prolongando el alcance del video.
-- **Frontera con `AU-EV-101`:** Las *animación estilizada* comunican mediante siluetas exageradas; `AU-NV-101` descansa en microexpresiones, ritmo coloquial y verosimilitud fotográfica.
+- **Frontera con `AU-SA-101`:** Las series animadas estilizadas comunican mediante siluetas exageradas; `AU-NV-101` descansa en microexpresiones, ritmo coloquial y verosimilitud fotográfica.
 
-| Dimensión | Clip viral aislado | Micro-novela caricaturizada (`AU-EV-101`) | Micro-novela costumbrista (`AU-NV-101`) |
+| Dimensión | Clip viral aislado | Micro-serie caricaturizada (`AU-SA-101`) | Micro-novela costumbrista (`AU-NV-101`) |
 |---|---|---|---|
 | **Motor de atención** | Asombro visual pasajero | Metáfora lúdica estilizada | Fotorrealismo cotidiano + quiebre insólito |
 | **Vínculo de audiencia** | Bajo | Medio-alto | Muy alto (identificación familiar) |
@@ -102,7 +102,7 @@ Imagina la misma escena de la Muerte sentada en el patio, pero acompañada de vo
 - Confundir una viralidad única con fidelidad de canal.
 - Hacer que los personajes griten ante lo sobrenatural, rompiendo la normalización cómica.
 - Generar viviendas de catálogo lujoso que enfrían la cercanía costumbrista.
-- Mezclar gesticulación caricaturesca tipo `AU-EV-101` con rostros humanos realistas (*valle inquietante*).
+- Mezclar gesticulación caricaturesca tipo `AU-SA-101` con rostros humanos realistas (*valle inquietante*).
 
 #### 7. Resumen de ideas esenciales
 - El vínculo episódico vence al clip aislado gracias al apego, la memoria espacial y la curiosidad pendiente.
@@ -411,7 +411,7 @@ Debes convertir en Parte 1 sólida la idea «una vecina cree que el gato del bar
 ## F. Cierre
 
 - **Síntesis del módulo:** Las micro-novelas fotorrealistas retienen más que los clips aislados porque sustituyen el truco pasajero por vínculo episódico. Costumbrismo con surrealismo normalizado, fórmula de tres tiempos (premisa en 3 s, conflicto «pero/por lo tanto» y *cliffhanger* honesto), Biblia de Serie con 2–3 arquetipos opuestos y 1–2 locaciones ancla forman la base narrativa sobre la cual se construirá toda la producción.
-- **Conceptos clave:** Costumbrismo surrealista y normalización de lo insólito; diferencia frente a `AU-EV-101`; prueba de la cocina; fórmula del gancho episódico; Biblia de Serie y contradicción tierna; locaciones ancla `9:16` con objetos fijos y pátina real.
+- **Conceptos clave:** Costumbrismo surrealista y normalización de lo insólito; diferencia frente a `AU-SA-101`; prueba de la cocina; fórmula del gancho episódico; Biblia de Serie y contradicción tierna; locaciones ancla `9:16` con objetos fijos y pátina real.
 - **Qué debes dominar antes de avanzar:** Antes del Módulo 2 ten listos tu *logline*, tres reglas del mundo surrealista, las fichas breves de tus 2–3 protagonistas con reacciones opuestas, el croquis de 1–2 locaciones con 4–6 objetos ancla y el esbozo de una apertura de 3 segundos con su corte en suspenso.
 - **Referencias bibliográficas y recursos verificados:**
   - Pixar Animation Studios & Khan Academy. *Pixar in a Box: The Art of Storytelling*. https://www.khanacademy.org/computing/pixar/storytelling

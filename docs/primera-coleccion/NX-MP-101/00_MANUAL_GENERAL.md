@@ -109,16 +109,19 @@ Quien complete satisfactoriamente **AU-MP-101** contará con bases operativas y 
 
 ## 9. Requisitos técnicos
 
-El curso está diseñado para minimizar barreras de acceso económico. Todos los módulos y la evaluación final pueden completarse con equipo de uso cotidiano y software gratuito:
+### Requisitos mínimos indispensables
 
-### Equipo mínimo indispensable
-- **Dispositivo de grabación:** teléfono inteligente con cámara funcional (Android o iOS) o cámara digital básica capaz de grabar en 1080p (Full HD).
-- **Dispositivo para edición y estudio:** computadora (Windows, macOS o Linux) o teléfono inteligente con espacio libre suficiente para almacenar clips temporales y exportaciones.
-- **Audio básico:** audífonos convencionales para monitorear el sonido durante la grabación y la edición; opcionalmente, micrófono manos libres o *lavalier* sencillo.
-- **Estabilidad básica:** trípode económico o soporte improvisado estable (pila de libros, base firme o superficie nivelada).
-- **Conexión a internet:** necesaria para consultar el curso en línea, descargar un editor gratuito y acceder a bancos de música libre de regalías.
+El curso está diseñado para minimizar barreras de acceso económico. Todos los módulos y la acreditación pueden completarse con equipo cotidiano y software gratuito:
 
-### Software de edición sugerido (opciones transferibles)
+- **Conocimientos previos:** Ninguno en cine, fotografía, sonido ni edición; basta con manejo básico de celular o computadora y lectura en español.
+- **Dispositivo de grabación:** Teléfono inteligente con cámara funcional (Android o iOS) o cámara digital básica capaz de grabar en 1080p (Full HD).
+- **Dispositivo para estudio y edición:** Computadora (Windows, macOS o Linux) o teléfono inteligente con al menos **2 GB de espacio libre** para almacenar clips temporales y exportaciones.
+- **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
+- **Conexión a internet:** Estable para consultar el curso en línea, usar flashcards de repaso activo, presentar evaluaciones y descargar un editor gratuito.
+- **Audio y estabilidad básicos:** Audífonos convencionales para monitorear el sonido y un soporte estable (trípode económico o base improvisada firme).
+- **Costo adicional obligatorio:** **$0 MXN** (no necesitas licencias ni equipo profesional para completar ni acreditar el curso).
+
+### Herramientas de edición recomendadas (gratuitas y opcionales)
 Todos los procedimientos del curso se explican de forma conceptual y transferible. El estudiante puede elegir cualquiera de las siguientes alternativas gratuitas:
 - **DaVinci Resolve (versión gratuita)** — Blackmagic Design (Windows, macOS, Linux): suite profesional con módulos completos de edición, audio, color y exportación sin marcas de agua ni límite de tiempo en su edición gratuita (Blackmagic Design, 2026). *Nota:* requiere una computadora con capacidad gráfica moderada; existe una versión Studio de pago que no es necesaria para este curso.
 - **Shotcut** — Software libre y gratuito (Windows, macOS, Linux): editor no lineal ligero con soporte amplio de formatos (Shotcut, 2026).
@@ -145,7 +148,7 @@ Cada módulo tiene una duración estimada de **2 horas (120 minutos)**, estructu
 | **M4** | **Iluminación, Sonido y Grabación con Dispositivos Disponibles** | 4.1 Iluminación básica: luz natural y esquema de tres puntos<br>4.2 Captura de sonido limpio en entornos cotidianos<br>4.3 Grabación técnica con smartphone o cámara básica | Prueba comparativa "Antes y después" de iluminación, estabilidad y sonido | 2 h |
 | **M5** | **Organización de Material, Edición y Montaje Narrativo** | 5.1 Organización de archivos, nomenclatura y respaldo<br>5.2 Anatomía de un editor no lineal (NLE) transferible<br>5.3 Montaje, cortes limpios, *B-roll* y ritmo narrativo | Árbol de carpetas organizado + primer corte (*rough cut*) con A-roll y B-roll | 2 h |
 | **M6** | **Sonorización, Exportación y Adaptación Multiplataforma** | 6.1 Música, efectos, transiciones y derechos de autor (CC y Audio Library)<br>6.2 Formatos y parámetros de exportación (MP4, H.264, AAC, fps, bitrate)<br>6.3 Adaptación multiplataforma (16:9, 9:16, 1:1) y accesibilidad (subtítulos) | Video masterizado en MP4 + guía de adaptación multiplataforma, subtítulos y crédito TASL | 2 h |
-| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades + 1 la evaluación final final** | **12 h** |
+| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades formativas · 6 evaluaciones modulares · Flashcards de Repaso Activo · Evaluación final** | **12 h** |
 
 ---
 
@@ -155,8 +158,8 @@ El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Di
 
 | Componente | Descripción | Requisito / Peso en avance |
 |---|---|---|
-| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
-| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas, cuestionarios modulares y **Flashcards de Repaso Activo**). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y práctica integradora opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
 | **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
 | **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
@@ -190,8 +193,8 @@ El estudiante puede utilizar esta lista de control autogestiva para monitorear s
 | **Módulo 4 (2 h)** | [ ] 4.1  [ ] 4.2  [ ] 4.3 | [ ] Prueba antes/después | [ ] 5 reactivos | ____/____/____ | |
 | **Módulo 5 (2 h)** | [ ] 5.1  [ ] 5.2  [ ] 5.3 | [ ] Carpetas + *rough cut* | [ ] 5 reactivos | ____/____/____ | |
 | **Módulo 6 (2 h)** | [ ] 6.1  [ ] 6.2  [ ] 6.3 | [ ] Exportación + adaptación | [ ] 5 reactivos | ____/____/____ | |
-| **la evaluación final** | N/A | [ ] Microcápsula 60–90 s | [ ] Rúbrica (100 pts) | ____/____/____ | |
-| **Examen Final** | N/A | N/A | [ ] 20 reactivos | ____/____/____ | |
+| **Flashcards de Repaso Activo** | N/A | [ ] Mazo completado | Formativo | ____/____/____ | |
+| **Evaluación final** | N/A | N/A | [ ] 10 reactivos (mín. 7/10) | ____/____/____ | |
 
 ---
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Loader2, Send, Sparkles, X } from 'lucide-react';
-import { getCourseById } from '../data/academyData';
+import { COURSES, getCourseById } from '../data/academyData';
 import type { AssistantMessage, LegalDocSlug } from '../types/academy';
 import {
   fetchAssistantStatus,
@@ -20,7 +20,7 @@ interface AssistantPanelProps {
 }
 
 const STARTER_PROMPTS = [
-  'Preséntame AULEVORA — Academia Digital y sus 11 programas',
+  `Preséntame AULEVORA — Academia Digital y sus ${COURSES.length} programas`,
   'Quiero empezar desde cero con Inteligencia Artificial',
   '¿Qué programas iniciales hay en diseño o creación de video?',
   '¿Cómo funciona la compra ($250 MXN) y el acceso 100 % asíncrono?',
@@ -42,7 +42,7 @@ export function AssistantPanel({
       id: 'welcome',
       role: 'assistant',
       content:
-        'Hola. Soy el Asistente de AULEVORA — Academia Digital. Puedo orientarte sobre nuestros 11 programas oficiales 100 % asíncronos ($250 MXN cada uno), nuestras cinco áreas de formación y el proceso de compra y acceso al Campus.',
+        `Hola. Soy el Asistente de AULEVORA — Academia Digital. Puedo orientarte sobre nuestros ${COURSES.length} programas oficiales 100 % asíncronos ($250 MXN cada uno), nuestras cinco áreas de formación y el proceso de compra y acceso al Campus.`,
       timestamp: 'Ahora',
     },
   ]);

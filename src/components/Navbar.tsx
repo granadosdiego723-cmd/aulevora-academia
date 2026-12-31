@@ -1,17 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BookOpen, Menu, X } from 'lucide-react';
 import type { PageRoute, PortalRoute } from '../types/academy';
 import { useAuth } from '../context/AuthContext';
 import { NEXUS_EASE } from './MotionPrimitives';
 import { AulevoraLogo } from './AulevoraLogo';
-import { WhatsAppIcon } from './WhatsAppIcon';
 import { COURSES } from '../data/academyData';
-import {
-  buildWhatsAppUrl,
-  DEFAULT_WHATSAPP_MESSAGE,
-  fetchPublicStoreConfig,
-} from '../config/aulevoraConfig';
 
 interface NavbarProps {
   currentRoute: PageRoute;
@@ -20,11 +14,11 @@ interface NavbarProps {
 
 const PRIMARY_LINKS: Array<{ route: PageRoute; label: string }> = [
   { route: 'inicio', label: 'Inicio' },
-  { route: 'catalogo', label: 'Programas Académicos' },
+  { route: 'catalogo', label: 'Programas' },
   { route: 'escuelas', label: 'Áreas' },
   { route: 'inscripciones', label: 'Comprar' },
-  { route: 'verificar', label: 'Verificar constancia' },
-  { route: 'contacto', label: 'WhatsApp' },
+  { route: 'verificar', label: 'Constancias' },
+  { route: 'contacto', label: 'Contacto' },
 ];
 
 const PORTAL_CTA: Record<PortalRoute, { route: PortalRoute; label: string }> = {
@@ -36,16 +30,7 @@ const PORTAL_CTA: Record<PortalRoute, { route: PortalRoute; label: string }> = {
 
 export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [waUrl, setWaUrl] = useState<string | null>(() =>
-    buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)
-  );
   const { user, rbacSession, switchGoogleAccount, signOut } = useAuth();
-
-  useEffect(() => {
-    void fetchPublicStoreConfig().then((cfg) => {
-      setWaUrl(buildWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE, cfg.whatsappNumber));
-    });
-  }, []);
 
   const handleNav = (route: PageRoute) => {
     setMobileOpen(false);
@@ -116,27 +101,6 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          {waUrl ? (
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs font-semibold whitespace-nowrap"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5 text-[#60A5FA]" />
-              <span>WhatsApp</span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={() => handleNav('contacto')}
-              className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs font-semibold whitespace-nowrap cursor-pointer"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5 text-[#60A5FA]" />
-              <span>WhatsApp</span>
-            </button>
-          )}
-
           {user && rbacSession?.role === 'SUPER_ADMIN' && (
             <button
               type="button"

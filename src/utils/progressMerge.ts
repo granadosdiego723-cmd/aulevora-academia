@@ -28,6 +28,8 @@ export const VALID_QUIZ_KEYS = new Set([
   'EXAMEN_FINAL',
 ]);
 
+export type FlashcardConfidence = 'mastered' | 'review';
+
 export const VALID_AREAS = new Set([
   'OVERVIEW',
   '01_MODULO_1',
@@ -36,6 +38,7 @@ export const VALID_AREAS = new Set([
   '04_MODULO_4',
   '05_MODULO_5',
   '06_MODULO_6',
+  'FLASHCARDS',
   'PROJECT_EVAL',
   'RESOURCES',
 ]);
@@ -103,6 +106,24 @@ export function sanitizeModuleCompletedAtMap(raw: unknown): Record<string, strin
   return result;
 }
 
+const FLASHCARD_ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
+
+export function sanitizeFlashcardProgressMap(raw: unknown): Record<string, FlashcardConfidence> {
+  const result: Record<string, FlashcardConfidence> = {};
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    let count = 0;
+    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+      if (count >= 30) break;
+      if (!FLASHCARD_ID_REGEX.test(k)) continue;
+      if (v === 'mastered' || v === 'review') {
+        result[k] = v;
+        count += 1;
+      }
+    }
+  }
+  return result;
+}
+
 export function getModuleCountForCourse(_courseCode?: string | null): number {
   return 6;
 }
@@ -152,6 +173,7 @@ export interface MergeableProgressSnapshot {
   completedModules: string[];
   moduleCompletedAt?: Record<string, string>;
   quizScores: Record<string, number>;
+  flashcardProgress?: Record<string, FlashcardConfidence>;
   lastArea: string;
   lastSubtopicIndex: number;
   readingMode: ReadingModePreference;
@@ -165,13 +187,18 @@ export interface MergeableProgressSnapshot {
  * offline snapshot (or multi-device update):
  * - Unions visitedUnits, completedUnits, completedModules, and moduleCompletedAt timestamps.
  * - Preserves authoritative cloud quizScores.
+ * - Merges flashcardProgress preferring the fresher state on conflicting card ratings.
  * - Uses timestamp ordering for scalar fields so an older offline cache NEVER overwrites newer cloud work.
  */
 export function mergeCourseProgressSafely(
   cloud: MergeableProgressSnapshot | null,
   pending: MergeableProgressSnapshot,
   totalModules = 6
-): MergeableProgressSnapshot & { progressPercent: number; moduleCompletedAt: Record<string, string> } {
+): MergeableProgressSnapshot & {
+  progressPercent: number;
+  moduleCompletedAt: Record<string, string>;
+  flashcardProgress: Record<string, FlashcardConfidence>;
+} {
   if (!cloud) {
     const completedUnits = dedupeCanonicalUnits(pending.completedUnits);
     const visitedUnits = dedupeCanonicalUnits([
@@ -181,6 +208,7 @@ export function mergeCourseProgressSafely(
     const completedModules = dedupeModuleKeys(pending.completedModules);
     const moduleCompletedAt = sanitizeModuleCompletedAtMap(pending.moduleCompletedAt);
     const quizScores = sanitizeQuizScoresMap(pending.quizScores);
+    const flashcardProgress = sanitizeFlashcardProgressMap(pending.flashcardProgress);
     const projectNotes = pending.projectNotes.trim().slice(0, 4000);
     const projectSubmissionUrl = isValidHttpsSubmissionUrl(pending.projectSubmissionUrl)
       ? pending.projectSubmissionUrl.trim().slice(0, 500)
@@ -191,6 +219,7 @@ export function mergeCourseProgressSafely(
       completedModules,
       moduleCompletedAt,
       quizScores,
+      flashcardProgress,
       lastArea: VALID_AREAS.has(pending.lastArea) ? pending.lastArea : 'OVERVIEW',
       lastSubtopicIndex: Math.max(0, Math.min(20, Math.floor(pending.lastSubtopicIndex || 0))),
       readingMode: pending.readingMode === 'full' ? 'full' : 'subtopics',
@@ -229,6 +258,14 @@ export function mergeCourseProgressSafely(
   // Always preserve cloud quizScores as authoritative
   const quizScores = sanitizeQuizScoresMap(cloud.quizScores);
 
+  const cloudFlashcards = sanitizeFlashcardProgressMap(cloud.flashcardProgress);
+  const pendingFlashcards = sanitizeFlashcardProgressMap(pending.flashcardProgress);
+  const flashcardProgress = sanitizeFlashcardProgressMap(
+    pendingIsNewer
+      ? { ...cloudFlashcards, ...pendingFlashcards }
+      : { ...pendingFlashcards, ...cloudFlashcards }
+  );
+
   const chosenLastArea = pendingIsNewer ? pending.lastArea : cloud.lastArea;
   const chosenSubIdx = pendingIsNewer ? pending.lastSubtopicIndex : cloud.lastSubtopicIndex;
   const chosenReadingMode = pendingIsNewer ? pending.readingMode : cloud.readingMode;
@@ -258,6 +295,7 @@ export function mergeCourseProgressSafely(
     completedModules,
     moduleCompletedAt,
     quizScores,
+    flashcardProgress,
     lastArea: VALID_AREAS.has(chosenLastArea) ? chosenLastArea : 'OVERVIEW',
     lastSubtopicIndex: Math.max(0, Math.min(20, Math.floor(chosenSubIdx || 0))),
     readingMode: chosenReadingMode === 'full' ? 'full' : 'subtopics',

@@ -137,7 +137,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "fileSizeKb": 276,
     "highlights": [
       "Hojas de personaje (Character Sheets): frontal, perfil, expresiones base (enojo, asombro, burla) y vestuario ancla (mandil, vestido, camisa fija)",
-      "Referencias de personaje (Character Reference, Style Reference, semillas bloqueadas y LoRAs ligeros) en flujos 2026",
+      "Referencias de personaje (Character Reference, Style Reference, semillas bloqueadas y LoRAs ligeros) en flujos 2027",
       "Coherencia de iluminación, textura fotorrealista y encuadre vertical 9:16 para evitar aspecto «plástico» de IA"
     ]
   },
@@ -506,7 +506,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "highlights": [
       "Por qué el stop motion táctil conquista la era digital (El hito de Wildwood)",
       "Lenguaje cinemático cuadro a cuadro: on twos (12 fps), boil y la trampa de la interpolación con IA",
-      "Los tres ecosistemas de producción Stop Motion + IA en 2026"
+      "Los tres ecosistemas de producción Stop Motion + IA en 2027"
     ]
   },
   {

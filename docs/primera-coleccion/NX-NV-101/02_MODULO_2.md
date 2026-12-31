@@ -11,18 +11,18 @@
 
 - **Número y nombre del módulo:** Módulo 2 — Consistencia de Personajes y Escenarios (Sin que Cambien de Cara).
 - **Duración estimada:** 2 horas (120 minutos).
-- **Objetivo particular:** Dominar el diseño de hojas de personaje, la orquestación de referencias visuales modernas y la fotografía doméstica vertical (`9:16`) para mantener rostros, vestuarios, iluminación y locaciones coherentes a lo largo de escenas y capítulos generados con IA.
+- **Objetivo particular:** Dominar el diseño de hojas de personaje para elencos de distintos países y complexiones físicas reales, la dirección de expresiones fotorrealistas de alto impacto, la orquestación de referencias visuales modernas y la fotografía doméstica vertical (`9:16`) para mantener rostros, cuerpos, vestuarios, iluminación y locaciones coherentes a lo largo de escenas y capítulos generados con IA.
 - **Resultados de aprendizaje del módulo:**
-  1. Construir hojas de personaje (*Character Sheets*) limpias con vistas ortográficas, expresiones base y vestuario ancla para reparto humano fotorrealista y figuras sobrenaturales sobrias.
-  2. Combinar referencias de personaje, referencias de estilo, semillas bloqueadas y LoRAs ligeros dentro de flujos 2026 de fotograma clave a video.
+  1. Construir hojas de personaje (*Character Sheets*) limpias para personajes de distintos países y culturas, fijando rasgos faciales auténticos, complexión física (somatotipo y estatura relativa), rango expresivo completo y vestuario ancla.
+  2. Combinar referencias de personaje, referencias de estilo, semillas bloqueadas y LoRAs ligeros dentro de flujos 2026 de fotograma clave a video, evitando la fusión de identidades o el promediado de estaturas y complexiones en planos dobles.
   3. Configurar iluminación motivada, textura orgánica y encuadres verticales `9:16` que eliminen el aspecto liso o «plástico» de la IA.
-  4. Ejecutar un diagnóstico visual de continuidad por severidad para detectar y reparar rupturas de rostro, ropa, luz o mirada sin rehacer escenas enteras a ciegas.
+  4. Ejecutar un diagnóstico visual de continuidad por severidad para detectar y reparar rupturas de rostro, complexión, ropa, luz o mirada sin rehacer escenas enteras a ciegas.
 
 ---
 
 ## B. Introducción
 
-Un espectador perdona un remate sencillo si quiere a los personajes, pero rara vez perdona que la protagonista entre a la cocina siendo Doña Martha y salga al patio con otra cara. En las micro-novelas fotorrealistas de `AU-NV-101`, la consistencia visual es el **piso mínimo de credibilidad**. Mientras las figuras caricaturizadas de `AU-EV-101` disimulan ligeras variaciones mediante siluetas exageradas, el **fotorrealismo doméstico es implacable**: el ojo humano nota al instante si cambió la nariz, si las arrugas desaparecieron o si un mandil perdió sus botones en pleno diálogo.
+Un espectador perdona un remate sencillo si quiere a los personajes, pero rara vez perdona que la protagonista entre a la cocina siendo Doña Martha y salga al patio con otra cara. En las micro-novelas fotorrealistas de `AU-NV-101`, la consistencia visual es el **piso mínimo de credibilidad**. Mientras las figuras caricaturizadas de `AU-SA-101` disimulan ligeras variaciones mediante siluetas exageradas, el **fotorrealismo doméstico es implacable**: el ojo humano nota al instante si cambió la nariz, si las arrugas desaparecieron o si un mandil perdió sus botones en pleno diálogo.
 
 La solución en los flujos actuales ya no consiste en cruzar los dedos frente a un prompt de texto largo, sino en aplicar **ingeniería de referencias**: primero fabricamos activos maestros limpios (*Character Sheets* y placas de locación), después fijamos identidad y estética con controles desacoplados (*Character Reference*, *Style Reference*, semillas controladas o LoRAs ligeros) y finalmente auditamos cada plano con criterio de continuista.
 
@@ -36,80 +36,89 @@ La solución en los flujos actuales ya no consiste en cruzar los dedos frente a 
 
 ## C. Temas desarrollados
 
-### Lección 2.1: Hojas de personaje (*Character Sheets*): frontal, perfil, expresiones base (enojo, asombro, burla) y vestuario ancla (mandil, vestido, camisa fija)
+### Lección 2.1: Hojas de personaje (*Character Sheets*): casting de distintos países, complexión física (somatotipos), rango expresivo fotorrealista y vestuario ancla
 
 #### 1. Título
-Diseño de hojas de personaje maestras para reparto fotorrealista: vistas, microexpresiones y vestuario ancla
+Diseño de hojas de personaje maestras: diversidad cultural por país, complexión física real, expresiones de alto impacto y vestuario ancla
 
 #### 2. Objetivo
-Crear una hoja de personaje sobria, reutilizable y fiel al realismo cotidiano que sirva como referencia única de identidad facial, rango expresivo y vestuario fijo para todos los episodios.
+Crear una hoja de personaje sobria, reutilizable y fiel al realismo cotidiano que fije con precisión la procedencia cultural, la complexión física (somatotipo y proporción), el rango completo de expresiones fotorrealistas y el vestuario ancla de cada integrante del elenco.
 
 #### 3. Explicación conceptual completa
-Escribir únicamente «señora mexicana de 62 años con mandil azul» no hace que el modelo *recuerde* a la misma actriz: cada vez elige otro rostro estadísticamente parecido. La **hoja de personaje (*Character Sheet*)** sustituye la ambigüedad verbal por un **patrón visual estable** que fija geometría anatómica, rango gestual y vestuario ancla.
+Escribir únicamente «señora de 62 años con mandil» o «hombre en la playa» no hace que el modelo *recuerde* al mismo actor ni respete su cuerpo real: por defecto, los generadores de imagen tienden a devolver rostros promediados, piel pulida de catálogo y **complexiones físicas casi idénticas** (jóvenes, delgadas y de estatura uniforme). La **hoja de personaje (*Character Sheet*)** reemplaza esa ambigüedad verbal por un **patrón visual estable** que fija cuatro pilares simultáneos: **identidad cultural/geográfica**, **complexión física (somatotipo)**, **rango expresivo fotorrealista** y **vestuario ancla**.
 
-Para que funcione bien con los motores de referencia actuales, la hoja maestra debe ser **limpia y neutra**: fondo gris o beige mate sin utilería ni decoración, luz frontal difusa que revele la estructura ósea real y **ningún texto incrustado** en los archivos que se suben al generador (las etiquetas viven solo en tu documentación interna). Un fondo dramático o con letras contamina todas las escenas posteriores.
+En `AU-NV-101` tus historias no tienen por qué limitarse a una sola ciudad o tipo de cuerpo. Puedes diseñar elencos creíbles de **distintos países y regiones** —costa caribeña o afrocosteña latinoamericana, barrio del centro o norte de México, patio andaluz o mercado castizo en España, café porteño en Argentina, callejón paisa en Colombia, pueblo andino en Perú, favela o playa brasileña, trattoria italiana o vecindario japonés— siempre que construyas la procedencia desde **detalles cotidianos verificables** (rasgos faciales diversos, peinado, caída de la ropa, calzado local y arquitectura coherente) y nunca desde disfraces estereotipados.
 
-En fotorrealismo cotidiano, la memoria del espectador se apoya en el **vestuario ancla** y en **dos o tres asimetrías naturales**. Repetir un vestido floreado vino con mandil azul de cuadros, una camisa beige arremangada o un rebozo gris deshilachado —junto a un lunar, un chongo con pasador derecho o una muesca en el cráneo— convierte a cada personaje en alguien inconfundible en pantalla móvil.
+El segundo diferenciador profesional es el **control de la complexión física y el contraste de escalas**. Especificar el somatotipo —corpulento/robusto de hombros anchos y abdomen prominente, menudo de baja estatura, delgado y espigado, adulto mayor encorvado— junto con cómo se comporta la ropa sobre ese cuerpo (pliegues reales, tirantes tensos, mandil ceñido, sandalias gastadas) multiplica el fotorrealismo y permite crear **contrastes físicos memorables en un solo vistazo**: por ejemplo, un hombre muy corpulento agachado en actitud de pánico cómico junto a una abuela menuda de cabello blanco rizado y carácter feroz.
+
+Por último, para que tu hoja de personaje sirva tanto en humor seco como en comedia viral expresiva, el archivo debe ser **limpio y neutro** (fondo gris o beige mate, luz frontal difusa y **cero texto incrustado** en las imágenes que alimentan al generador) e incluir un **kit de expresiones fotorrealistas** que abarque desde la ironía contenida hasta el **sobresalto cómico intenso** y el **regaño frontal**, conservando arrugas, pliegues de piel y dientes naturales sin resbalar hacia el aspecto caricaturesco de `AU-SA-101`.
 
 #### 4. Desarrollo de los conceptos principales
-- **Vistas obligatorias:** Frontal neutra, tres cuartos (`3/4`), perfil lateral y cuerpo entero para proteger rostro, nariz, proporciones y calzado.
-- **Expresiones núcleo:** Concentrarse en *enojo contenido/regaño*, *asombro incrédulo* y *burla seca* con microexpresiones reales (sin gestos de caricatura).
-- **Vestuario ancla simple:** Prenda fija, detalle reconocible y accesorio constante evitando bordados caóticos que se deforman en video.
-- **Asimetrías como huella digital:** Lunar, canas laterales, bigote específico o cruce fijo del rebozo distinguen al personaje de rostros genéricos.
-- **Recortes individuales limpios:** Exportar cada vista y gesto por separado sin texto ni marcos de cuadrícula.
+- **Casting por país y región sin clichés:** Ancla el origen del personaje mediante rasgos faciales reales de esa población, textura de cabello, piel expuesta al clima local (sol costero, frío andino, interior urbano) y prendas comunes del día a día, evitando folclor de postal turística.
+- **Somatotipo y proporciones bloqueadas:** Incluye siempre una vista de **cuerpo entero** y define explícitamente complexión (robusto/corpulento, menudo, espigado, complexión media), postura habitual (hombros caídos, torso firme, agachado con peso real) y altura relativa frente al resto del reparto.
+- **Rango expresivo fotorrealista (5 gestos clave):** Además del gesto neutro, diseña recortes limpios para: (1) *regaño/enojo frontal* (ceño profundamente marcado, boca abierta articulando firmeza), (2) *sobresalto cómico/shock* (ojos muy abiertos mostrando esclerótica natural, cejas elevadas, boca en «O» o mandíbula caída), (3) *burla seca / escepticismo* (una ceja arriba, mirada de reojo), (4) *pena o ternura contenida*, y (5) *alerta tensa*.
+- **Vestuario ancla y asimetrías como huella digital:** Prenda fija de patrón sencillo (camiseta blanca gastada de tirantes, vestido floreado con mandil de cuadros, camisa beige arremangada) + 2 o 3 rasgos asimétricos (lunar, bigote espeso, canas rizadas irregulares, pasador derecho) que hacen inconfundible al personaje en móvil.
+- **Recortes individuales limpios:** Exporta cada vista y expresión por separado sin letras ni marcos de cuadrícula para alimentar referencias sin texto fantasma.
 
 | Bloque de la Hoja | Contenido exacto | Fallo que evita |
 |---|---|---|
-| **Vistas (frontal, 3/4, perfil)** | Mismo rostro, gesto neutro, luz difusa | Nariz o edad mutante al girar la cabeza |
-| **Cuerpo entero** | Postura habitual, proporciones y calzado | Zapatos cambiantes o estatura artificial |
-| **Expresiones base** | Enojo contenido, asombro, burla seca | Caricaturización o pérdida de parecido |
-| **Vestuario ancla** | Prenda principal, mandil/camisa/rebozo y accesorio | Mutación de estampados entre tomas |
-| **Versión limpia** | Recortes sueltos sin texto ni bordes | Pantallas divididas o letras fantasma |
+| **Vistas (frontal, 3/4, perfil)** | Mismo rostro, rasgos culturales reales, gesto neutro, luz difusa | Nariz, etnia o edad mutante al girar la cabeza |
+| **Cuerpo entero y somatotipo** | Complexión exacta (corpulento, menudo, delgado), postura y calzado | Que la IA «enflaquezca» o iguale a todos en cuerpo estándar |
+| **Kit de expresiones (5 gestos)** | Regaño frontal, sobresalto/shock, burla seca, ternura, alerta | Expresiones congeladas o muecas plásticas caricaturescas |
+| **Vestuario ancla local** | Prendas reales del país/clima y accesorio fijo sin bordados caóticos | Mutación de estampados o disfraces estereotipados |
+| **Versión limpia (`refs_limpias/`)** | Recortes sueltos sin texto ni bordes | Pantallas divididas o letras fantasma en la escena |
 
 #### 5. Ejemplo concreto
-**Hoja Maestra de Doña Martha (activos limpios):**
-- *`martha_front_neutro.png`:* Mujer mexicana de 62 años, tez morena clara con líneas de expresión reales, chongo bajo con pasador negro derecho, lunar junto al mentón izquierdo. Vestido vino de flores diminutas, mandil azul marino de cuadros pequeños con dos botones blancos y bolsillo frontal.
-- *`martha_3q_perfil.png`:* Mismos rasgos en giro `3/4` y perfil derecho confirmando nariz, nuca y largo de manga.
-- *`martha_expresiones.png`:* Tres recortes limpios: *enojo contenido* (ceño junto, labios apretados), *asombro incrédulo* (cejas alzadas, boca entreabierta) y *burla seca* (una ceja arriba, media sonrisa).
-- *`martha_cuerpo.png`:* Complexión real de señora de casa, postura firme y chanclas cerradas azul marino.
+Observa cómo se construyen dos perfiles muy distintos con el mismo estándar profesional:
 
-#### Profundización aplicada: Frenar el «rejuvenecimiento silencioso» y elegir telas estables
-Los modelos fotorrealistas cargan un fuerte **sesgo de rejuvenecimiento y belleza publicitaria**: aunque describas a una persona de 65 años, en cuanto cambia el ángulo o se pide una sonrisa el generador tiende a alisar la piel, blanquear los dientes y devolver un rostro de 45 años. Para frenarlo desde la hoja base, especifica texturas anatómicas verificables: surcos nasogenianos marcados, patas de gallo reales, canas irregulares en sienes y nuca, y ligeras manchas de sol en el dorso de las manos.
+**Caso A — Interior doméstico urbano (Doña Martha, México centro):**
+- *`martha_front_neutro.png` y `martha_cuerpo.png`:* Mujer mexicana de 62 años, estatura media-baja y complexión real de señora de casa, tez morena clara con líneas de expresión marcadas, chongo bajo con pasador negro derecho y lunar junto al mentón izquierdo. Vestido vino de flores discretas, mandil azul marino de cuadros medianos con dos botones blancos y chanclas cerradas azul marino.
+- *`martha_expresiones/`:* Recortes individuales de enojo contenido, incredulidad y burla seca.
 
-Asimismo, evita **estampados textiles caóticos** (bordados diminutos de diez colores o encajes muy finos) porque se derriten y cambian de geometría entre un fotograma y otro. Prefiere patrones sencillos y contrastados (cuadros medianos azul marino y blanco, rayas discretas, popelina lisa con bolsillo rematado). Para una figura sobrenatural sobria como la Muerte despistada, tres anclas visuales bastan para distinguirla de cualquier esqueleto genérico: tono de hueso marfil envejecido (mate, nunca blanco brillante), una fina muesca en el arco derecho del cráneo y un rebozo gris deshilachado que cruza siempre del hombro izquierdo hacia el costado derecho.
+**Caso B — Dúo costeño de contraste físico extremo (comedia viral en playa latinoamericana/caribeña):**
+- **Personaje 1 (`tio_beto_hoja/`):** Hombre afrocosteño de ~44 años, **complexión muy corpulenta y pesada** (hombros anchos, brazos gruesos, abdomen pronunciado), cabello negro rizado corto, bigote espeso y piel tostada por el sol con leve brillo natural. Camiseta blanca de tirantes manchada por uso diario, pantalón holgado café oscuro y huaraches de cuero gastados. Expresión estrella en hoja: *sobresalto cómico fotorrealista* (ojos muy abiertos mirando hacia abajo, cejas levantadas, boca abierta en alarma y mano derecha al pecho) manteniendo pliegues reales en cuello y brazos.
+- **Personaje 2 (`abuela_carmen_hoja/`):** Mujer mayor afrocosteña de ~72 años, **complexión menuda y baja estatura**, cabello blanco rizado corto y abundante, arrugas profundas y expresión feroz de autoridad. Vestido de algodón con flores pequeñas sobre fondo grisáceo, mandil de cuadros claros anudado a la cintura y sandalias sencillas. Expresión estrella en hoja: *regaño intenso frontal* (ceño muy fruncido, nariz arrugada, boca abierta increpando hacia la izquierda).
 
-Cuando documentes la hoja en tus carpetas de trabajo, conserva **dos versiones**: una lámina de referencia humana con etiquetas breves para consulta rápida durante el guion, y una carpeta `refs_limpias/` con cada vista y expresión recortada en solitario, sin marcos ni letras. Esa separación evita accidentes de texto fantasma en las generaciones de video.
+Al juntar ambos cuerpos en una palapa pesquera frente al mar —el hombre corpulento encogido en pánico y la abuela menuda sosteniendo con firmeza una cadena gigantesca— el contraste de **complexión, edad y actitud** vende la comedia antes de la primera palabra.
 
-#### Matriz comparativa y criterios de decisión: Alcance de la Hoja de Personaje
+#### Profundización aplicada: Frenar el sesgo de «cuerpo de catálogo», el rejuvenecimiento silencioso y las telas inestables
+Los modelos fotorrealistas arrastran tres sesgos automáticos que debes neutralizar desde la Hoja Maestra:
+1. **Sesgo de cuerpo estándar:** Si solo escribes «hombre grande» o «señora mayor», el modelo suele suavizar la silueta hacia un cuerpo atlético o delgado de publicidad. Describe con lenguaje fotográfico directo y respetuoso las **proporciones reales** (anchura de hombros, volumen del torso, baja estatura relativa, postura encorvada o peso apoyado en cuclillas) y especifica cómo cae la tela real sobre esa complexión.
+2. **Sesgo de rejuvenecimiento y belleza publicitaria:** Al pedir una expresión intensa (risa, shock o enojo), la IA tiende a alisar arrugas, blanquear dientes y quitar veinte años al rostro. Especifica siempre **texturas anatómicas verificables**: surcos nasogenianos profundos, patas de gallo reales, canas irregulares, poros visibles y dientes naturales ligeramente desiguales.
+3. **Sesgo de estampados caóticos y estereotipos nacionales:** Evita bordados diminutos o trajes típicos de desfile que nadie usa un martes en su casa (como sombreros gigantes o atuendos folclóricos de postal para un vecino contemporáneo). Prefiere patrones textiles sencillos (cuadros medianos, algodón lavado, lino arrugado) y vestuario que corresponda al clima y oficio real del país retratado (camiseta de tirantes y huaraches en costa cálida; chamarra ligera y boina o bufanda en barrio frío andino o porteño).
 
-| Caso de uso | Hoja mínima (2 vistas) | Hoja estándar (4 vistas + 3 gestos) | Hoja extendida (+ manos / 2 estados) |
+Conserva siempre **dos carpetas**: una lámina anotada para tu biblia de serie y una carpeta `refs_limpias/` con cada vista y expresión recortada en solitario, sin marcos ni texto, para que el generador nunca pegue letras fantasma en tus planos.
+
+#### Matriz comparativa y criterios de decisión: Alcance de la Hoja de Personaje y casting por país
+
+| Caso de uso | Hoja mínima (2 vistas) | Hoja estándar (4 vistas + 5 gestos) | Hoja extendida (+ cuerpo en acción / 2 climas) |
 |---|---|---|---|
 | **Prueba única de piloto** | Suficiente | Opcional | Innecesaria |
-| **Temporada de 4–6 episodios (`AU-NV-101`)** | Se queda corta en perfiles | **Punto óptimo** | Útil solo en protagonista |
-| **Serie larga de 15+ episodios** | Alto riesgo de deriva | Sólida para secundarios | Recomendada |
+| **Temporada de 4–6 episodios (`AU-NV-101`)** | Se queda corta en perfiles y gestos | **Punto óptimo** (fija país, somatotipo y rango expresivo) | Útil solo en protagonista de comedia física |
+| **Serie larga o elenco multinacional (15+ eps.)** | Alto riesgo de deriva corporal/racial | Sólida para secundarios | Recomendada para dúos con gran contraste físico |
 
-#### Análisis paso a paso en la práctica: Armar una hoja maestra limpia
-1. **Clava primero el retrato frontal neutro:** Itera hasta que edad, rasgos y textura convenzan al 100%; nunca avances con una cara «aceptable».
-2. **Deriva `3/4`, perfil y cuerpo entero** usando esa toma frontal como referencia maestra.
-3. **Genera las 3 expresiones núcleo** descartando cualquier resultado que alise arrugas o cambie dientes.
-4. **Haz la prueba de silueta en miniatura:** Reduce la hoja al tamaño de pantalla móvil y confirma que se distingue al instante.
-5. **Archiva recortes limpios separados** sin etiquetas escritas para alimentar el pipeline de referencias.
+#### Análisis paso a paso en la práctica: Armar una hoja maestra con país, complexión y expresiones reales
+1. **Define la triada de identidad antes del primer prompt:** Anota país/región y clima, somatotipo exacto (estatura + complexión + postura) y 2 prendas ancla cotidianas.
+2. **Clava primero el retrato frontal neutro:** Itera hasta que edad, rasgos culturales y textura de piel convenzan al 100 %; nunca avances con una cara «aceptable».
+3. **Deriva `3/4`, perfil y cuerpo entero** usando el retrato frontal como referencia maestra y verificando que la complexión real (robusto, menudo, espigado) no se adelgace ni se estilice.
+4. **Genera el kit de 5 expresiones fotorrealistas** (regaño, sobresalto/shock, burla seca, ternura, alerta) descartando cualquier resultado que alise arrugas, deforme ojos o parezca dibujo animado.
+5. **Haz la prueba de silueta y contraste en miniatura:** Coloca juntas las siluetas de tu elenco al tamaño de pantalla móvil y verifica que cada personaje se reconozca al instante por complexión, cabello y vestuario.
 
 #### Reflexión guiada y autochequeo
-*Pregunta:* Cuando tu protagonista gira a `3/4` y sonríe con ironía, ¿qué parte exacta de su cara o ropa crees que el generador reinventará primero?
+*Pregunta:* Cuando diseñas un dúo de comedia viral —por ejemplo, un pescador corpulento de costa caribeña y una abuela menuda con carácter fuerte—, ¿qué ocurre si solo bloqueas el rostro en tu Hoja de Personaje y omites la vista de cuerpo entero y el kit de sobresalto/regaño?
 
-**Análisis guiado:** En fotorrealismo doméstico casi siempre mutan primero la dentadura/ojos al reír, los estampados complejos del mandil y el lado del lunar o rebozo. Identificar esos tres puntos vulnerables te permite simplificarlos desde la hoja maestra.
+**Análisis guiado:** Sin vista de cuerpo entero ni referencias de expresión intensa, el generador cambiará el peso y la estatura del pescador entre tomas (tendiendo a adelgazarlo en planos abiertos) y, cuando le pidas cara de pánico o regaño frontal, inventará una boca caricaturesca o un rostro distinto. Fijar somatotipo y gestos extremos fotorrealistas desde la Hoja Maestra blindará toda la temporada.
 
 #### 6. Errores frecuentes o confusiones
 - Subir la lámina completa con texto al generador y obtener letras pegadas en la pared.
-- Usar luz dramática lateral en la hoja base (oculta la mitad de la cara).
-- Cambiar de vestuario completo en cada capítulo perdiendo reconocimiento inmediato.
-- Pedir expresiones extremas de caricatura a rostros humanos fotorrealistas.
+- Dejar que la IA estandarice a todo el elenco en la misma complexión delgada, edad rejuvenecida y estatura uniforme.
+- Usar disfraces turísticos estereotipados para indicar el país de un personaje en lugar de rasgos, clima y vestuario cotidiano real.
+- Confundir expresión intensa fotorrealista (ojos muy abiertos en shock o regaño frontal con pliegues anatómicos reales) con deformación caricaturesca de ojos imposibles o piel plástica.
 
 #### 7. Resumen de ideas esenciales
-- La Hoja de Personaje reemplaza el texto ambiguo por una fuente visual única de identidad.
-- Exige fondo neutro, luz difusa, vistas clave, 3 microexpresiones base y vestuario ancla sencillo.
-- Usa siempre recortes individuales limpios para evitar contaminación visual.
+- La Hoja de Personaje fija simultáneamente **identidad cultural/regional, complexión física (somatotipo), rango expresivo fotorrealista y vestuario ancla**.
+- Combinar complexiones y estaturas contrastadas (corpulento vs. menudo) potencia el humor visual instantáneo en pantalla móvil.
+- Usa siempre fondo neutro, luz difusa y recortes limpios separados (`refs_limpias/`) con 5 expresiones clave verosímiles.
 
 ---
 
@@ -151,19 +160,19 @@ Plano doble del Episodio 1 (Martha y la Muerte en el patio, `9:16`):
 - **Flujo directo (fallido):** Texto-a-video pidiendo dos mujeres, patio, maíz y diálogo. Al segundo 4 el maíz desaparece y el mandil se vuelve blanco.
 - **Flujo desacoplado (2026):** Se cargan `patio_tarde_base.png` (locación), `martha_3q_enojo.png` (Ref. Personaje 1), `muerte_3q_cansada.png` (Ref. Personaje 2) y `estilo_fotodocumental_mx.png` (Ref. Estilo). Se aprueba primero el *keyframe* fijo (ajustando detalles mínimos con semilla bloqueada o *inpainting*) y luego se anima con verbos físicos sutiles: «Martha levanta una mazorca y frunce el ceño; la Muerte baja los hombros».
 
-#### Profundización aplicada: Evitar la fusión de identidades (*identity bleed*) en escenas dobles
-Cuando Martha y Don Chuy comparten cocina sin separación clara, el modelo cruza atributos con frecuencia (*identity bleed*): le pone camisa de cuadros o bigote a Martha, o hace desaparecer las arrugas y el chongo. Este problema se agrava cuando ambos sujetos ocupan el centro del encuadre o se describen en una sola oración larga llena de adjetivos mezclados.
+#### Profundización aplicada: Evitar la fusión de identidades (*identity bleed*) y el promediado de complexiones en escenas dobles
+Cuando dos personajes comparten encuadre —ya sea Martha con Don Chuy en la cocina o un hombre muy corpulento junto a una abuela menuda en una playa pesquera—, el modelo cruza atributos con frecuencia (*identity bleed*): mezcla bigotes o rasgos étnicos entre caras, intercambia estampados de ropa o **promedia sus cuerpos**, adelgazando al personaje robusto y alargando al personaje menudo hasta dejarlos del mismo tamaño. Este problema se agrava cuando ambos sujetos ocupan el centro del encuadre o se describen en una sola oración larga llena de adjetivos mezclados.
 
 Para blindar tus escenas dobles o triples en `AU-NV-101`, aplica tres defensas prácticas:
-1. **Asignación estricta por tercios:** Escribe el prompt separando explícitamente izquierda y derecha y vinculando cada posición a su archivo de referencia («En el tercio izquierdo, [Ref. 1: Doña Martha, mandil azul]... En el tercio derecho, [Ref. 2: Don Chuy, camisa beige]...»).
-2. **Montaje por plano y contraplano individual:** En pantallas verticales `9:16`, alternar un plano individual cerrado de Martha con un contraplano individual de la Muerte suele resultar **más expresivo y nítido** que forzar dos cuerpos completos en un marco estrecho, y elimina por completo la contaminación de rasgos.
-3. **Composición en dos tiempos (*plate* + *inpainting*):** Cuando necesites obligatoriamente un plano doble de apertura, genera primero al protagonista principal dejando espacio despejado a su lado; después inserta al segundo personaje mediante edición localizada alimentada *únicamente* con su propia referencia limpia.
+1. **Asignación estricta por tercios con ancla de complexión y escala:** Escribe el prompt separando explícitamente izquierda y derecha, vinculando cada posición a su archivo de referencia y fijando su diferencia física («En el tercio izquierdo en primer plano, [Ref. 1: hombre afrocosteño muy corpulento, agachado en cuclillas con mirada de shock]... En el tercio derecho ligeramente detrás, [Ref. 2: abuela menuda de baja estatura y cabello blanco rizado, de pie con gesto feroz de regaño]...»).
+2. **Montaje por plano y contraplano individual:** En pantallas verticales `9:16`, alternar un plano individual cerrado de cada personaje suele resultar **más expresivo y nítido** que forzar dos cuerpos completos en un marco estrecho, y elimina por completo la contaminación de rasgos y estaturas.
+3. **Composición en dos tiempos (*plate* + *inpainting*):** Cuando necesites obligatoriamente un plano doble de apertura o de contraste físico, genera primero al personaje principal con su complexión exacta dejando espacio despejado a su lado; después inserta al segundo personaje mediante edición localizada alimentada *únicamente* con su propia referencia limpia.
 
 #### Plantilla práctica de orden de prompt (4 bloques limpios)
 Para mantener resultados predecibles en cada plano, conserva siempre esta secuencia fija:
-1. **Bloque de sujeto y acción:** Quién está en cuadro, qué posición ocupa y qué micro-gesto o acción física realiza.
-2. **Bloque de vestuario y utilería ancla:** Prendas fijas exactas y objeto en mano (mazorca, taza, libreta arrugada).
-3. **Bloque de locación fija:** Nombre y elementos ancla del cuarto en el ángulo correspondiente (lavadero, puerta, tele vieja).
+1. **Bloque de sujeto, complexión y expresión:** Quién está en cuadro (procedencia/edad real), su somatotipo y postura exacta, posición por tercios y gesto facial específico (sobresalto, regaño frontal, burla seca).
+2. **Bloque de vestuario y utilería ancla:** Prendas fijas exactas y objeto en mano o en piso (mazorca, taza, libreta arrugada, cadena oxidada gigante, mascota pequeña).
+3. **Bloque de locación fija:** Nombre y elementos ancla del entorno en el ángulo correspondiente (lavadero, tele vieja, palapa de madera con lancha pesquera y palmeras al fondo).
 4. **Bloque de cámara, lente y luz:** Relación `9:16`, lente (`35 mm` o `50 mm`), altura de ojos, dirección/temperatura de luz y textura fotográfica sin retoque.
 
 #### Matriz comparativa y criterios de decisión: ¿Referencias directas o LoRA ligero?
@@ -395,7 +404,7 @@ En la Escena 1, Don Chuy recibe luz cálida lateral suave desde la ventana izqui
 ### Pregunta 3
 
 Una creadora intenta sostener a la Muerte despistada entre Escena 1 (frontal en patio) y Escena 2 (perfil sentada frente a la puerta) usando *solo* la misma semilla bloqueada (*seed*), sin `Character Reference` ni hoja de perfil. El cráneo y el rebozo cambian por completo. ¿Por qué falló?
-- A) Porque las semillas bloqueadas solo existen en animación estilizada de `AU-EV-101`.
+- A) Porque las semillas bloqueadas solo existen en animación estilizada de `AU-SA-101`.
 - B) Porque la madera de la puerta altera numéricamente la semilla.
 - C) Porque en `9:16` los modelos no admiten planos de perfil.
 - D) Porque la semilla solo estabiliza micro-variaciones cuando pose y composición casi no cambian; al girar de frontal a perfil sin referencia visual de personaje ni vista de perfil en su hoja maestra, no puede sostener la identidad.
@@ -426,13 +435,14 @@ Tu tira lado a lado detecta tres detalles entre Escena 1 y Escena 2: (1) Martha 
 
 ## F. Cierre
 
-- **Síntesis del módulo:** Mantener rostros, vestuarios y espacios creíbles en `AU-NV-101` exige reemplazar la improvisación textual por un sistema: Hojas de Personaje limpias con vestuario ancla, flujos desacoplados (*Referencias → Keyframe aprobado → Imagen-a-Video*), fotografía doméstica motivada en `9:16` sin aspecto plástico y auditorías *Visual QC* por severidad con reparaciones quirúrgicas.
-- **Conceptos clave:** Hoja de personaje limpia; vestuario ancla y asimetrías; combate al rejuvenecimiento silencioso; `Character Ref`, `Style Ref`, *seed* y LoRA ligero; *identity bleed* y *generation drift*; luz motivada, óptica `35–50 mm` y zona segura `9:16`; semáforo de continuidad y regla de los `180°`.
-- **Qué debes dominar antes de avanzar:** Debes contar con las hojas de personaje limpias de tus 2–3 protagonistas, una placa limpia de luz y estilo de tu locación principal, la práctica del flujo en dos pasos (*keyframe* antes de animar) y la auditoría en fila de rostro, ropa, luz, manos y eje `180°`.
-- **Referencias bibliográficas y recursos verificados:**
-  - Runway. *Runway Academy — Gen-4 References, Consistency & Generative Video Workflows*. https://academy.runwayml.com/
+- **Síntesis del módulo:** Mantener rostros, complexiones corporales, vestuarios y espacios creíbles en `AU-NV-101` exige reemplazar la improvisación textual por un sistema: Hojas de Personaje limpias que fijen **país/cultura cotidiana, somatotipo (complexión y estatura relativa), kit de 5 expresiones fotorrealistas y vestuario ancla**; flujos desacoplados (*Referencias → Keyframe aprobado → Imagen-a-Video*) con defensa contra *identity bleed* y promediado de cuerpos; fotografía doméstica o exterior motivada en `9:16` sin aspecto plástico; y auditorías *Visual QC* por severidad con reparaciones quirúrgicas.
+- **Conceptos clave:** Hoja de personaje limpia; casting multicultural sin estereotipos; somatotipo y contraste físico de escalas; kit de 5 expresiones fotorrealistas; vestuario ancla y asimetrías; combate al sesgo de cuerpo estándar y al rejuvenecimiento silencioso; `Character Ref`, `Style Ref`, *seed* y LoRA ligero; *identity bleed* y *generation drift*; luz motivada, óptica `35–50 mm` y zona segura `9:16`; semáforo de continuidad y regla de los `180°`.
+- **Qué debes dominar antes de avanzar:** Debes contar con las hojas de personaje limpias de tus 2–3 protagonistas (incluyendo cuerpo entero y 5 gestos clave), una placa limpia de luz y estilo de tu locación principal, la práctica del flujo en dos pasos (*keyframe* antes de animar) y la auditoría en fila de rostro, complexión, ropa, luz, manos y eje `180°`.
+- **Referencias bibliográficas y recursos verificados (vigentes 2025–2026):**
+  - Runway. *Runway Academy — Gen-4 References, Multi-Subject Consistency & Generative Video Workflows*. https://academy.runwayml.com/
   - Adobe. *Adobe Learn — Photography, Color Grading, Compositing & Vertical Video Tutorials*. https://helpx.adobe.com/creative-cloud/tutorials-explore.html
   - OpenAI. *OpenAI Help Center — Image Generation, Editing & Prompting Best Practices*. https://help.openai.com/
-  - Pixar Animation Studios & Khan Academy. *Pixar in a Box: Visual Storytelling & Character Design*. https://www.khanacademy.org/computing/pixar/storytelling
+  - Pixar Animation Studios & Khan Academy. *Pixar in a Box: Visual Storytelling & Character Design* (siluetas, proporciones y expresividad). https://www.khanacademy.org/computing/pixar/storytelling
+  - Paul Ekman Group. *Facial Action Coding System (FACS) & Universal Facial Expressions Reference* (anatomía muscular de asombro, ira/regaño y desprecio). https://www.paulekman.com/facial-action-coding-system/
   - TikTok. *TikTok Support — AI-Generated Content Labeling & Safe Zone / Creator Guidance*. https://support.tiktok.com/
-  - UNESCO. *Recommendation on the Ethics of Artificial Intelligence*. https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
+  - UNESCO. *Recommendation on the Ethics of Artificial Intelligence* (representación cultural respetuosa y transparencia). https://www.unesco.org/en/artificial-intelligence/recommendation-ethics

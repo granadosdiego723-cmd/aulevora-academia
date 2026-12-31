@@ -20,7 +20,7 @@
 | **Nivel** | AULEVORA 01 STARTER |
 | **Tipo de programa** | Educación continua (sin RVOE ni validez oficial) |
 | **Modalidad** | Autogestiva y en línea |
-| **Duración total** | 10 horas (5 módulos × 2 horas; 15 lecciones) |
+| **Duración total** | 12 horas (6 módulos × 2 horas; 18 lecciones) |
 | **Cuota de acceso institucional** | $250 MXN |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
@@ -45,7 +45,7 @@ Dentro de la escuela **AULEVORA BUSINESS & INNOVATION**, el curso **AU-BI-102: E
 
 ## 3. Descripción del curso
 
-**Emprendimiento Digital desde Cero (`AU-BI-102`)** es un curso de educación continua, autogestivo y en línea, de **10 horas** (5 módulos y 15 lecciones), diseñado para personas sin experiencia empresarial previa que desean estructurar y lanzar su primer emprendimiento aprovechando canales y herramientas digitales.
+**Emprendimiento Digital desde Cero (`AU-BI-102`)** es un curso de educación continua, autogestivo y en línea, de **12 horas** (6 módulos y 18 lecciones), diseñado para personas sin experiencia empresarial previa que desean estructurar, lanzar y operar de forma sostenible su primer emprendimiento aprovechando canales y herramientas digitales.
 
 A lo largo del programa, el estudiante recorre paso a paso el ciclo inicial de creación de un proyecto sostenible: desde identificar un problema real y validarlo mediante entrevistas y experimentos de bajo costo, hasta construir su Propuesta de Valor y su *Business Model Canvas*, calcular costos fijos, costos variables, precios y punto de equilibrio en moneda local, diseñar un Producto Mínimo Viable (PMV) conectado con canales digitales gratuitos y estructurar un plan de lanzamiento de 30 días con métricas accionables.
 
@@ -81,6 +81,7 @@ Al concluir satisfactoriamente el curso `AU-BI-102`, el estudiante demostrará q
 3. **Calcular** costos fijos, costos variables unitarios, margen de contribución, precio de venta sostenible, punto de equilibrio y un flujo de efectivo proyectado a 3 meses utilizando hojas de cálculo gratuitas.
 4. **Diseñar** un Producto Mínimo Viable (PMV) realista y un flujo de atención y pedido en canales digitales gratuitos (como WhatsApp Business, redes sociales o Google Business Profile), integrando transparencia comercial y respeto a los datos del cliente.
 5. **Elaborar** un plan de lanzamiento de 30 días, un discurso de presentación breve (*elevator pitch*) y un tablero elemental de métricas accionables para decidir si mantener, ajustar o pivotar su emprendimiento.
+6. **Sostener y escalar** la operación del negocio mediante estrategias de retención y recompra de clientes, estandarización administrativa con herramientas gratuitas y gestión responsable de riesgos.
 
 ---
 
@@ -113,19 +114,25 @@ El egresado de **Emprendimiento Digital desde Cero (`AU-BI-102`)** cuenta con la
 
 ## 9. Requisitos técnicos
 
-Para cursar el programa completo y elaborar la evaluación final sin costos obligatorios adicionales a la cuota del curso se requiere únicamente:
+### Requisitos mínimos indispensables
 
-- **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible leer los módulos desde teléfono inteligente, aunque se recomienda computadora para trabajar la hoja de cálculo financiera y el dossier final).
+Para cursar y acreditar `AU-BI-102` sin costos adicionales ni capital de inversión obligatorio se requiere únicamente:
+
+- **Conocimientos previos:** Ninguno en administración, finanzas empresariales ni programación; basta con aritmética básica (sumas, restas, multiplicaciones, divisiones), navegación web y lectura en español.
+- **Dispositivo:** Computadora de escritorio, portátil o tableta (también es posible leer los módulos y repasar flashcards desde teléfono inteligente, aunque se recomienda computadora para practicar con hojas de cálculo financieras).
+- **Conexión a internet:** Estable para consultar los módulos, usar flashcards de repaso activo, presentar evaluaciones y acceder a plantillas gratuitas.
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
-- **Suite ofimática gratuita:** Google Docs y Google Sheets, LibreOffice Writer/Calc o equivalente para redactar el dossier, el lienzo Canvas y la calculadora de costos y flujo de efectivo.
-- **Herramientas digitales gratuitas o *freemium* opcionales para prácticas:**
-  - **Gratuitas de uso estándar:** Google Forms (encuestas y formularios de pedido piloto), Google Sites (página informativa básica), Google Business Profile (ficha local en Google Search y Maps), WhatsApp Business (versión móvil gratuita para catálogo y respuestas rápidas).
-  - **Modelo *freemium* (capa gratuita disponible + planes de pago opcionales):** Canva (diseño de lienzo visual, catálogo o materiales del dossier), Notion o Trello (organización de tareas de lanzamiento).
-  - **Sin gastos obligatorios:** Ninguna actividad ni la práctica opcional de cierre exige pagar dominios, licencias, pasarelas ni anuncios publicitarios.
+- **Costo adicional obligatorio:** **$0 MXN** (ninguna actividad ni la evaluación exigen comprar dominios, software de pago, inventario ni anuncios).
+
+### Herramientas recomendadas (gratuitas y opcionales)
+
+- **Suite ofimática gratuita:** Google Docs y Google Sheets, LibreOffice Writer/Calc o equivalente para practicar el lienzo Canvas y la calculadora de costos y flujo de efectivo.
+- **Gratuitas de uso estándar:** Google Forms (encuestas y formularios de pedido piloto), Google Sites (página informativa básica), Google Business Profile (ficha local en Google Search y Maps), WhatsApp Business (versión móvil gratuita para catálogo y respuestas rápidas).
+- **Modelo *freemium* opcional (capa gratuita disponible):** Canva (diseño de lienzo visual o catálogo), Notion o Trello (organización de tareas de lanzamiento).
 
 ---
 
-## 10. Mapa curricular de 5 módulos (10 horas)
+## 10. Mapa curricular de 6 módulos (12 horas)
 
 Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuidas en **3 lecciones** (85 minutos en total), **1 actividad práctica** (20 minutos) y **1 evaluación de módulo** (15 minutos).
 
@@ -136,7 +143,8 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 | **3** | **Costos, precios y viabilidad financiera** | 3.1 Costos fijos, costos variables y el valor de tu propio trabajo<br>3.2 Fijación de precios, margen de contribución y punto de equilibrio<br>3.3 Flujo de efectivo básico, capital semilla realista y formalidad inicial en México | L3.1: 30 min · L3.2: 30 min · L3.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **4** | **Producto mínimo viable y canales digitales** | 4.1 ¿Qué es un Producto Mínimo Viable (PMV) y cómo diseñarlo sin sobreinvertir?<br>4.2 Ecosistema de canales digitales gratuitos: WhatsApp Business, redes, ficha local y web sencilla<br>4.3 Experiencia del primer cliente, atención digital y transparencia comercial | L4.1: 30 min · L4.2: 30 min · L4.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **5** | **Lanzamiento y práctica opcional de cierre de emprendimiento** | 5.1 Plan de lanzamiento en 30 días: pre-lanzamiento, apertura piloto y primeros clientes<br>5.2 Medición temprana, aprendizaje validado y decisión de iterar o pivotar<br>5.3 Integración del Dossier de Lanzamiento y sostenibilidad en los primeros 90 días | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **Total** | **5 módulos · 15 lecciones** | **5 actividades prácticas · 5 evaluaciones de módulo · 1 examen diagnóstico · 1 la evaluación final · 1 examen final** | **600 minutos lectivos estructurados** | **10 h** |
+| **6** | **Operación Sostenible, Retención de Clientes y Escalamiento Digital** | 6.1 Retención, recompra y relación duradera con clientes en negocios digitales<br>6.2 Estandarización operativa, automatización básica gratuita y control administrativo<br>6.3 Escalamiento responsable, diversificación progresiva y gestión de riesgos | L6.1: 30 min · L6.2: 30 min · L6.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
+| **Total** | **6 módulos · 18 lecciones** | **6 actividades prácticas · 6 evaluaciones modulares · Flashcards de Repaso Activo · Evaluación final** | **720 minutos lectivos estructurados** | **12 h** |
 
 ---
 
@@ -146,8 +154,8 @@ El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Di
 
 | Componente | Descripción | Requisito / Peso en avance |
 |---|---|---|
-| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
-| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas, cuestionarios modulares y **Flashcards de Repaso Activo**). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y práctica integradora opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
 | **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
 | **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
@@ -170,25 +178,26 @@ Al concluir el curso `AU-BI-102`, el estudiante desarrolla las siguientes compet
 
 ## 13. Hoja de seguimiento del estudiante
 
-Utiliza esta tabla para registrar tu progreso a lo largo de las 10 horas del curso:
+Utiliza esta tabla para registrar tu progreso a lo largo de las 12 horas del curso:
 
 | Etapa / Módulo | Actividad completada | Fecha | Puntaje / Estado | Notas personales |
 | :--- | :--- | :---: | :---: | :--- |
 | **Inicio** | Lectura del Manual General y Examen Diagnóstico (10 reactivos) | ___/___/20__ | ___ / 10 (Formativo) | |
-| **Módulo 1** | Lecciones 1.1–1.3 · Actividad práctica · Evaluación M1 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Módulo 2** | Lecciones 2.1–2.3 · Actividad práctica · Evaluación M2 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Módulo 3** | Lecciones 3.1–3.3 · Actividad práctica · Evaluación M3 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Cierre** | la evaluación final (*Dossier de Lanzamiento de un Emprendimiento Digital*) | ___/___/20__ | ___ / 100 (40 %) | |
-| **Cierre** | Examen Final Integrador (20 reactivos) | ___/___/20__ | ___ / 20 (15 %) | |
-| **Resultado** | **Calificación final integrada (mínima propuesta: 70/100)** | ___/___/20__ | **___ / 100** | |
+| **Módulo 1** | Lecciones 1.1–1.3 · Actividad práctica · Evaluación M1 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 2** | Lecciones 2.1–2.3 · Actividad práctica · Evaluación M2 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 3** | Lecciones 3.1–3.3 · Actividad práctica · Evaluación M3 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 6** | Lecciones 6.1–6.3 · Actividad práctica · Evaluación M6 | ___/___/20__ | Act: ___ · Eval: ___/6 | |
+| **Repaso activo** | Flashcards de Repaso Activo del programa | ___/___/20__ | Formativo | |
+| **Evaluación final** | Cuestionario integrador en servidor (10 reactivos) | ___/___/20__ | ___ / 10 (mín. 7/10) | |
+| **Acreditación** | **Constancia Digital Oficial AULEVORA (80 % módulos + 20 % evaluación)** | ___/___/20__ | **100 %** | |
 
 ---
 
 ## 14. Resumen académico del curso
 
-**Emprendimiento Digital desde Cero (`AU-BI-102`)** ofrece un recorrido formativo autogestivo de **10 horas** (5 módulos, 15 lecciones) orientado a convertir la intención de emprender en decisiones ordenadas, medibles y realistas. En lugar de prometer atajos irreales, el programa equipa al estudiante con metodologías probadas —validación de problemas, Propuesta de Valor, *Business Model Canvas*, finanzas unitarias y punto de equilibrio, Producto Mínimo Viable y lanzamiento iterativo— adaptadas a la realidad de pequeños negocios y proyectos digitales de México y América Latina. Al finalizar, el estudiante contará con un **Dossier de Lanzamiento de un Emprendimiento Digital** completo, ejecutable con herramientas gratuitas y listo para dar sus primeros pasos con clientes reales.
+**Emprendimiento Digital desde Cero (`AU-BI-102`)** ofrece un recorrido formativo autogestivo de **12 horas** (6 módulos, 18 lecciones) orientado a convertir la intención de emprender en decisiones ordenadas, medibles y realistas. En lugar de prometer atajos irreales, el programa equipa al estudiante con metodologías probadas —validación de problemas, Propuesta de Valor, *Business Model Canvas*, finanzas unitarias y punto de equilibrio, Producto Mínimo Viable, lanzamiento iterativo, retención de clientes y escalamiento responsable— adaptadas a la realidad de pequeños negocios y proyectos digitales de México y América Latina. Al finalizar, el estudiante contará con criterios claros y un **Dossier de Lanzamiento** opcional ejecutable con herramientas gratuitas para dar sus primeros pasos con clientes reales.
 
 ---
 

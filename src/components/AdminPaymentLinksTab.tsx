@@ -674,7 +674,7 @@ export function AdminPaymentLinksTab({
 
         <div className="bg-[#101426] hairline-border rounded-2xl p-6 space-y-3">
           <h3 className="font-display text-base font-semibold text-[#FFFFFF]">
-            Cobertura efectiva de pago (11 programas AU)
+            Cobertura efectiva de pago ({COURSES.length} programas AU)
           </h3>
           <p className="text-xs text-[#C4CAD4]">
             Haz clic en cualquier programa para crear o editar su enlace individual ($250 MXN).

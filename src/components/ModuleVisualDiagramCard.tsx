@@ -2531,12 +2531,20 @@ export function ModuleVisualDiagramCard({
             <div className="space-y-2.5 flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono-tabular uppercase tracking-[0.14em]">
                 <span className="font-semibold" style={{ color: accentHex }}>
-                  {lessonContextLabel ? `${lessonContextLabel} · Esquema técnico` : diagram.kicker}
+                  {diagram.kicker} · Esquema técnico
                 </span>
                 <span className="text-[#4B5578]" aria-hidden="true">
                   ·
                 </span>
                 <span className="text-[#CBD5E1]">{VISUAL_ENGINE_LABELS[diagram.engine]}</span>
+                {lessonContextLabel && lessonContextLabel !== 'Lecciones del módulo' && (
+                  <>
+                    <span className="text-[#4B5578]" aria-hidden="true">
+                      ·
+                    </span>
+                    <span className="text-[#9BA3BE]">Foco en {lessonContextLabel}</span>
+                  </>
+                )}
               </div>
 
               <h3 className="font-display font-bold text-lg sm:text-xl text-[#F8FAFC] leading-snug tracking-tight">

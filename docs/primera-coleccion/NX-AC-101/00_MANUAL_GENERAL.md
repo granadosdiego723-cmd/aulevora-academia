@@ -68,10 +68,23 @@ Al finalizar los seis módulos del programa, serás capaz de:
 
 ## 7. Requisitos técnicos y ecosistema de herramientas
 
+### Requisitos mínimos indispensables
+
+Para cursar y acreditar `AU-AC-101` sin equipo profesional ni gastos obligatorios necesitas únicamente:
+
+- **Conocimientos previos:** Ninguno en animación cuadro a cuadro, escultura profesional ni software avanzado; basta con manejo básico de celular o computadora y disposición práctica.
+- **Dispositivo de estudio y captura:** Teléfono inteligente o tableta con cámara funcional (fijado en un trípode económico o soporte casero estable) y/o computadora (Windows, macOS o Linux) con al menos **2 GB de espacio libre** para secuencias de imágenes y pruebas.
+- **Conexión a internet:** Estable para estudiar los módulos, usar las flashcards de repaso activo, resolver evaluaciones y consultar herramientas gratuitas.
+- **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
+- **Iluminación y superficie básica (para prácticas físicas opcionales):** Una mesa fija lejos de ventanas con luz cambiante, cinta adhesiva para fijar la escenografía y al menos una lámpara de luz continua (o lámpara de escritorio estable).
+- **Costo adicional obligatorio:** **$0 MXN** (no se exige cámara réflex, impresora 3D ni licencias de pago para completar ni acreditar el curso).
+
+### Herramientas y materiales recomendados (opcionales según tu presupuesto)
+
 El curso presenta opciones profesionales y alternativas accesibles en cada etapa:
-1. **Captura cuadro a cuadro:** Dragonframe 5 (estándar de estudios como LAIKA y Aardman) o Stop Motion Studio Pro en celular/tablet con trípode firme.
-2. **Previsualización y prototipado 3D con IA:** Modelos generativos de imagen para hojas de arte y paletas de iluminación; generadores de mallas 3D (Meshy, Tripo3D) + **Blender** (gratuito) para preparar rostros de reemplazo o *props* imprimibles en resina/PLA.
-3. **Materiales físicos básicos:** Alambre de aluminio maleable, plastilina profesional (*Monster Clay* o plastilina escolar firme), fieltro, madera balsa, cartón pluma, dos lámparas LED continuas de luz fija y cinta adhesiva de montaje.
+1. **Captura cuadro a cuadro:** Dragonframe 5 (estándar de estudios como LAIKA y Aardman) o Stop Motion Studio (versión gratuita/Pro en celular o tablet con trípode firme).
+2. **Previsualización y prototipado 3D con IA:** Modelos generativos de imagen en capa gratuita para hojas de arte y paletas de iluminación; generadores de mallas 3D (Meshy, Tripo3D) + **Blender** (gratuito y de código abierto) si deseas preparar rostros de reemplazo o *props* imprimibles en resina/PLA.
+3. **Materiales físicos básicos (para prácticas artesanales):** Alambre de aluminio maleable, plastilina firme (*Monster Clay* o plastilina escolar), fieltro, madera balsa, cartón pluma, dos lámparas LED continuas y cinta adhesiva de montaje.
 4. **Posproducción híbrida y borrado de *rigs*:** DaVinci Resolve (versión gratuita o Studio con Magic Mask), modelos de segmentación/inpainting (SAM 2, Content-Aware Fill, Runway Inpainting) y herramientas de *deflicker*.
 5. **Diseño sonoro táctil:** Micrófono de celular o condensador para *foley* casero + generadores de efectos sonoros neuronales (ElevenLabs SFX, AudioCraft) y mezcla estándar.
 
@@ -90,10 +103,21 @@ El curso presenta opciones profesionales y alternativas accesibles en cada etapa
 
 ---
 
-## 9. Sistema de evaluación, competencias y marco ético
+## 9. Sistema de evaluación y marco ético
 
-- **Actividades interactivas de aprendizaje (formativas):** 2 actividades interactivas por módulo (12 en total) para practicar decisiones de dirección, identificar errores de captura y reforzar criterios técnicos antes de cada evaluación.
+- **Flashcards de Repaso Activo y autoevaluación formativa:** Mazo interactivo de repaso activo por programa para practicar decisiones de dirección, identificar errores de captura y reforzar criterios técnicos antes de cada evaluación.
 - **Evaluaciones modulares (80 % de la calificación):** 6 cuestionarios de 10 reactivos de opción múltiple (A, B, C, D) calificados automáticamente en servidor con intentos ilimitados gratuitos.
 - **Evaluación final integradora (20 % de la calificación):** 10 casos situacionales aplicados que evalúan criterio integral de producción stop motion e IA. Se habilita al completar los 6 módulos.
 - **Aprobación mínima y constancia:** 70 % para emitir automáticamente la **Constancia Digital Oficial AULEVORA** con folio único verificable.
 - **Ética creativa en la era híbrida:** Inspirados en la postura de estudios como LAIKA y ShadowMachine, en este curso la IA actúa como **asistente técnico** (previsualización, limpieza de soportes, apoyo en prototipado y *foley*), nunca como sustituto de la autoría humana, el respeto a los derechos de autor ni la transparencia con el espectador sobre qué partes fueron hechas a mano y cuáles asistidas digitalmente.
+
+---
+
+## 10. Competencias que desarrollarás
+
+- Dirección y planificación de microcortos stop motion con flujo híbrido físico-digital adaptado a presupuesto independiente.
+- Control técnico de cadencia táctil (*on twos* a 12 fps vs *on ones* a 24 fps), *onion skinning*, *X-Sheet* y *micro-acting*.
+- Diseño de biblias visuales, hojas de personaje y prototipado de rostros de reemplazo asistido por IA generativa 2D/3D y Blender.
+- Construcción de escenografías en miniatura con perspectiva forzada, óptica macro e iluminación continua libre de *flicker*.
+- Posproducción limpia mediante *clean plates*, borrado de soportes (*rig removal*) con segmentación IA y etalonaje cinematográfico.
+- Diseño sonoro táctil combinando grabación de *foley* casero con efectos sonoros generativos y criterio ético de autoría humana.

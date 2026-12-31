@@ -108,7 +108,7 @@ export function VerifyCertificatePage({
             </h1>
             <p className="text-sm text-[#C4CAD4] leading-relaxed">
               Ingresa el folio impreso en la constancia institucional de finalización (por ejemplo{' '}
-              <span className="font-mono-tabular text-[#60A5FA]">AUL-2026-AI101-1A2B3C4D</span>)
+              <span className="font-mono-tabular text-[#60A5FA]">AUL-2027-AI101-1A2B3C4D</span>)
               para validar su autenticidad en el registro institucional de AULEVORA.
             </p>
           </div>
@@ -121,7 +121,7 @@ export function VerifyCertificatePage({
               type="text"
               value={folioInput}
               onChange={(e) => setFolioInput(e.target.value.toUpperCase())}
-              placeholder="AUL-2026-AI101-XXXXXXXX"
+              placeholder="AUL-2027-AI101-XXXXXXXX"
               aria-label="Folio de constancia institucional"
               maxLength={40}
               required

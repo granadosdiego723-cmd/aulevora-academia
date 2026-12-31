@@ -36,7 +36,7 @@ Sin embargo, el flujo *Image-to-Video* (imagen a video) es también el punto don
 
 ## C. Temas desarrollados
 
-### Lección 4.1: Prompts de movimiento controlados: separar acción del sujeto (señalar, comer, voltear a la TV) de movimiento de cámara (fija documental, ligero *zoom in* dramático, plano-contraplano)
+### Lección 4.1: Prompts de movimiento controlados: separar sujeto y cámara, y dirigir expresiones faciales (humor seco vs. comedia física con peso real)
 
 #### 1. Título
 Ingeniería de *prompts* de movimiento en *Image-to-Video*: separación de sujeto y cámara
@@ -58,26 +58,28 @@ En el **canal de cámara**, la mejor amiga del realismo televisivo y viral es la
 - **Una acción física por clip de 4–6 segundos:** Pedir *«se levanta, camina a la cocina, abre el refri, saca un limón y regresa molesta»* en cinco segundos garantiza extremidades deformes y objetos perdidos. Divide esa cadena en tomas separadas o reduce la toma a una acción en su sitio.
 - **Separación explícita mediante etiquetas o punto aparte:** Escribir `Sujeto: ...` y `Cámara: ...` (o usar una frase para el actor y otra para el lente) clarifica prioridades. También conviene añadir un cierre breve de estabilidad cuando el plano es de reacción (*«El resto de la sala permanece quieto y la luz se mantiene constante»*).
 - **Vocabulario de cámara televisiva fiable:** Prefiere términos concretos: *cámara fija en tripié*, *acercamiento óptico muy lento hacia el rostro (subtle slow push-in)*, *ligero alejamiento suave (subtle pull-back)*, *leve desplazamiento lateral estable*. Evita adjetivos vacíos como *«cinematográfico épico»* o *«ultra dinámico»*.
-- **Bloqueo de identidad y ambiente:** Prohibir cambios innecesarios de luz o expresiones exageradas (*«sin abrir la boca en exceso, parpadeo natural, expresión seria cotidiana»*) frena sonrisas histéricas o muecas plásticas que arruinan el humor seco.
+- **Dos registros de dirección facial y corporal (contención vs. comedia física fotorrealista):** En `AU-NV-101` no todas las escenas son quietas. Elige de forma consciente qué registro pide el plano y dirígelo con **anclas musculares concretas**:
+  - *Registro A — Humor seco / costumbrista contenido:* micro-gestos, parpadeo natural, labios firmes, giro breve de ojos (*«sin abrir la boca en exceso, expresión seria cotidiana»*).
+  - *Registro B — Expresión intensa y comedia física fotorrealista:* sobresalto cómico (ojos muy abiertos, cejas arriba, mano derecha llevada al pecho con tensión real), regaño frontal enérgico (ceño muy fruncido, cabeza ligeramente inclinada al frente, articulación firme) y **peso corporal fiel a la complexión** (un personaje corpulento se desplaza con inercia pesada y hombros densos; una abuela menuda hace gestos cortos y secos con brazos tensos). **Regla técnica clave:** para lograr una expresión intensa sin que la cara se derrita, parte siempre de un *keyframe* que ya tenga la postura y emoción base (de tu *Expression Sheet* del Módulo 2) en vez de exigirle al video saltar de cara neutra a shock extremo en dos segundos.
 
 | Elemento del *prompt* | Instrucción ambigua / riesgosa | Instrucción controlada y precisa | Resultado esperado en video |
 | :--- | :--- | :--- | :--- |
-| **Acción del sujeto** | *«Doña Martha reacciona súper dramático y hace muchos gestos»* | *«La señora mayor frunce el ceño, señala con calma hacia el televisor a la derecha y luego baja el brazo con cansancio.»* | Movimiento humano verosímil, rostro reconocible |
+| **Acción contenida (Registro A)** | *«Doña Martha reacciona súper dramático y hace muchos gestos»* | *«La señora mayor frunce el ceño, señala con calma hacia el televisor a la derecha y luego baja el brazo con cansancio.»* | Movimiento humano verosímil, rostro reconocible |
+| **Comedia física / shock (Registro B)** | *«El hombre gordo hace una cara súper graciosa exagerada de miedo y salta»* | *«Desde su postura en cuclillas, el hombre corpulento abre aún más los ojos mirando al perro en el suelo, presiona la mano derecha contra su pecho con respiración agitada y retrocede apenas unos centímetros manteniendo peso corporal real.»* | Expresión cómica intensa y viral sin cara de goma ni pérdida de complexión |
+| **Regaño frontal intenso (Registro B)** | *«La abuela grita furiosa moviéndose por todos lados»* | *«La abuela menuda mantiene ambas manos firmes en la cadena, frunce el ceño con fuerza mirando hacia la izquierda e inclina levemente el mentón al hablar con energía, sin perder nitidez facial.»* | Fuerza actoral creíble lista para doblaje y *lip-sync* limpio |
 | **Acción de objeto** | *«Don Chuy come una sopa deliciosa»* | *«El hombre mayor sostiene la cuchara sobre el plato, la acerca despacio a su boca y se detiene a medio camino mirando al frente.»* | Menor riesgo de cucharas deformadas o comida flotante |
-| **Cámara fija** | *«Video realista normal»* | *«Cámara completamente fija en tripié, plano medio estable, sin paneos ni sacudidas.»* | Fondo rústico sólido ideal para diálogos y cortes |
-| **Énfasis dramático** | *«Cámara intensa con efecto de telenovela loca»* | *«Ligero acercamiento lento y suave hacia el rostro (slow push-in del 5 al 10 %) mientras la luz azul de la TV se refleja en sus mejillas.»* | Subida sutil de tensión cómica sin marear al público |
-| **Voltear hacia disparador** | *«Voltea rápido y mira sorprendida lo que pasó»* | *«La mujer gira lentamente la cabeza hacia la izquierda fuera de cuadro, parpadea una vez y mantiene la mirada fija.»* | Excelente *raccord* para cortar enseguida a la TV vieja |
+| **Cámara fija / énfasis** | *«Cámara intensa con efecto de telenovela loca»* | *«Cámara fija en tripié durante el primer segundo, seguida de un ligero acercamiento lento hacia el rostro (slow push-in del 5 al 10 %) manteniendo el fondo estable.»* | Subida sutil de tensión cómica sin marear al público |
 
 #### 5. Ejemplo concreto
-Comparación directa para animar la misma fotografía aprobada de **Doña Martha sentada en el sofá floral**, justo cuando la tele vieja anuncia el disparador del episodio (clip objetivo de 5 segundos):
+Compara cómo funciona la separación *Sujeto / Cámara / Ambiente* tanto en **humor contenido** como en **comedia física expresiva** (clips de 5 segundos):
 
-- **Prompt defectuoso (mezcla foto, emoción vaga y cámara caótica):**
-  *«Una mujer mexicana de 68 años con suéter vino y mandil de cuadros en una sala vieja con porcelanas y luz cálida, estilo fotorrealista 8k cinematográfico increíble, se sorprende muchísimo y grita mirando la televisión mientras la cámara gira dinámicamente con efecto dramático de telenovela.»*
-  *(Riesgo: redibuja la cara y el suéter, inventa gritos con boca deforme y mueve las porcelanas del fondo).*
+- **Ejemplo A — Humor seco en interior (Doña Martha en el sofá floral):**
+  - *Prompt defectuoso:* *«Una mujer mexicana de 68 años con suéter vino y mandil de cuadros en una sala vieja, estilo fotorrealista 8k cinematográfico increíble, se sorprende muchísimo y grita mientras la cámara gira dinámicamente.»* (Redibuja cara y muebles).
+  - *Prompt controlado:* *«Sujeto: La mujer mayor sentada en el sofá gira lentamente la cabeza y los ojos hacia la derecha fuera de cuadro, frunce ligeramente el ceño y sostiene la mirada seria en silencio; parpadeo natural y respiración suave. Cámara: Fija en tripié durante el primer segundo, seguida de un acercamiento lento y muy sutil (subtle slow push-in) hacia su rostro. Ambiente: Los muebles y la luz cálida permanecen estables, con un leve parpadeo azulado de la TV fuera de cuadro.»*
 
-- **Prompt controlado (separación limpia sujeto / cámara / ambiente):**
-  *«Sujeto: La mujer mayor sentada en el sofá gira lentamente la cabeza y los ojos hacia la derecha fuera de cuadro, frunce ligeramente el ceño y sostiene la mirada seria en silencio; parpadeo natural y respiración suave. Cámara: Fija en tripié durante el primer segundo, seguida de un acercamiento lento y muy sutil (subtle slow push-in) hacia su rostro. Ambiente: Los muebles, el plástico del sofá y la iluminación cálida permanecen estables, con un leve parpadeo azulado de la televisión fuera de cuadro.»*
-  *(Resultado: actuación contenida y fotorrealista, cara fiel a la foto original y perfecta para empatar con el inserto de la tele vieja).*
+- **Ejemplo B — Expresión intensa y peso corporal real (dúo costeño en playa pesquera):**
+  - *Prompt controlado (partiendo del keyframe ya expresivo):* *«Sujeto: En el tercio izquierdo, el hombre corpulento agachado mantiene los ojos muy abiertos mirando al chihuahua al centro, aprieta ligeramente los dedos contra el pecho y toma aire con sobresalto pesado; en el tercio derecho, la abuela menuda aferra la cadena oxidada con ambas manos y gesticula con ceño feroz hacia la izquierda sin mover los pies de la arena. El perro pequeño solo parpadea y ladea suavemente la cabeza. Cámara: Cámara fija en tripié a altura media, encuadre 9:16 estable sin paneos. Ambiente: Brisa costera sutil en las palmeras y el mar al fondo; luz solar nublada y proporciones físicas intactas.»*
+  *(Resultado: comedia visual explosiva, expresiones virales 100 % fotorrealistas y cero deformación de cuerpos o manos).*
 
 #### Profundización aplicada: Ahorro de tiempo en un micro-estudio de Tijuana al separar acción y cámara
 Un pequeño dúo creativo en Tijuana decidió producir una serie semanal sobre un velador de museo y la estatua de un héroe distraído que bajaba a pedir café a medianoche. Durante su primer fin de semana quemaron casi la mitad de sus créditos mensuales intentando lograr una sola toma de 5 segundos en la que el velador caminaba, giraba con la linterna, hablaba y la cámara le daba la vuelta. En cada generación aparecían cuatro dedos extra en la linterna, el uniforme cambiaba de azul marino a gris o las vitrinas del fondo se doblaban como gelatina.
@@ -439,17 +441,18 @@ En tu montaje vertical `9:16`, acabas de grabar y animar 12 tomas de diálogo, t
 
 ## F. Cierre
 
-- **Síntesis del módulo:** En este módulo aprendiste a convertir tus fotogramas aprobados en secuencias animadas profesionales mediante flujos *Image-to-Video*. Dominaste la separación entre acción física del sujeto y movimiento contenido de cámara, organizaste las escenas con la gramática televisiva de escalas (general cercano, medio, detalle y primer plano) adaptada a `9:16`, incorporaste una escalera práctica para rescatar errores frecuentes sin quemar créditos y consolidaste la continuidad cinematográfica (*raccord* de eje de 180°, coherencia lumínica, extensión desde el mejor fotograma y cortes *J/L-cut*).
-- **Conceptos clave:** Delta de movimiento en *Image-to-Video*, separación sujeto/cámara, cámara fija en tripié, *push-in* sutil, plano general cercano, plano medio, primer plano, plano detalle (*inserto*), zonas seguras `9:16`, regla del 30 %, *object drift*, escalera de rescate editorial, *raccord* de mirada (eje de 180°), mejor fotograma (*last-frame chaining* controlado), *generation drift*, *J-cut* y *L-cut*.
+- **Síntesis del módulo:** En este módulo aprendiste a convertir tus fotogramas aprobados en secuencias animadas profesionales mediante flujos *Image-to-Video*. Dominaste la separación entre acción física del sujeto y movimiento contenido de cámara —dirigiendo con precisión tanto el **Registro A (humor seco contenido)** como el **Registro B (expresiones faciales intensas y comedia física con peso corporal acorde a la complexión)** partiendo de *keyframes* expresivos—, organizaste las escenas con la gramática televisiva de escalas (general cercano, medio, detalle y primer plano) adaptada a `9:16`, incorporaste una escalera práctica para rescatar errores sin quemar créditos y consolidaste la continuidad cinematográfica (*raccord* de eje de 180°, coherencia lumínica, mejor fotograma y cortes *J/L-cut*).
+- **Conceptos clave:** Delta de movimiento en *Image-to-Video*, separación sujeto/cámara, Registro A (contención) vs. Registro B (expresión intensa fotorrealista), anclaje muscular y peso corporal real, cámara fija en tripié, *push-in* sutil, plano general cercano, plano medio, primer plano, plano detalle (*inserto*), zonas seguras `9:16`, regla del 30 %, *object drift*, escalera de rescate editorial, *raccord* de mirada (eje de 180°), mejor fotograma, *generation drift*, *J-cut* y *L-cut*.
 - **Qué debes dominar antes de avanzar:**
-  - Escribir *prompts* de 35 a 75 palabras que solo indiquen cambio físico simple, actitud, cámara contenida y estabilidad del fondo.
+  - Escribir *prompts* de 35 a 75 palabras que separen acción física concreta (contenida o expresiva con peso real), actitud, cámara sobria y estabilidad del fondo.
   - Etiquetar cada toma de tu guion con su escala correcta respetando espacio para subtítulos en pantalla vertical.
   - Recortar tramos limpios y cubrir defectos puntuales con insertos o contraplanos antes de gastar créditos regenerando.
-  - Verificar miradas cruzadas, balance de luz y nitidez del fotograma elegido antes de unir tus clips en el editor.
-- **Referencias bibliográficas verificadas:**
-  - Runway Academy. (s. f.). *Gen-4, Act-Two & Controlled Video Generation Guides*. https://academy.runwayml.com/
-  - Google DeepMind. (s. f.). *Veo — Generative Video Capabilities and Motion Control*. https://deepmind.google/technologies/veo/
-  - Thomas, F., & Johnston, O. (s. f.). *The Illusion of Life: Disney Animation* (sitio oficial de consulta histórica sobre principios de movimiento y peso físico). https://www.frankanollie.com/
-  - Adobe Learn. (s. f.). *Video Framing, Editing Continuity & Creative Cloud Tutorials*. https://helpx.adobe.com/creative-cloud/tutorials-explore.html
-  - Pixar in a Box / Khan Academy. (s. f.). *The Art of Storytelling* (lenguaje de cámara y composición narrativa). https://www.khanacademy.org/computing/pixar/storytelling
-  - OpenAI Help Center. (s. f.). *Structured Prompting & Iterative Workflow Guidance*. https://help.openai.com/
+  - Verificar miradas cruzadas, complexión, balance de luz y nitidez del fotograma elegido antes de unir tus clips en el editor.
+- **Referencias bibliográficas y recursos verificados (vigentes 2025–2026):**
+  - Runway Academy. *Gen-4, Act-Two & Controlled Video Generation Guides*. https://academy.runwayml.com/
+  - Google DeepMind. *Veo — Generative Video Capabilities and Motion Control*. https://deepmind.google/technologies/veo/
+  - Thomas, F., & Johnston, O. *The Illusion of Life: Disney Animation* (principios de anticipación, peso físico y lenguaje corporal). https://www.frankanollie.com/
+  - Paul Ekman Group. *Facial Action Coding System (FACS)* (referencia anatómica de micro-expresiones y expresiones intensas verosímiles). https://www.paulekman.com/facial-action-coding-system/
+  - Adobe Learn. *Video Framing, Editing Continuity & Creative Cloud Tutorials*. https://helpx.adobe.com/creative-cloud/tutorials-explore.html
+  - Pixar in a Box / Khan Academy. *The Art of Storytelling* (lenguaje de cámara y composición narrativa). https://www.khanacademy.org/computing/pixar/storytelling
+  - OpenAI Help Center. *Structured Prompting & Iterative Workflow Guidance*. https://help.openai.com/

@@ -28,7 +28,7 @@ export function WhatsAppFloatingButton(_props: WhatsAppFloatingButtonProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp con AULEVORA (+52 220 469 8077)"
-      className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 no-print inline-flex items-center gap-1.5 sm:gap-2 p-2 sm:px-3 sm:py-2 rounded-full bg-[#141B2D]/95 hover:bg-[#1B253D] text-[#FFFFFF] border border-[#3B82F6]/70 shadow-[0_10px_24px_-10px_rgba(37,99,235,0.7)] transition-all hover:-translate-y-0.5 backdrop-blur-sm"
+      className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 no-print inline-flex items-center justify-center gap-1.5 sm:gap-2 min-w-[44px] min-h-[44px] p-2.5 sm:px-3.5 sm:py-2.5 rounded-full bg-[#141B2D]/95 hover:bg-[#1B253D] text-[#FFFFFF] border border-[#3B82F6]/70 shadow-[0_10px_24px_-10px_rgba(37,99,235,0.7)] transition-all hover:-translate-y-0.5 backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
     >
       <span className="w-6 h-6 rounded-full bg-[#2563EB] flex items-center justify-center text-[#FFFFFF] shrink-0">
         <WhatsAppIcon className="w-3.5 h-3.5" />

@@ -146,11 +146,11 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
     };
   }
 
-  if (q.includes('serie') || q.includes('animad') || q.includes('frutinovela') || q.includes('caricatur')) {
+  if (q.includes('micro-novela') || q.includes('micronovela') || q.includes('episódic') || q.includes('episodic') || q.includes('serie') || q.includes('animad') || q.includes('frutinovela') || q.includes('caricatur')) {
     return {
       reply:
-        'En animación con IA dispones de Creación de Series Animadas con IA para Redes Sociales (AU-SA-101) y Cine Stop Motion e Inteligencia Artificial: De la Artesanía Táctil al Flujo Híbrido (AU-AC-101), ambos 100 % asíncronos por $250 MXN cada uno.',
-      recommendedCourseIds: ['med-stop-motion-ia', 'med-series-animadas-ia', 'med-videos-ia-cero'],
+        'En producción episódica y animación con IA dispones de Producción de Micro-Novelas y Series Virales con IA (AU-NV-101), Creación de Series Animadas con IA para Redes Sociales (AU-SA-101) y Cine Stop Motion e Inteligencia Artificial (AU-AC-101), todos 100 % asíncronos por $250 MXN cada uno.',
+      recommendedCourseIds: ['med-micro-novelas-ia', 'med-series-animadas-ia', 'med-stop-motion-ia'],
     };
   }
 
@@ -158,7 +158,7 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
     return {
       reply:
         'Nuestro programa Creación de Contenido para TikTok con Inteligencia Artificial (AU-TK-101, $250 MXN, 100 % asíncrono) cubre estrategia de nicho, guiones de alta retención, producción vertical 9:16 con IA, analítica en TikTok Studio y monetización real en México.',
-      recommendedCourseIds: ['ai-tiktok-ia', 'med-stop-motion-ia', 'med-series-animadas-ia'],
+      recommendedCourseIds: ['ai-tiktok-ia', 'med-micro-novelas-ia', 'med-series-animadas-ia'],
     };
   }
 
@@ -173,16 +173,16 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('novela') || q.includes('escritur') || q.includes('historia') || q.includes('libro')) {
     return {
       reply:
-        'Para escribir ficción extensa te recomendamos Escritura de Novelas de Ficción con Inteligencia Artificial (AU-WR-101) y, si buscas dominar múltiples géneros (poesía, ensayo, crónica y redacción profesional), Literatura y Redacción Creativa con Inteligencia Artificial (AU-LR-101). Cada uno cuesta $250 MXN en modalidad 100 % asíncrona.',
-      recommendedCourseIds: ['med-novelas-con-ia', 'lit-literatura-redaccion-ia'],
+        'Para escribir ficción extensa te recomendamos Escritura de Novelas de Ficción con Inteligencia Artificial (AU-WR-101), Producción de Micro-Novelas y Series Virales con IA (AU-NV-101) y, para múltiples géneros literarios, Literatura y Redacción Creativa con IA (AU-LR-101). Cada uno cuesta $250 MXN en modalidad 100 % asíncrona.',
+      recommendedCourseIds: ['med-novelas-con-ia', 'med-micro-novelas-ia', 'lit-literatura-redaccion-ia'],
     };
   }
 
   if (q.includes('media') || q.includes('video') || q.includes('edici') || q.includes('reel') || q.includes('youtube') || q.includes('guion') || q.includes('cine')) {
     return {
       reply:
-        'En Producción Audiovisual y Medios de AULEVORA dispones de cuatro programas 100 % asíncronos ($250 MXN cada uno): Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Creación de Series Animadas con IA para Redes Sociales (AU-SA-101), Creación de Videos Digitales desde Cero (AU-MP-101) y Creación de Videos con Inteligencia Artificial (AU-AV-101).',
-      recommendedCourseIds: ['med-stop-motion-ia', 'med-series-animadas-ia', 'med-edicion-principiantes', 'med-videos-ia-cero'],
+        'En Producción Audiovisual y Medios de AULEVORA dispones de programas 100 % asíncronos ($250 MXN cada uno): Edición de Video con Ayuda de IA (AU-EV-101), Producción de Micro-Novelas y Series Virales con IA (AU-NV-101), Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Series Animadas con IA (AU-SA-101), Videos Digitales desde Cero (AU-MP-101) y Videos con Inteligencia Artificial (AU-AV-101).',
+      recommendedCourseIds: ['med-edicion-video-ia', 'med-micro-novelas-ia', 'med-videos-ia-cero'],
     };
   }
 
@@ -205,15 +205,15 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('ia') || q.includes('inteligencia') || q.includes('prompt')) {
     return {
       reply:
-        'Para comenzar con inteligencia artificial en AULEVORA te recomendamos Introducción a la Inteligencia Artificial desde Cero (AU-AI-101), Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Creación de Videos con IA (AU-AV-101), Creación de Contenido para TikTok con IA (AU-TK-101) o Series Animadas con IA (AU-SA-101), cada uno por $250 MXN.',
-      recommendedCourseIds: ['ai-intro-ia-cero', 'med-stop-motion-ia', 'med-videos-ia-cero', 'ai-tiktok-ia'],
+        'Para comenzar con inteligencia artificial en AULEVORA te recomendamos Introducción a la Inteligencia Artificial desde Cero (AU-AI-101), Edición de Video con Ayuda de IA (AU-EV-101), Micro-Novelas con IA (AU-NV-101), Cine Stop Motion e IA (AU-AC-101), Videos con IA (AU-AV-101), TikTok con IA (AU-TK-101) o Series Animadas con IA (AU-SA-101), cada uno por $250 MXN.',
+      recommendedCourseIds: ['ai-intro-ia-cero', 'med-edicion-video-ia', 'med-micro-novelas-ia'],
     };
   }
 
   return {
     reply:
-      `AULEVORA — Academia Digital (Aprende. Crea. Transforma.) ofrece ${COURSES.length} programas oficiales 100 % asíncronos por un precio único de $250 MXN cada uno: Inteligencia Artificial (AU-AI-101), Diseño Gráfico (AU-DS-101), Series Animadas con IA (AU-SA-101), Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Videos Digitales (AU-MP-101), Marketing Digital (AU-BI-103), Emprendimiento Digital (AU-BI-102), Novelas con IA (AU-WR-101), Videos con IA (AU-AV-101), TikTok con IA (AU-TK-101) y Literatura y Redacción Creativa con IA (AU-LR-101). También puedes escribirnos por WhatsApp al +52 220 469 8077.`,
-    recommendedCourseIds: ['med-stop-motion-ia', 'ai-intro-ia-cero', 'med-series-animadas-ia'],
+      `AULEVORA — Academia Digital (Aprende. Crea. Transforma.) ofrece ${COURSES.length} programas oficiales 100 % asíncronos por un precio único de $250 MXN cada uno: Inteligencia Artificial (AU-AI-101), Micro-Novelas y Series Virales con IA (AU-NV-101), Edición de Video con Ayuda de IA (AU-EV-101), Diseño Gráfico (AU-DS-101), Series Animadas con IA (AU-SA-101), Cine Stop Motion e IA (AU-AC-101), Videos Digitales (AU-MP-101), Marketing Digital (AU-BI-103), Emprendimiento Digital (AU-BI-102), Novelas con IA (AU-WR-101), Videos con IA (AU-AV-101), TikTok con IA (AU-TK-101) y Literatura y Redacción Creativa con IA (AU-LR-101). También puedes escribirnos por WhatsApp al +52 220 469 8077.`,
+    recommendedCourseIds: ['ai-intro-ia-cero', 'med-micro-novelas-ia', 'med-edicion-video-ia'],
   };
 }
 
@@ -253,12 +253,12 @@ async function startServer() {
           "base-uri 'self'",
           "object-src 'none'",
           "frame-ancestors 'none'",
-          "script-src 'self' https://apis.google.com https://accounts.google.com",
+          "script-src 'self' https://apis.google.com https://accounts.google.com https://www.gstatic.com",
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
           "font-src 'self' data: https://fonts.gstatic.com",
           "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com",
-          "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com wss://*.firebaseio.com",
-          "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com",
+          "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://*.web.app https://securetoken.googleapis.com https://identitytoolkit.googleapis.com wss://*.firebaseio.com",
+          "frame-src 'self' https://*.firebaseapp.com https://*.web.app https://accounts.google.com",
           "form-action 'self'",
           'upgrade-insecure-requests',
         ].join('; ')
@@ -332,9 +332,15 @@ async function startServer() {
   // RBAC VERIFICATION & PROTECTED BACKEND API ROUTES
   // =========================================================================
 
-  // Health check endpoint
+  // Health check endpoint (used by Render & container HEALTHCHECK)
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true });
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      ok: true,
+      status: 'healthy',
+      programs: COURSES.length,
+      uptimeSeconds: Math.floor(process.uptime()),
+    });
   });
 
   // Centralized public URL resolver: uses verified APP_URL when configured (rejecting legacy domain),
@@ -400,7 +406,7 @@ async function startServer() {
 
   app.get('/sitemap.xml', (req, res) => {
     const baseUrl = resolvePublicBaseUrl(req);
-    const today = '2026-12-28';
+    const today = new Date().toISOString().slice(0, 10);
     res.type('application/xml; charset=utf-8').send(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1586,7 +1592,19 @@ async function startServer() {
       ? fs.readFileSync(prodIndexPath, 'utf8')
       : '';
 
-    app.use(express.static(distPath, { index: false }));
+    app.use(
+      express.static(distPath, {
+        index: false,
+        maxAge: '7d',
+        setHeaders(res, filePath) {
+          if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      })
+    );
     app.get('*', (req, res) => {
       const normalizedPath = req.path.replace(/\/+$/, '') || '/';
       const isKnownEntry =
@@ -1597,6 +1615,7 @@ async function startServer() {
       const hydrated = prodHtmlTemplate
         ? injectPublicBaseUrlIntoHtml(prodHtmlTemplate, resolvePublicBaseUrl(req))
         : '';
+      res.setHeader('Cache-Control', 'no-cache');
       if (hydrated) {
         res.status(isKnownEntry ? 200 : 404).type('text/html; charset=utf-8').send(hydrated);
         return;

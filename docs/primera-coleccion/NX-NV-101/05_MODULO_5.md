@@ -16,12 +16,12 @@
   - Lección 5.3: 30 minutos.
   - Lección 5.4: 25 minutos.
   - Evaluación del módulo: 10 minutos.
-- **Objetivo particular:** Construir la identidad sonora fotorrealista de una micro-novela episódica mediante voces sintéticas consistentes y éticas, actuación vocal transformada por *Speech-to-Speech*, sincronización labial limpia en plano único y diseño de capas sonoras costumbristas que sostengan la verosimilitud dramática y cómica de cada episodio.
+- **Objetivo particular:** Construir la identidad sonora fotorrealista de una micro-novela episódica mediante voces sintéticas consistentes y éticas —incluyendo acentos y cadencias auténticas de distintos países acordes a la complexión física de cada personaje—, actuación vocal transformada por *Speech-to-Speech*, sincronización labial limpia en plano único y diseño de capas sonoras costumbristas que sostengan la verosimilitud dramática y cómica de cada episodio.
 - **Resultados de aprendizaje del módulo:**
-  1. Diseñar una biblia de voz estable para personajes recurrentes definiendo edad percibida, rasposidad, ritmo, intención emocional y rasgos regionales respetuosos, distinguiendo con claridad el diseño sintético de la clonación con consentimiento ético.
-  2. Seleccionar y ejecutar de forma estratégica el flujo *Speech-to-Speech* (STS) a partir de una grabación casera con teléfono móvil frente a *Text-to-Speech* (TTS) según el nivel de subtexto, ironía y precisión rítmica que exija cada línea de guion.
+  1. Diseñar una biblia de voz estable para personajes recurrentes de distintos países y complexiones físicas, definiendo edad percibida, resonancia corporal, rasposidad, ritmo, intención emocional y acentos regionales o extranjeros respetuosos, distinguiendo con claridad el diseño sintético de la clonación con consentimiento ético.
+  2. Seleccionar y ejecutar de forma estratégica el flujo *Speech-to-Speech* (STS) —propio o con colaboradores nativos— frente a *Text-to-Speech* (TTS) multilingüe y *Voice Design* según el país del personaje, el nivel de subtexto, la ironía y la precisión rítmica que exija cada línea de guion.
   3. Planificar y generar clips con *lip-sync* limpio sobre video fotorrealista, aislando pistas de diálogo secas y evitando el encuadre simultáneo de dos personajes hablando para prevenir confusiones del modelo.
-  4. Mezclar cuatro capas sonoras complementarias —ambiente, fuente diegética, *foley* puntual y diálogo con silencios estratégicos— para dotar de presencia física y remate dramático a una escena interior costumbrista.
+  4. Mezclar cuatro capas sonoras complementarias —ambiente, fuente diegética, *foley* puntual y diálogo con silencios estratégicos— para dotar de presencia física y remate dramático a una escena interior o exterior costumbrista.
 
 ---
 
@@ -41,7 +41,7 @@ En los módulos previos construiste la premisa serial, la continuidad visual de 
 
 ## C. Temas desarrollados
 
-### Lección 5.1: Diseño de voces fijas con IA (edad, rasposidad, velocidad, emoción y acentos regionales sin caricaturizar) vs. consentimiento ético
+### Lección 5.1: Diseño de voces fijas y acentos de distintos países (complexión-voz, *Voice Design* geográfico, rasposidad y cadencia) vs. consentimiento ético
 
 #### 1. Título
 Diseño de voces fijas con IA (edad, rasposidad, velocidad, emoción y acentos regionales sin caricaturizar) vs. consentimiento ético
@@ -59,32 +59,46 @@ Al mismo tiempo, trabajar con voces sintéticas exige trazar una frontera ética
 #### 4. Desarrollo de los conceptos principales
 Para estandarizar el diseño vocal de un elenco recurrente, conviene desglosar cada voz en variables observables y reproducibles:
 
-- **Edad percibida y tesitura:** No se trata solo de decir «voz de señora mayor», sino de ubicar la colocación vocal. Una mujer de sesenta y cinco años puede sonar ágil y aguda o serena, pausada y de registro medio-grave. La coherencia entre edad visual y peso vocal evita que el clip produzca rechazo inconsciente.
+- **Edad percibida, complexión física y resonancia vocal:** No se trata solo de decir «voz de señora mayor» o «voz de hombre», sino de alinear **cuerpo y caja torácica**. Un personaje muy corpulento gana credibilidad fotorrealista con una resonancia de pecho cálida, graves presentes y respiración más pesada (o genera un contraste cómico memorable si en momentos de pánico su voz se quiebra hacia un registro más agudo). Una abuela menuda de carácter feroz proyecta voz frontal, nítida y cortante que impone autoridad sin necesidad de sonar grave.
 - **Rasposidad y textura laríngea:** La ligera aspereza, el aire en las consonantes o el grano de la garganta aportan realismo doméstico. Un exceso de textura artificial genera siseo digital molesto en bocinas de celular; una voz demasiado pulida suena a asistente bancario.
-- **Velocidad y cadencia dramática:** Los personajes no hablan al mismo tempo. Doña Martha puede sostener frases firmes con pausas cortas de sentencia; Don Chuy puede arrastrar ligeramente el cierre de una frase reflexiva; la Muerte gana fuerza con una velocidad constante y tranquila que contrasta con el pánico o la sorpresa del entorno.
-- **Rango emocional de base:** Cada personaje necesita un estado neutro creíble (conversación normal) y márgenes definidos para emociones puntuales (fastidio seco, ternura contenida, incredulidad, humor apagado). Mantener parámetros moderados de estabilidad y expresividad evita cambios abruptos de timbre entre frases.
-- **Acento regional respetuoso frente a caricatura:** El acento no se fabrica con errores ortográficos forzados ni exclamaciones estereotipadas en cada oración. Se logra combinando una voz base con prosodia afín a la región, un guion con sintaxis oral auténtica y, cuando sea posible, interpretación humana mediante *Speech-to-Speech* para no depender del sesgo genérico de los modelos de texto a voz.
+- **Velocidad y cadencia dramática:** Los personajes no hablan al mismo tempo. Doña Martha sostiene frases firmes con pausas cortas de sentencia; Don Chuy arrastra ligeramente el cierre reflexivo; la Muerte gana fuerza con una velocidad constante y tranquila que contrasta con el pánico o la sorpresa del entorno.
+- **Rango emocional de base:** Cada personaje necesita un estado neutro creíble (conversación normal) y márgenes definidos para emociones puntuales (fastidio seco, sobresalto cómico, regaño frontal, incredulidad). Mantener parámetros moderados de estabilidad y expresividad evita cambios abruptos de timbre entre frases.
+- **Acento de distintos países sin caricatura:** El acento no se fabrica con errores ortográficos forzados ni gritos estereotipados. Se construye combinando: (1) una voz base o *Voice Design* con país/región explícitos, (2) guion escrito con el trato y sintaxis reales de ese país (Lección 3.2), y (3) cadencia prosódica auténtica (mediante modelos multilingües o *Speech-to-Speech* con intérprete nativo).
 - **Consentimiento informado y licenciamiento:** Cuando uses una voz clonada de una persona real (tu propia voz o la de un colaborador que graba muestras), conserva un acuerdo claro por escrito que indique qué proyecto puede usarla, por cuánto tiempo, en qué plataformas y con qué límites (por ejemplo, prohibir discursos políticos, comerciales no acordados o contenido difamatorio). Si utilizas bibliotecas de voces sintéticas de la plataforma, verifica en su documentación oficial que el plan activo autorice uso comercial y distribución pública en redes.
 
 | Dimensión vocal | Qué definir en la ficha de personaje | Riesgo si se descuida | Ajuste recomendado para micro-novela fotorrealista |
 | --- | --- | --- | --- |
-| **Edad y registro** | Rango aproximado de edad y altura tonal (grave, medio, agudo) | Incongruencia entre rostro y voz que saca al espectador de la escena | Contrastar registros entre el elenco para que dos personajes se distingan con los ojos cerrados |
+| **Edad, complexión y registro** | Edad percibida, peso corporal (corpulento, menudo) y resonancia | Incongruencia involuntaria entre rostro/cuerpo y caja torácica | Contrastar registros entre el elenco para distinguirlos con los ojos cerrados |
 | **Rasposidad y brillo** | Nivel de textura natural, aire y presencia de graves/medios | Sonido metálico o de radio de oficina sin calidez humana | Priorizar voces con imperfecciones sutiles (respiración leve, grano moderado) |
 | **Velocidad y pausas** | Tempo base (lento, conversacional, ágil) y manejo de silencios | Lectura apresurada de comercial o monotonía adormecedora | Escribir frases cortas con puntuación oral y dejar pausas naturales de reacción |
-| **Emoción base** | Nivel de contención expresiva en diálogo cotidiano | Sobreactuación teatral artificial o frialdad inexpresiva | Buscar naturalidad «en voz baja» propia de una conversación en sala |
-| **Acento regional** | Cadencia, entonación y léxico cotidiano verosímil | Caricatura ofensiva o mezcla incoherente de regiones en una sola escena | Respetar la musicalidad real del habla local sin saturar con modismos |
+| **Emoción base** | Nivel de contención o energía (humor seco vs. comedia física) | Sobreactuación teatral artificial o frialdad inexpresiva | Ajustar la proyección al entorno real (sala íntima vs. playa abierta) |
+| **País y acento real** | Región exacta, musicalidad, seseo/aspiración y trato oral | «Español neutro plano» o parodia ofensiva | Usar voces nativas por país, *Voice Design* geográfico o STS nativo |
 | **Origen y ética** | Voz sintética diseñada, voz propia o clon con permiso escrito | Apropiación indebida de identidad vocal y conflictos con plataformas | Usar solo voces propias, sintéticas originales o clonadas con consentimiento documentado |
 
 #### 5. Ejemplo concreto
-Imagina el reparto base de la micro-novela costumbrista/surrealista ambientada en una sala rústica con tele vieja:
-- **Doña Martha (62 años):** En vez de pedir «voz de abuelita regañona», la biblia de voz establece un registro medio con leve calidez rasposa, articulación clara sin rigidez, ritmo pausado pero decidido y humor seco de quien ya vio demasiadas cosas en su colonia. Usa expresiones cotidianas con mesura («¿Y ahora qué te trae, criatura?» en lugar de un catálogo artificial de refranes en cada frase).
-- **La Muerte (presencia atemporal, voz neutra-grave o femenina/masculina serena):** Para escapar del cliché de voz cavernosa con eco de película de terror, su diseño se plantea como una voz de registro medio-grave, sin distorsión demoníaca, dicción impecable y calma de trabajadora de ventanilla cansada que simplemente está cumpliendo un turno largo. Ese contraste hace que el diálogo sobre el café frío o la factura de la luz resulte instantáneamente gracioso e inquietante.
-- **Don Chuy (68 años):** Registro medio-bajo con ligera ronquera matinal, velocidad tranquila, pequeñas inhalaciones audibles antes de opinar y cierres de frase descendentes. Cuando escucha algo surrealista, su voz casi no sube de volumen: se mantiene terrenal y escéptica, reforzando el tono fotorrealista.
+Compara cómo se documentan elencos de distinta procedencia y complexión en la misma biblia vocal:
+- **Doña Martha (62 años, México centro, estatura media-baja):** Registro medio con leve calidez rasposa, ritmo pausado pero decidido y humor seco de quien ya vio demasiadas cosas en su colonia.
+- **La Muerte (atemporal, voz serena medio-grave):** Escapa al cliché de voz cavernosa con eco de terror: dicción impecable y calma de trabajadora de ventanilla cansada en un turno largo.
+- **Don Chuy (68 años, México centro):** Registro medio-bajo con ligera ronquera matinal, velocidad tranquila, inhalaciones audibles antes de opinar y cierres descendentes.
+- **Dúo costeño de contraste físico (playa latinoamericana/caribeña):** *Tío Beto* (44 años, muy corpulento) combina pecho grave y resonante en calma con un quiebre cómico agudo y respiración agitada cuando entra en pánico frente al chihuahua; *Abuela Carmen* (72 años, menuda) lleva una voz costeña abierta, ágil y filosa, con consonantes relajadas de costa y gran proyección vocal al regañar.
 
-#### Profundización aplicada: construir un elenco con acentos de barrio y provincia sin caer en el estereotipo
-En México y gran parte de Latinoamérica, el público detecta de inmediato un acento falso. Si una creadora de Guadalajara o Monterrey intenta producir una serie ambientada en una vecindad de la Ciudad de México usando únicamente un modelo de texto a voz con etiqueta «español neutro», el resultado suele aplanar los diminutivos, acentuar mal las preguntas cotidianas y sonar ajeno al espacio físico de la sala rústica. Por otro lado, si exagera un estereotipo vocal para sonar «más mexicano», corre el riesgo de burlarse del habla popular en lugar de retratarla con afecto y oficio dramático.
+#### Profundización aplicada: dirección vocal internacional — cómo lograr que las voces salgan realmente de otros países
+Uno de los saltos más profesionales en una serie con IA ocurre cuando puedes crear personajes que **suenan genuinamente de otro país o región** (por ejemplo, un vecino colombiano en México, una abuela costeña caribeña, un tío argentino porteño, una tendera andaluza, un turista brasileño o un chef italiano hablando español) sin que el motor aplaste el audio hacia un «español neutro artificial» de aeropuerto.
 
-La solución profesional en producción episódica combina dos decisiones. Primero, el **guion** debe reflejar el orden real de las palabras, las elisiones naturales y la economía del habla diaria —sin rellenar cada línea con jerga forzada que envejece rápido—. Segundo, la **identidad de voz** debe definirse mediante **muestras consistentes** (una voz diseñada específicamente para el personaje o una voz real que haya dado su consentimiento por escrito, por ejemplo la propia creadora o un actor colaborador remunerado). Cuando la fuente vocal es auténtica o se moldea desde una actuación regional verdadera, el público percibe el origen geográfico por la curva melódica de la frase y la intención del silencio, no por una parodia. Si un episodio presenta a un personaje invitado que solo dice dos líneas (como un repartidor o un vecino en la puerta), conviene documentar igual su etiqueta de voz para reutilizarla si el personaje se vuelve favorito de la audiencia.
+Para conseguir acentos de otros países con credibilidad real en plataformas 2026 (como bibliotecas multilingües y *Voice Design* de ElevenLabs u otros motores de síntesis expresiva), controla estas **cuatro llaves prácticas**:
+1. **Filtra por país/acento nativo real antes de generar:** Nunca elijas una voz etiquetada simplemente como «Spanish» esperando que el texto le cambie el acento. Busca voces nativas verificadas del país objetivo (*es-MX*, *es-CO*, *es-AR*, *es-ES*, *es-DO/PR*, *es-PE*, *pt-BR*, *it-IT*, *en-US*).
+2. **Redacta prompts de *Voice Design* con geografía + edad + textura + ritmo:** Si diseñas una voz sintética nueva desde cero, combina cinco datos concretos (p. ej.: *«Mujer de 70 años de la costa caribeña colombiana, voz ligeramente rasposa, ritmo ágil y musical, tono firme y regañón pero cálido, grabada de cerca sin eco»* o *«Hombre porteño argentino de 50 años, barítono relajado, cadencia rioplatense marcada con pausas irónicas y ligero grano natural»*).
+3. **Alinea el guion con la fonética y sintaxis del país:** Un motor de voz argentino suena mucho más auténtico cuando el texto lleva voseo real (*«pará, mirá, vení»*) que cuando le das tuteo genérico; una voz española suena real con *«vale, tío, quieto parao»*; un personaje extranjero hablando español o su idioma nativo con subtítulos en español (*italiano, portugués, inglés, japonés*) resulta más natural si eliges una voz nativa de ese idioma en un modelo multilingüe.
+4. **Evita la trampa de la parodia fonética:** No deformes palabras enteras hasta volverlas ilegibles para el motor TTS; usa puntuación prosódica limpia (comas, puntos suspensivos, signos de exclamación) y el léxico real de la Lección 3.2.
+
+| País / origen del personaje | Rasgo prosódico y cadencia real | Especificación recomendada en biblioteca / *Voice Design* | Error caricaturesco a evitar |
+| --- | --- | --- | --- |
+| **México (centro / norte / costa)** | Entonación cantada suave en centro; ataque directo y abierto en norte/costa | Distinguir subregión (*ciudad*, *norteño*, *costeño*) + edad y rasposidad | Mezclar acento norteño con modismos de CDMX o exagerar volumen |
+| **Colombia (Caribe / paisa / rolo)** | Caribe rápido con «s» aspirada; paisa musical y pausado; rolo nítido | Elegir voz nativa colombiana especificando costa o interior + trato (*usted*) | Unificar toda Colombia en un solo cliché de telenovela |
+| **Argentina (rioplatense)** | Entonación de influencia italiana, *sheísmo* en «ll/y» y voseo agudo | Voz nativa *es-AR* + guion escrito con voseo real (*mirá, pará*) | Poner «che» en cada oración con voz de español neutro |
+| **España (castizo / andaluz)** | Distinción clara de *z/c* en centro; ritmo ágil y cálido en Andalucía | Voz nativa *es-ES* especificando región + ironía seca | Usar doblaje teatral arcaico de película antigua |
+| **Caribe (dominicano / boricua / cubano)** | Tempo veloz, musicalidad rítmica alta, finales relajados | Voz nativa caribeña + frases cortas con energía conversacional | Escribir faltas exageradas que el TTS lee de forma robótica |
+| **Extranjero (Italia, Brasil, EE. UU., Japón)** | Acento nativo hablando español o idioma original con subtítulos | Usar voz nativa del país en motor multilingüe (ej. hablante *it-IT* o *pt-BR* leyendo español) | Forzar un acento falso con tu propia voz si no lo dominas |
 
 #### Matriz comparativa y criterios de decisión: diseño de voz sintética vs. clonación con permiso vs. voz sin consentimiento
 
@@ -120,7 +134,7 @@ Una voz fija y bien diseñada sostiene la continuidad emocional de toda la serie
 
 ---
 
-### Lección 5.2: Técnica híbrida *Speech-to-Speech* (grabar tu actuación con el celular y transformarla en la voz del personaje) vs. *Text-to-Speech*
+### Lección 5.2: Técnica híbrida *Speech-to-Speech* (propia o con colaboradores nativos) vs. *Text-to-Speech* multilingüe para voces de otros países
 
 #### 1. Título
 Técnica híbrida *Speech-to-Speech* (grabar tu actuación con el celular y transformarla en la voz del personaje) vs. *Text-to-Speech*
@@ -163,13 +177,19 @@ Muchas personas creen que para hacer *Speech-to-Speech* profesional necesitan co
 
 Una creadora puede obtener pistas guía sumamente limpias usando únicamente su teléfono en un clóset lleno de ropa o improvisando un semicírculo con almohadas y una cobija gruesa sobre el escritorio. Al grabar todas las líneas de **un solo personaje** de golpe —por ejemplo, primero todas las intervenciones de Doña Martha de los tres episodios de la semana, luego todas las de Don Chuy y al final las de la Muerte—, el cerebro mantiene la energía emocional de cada papel, las tomas se nombran con orden (`EP03_Martha_L04_v2.wav`) y la sesión entera dura menos de media hora. Además, si una línea tiene un nombre local o una palabra poco frecuente en bases de datos internacionales (como «tlapalería», «cempasúchil» o un apodo familiar), tu voz guía resuelve la pronunciación en una sola toma, sin gastar créditos regenerando veinte intentos de TTS.
 
+#### Cómo lograr voces auténticas de un país que NO es el tuyo (3 rutas profesionales)
+Un error frecuente al descubrir *Speech-to-Speech* es intentar imitar con tu propia voz el acento de un país que no dominas (por ejemplo, fingir un acento argentino, español o caribeño sin conocer su melodía real). Como STS copia fielmente tu entonación, el resultado suena a parodia forzada. En producción profesional eliges entre tres rutas claras según el personaje:
+1. **Ruta A — TTS multilingüe / *Voice Design* con voz nativa del país:** Ideal cuando necesitas rapidez o un personaje secundario de otro país. Seleccionas una voz nativa verificada de ese país, escribes el diálogo con su sintaxis exacta (Lección 3.2) y ajustas pausas con puntuación oral (`...`, `,`, `¡!`).
+2. **Ruta B — STS con colaborador nativo remoto (máximo realismo):** Para un protagonista fijo de otro país, envías 30 a 45 segundos de líneas a una persona nativa (amigo, actor de voz o colaborador con consentimiento por escrito) para que grabe la pista guía seca en su celular. Al pasar esa grabación por STS hacia la voz fija del personaje, heredas **acento nativo impecable + intención cómica real** sin imitarlo mal tú mismo.
+3. **Ruta C — STS con tu propia voz:** Reservarlo para personajes de tu propia región, acentos que realmente dominas o escenas donde priorizas la cadencia de tu entorno local.
+
 #### Matriz comparativa y criterios de decisión: ¿cuándo usar TTS y cuándo cambiar a STS en el mismo episodio?
 
 | Tipo de línea en el guion | ¿Hay doble sentido, duda o pausa cómica crítica? | Método recomendado | Acción práctica si falla el primer intento |
 | --- | --- | --- | --- |
 | **Voz en off informativa / resumen breve** | No | TTS | Ajustar puntuación y velocidad ligeramente en el motor |
-| **Saludo rutinario o línea puente corta** | No | TTS (o STS si ya estás grabando el lote) | Probar 2 variaciones de estabilidad antes de regrabar |
-| **Remate cómico o frase con ironía seca** | Sí | STS obligatorio | Regrabar la intención variando la pausa previa, no solo el texto |
+| **Personaje de otro país cuyo acento no dominas** | Variable | **TTS con voz nativa del país** o **STS con colaborador nativo** | Nunca forzar una parodia propia; corregir guion a la sintaxis del país |
+| **Remate cómico o frase con ironía seca (tu región)** | Sí | STS obligatorio | Regrabar la intención variando la pausa previa, no solo el texto |
 | **Confesión emocional, suspiro o voz quebrada** | Sí | STS obligatorio | Acercar un poco el ritmo respiratorio y bajar el volumen al actuar |
 | **Diálogo con modismos, jerga o nombres locales** | Variable | STS recomendado | Articular con naturalidad local para fijar la cadencia exacta |
 | **Prueba de duración del guion (preproducción)** | Aún no importa el matiz final | TTS rápido | Confirmar si el episodio cabe en 45–75 s antes de actuarlo |
@@ -421,13 +441,13 @@ Un espectador elogia tu serie en comentarios y te sugiere usar STS para transfor
 
 ## F. Cierre
 
-- **Síntesis:** En este módulo transformaste clips mudos en escenas con alma y cuerpo físico. Aprendiste a construir una biblia de voz consistente y respetuosa con el acento regional sin caer en caricaturas ni clonaciones no autorizadas; a combinar la agilidad del *Text-to-Speech* con la fuerza actoral del *Speech-to-Speech* grabado desde tu celular; a encuadrar y aislar pistas secas para lograr *lip-sync* limpio evitando dos bocas parlantes en el mismo plano; y a tejer las cuatro capas sonoras —ambiente, fuente diegética, *foley* y diálogo con silencios estratégicos— que anclan la verosimilitud de una micro-novela costumbrista y surrealista.
-- **Conceptos clave:** Biblia de voz fija · Rasposidad y cadencia regional respetuosa · Consentimiento ético e informado · *Text-to-Speech* (TTS) vs. *Speech-to-Speech* (STS) · Captura vocal seca en celular · *Lip-sync* de boca única · Pista de diálogo aislada · Plano *over-the-shoulder* y corte de reacción · Cama ambiental (*room tone*) · Sonido diegético filtrado · *Foley* puntual · Silencio estratégico antes del remate.
-- **Qué debes dominar antes de avanzar:** Antes de entrar al **Módulo 6**, asegúrate de contar con un conjunto de clips de prueba con las voces de tu elenco ya diferenciables al oído, al menos una línea clave grabada mediante actuación propia limpia (STS), planos de diálogo despejados sin dos personajes hablando simultáneamente en cuadro y las cuatro pistas sonoras separadas (diálogo, *foley*, fuente diegética y ambiente) listas para ensamblar con ritmo, cortes *J-cut/L-cut* y normalización técnica.
-- **Referencias bibliográficas verificadas:**
-  - ElevenLabs Documentation — https://elevenlabs.io/docs (parámetros de voces sintéticas, *Speech-to-Speech*, *Text-to-Speech* y lineamientos de uso).
+- **Síntesis:** En este módulo transformaste clips mudos en escenas con alma, procedencia cultural y cuerpo físico real. Aprendiste a construir una biblia de voz consistente que alinea **país/acento auténtico y complexión física (resonancia corporal)** sin caer en el español neutro artificial ni en caricaturas o clonaciones no autorizadas; a elegir entre las tres rutas profesionales de *Text-to-Speech* multilingüe, *Voice Design* geográfico y *Speech-to-Speech* (propio para tu región o con colaboradores nativos remotos para otros países); a encuadrar y aislar pistas secas para lograr *lip-sync* limpio evitando dos bocas parlantes en el mismo plano; y a tejer las cuatro capas sonoras —ambiente, fuente diegética, *foley* y diálogo con silencios estratégicos— que anclan el fotorrealismo.
+- **Conceptos clave:** Biblia de voz fija · Dirección vocal internacional (*es-MX, es-CO, es-AR, es-ES, Caribe, extranjeros*) · Coherencia complexión-voz · *Voice Design* geográfico · Consentimiento ético e informado · *Text-to-Speech* (TTS) multilingüe vs. *Speech-to-Speech* (STS) propio o con colaborador nativo · Captura vocal seca en celular · *Lip-sync* de boca única · Pista de diálogo aislada · Plano *over-the-shoulder* y corte de reacción · Cama ambiental (*room tone*) · Sonido diegético filtrado · *Foley* puntual · Silencio estratégico antes del remate.
+- **Qué debes dominar antes de avanzar:** Antes de entrar al **Módulo 6**, asegúrate de contar con un conjunto de clips de prueba con voces coherentes con el país y la complexión de tu elenco ya diferenciables a ojos cerrados, al menos una línea clave grabada con pista guía seca (STS) o voz nativa verificada, planos de diálogo despejados sin dos personajes hablando simultáneamente en cuadro y las cuatro pistas sonoras separadas (diálogo, *foley*, fuente diegética y ambiente) listas para ensamblar con cortes *J-cut/L-cut* y normalización técnica.
+- **Referencias bibliográficas y recursos verificados (vigentes 2025–2026):**
+  - ElevenLabs Documentation — https://elevenlabs.io/docs (parámetros de *Voice Design*, bibliotecas de voces nativas multilingües, *Speech-to-Speech*, *Text-to-Speech* y licencias comerciales).
   - Runway Academy & Act-Two — https://academy.runwayml.com/ (flujos de generación de video, sincronización labial y transferencia de actuación expresiva).
   - Audacity Reference Manual — https://manual.audacityteam.org/ (limpieza de ruido constante, recorte de silencios y preparación de pistas vocales secas).
   - Blackmagic Design DaVinci Resolve Training — https://www.blackmagicdesign.com/products/davinciresolve/training (edición multipista y mezcla sonora en Fairlight).
   - Creative Commons — https://creativecommons.org/share-your-work/cclicenses/ (comprensión de licencias abiertas para efectos de sonido y música de terceros).
-  - UNESCO Ethics of AI — https://www.unesco.org/en/artificial-intelligence/recommendation-ethics (marco internacional sobre transparencia, dignidad humana y uso responsable de sistemas generativos).
+  - UNESCO Ethics of AI — https://www.unesco.org/en/artificial-intelligence/recommendation-ethics (marco internacional sobre transparencia, dignidad humana, respeto cultural y consentimiento en clonación vocal).

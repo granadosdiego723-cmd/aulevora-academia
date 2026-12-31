@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Brain,
   CheckCircle2,
   ClipboardList,
   Clock,
@@ -23,12 +24,9 @@ import {
   Play,
   ShieldCheck,
   Sparkles,
-  Wrench,
 } from 'lucide-react';
-import {
-  CourseInteractiveLab,
-  COURSE_LAB_META,
-} from '../components/labs/CourseLabRegistry';
+import { FlashcardDeck } from '../components/FlashcardDeck';
+import { getCourseFlashcardDeck } from '../data/flashcards';
 import {
   getSubtopicDidacticAngles,
   MarkdownArticle,
@@ -147,7 +145,7 @@ type StudentViewArea =
   | '04_MODULO_4'
   | '05_MODULO_5'
   | '06_MODULO_6'
-  | 'INTERACTIVE_LAB'
+  | 'FLASHCARDS'
   | 'PROJECT_EVAL'
   | 'RESOURCES';
 
@@ -159,7 +157,7 @@ const MODULE_AREA_ORDER: StudentViewArea[] = [
   '04_MODULO_4',
   '05_MODULO_5',
   '06_MODULO_6',
-  'INTERACTIVE_LAB',
+  'FLASHCARDS',
   'PROJECT_EVAL',
   'RESOURCES',
 ];
@@ -330,6 +328,7 @@ export function CollectionPage({
         visitedUnits: string[];
         completedModules: string[];
         moduleCompletedAt: Record<string, string>;
+        flashcardProgress: Record<string, 'mastered' | 'review'>;
         lastArea: string;
         lastSubtopicIndex: number;
         readingMode: ReadingModePreference;
@@ -345,6 +344,7 @@ export function CollectionPage({
         visitedUnits: nextValues.visitedUnits ?? base.visitedUnits,
         completedModules: nextValues.completedModules ?? base.completedModules,
         moduleCompletedAt: nextValues.moduleCompletedAt ?? base.moduleCompletedAt ?? {},
+        flashcardProgress: nextValues.flashcardProgress ?? base.flashcardProgress ?? {},
         lastArea: nextValues.lastArea ?? activeArea,
         lastSubtopicIndex: nextValues.lastSubtopicIndex ?? activeSubtopicIdx,
         readingMode: nextValues.readingMode ?? readingMode,
@@ -561,7 +561,7 @@ export function CollectionPage({
   const backendDocKey = useMemo(() => {
     if (
       activeArea === 'OVERVIEW' ||
-      activeArea === 'INTERACTIVE_LAB' ||
+      activeArea === 'FLASHCARDS' ||
       activeArea === 'PROJECT_EVAL'
     ) {
       return '00_MANUAL_GENERAL';
@@ -713,8 +713,20 @@ export function CollectionPage({
   }, [onSelectCourseCode]);
 
   const scrollToContentPanel = useCallback(() => {
-    // Keep reading view calmly anchored without jumping the viewport up on every switch.
-    return;
+    if (typeof window === 'undefined') return;
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
+    window.requestAnimationFrame(() => {
+      const panel = contentPanelRef.current;
+      if (panel) {
+        const top = Math.max(0, panel.getBoundingClientRect().top + window.scrollY - 88);
+        window.scrollTo({ top, behavior });
+      } else {
+        window.scrollTo({ top: 0, behavior });
+      }
+    });
   }, []);
 
   const handleSelectArea = useCallback(
@@ -724,7 +736,7 @@ export function CollectionPage({
         setShowActivitiesView(false);
         const nextDocKey =
           area === 'OVERVIEW' ||
-          area === 'INTERACTIVE_LAB' ||
+          area === 'FLASHCARDS' ||
           area === 'PROJECT_EVAL'
             ? '00_MANUAL_GENERAL'
             : area === 'RESOURCES'
@@ -737,8 +749,9 @@ export function CollectionPage({
       }
       setActiveArea(area);
       if (isModuleArea(area)) setLastModuleVisited(area);
+      scrollToContentPanel();
     },
-    [activeArea, backendDocKey]
+    [activeArea, backendDocKey, scrollToContentPanel]
   );
 
   const courseAreaOrder = useMemo<StudentViewArea[]>(() => {
@@ -759,7 +772,7 @@ export function CollectionPage({
 
   const getAreaShortLabel = (area: StudentViewArea): string => {
     if (area === 'OVERVIEW') return 'Ficha del curso';
-    if (area === 'INTERACTIVE_LAB') return 'Laboratorio interactivo';
+    if (area === 'FLASHCARDS') return 'Flashcards de Repaso Activo';
     if (area === 'PROJECT_EVAL') return 'Evaluación final y Constancia';
     if (area === 'RESOURCES') return 'Bibliografía y recursos';
     const m = area.match(/^0([1-6])_MODULO_\d$/);
@@ -1314,7 +1327,7 @@ export function CollectionPage({
                   </option>
                 );
               })}
-              <option value="INTERACTIVE_LAB">★ Laboratorio interactivo (Aprende haciendo)</option>
+              <option value="FLASHCARDS">★ Flashcards de Repaso Activo</option>
               <option value="PROJECT_EVAL">
                 {finalQuizPassed
                   ? '✓ Evaluación final y Constancia'
@@ -1330,7 +1343,7 @@ export function CollectionPage({
                 disabled={!prevArea}
                 onClick={() => prevArea && handleSelectArea(prevArea)}
                 aria-label="Sección anterior"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -1339,7 +1352,7 @@ export function CollectionPage({
                 disabled={!nextArea}
                 onClick={() => nextArea && handleSelectArea(nextArea)}
                 aria-label="Siguiente sección"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -1473,31 +1486,27 @@ export function CollectionPage({
 
                     <div className="pt-2 pb-1 px-2">
                       <p className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE]/80">
-                        Práctica activa y evaluación
+                        Repaso activo y evaluación
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={() => handleSelectArea('INTERACTIVE_LAB')}
-                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
-                        activeArea === 'INTERACTIVE_LAB'
-                          ? 'bg-[#192142] text-[#F4F5FA] border border-[#00E5FF]/55 font-medium'
-                          : 'text-[#E8ECFA] hover:bg-[#141D38] border border-[#00E5FF]/20 bg-[#0B1426]/70'
+                      onClick={() => handleSelectArea('FLASHCARDS')}
+                      className={`w-full min-h-[44px] text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                        activeArea === 'FLASHCARDS'
+                          ? 'bg-[#192142] text-[#F4F5FA] border border-[#60A5FA]/60 font-medium'
+                          : 'text-[#E8ECFA] hover:bg-[#141D38] border border-[#3B82F6]/25 bg-[#0B1426]/70'
                       }`}
                     >
-                      <Wrench
+                      <Brain
                         className="w-4 h-4 shrink-0 mt-0.5"
                         style={{ color: selectedCourse.accentHex }}
                       />
                       <span className="leading-snug min-w-0">
-                        <span className="font-mono-tabular text-[10px] text-[#22F3FF] block">
-                          Aprende haciendo · Nuevo
+                        <span className="font-mono-tabular text-[10px] text-[#60A5FA] block">
+                          Práctica de recuperación · {getCourseFlashcardDeck(selectedCourse.code)?.cards.length ?? 9} tarjetas
                         </span>
-                        <span className="block">
-                          {isValidCollectionCourseCode(selectedCourse.code)
-                            ? COURSE_LAB_META[selectedCourse.code].labTitle
-                            : 'Laboratorio interactivo'}
-                        </span>
+                        <span className="block">Flashcards de Repaso Activo</span>
                       </span>
                     </button>
                     <button
@@ -1859,28 +1868,27 @@ export function CollectionPage({
                     </div>
                   )}
 
-                  {/* Dynamic Campus Tracking Notice (Replaces Static Manual Tracking Sheet) */}
-                  <div className="rounded-xl border border-[#22F3FF]/30 bg-gradient-to-r from-[#0B152A] to-[#111A36] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  {/* Active Recall Flashcards Callout */}
+                  <div className="rounded-xl border border-[#3B82F6]/35 bg-gradient-to-r from-[#0B152A] to-[#111A36] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
-                      <p className="font-mono-tabular text-xs text-[#22F3FF]">
-                        NUEVO · LABORATORIO INTERACTIVO (APRENDE HACIENDO)
+                      <p className="font-mono-tabular text-xs text-[#60A5FA]">
+                        PRÁCTICA DE RECUPERACIÓN · FLASHCARDS INTERACTIVAS
                       </p>
                       <p className="text-sm font-semibold text-[#F4F5FA]">
-                        {isValidCollectionCourseCode(selectedCourse.code)
-                          ? COURSE_LAB_META[selectedCourse.code].labTitle
-                          : 'Mini-herramienta práctica del programa'}
+                        {getCourseFlashcardDeck(selectedCourse.code)?.deckTitle ??
+                          'Flashcards de Repaso Activo del programa'}
                       </p>
                       <p className="text-xs text-[#CBD2E8] leading-relaxed">
-                        Practica con controles reales y retroalimentación inmediata en vivo sin salir del curso.
+                        Entrena tu memoria a largo plazo con escenarios reales, errores comunes y decisiones técnicas antes de presentar la evaluación final.
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={() => handleSelectArea('INTERACTIVE_LAB')}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#00E5FF]/15 hover:bg-[#00E5FF]/25 text-[#22F3FF] border border-[#00E5FF]/40 whitespace-nowrap shrink-0 cursor-pointer"
+                      onClick={() => handleSelectArea('FLASHCARDS')}
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold nexus-btn-primary whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      <Wrench className="w-3.5 h-3.5" />
-                      Abrir laboratorio
+                      <Brain className="w-3.5 h-3.5" />
+                      Practicar flashcards
                     </button>
                   </div>
 
@@ -1896,17 +1904,36 @@ export function CollectionPage({
                     <button
                       type="button"
                       onClick={() => onNavigate(user ? 'campus' : 'acceso')}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {user ? 'Ir a AULEVORA CAMPUS' : 'Iniciar sesión en CAMPUS'}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
-              ) : activeArea === 'INTERACTIVE_LAB' ? (
-                <CourseInteractiveLab
+              ) : activeArea === 'FLASHCARDS' ? (
+                <FlashcardDeck
                   courseCode={selectedCourse.code}
                   accentHex={selectedCourse.accentHex}
+                  initialConfidenceMap={progress?.flashcardProgress}
+                  onConfidenceChange={(nextMap) => {
+                    void persistProgressUpdate({
+                      flashcardProgress: nextMap,
+                      lastArea: 'FLASHCARDS',
+                    });
+                  }}
+                  syncLabel={
+                    user
+                      ? syncStatus === 'saving'
+                        ? 'Guardando...'
+                        : syncStatus === 'saved'
+                        ? 'Sincronizado en la nube'
+                        : syncStatus === 'pending_offline'
+                        ? 'Pendiente de conexión'
+                        : null
+                      : null
+                  }
+                  onGoToEvaluation={() => handleSelectArea('PROJECT_EVAL')}
                 />
               ) : activeArea === 'PROJECT_EVAL' ? (
                 <FinalQuizExperience
@@ -2521,9 +2548,9 @@ export function CollectionPage({
                         setActiveOverviewIdx((i) => Math.max(0, i - 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-4 h-4 shrink-0" />
                       Anterior: {studentOverviewSections[safeOverviewIdx - 1]?.shortLabel}
                     </button>
                   ) : moduleSubtopics.length > 0 &&
@@ -2539,9 +2566,9 @@ export function CollectionPage({
                         }
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-4 h-4 shrink-0" />
                       Anterior:{' '}
                       {partESubtopicIdx > 0
                         ? moduleSubtopics[partESubtopicIdx - 1]?.badge
@@ -2558,9 +2585,9 @@ export function CollectionPage({
                         setShowActivitiesView(true);
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-4 h-4 shrink-0" />
                       Anterior: Actividades de aprendizaje
                     </button>
                   ) : moduleSubtopics.length > 0 && readingMode === 'subtopics' && safeSubtopicIdx > 0 ? (
@@ -2571,18 +2598,18 @@ export function CollectionPage({
                         setActiveSubtopicIdx((i) => Math.max(0, i - 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-4 h-4 shrink-0" />
                       Anterior: {moduleSubtopics[safeSubtopicIdx - 1]?.badge}
                     </button>
                   ) : prevArea ? (
                     <button
                       type="button"
                       onClick={() => handleSelectArea(prevArea)}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-start gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
                     >
-                      <ArrowLeft className="w-4 h-4" />
+                      <ArrowLeft className="w-4 h-4 shrink-0" />
                       Anterior: {getAreaShortLabel(prevArea)}
                     </button>
                   ) : (
@@ -2596,10 +2623,10 @@ export function CollectionPage({
                         setActiveOverviewIdx((i) => Math.min(studentOverviewSections.length - 1, i + 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       Siguiente: {studentOverviewSections[safeOverviewIdx + 1]?.shortLabel}
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
                   ) : moduleSubtopics.length > 0 &&
                     readingMode === 'subtopics' &&
@@ -2613,11 +2640,11 @@ export function CollectionPage({
                         setActiveSubtopicIdx(partESubtopicIdx);
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       Siguiente: {moduleSubtopics[partESubtopicIdx]?.badge} (
                       {moduleSubtopics[partESubtopicIdx]?.shortTitle})
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
                   ) : moduleSubtopics.length > 0 &&
                     readingMode === 'subtopics' &&
@@ -2631,10 +2658,10 @@ export function CollectionPage({
                         setShowActivitiesView(true);
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       Siguiente: Actividades de aprendizaje
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
                   ) : moduleSubtopics.length > 0 &&
                     readingMode === 'subtopics' &&
@@ -2647,28 +2674,28 @@ export function CollectionPage({
                         setActiveSubtopicIdx((i) => Math.min(moduleSubtopics.length - 1, i + 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       Siguiente: {moduleSubtopics[safeSubtopicIdx + 1]?.badge} (
                       {moduleSubtopics[safeSubtopicIdx + 1]?.shortTitle})
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
                   ) : nextArea ? (
                     <button
                       type="button"
                       onClick={() => handleSelectArea(nextArea)}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="inline-flex items-center justify-center sm:justify-end gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       Continuar a {getAreaShortLabel(nextArea)}
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={handleBackToOverview}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
-                      <CheckCircle2 className="w-4 h-4" />
+                      <CheckCircle2 className="w-4 h-4 shrink-0" />
                       Volver a los {indexData?.courses.length ?? 13} programas
                     </button>
                   )}

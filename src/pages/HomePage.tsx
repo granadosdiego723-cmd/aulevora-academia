@@ -6,12 +6,9 @@ import {
   ChevronDown,
   Clock,
   Eye,
-  Laptop,
   Layers,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
-  Wrench,
 } from 'lucide-react';
 import {
   ACADEMIC_TRANSPARENCY_NOTICE,
@@ -32,7 +29,6 @@ import {
 import { STAGGER_CONTAINER_VARIANTS, STAGGER_ITEM_VARIANTS } from '../lib/motionSystem';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import {
-  buildCourseWhatsAppMessage,
   buildDirectCheckoutUrl,
   buildWhatsAppUrl,
   DEFAULT_WHATSAPP_MESSAGE,
@@ -57,7 +53,7 @@ const ASYNC_FEATURES = [
   'Sin horarios fijos',
   'Sin sesiones obligatorias en tiempo real',
   'Acceso a los materiales disponibles en cualquier momento',
-  'Actividades prácticas e interactivas opcionales',
+  'Flashcards de Repaso Activo (Práctica de Recuperación) por programa',
   'Evaluación final automática con retroalimentación inmediata',
   'Constancia institucional de finalización en PDF con folio verificable',
   'Aprendizaje 100 % autogestivo desde computadora, tablet o celular',
@@ -66,11 +62,11 @@ const ASYNC_FEATURES = [
 const HOME_FAQS = [
   {
     q: '¿Cómo funciona la modalidad 100 % autogestiva en línea?',
-    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios fijos, clases en vivo, entregas obligatorias ni espera por revisión de un profesor: avanzas por tus módulos, realizas tu evaluación final y obtienes tu constancia institucional automáticamente.',
+    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios fijos, clases en vivo, entregas obligatorias ni espera por revisión de un profesor: avanzas por tus módulos, repasas con flashcards activas, realizas tu evaluación final y obtienes tu constancia institucional automáticamente.',
   },
   {
     q: '¿Cuánto cuesta cada programa y qué incluye?',
-    a: 'Cada uno de los 11 programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, materiales visuales, prácticas interactivas, evaluación final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.',
+    a: `Cada uno de los ${COURSES.length} programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, diagramas visuales, flashcards de repaso activo, evaluación final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.`,
   },
   {
     q: '¿Qué métodos de pago se aceptan?',
@@ -162,15 +158,14 @@ export function HomePage({
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-14 lg:py-22">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6 relative z-10">
-              <motion.div
-                initial={prefersReduced ? false : { opacity: 0, x: -16 }}
+              <motion.p
+                initial={prefersReduced ? false : { opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, ease: NEXUS_EASE }}
-                className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1322] border border-[#3B82F6]/55 text-xs font-mono-tabular text-[#93C5FD] font-semibold au-hero-badge-neon"
+                transition={{ duration: 0.34, ease: NEXUS_EASE }}
+                className="text-xs font-mono-tabular text-[#93C5FD] font-semibold tracking-wide"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#EF4444]" />
-                <span>AULEVORA — ACADEMIA DIGITAL · 100 % ASÍNCRONA</span>
-              </motion.div>
+                AULEVORA — Academia Digital <span aria-hidden="true" className="text-[#4B5578]">·</span> Edición 2027 <span aria-hidden="true" className="text-[#4B5578]">·</span> 100 % Asíncrona
+              </motion.p>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.06] au-hero-neon flex flex-wrap gap-x-3 gap-y-1">
                 <span className="overflow-hidden inline-block">
@@ -178,7 +173,7 @@ export function HomePage({
                     className="inline-block"
                     initial={prefersReduced ? false : { y: '105%', opacity: 0 }}
                     animate={{ y: '0%', opacity: 1 }}
-                    transition={{ duration: 0.62, delay: 0.06, ease: NEXUS_EASE }}
+                    transition={{ duration: 0.5, delay: 0.04, ease: NEXUS_EASE }}
                   >
                     Aprende.
                   </motion.span>
@@ -188,7 +183,7 @@ export function HomePage({
                     className="inline-block au-hero-neon-gradient"
                     initial={prefersReduced ? false : { y: '105%', opacity: 0 }}
                     animate={{ y: '0%', opacity: 1 }}
-                    transition={{ duration: 0.66, delay: 0.18, ease: NEXUS_EASE }}
+                    transition={{ duration: 0.54, delay: 0.14, ease: NEXUS_EASE }}
                   >
                     Crea.
                   </motion.span>
@@ -198,7 +193,7 @@ export function HomePage({
                     className="inline-block"
                     initial={prefersReduced ? false : { y: '105%', opacity: 0 }}
                     animate={{ y: '0%', opacity: 1 }}
-                    transition={{ duration: 0.7, delay: 0.3, ease: NEXUS_EASE }}
+                    transition={{ duration: 0.58, delay: 0.24, ease: NEXUS_EASE }}
                   >
                     Transforma.
                   </motion.span>
@@ -206,26 +201,24 @@ export function HomePage({
               </h1>
 
               <motion.p
-                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.58, delay: 0.28, ease: NEXUS_EASE }}
-                className="text-base sm:text-lg text-[#C4CAD4] leading-relaxed max-w-[56ch]"
+                transition={{ duration: 0.36, delay: 0.2, ease: NEXUS_EASE }}
+                className="text-base sm:text-lg text-[#CBD2E8] leading-relaxed max-w-[58ch]"
               >
-                Aprende a tu propio ritmo. Accede a los materiales digitales disponibles desde
-                cualquier lugar y organiza tus tiempos de aprendizaje sin depender de horarios
-                establecidos.
+                Domina Inteligencia Artificial, Video, Stop Motion, Diseño, TikTok, Negocios y Escritura Creativa con <strong className="text-[#FFFFFF]">{COURSES.length} programas prácticos</strong> 100 % a tu ritmo. Pago único de <strong className="text-[#FFFFFF]">$250 MXN</strong> con Flashcards de Repaso Activo y constancia PDF verificable.
               </motion.p>
 
               <motion.div
-                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.58, delay: 0.36, ease: NEXUS_EASE }}
+                transition={{ duration: 0.36, delay: 0.26, ease: NEXUS_EASE }}
                 className="flex flex-wrap items-center gap-3 pt-1"
               >
                 <button
                   type="button"
                   onClick={scrollToPrograms}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl au-btn-red text-sm sm:text-base font-semibold cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3.5 rounded-xl au-btn-red text-sm sm:text-base font-semibold cursor-pointer"
                 >
                   Explorar programas ($250 MXN)
                   <ArrowRight className="w-4 h-4" />
@@ -235,19 +228,19 @@ export function HomePage({
                     href={mainWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl nexus-btn-primary text-sm sm:text-base font-semibold"
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3.5 rounded-xl nexus-btn-secondary text-sm sm:text-base font-semibold text-[#E2E8F0] hover:text-[#FFFFFF]"
                   >
-                    <WhatsAppIcon className="w-4 h-4" />
-                    CONTACTAR POR WHATSAPP
+                    <WhatsAppIcon className="w-4 h-4 text-[#60A5FA]" />
+                    Resolver dudas por WhatsApp
                   </a>
                 ) : (
                   <button
                     type="button"
                     onClick={() => onNavigate('contacto')}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl nexus-btn-primary text-sm sm:text-base font-semibold cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3.5 rounded-xl nexus-btn-secondary text-sm sm:text-base font-semibold text-[#E2E8F0] hover:text-[#FFFFFF] cursor-pointer"
                   >
-                    <WhatsAppIcon className="w-4 h-4" />
-                    CONTACTAR POR WHATSAPP
+                    <WhatsAppIcon className="w-4 h-4 text-[#60A5FA]" />
+                    Resolver dudas por WhatsApp
                   </button>
                 )}
               </motion.div>
@@ -321,7 +314,7 @@ export function HomePage({
       </section>
       <AnimatedDividerLine />
 
-      {/* 1.5 INTERACTIVE EDITORIAL TICKER STRIP (9 OFFICIAL PROGRAMS) */}
+      {/* 1.5 INTERACTIVE EDITORIAL TICKER STRIP (13 OFFICIAL PROGRAMS) */}
       <div className="relative bg-[#070B16] border-b border-[#1E2942] overflow-hidden py-3">
         <motion.div
           className="flex items-center gap-8 whitespace-nowrap w-max"
@@ -370,7 +363,7 @@ export function HomePage({
               variants={STAGGER_CONTAINER_VARIANTS}
               initial={prefersReduced ? false : 'hidden'}
               whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.01 }}
               className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1"
             >
               {ASYNC_FEATURES.map((item, idx) => (
@@ -471,10 +464,6 @@ export function HomePage({
               const school = SCHOOLS.find((s) => s.id === course.schoolId);
               const profile = getProgramProfile(course.code);
               const accentHex = profile?.accentVariant === 'red' ? '#EF4444' : '#3B82F6';
-              const waCourseUrl = buildWhatsAppUrl(
-                buildCourseWhatsAppMessage(course.title),
-                storeConfig.whatsappNumber
-              );
               const resolvedLink = resolveEffectiveCheckoutLink(storeConfig, course.code);
               const directCheckoutUrl =
                 user && rbacSession && resolvedLink?.paymentUrl
@@ -489,10 +478,10 @@ export function HomePage({
               return (
                 <motion.article
                   key={course.id}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.42, delay: (idx % 4) * 0.06, ease: NEXUS_EASE }}
+                  viewport={{ once: true, amount: 0.01 }}
+                  transition={{ duration: 0.3, delay: (idx % 3) * 0.04, ease: NEXUS_EASE }}
                   className="group nexus-surface-interactive rounded-2xl flex flex-col overflow-hidden"
                 >
                   <div
@@ -523,28 +512,19 @@ export function HomePage({
 
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-tabular">
+                      <p className="text-[11px] font-mono-tabular text-[#9BA3BE] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                         <span
-                          className={`px-2 py-0.5 rounded-md font-semibold border ${
-                            profile?.accentVariant === 'red'
-                              ? 'bg-[#DC2626]/20 text-[#F87171] border-[#EF4444]/35'
-                              : 'bg-[#2563EB]/20 text-[#60A5FA] border-[#3B82F6]/35'
+                          className={`font-semibold ${
+                            profile?.accentVariant === 'red' ? 'text-[#F87171]' : 'text-[#60A5FA]'
                           }`}
                         >
                           {course.code}
                         </span>
-                        <span className="px-2 py-0.5 rounded-md bg-[#0E1422] text-[#C4CAD4] border border-[#243049]">
-                          100 % Asíncrona
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#00E5FF]/10 text-[#67E8F9] border border-[#00E5FF]/25">
-                          <Wrench className="w-2.5 h-2.5" />
-                          Lab interactivo
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#7653D6]/15 text-[#D8B4FE] border border-[#7653D6]/25">
-                          <Sparkles className="w-2.5 h-2.5" />
-                          Eval. automática
-                        </span>
-                      </div>
+                        <span aria-hidden="true">·</span>
+                        <span>100 % Asíncrona</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#93C5FD]">Flashcards activas</span>
+                      </p>
 
                       <h3 className="font-display text-base font-bold text-[#FFFFFF] leading-snug group-hover:text-[#60A5FA] transition-colors">
                         {course.title}
@@ -555,35 +535,35 @@ export function HomePage({
                       </p>
 
                       {profile?.deliverableLabel && (
-                        <p className="text-[11px] text-[#AEB8C6] bg-[#0E1422] border border-[#243049] rounded-lg px-2.5 py-1.5">
-                          <strong className="text-[#F5F7FA]">Enfoque práctico:</strong> {profile.deliverableLabel}
+                        <p className="text-[11px] text-[#AEB8C6] pt-1 leading-snug">
+                          <strong className="text-[#E2E8F0]">Enfoque práctico:</strong> {profile.deliverableLabel}
                         </p>
                       )}
                     </div>
 
-                    <div className="space-y-3 pt-3 border-t border-[#243049] mt-auto">
+                    <div className="space-y-2.5 pt-3 border-t border-[#243049] mt-auto">
                       <div className="flex items-center justify-between text-[11px] text-[#AEB8C6]">
                         <span className="inline-flex items-center gap-1">
                           <Layers className="w-3.5 h-3.5 text-[#60A5FA]" />
-                          {course.modules.length} módulos
+                          {course.modules.length} módulos · {course.totalHours} h
                         </span>
-                        <span className="text-[#34D399] font-medium">Disponible</span>
+                        <span className="text-[#34D399] font-medium">Eval. automática</span>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => setPreviewCourse(course)}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-semibold transition-all duration-200 cursor-pointer"
+                        className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/14 hover:bg-emerald-500/24 text-emerald-300 border border-emerald-400/35 text-xs font-semibold transition-all duration-200 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
-                        Ver vista previa
+                        Ver vista previa y flashcards
                       </button>
 
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           type="button"
                           onClick={() => onSelectCourse(course.id)}
-                          className="inline-flex items-center justify-center px-3 py-2.5 rounded-xl nexus-btn-secondary text-xs font-semibold cursor-pointer"
+                          className="min-h-[44px] inline-flex items-center justify-center px-3 py-2.5 rounded-xl nexus-btn-secondary text-xs font-semibold cursor-pointer"
                         >
                           Ver programa
                         </button>
@@ -592,7 +572,7 @@ export function HomePage({
                             href={directCheckoutUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold"
+                            className="min-h-[44px] inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold"
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
                             Comprar ahora
@@ -601,23 +581,13 @@ export function HomePage({
                           <button
                             type="button"
                             onClick={() => handleBuyCourse(course.id)}
-                            className="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
+                            className="min-h-[44px] inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
                             Comprar ahora
                           </button>
                         )}
                       </div>
-
-                        <a
-                          href={waCourseUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-medium text-[#60A5FA] hover:text-[#FFFFFF] bg-[#0E1422] border border-[#243049] transition-colors"
-                        >
-                          <WhatsAppIcon className="w-3.5 h-3.5" />
-                          Contactar por WhatsApp
-                        </a>
                     </div>
                   </div>
                 </motion.article>
@@ -648,7 +618,7 @@ export function HomePage({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { step: '01', title: 'Explorar programas', desc: 'Revisa los 11 programas oficiales ($250 MXN c/u) y sus temarios.' },
+              { step: '01', title: 'Explorar programas', desc: `Revisa los ${COURSES.length} programas oficiales ($250 MXN c/u), su vista previa y flashcards demo.` },
               { step: '02', title: 'Elegir un curso', desc: 'Selecciona el programa que mejor se adapte a tus metas actuales.' },
               { step: '03', title: 'Iniciar sesión con Google', desc: 'Accede en un clic sin crear contraseñas ni formularios locales.' },
               { step: '04', title: 'Realizar el pago', desc: 'Paga con tarjeta o transferencia vía proveedor externo o WhatsApp.' },
@@ -656,15 +626,15 @@ export function HomePage({
               {
                 step: '06',
                 title: 'Completar y obtener constancia',
-                desc: 'Avanza a tu ritmo 100 % autogestivo, aprueba el cuestionario final y descarga tu constancia PDF.',
+                desc: 'Avanza a tu ritmo 100 % autogestivo, repasa con flashcards, aprueba el cuestionario final y descarga tu constancia PDF.',
               },
             ].map((item, i) => (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, y: 14 }}
+                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.35, delay: i * 0.05, ease: NEXUS_EASE }}
+                viewport={{ once: true, amount: 0.01 }}
+                transition={{ duration: 0.28, delay: i * 0.04, ease: NEXUS_EASE }}
                 className="nexus-surface rounded-2xl p-5 space-y-2"
               >
                 <span className="font-mono-tabular text-xs font-bold text-[#F87171]">

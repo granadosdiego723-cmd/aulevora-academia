@@ -205,53 +205,74 @@ async function performUserProfileSync(user: User): Promise<void> {
   const path = `users/${user.uid}`;
   const ref = doc(db, 'users', user.uid);
   const displayName = sanitizeText(
-    user.displayName || user.email.split('@')[0] || 'Aspirante',
+    user.displayName || user.email.split('@')[0] || 'Estudiante',
     120
   );
-  const email = sanitizeText(user.email, 160);
+  const email = sanitizeText(user.email, 160).toLowerCase();
   const photoURL = user.photoURL ? sanitizeText(user.photoURL, 500) : '';
   const isVerifiedOwner =
-    user.emailVerified === true && email.trim().toLowerCase() === AUTHORIZED_OWNER_EMAIL;
+    user.emailVerified === true && email === AUTHORIZED_OWNER_EMAIL;
   const initialRole: UserRole = isVerifiedOwner ? 'SUPER_ADMIN' : 'STUDENT';
 
   const applyUpdateForExisting = async (existingData: Record<string, unknown>) => {
+    const missingUid = typeof existingData.uid !== 'string' || existingData.uid !== user.uid;
+    const missingCreatedAt = !(existingData.createdAt instanceof Timestamp);
+    const missingRoleOrStatus =
+      typeof existingData.role !== 'string' || typeof existingData.status !== 'string';
     const needsOwnerHeal =
       isVerifiedOwner &&
       (existingData.role !== 'SUPER_ADMIN' || existingData.status !== 'active');
 
-    if (needsOwnerHeal) {
-      await updateDoc(ref, {
-        displayName,
-        email,
-        photoURL,
-        role: 'SUPER_ADMIN',
-        status: 'active',
-        updatedAt: serverTimestamp(),
-      });
-    } else if (typeof existingData.role === 'string' && typeof existingData.status === 'string') {
-      const unchanged =
-        existingData.displayName === displayName &&
-        existingData.email === email &&
-        (existingData.photoURL ?? '') === photoURL;
-      if (unchanged) {
-        return;
-      }
-      await updateDoc(ref, {
-        displayName,
-        email,
-        photoURL,
-        updatedAt: serverTimestamp(),
-      });
-    } else {
-      await updateDoc(ref, {
-        displayName,
-        email,
-        photoURL,
-        role: initialRole,
-        status: 'active',
-        updatedAt: serverTimestamp(),
-      });
+    const basePatch: Record<string, unknown> = {
+      displayName,
+      email,
+      photoURL,
+      updatedAt: serverTimestamp(),
+    };
+    if (missingUid) {
+      basePatch.uid = user.uid;
     }
+    if (missingCreatedAt) {
+      basePatch.createdAt = serverTimestamp();
+    }
+
+    if (needsOwnerHeal) {
+      await setDoc(
+        ref,
+        {
+          ...basePatch,
+          role: 'SUPER_ADMIN',
+          status: 'active',
+        },
+        { merge: true }
+      );
+      return;
+    }
+
+    if (missingRoleOrStatus) {
+      await setDoc(
+        ref,
+        {
+          ...basePatch,
+          role: initialRole,
+          status: 'active',
+        },
+        { merge: true }
+      );
+      return;
+    }
+
+    const unchanged =
+      !missingUid &&
+      !missingCreatedAt &&
+      existingData.displayName === displayName &&
+      String(existingData.email ?? '').toLowerCase() === email &&
+      (existingData.photoURL ?? '') === photoURL;
+    if (unchanged) {
+      return;
+    }
+
+    await setDoc(ref, basePatch, { merge: true });
   };
 
   try {
@@ -260,18 +281,22 @@ async function performUserProfileSync(user: User): Promise<void> {
       await applyUpdateForExisting(existingSnap.data());
     } else {
       try {
-        await setDoc(ref, {
-          uid: user.uid,
-          displayName,
-          email,
-          photoURL,
-          role: initialRole,
-          status: 'active',
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
+        await setDoc(
+          ref,
+          {
+            uid: user.uid,
+            displayName,
+            email,
+            photoURL,
+            role: initialRole,
+            status: 'active',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          },
+          { merge: true }
+        );
       } catch (createErr) {
-        // Recover cleanly if another tab/callback created the profile in the same moment
+        // Recover cleanly if another tab/callback or backend session created the profile in the same moment
         const serverSnap = await getDocFromServer(ref).catch(() => null);
         if (serverSnap && serverSnap.exists()) {
           await applyUpdateForExisting(serverSnap.data());
@@ -281,6 +306,7 @@ async function performUserProfileSync(user: User): Promise<void> {
       }
     }
   } catch (error) {
+    syncedProfileSignatures.delete(user.uid);
     handleFirestoreError(error, OperationType.WRITE, path);
   }
 }
@@ -697,7 +723,7 @@ export async function getPlatformSettings(): Promise<PlatformSettingsRecord> {
         admissionsOpen: true,
         facultyPublishingEnabled: true,
         governanceNotice:
-          'Catálogo oficial AULEVORA (11 programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.',
+          'Catálogo oficial AULEVORA (13 programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.',
         updatedBy: 'Sin modificar aún',
         updatedAt: null,
       };

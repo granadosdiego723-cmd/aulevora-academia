@@ -109,15 +109,22 @@ El egresado de **Marketing Digital para Principiantes (`AU-BI-103`)** cuenta con
 
 ## 9. Requisitos técnicos
 
-Para cursar el programa completo y elaborar la evaluación final sin costos obligatorios se requiere únicamente:
+### Requisitos mínimos indispensables
 
-- **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible consultar las lecturas desde teléfono inteligente, aunque se recomienda computadora para elaborar las hojas de cálculo y la evaluación final).
+Para cursar y acreditar `AU-BI-103` sin costos obligatorios ni presupuesto publicitario se requiere únicamente:
+
+- **Conocimientos previos:** Ninguno en marketing, publicidad digital ni programación; basta con manejo básico de correo electrónico, navegación web y lectura en español.
+- **Dispositivo:** Computadora de escritorio, portátil o tableta (también es posible consultar las lecturas y flashcards desde teléfono inteligente, aunque se recomienda computadora para practicar con hojas de cálculo y tableros de KPIs).
+- **Conexión a internet:** Estable para estudiar los módulos en línea, repasar con flashcards, presentar evaluaciones y consultar herramientas gratuitas.
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
-- **Suite ofimática gratuita:** Google Docs y Google Sheets, LibreOffice, o equivalente para redactar documentos y crear calendarios y tableros de KPIs.
-- **Cuentas opcionales en herramientas con acceso gratuito** (verificadas al 2026-12-26; los límites y condiciones vigentes deben confirmarse en los portales oficiales de cada proveedor):
-  - **Totalmente gratuitas para uso estándar:** Google Business Profile, Google Search Console, Google Analytics 4 (versión estándar), Meta Business Suite (gestión orgánica), Campaign URL Builder.
-  - **Modelo *freemium* (capa gratuita disponible + planes de pago opcionales):** Canva (diseño básico), Mailchimp o Brevo (exploración de email marketing con consentimiento).
-  - **No obligatorias y sin gasto requerido:** Google Ads y Meta Ads se estudian a nivel conceptual y de diseño de campaña piloto; el estudiante **no** necesita ingresar tarjetas bancarias ni pagar anuncios.
+- **Costo adicional obligatorio:** **$0 MXN** (no necesitas ingresar tarjetas bancarias, pagar anuncios ni contratar software comercial).
+
+### Herramientas recomendadas (gratuitas y opcionales)
+
+- **Suite ofimática gratuita:** Google Docs y Google Sheets, LibreOffice o equivalente para redactar estrategias, calendarios editoriales y tableros de KPIs.
+- **Plataformas gratuitas de uso estándar (verificadas al 2026-12-26):** Google Business Profile, Google Search Console, Google Analytics 4 (versión estándar), Meta Business Suite (gestión orgánica) y Campaign URL Builder.
+- **Modelo *freemium* opcional (capa gratuita disponible):** Canva (diseño básico), Mailchimp o Brevo (exploración de email marketing con consentimiento).
+- **Estudio conceptual sin gasto:** Google Ads y Meta Ads se revisan a nivel estratégico y de planeación piloto; no se exige inversión económica alguna.
 
 ---
 
@@ -133,7 +140,7 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 | **4** | **Fundamentos de SEO e Introducción al Email Marketing** | 4.1 Fundamentos de SEO: rastreo, indexación y contenido útil<br>4.2 SEO local y visibilidad orgánica gratuita<br>4.3 Email marketing: permiso expreso, estructura y marco legal en México | L4.1: 30 min · L4.2: 25 min · L4.3: 30 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **5** | **Publicidad Digital: Conceptos Básicos y Ecosistema de Pauta** | 5.1 Tráfico orgánico vs. pagado y lógica de subasta publicitaria<br>5.2 Anuncios en buscadores (SEM) y redes sociales: objetivos y formatos<br>5.3 Presupuesto piloto, segmentación responsable y veracidad publicitaria | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **6** | **Métricas, Análisis de Resultados y Diseño de Estrategia Básica** | 6.1 KPIs y métricas esenciales: alcance, impresiones, CTR, apertura y conversión<br>6.2 Análisis de resultados, Google Analytics 4 y parámetros UTM<br>6.3 Integración de un Plan Básico de Marketing Digital | L6.1: 30 min · L6.2: 30 min · L6.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **Total** | **6 módulos · 18 lecciones** | **6 actividades prácticas · 6 evaluaciones de módulo · 1 examen diagnóstico · 1 la evaluación final · 1 examen final** | **720 minutos lectivos estructurados** | **12 h** |
+| **Total** | **6 módulos · 18 lecciones** | **6 actividades prácticas · 6 evaluaciones modulares · Flashcards de Repaso Activo · Evaluación final** | **720 minutos lectivos estructurados** | **12 h** |
 
 ---
 
@@ -143,8 +150,8 @@ El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Di
 
 | Componente | Descripción | Requisito / Peso en avance |
 |---|---|---|
-| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
-| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas, cuestionarios modulares y **Flashcards de Repaso Activo**). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y práctica integradora opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
 | **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
 | **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
@@ -178,9 +185,9 @@ Utiliza esta lista de verificación para registrar tu avance autogestivo:
 | **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
 | **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
 | **Módulo 6** | Lecciones 6.1–6.3 · Actividad práctica · Evaluación M6 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
-| **Cierre** | la evaluación final (Plan Básico de Marketing Digital) | ___/___/20__ | ___ / 100 (40 %) | |
-| **Cierre** | Examen Final Integrador (20 reactivos) | ___/___/20__ | ___ / 20 | |
-| **Resultado** | **Calificación final integrada (mínima propuesta: 70/100)** | ___/___/20__ | **___ / 100** | |
+| **Repaso activo** | Flashcards de Repaso Activo del programa | ___/___/20__ | Formativo | |
+| **Evaluación final** | Cuestionario integrador en servidor (10 reactivos) | ___/___/20__ | ___ / 10 (mín. 7/10) | |
+| **Acreditación** | **Constancia Digital Oficial AULEVORA (80 % módulos + 20 % evaluación)** | ___/___/20__ | **100 %** | |
 
 ---
 

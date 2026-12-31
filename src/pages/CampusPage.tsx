@@ -50,7 +50,7 @@ import {
 } from '../components/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
 import { updateProfile } from 'firebase/auth';
-import { doc, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import {
   cancelEnrollmentApplication,
   db,
@@ -58,6 +58,7 @@ import {
   listStudentAuthorizedCourses,
   listUserContactInquiries,
   listUserEnrollments,
+  syncUserProfile,
 } from '../services/firebase';
 import {
   listCourseAssessments,
@@ -156,10 +157,15 @@ export function CampusPage({
     setFeedbackMsg(null);
     try {
       await updateProfile(user, { displayName: trimmed });
-      await updateDoc(doc(db, 'users', user.uid), {
-        displayName: trimmed,
-        updatedAt: serverTimestamp(),
-      });
+      await syncUserProfile(user).catch(() => undefined);
+      await setDoc(
+        doc(db, 'users', user.uid),
+        {
+          displayName: trimmed,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
       await refreshSession();
       setFeedbackMsg(
         'Nombre completo guardado en tu perfil. Tus próximas constancias se emitirán con este nombre.'
@@ -177,29 +183,49 @@ export function CampusPage({
     setLoading(true);
     setErrorMsg(null);
     try {
-      const [
-        authList,
-        salesList,
-        enrList,
-        inqList,
-        certList,
-        apiCerts,
-        memList,
-        payList,
-        invList,
-        progList,
-      ] = await Promise.all([
+      const results = await Promise.allSettled([
         listStudentAuthorizedCourses(user.uid),
-        listUserSalesRequests(user.uid).catch(() => []),
+        listUserSalesRequests(user.uid),
         listUserEnrollments(user.uid),
         listUserContactInquiries(user.uid),
-        listUserCertificates(user.uid).catch(() => []),
-        fetchMyCertificatesApi().catch(() => []),
+        listUserCertificates(user.uid),
+        fetchMyCertificatesApi(),
         listUserMemberships(user.uid),
         listUserPayments(user.uid),
         user.email ? listPendingInvitationsForEmail(user.email) : Promise.resolve([]),
         listAllStudentCourseProgress(user.uid),
       ]);
+
+      const [
+        authRes,
+        salesRes,
+        enrRes,
+        inqRes,
+        certRes,
+        apiCertsRes,
+        memRes,
+        payRes,
+        invRes,
+        progRes,
+      ] = results;
+
+      const authList = authRes.status === 'fulfilled' ? authRes.value : [];
+      const salesList = salesRes.status === 'fulfilled' ? salesRes.value : [];
+      const enrList = enrRes.status === 'fulfilled' ? enrRes.value : [];
+      const inqList = inqRes.status === 'fulfilled' ? inqRes.value : [];
+      const certList = certRes.status === 'fulfilled' ? certRes.value : [];
+      const apiCerts = apiCertsRes.status === 'fulfilled' ? apiCertsRes.value : [];
+      const memList = memRes.status === 'fulfilled' ? memRes.value : [];
+      const payList = payRes.status === 'fulfilled' ? payRes.value : [];
+      const invList = invRes.status === 'fulfilled' ? invRes.value : [];
+      const progList = progRes.status === 'fulfilled' ? progRes.value : [];
+
+      if (authRes.status === 'rejected' || progRes.status === 'rejected') {
+        setErrorMsg(
+          'No se pudo sincronizar todo tu avance desde la nube. Recarga la página o intenta de nuevo en unos segundos.'
+        );
+      }
+
       const activeAuth = authList.filter((item) => item.status === 'active');
       setAuthorizedCourses(activeAuth);
       setSalesRequests(salesList);
@@ -1285,7 +1311,7 @@ export function CampusPage({
                     onClick={() => onNavigate('catalogo')}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                   >
-                    Explorar los 11 programas ($250 MXN)
+                    Explorar los 13 programas ($250 MXN)
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </section>
@@ -1511,7 +1537,7 @@ export function CampusPage({
                         onClick={() => onNavigate('catalogo')}
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                       >
-                        Explorar los 11 programas ($250 MXN)
+                        Explorar los 13 programas ($250 MXN)
                         <ArrowRight className="w-4 h-4" />
                       </button>
                       <a

@@ -19,7 +19,7 @@
 | **Nombre del curso** | Creación de Videos con Inteligencia Artificial |
 | **Nivel** | AULEVORA 01 STARTER |
 | **Modalidad** | Autogestiva y en línea (educación continua sin RVOE) |
-| **Duración total** | 10 horas (5 módulos × 2 horas; 15 lecciones) |
+| **Duración total** | 12 horas (6 módulos × 2 horas; 18 lecciones) |
 | **Cuota de referencia institucional** | $250 MXN (educación continua) |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
@@ -38,13 +38,13 @@
 2. **Aplicar:** Trasladar los principios a ejercicios estructurados de guion, storyboard, diseño de personajes, generación controlada de clips y edición básica utilizando herramientas accesibles.
 3. **Crear:** Integrar los aprendizajes en un entregable tangible y original: un **Video Corto Terminado** (30 a 60 segundos) respaldado por su guion, escenas, diseño sonoro, subtítulos accesibles y exportación lista para publicación en formato vertical (9:16) u horizontal (16:9).
 
-Articulado de manera interdisciplinaria entre **AULEVORA Media & Production** y **AULEVORA & Technology**, el curso **AU-AV-101: Creación de Videos con Inteligencia Artificial** abre la ruta **AULEVORA 01 STARTER** para personas que desean producir piezas audiovisuales claras, coherentes y éticas combinando criterio humano con herramientas generativas modernas.
+Articulado de manera interdisciplinaria entre **AULEVORA Media & Production** y **AULEVORA AI & Technology**, el curso **AU-AV-101: Creación de Videos con Inteligencia Artificial** abre la ruta **AULEVORA 01 STARTER** para personas que desean producir piezas audiovisuales claras, coherentes y éticas combinando criterio humano con herramientas generativas modernas.
 
 ---
 
 ## 3. Descripción del curso
 
-**Creación de Videos con Inteligencia Artificial (`AU-AV-101`)** es un curso autogestivo en línea de **10 horas** diseñado para principiantes sin experiencia previa en cine, edición profesional ni herramientas de inteligencia artificial. A lo largo de **5 módulos** y **15 lecciones**, el estudiante recorre de forma ordenada todo el flujo de producción audiovisual asistida por IA: desde comprender cómo funcionan los sistemas generativos de imagen y video —incluyendo sus alcances y limitaciones reales—, hasta escribir un guion breve, dibujar un storyboard funcional, diseñar personajes y escenarios con coherencia visual, dirigir secuencias en movimiento, detectar artefactos visuales, montar los clips en un editor tradicional, integrar voz, música y subtítulos accesibles, y exportar el video en el formato adecuado para su canal de publicación.
+**Creación de Videos con Inteligencia Artificial (`AU-AV-101`)** es un curso autogestivo en línea de **12 horas** diseñado para principiantes sin experiencia previa en cine, edición profesional ni herramientas de inteligencia artificial. A lo largo de **6 módulos** y **18 lecciones**, el estudiante recorre de forma ordenada todo el flujo de producción audiovisual asistida por IA: desde comprender cómo funcionan los sistemas generativos de imagen y video —incluyendo sus alcances y limitaciones reales—, hasta escribir un guion breve, dibujar un storyboard funcional, diseñar personajes y escenarios con coherencia visual, dirigir secuencias en movimiento, detectar artefactos visuales, montar los clips en un editor tradicional, integrar voz, música y subtítulos accesibles, exportar el video y optimizar su distribución multiplataforma con lectura de métricas y criterios éticos vigentes.
 
 A diferencia de tutoriales centrados en trucos pasajeros de una sola aplicación, este curso enseña **principios transferibles de dirección audiovisual y producción asistida por IA**. Las plataformas cambian de interfaz, funciones y condiciones de acceso con rapidez; por ello, el programa distingue de forma neutral entre capas gratuitas y planes de pago sin prometer cuotas fijas ni funciones inexistentes, y entrena el criterio humano para planificar, revisar continuidad, editar con ritmo y publicar con responsabilidad.
 
@@ -110,22 +110,27 @@ El egresado de **Creación de Videos con Inteligencia Artificial (`AU-AV-101`)**
 
 ## 9. Requisitos técnicos
 
-El curso está diseñado para que los principios y actividades prácticas opcionales puedan completarse **sin contratar suscripciones de pago obligatorias**, aprovechando software gratuito y, cuando se usen plataformas en la nube, sus capas gratuitas vigentes o métodos alternativos con imágenes animadas (*ken burns* / cámara en editor).
+### Requisitos mínimos indispensables
 
-- **Equipo:** Computadora portátil o de escritorio (recomendada para editar con comodidad) o teléfono inteligente/tableta con conexión estable a internet y al menos 2 GB de espacio libre para archivos temporales de video.
+Para cursar y acreditar `AU-AV-101` **sin contratar suscripciones de pago obligatorias** se requiere únicamente:
+
+- **Conocimientos previos:** Ninguno en cine, edición profesional ni herramientas de IA; basta con manejo básico de archivos, navegación web y lectura en español.
+- **Dispositivo:** Computadora portátil o de escritorio (recomendada para editar con comodidad) o teléfono inteligente/tableta con al menos **2 GB de espacio libre** para archivos temporales de video.
+- **Conexión a internet:** Estable para estudiar los módulos en línea, usar flashcards de repaso activo, presentar evaluaciones y acceder a herramientas gratuitas.
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
-- **Herramientas de planificación (gratuitas):** Procesador de textos (Google Docs, LibreOffice Writer) y libreta física o pizarra digital simple para storyboards.
-- **Herramientas de edición y audio (opciones gratuitas o *freemium*):**
-  - **Edición de video:** DaVinci Resolve (versión gratuita para escritorio), CapCut (versión gratuita con funciones *Pro* opcionales de pago), Microsoft Clipchamp (capa gratuita + plan de pago) o editores de código abierto como Shotcut u OpenShot.
-  - **Grabación y limpieza básica de audio:** Micrófono de computadora o teléfono celular + Audacity (gratuito y de código abierto).
-  - **Música y efectos libres de derechos:** Bibliotecas con licencias abiertas claras (como YouTube Audio Library o repositorios con licencias Creative Commons verificadas).
-- **Herramientas de generación de imagen, video y voz con IA (distinción neutral):**
-  - Existen múltiples servicios en el mercado bajo modelo **freemium** (capa gratuita con límites diarios/mensuales, colas de espera, resolución reducida o marca de agua) y **planes de pago** (mayor volumen, mayor resolución o funciones avanzadas).
-  - *Política editorial de AULEVORA — Academia Digital:* No prometemos precios, cuotas de créditos ni funciones específicas de plataformas externas porque cambian con frecuencia. Verifica siempre las condiciones vigentes y derechos de uso en el portal oficial de la herramienta que decidas utilizar. Si en algún momento una capa gratuita limita la generación de video en movimiento, el curso enseña cómo mantener el flujo completo animando tus fotogramas clave (*keyframes*) dentro del editor de video.
+- **Audio básico:** Audífonos convencionales y micrófono de computadora o celular (para narración o revisión de sonido opcional).
+- **Costo adicional obligatorio:** **$0 MXN** (aprovechando software gratuito, capas gratuitas vigentes o animación de fotogramas clave en editor).
+
+### Herramientas recomendadas (gratuitas y opcionales)
+
+- **Planificación (gratuitas):** Procesador de textos (Google Docs, LibreOffice Writer) y libreta física o pizarra digital simple para storyboards.
+- **Edición de video:** DaVinci Resolve (versión gratuita para escritorio), CapCut (versión gratuita con funciones *Pro* opcionales de pago), Microsoft Clipchamp (capa gratuita + plan de pago) o editores de código abierto como Shotcut u OpenShot.
+- **Audio y música libre de derechos:** Audacity (gratuito y de código abierto), YouTube Audio Library o repositorios con licencias Creative Commons verificadas.
+- **Generación de imagen, video y voz con IA (distinción neutral):** Existen múltiples servicios bajo modelo **freemium** (capa gratuita con límites diarios/mensuales, colas de espera, resolución reducida o marca de agua) y **planes de pago**. *Política editorial de AULEVORA — Academia Digital:* No prometemos cuotas ni funciones fijas de plataformas externas porque cambian con frecuencia; verifica siempre las condiciones vigentes en el portal oficial. Si una capa gratuita limita la generación en movimiento, el curso enseña a mantener el flujo animando fotogramas clave (*keyframes*) en el editor.
 
 ---
 
-## 10. Mapa curricular de 5 módulos (10 horas)
+## 10. Mapa curricular de 6 módulos (12 horas)
 
 Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuidas en **3 lecciones** (85 minutos en total), **1 actividad práctica** (20 minutos) y **1 evaluación de módulo** (15 minutos).
 
@@ -136,7 +141,8 @@ Cada módulo tiene una duración exacta de **2 horas (120 minutos)**, distribuid
 | **3** | **Creación de imágenes y personajes** | 3.1 Diseño de personajes con rasgos claros y repetibles<br>3.2 Construcción de ambientes, escenarios y dirección artística<br>3.3 Referencias visuales, *keyframes* y consistencia entre escenas | L3.1: 30 min · L3.2: 30 min · L3.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **4** | **Generación de video** | 4.1 Instrucciones efectivas para generar secuencias en movimiento<br>4.2 Movimiento de cámara, acción de personajes, iluminación y composición<br>4.3 Revisión de artefactos, control de calidad y organización de clips | L4.1: 30 min · L4.2: 30 min · L4.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **5** | **Edición y publicación** | 5.1 Montaje audiovisual, ritmo, cortes y coherencia visual<br>5.2 Música, sonido, narración y subtítulos accesibles<br>5.3 Formatos verticales y horizontales, exportación y presentación final | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **Total** | **5 módulos · 15 lecciones** | **5 actividades prácticas · 5 evaluaciones de módulo · 1 examen diagnóstico · 1 la evaluación final · 1 examen final** | **600 minutos lectivos estructurados** | **10 h** |
+| **6** | **Distribución Multiplataforma, Analítica de Retención y Flujo Profesional con IA** | 6.1 Estrategia de distribución multiplataforma y empaquetado audiovisual<br>6.2 Lectura de métricas de retención e iteración creativa basada en evidencia<br>6.3 Propiedad intelectual, transparencia en medios sintéticos y flujo profesional sostenible | L6.1: 30 min · L6.2: 30 min · L6.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
+| **Total** | **6 módulos · 18 lecciones** | **6 actividades prácticas · 6 evaluaciones modulares · Flashcards de Repaso Activo · Evaluación final** | **720 minutos lectivos estructurados** | **12 h** |
 
 ---
 
@@ -146,8 +152,8 @@ El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Di
 
 | Componente | Descripción | Requisito / Peso en avance |
 |---|---|---|
-| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
-| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas, cuestionarios modulares y **Flashcards de Repaso Activo**). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y práctica integradora opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
 | **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
 | **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
@@ -179,15 +185,16 @@ Utiliza esta lista de verificación para registrar tu avance autogestivo:
 | **Módulo 3** | Lecciones 3.1–3.3 · Actividad práctica · Evaluación M3 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
 | **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
 | **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Cierre** | la evaluación final (Video Corto Terminado + Guion + Ficha) | ___/___/20__ | ___ / 100 (40 %) | |
-| **Cierre** | Examen Final Integrador (20 reactivos) | ___/___/20__ | ___ / 20 | |
-| **Resultado** | **Calificación final integrada (mínima propuesta: 70/100)** | ___/___/20__ | **___ / 100** | |
+| **Módulo 6** | Lecciones 6.1–6.3 · Actividad práctica · Evaluación M6 | ___/___/20__ | Act: ___ · Eval: ___/6 | |
+| **Repaso activo** | Flashcards de Repaso Activo del programa | ___/___/20__ | Formativo | |
+| **Evaluación final** | Cuestionario integrador en servidor (10 reactivos) | ___/___/20__ | ___ / 10 (mín. 7/10) | |
+| **Acreditación** | **Constancia Digital Oficial AULEVORA (80 % módulos + 20 % evaluación)** | ___/___/20__ | **100 %** | |
 
 ---
 
 ## 14. Resumen académico del curso
 
-**Creación de Videos con Inteligencia Artificial (`AU-AV-101`)** ofrece una formación introductoria de **10 horas**, clara y transferible, que coloca el criterio audiovisual humano en el centro de la producción asistida por IA. A lo largo de sus cinco módulos, el estudiante avanza desde la comprensión honesta de qué pueden y qué no pueden hacer las herramientas generativas actuales, hasta la escritura de guiones breves, la creación de storyboards, la consistencia de personajes y escenarios, la dirección de secuencias en movimiento, la revisión de artefactos, el montaje con sonido y subtítulos accesibles, y la exportación final en formato vertical u horizontal. Al concluir, el estudiante no solo habrá evitado depender de modas tecnológicas efímeras, sino que habrá producido un **video corto terminado** con método profesional y criterio ético.
+**Creación de Videos con Inteligencia Artificial (`AU-AV-101`)** ofrece una formación introductoria de **12 horas** (6 módulos, 18 lecciones), clara y transferible, que coloca el criterio audiovisual humano en el centro de la producción asistida por IA. A lo largo de sus seis módulos, el estudiante avanza desde la comprensión honesta de qué pueden y qué no pueden hacer las herramientas generativas actuales, hasta la escritura de guiones breves, la creación de storyboards, la consistencia de personajes y escenarios, la dirección de secuencias en movimiento, la revisión de artefactos, el montaje con sonido y subtítulos accesibles, la exportación final y la distribución multiplataforma con lectura de retención y criterio ético.
 
 ---
 

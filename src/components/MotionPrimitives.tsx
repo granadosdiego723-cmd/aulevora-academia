@@ -186,17 +186,22 @@ export function MaskedEditorialHeading({
       setRevealed(true);
       return;
     }
+    const fallbackTimer = window.setTimeout(() => setRevealed(true), 480);
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setRevealed(true);
+          window.clearTimeout(fallbackTimer);
           observer.disconnect();
         }
       },
-      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, [prefersReduced, as]);
 
   if (prefersReduced) {
@@ -206,9 +211,9 @@ export function MaskedEditorialHeading({
   return (
     <div ref={wrapperRef} className="overflow-hidden">
       <motion.div
-        initial={{ y: 28, opacity: 0 }}
-        animate={revealed ? { y: 0, opacity: 1 } : { y: 28, opacity: 0 }}
-        transition={{ duration: 0.58, delay, ease: NEXUS_EASE }}
+        initial={{ y: 20, opacity: 0 }}
+        animate={revealed ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
+        transition={{ duration: 0.34, delay: Math.min(delay, 0.14), ease: NEXUS_EASE }}
       >
         <Tag className={className}>{children}</Tag>
       </motion.div>
@@ -335,8 +340,8 @@ export function AnimatedDividerLine({
       aria-hidden="true"
       initial={{ scaleX: 0, opacity: 0.25 }}
       whileInView={{ scaleX: 1, opacity: 1 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.65, ease: NEXUS_EASE }}
+      viewport={{ once: true, amount: 0.01, margin: '0px 0px 100px 0px' }}
+      transition={{ duration: 0.35, ease: NEXUS_EASE }}
       className={`h-px w-full origin-center ${className}`}
       style={style}
     />

@@ -13,7 +13,7 @@
 | :--- | :--- |
 | **Institución** | AULEVORA — Academia Digital |
 | **Eslogan institucional** | Aprende. Desarrolla. Transforma. |
-| **Escuela** | AULEVORA & TECHNOLOGY |
+| **Escuela** | AULEVORA AI & TECHNOLOGY |
 | **Colección** | Primera Colección Académica |
 | **Código del curso** | `AU-AI-101` |
 | **Nombre del curso** | Introducción a la Inteligencia Artificial desde Cero |
@@ -32,7 +32,7 @@
 
 **AULEVORA — Academia Digital** nace con la misión de *"Crear nuevas generaciones con bases en nuevas tecnologías capaces de enfrentar los retos actuales del siglo XXI"*. Bajo el lema **Aprende. Desarrolla. Transforma.**, la academia diseña materiales formativos accesibles, rigurosos y orientados a la práctica, pensados para personas que desean construir criterio tecnológico sólido desde el nivel inicial.
 
-Dentro de la escuela **AULEVORA & TECHNOLOGY**, el curso **AU-AI-101: Introducción a la Inteligencia Artificial desde Cero** constituye la puerta de entrada a la alfabetización en inteligencia artificial (IA). Su enfoque educativo articula el método institucional **Aprender → Aplicar → Crear** con los marcos internacionales contemporáneos de competencias en IA (UNESCO, 2024; Microsoft Learn, s.f.), priorizando la comprensión clara y no antropomórfica de cómo funcionan los sistemas actuales, su uso responsable y la agencia humana en la toma de decisiones.
+Dentro de la escuela **AULEVORA AI & TECHNOLOGY**, el curso **AU-AI-101: Introducción a la Inteligencia Artificial desde Cero** constituye la puerta de entrada a la alfabetización en inteligencia artificial (IA). Su enfoque educativo articula el método institucional **Aprender → Aplicar → Crear** con los marcos internacionales contemporáneos de competencias en IA (UNESCO, 2024; Microsoft Learn, s.f.), priorizando la comprensión clara y no antropomórfica de cómo funcionan los sistemas actuales, su uso responsable y la agencia humana en la toma de decisiones.
 
 > **Transparencia académica:** Programa de formación continua 100 % en línea y autogestivo de AULEVORA — Academia Digital. No cuenta con Reconocimiento de Validez Oficial de Estudios (RVOE), acreditación oficial ni reconocimiento externo.
 
@@ -44,7 +44,7 @@ Dentro de la escuela **AULEVORA & TECHNOLOGY**, el curso **AU-AI-101: Introducci
 
 A lo largo de seis módulos progresivos (tres lecciones por módulo, 18 lecciones en total), el estudiante transita desde la diferenciación entre programación tradicional, automatización e inteligencia artificial hasta los fundamentos de datos, algoritmos, modelos, aprendizaje automático (*Machine Learning*), aprendizaje profundo (*Deep Learning*) e inteligencia artificial generativa. En la segunda mitad del curso, el participante desarrolla habilidades prácticas en ingeniería de instrucciones (*prompting*), analiza aplicaciones cotidianas reales, aprende a detectar limitaciones como las alucinaciones o confabulaciones (NIST, 2024) e incorpora principios internacionales de privacidad, ética y supervisión humana (UNESCO, 2021; OECD, 2019/2024; NIST, 2023).
 
-El recorrido culmina con un **la evaluación final práctico**, diseñado para completarse sin herramientas de pago obligatorias, en el cual el estudiante diseña, prueba, verifica y documenta un flujo de trabajo responsable asistido por IA para resolver una necesidad real de estudio, organización personal o comunicación.
+El recorrido culmina con **Flashcards de Repaso Activo**, una **práctica integradora opcional** y una **Evaluación final en plataforma**, diseñados para completarse sin herramientas de pago obligatorias, donde el estudiante aplica criterios de verificación, privacidad y supervisión humana en escenarios reales de estudio, organización o comunicación.
 
 ---
 
@@ -109,12 +109,18 @@ Quien complete `AU-AI-101` egresará como un **usuario inicial alfabetizado y cr
 
 ## 9. Requisitos técnicos
 
-Para cursar `AU-AI-101` sin barreras económicas se requiere únicamente:
-- **Dispositivo:** computadora de escritorio, portátil, Chromebook, tableta o teléfono inteligente moderno (se recomienda computadora para mayor comodidad en las prácticas de redacción).
-- **Conexión a internet:** acceso básico para consultar lecturas en línea, verificar fuentes y utilizar versiones gratuitas web de asistentes de IA.
-- **Navegador web actualizado:** Chrome, Firefox, Edge o Safari.
+### Requisitos mínimos indispensables
+
+Para cursar y acreditar `AU-AI-101` sin barreras económicas se requiere únicamente:
+- **Conocimientos previos:** Ninguno en programación ni en matemáticas avanzadas; solo lectura comprensiva en español y uso elemental de navegador web.
+- **Dispositivo:** Computadora de escritorio, portátil, Chromebook, tableta o teléfono inteligente moderno (se recomienda computadora para mayor comodidad en las prácticas de redacción).
+- **Conexión a internet:** Acceso estable para consultar lecturas en línea, usar las flashcards de repaso activo, presentar evaluaciones y verificar fuentes.
+- **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
+- **Costo adicional obligatorio:** **$0 MXN** (no se requieren suscripciones ni software de pago para estudiar ni acreditar el programa).
+
+### Herramientas recomendadas (gratuitas y opcionales)
 - **Editor de texto o cuaderno digital:** LibreOffice Writer, Google Docs, Microsoft Word Online (gratuito), Bloc de notas o cuaderno físico.
-- **Acceso a al menos una herramienta gratuita de IA generativa** (opcionalmente con cuenta gratuita estándar, respetando los términos y edad mínima de cada plataforma), por ejemplo versiones web gratuitas de Google Gemini, ChatGPT, Claude o Microsoft Copilot. *Recomendación práctica:* las características y límites de uso de los planes gratuitos cambian periódicamente según cada proveedor; todas las actividades del curso están diseñadas para poder realizarse dentro del uso básico gratuito o, en ausencia temporal de acceso, mediante análisis estructurado y simulación escrita.
+- **Asistentes de IA generativa en capa gratuita (opcionales):** Versiones web gratuitas de Google Gemini, ChatGPT, Claude o Microsoft Copilot (respetando los términos y edad mínima de cada plataforma). *Nota práctica:* Las funciones y límites de los planes gratuitos cambian periódicamente según cada proveedor; todas las actividades del curso pueden realizarse dentro del uso básico gratuito o mediante análisis estructurado y simulación escrita.
 
 ---
 
@@ -136,8 +142,8 @@ Cada módulo tiene una duración total estimada de **2 horas (120 minutos)**, di
 | **4** | **Inteligencia Artificial Generativa y Modelos de Lenguaje** | Aprender → Aplicar | 4.1 ¿Qué es la IA generativa?<br>4.2 Modelos Grandes de Lenguaje (LLM)<br>4.3 Herramientas actuales gratuitas y multimodalidad | Inteligencia artificial generativa; modelos de lenguaje y herramientas actuales | **2 h** |
 | **5** | **Ingeniería de Instrucciones (Prompts) y Aplicaciones Prácticas** | Aplicar | 5.1 Anatomía de un prompt efectivo<br>5.2 Técnicas esenciales de prompting<br>5.3 Aplicaciones prácticas en estudio y productividad | Ingeniería de instrucciones (prompts); aplicaciones prácticas | **2 h** |
 | **6** | **Limitaciones, Ética, Privacidad y Uso Responsable** | Aplicar → Crear | 6.1 Limitaciones, errores y alucinaciones<br>6.2 Privacidad, datos y seguridad cotidiana<br>6.3 Ética, impacto ambiental y supervisión humana | Limitaciones, errores y alucinaciones; privacidad, ética y uso responsable; preparación del proyecto | **2 h** |
-| **Integración** | **Evaluación diagnóstica, Examen final y la evaluación final** | Crear | *Evaluación transversal integrada en el cierre del curso* | Proyecto práctico con IA sin herramientas de pago obligatorias | *Incluido en seguimiento de cierre* |
-| | | | **TOTAL CURRICULAR** | **6 módulos · 18 lecciones · 6 actividades · 6 cuestionarios · 1 proyecto** | **12 horas** |
+| **Cierre** | **Flashcards de Repaso Activo y Evaluación final** | Crear | *Consolidación activa y evaluación integradora en servidor* | Repaso activo y evaluación situacional sin herramientas de pago obligatorias | *Incluido en seguimiento de cierre* |
+| | | | **TOTAL CURRICULAR** | **6 módulos · 18 lecciones · 6 actividades formativas · 6 cuestionarios · Flashcards · Evaluación final** | **12 horas** |
 
 ---
 
@@ -147,8 +153,8 @@ El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Di
 
 | Componente | Descripción | Requisito / Peso en avance |
 |---|---|---|
-| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
-| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas, cuestionarios modulares y **Flashcards de Repaso Activo**). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y práctica integradora opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
 | **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
 | **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
@@ -183,20 +189,18 @@ Utiliza esta tabla para registrar tu avance autogestivo a lo largo de las 12 hor
 | **Módulo 4:** IA generativa y LLMs | 2 h | [ ] 4.1 [ ] 4.2 [ ] 4.3 | [ ] Completada | [ ] 5 preguntas | ___/___/___ | Act: ___/5 · Eval: ___/5 |
 | **Módulo 5:** Prompts y aplicaciones | 2 h | [ ] 5.1 [ ] 5.2 [ ] 5.3 | [ ] Completada | [ ] 5 preguntas | ___/___/___ | Act: ___/5 · Eval: ___/5 |
 | **Módulo 6:** Limitaciones, ética y privacidad | 2 h | [ ] 6.1 [ ] 6.2 [ ] 6.3 | [ ] Completada | [ ] 5 preguntas | ___/___/___ | Act: ___/5 · Eval: ___/5 |
-| **Examen final integrador** | 25 min | Repaso general | N/A | [ ] 20 preguntas | ___/___/___ | ___ / 20 |
-| **la evaluación final** | Integrado | Guía de proyecto | [ ] Entregado | [ ] Rúbrica (100 pts) | ___/___/___ | ___ / 100 |
+| **Flashcards de Repaso Activo** | 15 min | Repaso de recuperación | [ ] Mazo revisado | Formativo | ___/___/___ | Dominadas: ___ / ___ |
+| **Evaluación final** | 20 min | Cierre integrador | N/A | [ ] 10 preguntas | ___/___/___ | ___ / 10 (mínimo 7/10) |
 
-**Cálculo orientativo de calificación final:**
-- Actividades prácticas (30 %): `(Suma de 6 actividades / 30) × 30` = _____
-- Evaluaciones de módulo (15 %): `(Suma de 6 cuestionarios / 30) × 15` = _____
-- Examen final (15 %): `(Aciertos examen final / 20) × 15` = _____
-- la evaluación final (40 %): `(Puntaje rúbrica / 100) × 40` = _____
-- **Calificación total propuesta:** _____ / 100 *(Meta sugerida: ≥ 70)*
+**Criterio oficial de acreditación en plataforma:**
+- Módulos obligatorios completados (6 módulos): **80 %** del avance total.
+- Evaluación final en servidor (mínimo 7 / 10, intentos ilimitados): **20 %** del avance total.
+- **Emisión automática de Constancia PDF verificable:** al alcanzar el 100 % de avance y aprobar la Evaluación final.
 
 ---
 
 ## 14. Resumen académico del curso
 
-**AU-AI-101: Introducción a la Inteligencia Artificial desde Cero** es un programa introductorio autogestivo de 12 horas perteneciente a la escuela **AULEVORA & TECHNOLOGY** (nivel **AULEVORA 01 STARTER**). Estructurado en **6 módulos y 18 lecciones desarrolladas**, combina fundamentos técnicos claros y verificados con prácticas accesibles sin costo obligatorio.
+**AU-AI-101: Introducción a la Inteligencia Artificial desde Cero** es un programa introductorio autogestivo de 12 horas perteneciente a la escuela **AULEVORA AI & TECHNOLOGY** (nivel **AULEVORA 01 STARTER**). Estructurado en **6 módulos y 18 lecciones desarrolladas**, combina fundamentos técnicos claros y verificados con prácticas accesibles sin costo obligatorio.
 
 Su propuesta pedagógica avanza por el ciclo **Aprender → Aplicar → Crear**: primero construye modelos mentales precisos sobre qué es la IA, los datos, los algoritmos, el aprendizaje automático y los modelos generativos; luego entrena la formulación estructurada de *prompts* y su aplicación en tareas reales; y finalmente consolida hábitos de verificación, privacidad, ética y supervisión humana culminados en un proyecto práctico integrador. Todos sus contenidos se apoyan en fuentes primarias verificadas de organismos internacionales y centros de referencia tecnológica (UNESCO, OECD, NIST, Google, Microsoft, OpenAI, Anthropic y University of Helsinki / MinnaLearn), manteniendo total transparencia sobre su naturaleza de **programa de formación continua sin RVOE ni acreditación oficial externa**.

@@ -144,7 +144,7 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
         </div>
 
         <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#AEB8C6]">
-          <p>© 2026 AULEVORA — Academia Digital · Aprende. Crea. Transforma.</p>
+          <p>© 2027 AULEVORA — Academia Digital · Aprende. Crea. Transforma.</p>
           <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"

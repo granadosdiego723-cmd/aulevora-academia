@@ -1115,10 +1115,10 @@ export function registerFinalCertificationRoutes(
         const studentsOverview = await Promise.all(
           studentsRaw.map(async (u) => {
             const [authDocs, progDocs, attemptDocs] = await Promise.all([
-              firestoreRestList(`users/${u.uid}/authorizedCourses`, rbac.bearerToken, 20).catch(
+              firestoreRestList(`users/${u.uid}/authorizedCourses`, rbac.bearerToken, 30).catch(
                 () => []
               ),
-              firestoreRestList(`users/${u.uid}/courseProgress`, rbac.bearerToken, 20).catch(
+              firestoreRestList(`users/${u.uid}/courseProgress`, rbac.bearerToken, 30).catch(
                 () => []
               ),
               firestoreRestList(`users/${u.uid}/quizAttempts`, rbac.bearerToken, 100).catch(
@@ -1135,7 +1135,7 @@ export function registerFinalCertificationRoutes(
               }));
 
             const progressByInternal = new Map<
-              string,
+              CollectionCourseCode,
               {
                 completedModules: string[];
                 totalModules: number;
@@ -1183,8 +1183,10 @@ export function registerFinalCertificationRoutes(
 
             const studentCerts = certsByUser.get(u.uid) ?? [];
 
+            const seenInternalCodes = new Set<CollectionCourseCode>();
             const programs = activePrograms.map((ap) => {
               const internal = resolveInternalCourseCode(ap.courseCode);
+              if (internal) seenInternalCodes.add(internal);
               const prog = internal ? progressByInternal.get(internal) : undefined;
               const attemptsForProgram = finalAttempts.filter(
                 (att) =>
@@ -1211,6 +1213,33 @@ export function registerFinalCertificationRoutes(
               };
             });
 
+            // Also surface any saved courseProgress not already listed in activePrograms (e.g. SUPER_ADMIN or early activity)
+            for (const [internal, prog] of progressByInternal.entries()) {
+              if (seenInternalCodes.has(internal)) continue;
+              const catalogCourseId = COLLECTION_TO_CATALOG_ID[internal];
+              const catalogCourse = COURSES.find((c) => c.id === catalogCourseId);
+              const attemptsForProgram = finalAttempts.filter(
+                (att) => resolveInternalCourseCode(att.courseCode) === internal
+              );
+              const cert = studentCerts.find(
+                (c) => c.courseId === catalogCourseId || c.collectionCode === internal
+              );
+              programs.push({
+                courseId: catalogCourseId,
+                courseCode: OFFICIAL_AU_CODES[internal],
+                courseTitle: catalogCourse?.title ?? OFFICIAL_AU_CODES[internal],
+                completedModulesCount: prog.completedModules.length,
+                totalModulesCount: prog.totalModules,
+                progressPercent: prog.progressPercent,
+                finalQuizAttemptsCount: attemptsForProgram.length,
+                finalQuizBestScore: prog.finalQuizBestScore,
+                finalQuizPassed:
+                  (prog.finalQuizBestScore ?? 0) >= FINAL_QUIZ_MIN_PASSING_PERCENT,
+                certificate: cert ?? null,
+                lastActivityAt: prog.updatedAt,
+              });
+            }
+
             return {
               uid: u.uid,
               displayName: u.displayName,
@@ -1230,7 +1259,11 @@ export function registerFinalCertificationRoutes(
           students: studentsOverview,
           certificates: allCertificates,
         });
-      } catch {
+      } catch (err) {
+        console.error(
+          '[admin/academic-overview] failed:',
+          err instanceof Error ? err.message : 'unknown'
+        );
         res.status(500).json({
           error: 'No se pudo generar el resumen académico de estudiantes.',
         });

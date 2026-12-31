@@ -1,16 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Clock, Eye, Layers, RotateCcw, Search, ShoppingBag, Sparkles, Wrench } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Clock, Eye, Layers, RotateCcw, Search, ShoppingBag } from 'lucide-react';
 import { ACADEMIC_TRANSPARENCY_NOTICE, COURSES, SCHOOLS } from '../data/academyData';
 import type { Course, SchoolId } from '../types/academy';
 import { CourseVisualBanner } from '../components/MotionPrimitives';
 import { CoursePreviewModal } from '../components/CoursePreviewModal';
-import { WhatsAppIcon } from '../components/WhatsAppIcon';
-import {
-  buildCourseWhatsAppMessage,
-  buildWhatsAppUrl,
-  fetchPublicStoreConfig,
-  type PublicStoreConfig,
-} from '../config/aulevoraConfig';
 
 interface CatalogPageProps {
   initialSchoolFilter?: SchoolId | 'all';
@@ -26,20 +19,6 @@ export function CatalogPage({
   const [searchQuery, setSearchQuery] = useState('');
   const [schoolFilter, setSchoolFilter] = useState<SchoolId | 'all'>(initialSchoolFilter);
   const [previewCourse, setPreviewCourse] = useState<Course | null>(null);
-  const [storeConfig, setStoreConfig] = useState<PublicStoreConfig>({
-    whatsappNumber: '',
-    checkoutLinks: {},
-    generalPaymentLink: null,
-  });
-  const [previewTarget, setPreviewTarget] = useState<{
-    code: string;
-    catalogCourseId: string;
-    title: string;
-  } | null>(null);
-
-  useEffect(() => {
-    void fetchPublicStoreConfig().then(setStoreConfig);
-  }, []);
 
   const filteredCourses = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -67,26 +46,22 @@ export function CatalogPage({
     <div className="bg-[#060913] text-[#F5F7FA] min-h-[calc(100vh-4rem)] py-12 sm:py-16">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
         <header className="nexus-surface rounded-3xl p-6 sm:p-10 space-y-5">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular">
-            <span className="px-3 py-1 rounded-full bg-[#2563EB]/20 text-[#60A5FA] font-semibold border border-[#3B82F6]/35">
-              AULEVORA — ACADEMIA DIGITAL
-            </span>
-            <span className="px-3 py-1 rounded-full bg-[#0E1422] text-[#F5F7FA] border border-[#243049]">
-              100 % ASÍNCRONA
-            </span>
-            <span className="px-3 py-1 rounded-full bg-[#DC2626]/20 text-[#F87171] font-semibold border border-[#EF4444]/35">
-              $250 MXN POR PROGRAMA
-            </span>
-          </div>
+          <p className="text-xs font-mono-tabular text-[#9BA3BE] flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-[#60A5FA] font-semibold">AULEVORA — Academia Digital</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-[#FFFFFF] font-semibold">Edición 2027</span>
+            <span aria-hidden="true">·</span>
+            <span>{COURSES.length} programas 100 % asíncronos</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-[#F87171] font-semibold">$250 MXN pago único</span>
+          </p>
 
           <div className="space-y-2 max-w-3xl">
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FFFFFF] tracking-tight">
-              PROGRAMAS ACADÉMICOS
+              Programas Académicos
             </h1>
             <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
-              Descubre nuevas habilidades, desarrolla tus ideas y transforma tus conocimientos con
-              los programas digitales de AULEVORA. Modalidad 100 % asíncrona, sin horarios fijos ni
-              clases en vivo.
+              Explora nuestros {COURSES.length} programas digitales con Flashcards de Repaso Activo, evaluación automática y constancia PDF verificable. Estudia a tu ritmo, sin horarios fijos ni clases en vivo.
             </p>
           </div>
 
@@ -157,7 +132,7 @@ export function CatalogPage({
               No encontramos programas con ese criterio
             </p>
             <p className="text-sm text-[#C4CAD4]">
-              Prueba otra palabra clave o muestra los 11 programas oficiales de AULEVORA.
+              Prueba otra palabra clave o muestra los {COURSES.length} programas oficiales de AULEVORA.
             </p>
             <button
               type="button"
@@ -165,19 +140,15 @@ export function CatalogPage({
                 setSearchQuery('');
                 setSchoolFilter('all');
               }}
-              className="px-4 py-2 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
             >
-              Ver los 11 programas
+              Ver los {COURSES.length} programas
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {filteredCourses.map((course) => {
               const school = SCHOOLS.find((s) => s.id === course.schoolId);
-              const waUrl = buildWhatsAppUrl(
-                buildCourseWhatsAppMessage(course.title),
-                storeConfig.whatsappNumber
-              );
               return (
                 <article
                   key={course.id}
@@ -201,34 +172,24 @@ export function CatalogPage({
 
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-tabular">
-                        <span className="px-2 py-0.5 rounded-md bg-[#2563EB]/20 text-[#60A5FA] font-semibold border border-[#3B82F6]/30">
-                          {course.code}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-[#0E1422] text-[#C4CAD4] border border-[#243049]">
-                          100 % Asíncrona
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[#34D399] font-medium">
-                          Disponible
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#00E5FF]/10 text-[#67E8F9] border border-[#00E5FF]/25">
-                          <Wrench className="w-2.5 h-2.5" />
-                          Lab interactivo
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#7653D6]/15 text-[#D8B4FE] border border-[#7653D6]/25">
-                          <Sparkles className="w-2.5 h-2.5" />
-                          Eval. automática
-                        </span>
-                      </div>
+                      <p className="text-[11px] font-mono-tabular text-[#9BA3BE] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                        <span className="text-[#60A5FA] font-semibold">{course.code}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>100 % Asíncrona</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#93C5FD]">Flashcards activas</span>
+                      </p>
 
                       <h2 className="font-display text-base font-bold text-[#FFFFFF] leading-snug group-hover:text-[#60A5FA] transition-colors">
                         {course.title}
                       </h2>
 
-                      <p className="text-xs text-[#C4CAD4] leading-relaxed">{course.summary}</p>
+                      <p className="text-xs text-[#C4CAD4] leading-relaxed line-clamp-3">
+                        {course.summary}
+                      </p>
                     </div>
 
-                    <div className="space-y-3 pt-3 border-t border-[#243049] mt-auto">
+                    <div className="space-y-2.5 pt-3 border-t border-[#243049] mt-auto">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#AEB8C6]">
                         <span className="inline-flex items-center gap-1">
                           <Layers className="w-3.5 h-3.5 text-[#60A5FA]" />
@@ -236,63 +197,36 @@ export function CatalogPage({
                         </span>
                         <span className="inline-flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5 text-[#F87171]" />
-                          {course.totalHours} h estimadas
+                          {course.totalHours} h · Eval. automática
                         </span>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => setPreviewCourse(course)}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-semibold transition-all duration-200 cursor-pointer"
+                        className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/14 hover:bg-emerald-500/24 text-emerald-300 border border-emerald-400/35 text-xs font-semibold transition-all duration-200 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
-                        Ver vista previa
+                        Ver vista previa y flashcards
                       </button>
 
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           type="button"
                           onClick={() => onSelectCourse(course.id)}
-                          className="inline-flex items-center justify-center px-3 py-2.5 rounded-xl nexus-btn-secondary text-xs font-semibold cursor-pointer"
+                          className="min-h-[44px] inline-flex items-center justify-center px-3 py-2.5 rounded-xl nexus-btn-secondary text-xs font-semibold cursor-pointer"
                         >
                           Ver programa
                         </button>
                         <button
                           type="button"
                           onClick={() => onStartEnrollment(course.id)}
-                          className="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
+                          className="min-h-[44px] inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                           Comprar ahora
                         </button>
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPreviewTarget({
-                            code: course.code,
-                            catalogCourseId: course.id,
-                            title: course.title,
-                          })
-                        }
-                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-semibold text-[#38BDF8] hover:text-[#FFFFFF] bg-[#0B1428] hover:bg-[#132245] border border-[#38BDF8]/30 hover:border-[#38BDF8]/55 transition-colors cursor-pointer"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        Ver muestra gratis (Lección 1.1)
-                      </button>
-
-                      {waUrl && (
-                        <a
-                          href={waUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-medium text-[#60A5FA] hover:text-[#FFFFFF] bg-[#0E1422] border border-[#243049]"
-                        >
-                          <WhatsAppIcon className="w-3.5 h-3.5" />
-                          Consultar por WhatsApp
-                        </a>
-                      )}
                     </div>
                   </div>
                 </article>

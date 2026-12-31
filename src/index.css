@@ -75,7 +75,7 @@
   body {
     background-color: var(--au-bg);
     color: var(--au-text-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -532,6 +532,38 @@
   animation: au-ambient-drift 18s ease-in-out infinite;
 }
 
+/* ============================================================================
+ * 3D ACTIVE RECALL FLASHCARD FLIP SYSTEM (Responsive Auto-Height Grid + A11y)
+ * ========================================================================== */
+.au-flashcard-scene {
+  perspective: 1200px;
+}
+
+.au-flashcard-inner {
+  display: grid;
+  grid-template-areas: "card";
+  position: relative;
+  width: 100%;
+  min-height: 270px;
+  transform-style: preserve-3d;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.au-flashcard-inner.au-flashcard-flipped {
+  transform: rotateY(180deg);
+}
+
+.au-flashcard-face {
+  grid-area: card;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.au-flashcard-back {
+  transform: rotateY(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -544,6 +576,18 @@
   .au-btn-red:hover,
   .nexus-btn-secondary:hover {
     transform: none !important;
+  }
+  .au-flashcard-inner,
+  .au-flashcard-inner.au-flashcard-flipped,
+  .au-flashcard-back {
+    transform: none !important;
+    transform-style: flat !important;
+  }
+  .au-flashcard-inner:not(.au-flashcard-flipped) .au-flashcard-back {
+    display: none;
+  }
+  .au-flashcard-inner.au-flashcard-flipped .au-flashcard-front {
+    display: none;
   }
 }
 

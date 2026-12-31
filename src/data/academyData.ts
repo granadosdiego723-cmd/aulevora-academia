@@ -654,21 +654,21 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
     modality: 'A tu ritmo guiado',
     publicationStatus: 'Publicado — Catálogo Inicial',
     summary:
-      'Diseña, produce y publica miniseries verticales fotorrealistas con personajes recurrentes, consistencia facial/vestuario, doblaje regional y estructura Parte 1 / Parte 2.',
+      'Diseña, produce y publica miniseries verticales fotorrealistas con personajes de distintos países y complexiones reales, expresiones de alto impacto, voces internacionales y estructura Parte 1 / Parte 2.',
     description:
-      'Domina el formato de micro-novela costumbrista y surrealista con IA en vertical (9:16): biblia de serie, Character Sheets con vestuario ancla, guion de 4 tiempos con modismos locales, animación Image-to-Video separando sujeto y cámara, voces híbridas Speech-to-Speech, lip-sync limpio, diseño sonoro realista y montaje con cortes J/L.',
+      'Domina el formato de micro-novela costumbrista y surrealista con IA en vertical (9:16): biblia de serie, Character Sheets para personajes de distintos países, complexiones físicas (somatotipos) y kit de 5 expresiones fotorrealistas, guion de 4 tiempos adaptado por país con contraste de escala absurda, animación Image-to-Video en humor seco y comedia física, voces y acentos de otros países (Voice Design + STS nativo), lip-sync limpio, foley y montaje con cortes J/L.',
     objectives: [
-      'Construir universos costumbristas/surrealistas con 2–3 arquetipos opuestos y 1–2 locaciones fijas.',
-      'Mantener rostro, vestuario ancla e iluminación fotorrealista 9:16 sin textura plástica.',
-      'Escribir guiones de 45–60 s con humor local natural, disparadores visuales y cliffhangers.',
-      'Animar Image-to-Video, aplicar Speech-to-Speech, lip-sync limpio, foley y publicar con transparencia IA.',
+      'Construir universos costumbristas/surrealistas con 2–3 arquetipos opuestos, contraste físico y 1–2 locaciones fijas.',
+      'Mantener rostro, procedencia cultural, complexión física (somatotipo), kit de expresiones y luz 9:16 sin textura plástica.',
+      'Escribir guiones de 45–60 s adaptados por país/región con disparadores de contraste de escala y cliffhangers.',
+      'Dirigir expresiones intensas en Image-to-Video, producir voces de distintos países (Voice Design/STS), lip-sync limpio y publicar con transparencia IA.',
     ],
     modules: [
       { title: 'Anatomía del Formato «Novela Viral con IA» y Creación del Universo', topics: ['Costumbrismo surrealista', 'Fórmula de 3 s y cliffhanger', 'Arquetipos y locaciones fijas'] },
-      { title: 'Consistencia de Personajes y Escenarios (Sin que Cambien de Cara)', topics: ['Character Sheets y vestuario ancla', 'Character/Style Reference y semillas', 'Luz y fotorrealismo 9:16'] },
-      { title: 'Guionismo Episódico, Humor Local y Disparadores Narrativos', topics: ['4 tiempos (45–60 s)', 'Modismos naturales', 'TV absurda y comment-bait'] },
-      { title: 'Animación de Escenas (Image-to-Video) y Continuidad Cinematográfica', topics: ['Sujeto vs. cámara', 'Escalas televisivas', 'Rescate de fallos técnicos'] },
-      { title: 'Voces Regionales, Sincronización Labial (Lip-Sync) y Diseño Sonoro', topics: ['Voces fijas y STS', 'Lip-sync en plano individual', 'Ambiente, foley y silencios'] },
+      { title: 'Consistencia de Personajes y Escenarios (Sin que Cambien de Cara)', topics: ['Casting por país y complexión física', 'Kit de 5 expresiones y vestuario ancla', 'Referencias, semillas y luz 9:16'] },
+      { title: 'Guionismo Episódico, Humor Local y Disparadores Narrativos', topics: ['4 tiempos (45–60 s)', 'Diálogos y modismos por país', 'Contraste de escala, TV absurda y comment-bait'] },
+      { title: 'Animación de Escenas (Image-to-Video) y Continuidad Cinematográfica', topics: ['Sujeto vs. cámara y comedia física', 'Expresiones intensas y peso corporal', 'Escalas TV y rescate de fallos'] },
+      { title: 'Voces Regionales, Sincronización Labial (Lip-Sync) y Diseño Sonoro', topics: ['Voces y acentos de distintos países', 'Coherencia complexión-voz y STS nativo', 'Lip-sync individual, ambiente y foley'] },
       { title: 'Montaje, Subtítulos de Retención y Estrategia de Serie Viral', topics: ['Cortes J/L', 'Subtítulos en zona segura', 'Playlists, transparencia IA y calendario'] },
     ],
   },
@@ -714,7 +714,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
     summary:
       'Crea cine stop motion con estética táctil al estilo de Wildwood (LAIKA), Pinocchio y Wallace & Gromit combinando captura física cuadro a cuadro (12 fps) con IA para previsualización, prototipado 3D, borrado de rigs, VFX híbridos y foley.',
     description:
-      'Programa completo diseñado para dominar el stop motion contemporáneo integrando la artesanía física con herramientas de IA 2026 sin perder textura real. Estudiarás casos reales como Wildwood (LAIKA, 132 minutos, ~142,000 caras impresas en 3D), Guillermo del Toro’s Pinocchio y Aardman; construirás personajes y mini-sets con perspectiva forzada y cero flicker, animarás en Dragonframe 5 o móvil con Clean Plates, borrarás rigs con SAM 2 e inpainting temporal, cuantizarás efectos a 12 fps y estrenarás tu microcorto con mezcla -16/-14 LUFS.',
+      'Programa completo diseñado para dominar el stop motion contemporáneo integrando la artesanía física con herramientas de IA 2027 sin perder textura real. Estudiarás casos reales como Wildwood (LAIKA, 132 minutos, ~142,000 caras impresas en 3D), Guillermo del Toro’s Pinocchio y Aardman; construirás personajes y mini-sets con perspectiva forzada y cero flicker, animarás en Dragonframe 5 o móvil con Clean Plates, borrarás rigs con SAM 2 e inpainting temporal, cuantizarás efectos a 12 fps y estrenarás tu microcorto con mezcla -16/-14 LUFS.',
     objectives: [
       'Analizar el flujo híbrido práctico-digital de largometrajes modernos como Wildwood (LAIKA) y proteger la cadencia táctil on twos (12 fps) evitando la interpolación artificial a 60 fps.',
       'Diseñar personajes con identidad material real, turnarounds asistidos por IA sin aspecto plástico, rostros de reemplazo 3D y esqueletos articulados sin spring-back.',
@@ -722,7 +722,7 @@ const STARTER_SEEDS: StarterCourseSeed[] = [
       'Animar cuadro a cuadro en Dragonframe 5 o móvil, borrar rigs con Clean Plate e inpainting neuronal, diseñar foley táctil (-16/-14 LUFS) y preparar el estreno en festivales y redes.',
     ],
     modules: [
-      { title: 'Anatomía del Stop Motion Moderno y la Revolución Híbrida (El Caso Wildwood)', topics: ['Caso real Wildwood (LAIKA)', 'Cadencia on twos (12 fps) vs RIFE 60 fps', '3 ecosistemas Stop Motion + IA 2026'] },
+      { title: 'Anatomía del Stop Motion Moderno y la Revolución Híbrida (El Caso Wildwood)', topics: ['Caso real Wildwood (LAIKA)', 'Cadencia on twos (12 fps) vs RIFE 60 fps', '3 ecosistemas Stop Motion + IA 2027'] },
       { title: 'Dirección de Arte Táctil, Personajes y Prototipado 3D con IA', topics: ['Plastilina, fieltro, madera y silicona', 'Turnarounds IA y Caras de Reemplazo 3D', 'Armatures, imanes de neodimio y visemas'] },
       { title: 'Escenografía en Miniatura, Óptica Macro e Iluminación Cinematográfica', topics: ['Perspectiva forzada y weathering', 'Bloqueo manual anti-flicker y lentes macro', 'Iluminación narrativa y Set Extension IA'] },
       { title: 'Animación Cuadro a Cuadro, Captura en Dragonframe y Actuación Física', topics: ['Arcos y ease-in/out en milímetros', 'Dragonframe 5 y Stop Motion Studio', 'Rigs de vuelo, Clean Plate y micro-acting'] },
@@ -2190,13 +2190,13 @@ const ACTIVE_CATALOG_OVERRIDES: Record<
     modality: 'A tu ritmo guiado',
     publicationStatus: 'Publicado — Catálogo Inicial',
     summary:
-      'Diseña, produce y publica miniseries verticales fotorrealistas con personajes recurrentes, consistencia facial/vestuario, doblaje regional y estructura Parte 1 / Parte 2.',
+      'Diseña, produce y publica miniseries verticales fotorrealistas con personajes de distintos países y complexiones reales, expresiones de alto impacto, voces internacionales y estructura Parte 1 / Parte 2.',
     modules: [
       { code: 'M1', title: 'Anatomía del Formato «Novela Viral con IA» y Creación del Universo', topics: ['Costumbrismo surrealista', 'Fórmula de 3 s y cliffhanger', 'Arquetipos y locaciones fijas'] },
-      { code: 'M2', title: 'Consistencia de Personajes y Escenarios (Sin que Cambien de Cara)', topics: ['Character Sheets y vestuario ancla', 'Character/Style Reference y semillas', 'Luz y fotorrealismo 9:16'] },
-      { code: 'M3', title: 'Guionismo Episódico, Humor Local y Disparadores Narrativos', topics: ['4 tiempos (45–60 s)', 'Modismos naturales', 'TV absurda y comment-bait'] },
-      { code: 'M4', title: 'Animación de Escenas (Image-to-Video) y Continuidad Cinematográfica', topics: ['Sujeto vs. cámara', 'Escalas televisivas', 'Rescate de fallos técnicos'] },
-      { code: 'M5', title: 'Voces Regionales, Sincronización Labial (Lip-Sync) y Diseño Sonoro', topics: ['Voces fijas y STS', 'Lip-sync en plano individual', 'Ambiente, foley y silencios'] },
+      { code: 'M2', title: 'Consistencia de Personajes y Escenarios (Sin que Cambien de Cara)', topics: ['Casting por país y complexión física', 'Kit de 5 expresiones y vestuario ancla', 'Referencias, semillas y luz 9:16'] },
+      { code: 'M3', title: 'Guionismo Episódico, Humor Local y Disparadores Narrativos', topics: ['4 tiempos (45–60 s)', 'Diálogos y modismos por país', 'Contraste de escala, TV absurda y comment-bait'] },
+      { code: 'M4', title: 'Animación de Escenas (Image-to-Video) y Continuidad Cinematográfica', topics: ['Sujeto vs. cámara y comedia física', 'Expresiones intensas y peso corporal', 'Escalas TV y rescate de fallos'] },
+      { code: 'M5', title: 'Voces Regionales, Sincronización Labial (Lip-Sync) y Diseño Sonoro', topics: ['Voces y acentos de distintos países', 'Coherencia complexión-voz y STS nativo', 'Lip-sync individual, ambiente y foley'] },
       { code: 'M6', title: 'Montaje, Subtítulos de Retención y Estrategia de Serie Viral', topics: ['Cortes J/L', 'Subtítulos en zona segura', 'Playlists, transparencia IA y calendario'] },
     ],
   },
@@ -2861,14 +2861,14 @@ export const WORKSHOPS: WorkshopEvent[] = [
   {
     id: 'ws-nexus-open-day',
     code: 'AU-WS-08',
-    title: 'AULEVORA Open Session: Conoce las Cinco Áreas y los 11 Programas Oficiales',
+    title: 'AULEVORA Open Session: Conoce las Cinco Áreas y los 13 Programas Oficiales',
     format: 'Evento online',
     schoolId: 'business-innovation',
     scheduleLabel: 'Fecha por definir — Próxima convocatoria',
     durationLabel: '90 minutos',
     modality: 'Streaming interactivo',
     description:
-      'Presentación abierta del ecosistema AULEVORA — Academia Digital, recorrido por los 11 programas oficiales 100 % asíncronos ($250 MXN), muestra de AULEVORA Free Lab y espacio de preguntas.',
+      'Presentación abierta del ecosistema AULEVORA — Academia Digital, recorrido por los 13 programas oficiales 100 % asíncronos ($250 MXN), muestra de AULEVORA Free Lab y espacio de preguntas.',
     publicationStatus: 'Pre-registro de interés',
     audienceNote: 'Evento abierto de orientación académica',
   },
@@ -2948,12 +2948,12 @@ export const INSTITUTIONAL_FAQ = [
   {
     question: '¿Necesito conocimientos previos para empezar en AULEVORA — Academia Digital?',
     answer:
-      'No. Nuestros 11 programas oficiales están diseñados específicamente para público general sin experiencia previa, en modalidad 100 % asíncrona, priorizando explicaciones claras y práctica paso a paso.',
+      'No. Nuestros 13 programas oficiales están diseñados específicamente para público general sin experiencia previa, en modalidad 100 % asíncrona, priorizando explicaciones claras y práctica paso a paso.',
   },
   {
     question: '¿Cuál es el precio de los programas y cómo se realiza la compra?',
     answer:
-      'Cada uno de los 11 programas oficiales tiene un precio individual único de $250 MXN y se cursa 100 % a tu propio ritmo. Puedes adquirir tu programa mediante enlace de pago autorizado o coordinar atención directa por WhatsApp al +52 220 469 8077; una vez confirmado tu pago, el programa queda habilitado en tu AULEVORA CAMPUS.',
+      'Cada uno de los 13 programas oficiales tiene un precio individual único de $250 MXN y se cursa 100 % a tu propio ritmo. Puedes adquirir tu programa mediante enlace de pago autorizado o coordinar atención directa por WhatsApp al +52 220 469 8077; una vez confirmado tu pago, el programa queda habilitado en tu AULEVORA CAMPUS.',
   },
   {
     question: '¿Los programas cuentan con RVOE o acreditación universitaria oficial?',
@@ -2963,7 +2963,7 @@ export const INSTITUTIONAL_FAQ = [
   {
     question: '¿Cómo funciona el guardado de progreso al estudiar?',
     answer:
-      'Al iniciar sesión con tu cuenta de Google, tu avance en módulos, lecciones consultadas, prácticas formativas y resultado de evaluación final se sincroniza en Cloud Firestore para que puedas continuar desde cualquier dispositivo.',
+      'Al iniciar sesión con tu cuenta de Google, tu avance en módulos, lecciones consultadas, Flashcards de Repaso Activo y resultado de evaluación final se sincroniza automáticamente en Cloud Firestore para que puedas continuar desde cualquier dispositivo.',
   },
 ];
 

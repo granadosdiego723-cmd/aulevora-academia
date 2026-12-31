@@ -21,8 +21,8 @@
 | **Nivel académico interno** | AULEVORA 01 STARTER (Nivel inicial, sin prerrequisitos previos de diseño) |
 | **Modalidad** | Autogestiva y en línea |
 | **Duración total estimada** | 12 horas (6 módulos × 2 horas por módulo) |
-| **Estructura didáctica** | 6 módulos, 18 lecciones (3 lecciones por módulo), 6 actividades prácticas, 6 evaluaciones modulares, 1 examen diagnóstico, 1 evaluación final y 1 examen final |
-| **Enfoque metodológico** | Aprender (fundamentos conceptuales verificados) → Aplicar (ejercicios prácticos guiados) → Crear (evaluación final de identidad visual básica) |
+| **Estructura didáctica** | 6 módulos, 18 lecciones (3 lecciones por módulo), 6 actividades prácticas opcionales, 6 evaluaciones modulares, Flashcards de Repaso Activo y Evaluación final en plataforma |
+| **Enfoque metodológico** | Aprender (fundamentos conceptuales verificados) → Aplicar (ejercicios prácticos guiados) → Crear (práctica integradora opcional de identidad visual básica) |
 | **Herramientas de práctica** | 100 % realizable con herramientas gratuitas: Canva (plan gratuito) como opción de iniciación rápida, con transferencia directa de todos los fundamentos a Figma (plan gratuito), Penpot (código abierto), Inkscape (código abierto), GIMP (código abierto) y Photopea (versión web gratuita) |
 | **Idioma** | Español (con terminología técnica estándar en inglés cuando es de uso internacional en la industria, como *serif*, *sans-serif*, *kerning*, *RGB*, *CMYK*, *SVG*) |
 | **Fecha de verificación documental** | `2026-12-26` |
@@ -106,16 +106,24 @@ La persona egresada de `AU-DS-101` cuenta con criterio visual introductorio y au
 
 ## 9. Requisitos técnicos
 
-El curso ha sido diseñado para ser 100 % ejecutable sin licencias de pago.
+### Requisitos mínimos indispensables
 
-| Componente | Requisito mínimo | Recomendación práctica |
+El curso ha sido diseñado para ser **100 % ejecutable sin licencias de pago**. Para cursarlo y acreditarlo necesitas únicamente:
+
+- **Conocimientos previos:** Ninguno en diseño gráfico o artes visuales; basta con manejo básico de archivos, carpetas y navegador web.
+- **Equipo de cómputo:** Computadora de escritorio o portátil (Windows, macOS o Linux, recomendada con pantalla de al menos 13 pulgadas y ratón o panel táctil para trabajar alineación y retículas con precisión); las lecturas y flashcards también pueden consultarse en tableta o celular.
+- **Conexión a internet:** Estable para acceder a los módulos, flashcards de repaso activo, evaluaciones y descargar software libre opcional.
+- **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
+- **Material analógico básico (opcional):** Cuaderno u hojas blancas y lápiz para bocetado rápido de estructura antes de pasar a la pantalla.
+- **Costo adicional obligatorio:** **$0 MXN** (no se requieren suscripciones ni licencias comerciales).
+
+### Herramientas recomendadas (gratuitas y opcionales)
+
+| Categoría | Opciones gratuitas / código abierto | Recomendación práctica |
 | :--- | :--- | :--- |
-| **Equipo de cómputo** | Computadora de escritorio o portátil (Windows, macOS o Linux) con pantalla de al menos 13 pulgadas y ratón o panel táctil | Aunque algunas herramientas tienen versión móvil, el diseño con precisión de alineación y retículas requiere pantalla amplia y ratón |
-| **Navegador web** | Navegador actualizado (Chrome, Firefox, Edge o Safari) | Mantener el navegador actualizado para compatibilidad con editores web |
-| **Conexión a internet** | Conexión estable para acceder a plataformas web y descargar software libre | Permite guardar proyectos en la nube o descargar instaladores locales |
-| **Herramientas web gratuitas** | Cuenta gratuita en **Canva** (`canva.com`) y/o **Figma** (`figma.com`) y/o **Penpot** (`penpot.app`); acceso sin registro obligatorio a **Adobe Color** (`color.adobe.com`), **WebAIM Contrast Checker** (`webaim.org/resources/contrastchecker/`) y **Photopea** (`photopea.com`) | Se recomienda combinar una herramienta ágil (Canva/Figma/Penpot) con un editor vectorial nativo (Inkscape) para exportar SVG reales sin costo |
-| **Software libre de escritorio (opcional muy recomendado)** | **Inkscape** (`inkscape.org`, vectorial SVG nativo) y **GIMP** (`gimp.org`, edición raster) | Gratuitos, de código abierto y sin marcas de agua ni bloqueos de exportación |
-| **Material analógico** | Cuaderno u hojas blancas y lápiz o bolígrafo | Útil para bocetado rápido de estructura antes de pasar a la pantalla |
+| **Editores web gratuitos** | **Canva** (plan gratuito), **Figma** (plan gratuito), **Penpot** (código abierto) | Ideales para iniciar rápido sin instalar programas complejos |
+| **Verificación de color y contraste** | **Adobe Color** (`color.adobe.com`) y **WebAIM Contrast Checker** (sin registro obligatorio) | Indispensables para auditar paletas y contraste WCAG 2.2 AA |
+| **Edición vectorial y raster libre** | **Inkscape** (`inkscape.org`, SVG nativo), **GIMP** (`gimp.org`) y **Photopea** (web gratuita) | Gratuitos, sin marcas de agua ni bloqueos de exportación |
 
 > **Aclaración transparente sobre Canva Free (verificado al `2026-12-26`):** Según el Centro de Ayuda de Canva (Canva Help Center, 2026), el plan gratuito permite crear diseños y descargarlos en **PNG** (sin fondo transparente), **JPG**, **PDF Standard** y **PDF Print** (en perfil RGB). Opciones como la descarga en **SVG**, la casilla de **fondo transparente** y la selección de perfil de color **CMYK** están reservadas para planes de pago o elegibles (Pro, Teams, Education, Nonprofits). Por ello, en este curso se enseña cómo lograr **SVG nativos** y **PNG con transparencia** de forma completamente gratuita en **Inkscape**, **Figma**, **Penpot**, **GIMP** o **Photopea**.
 
@@ -133,7 +141,7 @@ Cada módulo tiene una duración estimada de **2 horas (120 minutos)** distribui
 | **Módulo 4** | Teoría del Color, Armonía y Accesibilidad Visual | 4.1 Fundamentos del color: círculo cromático, propiedades y contexto<br>4.2 Armonías cromáticas y construcción de paletas equilibradas<br>4.3 Contraste accesible y estándares W3C WCAG 2.2 | Construcción y auditoría WCAG 2.2 de una paleta de 5 colores | **2 h** (120 min) |
 | **Módulo 5** | Composición de Imágenes, Gráficos Vectoriales y Formatos de Exportación | 5.1 Composición fotográfica, encuadre y relación texto-imagen<br>5.2 Raster vs. vectorial, resolución (PPI/DPI) y modelos RGB vs. CMYK<br>5.3 Formatos de archivo y exportación profesional (PNG, JPG, SVG, PDF) | Producción y exportación multiformato con ficha técnica de control | **2 h** (120 min) |
 | **Módulo 6** | Creación de Piezas Gráficas e Identidad Visual Básica | 6.1 Componentes de un sistema de identidad visual básica<br>6.2 Diseño de piezas gráficas coherentes para múltiples canales<br>6.3 Control de calidad visual y transferencia entre herramientas gratuitas | Mini tablero de identidad y adaptación de campaña a dos formatos | **2 h** (120 min) |
-| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades prácticas + evaluación final** | **12 h** |
+| **Total** | **6 módulos integrados** | **18 lecciones desarrolladas** | **6 actividades formativas · Flashcards de Repaso Activo · Evaluación final** | **12 h** |
 
 ---
 
@@ -143,8 +151,8 @@ El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Di
 
 | Componente | Descripción | Requisito / Peso en avance |
 |---|---|---|
-| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
-| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas, cuestionarios modulares y **Flashcards de Repaso Activo**). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y práctica integradora opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
 | **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
 | **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
@@ -178,7 +186,7 @@ Marca cada casilla a medida que avances de forma autogestiva por el curso y regi
 | **Módulo 4:** Teoría del color y accesibilidad | [ ] 4.1 [ ] 4.2 [ ] 4.3 | [ ] Actividad M4 | [ ] Quiz M4 (5 preg.) | Quiz: ___ / 5 |
 | **Módulo 5:** Imágenes, vectores y exportación | [ ] 5.1 [ ] 5.2 [ ] 5.3 | [ ] Actividad M5 | [ ] Quiz M5 (5 preg.) | Quiz: ___ / 5 |
 | **Módulo 6:** Piezas gráficas e identidad visual | [ ] 6.1 [ ] 6.2 [ ] 6.3 | [ ] Actividad M6 | [ ] Quiz M6 (5 preg.) | Quiz: ___ / 5 |
-| **Cierre integrador** | — | [ ] evaluación final | [ ] Examen final (20 preg.) | Proyecto: ___ / 100 · Final: ___ / 20 |
+| **Cierre integrador** | — | [ ] Flashcards de Repaso Activo | [ ] Evaluación final (10 preg.) | Puntaje: ___ / 10 (mínimo 7/10) |
 
 ---
 

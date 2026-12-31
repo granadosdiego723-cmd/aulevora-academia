@@ -525,26 +525,25 @@ export async function resolveAuthoritativeSession(
   };
 }
 
-export async function ensureOwnerFirestoreProfile(
+export async function ensureUserFirestoreProfile(
   rbac: ResolvedAuthContext
 ): Promise<{ synced: boolean; firestoreProfileRole: string | null; repaired: boolean }> {
-  if (rbac.role !== 'SUPER_ADMIN') {
-    return {
-      synced: true,
-      firestoreProfileRole: rbac.firestoreProfileRole,
-      repaired: false,
-    };
-  }
+  const targetRole: UserRole = rbac.role === 'SUPER_ADMIN' ? 'SUPER_ADMIN' : 'STUDENT';
+  const cleanName = (rbac.displayName || rbac.email.split('@')[0] || 'Estudiante')
+    .trim()
+    .slice(0, 120);
+  const cleanEmail = rbac.email.trim().toLowerCase().slice(0, 160);
+  const cleanPhoto = (rbac.picture || '').trim().slice(0, 500);
 
   try {
-    const ownerDoc = await firestoreRestGet(`users/${rbac.uid}`, rbac.bearerToken);
-    if (!ownerDoc) {
+    const existingDoc = await firestoreRestGet(`users/${rbac.uid}`, rbac.bearerToken);
+    if (!existingDoc) {
       const fields: Record<string, FirestoreRestValue> = {
         uid: toFsString(rbac.uid),
-        displayName: toFsString(rbac.displayName.slice(0, 120)),
-        email: toFsString(rbac.email),
-        photoURL: toFsString((rbac.picture || '').slice(0, 500)),
-        role: toFsString('SUPER_ADMIN'),
+        displayName: toFsString(cleanName),
+        email: toFsString(cleanEmail),
+        photoURL: toFsString(cleanPhoto),
+        role: toFsString(targetRole),
         status: toFsString('active'),
       };
       await firestoreRestCommit(
@@ -563,40 +562,75 @@ export async function ensureOwnerFirestoreProfile(
         ],
         rbac.bearerToken
       );
-      return { synced: true, firestoreProfileRole: 'SUPER_ADMIN', repaired: true };
+      return { synced: true, firestoreProfileRole: targetRole, repaired: true };
     }
 
-    const currentRole = readFsString(ownerDoc, 'role') || null;
-    const currentStatus = readFsString(ownerDoc, 'status') || null;
-    if (currentRole !== 'SUPER_ADMIN' || currentStatus !== 'active') {
+    const currentRole = readFsString(existingDoc, 'role') || null;
+    const currentStatus = readFsString(existingDoc, 'status') || null;
+    const currentUid = readFsString(existingDoc, 'uid') || null;
+    const hasCreatedAt = Boolean(existingDoc.fields?.createdAt);
+    const currentDisplayName = readFsString(existingDoc, 'displayName') || '';
+    const currentEmail = (readFsString(existingDoc, 'email') || '').toLowerCase();
+
+    const needsOwnerHeal =
+      rbac.role === 'SUPER_ADMIN' && (currentRole !== 'SUPER_ADMIN' || currentStatus !== 'active');
+    const needsBaseHeal =
+      !currentRole || !currentStatus || currentUid !== rbac.uid || !hasCreatedAt || !currentDisplayName || !currentEmail;
+
+    if (needsOwnerHeal || needsBaseHeal) {
+      const fields: Record<string, FirestoreRestValue> = {
+        uid: toFsString(rbac.uid),
+        displayName: toFsString(currentDisplayName || cleanName),
+        email: toFsString(cleanEmail),
+        photoURL: toFsString(readFsString(existingDoc, 'photoURL') ?? cleanPhoto),
+      };
+      const maskPaths = ['uid', 'displayName', 'email', 'photoURL'];
+      const transforms: Array<{ fieldPath: string; setToServerValue: 'REQUEST_TIME' }> = [
+        { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+      ];
+      if (!hasCreatedAt) {
+        transforms.push({ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' });
+      }
+      if (needsOwnerHeal) {
+        fields.role = toFsString('SUPER_ADMIN');
+        fields.status = toFsString('active');
+        maskPaths.push('role', 'status');
+      } else if (!currentRole || !currentStatus) {
+        fields.role = toFsString(currentRole || targetRole);
+        fields.status = toFsString(currentStatus || 'active');
+        maskPaths.push('role', 'status');
+      }
+
       await firestoreRestCommit(
         [
           {
             currentDocument: { exists: true },
             update: {
               name: firestoreDocName(`users/${rbac.uid}`),
-              fields: {
-                displayName: toFsString(rbac.displayName.slice(0, 120)),
-                email: toFsString(rbac.email),
-                role: toFsString('SUPER_ADMIN'),
-                status: toFsString('active'),
-              },
+              fields,
             },
-            updateMask: { fieldPaths: ['displayName', 'email', 'role', 'status'] },
-            updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+            updateMask: { fieldPaths: maskPaths },
+            updateTransforms: transforms,
           },
         ],
         rbac.bearerToken
       );
-      return { synced: true, firestoreProfileRole: 'SUPER_ADMIN', repaired: true };
+      return {
+        synced: true,
+        firestoreProfileRole: needsOwnerHeal ? 'SUPER_ADMIN' : currentRole || targetRole,
+        repaired: true,
+      };
     }
 
-    return { synced: true, firestoreProfileRole: 'SUPER_ADMIN', repaired: false };
+    return { synced: true, firestoreProfileRole: currentRole || targetRole, repaired: false };
   } catch {
     // Non-blocking: authoritative session role is already enforced cryptographically via JWT
-    return { synced: false, firestoreProfileRole: null, repaired: false };
+    return { synced: false, firestoreProfileRole: rbac.firestoreProfileRole, repaired: false };
   }
 }
+
+// Backwards-compatible alias
+export const ensureOwnerFirestoreProfile = ensureUserFirestoreProfile;
 
 export function requireAuth(
   req: AuthenticatedRequest,

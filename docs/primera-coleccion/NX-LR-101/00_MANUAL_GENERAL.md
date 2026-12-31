@@ -98,6 +98,19 @@ El egresado contará con criterio literario, dominio normativo del español, ver
 
 ## 9. Requisitos técnicos
 
+### Requisitos mínimos indispensables
+
+Para cursar y acreditar `AU-LR-101` sin costos obligatorios ni software de pago necesitas únicamente:
+
+- **Conocimientos previos:** Ninguno en teoría literaria, lingüística ni herramientas de IA; basta con comprensión lectora en español y uso básico de navegador y procesador de texto.
+- **Dispositivo:** Computadora portátil, de escritorio o tableta con teclado (recomendada para redactar y revisar textos largos con comodidad); también puedes consultar las lecturas y flashcards desde teléfono inteligente.
+- **Conexión a internet:** Estable para estudiar los módulos en línea, repasar con flashcards, presentar evaluaciones y consultar diccionarios oficiales (RAE / FundéuRAE).
+- **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
+- **Procesador de texto gratuito o cuaderno:** LibreOffice Writer, Google Docs o cuaderno físico para tus ejercicios de lectura y redacción creativa.
+- **Costo adicional obligatorio:** **$0 MXN** (no se requieren licencias, libros de pago ni suscripciones para completar ni acreditar el curso).
+
+### Herramientas recomendadas (gratuitas y opcionales)
+
 El curso está diseñado para completarse con **herramientas gratuitas o capas gratuitas vigentes**, sin suscripciones obligatorias:
 
 | Categoría | Herramientas de referencia | Modalidad real de acceso |
@@ -133,8 +146,8 @@ El curso opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Digit
 | Componente | Descripción | Requisito / Peso |
 | :--- | :--- | :--- |
 | **1. Módulos obligatorios de aprendizaje** | Recorrido completo de los 6 módulos a tu ritmo (48 unidades desarrolladas + 6 presentaciones PDF descargables). | **80 %** del avance total |
-| **2. Evaluaciones modulares** | 6 cuestionarios de 10 preguntas cada uno (60 reactivos) calificados en servidor sin exponer claves antes del envío. | Práctica formativa |
-| **3. la evaluación final** | 3 modalidades libres (`Opción A`: cuaderno antológico multigenérico; `Opción B`: ensayo académico o reseña crítica con aparato APA; `Opción C`: edición y maquetación digital de publicación breve en PDF/EPUB). | **Opcional** (sin entrega obligatoria) |
+| **2. Evaluaciones modulares y flashcards** | 6 cuestionarios de 10 preguntas cada uno (60 reactivos) calificados en servidor + **Flashcards de Repaso Activo** para afianzar criterios literarios y editoriales. | Práctica formativa |
+| **3. Práctica integradora libre** | 3 modalidades sugeridas (`Opción A`: cuaderno antológico multigenérico; `Opción B`: ensayo académico o reseña crítica con aparato APA; `Opción C`: edición y maquetación digital de publicación breve en PDF/EPUB). | **Opcional** (sin entrega obligatoria) |
 | **4. Evaluación final de acreditación** | 10 preguntas de escenario en servidor (mínimo **7 / 10**, 70 %, intentos ilimitados gratuitos) para constancia PDF con folio verificable. | **20 %** del avance total |
 
 > **Transparencia:** Programa de educación continua sin RVOE.

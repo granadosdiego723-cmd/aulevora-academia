@@ -19,7 +19,7 @@
 | **Nombre del curso** | Escritura de Novelas de Ficción con Inteligencia Artificial |
 | **Nivel** | AULEVORA 01 STARTER |
 | **Modalidad** | Autogestiva y en línea (a tu ritmo guiado) |
-| **Duración total** | 10 horas (5 módulos × 2 horas; 15 lecciones) |
+| **Duración total** | 12 horas (6 módulos × 2 horas; 18 lecciones) |
 | **Cuota de acceso institucional** | $250 MXN (educación continua sin RVOE) |
 | **Método pedagógico** | Aprender → Aplicar → Crear |
 | **Principio rector sobre IA** | La IA es una herramienta de apoyo creativo y editorial; nunca sustituye la creatividad, el criterio, la voz literaria ni la revisión humana del autor |
@@ -45,7 +45,7 @@ Dentro de la escuela **AULEVORA Media & Production**, el curso **AU-WR-101: Escr
 
 ## 3. Descripción del curso
 
-**Escritura de Novelas de Ficción con Inteligencia Artificial (`AU-WR-101`)** es un curso de educación continua, autogestivo y en línea, de **10 horas** organizadas en **5 módulos** y **15 lecciones**, diseñado específicamente para principiantes sin experiencia previa en escritura literaria ni en herramientas de inteligencia artificial generativa.
+**Escritura de Novelas de Ficción con Inteligencia Artificial (`AU-WR-101`)** es un curso de educación continua, autogestivo y en línea, de **12 horas** organizadas en **6 módulos** y **18 lecciones**, diseñado específicamente para principiantes sin experiencia previa en escritura literaria ni en herramientas de inteligencia artificial generativa.
 
 A lo largo del programa, el estudiante recorre el proceso completo de creación narrativa: desde transformar una idea suelta en una premisa con conflicto y lector definido, diseñar protagonistas, antagonistas, personajes secundarios y mundos verosímiles, y trazar una estructura sólida por actos y capítulos con buen ritmo y continuidad, hasta emplear la inteligencia artificial como asistente creativo para destrabar escenas, explorar alternativas y revisar borradores sin ceder el control de la obra. El recorrido cierra con técnicas de edición estructural, corrección de estilo, redacción de sinopsis y preparación del manuscrito final.
 
@@ -79,6 +79,7 @@ Al concluir satisfactoriamente el curso `AU-WR-101`, el estudiante demostrará q
 3. **Estructurar** el arco completo de una novela en inicio, desarrollo y desenlace, desglosándolo en una escaleta de capítulos que sostenga el ritmo, la tensión y la continuidad.
 4. **Formular** instrucciones precisas y contextualizadas (*prompts* narrativos) para utilizar herramientas de IA en lluvia de ideas, exploración de alternativas de escena y revisión preliminar, conservando siempre la decisión creativa y la voz literaria propia.
 5. **Aplicar** un protocolo de revisión estructural y corrección de estilo para asegurar coherencia entre capítulos, redactar una sinopsis editorial y presentar un primer manuscrito limpio, ordenado y con transparencia ética sobre el uso de herramientas de apoyo.
+6. **Preparar y distribuir** una obra digital en formatos profesionales (PDF y EPUB), aplicando criterios de derechos de autor, autoría humana, metadatos editoriales y construcción ética de comunidad lectora.
 
 ---
 
@@ -111,17 +112,25 @@ El egresado de **Escritura de Novelas de Ficción con Inteligencia Artificial (`
 
 ## 9. Requisitos técnicos
 
-Para cursar los 5 módulos y completar la evaluación final sin gastos adicionales se requiere únicamente:
+### Requisitos mínimos indispensables
 
-- **Equipo:** Computadora de escritorio, portátil o tableta con conexión a internet estable (también es posible leer las lecciones en teléfono móvil, aunque se recomienda teclado físico para redactar escenas y el manuscrito final).
+Para cursar y acreditar los 6 módulos de `AU-WR-101` sin gastos adicionales se requiere únicamente:
+
+- **Conocimientos previos:** Ninguno en teoría literaria, filología ni herramientas de IA; basta con comprensión lectora, redacción básica en español y manejo elemental de navegador web.
+- **Dispositivo:** Computadora de escritorio, portátil o tableta con teclado físico recomendado (también es posible leer las lecciones y usar flashcards en teléfono móvil).
+- **Conexión a internet:** Estable para consultar los módulos en línea, repasar con flashcards de repaso activo, presentar evaluaciones y acceder a diccionarios oficiales.
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
-- **Procesador de textos gratuito:** Google Docs, LibreOffice Writer o equivalente, para redactar fichas, escaletas y el manuscrito en capítulos.
-- **Herramienta de IA conversacional en capa gratuita (opcional en módulos 1–3, recomendada en módulos 4–5):** ChatGPT (versión gratuita), Claude (versión gratuita), Google Gemini (versión gratuita) o Microsoft Copilot (versión gratuita). El estudiante **no** necesita contratar suscripciones de pago.
+- **Costo adicional obligatorio:** **$0 MXN** (no se requieren suscripciones de pago ni programas editoriales comerciales).
+
+### Herramientas recomendadas (gratuitas y opcionales)
+
+- **Procesador de textos gratuito:** Google Docs, LibreOffice Writer o equivalente, para redactar fichas, escaletas y capítulos.
+- **Asistente de IA conversacional en capa gratuita (opcional en módulos 1–3, útil en módulos 4–6):** ChatGPT, Claude, Google Gemini o Microsoft Copilot en sus versiones gratuitas vigentes.
 - **Recursos de consulta lingüística gratuitos en línea:** Diccionario de la lengua española (RAE), Diccionario panhispánico de dudas (DPD) y recomendaciones de FundéuRAE.
 
 ---
 
-## 10. Mapa curricular de 5 módulos (10 horas)
+## 10. Mapa curricular de 6 módulos (12 horas)
 
 Cada módulo tiene una duración de **2 horas (120 minutos)**, distribuidas en **3 lecciones** (85 minutos en total), **1 actividad práctica** (20 minutos) y **1 evaluación del módulo** (15 minutos).
 
@@ -131,8 +140,9 @@ Cada módulo tiene una duración de **2 horas (120 minutos)**, distribuidas en *
 | **2** | **Creación de personajes y mundos** | 2.1 Protagonistas memorables: deseo, necesidad, herida y arco de transformación<br>2.2 Antagonistas, fuerzas de oposición y personajes secundarios con función narrativa<br>2.3 Escenarios y universos narrativos: reglas, atmósfera y verosimilitud | L2.1: 30 min · L2.2: 30 min · L2.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **3** | **Construcción de la novela** | 3.1 Estructuras narrativas: inicio, desarrollo y desenlace<br>3.2 Organización de capítulos y diseño de escaleta<br>3.3 Ritmo, tensión narrativa, punto de vista y continuidad | L3.1: 30 min · L3.2: 30 min · L3.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
 | **4** | **Inteligencia artificial como herramienta creativa** | 4.1 Criterio autoral y cómo formular instrucciones útiles (*prompts* narrativos)<br>4.2 Desarrollo de escenas y búsqueda de alternativas narrativas sin ceder el control<br>4.3 Corrección, revisión asistida y cómo conservar una voz literaria propia | L4.1: 30 min · L4.2: 30 min · L4.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **5** | **Edición y práctica opcional de cierre** | 5.1 Revisión integral del manuscrito y coherencia entre capítulos<br>5.2 Corrección de estilo, sinopsis y descripción editorial de la obra<br>5.3 Preparación del documento editorial, ética de autoría y cierre del programa | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
-| **Total** | **5 módulos · 15 lecciones** | **5 actividades prácticas · 5 evaluaciones de módulo · 1 examen diagnóstico · 1 la evaluación final · 1 examen final** | **600 minutos lectivos estructurados** | **10 h** |
+| **5** | **Edición y práctica opcional de cierre** | 5.1 Revisión integral del manuscrito y coherencia entre capítulos<br>5.2 Corrección de estilo, sinopsis y descripción editorial de la obra<br>5.3 Preparación del documento editorial, ética de autoría y cierre editorial | L5.1: 30 min · L5.2: 30 min · L5.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
+| **6** | **Publicación, Derechos de Autor, Distribución y Presencia Literaria Digital** | 6.1 Derechos de autor, autoría humana y transparencia editorial en la era de la IA<br>6.2 Maquetación profesional, formatos de publicación (PDF y EPUB) y metadatos editoriales<br>6.3 Rutas de publicación, distribución digital y construcción de comunidad lectora | L6.1: 30 min · L6.2: 30 min · L6.3: 25 min<br>Actividad práctica: 20 min · Evaluación: 15 min | **2 h** |
+| **Total** | **6 módulos · 18 lecciones** | **6 actividades prácticas · 6 evaluaciones modulares · Flashcards de Repaso Activo · Evaluación final** | **720 minutos lectivos estructurados** | **12 h** |
 
 ---
 
@@ -142,8 +152,8 @@ El programa opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Di
 
 | Componente | Descripción | Requisito / Peso en avance |
 |---|---|---|
-| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas y ejercicios interactivos de refuerzo). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
-| **2. Actividades prácticas formativas** | Ejercicios guiados y taller práctico opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
+| **1. Módulos obligatorios de aprendizaje** | Recorrido completo de todos los módulos del programa a tu propio ritmo (lecturas, esquemas, cuestionarios modulares y **Flashcards de Repaso Activo**). | **80 %** del avance total (obligatorio completar el 100 % de los módulos para desbloquear la Evaluación final) |
+| **2. Actividades prácticas formativas** | Ejercicios guiados y práctica integradora opcional para aplicar lo aprendido en situaciones reales. | **Opcional** (sin entrega obligatoria ni revisión docente) |
 | **3. Evaluación final** | Cuestionario de **10 preguntas situacionales de opción múltiple** (4 opciones, 1 única respuesta correcta), calificado automáticamente en servidor. | **20 %** del avance total · Aprobación mínima **7 / 10 (70 %)** con intentos ilimitados gratuitos |
 | **4. Constancia institucional** | Emisión automática en formato PDF horizontal personalizada con el nombre completo del participante y folio verificable al aprobar la Evaluación final. | Disponible automáticamente tras aprobar la Evaluación final |
 
@@ -165,25 +175,26 @@ Al concluir el curso, el estudiante desarrolla las siguientes competencias intro
 
 ## 13. Hoja de seguimiento del estudiante
 
-Utiliza esta tabla para registrar tu avance autogestivo durante las 10 horas del programa:
+Utiliza esta tabla para registrar tu avance autogestivo durante las 12 horas del programa:
 
 | Etapa / Módulo | Actividad completada | Fecha | Puntaje / Estado | Notas personales |
 | :--- | :--- | :---: | :---: | :--- |
 | **Inicio** | Lectura del Manual General y Examen Diagnóstico (10 reactivos) | ___/___/20__ | ___ / 10 (Formativo) | |
-| **Módulo 1** | Lecciones 1.1–1.3 · Actividad práctica · Evaluación M1 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Módulo 2** | Lecciones 2.1–2.3 · Actividad práctica · Evaluación M2 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Módulo 3** | Lecciones 3.1–3.3 · Actividad práctica · Evaluación M3 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___/6 · Eval: ___/5 | |
-| **Cierre** | la evaluación final (Novela Corta o Primer Manuscrito) | ___/___/20__ | ___ / 100 (40 %) | |
-| **Cierre** | Examen Final Integrador (20 reactivos) | ___/___/20__ | ___ / 20 | |
-| **Resultado** | **Calificación final integrada (mínima propuesta: 70/100)** | ___/___/20__ | **___ / 100** | |
+| **Módulo 1** | Lecciones 1.1–1.3 · Actividad práctica · Evaluación M1 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 2** | Lecciones 2.1–2.3 · Actividad práctica · Evaluación M2 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 3** | Lecciones 3.1–3.3 · Actividad práctica · Evaluación M3 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 4** | Lecciones 4.1–4.3 · Actividad práctica · Evaluación M4 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 5** | Lecciones 5.1–5.3 · Actividad práctica · Evaluación M5 | ___/___/20__ | Act: ___ · Eval: ___/5 | |
+| **Módulo 6** | Lecciones 6.1–6.3 · Actividad práctica · Evaluación M6 | ___/___/20__ | Act: ___ · Eval: ___/6 | |
+| **Repaso activo** | Flashcards de Repaso Activo del programa | ___/___/20__ | Formativo | |
+| **Evaluación final** | Cuestionario integrador en servidor (10 reactivos) | ___/___/20__ | ___ / 10 (mín. 7/10) | |
+| **Acreditación** | **Constancia Digital Oficial AULEVORA (80 % módulos + 20 % evaluación)** | ___/___/20__ | **100 %** | |
 
 ---
 
 ## 14. Resumen académico del curso
 
-**Escritura de Novelas de Ficción con Inteligencia Artificial (`AU-WR-101`)** ofrece una ruta formativa de **10 horas** pensada para que cualquier persona principiante pueda pasar de tener una idea dispersa a sostener un primer manuscrito organizado en capítulos con sello propio. Su diseño curricular antepone siempre el aprendizaje del oficio literario —premisa, personajes, mundos, estructura y edición— al uso técnico de la inteligencia artificial. De este modo, cuando el estudiante incorpora asistentes de IA en el Módulo 4, ya cuenta con el criterio narrativo necesario para dirigir la herramienta con precisión, aprovecharla como caja de resonancia y proteger lo más valioso de cualquier novela: su mirada humana y su voz irrepetible.
+**Escritura de Novelas de Ficción con Inteligencia Artificial (`AU-WR-101`)** ofrece una ruta formativa de **12 horas** (6 módulos, 18 lecciones) pensada para que cualquier persona principiante pueda pasar de tener una idea dispersa a estructurar, redactar, editar y preparar para publicación digital su primer manuscrito organizado en capítulos con sello propio. Su diseño curricular antepone siempre el aprendizaje del oficio literario —premisa, personajes, mundos, estructura, edición y derechos de autor— al uso técnico de la inteligencia artificial. De este modo, cuando el estudiante incorpora asistentes de IA en el Módulo 4, ya cuenta con el criterio narrativo necesario para dirigir la herramienta con precisión, aprovecharla como caja de resonancia y proteger lo más valioso de cualquier novela: su mirada humana y su voz irrepetible.
 
 ---
 

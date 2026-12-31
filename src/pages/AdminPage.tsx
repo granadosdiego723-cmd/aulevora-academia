@@ -176,6 +176,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [usersLoadError, setUsersLoadError] = useState<string | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -186,6 +187,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
   // Students & Direct Authorizations state
   const [studentSearch, setStudentSearch] = useState('');
+  const [directoryScope, setDirectoryScope] = useState<'students' | 'all'>('students');
   const [selectedStudentUid, setSelectedStudentUid] = useState('');
   const [selectedStudentCourseId, setSelectedStudentCourseId] = useState(COURSES[0].id);
   const [studentAuthorizations, setStudentAuthorizations] = useState<CourseAuthorizationRecord[]>([]);
@@ -237,25 +239,9 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
   const loadData = useCallback(async () => {
     setLoading(true);
     setErrorMsg(null);
+    setUsersLoadError(null);
     try {
-      const [
-        uList,
-        eList,
-        aList,
-        wList,
-        cList,
-        mcList,
-        mwList,
-        authGroup,
-        assGroup,
-        resGroup,
-        memList,
-        payList,
-        certList,
-        salesList,
-        pLinks,
-        tInst,
-      ] = await Promise.all([
+      const results = await Promise.allSettled([
         listAllUsers(),
         listAllEnrollments(),
         listAllInstructorAssignments(),
@@ -269,28 +255,93 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         listAllMemberships(),
         listAllPayments(),
         listAllCertificates(),
-        listSalesRequests().catch(() => []),
-        listPaymentLinks().catch(() => []),
-        getTransferInstructions().catch(() => null),
+        listSalesRequests(),
+        listPaymentLinks(),
+        getTransferInstructions(),
       ]);
-      setUsers(uList);
-      setEnrollments(eList);
-      setAssignments(aList);
-      setWorkshopRegs(wList);
-      setInquiries(cList);
-      setManagedCourses(mcList);
-      setManagedWorkshops(mwList);
-      setAllAuthorizations(authGroup);
-      setAllAssessments(assGroup);
-      setAllResources(resGroup);
-      setMemberships(memList);
-      setPayments(payList);
-      setCertificates(certList);
-      setSalesRequests(salesList);
-      setPaymentLinks(pLinks);
-      setTransferInstructions(tInst);
-    } catch {
-      setErrorMsg('No fue posible cargar los registros operativos de AULEVORA ADMIN.');
+
+      const [
+        uRes,
+        eRes,
+        aRes,
+        wRes,
+        cRes,
+        mcRes,
+        mwRes,
+        authRes,
+        assRes,
+        resRes,
+        memRes,
+        payRes,
+        certRes,
+        salesRes,
+        pLinksRes,
+        tInstRes,
+      ] = results;
+
+      const failedSections: string[] = [];
+
+      if (uRes.status === 'fulfilled') {
+        setUsers(uRes.value);
+      } else {
+        const reason = uRes.reason;
+        const code =
+          reason && typeof reason === 'object' && 'code' in reason
+            ? String((reason as { code?: unknown }).code || '')
+            : '';
+        setUsersLoadError(
+          code === 'permission-denied'
+            ? 'Firestore rechazó la lectura de la colección users (permission-denied). Verifica que tu sesión sea SUPER_ADMIN y que las reglas firestore.rules estén desplegadas.'
+            : 'No fue posible consultar el directorio de usuarios en Cloud Firestore. Intenta recargar con el botón Actualizar.'
+        );
+        failedSections.push('usuarios');
+      }
+
+      if (eRes.status === 'fulfilled') setEnrollments(eRes.value);
+      else failedSections.push('inscripciones');
+
+      if (aRes.status === 'fulfilled') setAssignments(aRes.value);
+      else failedSections.push('asignaciones docentes');
+
+      if (wRes.status === 'fulfilled') setWorkshopRegs(wRes.value);
+      else failedSections.push('registros de talleres');
+
+      if (cRes.status === 'fulfilled') setInquiries(cRes.value);
+      else failedSections.push('consultas');
+
+      if (mcRes.status === 'fulfilled') setManagedCourses(mcRes.value);
+      else failedSections.push('cursos gestionados');
+
+      if (mwRes.status === 'fulfilled') setManagedWorkshops(mwRes.value);
+      else failedSections.push('talleres gestionados');
+
+      if (authRes.status === 'fulfilled') setAllAuthorizations(authRes.value);
+      else failedSections.push('autorizaciones de cursos');
+
+      if (assRes.status === 'fulfilled') setAllAssessments(assRes.value);
+      else failedSections.push('evaluaciones');
+
+      if (resRes.status === 'fulfilled') setAllResources(resRes.value);
+      else failedSections.push('recursos');
+
+      if (memRes.status === 'fulfilled') setMemberships(memRes.value);
+      else failedSections.push('membresías');
+
+      if (payRes.status === 'fulfilled') setPayments(payRes.value);
+      else failedSections.push('pagos');
+
+      if (certRes.status === 'fulfilled') setCertificates(certRes.value);
+      else failedSections.push('constancias');
+
+      if (salesRes.status === 'fulfilled') setSalesRequests(salesRes.value);
+      if (pLinksRes.status === 'fulfilled') setPaymentLinks(pLinksRes.value);
+      if (tInstRes.status === 'fulfilled') setTransferInstructions(tInstRes.value);
+
+      if (failedSections.length > 0) {
+        setErrorMsg(
+          `Algunos módulos secundarios no respondieron al cargar (${failedSections.join(', ')}). El resto del panel opera con normalidad.`
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -314,10 +365,14 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
   }, [instructors, selectedInstructorUid]);
 
   useEffect(() => {
-    if (!selectedStudentUid && students.length > 0) {
-      setSelectedStudentUid(students[0].uid);
+    if (!selectedStudentUid) {
+      if (students.length > 0) {
+        setSelectedStudentUid(students[0].uid);
+      } else if (users.length > 0) {
+        setSelectedStudentUid(users[0].uid);
+      }
     }
-  }, [students, selectedStudentUid]);
+  }, [students, users, selectedStudentUid]);
 
   const loadSelectedStudentAuths = useCallback(async (uid: string) => {
     if (!uid) {
@@ -671,14 +726,17 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     });
   }, [enrollments, enrollmentFilter, enrollmentSearch]);
 
-  const filteredStudents = useMemo(() => {
+  const filteredDirectoryUsers = useMemo(() => {
+    const base = directoryScope === 'all' ? users : students;
     const q = studentSearch.trim().toLowerCase();
-    if (!q) return students;
-    return students.filter(
+    if (!q) return base;
+    return base.filter(
       (s) =>
-        s.displayName.toLowerCase().includes(q) || s.email.toLowerCase().includes(q)
+        s.displayName.toLowerCase().includes(q) ||
+        s.email.toLowerCase().includes(q) ||
+        s.role.toLowerCase().includes(q)
     );
-  }, [students, studentSearch]);
+  }, [directoryScope, users, students, studentSearch]);
 
   const navGroups: { group: string; items: { id: AdminTab; label: string; icon: LucideIcon }[] }[] = [
     {
@@ -823,7 +881,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[rgba(244,245,250,0.09)]">
               <div className="space-y-1">
                 <p className="font-mono-tabular text-xs text-[#C83DFF]">
-                  Operación académica y financiera · 11 módulos verificados en backend
+                  Operación académica y financiera · {COURSES.length} programas verificados en backend
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F5FA]">
                   {tabTitles[activeTab]}
@@ -964,6 +1022,22 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             </section>
           ) : activeTab === 'students' ? (
             <div className="space-y-6">
+              {usersLoadError && (
+                <div
+                  role="alert"
+                  className="p-4 rounded-xl bg-[#FF6B6B]/10 border border-[#FF8A8A]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#FFB3B3]"
+                >
+                  <span>{usersLoadError}</span>
+                  <button
+                    type="button"
+                    onClick={() => void loadData()}
+                    className="px-3.5 py-2 min-h-[40px] rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border hover:border-[#00E5FF]/50 cursor-pointer shrink-0"
+                  >
+                    Reintentar consulta
+                  </button>
+                </div>
+              )}
+
               <form
                 onSubmit={handleAuthorizeStudentCourse}
                 className="bg-[#101426] hairline-border rounded-xl p-6 space-y-4"
@@ -976,56 +1050,65 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     Habilita o revoca acceso a programas en AULEVORA CAMPUS con registro en auditoría.
                   </p>
                 </div>
-                {students.length === 0 ? (
-                  <p className="text-xs text-[#9BA3BE]">No hay cuentas de estudiantes registradas aún.</p>
+                {users.length === 0 ? (
+                  <p className="text-xs text-[#9BA3BE]">
+                    No hay cuentas registradas en Cloud Firestore todavía. Cuando un alumno cree su cuenta o inicie sesión aparecerá aquí automáticamente.
+                  </p>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-                    <div className="md:col-span-5 space-y-1.5">
-                      <label htmlFor="auth-student" className="block text-xs text-[#9BA3BE]">
-                        Estudiante
-                      </label>
-                      <select
-                        id="auth-student"
-                        value={selectedStudentUid}
-                        onChange={(e) => setSelectedStudentUid(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
-                      >
-                        {students.map((stu) => (
-                          <option key={stu.uid} value={stu.uid} className="bg-[#090B14]">
-                            {stu.displayName} ({stu.email})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="md:col-span-5 space-y-1.5">
-                      <label htmlFor="auth-course" className="block text-xs text-[#9BA3BE]">
-                        Programa
-                      </label>
-                      <select
-                        id="auth-course"
-                        value={selectedStudentCourseId}
-                        onChange={(e) => setSelectedStudentCourseId(e.target.value)}
-                        className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
-                      >
-                        {SCHOOLS.map((school) => (
-                          <optgroup key={school.id} label={school.name} className="bg-[#090B14]">
-                            {COURSES.filter((c) => c.schoolId === school.id).map((course) => (
-                              <option key={course.id} value={course.id} className="bg-[#090B14]">
-                                {course.code} — {course.title}
-                              </option>
-                            ))}
-                          </optgroup>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="md:col-span-2">
-                      <button
-                        type="submit"
-                        disabled={busyId === 'authorize-student'}
-                        className="w-full px-4 py-2 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-sm font-medium text-[#F4F5FA] cursor-pointer disabled:opacity-50"
-                      >
-                        {busyId === 'authorize-student' ? 'Guardando...' : 'Autorizar'}
-                      </button>
+                  <div className="space-y-3">
+                    {students.length === 0 && (
+                      <p className="text-xs text-[#FFB84D]">
+                        Actualmente solo existen cuentas administrativas o docentes ({users.length}). En cuanto se registre un nuevo alumno aparecerá con rol Estudiante.
+                      </p>
+                    )}
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                      <div className="md:col-span-5 space-y-1.5">
+                        <label htmlFor="auth-student" className="block text-xs text-[#9BA3BE]">
+                          Cuenta ({students.length > 0 ? `${students.length} estudiantes` : `${users.length} cuentas`})
+                        </label>
+                        <select
+                          id="auth-student"
+                          value={selectedStudentUid}
+                          onChange={(e) => setSelectedStudentUid(e.target.value)}
+                          className="w-full px-3 py-2.5 min-h-[44px] text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
+                        >
+                          {(students.length > 0 ? students : users).map((stu) => (
+                            <option key={stu.uid} value={stu.uid} className="bg-[#090B14]">
+                              {stu.displayName} ({stu.email}){stu.role !== 'STUDENT' ? ` · ${stu.role}` : ''}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="md:col-span-5 space-y-1.5">
+                        <label htmlFor="auth-course" className="block text-xs text-[#9BA3BE]">
+                          Programa
+                        </label>
+                        <select
+                          id="auth-course"
+                          value={selectedStudentCourseId}
+                          onChange={(e) => setSelectedStudentCourseId(e.target.value)}
+                          className="w-full px-3 py-2.5 min-h-[44px] text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
+                        >
+                          {SCHOOLS.map((school) => (
+                            <optgroup key={school.id} label={school.name} className="bg-[#090B14]">
+                              {COURSES.filter((c) => c.schoolId === school.id).map((course) => (
+                                <option key={course.id} value={course.id} className="bg-[#090B14]">
+                                  {course.code} — {course.title}
+                                </option>
+                              ))}
+                            </optgroup>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="md:col-span-2">
+                        <button
+                          type="submit"
+                          disabled={busyId === 'authorize-student'}
+                          className="w-full px-4 py-2.5 min-h-[44px] rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-sm font-medium text-[#F4F5FA] cursor-pointer disabled:opacity-50"
+                        >
+                          {busyId === 'authorize-student' ? 'Guardando...' : 'Autorizar'}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -1033,10 +1116,13 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
               {selectedStudentUid && (
                 <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
-                  <div className="p-5 border-b border-[rgba(244,245,250,0.09)]">
+                  <div className="p-5 border-b border-[rgba(244,245,250,0.09)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
-                      Cursos autorizados del estudiante seleccionado
+                      Cursos autorizados de la cuenta seleccionada
                     </h3>
+                    <span className="font-mono-tabular text-xs text-[#9BA3BE]">
+                      {users.find((u) => u.uid === selectedStudentUid)?.email ?? ''}
+                    </span>
                   </div>
                   {loadingStudentAuths ? (
                     <div className="p-6 text-sm text-[#9BA3BE]">Consultando autorizaciones...</div>
@@ -1063,7 +1149,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                               type="button"
                               disabled={busyId === `${item.studentUid}_${item.courseId}`}
                               onClick={() => void handleToggleStudentAuth(item)}
-                              className="px-3 py-1 rounded bg-[#090B14] text-xs text-[#F4F5FA] hairline-border cursor-pointer"
+                              className="px-3.5 py-2 min-h-[40px] rounded-lg bg-[#090B14] text-xs text-[#F4F5FA] hairline-border hover:border-[#00E5FF]/50 cursor-pointer"
                             >
                               {item.status === 'active' ? 'Revocar' : 'Reactivar'}
                             </button>
@@ -1076,41 +1162,102 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
               )}
 
               <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
-                <div className="p-5 border-b border-[rgba(244,245,250,0.09)] flex flex-col sm:flex-row gap-3 justify-between">
-                  <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
-                    Directorio de estudiantes ({students.length})
-                  </h3>
-                  <input
-                    type="text"
-                    value={studentSearch}
-                    onChange={(e) => setStudentSearch(e.target.value)}
-                    placeholder="Buscar estudiante..."
-                    className="px-3 py-1.5 text-xs rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
-                  />
+                <div className="p-5 border-b border-[rgba(244,245,250,0.09)] flex flex-col lg:flex-row lg:items-center gap-3 justify-between">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-base font-semibold text-[#F4F5FA] mr-2">
+                      Directorio de estudiantes
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setDirectoryScope('students')}
+                      className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                        directoryScope === 'students'
+                          ? 'bg-[#7653D6]/25 text-[#F4F5FA] border border-[#7653D6]/60'
+                          : 'bg-[#090B14] text-[#9BA3BE] hairline-border hover:text-[#F4F5FA]'
+                      }`}
+                    >
+                      Solo estudiantes ({students.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDirectoryScope('all')}
+                      className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                        directoryScope === 'all'
+                          ? 'bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/50'
+                          : 'bg-[#090B14] text-[#9BA3BE] hairline-border hover:text-[#F4F5FA]'
+                      }`}
+                    >
+                      Todas las cuentas ({users.length})
+                    </button>
+                  </div>
+                  <div className="relative w-full lg:w-64">
+                    <Search className="w-3.5 h-3.5 text-[#9BA3BE] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={studentSearch}
+                      onChange={(e) => setStudentSearch(e.target.value)}
+                      placeholder="Buscar por nombre o correo..."
+                      className="w-full pl-8 pr-3 py-2 min-h-[40px] text-xs rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
+                    />
+                  </div>
                 </div>
-                {filteredStudents.length === 0 ? (
-                  <div className="p-6 text-sm text-[#9BA3BE]">Sin estudiantes registrados.</div>
+                {filteredDirectoryUsers.length === 0 ? (
+                  <div className="p-6 space-y-2 text-sm text-[#9BA3BE]">
+                    <p>
+                      {directoryScope === 'students' && users.length > 0
+                        ? `No hay cuentas con rol Estudiante todavía (${users.length} cuenta${users.length === 1 ? '' : 's'} con otro rol en Firestore).`
+                        : 'Sin cuentas que coincidan con el filtro actual.'}
+                    </p>
+                    {directoryScope === 'students' && users.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setDirectoryScope('all')}
+                        className="text-xs text-[#00E5FF] hover:underline cursor-pointer"
+                      >
+                        Ver todas las cuentas registradas ({users.length})
+                      </button>
+                    )}
+                  </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-[rgba(244,245,250,0.09)] text-xs font-mono-tabular text-[#9BA3BE]">
-                          <th className="py-3 px-5 font-medium">Estudiante</th>
+                          <th className="py-3 px-5 font-medium">Cuenta</th>
+                          <th className="py-3 px-4 font-medium">Rol</th>
                           <th className="py-3 px-4 font-medium">Cursos activos</th>
                           <th className="py-3 px-4 font-medium">Estado</th>
                           <th className="py-3 px-5 font-medium text-right">Registro</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[rgba(244,245,250,0.07)] text-sm">
-                        {filteredStudents.map((stu) => {
+                        {filteredDirectoryUsers.map((stu) => {
                           const activeCount = allAuthorizations.filter(
                             (a) => a.studentUid === stu.uid && a.status === 'active'
                           ).length;
+                          const isSelected = selectedStudentUid === stu.uid;
+                          const roleLabel =
+                            stu.role === 'SUPER_ADMIN'
+                              ? 'Super Admin'
+                              : stu.role === 'INSTRUCTOR'
+                                ? 'Docente'
+                                : 'Estudiante';
                           return (
-                            <tr key={stu.uid}>
+                            <tr
+                              key={stu.uid}
+                              onClick={() => setSelectedStudentUid(stu.uid)}
+                              className={`cursor-pointer transition-colors ${
+                                isSelected
+                                  ? 'bg-[#7653D6]/15'
+                                  : 'hover:bg-[rgba(244,245,250,0.03)]'
+                              }`}
+                            >
                               <td className="py-3 px-5">
                                 <p className="font-medium text-[#F4F5FA]">{stu.displayName}</p>
                                 <p className="text-xs text-[#9BA3BE]">{stu.email}</p>
+                              </td>
+                              <td className="py-3 px-4 font-mono-tabular text-xs text-[#C83DFF]">
+                                {roleLabel}
                               </td>
                               <td className="py-3 px-4 font-mono-tabular text-xs text-[#00E5FF]">
                                 {activeCount}
@@ -1470,7 +1617,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 </div>
                 {managedCourses.length === 0 ? (
                   <div className="p-6 text-sm text-[#9BA3BE]">
-                    No has creado cursos adicionales en Firestore todavía. Los 11 programas activos ($250 MXN) permanecen publicados en el catálogo y los 35 programas anteriores se conservan en archivo histórico.
+                    No has creado cursos adicionales en Firestore todavía. Los {COURSES.length} programas activos ($250 MXN) permanecen publicados en el catálogo y los 35 programas anteriores se conservan en archivo histórico.
                   </div>
                 ) : (
                   <div className="divide-y divide-[rgba(244,245,250,0.08)]">

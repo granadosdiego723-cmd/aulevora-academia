@@ -121,7 +121,7 @@ Imagina que un alumno entrega un guion de 58 segundos donde Don Chuy saluda al p
 
 ---
 
-### Lección 3.2: Diálogos cortos, naturales y con modismos locales sin sonar a traducción robótica
+### Lección 3.2: Diálogos cortos, naturales y adaptación oral por país (México, Colombia, Argentina, España, Caribe) sin sonar a traducción robótica
 
 #### 1. Título
 Escritura de diálogos breves, coloquiales y culturalmente vivos sin rastro de traducción robótica
@@ -173,13 +173,26 @@ Un grupo de tres amigas en Puebla comenzó a producir una serie fotorrealista so
 
 El equipo cambió su proceso e introdujo una **hoja de veto léxico** de media página: prohibieron diez frases típicas de doblaje (*«oh, vaya»*, *«estoy en problemas»*, *«sin embargo»*, *«querido amigo»*, *«ciertamente»*, *«necesito que comprendas»*) y obligaron a reescribir cada borrador en voz alta fingiendo una plática real en la cocina. Además, fijaron el tope de 12 palabras por réplica y mantuvieron una sola expresión local sutil por escena (*«ahorita te atiendo»*, *«ni modo»*, *«¿y tu nieve de qué?»*). En cuanto grabaron la nueva lectura de prueba, el ritmo cambió por completo: las frases caían como pelota de frontón, la actuación vocal perdió rigidez y el humor de la fonda volvió a sentirse cercano y creíble.
 
+#### Guía comparativa: adaptar una misma situación cómica a personajes de diferentes países (sin caer en parodia)
+Cuando tu serie presenta personajes de distintos países o cuando quieres ambientar tu micro-novela fuera de tu propia región, el error típico es cambiar solo una palabra suelta mientras la sintaxis sigue igual. Lo que delata la procedencia real de un personaje es la combinación de **trato (tuteo, voseo o ustedeo)**, **vocativo cariñoso o de regaño** y **cadencia de la frase**. Observa cómo cambia la misma línea (*«¡Ten cuidado que este perrito chiquito es el más peligroso del mundo!»*) en cinco registros reales:
+
+| País / región del personaje | Trato y ritmo oral característico | Ejemplo natural y actuable (sin estereotipo) | Detalle que vuelve creíble la línea |
+| :--- | :--- | :--- | :--- |
+| **México (centro / costa)** | Tuteo directo o *ustedeo* familiar, remate seco | *«¡Aguas, condenado! Este es el perro más peligroso del mundo, no te acerques.»* | Uso orgánico de *aguas / condenado* + tono pragmático |
+| **Colombia (Caribe / interior)** | *Ustedeo* cercano o *tuteo* costeño rápido y musical | *«¡Quieto ahí, mijo! Usted no sabe la fiera que es este animalito.»* | Contraste entre respeto (*usted*) y exageración cariñosa (*animalito*) |
+| **Argentina (rioplatense)** | *Voseo* obligatorio con acentuación aguda al final del verbo | *«¡Pará, pará, no lo toqués! Vos te reís, pero este bicho te arranca la mano.»* | Verbos voseantes reales (*pará, toqués, te reís*) + ritmo pausado |
+| **España (castizo / andaluz)** | *Tuteo / vosotros* ágil, ironía frontal | *«¡Quieto parao, chaval! Tú te crees que es poca cosa, pero este te muerde el alma.»* | Cierre seco e hipérbole cotidiana sin doblaje neutro |
+| **Caribe (dominicano / boricua)** | Cadencia veloz, exclamación cálida de arranque | *«¡Oye, échate pa' atrás, muchacho! Que ese chiquitico tiene un genio que ni te cuento.»* | Diminutivo en *-ico* + elisión oral natural sin forzar faltas ilegibles |
+
+> **Regla de oro multicultural:** Si tu serie reúne a personajes de distintos países (por ejemplo, una tía mexicana discutiendo con un yerno argentino o un vecino colombiano), mantén **coherencia absoluta** entre el país del guion (Módulo 3), el entorno/vestuario (Módulo 2) y el acento vocal (Módulo 5). Un personaje argentino diciendo *«órale, compa»* rompe la credibilidad al instante.
+
 #### Matriz comparativa y criterios de decisión: Nivel de modismo según tu audiencia objetivo
 
 | Registro verbal | Ejemplo breve | Ventaja principal | Riesgo si se abusa | Cuándo usarlo |
 | :--- | :--- | :--- | :--- | :--- |
 | **Neutro robótico** | *«Eso es ciertamente un inconveniente grave»* | Ninguna en comedia costumbrista | Destruye la ilusión de realismo en segundos | Descartarlo siempre en ficción cotidiana |
 | **Coloquial panhispánico** | *«No me vengas con cuentos, mira qué hora es»* | Se entiende en toda América Latina y España | Puede sentirse tibio si nunca tiene sello local | Como base limpia de la escena |
-| **Costumbrista moderado (recomendado)** | *«Áhi déjalo, flaca. Ahorita no estoy para sustos»* | Sonido cálido, auténtico y fácil de captar | Requiere buen tono de voz para lucir | Eje principal de `AU-NV-101` |
+| **Costumbrista regional moderado (recomendado)** | *«Áhi déjalo, flaca»* / *«Pará un segundo, che»* / *«Quieto ahí, mijo»* | Sonido cálido, auténtico por país y fácil de captar | Requiere voz y cadencia coherentes en el Módulo 5 | Eje principal de `AU-NV-101` |
 | **Argot hiperlocal cerrado** | Jerga de un solo barrio en cada palabra | Fuerte risa local inmediata | Excluye a audiencias de otras ciudades/países | Solo como remate puntual apoyado en imagen |
 
 #### Análisis paso a paso en la práctica: Cómo limpiar un diálogo antes de grabar o sintetizar voz
@@ -208,7 +221,7 @@ Un estudiante escribe la siguiente línea para Don Chuy cuando ve a una paloma c
 
 ---
 
-### Lección 3.3: Disparadores visuales dentro de escena (TV vieja con «Noticia de Última Hora» absurda, objeto inesperado, visita sobrenatural cotidiana)
+### Lección 3.3: Disparadores visuales dentro de escena (contraste de escala absurda, TV vieja con «Noticia de Última Hora», objeto inesperado y visita sobrenatural)
 
 #### 1. Título
 Disparadores visuales diegéticos: cómo detonar comedia y misterio dentro del cuadro sin efectos complejos
@@ -221,16 +234,17 @@ Cuando un creador nuevo quiere sorprender a la audiencia en una serie con IA, su
 
 Un **disparador visual diegético** es cualquier elemento que existe *dentro* del mundo físico de los personajes (no un texto flotante añadido como meme sin relación) y que, por sí solo, obliga al cerebro del espectador a preguntarse *«¿espera, qué es eso?»* en menos de un segundo. Como recordaba la tradición visual de la narrativa animada y cinematográfica —desde *Pixar in a Box* hasta la puesta en escena clásica de *The Illusion of Life* (Thomas y Johnston)—, mostrar un conflicto mediante siluetas, objetos contrastantes y reacciones claras comunica más rápido que diez frases de explicación. En una pantalla de teléfono donde mucha gente mira los primeros segundos con volumen bajo o ruido ambiental, el disparador visual carga con la mitad del trabajo de retención.
 
-Los tres disparadores más rentables y fértiles para `AU-NV-101` son:
+Los cuatro disparadores más rentables y fértiles para `AU-NV-101` son:
 1. **La pantalla dentro de la pantalla (la TV vieja con «Noticia de Última Hora» absurda):** Un televisor antiguo de tubo (CRT) colocado en una esquina fija de la sala funciona como un generador infinito de tramas episódicas. Basta cambiar el contenido de la pantalla o el cintillo rojo inferior (*«ÚLTIMA HORA: Prohíben cobrar las tandas en abonos chiquitos»* o *«ALERTA: Las chanclas voladoras ya requieren licencia»*) para detonar un conflicto nuevo sin mover a Doña Martha ni a Don Chuy de su sillón. Además, dirige naturalmente la mirada de los personajes fuera o hacia un costado del encuadre, lo que simplifica la animación de escenas.
 2. **El objeto inesperado (anacronismo o intruso doméstico):** Consiste en colocar algo que no pertenece a la lógica de esa habitación sobre una superficie normal —una mesa de madera con mantel de hule o el azulejo de la cocina—: un cheque por ocho millones doblado como calza de una pata coja, un trofeo de oro usado para detener la puerta, un sobre negro sellado con cera junto al bote de café soluble o una credencial con la foto de un gato. El humor brota del descuido con que los personajes lo tratan hasta que alguien lo señala.
 3. **La visita sobrenatural cotidiana:** El recurso estrella del surrealismo costumbrista. Un personaje imposible (la Muerte despistada, un ángel con uniforme de mensajería, un espíritu colonial buscando enchufe para su celular) entra al ritmo lento de la casa, obedece reglas de vecindad y enfrenta la indiferencia o la exigencia práctica de la anfitriona. No asusta porque comparte los mismos problemas mundanos del público: filas, recibos, tráfico, sueño o hambre.
+4. **El contraste de escala absurda (desproporción física inmediata):** Enfrentar dentro del mismo encuadre un objeto o reacción descomunal contra un detalle diminuto e inofensivo —por ejemplo, una abuela menuda en una playa pesquera sujetando una gigantesca cadena oxidada de ancla de barco atada al collar de un pequeño perro chihuahua tranquilo, mientras un hombre corpulento retrocede agachado con cara de pánico total—. Su mayor fortaleza es que **se entiende en medio segundo incluso sin audio y en cualquier país**, convirtiéndose en uno de los ganchos de apertura (`0–3 s`) con mayor tasa de compartidos.
 
 #### 4. Desarrollo de los conceptos principales
 - **Regla de un solo absurdo por escena:** Si la tele anuncia una ley disparatada, la mesa tiene un dragón bebé y además entra la Muerte a cobrar el gas, el chiste se diluye por ruido visual. Concentra la anomalía en **un disparador dominante** para que el ojo lo entienda al instante y la comedia escale con lógica.
-- **Integración lumínica y física:** Para que el disparador se sienta fotorrealista y no como una calcomanía pegada, debe respetar la luz y la escala de la sala: el brillo azulado de la tele vieja tiñe sutilmente el borde del sofá y las mejillas de Don Chuy; el objeto raro proyecta sombra real sobre el mantel.
-- **Contraste entre escala del evento y reacción humana:** Mientras más grave luzca el cintillo televisivo o la figura sobrenatural, más sabrosa resulta la calma doméstica (*«otra vez subió el gas... y ahora prohibieron los tuppers prestados»*).
-- **Escalabilidad en serie:** Una sola foto maestra de la sala rústica con tele vieja sirve para veinte capítulos distintos si planificas disparadores intercambiables (cambiar la noticia del noticiero, cambiar el paquete sobre la mesa, cambiar quién toca la puerta).
+- **Integración lumínica y física:** Para que el disparador se sienta fotorrealista y no como una calcomanía pegada, debe respetar la luz, el peso y la escala de la escena: el brillo azulado de la tele vieja tiñe sutilmente las mejillas de Don Chuy; una cadena oxidada gigante deja surcos reales sobre la arena y proyecta sombra pesada bajo el sol costero.
+- **Contraste entre escala del evento y reacción humana:** Funciona en dos direcciones complementarias: calma doméstica ante algo enorme (Doña Martha frente a la Muerte) o pánico descomunal ante algo diminuto (hombre corpulento asustado por un chihuahua con cadena de barco).
+- **Escalabilidad en serie:** Una sola foto maestra de la sala rústica o de la palapa playera sirve para veinte capítulos distintos si planificas disparadores intercambiables (cambiar la noticia del noticiero, cambiar el paquete sobre la mesa, variar la mascota o el objeto descomunal).
 - **Legibilidad en móvil (`9:16`):** Si usas texto en el televisor viejo (como una pleca de última hora), recuerda que las letras muy pequeñas dentro de un plano general no se leen en el teléfono; necesitas apoyar el momento con un plano detalle o un breve acercamiento limpio —y, si la IA deforma el texto en pantalla, conviene superponer el cintillo definitivo en edición sobre una pantalla en verde o gris neutro para garantizar ortografía perfecta.
 
 | Tipo de disparador | Ejemplo aplicado a `AU-NV-101` | Reacción ideal del elenco | Ventaja de producción con IA |
@@ -238,6 +252,7 @@ Los tres disparadores más rentables y fértiles para `AU-NV-101` son:
 | **TV vieja con «Última Hora»** | Pantalla muestra a un presentador serio junto al cintillo *«Prohíben decir "ahorita" en horario laboral»* | Voltean lentamente hacia la tele, se miran en silencio y niegan | Reutiliza la misma sala base para decenas de episodios sin rediseñar el set |
 | **Objeto inesperado** | Un portafolios metálico encadenado usado para prensar tortillas en la mesa | Uno lo trata con absoluta normalidad; el otro pregunta tarde y entra en pánico | Fácil de destacar con un plano detalle estático de 2 segundos |
 | **Visita sobrenatural cotidiana** | La Muerte despistada sentada con su túnica gastada, tomando atole con cuidado de no mancharse | Doña Martha le reclama que no puso portavasos antes de oír a quién busca | Máxima empatía viral y química actoral recurrente entre episodios |
+| **Contraste de escala absurda** | Enorme cadena oxidada de ancla sujetando a un chihuahua diminuto y sereno en la arena | Abuela menuda regaña ferozmente mientras hombre corpulento se lleva la mano al pecho en shock | Impacto universal en `0–3 s`, legible incluso sin sonido y sin depender de texto en pantalla |
 | **Documento o recibo absurdo** | Un citatorio oficial municipal exigiendo devolver la buena suerte de la colonia | Discusión burocrática típica de ventanilla llevada al terreno mágico | Se puede leer o resumir en un inserto claro con texto limpio en edición |
 
 #### 5. Ejemplo concreto
@@ -440,16 +455,17 @@ Al leer en voz alta tu nuevo guion de 52 segundos con cronómetro, observas que 
 
 ## F. Cierre
 
-- **Síntesis del módulo:** En este módulo transformaste ideas cotidianas con giro surrealista en guiones episódicos de 45 a 60 segundos listos para producción. Aplicaste la arquitectura de cuatro tiempos (gancho, detonante, escalada y remate con puente a Parte 2) bajo un presupuesto verbal realista, puliste los diálogos para eliminar el español rígido de traducción mediante economía silábica, modismos moderados y subtexto, aprendiste a detonar capítulos enteros con disparadores visuales dentro de un set fijo y diseñaste cierres honestos que convierten cada episodio en una conversación genuina hacia la Parte 2.
-- **Conceptos clave:** Estructura de 4 tiempos, presupuesto verbal, aire dramático, escalada causal («pero / por lo tanto»), español de traducción robótica (*translationese*), firma verbal, subtexto doméstico, modismo costumbrista moderado, disparador visual diegético, pantalla dentro de la pantalla, *comment-bait* honesto, dilema equilibrado, puente concreto a Parte 2.
+- **Síntesis del módulo:** En este módulo transformaste ideas cotidianas con giro surrealista en guiones episódicos de 45 a 60 segundos listos para producción. Aplicaste la arquitectura de cuatro tiempos (gancho, detonante, escalada y remate con puente a Parte 2) bajo un presupuesto verbal realista, puliste los diálogos para eliminar el español rígido de traducción y adaptarlos con autenticidad al país de cada personaje (trato, vocativos y ritmo oral), aprendiste a detonar capítulos con disparadores visuales dentro de un set fijo —incluyendo el **contraste de escala absurda** y la TV vieja— y diseñaste cierres honestos que convierten cada episodio en conversación genuina hacia la Parte 2.
+- **Conceptos clave:** Estructura de 4 tiempos, presupuesto verbal, aire dramático, escalada causal («pero / por lo tanto»), español de traducción robótica (*translationese*), adaptación oral por país (tuteo, voseo, ustedeo), firma verbal, subtexto doméstico, disparador visual diegético, contraste de escala absurda, pantalla dentro de la pantalla, *comment-bait* honesto, dilema equilibrado y puente concreto a Parte 2.
 - **Qué debes dominar antes de avanzar:**
   - Repartir una premisa de micro-novela en cuatro bloques cronometrados (`0–3`, `3–15`, `15–45`, `45–60 s`) con cerca de 90 a 115 palabras habladas.
-  - Detectar y reescribir cualquier línea que suene a doblaje neutro o traducción literal hasta dejar turnos vivos de 4 a 14 palabras.
-  - Planificar un único disparador visual fuerte por capítulo dentro de tu locación base, resolviendo titulares críticos en edición.
+  - Detectar y reescribir cualquier línea que suene a doblaje neutro o traducción literal, adaptando trato y modismos al país exacto de cada personaje en turnos de 4 a 14 palabras.
+  - Planificar un único disparador visual fuerte por capítulo (contraste de escala absurda, TV vieja, objeto o visita), resolviendo titulares críticos en edición.
   - Escribir finales con remate propio, dilema cotidiano real y enlace directo con los primeros segundos del siguiente episodio.
-- **Referencias bibliográficas verificadas:**
-  - Pixar in a Box / Khan Academy. (s. f.). *The Art of Storytelling*. https://www.khanacademy.org/computing/pixar/storytelling
-  - Thomas, F., & Johnston, O. (s. f.). *The Illusion of Life: Disney Animation* (sitio oficial de consulta histórica sobre narrativa visual y actuación). https://www.frankanollie.com/
-  - OpenAI Help Center. (s. f.). *Prompt Engineering & Text Refinement Guidance*. https://help.openai.com/
-  - Adobe Learn. (s. f.). *Video Storytelling, Captions & Editing Workflows*. https://helpx.adobe.com/creative-cloud/tutorials-explore.html
-  - Runway Academy. (s. f.). *Narrative Pre-Production & Creative Consistency Guides*. https://academy.runwayml.com/
+- **Referencias bibliográficas y recursos verificados (vigentes 2025–2026):**
+  - Pixar in a Box / Khan Academy. *The Art of Storytelling* (estructura dramática y economía visual). https://www.khanacademy.org/computing/pixar/storytelling
+  - Thomas, F., & Johnston, O. *The Illusion of Life: Disney Animation* (puesta en escena, contraste visual y actuación). https://www.frankanollie.com/
+  - Real Academia Española (RAE) & Asociación de Academias de la Lengua Española (ASALE). *Diccionario panhispánico de dudas (2.ª edición)* (uso auténtico de voseo, ustedeo, tuteo y variantes hispanoamericanas). https://www.rae.es/dpd/
+  - OpenAI Help Center. *Prompt Engineering & Text Refinement Guidance*. https://help.openai.com/
+  - Adobe Learn. *Video Storytelling, Captions & Editing Workflows*. https://helpx.adobe.com/creative-cloud/tutorials-explore.html
+  - Runway Academy. *Narrative Pre-Production & Creative Consistency Guides*. https://academy.runwayml.com/

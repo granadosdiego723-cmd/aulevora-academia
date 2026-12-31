@@ -3,7 +3,7 @@
 
 ---
 
-## 1. Glosario técnico esencial (32 términos)
+## 1. Glosario técnico esencial (37 términos)
 
 1. **Anticipación (*Anticipation*):** Movimiento preparatorio breve en dirección opuesta antes de la acción principal (como flexionar rodillas antes de saltar) que comunica peso y claridad visual.
 2. **Arcos (*Arcs*):** Trayectorias curvas naturales que describen las extremidades, cabezas y saltos de los seres vivos, en contraste con desplazamientos robóticos en línea recta.
@@ -47,19 +47,23 @@
 
 ## 2. Bibliografía y recursos oficiales verificados (16 referencias)
 
-1. **LAIKA Studios — Official Filmography & *Wildwood* Production Showcase:** [https://www.laika.com](https://www.laika.com)
-2. **Dragonframe — Stop Motion Animation Software Official Documentation & Tutorials:** [https://www.dragonframe.com](https://www.dragonframe.com)
-3. **Aardman Animations — Behind the Scenes & Claymation Heritage:** [https://www.aardman.com](https://www.aardman.com)
-4. **ShadowMachine — Animation Studio (*Guillermo del Toro's Pinocchio*):** [https://www.shadowmachine.com](https://www.shadowmachine.com)
-5. **Blender Foundation — Open-Source 3D Modeling, Sculpting & Compositing Documentation:** [https://docs.blender.org](https://docs.blender.org)
-6. **Blackmagic Design — DaVinci Resolve & Fusion Official Training:** [https://www.blackmagicdesign.com/products/davinciresolve](https://www.blackmagicdesign.com/products/davinciresolve)
-7. **Meta AI — Segment Anything Model 2 (SAM 2) Video Segmentation Research:** [https://ai.meta.com/sam2/](https://ai.meta.com/sam2/)
-8. **Stop Motion Studio — Mobile & Desktop Capture Guide:** [https://www.cateater.com](https://www.cateater.com)
-9. **Annecy International Animation Film Festival — Official Portal:** [https://www.annecyfestival.com](https://www.annecyfestival.com)
-10. **StopTrik International Film Festival — Dedicated Stop Motion Festival:** [https://www.stoptrik.com](https://www.stoptrik.com)
-11. **Pixelatl — Festival de Animación, Videojuegos y Cómic (México):** [https://pixelatl.com](https://pixelatl.com)
-12. **Williams, Richard.** *The Animator's Survival Kit* (principios de *timing*, espaciado y arcos). Faber & Faber. [https://www.theanimatorssurvivalkit.com](https://www.theanimatorssurvivalkit.com)
-13. **Purves, Barry J. C.** *Stop Motion: Passion, Process and Performance*. Routledge / Focal Press. [https://www.routledge.com](https://www.routledge.com)
-14. **Shaw, Susannah.** *Stop Motion: Craft Skills for Model Animation*. Focal Press. [https://www.routledge.com](https://www.routledge.com)
-15. **ITU-R BS.1770 / EBU R128 — Estándares internacionales de sonoridad (LUFS):** [https://tech.ebu.ch/loudness](https://tech.ebu.ch/loudness)
-16. **VFX Voice — Magazine of the Visual Effects Society (Hybrid Practical-Digital Features):** [https://www.vfxvoice.com](https://www.vfxvoice.com)
+> **Fecha de verificación documental:** `2026-12-30`. Todas las referencias corresponden a estudios referentes, documentación técnica oficial, festivales internacionales y bibliografía especializada vigente en 2026.
+
+| # | Autor / Institución | Recurso o publicación | URL oficial | Aplicación en el curso |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | **LAIKA Studios** | *Official Filmography & Wildwood Production Showcase* | https://www.laika.com | Referente en *rapid prototyping* 3D, marionetas híbridas y escala épica. |
+| 2 | **Dragonframe** | *Stop Motion Animation Software Official Documentation* | https://www.dragonframe.com | Control de cámara, *onion skinning*, *X-Sheet* e iluminación DMX. |
+| 3 | **Aardman Animations** | *Behind the Scenes & Claymation Heritage* | https://www.aardman.com | Fundamentos de plastilina, *acting* físico y estética táctil. |
+| 4 | **ShadowMachine** | *Animation Studio (Guillermo del Toro's Pinocchio)* | https://www.shadowmachine.com | Integración artesanal de marionetas, *micro-acting* y fotografía. |
+| 5 | **Blender Foundation** | *3D Modeling, Sculpting & Compositing Documentation* | https://docs.blender.org | Esculpido 3D de caras de reemplazo y composición libre. |
+| 6 | **Blackmagic Design** | *DaVinci Resolve & Fusion Official Training* | https://www.blackmagicdesign.com/products/davinciresolve | *Rig removal*, *deflicker*, *Posterize Time*, color y mezcla Fairlight. |
+| 7 | **Meta AI** | *Segment Anything Model 2 (SAM 2) Video Segmentation* | https://ai.meta.com/sam2/ | Rotoscopia y segmentación de video asistida por IA. |
+| 8 | **Cateater (Stop Motion Studio)** | *Mobile & Desktop Capture Guide* | https://www.cateater.com | Captura cuadro a cuadro accesible en móvil y escritorio. |
+| 9 | **Annecy Festival** | *International Animation Film Festival Portal* | https://www.annecyfestival.com | Circuito profesional internacional de distribución y festivales. |
+| 10 | **StopTrik Festival** | *Dedicated International Stop Motion Festival* | https://www.stoptrik.com | Convocatorias especializadas en animación cuadro a cuadro. |
+| 11 | **Pixelatl** | *Festival de Animación, Videojuegos y Cómic (México)* | https://pixelatl.com | Industria, *pitching* y exhibición de animación en Latinoamérica. |
+| 12 | **Williams, Richard** | *The Animator's Survival Kit* (Faber & Faber) | https://www.theanimatorssurvivalkit.com | Principios de *timing*, espaciado, arcos y peso físico. |
+| 13 | **Purves, Barry J. C.** | *Stop Motion: Passion, Process and Performance* (Routledge) | https://www.routledge.com | Dirección actoral de marionetas, puesta en escena y emoción. |
+| 14 | **Shaw, Susannah** | *Stop Motion: Craft Skills for Model Animation* (Focal Press) | https://www.routledge.com | Construcción de *armatures*, mini-sets y *weathering*. |
+| 15 | **ITU-R BS.1770 / EBU R128** | *Estándares internacionales de sonoridad (LUFS)* | https://tech.ebu.ch/loudness | Calibración de mezcla sonora (`-14` / `-16 LUFS`) y *foley*. |
+| 16 | **Visual Effects Society** | *VFX Voice Magazine (Hybrid Practical-Digital Features)* | https://www.vfxvoice.com | Estudios de caso en efectos híbridos prácticos y digitales. |

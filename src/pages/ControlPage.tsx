@@ -197,22 +197,7 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
     setLoading(true);
     setErrorMsg(null);
     try {
-      const [
-        usersData,
-        enrollmentsData,
-        assignmentsData,
-        invitationsData,
-        managedCoursesData,
-        paymentsData,
-        certificatesData,
-        authorizationsData,
-        assessmentsData,
-        gradesData,
-        resourcesData,
-        liveSessionsData,
-        logsData,
-        settingsData,
-      ] = await Promise.all([
+      const results = await Promise.allSettled([
         listAllUsers(),
         listAllEnrollments(),
         listAllInstructorAssignments(),
@@ -228,25 +213,80 @@ export function ControlPage({ onNavigate }: ControlPageProps) {
         listAuditLogs(),
         getPlatformSettings(),
       ]);
-      setUsers(usersData);
-      setEnrollments(enrollmentsData);
-      setAssignments(assignmentsData);
-      setInvitations(invitationsData);
-      setManagedCourses(managedCoursesData);
-      setPayments(paymentsData);
-      setCertificates(certificatesData);
-      setAuthorizations(authorizationsData);
-      setAssessments(assessmentsData);
-      setGrades(gradesData);
-      setResources(resourcesData);
-      setLiveSessions(liveSessionsData);
-      setAuditLogs(logsData);
-      setSettings(settingsData);
-      setAdmissionsOpen(settingsData.admissionsOpen);
-      setFacultyPublishingEnabled(settingsData.facultyPublishingEnabled);
-      setGovernanceNotice(settingsData.governanceNotice);
-    } catch {
-      setErrorMsg('No fue posible cargar los indicadores y registros desde Cloud Firestore.');
+
+      const [
+        usersRes,
+        enrollmentsRes,
+        assignmentsRes,
+        invitationsRes,
+        managedCoursesRes,
+        paymentsRes,
+        certificatesRes,
+        authorizationsRes,
+        assessmentsRes,
+        gradesRes,
+        resourcesRes,
+        liveSessionsRes,
+        logsRes,
+        settingsRes,
+      ] = results;
+
+      const failedSections: string[] = [];
+
+      if (usersRes.status === 'fulfilled') setUsers(usersRes.value);
+      else failedSections.push('usuarios');
+
+      if (enrollmentsRes.status === 'fulfilled') setEnrollments(enrollmentsRes.value);
+      else failedSections.push('inscripciones');
+
+      if (assignmentsRes.status === 'fulfilled') setAssignments(assignmentsRes.value);
+      else failedSections.push('asignaciones');
+
+      if (invitationsRes.status === 'fulfilled') setInvitations(invitationsRes.value);
+      else failedSections.push('invitaciones');
+
+      if (managedCoursesRes.status === 'fulfilled') setManagedCourses(managedCoursesRes.value);
+      else failedSections.push('cursos');
+
+      if (paymentsRes.status === 'fulfilled') setPayments(paymentsRes.value);
+      else failedSections.push('pagos');
+
+      if (certificatesRes.status === 'fulfilled') setCertificates(certificatesRes.value);
+      else failedSections.push('constancias');
+
+      if (authorizationsRes.status === 'fulfilled') setAuthorizations(authorizationsRes.value);
+      else failedSections.push('autorizaciones');
+
+      if (assessmentsRes.status === 'fulfilled') setAssessments(assessmentsRes.value);
+      else failedSections.push('evaluaciones');
+
+      if (gradesRes.status === 'fulfilled') setGrades(gradesRes.value);
+      else failedSections.push('calificaciones');
+
+      if (resourcesRes.status === 'fulfilled') setResources(resourcesRes.value);
+      else failedSections.push('recursos');
+
+      if (liveSessionsRes.status === 'fulfilled') setLiveSessions(liveSessionsRes.value);
+      else failedSections.push('sesiones');
+
+      if (logsRes.status === 'fulfilled') setAuditLogs(logsRes.value);
+      else failedSections.push('auditoría');
+
+      if (settingsRes.status === 'fulfilled') {
+        const settingsData = settingsRes.value;
+        setSettings(settingsData);
+        setAdmissionsOpen(settingsData.admissionsOpen);
+        setFacultyPublishingEnabled(settingsData.facultyPublishingEnabled);
+        setGovernanceNotice(settingsData.governanceNotice);
+      } else {
+        failedSections.push('configuración');
+      }
+
+      if (failedSections.length > 0) {
+        setErrorMsg(
+          `Algunos indicadores no respondieron desde Cloud Firestore (${failedSections.join(', ')}). El resto del tablero se cargó correctamente.`
+        );
+      }
     } finally {
       setLoading(false);
     }

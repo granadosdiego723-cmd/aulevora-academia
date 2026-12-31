@@ -124,7 +124,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                 Experimenta nuestra forma de aprender en tiempo real
               </h1>
               <p className="text-sm sm:text-base text-[#F4F5FA]/82 leading-relaxed">
-                Tres espacios interactivos abiertos a cualquier visitante. Ajusta parámetros, observa resultados al instante y descubre los 11 programas oficiales de AULEVORA conectados.
+                Tres espacios interactivos abiertos a cualquier visitante. Ajusta parámetros, observa resultados al instante y descubre los 13 programas oficiales de AULEVORA conectados.
               </p>
             </div>
           </div>

@@ -548,13 +548,38 @@
       },
       "required": ["whatsappNumber", "checkoutLinksJson", "updatedBy", "updatedAt"]
     },
+    "StudentCourseProgress": {
+      "title": "StudentCourseProgress",
+      "description": "Avance autogestivo del estudiante por programa en AULEVORA (módulos, subtemas, flashcards de repaso activo y evaluaciones).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "enum": ["NX-AI-101", "NX-NV-101", "NX-DS-101", "NX-MP-101", "NX-BI-103", "NX-BI-102", "NX-WR-101", "NX-AV-101", "NX-TK-101", "NX-LR-101", "NX-EV-101", "NX-SA-101", "NX-AC-101"] },
+        "catalogCourseId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedUnits": { "type": "array", "maxItems": 60, "items": { "type": "string" } },
+        "visitedUnits": { "type": "array", "maxItems": 60, "items": { "type": "string" } },
+        "completedModules": { "type": "array", "maxItems": 6, "items": { "type": "string" } },
+        "moduleCompletedAt": { "type": "object" },
+        "quizScores": { "type": "object" },
+        "flashcardProgress": { "type": "object" },
+        "lastArea": { "type": "string", "enum": ["OVERVIEW", "01_MODULO_1", "02_MODULO_2", "03_MODULO_3", "04_MODULO_4", "05_MODULO_5", "06_MODULO_6", "FLASHCARDS", "PROJECT_EVAL", "RESOURCES"] },
+        "lastSubtopicIndex": { "type": "number" },
+        "readingMode": { "type": "string", "enum": ["subtopics", "full"] },
+        "projectNotes": { "type": "string", "maxLength": 4000 },
+        "projectSubmissionUrl": { "type": "string", "maxLength": 500 },
+        "progressPercent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseCode", "catalogCourseId", "completedUnits", "completedModules", "quizScores", "lastArea", "lastSubtopicIndex", "projectNotes", "progressPercent", "createdAt", "updatedAt"]
+    },
     "FormativeActivitiesProgress": {
       "title": "FormativeActivitiesProgress",
       "description": "Avance formativo sincronizado de las actividades interactivas de aprendizaje por curso; independiente de la calificación oficial y de las constancias.",
       "type": "object",
       "properties": {
         "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
-        "courseCode": { "type": "string", "enum": ["NX-AI-101", "NX-ED-101", "NX-DS-101", "NX-MP-101", "NX-BI-103", "NX-BI-102", "NX-WR-101", "NX-AV-101", "NX-VC-101", "NX-TK-101", "NX-LR-101", "NX-SA-101", "NX-AC-101"] },
+        "courseCode": { "type": "string", "enum": ["NX-AI-101", "NX-NV-101", "NX-DS-101", "NX-MP-101", "NX-BI-103", "NX-BI-102", "NX-WR-101", "NX-AV-101", "NX-TK-101", "NX-LR-101", "NX-EV-101", "NX-SA-101", "NX-AC-101"] },
         "catalogCourseId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "completedIds": { "type": "array", "maxItems": 24, "items": { "type": "string", "maxLength": 80 } },
         "passedIds": { "type": "array", "maxItems": 24, "items": { "type": "string", "maxLength": 80 } },
@@ -573,6 +598,10 @@
     "/users/{userId}/authorizedCourses/{courseId}": {
       "schema": { "$ref": "#/entities/CourseAuthorization" },
       "description": "Cursos autorizados del estudiante visibles en AULEVORA CAMPUS; escritura exclusiva de SUPER_ADMIN."
+    },
+    "/users/{userId}/courseProgress/{courseCode}": {
+      "schema": { "$ref": "#/entities/StudentCourseProgress" },
+      "description": "Progreso autogestivo del estudiante por curso (módulos, subtemas, flashcards de repaso activo y evaluaciones); accesible solo al titular y SUPER_ADMIN."
     },
     "/users/{userId}/formativeActivities/{courseCode}": {
       "schema": { "$ref": "#/entities/FormativeActivitiesProgress" },

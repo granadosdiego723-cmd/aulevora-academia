@@ -29,7 +29,7 @@
 | **Práctica integradora** | 3 modalidades opcionales de autoevaluación (sin entrega obligatoria) |
 | **Requisitos previos** | Ninguno (nivel introductorio desde cero) |
 | **Estado editorial** | Edición académica vigente |
-| **Última revisión de requisitos de monetización** | 2026-12-29 (referencia México / contexto 2027) |
+| **Última revisión de requisitos de monetización** | 2026-12-29 (referencia México / temporada 2027) |
 
 ---
 
@@ -96,6 +96,19 @@ El egresado contará con criterio estratégico, narrativo, visual, analítico y 
 
 ## 9. Requisitos técnicos
 
+### Requisitos mínimos indispensables
+
+Para cursar y acreditar `AU-TK-101` sin barreras económicas ni equipo profesional necesitas únicamente:
+
+- **Conocimientos previos:** Ninguno en marketing, analítica, edición ni inteligencia artificial; basta con lectura en español y uso básico de celular o navegador web.
+- **Dispositivo:** Teléfono inteligente (Android o iOS) y/o computadora portátil o de escritorio (recomendada para analizar métricas en TikTok Studio web y organizar calendarios editoriales), con al menos **2 GB de espacio libre** para borradores de video.
+- **Conexión a internet:** Estable para estudiar los módulos, usar flashcards de repaso activo, presentar evaluaciones y consultar TikTok Studio o herramientas gratuitas.
+- **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
+- **Cuenta gratuita de TikTok (opcional para prácticas):** Recomendada si deseas explorar directamente TikTok Studio y las estadísticas en tu propia cuenta; no es obligatoria para acreditar el curso.
+- **Costo adicional obligatorio:** **$0 MXN** (ninguna actividad ni la evaluación requieren suscripciones de pago ni anuncios).
+
+### Herramientas recomendadas (gratuitas y opcionales)
+
 El curso está diseñado para completarse con **herramientas gratuitas o capas gratuitas vigentes**, sin suscripciones obligatorias:
 
 | Categoría | Herramientas de referencia | Modalidad real de acceso |
@@ -132,8 +145,8 @@ El curso opera bajo el **modelo 100 % autogestivo de AULEVORA — Academia Digit
 | Componente | Descripción | Requisito / Peso |
 | :--- | :--- | :--- |
 | **1. Módulos obligatorios de aprendizaje** | Recorrido completo de los 6 módulos a tu ritmo (40 unidades desarrolladas + 6 presentaciones PDF descargables). | **80 %** del avance total |
-| **2. Evaluaciones modulares** | 6 cuestionarios de 10 preguntas cada uno (60 reactivos) calificados en servidor sin exponer claves antes del envío. | Práctica formativa |
-| **3. Evaluación final** | 3 modalidades libres (`Opción A`: serie digital de 3 episodios; `Opción B`: plan de cuenta y analítica en TikTok Studio; `Opción C`: estrategia de monetización 2027 para México). | **Opcional** (sin entrega obligatoria) |
+| **2. Evaluaciones modulares y flashcards** | 6 cuestionarios de 10 preguntas cada uno (60 reactivos) calificados en servidor + **Flashcards de Repaso Activo** para consolidar criterios antes de acreditar. | Práctica formativa |
+| **3. Práctica integradora libre** | 3 modalidades sugeridas (`Opción A`: serie digital de 3 episodios; `Opción B`: plan de cuenta y analítica en TikTok Studio; `Opción C`: estrategia de monetización 2027 para México). | **Opcional** (sin entrega obligatoria) |
 | **4. Evaluación final de acreditación** | 10 preguntas de escenario en servidor (mínimo **7 / 10**, 70 %, intentos ilimitados gratuitos) para constancia PDF con folio verificable. | **20 %** del avance total |
 
 > **Transparencia:** Programa de educación continua sin RVOE. Ningún resultado económico ni viral está garantizado.

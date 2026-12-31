@@ -28,8 +28,10 @@ import {
   isValidHttpsSubmissionUrl,
   makeCanonicalUnitKey,
   mergeCourseProgressSafely,
+  sanitizeFlashcardProgressMap,
   sanitizeModuleCompletedAtMap,
   sanitizeQuizScoresMap,
+  type FlashcardConfidence,
   type MergeableProgressSnapshot,
   type ModuleStudyState,
   type ProgressSyncStatus,
@@ -44,6 +46,7 @@ export {
   isValidHttpsSubmissionUrl,
   makeCanonicalUnitKey,
   mergeCourseProgressSafely,
+  type FlashcardConfidence,
   type ModuleStudyState,
   type ProgressSyncStatus,
   type ReadingModePreference,
@@ -69,6 +72,7 @@ export interface StudentCourseProgressRecord {
   completedModules: string[];
   moduleCompletedAt: Record<string, string>;
   quizScores: Record<string, number>;
+  flashcardProgress: Record<string, FlashcardConfidence>;
   lastArea: string;
   lastSubtopicIndex: number;
   readingMode: ReadingModePreference;
@@ -89,6 +93,7 @@ export interface SaveStudyProgressInput {
   visitedUnits?: string[];
   completedModules: string[];
   moduleCompletedAt?: Record<string, string>;
+  flashcardProgress?: Record<string, FlashcardConfidence>;
   lastArea: string;
   lastSubtopicIndex: number;
   readingMode?: ReadingModePreference;
@@ -155,6 +160,7 @@ function readPendingOfflineSnapshot(
       ),
       moduleCompletedAt: sanitizeModuleCompletedAtMap(parsed.moduleCompletedAt),
       quizScores: sanitizeQuizScoresMap(parsed.quizScores),
+      flashcardProgress: sanitizeFlashcardProgressMap(parsed.flashcardProgress),
       lastArea:
         typeof parsed.lastArea === 'string' && VALID_AREAS.has(parsed.lastArea)
           ? parsed.lastArea
@@ -263,6 +269,7 @@ function normalizeRecord(
   );
   const moduleCompletedAt = sanitizeModuleCompletedAtMap(raw.moduleCompletedAt);
   const quizScores = sanitizeQuizScoresMap(raw.quizScores);
+  const flashcardProgress = sanitizeFlashcardProgressMap(raw.flashcardProgress);
 
   const projectNotes =
     typeof raw.projectNotes === 'string' ? raw.projectNotes.slice(0, 4000) : '';
@@ -298,6 +305,7 @@ function normalizeRecord(
     completedModules,
     moduleCompletedAt,
     quizScores,
+    flashcardProgress,
     lastArea,
     lastSubtopicIndex,
     readingMode,
@@ -317,6 +325,7 @@ function recordToMergeSnapshot(rec: StudentCourseProgressRecord): MergeableProgr
     completedModules: rec.completedModules,
     moduleCompletedAt: rec.moduleCompletedAt,
     quizScores: rec.quizScores,
+    flashcardProgress: rec.flashcardProgress,
     lastArea: rec.lastArea,
     lastSubtopicIndex: rec.lastSubtopicIndex,
     readingMode: rec.readingMode,
@@ -340,6 +349,7 @@ export function createEmptyCourseProgress(
     completedModules: [],
     moduleCompletedAt: {},
     quizScores: {},
+    flashcardProgress: {},
     lastArea: 'OVERVIEW',
     lastSubtopicIndex: 0,
     readingMode: 'subtopics',
@@ -384,6 +394,7 @@ export async function getStudentCourseProgress(
       completedModules: merged.completedModules,
       moduleCompletedAt: merged.moduleCompletedAt,
       quizScores: merged.quizScores,
+      flashcardProgress: merged.flashcardProgress,
       lastArea: merged.lastArea,
       lastSubtopicIndex: merged.lastSubtopicIndex,
       readingMode: merged.readingMode,
@@ -405,7 +416,7 @@ export async function listAllStudentCourseProgress(
   const cloudMap = new Map<CollectionCourseCode, StudentCourseProgressRecord>();
   try {
     const colRef = collection(db, 'users', userId, 'courseProgress');
-    const snap = await withControlledRetries(() => getDocs(query(colRef, limit(10))), 2);
+    const snap = await withControlledRetries(() => getDocs(query(colRef, limit(25))), 2);
     for (const d of snap.docs) {
       if (isValidCollectionCourseCode(d.id)) {
         cloudMap.set(d.id, normalizeRecord(userId, d.id, d.data() as Record<string, unknown>));
@@ -447,6 +458,7 @@ export async function listAllStudentCourseProgress(
         completedModules: merged.completedModules,
         moduleCompletedAt: merged.moduleCompletedAt,
         quizScores: merged.quizScores,
+        flashcardProgress: merged.flashcardProgress,
         lastArea: merged.lastArea,
         lastSubtopicIndex: merged.lastSubtopicIndex,
         readingMode: merged.readingMode,
@@ -496,8 +508,9 @@ export async function saveStudentCourseProgress(
     }
   }
   const preservedQuizScores = sanitizeQuizScoresMap(currentServerQuizScores);
-  const projectNotes = input.projectNotes.trim().slice(0, 4000);
-  const projectSubmissionUrl = input.projectSubmissionUrl.trim().slice(0, 500);
+  const sanitizedFlashcards = sanitizeFlashcardProgressMap(input.flashcardProgress);
+  const projectNotes = (input.projectNotes ?? '').trim().slice(0, 4000);
+  const projectSubmissionUrl = (input.projectSubmissionUrl ?? '').trim().slice(0, 500);
   const readingMode: ReadingModePreference =
     input.readingMode === 'full' ? 'full' : 'subtopics';
 
@@ -528,6 +541,7 @@ export async function saveStudentCourseProgress(
     completedModules,
     moduleCompletedAt: sanitizedCompletedAt,
     quizScores: preservedQuizScores,
+    flashcardProgress: sanitizedFlashcards,
     lastArea,
     lastSubtopicIndex,
     readingMode,
@@ -545,6 +559,7 @@ export async function saveStudentCourseProgress(
     completedModules,
     moduleCompletedAt: sanitizedCompletedAt,
     quizScores: preservedQuizScores,
+    flashcardProgress: sanitizedFlashcards,
     lastArea,
     lastSubtopicIndex,
     readingMode,
@@ -570,7 +585,10 @@ export async function saveStudentCourseProgress(
 
   try {
     await withControlledRetries(async () => {
-      await syncUserProfile(user);
+      // Ensure profile exists before writing subcollection; never abort if profile already exists
+      await syncUserProfile(user).catch((profileErr) => {
+        console.warn('[AULEVORA Progress] Profile pre-sync warning:', profileErr);
+      });
 
       const ref = doc(db, 'users', user.uid, 'courseProgress', courseCode);
       const existing = await getDoc(ref);
@@ -585,6 +603,7 @@ export async function saveStudentCourseProgress(
           completedModules,
           moduleCompletedAt: sanitizedCompletedAt,
           quizScores: preservedQuizScores,
+          flashcardProgress: sanitizedFlashcards,
           lastArea,
           lastSubtopicIndex,
           readingMode,
@@ -616,6 +635,10 @@ export async function saveStudentCourseProgress(
           ...visitedUnits,
           ...completedUnits,
         ]);
+        const nextFlashcards =
+          input.flashcardProgress !== undefined
+            ? sanitizedFlashcards
+            : sanitizeFlashcardProgressMap(existingData.flashcardProgress);
         const safeProgressPercent = calculateStudentProgressPercent(
           completedModules,
           storedScores,
@@ -628,6 +651,7 @@ export async function saveStudentCourseProgress(
           visitedUnits: mergedVisited,
           completedModules,
           moduleCompletedAt: mergedCompletedAt,
+          flashcardProgress: nextFlashcards,
           lastArea,
           lastSubtopicIndex,
           readingMode,
@@ -639,6 +663,7 @@ export async function saveStudentCourseProgress(
         localRecord.visitedUnits = mergedVisited;
         localRecord.moduleCompletedAt = mergedCompletedAt;
         localRecord.quizScores = storedScores;
+        localRecord.flashcardProgress = nextFlashcards;
         localRecord.progressPercent = safeProgressPercent;
       }
     }, 3);
@@ -709,6 +734,7 @@ export async function flushPendingCourseProgress(
       visitedUnits: merged.visitedUnits,
       completedModules: merged.completedModules,
       moduleCompletedAt: merged.moduleCompletedAt,
+      flashcardProgress: merged.flashcardProgress,
       lastArea: merged.lastArea,
       lastSubtopicIndex: merged.lastSubtopicIndex,
       readingMode: merged.readingMode,

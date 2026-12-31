@@ -25,7 +25,7 @@ const SUPPORT_CARDS: Array<{
   {
     topic: 'general',
     title: 'Información sobre programas',
-    desc: 'Conoce los 11 programas oficiales ($250 MXN) y la modalidad 100 % asíncrona.',
+    desc: 'Conoce los 13 programas oficiales ($250 MXN) y la modalidad 100 % asíncrona.',
     icon: HelpCircle,
   },
   {
@@ -94,7 +94,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 onClick={() => onNavigate('catalogo')}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl nexus-btn-secondary text-sm font-semibold cursor-pointer"
               >
-                Explorar los 11 programas
+                Explorar los 13 programas
               </button>
             )}
           </div>

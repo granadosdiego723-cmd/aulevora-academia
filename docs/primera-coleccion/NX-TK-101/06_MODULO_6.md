@@ -5,7 +5,7 @@
 # MÓDULO 6: Monetización, Economía de Creadores y Negocios Digitales en 2027
 **Curso:** Creación de Contenido para TikTok con Inteligencia Artificial (`AU-TK-101`) | **Nivel:** AULEVORA Oficial | **Escuela:** AULEVORA AI & Technology
 
-> **Verificación documental de elegibilidad (México / contexto 2027):** **Última revisión de requisitos: 2026-12-29.** Los requisitos exactos, disponibilidad por región, tasas de comisión, funciones y montos de pago son definidos exclusivamente por TikTok y la autoridad fiscal competente, y pueden cambiar en cualquier momento. Consulta siempre tu panel oficial de **TikTok Studio** y el portal oficial del **SAT (`sat.gob.mx`)** antes de tomar decisiones financieras. **No se garantizan ingresos ni resultados económicos.**
+> **Verificación documental de elegibilidad (México / contexto 2026):** **Última revisión de requisitos: 2026-12-29.** Los requisitos exactos, disponibilidad por región, tasas de comisión, funciones y montos de pago son definidos exclusivamente por TikTok y la autoridad fiscal competente, y pueden cambiar en cualquier momento. Consulta siempre tu panel oficial de **TikTok Studio** y el portal oficial del **SAT (`sat.gob.mx`)** antes de tomar decisiones financieras. **No se garantizan ingresos ni resultados económicos.**
 
 ---
 
@@ -25,7 +25,7 @@
 
 Muchos cursos de redes sociales prometen *«gana miles de dólares en 30 días»* con capturas de pantalla dudosas y requisitos obsoletos. En la práctica, la **economía de creadores profesional** funciona como cualquier actividad económica seria: combina **valor real para una audiencia definida**, **múltiples fuentes de ingreso diversificadas**, **cumplimiento de reglas comerciales y fiscales** y **paciencia operativa**.
 
-**Importancia del módulo:** Este módulo —ampliado a **10 unidades desarrolladas**— constituye el cierre estratégico del curso. Todo lo construido en los Módulos 1 al 5 (estrategia, narrativa, creatividad visual con IA, producción profesional y dominio de TikTok Studio) converge aquí en un modelo sostenible de ingresos y negocio digital para **México en 2027**.
+**Importancia del módulo:** Este módulo —ampliado a **10 unidades desarrolladas**— constituye el cierre estratégico del curso. Todo lo construido en los Módulos 1 al 5 (estrategia, narrativa, creatividad visual con IA, producción profesional y dominio de TikTok Studio) converge aquí en un modelo sostenible de ingresos y negocio digital para **México en 2026**.
 
 **Relación curricular:**
 - **Módulo anterior:** En el **Módulo 5** aprendiste a administrar tu cuenta y analizar retención, fuentes de tráfico y audiencias en **TikTok Studio**.
@@ -44,7 +44,7 @@ Mapa realista de monetización: separar plataforma, marcas, ventas y modelos ext
 Distinguir con total claridad las cuatro categorías de ingresos para evitar depender de un solo algoritmo o programa.
 
 #### 3. Explicación conceptual completa
-Un error clásico del creador principiante es pensar que «monetizar TikTok» significa únicamente cobrar por vistas. En la economía de creadores actual hacia 2027, los ingresos sostenibles suelen provenir de **cuatro capas bien diferenciadas**:
+Un error clásico del creador principiante es pensar que «monetizar TikTok» significa únicamente cobrar por vistas. En la economía de creadores actual en 2026, los ingresos sostenibles suelen provenir de **cuatro capas bien diferenciadas**:
 
 | Categoría | Qué la compone | Control del creador | Ejemplos reales |
 | :--- | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ Una creadora gastronómica en Querétaro con 45,000 seguidores creía que necesi
 
 Sin necesidad de volverse celebridad masiva, construyó un ingreso complementario estable y resiliente donde ninguna plataforma única controla el 100 % de su sustento.
 
-#### Matriz comparativa y criterios de decisión: Las 4 vías reales de monetización del creador hacia 2027
+#### Matriz comparativa y criterios de decisión: Las 4 vías reales de monetización del creador en 2027
 
 Cada vía exige requisitos distintos de audiencia, esfuerzo y control; combinarlas con orden evita frustración:
 
@@ -640,7 +640,7 @@ Una marca te pide expresamente que NO actives la etiqueta de colaboración comer
 ### Lección 6.10: Plan de monetización 2027 (hoja de ruta realista por etapas)
 
 #### 1. Título
-Diseño de un plan escalonado de crecimiento, validación y monetización hacia 2027
+Diseño de un plan escalonado de crecimiento, validación y monetización en 2026
 
 #### 2. Objetivo
 Integrar todos los aprendizajes del curso en una hoja de ruta realista de 90 días a 12 meses adaptada a tu etapa actual como creador.
@@ -661,13 +661,13 @@ Intentar activar siete fuentes de ingreso el día uno genera dispersión y cero 
 - Un emprendedor que enseña productividad con IA dedica el Mes 1 a publicar 12 videos ágiles en TikTok (4 de humor de oficina, 4 tutoriales breves, 4 casos prácticos). En el Mes 2 detecta en TikTok Studio que los tutoriales tienen `3×` más guardados y tráfico de búsqueda; entonces lanza una plantilla digital práctica de `$199 MXN` (modelo externo) mientras sigue creciendo hacia futuros requisitos de afiliados y Creator Rewards.
 
 
-#### Profundización aplicada: Hoja de ruta realista de 12 meses hacia 2027 para un creador que inicia desde cero
+#### Profundización aplicada: Hoja de ruta realista de 12 meses en 2026 para un creador que inicia desde cero
 
-Una diseñadora de interiores independiente trazó un plan por etapas rumbo a 2027 en lugar de buscar resultados inmediatos en quince días. En la Etapa 1 (meses 1 a 3: cimientos y retención) publicó 3 videos semanales por lotes afinando su formato insignia de transformaciones económicas de habitaciones, sin vender nada aún, hasta superar consistentemente 35 % de finalización y construir sus primeros 4,000 seguidores afines.
+Una diseñadora de interiores independiente trazó un plan por etapas en 2026 en lugar de buscar resultados inmediatos en quince días. En la Etapa 1 (meses 1 a 3: cimientos y retención) publicó 3 videos semanales por lotes afinando su formato insignia de transformaciones económicas de habitaciones, sin vender nada aún, hasta superar consistentemente 35 % de finalización y construir sus primeros 4,000 seguidores afines.
 
 En la Etapa 2 (meses 4 a 6: comunidad y activos propios) lanzó una lista de reproducción seriada, sesiones LIVE quincenales de preguntas y una guía gratuita descargable que captó 850 correos propios. En la Etapa 3 (meses 7 a 12: monetización diversificada) activó asesorías breves de $650 MXN, enlaces de afiliado honestos de iluminación accesible y dos paquetes trimestrales con marcas locales de pintura. Al cerrar el año contaba con un sistema rentable, ordenado y escalable para 2027.
 
-#### Matriz comparativa y criterios de decisión: Hoja de ruta por etapas de madurez creativa y comercial hacia 2027
+#### Matriz comparativa y criterios de decisión: Hoja de ruta por etapas de madurez creativa y comercial en 2026
 
 Cada etapa tiene un objetivo dominante; intentar monetizar antes de construir retención y confianza suele frenar ambas cosas:
 
@@ -683,7 +683,7 @@ Cada etapa tiene un objetivo dominante; intentar monetizar antes de construir re
 1. **Definir tu etapa real de partida:** ubica con honestidad dónde está tu proyecto hoy (cimientos, comunidad, validación o escalamiento) sin compararte con cuentas que llevan tres años.
 2. **Establecer metas de proceso controlables:** comprométete con acciones bajo tu control (por ejemplo, 3 videos semanales, 1 revisión en TikTok Studio cada domingo, 1 experimento quincenal) antes que con cifras arbitrarias de seguidores.
 3. **Asignar presupuesto de tiempo y recursos realista:** protege horas fijas en tu agenda para guion, grabación, edición y análisis, asegurando continuidad durante todo el año.
-4. **Revisar y recalibrar cada 90 días:** evalúa qué formatos trajeron mejores seguidores y qué vía comercial encaja con tu etapa siguiente rumbo a 2027.
+4. **Revisar y recalibrar cada 90 días:** evalúa qué formatos trajeron mejores seguidores y qué vía comercial encaja con tu etapa siguiente en 2026.
 
 #### Reflexión guiada y autochequeo
 
@@ -815,7 +815,7 @@ Al recibir un pago, comisión de afiliado o producto de cortesía por recomendar
 
 ## F. Cierre
 
-- **Síntesis del módulo:** Comprendiste las cuatro vías reales de monetización hacia 2027, revisaste requisitos verificados en México al `2026-12-29` para Creator Rewards, LIVE, Series, TikTok One/Creator Marketplace y TikTok Shop/afiliados, integraste modelos externos propios, aprendiste bases de control financiero y cultura fiscal ante el SAT México, y reforzaste transparencia comercial, derechos de autor y planificación por etapas.
+- **Síntesis del módulo:** Comprendiste las cuatro vías reales de monetización en 2026, revisaste requisitos verificados en México al `2026-12-29` para Creator Rewards, LIVE, Series, TikTok One/Creator Marketplace y TikTok Shop/afiliados, integraste modelos externos propios, aprendiste bases de control financiero y cultura fiscal ante el SAT México, y reforzaste transparencia comercial, derechos de autor y planificación por etapas.
 - **Conceptos clave:** 4 categorías de monetización, Creator Rewards Program, vistas calificadas, TikTok LIVE, TikTok Series, TikTok One / Creator Marketplace, TikTok Shop México, fórmula de comisión, monetización externa, SAT (RESICO / Actividad Empresarial / Plataformas) y divulgación comercial.
 - **Referencias utilizadas (`Última revisión de requisitos: 2026-12-29`):**
   - TikTok Support. (s. f.). *Creator Rewards Program, TikTok LIVE & Series eligibility*. https://support.tiktok.com/
