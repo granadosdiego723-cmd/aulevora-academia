@@ -337,7 +337,7 @@ export function CourseDetailPage({
           </div>
 
           {/* Side Column: Prerequisites & Enrollment Info */}
-          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain">
             <div className="nexus-surface rounded-2xl p-6 sm:p-7 space-y-4">
               <h2 className="font-display text-lg font-semibold text-[#F4F5FA]">
                 Requisitos previos
