@@ -111,7 +111,7 @@ export function CourseFreePreviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-[#030610]/85 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 bg-[#030610]/85 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="free-preview-modal-title"
