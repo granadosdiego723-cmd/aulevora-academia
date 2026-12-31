@@ -101,7 +101,7 @@ export function ServerGradedQuizWidget({
   };
 
   return (
-    <div className="rounded-2xl bg-[#0D1326] border border-[#22F3FF]/30 p-5 sm:p-7 space-y-6">
+    <div className="au-quiz-shell rounded-2xl bg-[#0D1326] border border-[#22F3FF]/30 p-5 sm:p-7 space-y-6 min-w-0">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-[#22F3FF]">
@@ -287,7 +287,7 @@ export function ServerGradedQuizWidget({
                             key={letter}
                             type="button"
                             onClick={() => handleSelect(qIdx, letter)}
-                            className={`w-9 h-9 rounded-lg font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
+                            className={`w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg font-mono-tabular text-xs font-semibold transition-colors cursor-pointer ${
                               isSelected
                                 ? 'bg-[#22F3FF] text-[#050814]'
                                 : 'bg-[#10162B] text-[#9BA3BE] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.1)]'
