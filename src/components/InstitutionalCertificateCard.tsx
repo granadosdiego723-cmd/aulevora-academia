@@ -84,6 +84,8 @@ export function InstitutionalCertificateCard({
           <img
             src="/aulevora-logo.jpg"
             alt="Logotipo oficial de AULEVORA Academia Digital"
+            loading="lazy"
+            decoding="async"
             className="h-9 w-auto object-contain rounded-md border border-[rgba(244,245,250,0.12)] shrink-0"
           />
           <div className="min-w-0">
