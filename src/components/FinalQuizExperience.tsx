@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { AULEVORA_EASE, AULEVORA_FAST_SPRING } from '../lib/motionSystem';
 import {
@@ -73,6 +73,9 @@ export function FinalQuizExperience({
   const [result, setResult] = useState<FinalQuizSubmitResponse | null>(null);
   const [existingCert, setExistingCert] = useState<InstitutionalCertificateDTO | null>(null);
   const [checkingExistingCert, setCheckingExistingCert] = useState(false);
+  const startRequestRef = useRef(false);
+  const submitRequestRef = useRef(false);
+  const courseRequestIdRef = useRef(0);
 
   const goToQuestion = useCallback((nextIndex: number) => {
     setCurrentIdx(nextIndex);
@@ -84,7 +87,12 @@ export function FinalQuizExperience({
 
   // Reset state when switching program
   useEffect(() => {
+    courseRequestIdRef.current += 1;
+    startRequestRef.current = false;
+    submitRequestRef.current = false;
     setStage('intro');
+    setLoadingQuiz(false);
+    setSubmitting(false);
     setQuizData(null);
     setAnswers({});
     setCurrentIdx(0);
@@ -125,11 +133,15 @@ export function FinalQuizExperience({
   }, [allModulesCompleted, courseCode, officialCode, previousFinalScore]);
 
   const handleStartQuiz = useCallback(async () => {
+    if (startRequestRef.current || submitRequestRef.current) return;
+    startRequestRef.current = true;
+    const requestId = ++courseRequestIdRef.current;
     setLoadingQuiz(true);
     setErrorMsg(null);
     setResult(null);
     try {
       const response = await fetchFinalQuizApi(officialCode);
+      if (requestId !== courseRequestIdRef.current) return;
       if (!response.ok) {
         setErrorMsg(response.error);
         return;
@@ -138,17 +150,23 @@ export function FinalQuizExperience({
       if (response.data.existingCertificate) {
         setExistingCert(response.data.existingCertificate);
       }
+      // A retake is a fresh attempt: no previous answers or result remain in the form.
       setAnswers({});
       setCurrentIdx(0);
       setStage('taking');
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : 'No se pudo cargar el cuestionario final en este momento.'
-      );
+      if (requestId === courseRequestIdRef.current) {
+        setErrorMsg(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo cargar el cuestionario final en este momento.'
+        );
+      }
     } finally {
-      setLoadingQuiz(false);
+      if (requestId === courseRequestIdRef.current) {
+        startRequestRef.current = false;
+        setLoadingQuiz(false);
+      }
     }
   }, [officialCode]);
 
@@ -158,7 +176,7 @@ export function FinalQuizExperience({
   };
 
   const handleSubmitFinalQuiz = async () => {
-    if (!quizData) return;
+    if (!quizData || submitRequestRef.current || startRequestRef.current) return;
     const unansweredCount = quizData.questions.filter((q) => !answers[q.id]).length;
     if (unansweredCount > 0) {
       setErrorMsg(
@@ -169,24 +187,33 @@ export function FinalQuizExperience({
       return;
     }
 
+    submitRequestRef.current = true;
+    const requestId = ++courseRequestIdRef.current;
     setSubmitting(true);
     setErrorMsg(null);
     try {
       const res = await submitFinalQuizApi(officialCode, answers);
+      if (requestId !== courseRequestIdRef.current) return;
       setResult(res);
       if (res.certificate) {
         setExistingCert(res.certificate);
       }
       setStage('result');
+      // The parent keeps the best passing score, so a lower retake cannot revoke a pass.
       onQuizCompleted(res.scorePercent, res.passed);
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : 'No se pudo calificar tu cuestionario final. Intenta nuevamente.'
-      );
+      if (requestId === courseRequestIdRef.current) {
+        setErrorMsg(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo calificar tu cuestionario final. Intenta nuevamente.'
+        );
+      }
     } finally {
-      setSubmitting(false);
+      if (requestId === courseRequestIdRef.current) {
+        submitRequestRef.current = false;
+        setSubmitting(false);
+      }
     }
   };
 
