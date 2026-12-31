@@ -38,6 +38,46 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function friendlyFirebaseAuthMessage(rawCode: string): string {
+  const code = rawCode.toLowerCase();
+
+  if (code.includes('auth/email-already-in-use')) {
+    return 'Este correo ya está asociado con una cuenta. Inicia sesión con el método que utilizaste al registrarte.';
+  }
+  if (code.includes('auth/wrong-password')) {
+    return 'La contraseña no es correcta. Revísala e inténtalo nuevamente.';
+  }
+  if (code.includes('auth/invalid-credential')) {
+    return 'No pudimos validar tus datos de acceso. Comprueba la cuenta e inténtalo otra vez.';
+  }
+  if (code.includes('auth/weak-password')) {
+    return 'La contraseña es demasiado sencilla. Utiliza al menos 6 caracteres y vuelve a intentarlo.';
+  }
+  if (code.includes('auth/network-request-failed')) {
+    return 'No se pudo conectar con el servicio de acceso. Revisa tu conexión a internet e inténtalo nuevamente.';
+  }
+  if (code.includes('auth/unauthorized-domain')) {
+    return 'Este dominio aún no está autorizado para iniciar sesión. El administrador debe añadirlo en Firebase Authentication.';
+  }
+  if (code.includes('auth/popup-closed-by-user') || code.includes('auth/cancelled-popup-request')) {
+    return 'Cerraste la ventana de inicio de sesión antes de completar el acceso.';
+  }
+  if (code.includes('auth/popup-blocked') || code.includes('auth/operation-not-supported-in-this-environment')) {
+    return 'El navegador bloqueó la ventana de acceso. Permite las ventanas emergentes o inténtalo desde otro navegador.';
+  }
+  if (code.includes('auth/too-many-requests')) {
+    return 'Se realizaron demasiados intentos. Espera unos minutos antes de volver a intentarlo.';
+  }
+  if (code.includes('auth/user-disabled')) {
+    return 'Esta cuenta está deshabilitada. Contacta al equipo de soporte de Aulevora.';
+  }
+  if (code.includes('auth/user-not-found')) {
+    return 'No encontramos una cuenta asociada con esos datos.';
+  }
+
+  return 'No fue posible iniciar sesión en este momento. Verifica tus datos y tu conexión e inténtalo nuevamente.';
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -147,15 +187,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void completeGoogleRedirectSignIn().then((res) => {
       if (res.errorCode) {
-        if (res.errorCode.includes('unauthorized-domain')) {
-          setAuthError(
-            'Este dominio aún no está autorizado en Firebase Authentication. El administrador debe añadirlo en Firebase Console → Authentication → Settings → Authorized domains.'
-          );
-        } else if (res.errorCode.includes('network-request-failed')) {
-          setAuthError('Error de red al completar el inicio de sesión con Google.');
-        } else {
-          setAuthError('No fue posible completar el inicio de sesión con Google. Intenta nuevamente.');
-        }
+        setAuthError(friendlyFirebaseAuthMessage(res.errorCode));
       }
     });
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
@@ -198,18 +230,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             : err instanceof Error
             ? err.message
             : '';
-        let message =
-          'No fue posible iniciar sesión con Google. Verifica tu conexión y que las ventanas emergentes estén permitidas.';
-        if (code.includes('popup-closed-by-user') || code.includes('cancelled-popup-request')) {
-          message = 'Cerraste la ventana de inicio de sesión antes de completar el acceso.';
-        } else if (code.includes('unauthorized-domain')) {
-          message =
-            'Este dominio aún no está autorizado en Firebase Authentication. El administrador debe añadirlo en Firebase Console → Authentication → Settings → Authorized domains.';
-        } else if (code.includes('network-request-failed')) {
-          message =
-            'Error de red al conectar con Google Authentication. Revisa tu conexión e intenta nuevamente.';
-        }
-        setAuthError(message);
+        setAuthError(friendlyFirebaseAuthMessage(code));
         return null;
       } finally {
         setAuthBusy(false);

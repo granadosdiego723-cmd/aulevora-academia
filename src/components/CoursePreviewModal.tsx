@@ -68,7 +68,7 @@ export function CoursePreviewModal({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-2 sm:p-5 bg-[#03060E]/85 backdrop-blur-md"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-5 bg-[#03060E]/85 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="course-preview-title"
@@ -76,7 +76,7 @@ export function CoursePreviewModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-5xl max-h-[92vh] rounded-2xl border border-[rgba(244,245,250,0.14)] bg-[#080D1C] shadow-[0_32px_100px_-20px_rgba(0,0,0,0.9)] flex flex-col overflow-hidden">
+      <div className="au-modal-panel w-full max-w-5xl max-h-[90vh] min-h-0 rounded-2xl border border-[rgba(244,245,250,0.14)] bg-[#080D1C] shadow-[0_32px_100px_-20px_rgba(0,0,0,0.9)] flex flex-col overflow-hidden">
         {/* Top bar */}
         <div className="px-5 sm:px-7 py-4 border-b border-[rgba(244,245,250,0.09)] bg-[#0B1226] flex items-start justify-between gap-4 shrink-0">
           <div className="space-y-1.5 min-w-0">
@@ -103,14 +103,14 @@ export function CoursePreviewModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar vista previa"
-            className="p-2 rounded-xl bg-[#131C36] hover:bg-[#1E2B52] text-[#CBD2E8] hover:text-white border border-[rgba(244,245,250,0.12)] transition-colors cursor-pointer shrink-0"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 rounded-xl bg-[#131C36] hover:bg-[#1E2B52] text-[#CBD2E8] hover:text-white border border-[rgba(244,245,250,0.12)] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-6">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 sm:px-7 py-5 space-y-6">
           {/* Executive Summary */}
           <div className="space-y-4">
             <p className="text-sm sm:text-[15px] text-[#CBD2E8] leading-relaxed">

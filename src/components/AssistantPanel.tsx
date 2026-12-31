@@ -168,7 +168,7 @@ export function AssistantPanel({
             type="button"
             onClick={onClose}
             aria-label="Cerrar asistente"
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-[#9BA3BE] hover:text-[#F4F5FA] hover:bg-[#101426] cursor-pointer"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center text-[#9BA3BE] hover:text-[#F4F5FA] hover:bg-[#101426] cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>

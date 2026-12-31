@@ -121,7 +121,7 @@ export function InteractiveLabShell({
   return (
     <section
       aria-label={`Laboratorio interactivo: ${labTitle}`}
-      className="rounded-2xl border border-[rgba(244,245,250,0.12)] bg-[#0A0F1F]/95 shadow-[0_24px_80px_-30px_rgba(0,0,0,0.75)] overflow-hidden"
+      className="au-lab-shell rounded-2xl border border-[rgba(244,245,250,0.12)] bg-[#0A0F1F]/95 shadow-[0_24px_80px_-30px_rgba(0,0,0,0.75)] overflow-hidden"
     >
       {/* Top accent strip */}
       <div
@@ -160,7 +160,7 @@ export function InteractiveLabShell({
                 type="button"
                 onClick={handleCopy}
                 disabled={!outputText.trim()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#162140] hover:bg-[#1D2B54] text-[#F4F5FA] border border-[rgba(244,245,250,0.16)] transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#162140] hover:bg-[#1D2B54] text-[#F4F5FA] border border-[rgba(244,245,250,0.16)] transition-colors cursor-pointer disabled:opacity-50"
               >
                 {copied ? (
                   <>
@@ -178,7 +178,7 @@ export function InteractiveLabShell({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-transparent hover:bg-[#141A33] text-[#CBD2E8] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.14)] transition-colors cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-transparent hover:bg-[#141A33] text-[#CBD2E8] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.14)] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Reiniciar práctica

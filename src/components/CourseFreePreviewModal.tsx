@@ -111,14 +111,14 @@ export function CourseFreePreviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#030610]/85 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 bg-[#030610]/85 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="free-preview-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-[rgba(244,245,250,0.14)] bg-[#0A0F1F] text-[#F4F5FA] shadow-[0_24px_80px_-12px_rgba(0,0,0,0.85)] overflow-hidden"
+        className="au-modal-panel relative w-full max-w-4xl max-h-[90vh] min-h-0 flex flex-col rounded-2xl border border-[rgba(244,245,250,0.14)] bg-[#0A0F1F] text-[#F4F5FA] shadow-[0_24px_80px_-12px_rgba(0,0,0,0.85)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top accent hairline */}
@@ -169,14 +169,14 @@ export function CourseFreePreviewModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar vista previa gratuita"
-            className="p-2 rounded-lg text-[#9BA3BE] hover:text-[#FFFFFF] hover:bg-[#17203D] border border-transparent hover:border-[rgba(244,245,250,0.12)] transition-colors cursor-pointer shrink-0"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 rounded-lg text-[#9BA3BE] hover:text-[#FFFFFF] hover:bg-[#17203D] border border-transparent hover:border-[rgba(244,245,250,0.12)] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </header>
 
         {/* Scrollable Preview Body */}
-        <div className="flex-1 overflow-y-auto px-5 sm:px-8 py-6 space-y-6">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 sm:px-8 py-6 space-y-6">
           {loading && (
             <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
               <Loader2 className="w-7 h-7 animate-spin text-[#38BDF8]" />

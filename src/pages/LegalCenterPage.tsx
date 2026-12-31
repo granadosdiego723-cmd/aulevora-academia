@@ -335,7 +335,7 @@ export function LegalCenterPage({
       {/* Main Split: Index Sidebar (no-print) + Editorial Document Canvas */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Sidebar: Search + 11 Document Index */}
-        <aside className="lg:col-span-4 xl:col-span-3 space-y-5 lg:sticky lg:top-24 no-print">
+        <aside className="lg:col-span-4 xl:col-span-3 space-y-5 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain no-print">
           {/* Policy Search */}
           <div className="nexus-surface rounded-2xl p-4 space-y-3">
             <label

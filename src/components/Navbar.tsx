@@ -24,7 +24,6 @@ const PRIMARY_LINKS: Array<{ route: PageRoute; label: string }> = [
   { route: 'escuelas', label: 'Áreas' },
   { route: 'inscripciones', label: 'Comprar' },
   { route: 'verificar', label: 'Verificar constancia' },
-  { route: 'contacto', label: 'WhatsApp' },
 ];
 
 const PORTAL_CTA: Record<PortalRoute, { route: PortalRoute; label: string }> = {
@@ -141,7 +140,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleNav('coleccion')}
-              className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+              className={`hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 currentRoute === 'coleccion'
                   ? 'bg-[#1D4ED8]/30 text-[#FFFFFF] border border-[#60A5FA]'
                   : 'nexus-btn-secondary text-[#93C5FD]'
@@ -155,7 +154,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => handleNav(primaryAction.route)}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl nexus-btn-primary whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden lg:inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl nexus-btn-primary whitespace-nowrap shrink-0 cursor-pointer"
           >
             {primaryAction.label}
           </button>
@@ -180,7 +179,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: NEXUS_EASE }}
-            className="lg:hidden bg-[#0E1422] border-b border-[#243049] px-5 py-5 shadow-2xl"
+            className="lg:hidden max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-[#0E1422] border-b border-[#243049] px-5 py-5 shadow-2xl"
           >
             <nav aria-label="Navegación móvil" className="flex flex-col gap-1.5">
               {[
@@ -189,7 +188,6 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
                 { route: 'escuelas' as PageRoute, label: 'Áreas de Formación' },
                 { route: 'inscripciones' as PageRoute, label: 'Comprar programa ($250 MXN)' },
                 { route: 'verificar' as PageRoute, label: 'Verificar constancia' },
-                { route: 'contacto' as PageRoute, label: 'Hablar por WhatsApp' },
               ].map((item) => {
                 const isActive = currentRoute === item.route;
                 return (

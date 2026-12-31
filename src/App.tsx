@@ -469,7 +469,7 @@ function NexusAppShell() {
 
       {/* Persistent AULEVORA AI Assistant Launcher (compact & non-intrusive across devices) */}
       {!isPortalRoute && route !== 'asistente' && !assistantOpen && (
-        <div className="fixed bottom-[3.65rem] sm:bottom-[4.25rem] right-3 sm:right-4 z-40 no-print">
+        <div className="fixed bottom-[3.65rem] sm:bottom-[4.25rem] right-3 sm:right-4 z-[45] no-print">
           <MagneticButton>
             <motion.button
               type="button"
@@ -498,7 +498,7 @@ function NexusAppShell() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex justify-end bg-black/65"
+            className="fixed inset-0 z-[60] flex justify-end bg-black/65"
             role="dialog"
             aria-modal="true"
             aria-label="Asistente AULEVORA"
@@ -513,7 +513,7 @@ function NexusAppShell() {
               animate={{ x: 0 }}
               exit={{ x: 420 }}
               transition={{ duration: 0.28, ease: NEXUS_EASE }}
-              className="w-full max-w-[440px] h-full"
+              className="w-full max-w-[440px] h-[100dvh] min-h-0"
             >
               <Suspense fallback={<RouteSuspenseFallback />}>
                 <AssistantPanel

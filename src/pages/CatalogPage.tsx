@@ -157,7 +157,7 @@ export function CatalogPage({
               No encontramos programas con ese criterio
             </p>
             <p className="text-sm text-[#C4CAD4]">
-              Prueba otra palabra clave o muestra los 11 programas oficiales de AULEVORA.
+              Prueba otra palabra clave o muestra los {COURSES.length} programas oficiales de AULEVORA.
             </p>
             <button
               type="button"
@@ -167,7 +167,7 @@ export function CatalogPage({
               }}
               className="px-4 py-2 rounded-xl nexus-btn-primary text-xs font-semibold cursor-pointer"
             >
-              Ver los 11 programas
+              Ver los {COURSES.length} programas
             </button>
           </div>
         ) : (
@@ -194,12 +194,14 @@ export function CatalogPage({
                       title={course.title}
                       className="h-40"
                     />
-                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#DC2626] text-[#FFFFFF] font-mono-tabular text-xs font-bold shadow-md">
-                      $250 MXN
-                    </span>
                   </div>
 
-                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div className="p-5 flex-1 flex flex-col gap-4">
+                    <div className="flex justify-end">
+                      <span className="inline-flex items-center justify-center min-h-[32px] px-2.5 py-1 rounded-full bg-[#DC2626] text-[#FFFFFF] font-mono-tabular text-xs font-bold shadow-md">
+                        $250 MXN
+                      </span>
+                    </div>
                     <div className="space-y-2.5">
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-tabular">
                         <span className="px-2 py-0.5 rounded-md bg-[#2563EB]/20 text-[#60A5FA] font-semibold border border-[#3B82F6]/30">
@@ -243,24 +245,24 @@ export function CatalogPage({
                       <button
                         type="button"
                         onClick={() => setPreviewCourse(course)}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-semibold transition-all duration-200 cursor-pointer"
+                        className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-semibold transition-all duration-200 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         Ver vista previa
                       </button>
 
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <button
                           type="button"
                           onClick={() => onSelectCourse(course.id)}
-                          className="inline-flex items-center justify-center px-3 py-2.5 rounded-xl nexus-btn-secondary text-xs font-semibold cursor-pointer"
+                          className="min-h-[44px] inline-flex items-center justify-center px-3 py-2.5 rounded-xl nexus-btn-secondary text-xs font-semibold cursor-pointer"
                         >
                           Ver programa
                         </button>
                         <button
                           type="button"
                           onClick={() => onStartEnrollment(course.id)}
-                          className="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
+                          className="min-h-[44px] inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                           Comprar ahora
@@ -276,7 +278,7 @@ export function CatalogPage({
                             title: course.title,
                           })
                         }
-                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-semibold text-[#38BDF8] hover:text-[#FFFFFF] bg-[#0B1428] hover:bg-[#132245] border border-[#38BDF8]/30 hover:border-[#38BDF8]/55 transition-colors cursor-pointer"
+                        className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-semibold text-[#38BDF8] hover:text-[#FFFFFF] bg-[#0B1428] hover:bg-[#132245] border border-[#38BDF8]/30 hover:border-[#38BDF8]/55 transition-colors cursor-pointer text-center"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         Ver muestra gratis (Lección 1.1)
@@ -287,7 +289,7 @@ export function CatalogPage({
                           href={waUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-[11px] font-medium text-[#60A5FA] hover:text-[#FFFFFF] bg-[#0E1422] border border-[#243049]"
+                          className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-[11px] font-medium text-[#60A5FA] hover:text-[#FFFFFF] bg-[#0E1422] border border-[#243049] text-center"
                         >
                           <WhatsAppIcon className="w-3.5 h-3.5" />
                           Consultar por WhatsApp

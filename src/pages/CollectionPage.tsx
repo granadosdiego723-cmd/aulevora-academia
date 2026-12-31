@@ -39,6 +39,7 @@ import { DisciplineVisualArtwork } from '../components/DisciplineVisualArtwork';
 import { SpotlightTiltCard } from '../components/CinematicPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
+  COLLECTION_COURSE_BRIDGES,
   isValidCollectionCourseCode,
   toOfficialAuCode,
   type CollectionCourseCode,
@@ -159,8 +160,8 @@ const MODULE_AREA_ORDER: StudentViewArea[] = [
   '04_MODULO_4',
   '05_MODULO_5',
   '06_MODULO_6',
-  'INTERACTIVE_LAB',
   'PROJECT_EVAL',
+  'INTERACTIVE_LAB',
   'RESOURCES',
 ];
 
@@ -713,9 +714,17 @@ export function CollectionPage({
   }, [onSelectCourseCode]);
 
   const scrollToContentPanel = useCallback(() => {
-    // Keep reading view calmly anchored without jumping the viewport up on every switch.
-    return;
-  }, []);
+    const scrollBehavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+    if (typeof window === 'undefined') return;
+    window.requestAnimationFrame(() => {
+      const panel = contentPanelRef.current;
+      if (panel) {
+        panel.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
+      }
+    });
+  }, [prefersReducedMotion]);
 
   const handleSelectArea = useCallback(
     (area: StudentViewArea) => {
@@ -737,8 +746,14 @@ export function CollectionPage({
       }
       setActiveArea(area);
       if (isModuleArea(area)) setLastModuleVisited(area);
+      if (area !== activeArea && typeof window !== 'undefined') {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      }
     },
-    [activeArea, backendDocKey]
+    [activeArea, backendDocKey, prefersReducedMotion]
   );
 
   const courseAreaOrder = useMemo<StudentViewArea[]>(() => {
@@ -776,7 +791,7 @@ export function CollectionPage({
             AULA DE ESTUDIO · $250 MXN POR PROGRAMA
           </span>
           <span>
-            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · {indexData?.courses.length ?? 13} programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
+            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · {indexData?.courses.length ?? COLLECTION_COURSE_BRIDGES.length} programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
           </span>
         </div>
 
@@ -798,7 +813,7 @@ export function CollectionPage({
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              Ver los {indexData?.courses.length ?? 13} programas
+              Ver los {indexData?.courses.length ?? COLLECTION_COURSE_BRIDGES.length} programas
             </button>
           )}
         </div>
@@ -811,7 +826,7 @@ export function CollectionPage({
               MODO PRUEBA DEL PROPIETARIO ACTIVO (SUPER_ADMIN)
             </p>
             <p className="text-xs sm:text-sm text-[#D6DEEC] leading-relaxed">
-              Tienes acceso completo a los <strong className="text-[#FFFFFF]">{indexData?.courses.length ?? 13} programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
+              Tienes acceso completo a los <strong className="text-[#FFFFFF]">{indexData?.courses.length ?? COLLECTION_COURSE_BRIDGES.length} programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
             </p>
           </div>
           {indexData && !selectedCourse && (
@@ -1293,7 +1308,7 @@ export function CollectionPage({
               id="mobile-module-switcher"
               value={activeArea}
               onChange={(e) => handleSelectArea(e.target.value as StudentViewArea)}
-              className="flex-1 min-w-0 min-h-[40px] rounded-lg bg-[#111933] border border-white/15 px-3 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC] focus:outline-none focus:border-[#3B82F6]"
+              className="flex-1 min-w-0 min-h-[44px] rounded-lg bg-[#111933] border border-white/15 px-3 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC] focus:outline-none focus:border-[#3B82F6]"
             >
               <option value="OVERVIEW">Ficha del curso</option>
               {selectedCourse.modules.map((mod) => {
@@ -1330,7 +1345,7 @@ export function CollectionPage({
                 disabled={!prevArea}
                 onClick={() => prevArea && handleSelectArea(prevArea)}
                 aria-label="Sección anterior"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -1339,7 +1354,7 @@ export function CollectionPage({
                 disabled={!nextArea}
                 onClick={() => nextArea && handleSelectArea(nextArea)}
                 aria-label="Siguiente sección"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -2481,17 +2496,12 @@ export function CollectionPage({
                             {isModCompleted && allModulesCompleted ? (
                               <button
                                 type="button"
-                                disabled={progressSaving}
                                 onClick={() => handleSelectArea('PROJECT_EVAL')}
-                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-55"
+                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer"
                               >
-                                {progressSaving ? (
-                                  <Loader2 className="w-4 h-4 animate-spin" />
-                                ) : (
-                                  <Award className="w-4 h-4" />
-                                )}
-                                {progressSaving ? 'Guardando avance...' : 'Ir a la Evaluación final'}
-                                {!progressSaving && <ArrowRight className="w-4 h-4" />}
+                                <Award className="w-4 h-4" />
+                                Ir a la Evaluación final
+                                <ArrowRight className="w-4 h-4" />
                               </button>
                             ) : isModCompleted && nextMod ? (
                               <button
@@ -2521,7 +2531,7 @@ export function CollectionPage({
                         setActiveOverviewIdx((i) => Math.max(0, i - 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior: {studentOverviewSections[safeOverviewIdx - 1]?.shortLabel}
@@ -2539,7 +2549,7 @@ export function CollectionPage({
                         }
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior:{' '}
@@ -2558,7 +2568,7 @@ export function CollectionPage({
                         setShowActivitiesView(true);
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior: Actividades de aprendizaje
@@ -2571,7 +2581,7 @@ export function CollectionPage({
                         setActiveSubtopicIdx((i) => Math.max(0, i - 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior: {moduleSubtopics[safeSubtopicIdx - 1]?.badge}
@@ -2580,7 +2590,7 @@ export function CollectionPage({
                     <button
                       type="button"
                       onClick={() => handleSelectArea(prevArea)}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior: {getAreaShortLabel(prevArea)}
@@ -2596,7 +2606,7 @@ export function CollectionPage({
                         setActiveOverviewIdx((i) => Math.min(studentOverviewSections.length - 1, i + 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
                       Siguiente: {studentOverviewSections[safeOverviewIdx + 1]?.shortLabel}
                       <ArrowRight className="w-4 h-4" />
@@ -2613,7 +2623,7 @@ export function CollectionPage({
                         setActiveSubtopicIdx(partESubtopicIdx);
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
                       Siguiente: {moduleSubtopics[partESubtopicIdx]?.badge} (
                       {moduleSubtopics[partESubtopicIdx]?.shortTitle})
@@ -2631,7 +2641,7 @@ export function CollectionPage({
                         setShowActivitiesView(true);
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
                       Siguiente: Actividades de aprendizaje
                       <ArrowRight className="w-4 h-4" />
@@ -2647,7 +2657,7 @@ export function CollectionPage({
                         setActiveSubtopicIdx((i) => Math.min(moduleSubtopics.length - 1, i + 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
                       Siguiente: {moduleSubtopics[safeSubtopicIdx + 1]?.badge} (
                       {moduleSubtopics[safeSubtopicIdx + 1]?.shortTitle})
@@ -2657,9 +2667,11 @@ export function CollectionPage({
                     <button
                       type="button"
                       onClick={() => handleSelectArea(nextArea)}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
-                      Continuar a {getAreaShortLabel(nextArea)}
+                      {nextArea === 'PROJECT_EVAL'
+                        ? 'Ir a la Evaluación final'
+                        : `Continuar a ${getAreaShortLabel(nextArea)}`}
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   ) : (
@@ -2669,7 +2681,7 @@ export function CollectionPage({
                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
-                      Volver a los {indexData?.courses.length ?? 13} programas
+                      Volver a los {indexData?.courses.length ?? COLLECTION_COURSE_BRIDGES.length} programas
                     </button>
                   )}
                 </div>

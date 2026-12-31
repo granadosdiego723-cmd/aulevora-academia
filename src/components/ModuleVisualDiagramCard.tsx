@@ -2563,6 +2563,8 @@ export function ModuleVisualDiagramCard({
                   src={studioAsset.src}
                   alt={studioAsset.alt}
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center opacity-85"
                 />
                 <div
@@ -2754,17 +2756,17 @@ export function ModuleVisualDiagramCard({
       {/* Fullscreen High-Clarity Lightbox Zoom Modal */}
       {isZoomOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#030612]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[70] bg-[#030612]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`Vista ampliada: ${diagram.title}`}
           onClick={() => setIsZoomOpen(false)}
         >
           <div
-            className="w-full max-w-[1180px] max-h-[92vh] overflow-y-auto rounded-2xl border border-[rgba(244,245,250,0.16)] bg-[#080E20] shadow-2xl p-4 sm:p-6 space-y-4"
+            className="au-diagram-dialog rounded-2xl border border-[rgba(244,245,250,0.16)] bg-[#080E20] shadow-2xl p-4 sm:p-6 gap-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[rgba(244,245,250,0.08)] pb-3">
+            <div className="flex items-start justify-between gap-4 border-b border-[rgba(244,245,250,0.08)] pb-3 shrink-0">
               <div className="min-w-0 space-y-0.5">
                 <p
                   className="text-[11px] font-mono-tabular uppercase tracking-wider font-semibold"
@@ -2781,13 +2783,13 @@ export function ModuleVisualDiagramCard({
                 type="button"
                 onClick={() => setIsZoomOpen(false)}
                 aria-label="Cerrar vista ampliada"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-[#0E1836] hover:bg-[#192A5C] text-[#E2E8F5] border border-[rgba(244,245,250,0.16)] cursor-pointer shrink-0"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#0E1836] hover:bg-[#192A5C] text-[#E2E8F5] border border-[rgba(244,245,250,0.16)] cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="rounded-xl border border-[rgba(244,245,250,0.1)] bg-[#050914] p-2 sm:p-4 overflow-x-auto">
+            <div className="au-diagram-dialog__body rounded-xl border border-[rgba(244,245,250,0.1)] bg-[#050914] p-2 sm:p-4 overflow-x-auto">
               <div className="min-w-[740px] sm:min-w-0">
                 <InteractiveSvgEngine
                   diagram={diagram}
@@ -2799,7 +2801,7 @@ export function ModuleVisualDiagramCard({
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#0B1226] border border-[rgba(244,245,250,0.1)] p-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#0B1226] border border-[rgba(244,245,250,0.1)] p-4 shrink-0">
               <div className="space-y-1 min-w-0">
                 <div className="flex flex-wrap items-baseline gap-2">
                   <span
@@ -2826,7 +2828,7 @@ export function ModuleVisualDiagramCard({
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="min-h-[40px] px-3 py-2 rounded-lg bg-[#101A38] hover:bg-[#192A5C] text-xs font-medium text-[#E2E8F5] border border-[rgba(244,245,250,0.14)] cursor-pointer inline-flex items-center gap-1"
+                  className="min-h-[44px] px-3 py-2 rounded-lg bg-[#101A38] hover:bg-[#192A5C] text-xs font-medium text-[#E2E8F5] border border-[rgba(244,245,250,0.14)] cursor-pointer inline-flex items-center justify-center gap-1"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   Anterior
@@ -2834,7 +2836,7 @@ export function ModuleVisualDiagramCard({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="min-h-[40px] px-3 py-2 rounded-lg bg-[#101A38] hover:bg-[#192A5C] text-xs font-medium text-[#E2E8F5] border border-[rgba(244,245,250,0.14)] cursor-pointer inline-flex items-center gap-1"
+                  className="min-h-[44px] px-3 py-2 rounded-lg bg-[#101A38] hover:bg-[#192A5C] text-xs font-medium text-[#E2E8F5] border border-[rgba(244,245,250,0.14)] cursor-pointer inline-flex items-center justify-center gap-1"
                 >
                   Siguiente
                   <ChevronRight className="w-4 h-4" />

@@ -11,6 +11,7 @@ import {
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { AulevoraLogo } from '../components/AulevoraLogo';
 import type { PageRoute } from '../types/academy';
+import { COURSES } from '../data/academyData';
 
 interface ContactPageProps {
   onNavigate?: (route: PageRoute) => void;
@@ -25,7 +26,7 @@ const SUPPORT_CARDS: Array<{
   {
     topic: 'general',
     title: 'Información sobre programas',
-    desc: 'Conoce los 11 programas oficiales ($250 MXN) y la modalidad 100 % asíncrona.',
+    desc: `Conoce los ${COURSES.length} programas oficiales ($250 MXN) y la modalidad 100 % asíncrona.`,
     icon: HelpCircle,
   },
   {

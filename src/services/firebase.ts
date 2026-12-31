@@ -28,6 +28,7 @@ import {
   where,
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
+import { COURSES } from '../data/academyData';
 import type {
   AuditActionType,
   AuditLogRecord,
@@ -59,10 +60,6 @@ function createGoogleProvider(forceSelectAccount = false): GoogleAuthProvider {
   }
   return provider;
 }
-
-// Used solely to align initial profile document creation with Firestore Rules.
-// Authoritative SUPER_ADMIN enforcement lives in Cloud Firestore Rules and Express JWT verification.
-const AUTHORIZED_OWNER_EMAIL = 'granadosdiego723@gmail.com';
 
 export enum OperationType {
   CREATE = 'create',
@@ -210,25 +207,12 @@ async function performUserProfileSync(user: User): Promise<void> {
   );
   const email = sanitizeText(user.email, 160);
   const photoURL = user.photoURL ? sanitizeText(user.photoURL, 500) : '';
-  const isVerifiedOwner =
-    user.emailVerified === true && email.trim().toLowerCase() === AUTHORIZED_OWNER_EMAIL;
-  const initialRole: UserRole = isVerifiedOwner ? 'SUPER_ADMIN' : 'STUDENT';
+  // The Express RBAC endpoint provisions and validates the privileged owner profile
+  // before this non-blocking client metadata sync runs. The browser never assigns SUPER_ADMIN.
+  const initialRole: UserRole = 'STUDENT';
 
   const applyUpdateForExisting = async (existingData: Record<string, unknown>) => {
-    const needsOwnerHeal =
-      isVerifiedOwner &&
-      (existingData.role !== 'SUPER_ADMIN' || existingData.status !== 'active');
-
-    if (needsOwnerHeal) {
-      await updateDoc(ref, {
-        displayName,
-        email,
-        photoURL,
-        role: 'SUPER_ADMIN',
-        status: 'active',
-        updatedAt: serverTimestamp(),
-      });
-    } else if (typeof existingData.role === 'string' && typeof existingData.status === 'string') {
+    if (typeof existingData.role === 'string' && typeof existingData.status === 'string') {
       const unchanged =
         existingData.displayName === displayName &&
         existingData.email === email &&
@@ -697,7 +681,7 @@ export async function getPlatformSettings(): Promise<PlatformSettingsRecord> {
         admissionsOpen: true,
         facultyPublishingEnabled: true,
         governanceNotice:
-          'Catálogo oficial AULEVORA (11 programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.',
+          `Catálogo oficial AULEVORA (${COURSES.length} programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.`,
         updatedBy: 'Sin modificar aún',
         updatedAt: null,
       };

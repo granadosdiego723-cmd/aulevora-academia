@@ -15,7 +15,7 @@ import { EDITORIAL_IMAGES, EditorialImageFrame, NexusLoader } from '../component
 import { KineticWordReveal } from '../components/CinematicPrimitives';
 import { AulevoraLogo } from '../components/AulevoraLogo';
 import { consumePendingPurchase, peekPendingPurchase } from '../config/aulevoraConfig';
-import { getCourseById } from '../data/academyData';
+import { COURSES, getCourseById } from '../data/academyData';
 
 interface AccessPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -403,7 +403,7 @@ export function AccessPage({
                       onClick={() => onNavigate('catalogo')}
                       className="text-[#60A5FA] hover:underline cursor-pointer"
                     >
-                      Explorar los 11 programas
+                      Explorar los {COURSES.length} programas
                     </button>
                   </div>
                 </div>

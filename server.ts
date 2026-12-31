@@ -210,9 +210,10 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
     };
   }
 
+  const catalogSummary = COURSES.map((course) => `${course.title} (${course.code})`).join('; ');
   return {
     reply:
-      `AULEVORA — Academia Digital (Aprende. Crea. Transforma.) ofrece ${COURSES.length} programas oficiales 100 % asíncronos por un precio único de $250 MXN cada uno: Inteligencia Artificial (AU-AI-101), Diseño Gráfico (AU-DS-101), Series Animadas con IA (AU-SA-101), Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Videos Digitales (AU-MP-101), Marketing Digital (AU-BI-103), Emprendimiento Digital (AU-BI-102), Novelas con IA (AU-WR-101), Videos con IA (AU-AV-101), TikTok con IA (AU-TK-101) y Literatura y Redacción Creativa con IA (AU-LR-101). También puedes escribirnos por WhatsApp al +52 220 469 8077.`,
+      `AULEVORA — Academia Digital (Aprende. Crea. Transforma.) ofrece ${COURSES.length} programas oficiales 100 % asíncronos por un precio único de $250 MXN cada uno: ${catalogSummary}. También puedes escribirnos por WhatsApp al +52 220 469 8077.`,
     recommendedCourseIds: ['med-stop-motion-ia', 'ai-intro-ia-cero', 'med-series-animadas-ia'],
   };
 }
@@ -400,7 +401,7 @@ async function startServer() {
 
   app.get('/sitemap.xml', (req, res) => {
     const baseUrl = resolvePublicBaseUrl(req);
-    const today = '2026-12-28';
+    const today = new Date().toISOString().slice(0, 10);
     res.type('application/xml; charset=utf-8').send(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
