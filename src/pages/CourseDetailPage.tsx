@@ -234,14 +234,14 @@ export function CourseDetailPage({
                       <button
                         type="button"
                         onClick={() => setOpenModule(isOpen ? null : idx)}
-                        className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                        className="w-full min-h-[44px] flex items-center justify-between gap-4 py-2 text-left cursor-pointer group"
                         aria-expanded={isOpen}
                       >
-                        <div className="space-y-1">
-                          <p className="font-mono-tabular text-xs text-[#00E5FF]">
+                        <div className="space-y-1 min-w-0 flex-1">
+                          <p className="font-mono-tabular text-xs text-[#00E5FF] break-words">
                             {mod.code} · {course.level}
                           </p>
-                          <h3 className="font-display text-lg font-semibold text-[#F4F5FA] group-hover:text-[#00E5FF] transition-colors">
+                          <h3 className="font-display text-lg font-semibold text-[#F4F5FA] group-hover:text-[#00E5FF] transition-colors break-words">
                             {mod.title}
                           </h3>
                         </div>
