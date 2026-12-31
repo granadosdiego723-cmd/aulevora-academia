@@ -133,7 +133,8 @@ export function calculateStudentProgressPercent(
   _projectSubmissionUrl = '',
   totalModules = 6
 ): number {
-  const modTotal = Math.max(1, Math.min(6, Math.round(totalModules)));
+  const safeModuleCount = Number.isFinite(totalModules) ? Math.round(totalModules) : 6;
+  const modTotal = Math.max(1, Math.min(6, safeModuleCount));
 
   const uniqueMods = new Set(completedModules.filter((m) => VALID_MODULE_KEYS.has(m)));
   const modulesPart = (Math.min(modTotal, uniqueMods.size) / modTotal) * 80;
