@@ -194,7 +194,13 @@ export async function completeGoogleRedirectSignIn(): Promise<{
 }
 
 export async function signOutUser(): Promise<void> {
-  syncedProfileSignatures.clear();
+  const currentUid = auth.currentUser?.uid;
+  if (currentUid) {
+    // Remove only in-memory profile-sync bookkeeping. Pending course progress remains
+    // namespaced by UID in localStorage so an offline student never loses recovery data.
+    syncedProfileSignatures.delete(currentUid);
+    inFlightProfileSyncs.delete(currentUid);
+  }
   await signOut(auth);
 }
 
