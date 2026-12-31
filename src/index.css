@@ -75,7 +75,7 @@
   body {
     background-color: var(--au-bg);
     color: var(--au-text-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -554,5 +554,111 @@
   }
   header, footer, .no-print {
     display: none !important;
+  }
+}
+
+
+/* ========================================================================
+ * RESPONSIVE LAYOUT & INTERACTION SAFEGUARDS
+ * ====================================================================== */
+html {
+  scroll-padding-top: 5rem;
+}
+
+body,
+#root {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+table {
+  max-width: 100%;
+}
+
+:where(.nexus-btn-primary, .nexus-btn-secondary, .au-btn-red) {
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+
+:where(button, a, input, select, textarea) {
+  touch-action: manipulation;
+}
+
+.au-lab-shell,
+.au-quiz-shell,
+.au-modal-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.au-lab-shell button,
+.au-quiz-shell [role="radio"],
+.au-quiz-shell button[data-answer-control] {
+  min-height: 44px;
+}
+
+.au-lab-shell :is(p, label, h2, h3, strong),
+.au-quiz-shell :is(p, label, h2, h3, strong) {
+  overflow-wrap: anywhere;
+}
+
+.au-lab-shell :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.au-diagram-dialog {
+  width: 100%;
+  max-width: 1180px;
+  max-height: 90vh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.au-diagram-dialog__body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 639px) {
+  .au-lab-shell > :is(header, div) {
+    min-width: 0;
+  }
+
+  .au-lab-shell pre,
+  .au-quiz-shell pre {
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.nexus-btn-primary, .nexus-btn-secondary, .au-btn-red) {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
