@@ -1198,14 +1198,7 @@ export function CollectionPage({
                           : lastModuleVisited
                         : '01_MODULO_1';
                     handleSelectArea(targetArea);
-                    if (
-                      activeArea === 'OVERVIEW' &&
-                      progress &&
-                      progress.lastArea === targetArea &&
-                      progress.lastSubtopicIndex > 0
-                    ) {
-                      setTimeout(() => setActiveSubtopicIdx(progress.lastSubtopicIndex), 200);
-                    }
+
                   }}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium nexus-btn-primary whitespace-nowrap cursor-pointer"
                 >
