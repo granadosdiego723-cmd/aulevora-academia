@@ -114,12 +114,12 @@ export function InstitutionalCertificateCard({
       {/* Main Details */}
       <div className={`p-5 sm:p-6 ${compact ? 'space-y-4' : 'space-y-5'}`}>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          <div className="md:col-span-8 space-y-1.5">
+          <div className="md:col-span-8 min-w-0 space-y-1.5">
             <p className="text-xs text-[#9BA3BE]">Otorgada a</p>
-            <p className="font-display text-lg sm:text-xl font-bold text-[#FFFFFF]">
+            <p className="font-display text-lg sm:text-xl font-bold text-[#FFFFFF] break-words">
               {certificate.studentName}
             </p>
-            <p className="text-xs sm:text-sm text-[#D1D8E8]">
+            <p className="text-xs sm:text-sm text-[#D1D8E8] break-words">
               <span className="font-mono-tabular text-[#60A5FA] font-semibold mr-2">
                 {certificate.courseCode}
               </span>
