@@ -2563,6 +2563,8 @@ export function ModuleVisualDiagramCard({
                   src={studioAsset.src}
                   alt={studioAsset.alt}
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center opacity-85"
                 />
                 <div
