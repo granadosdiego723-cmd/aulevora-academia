@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   Check,
@@ -65,6 +65,10 @@ export function AdminPaymentLinksTab({
   >({});
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+  }, []);
 
   // Transfer instructions state
   const [tEnabled, setTEnabled] = useState(transferInstructions?.enabled ?? false);
@@ -293,7 +297,11 @@ export function AdminPaymentLinksTab({
       return;
     }
     setCopiedId(id);
-    setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedId((prev) => (prev === id ? null : prev));
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   const handleSaveTransfer = async (e: React.FormEvent) => {
