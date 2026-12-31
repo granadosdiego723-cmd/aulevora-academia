@@ -30,7 +30,7 @@ export const DEFAULT_LEGAL_ENTITY_CONFIG: LegalEntityConfigRecord = {
   privacyEmail: '',
   supportEmail: '',
   phone: '+52 220 469 8077',
-  websiteUrl: '',
+  websiteUrl: 'https://aulevora-academia-1.onrender.com',
   dataOfficerName: '',
   jurisdiction: '',
   emailProviderStatus: 'not_connected',

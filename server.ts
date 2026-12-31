@@ -15,6 +15,8 @@ import {
 } from './src/data/academyData.ts';
 import type { PortalRoute } from './src/types/academy.ts';
 import {
+  FIREBASE_PROJECT_ID,
+  FIRESTORE_DATABASE_ID,
   ensureOwnerFirestoreProfile,
   firestoreDocName,
   firestoreRestCommit,
@@ -257,7 +259,7 @@ async function startServer() {
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
           "font-src 'self' data: https://fonts.gstatic.com",
           "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com",
-          "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://*.web.app https://securetoken.googleapis.com https://identitytoolkit.googleapis.com wss://*.firebaseio.com",
+          "connect-src 'self' https://*.googleapis.com https://accounts.google.com https://*.firebaseio.com https://*.firebaseapp.com https://*.web.app https://securetoken.googleapis.com https://identitytoolkit.googleapis.com wss://*.firebaseio.com",
           "frame-src 'self' https://*.firebaseapp.com https://*.web.app https://accounts.google.com",
           "form-action 'self'",
           'upgrade-insecure-requests',
@@ -332,27 +334,47 @@ async function startServer() {
   // RBAC VERIFICATION & PROTECTED BACKEND API ROUTES
   // =========================================================================
 
-  // Health check endpoint (used by Render & container HEALTHCHECK)
-  app.get('/api/health', (_req, res) => {
+  // Health check endpoint (used by Render & container HEALTHCHECK + Firebase/SEO readiness check)
+  app.get('/api/health', (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.json({
       ok: true,
       status: 'healthy',
+      brand: 'AULEVORA',
       programs: COURSES.length,
+      firebase: {
+        projectId: FIREBASE_PROJECT_ID,
+        databaseConfigured: Boolean(FIRESTORE_DATABASE_ID),
+        serviceAccountConfigured: hasServiceAccountConfigured(),
+      },
+      seo: {
+        publicBaseUrl: resolvePublicBaseUrl(req),
+        googleVerificationConfigured: true,
+      },
       uptimeSeconds: Math.floor(process.uptime()),
     });
   });
 
-  // Centralized public URL resolver: uses verified APP_URL when configured (rejecting legacy domain),
-  // otherwise derives the real active origin from the incoming HTTP/HTTPS request without inventing subdomains.
+  const DEFAULT_PUBLIC_APP_URL = 'https://aulevora-academia-1.onrender.com';
+
+  // Centralized public URL resolver: uses verified APP_URL when configured (rejecting legacy nexus-academy hosts),
+  // otherwise derives the real active origin from the incoming HTTP/HTTPS request, falling back to AULEVORA's
+  // verified Render URL in production if the request host is internal or legacy.
   const resolvePublicBaseUrl = (req: express.Request): string => {
+    const isLegacyHost = (hostname: string): boolean => {
+      const lower = hostname.toLowerCase();
+      return (
+        lower === 'nexus-academy-ceik.onrender.com' ||
+        /^nexus-academy[a-z0-9-]*\.onrender\.com$/i.test(lower)
+      );
+    };
+
     const configured = process.env.APP_URL?.trim();
     if (configured && configured !== 'MY_APP_URL') {
       try {
         const parsed = new URL(configured);
         const isHttp = parsed.protocol === 'https:' || parsed.protocol === 'http:';
-        const isLegacyDomain = parsed.hostname.toLowerCase() === 'nexus-academy-ceik.onrender.com';
-        if (isHttp && !isLegacyDomain) {
+        if (isHttp && !isLegacyHost(parsed.hostname)) {
           return `${parsed.protocol}//${parsed.host}`.replace(/\/+$/, '');
         }
       } catch {
@@ -365,18 +387,106 @@ async function startServer() {
       .trim()
       .toLowerCase();
     const proto = rawProto === 'http' || rawProto === 'https' ? rawProto : 'https';
-    const rawHost = String(req.headers['x-forwarded-host'] || req.get('host') || `localhost:${PORT}`)
+    const rawHost = String(req.headers['x-forwarded-host'] || req.get('host') || '')
       .split(',')[0]
       .trim();
-    const safeHost = rawHost.replace(/[^a-zA-Z0-9.:-]/g, '') || `localhost:${PORT}`;
+    const safeHost = rawHost.replace(/[^a-zA-Z0-9.:-]/g, '');
+    const hostOnly = safeHost.split(':')[0]?.toLowerCase() || '';
+
+    if (isLegacyHost(hostOnly)) {
+      return DEFAULT_PUBLIC_APP_URL;
+    }
+    if (!safeHost || (isProd && (hostOnly === 'localhost' || hostOnly === '127.0.0.1'))) {
+      return isProd ? DEFAULT_PUBLIC_APP_URL : `http://localhost:${PORT}`;
+    }
     return `${proto}://${safeHost}`.replace(/\/+$/, '');
   };
 
-  const injectPublicBaseUrlIntoHtml = (html: string, baseUrl: string): string => {
+  const buildStructuredDataScript = (baseUrl: string): string => {
     const safeBase = baseUrl.replace(/["<>]/g, '');
+    const courseItems = COURSES.map((course, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'Course',
+        name: course.title,
+        courseCode: course.code,
+        description: course.summary,
+        inLanguage: 'es',
+        educationalLevel: course.level,
+        url: `${safeBase}/#/curso/${encodeURIComponent(course.id)}`,
+        provider: {
+          '@type': 'EducationalOrganization',
+          name: 'AULEVORA — Academia Digital',
+          sameAs: `${safeBase}/`,
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '250',
+          priceCurrency: 'MXN',
+          availability: 'https://schema.org/InStock',
+          category: 'Curso digital 100 % asíncrono',
+        },
+        hasCourseInstance: {
+          '@type': 'CourseInstance',
+          courseMode: 'online',
+          courseWorkload: `PT${course.totalHours}H`,
+        },
+      },
+    }));
+
+    const graphPayload = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${safeBase}/#website`,
+          name: 'AULEVORA — Academia Digital',
+          alternateName: 'Aulevora',
+          url: `${safeBase}/`,
+          inLanguage: 'es-MX',
+        },
+        {
+          '@type': 'ItemList',
+          '@id': `${safeBase}/#catalog`,
+          name: 'Catálogo de 13 Cursos Online — AULEVORA Academia Digital',
+          numberOfItems: COURSES.length,
+          itemListElement: courseItems,
+        },
+      ],
+    };
+
+    const safeJson = JSON.stringify(graphPayload).replace(/</g, '\\u003c');
+    return `<script type="application/ld+json">${safeJson}</script>`;
+  };
+
+  const injectPublicBaseUrlIntoHtml = (
+    html: string,
+    baseUrl: string,
+    options?: { canonicalPath?: string; noindex?: boolean }
+  ): string => {
+    const safeBase = baseUrl.replace(/["<>]/g, '');
+    const rawPath = options?.canonicalPath || '/';
+    const canonicalPath = rawPath.startsWith('/verificar') ? '/verificar' : '/';
+    const canonicalHref = `${safeBase}${canonicalPath}`;
+
+    const envVerificationRaw = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
+    const envVerificationSafe = envVerificationRaw.replace(/[^a-zA-Z0-9_-]/g, '');
+    const extraVerificationTag =
+      envVerificationSafe &&
+      envVerificationSafe !== 'r2MwzQcQOgNtEA2_y7Lhge7UNrNaIirtlVWG5TNE69c'
+        ? `<meta name="google-site-verification" content="${envVerificationSafe}" />`
+        : '';
+
+    const robotsTag = options?.noindex
+      ? '<meta name="robots" content="noindex, nofollow" />'
+      : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />';
+
     return html
-      .replace('<!-- AULEVORA_CANONICAL_TAG -->', `<link rel="canonical" href="${safeBase}/" />`)
-      .replace('<meta property="og:url" content="" />', `<meta property="og:url" content="${safeBase}/" />`)
+      .replace('<!-- AULEVORA_GOOGLE_VERIFICATION_TAG -->', extraVerificationTag)
+      .replace('<!-- AULEVORA_ROBOTS_TAG -->', robotsTag)
+      .replace('<!-- AULEVORA_CANONICAL_TAG -->', `<link rel="canonical" href="${canonicalHref}" />`)
+      .replace('<meta property="og:url" content="" />', `<meta property="og:url" content="${canonicalHref}" />`)
       .replace(
         '<meta property="og:image" content="/aulevora-og-v2.jpg" />',
         `<meta property="og:image" content="${safeBase}/aulevora-og-v2.jpg" />`
@@ -385,6 +495,7 @@ async function startServer() {
         '<meta name="twitter:image" content="/aulevora-og-v2.jpg" />',
         `<meta name="twitter:image" content="${safeBase}/aulevora-og-v2.jpg" />`
       )
+      .replace('<!-- AULEVORA_STRUCTURED_DATA -->', buildStructuredDataScript(safeBase))
       .replace('"url": "/"', `"url": "${safeBase}/"`)
       .replace('"logo": "/aulevora-icon-512-v2.png"', `"logo": "${safeBase}/aulevora-icon-512-v2.png"`)
       .replace('"image": "/aulevora-og-v2.jpg"', `"image": "${safeBase}/aulevora-og-v2.jpg"`);
@@ -393,11 +504,14 @@ async function startServer() {
   // SEO: robots.txt & sitemap.xml for Google Search Console indexing
   app.get('/robots.txt', (req, res) => {
     const baseUrl = resolvePublicBaseUrl(req);
+    res.setHeader('Cache-Control', 'public, max-age=3600');
     res.type('text/plain; charset=utf-8').send(
       [
         'User-agent: *',
         'Allow: /',
         'Disallow: /api/',
+        'Disallow: /docs/',
+        'Disallow: /presentaciones/',
         `Sitemap: ${baseUrl}/sitemap.xml`,
         '',
       ].join('\n')
@@ -405,8 +519,9 @@ async function startServer() {
   });
 
   app.get('/sitemap.xml', (req, res) => {
-    const baseUrl = resolvePublicBaseUrl(req);
+    const baseUrl = resolvePublicBaseUrl(req).replace(/[&<>'"]/g, '');
     const today = new Date().toISOString().slice(0, 10);
+    res.setHeader('Cache-Control', 'public, max-age=3600');
     res.type('application/xml; charset=utf-8').send(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -416,6 +531,12 @@ async function startServer() {
         `    <lastmod>${today}</lastmod>`,
         '    <changefreq>weekly</changefreq>',
         '    <priority>1.0</priority>',
+        '  </url>',
+        '  <url>',
+        `    <loc>${baseUrl}/verificar</loc>`,
+        `    <lastmod>${today}</lastmod>`,
+        '    <changefreq>monthly</changefreq>',
+        '    <priority>0.6</priority>',
         '  </url>',
         '</urlset>',
         '',
@@ -1578,7 +1699,10 @@ async function startServer() {
       try {
         const rawHtml = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
-        const hydrated = injectPublicBaseUrlIntoHtml(transformed, resolvePublicBaseUrl(req));
+        const hydrated = injectPublicBaseUrlIntoHtml(transformed, resolvePublicBaseUrl(req), {
+          canonicalPath: req.path,
+          noindex: false,
+        });
         res.status(200).type('text/html; charset=utf-8').send(hydrated);
       } catch (err) {
         next(err);
@@ -1613,7 +1737,10 @@ async function startServer() {
         normalizedPath === '/verificar' ||
         normalizedPath.startsWith('/verificar/');
       const hydrated = prodHtmlTemplate
-        ? injectPublicBaseUrlIntoHtml(prodHtmlTemplate, resolvePublicBaseUrl(req))
+        ? injectPublicBaseUrlIntoHtml(prodHtmlTemplate, resolvePublicBaseUrl(req), {
+            canonicalPath: isKnownEntry ? normalizedPath : '/',
+            noindex: !isKnownEntry,
+          })
         : '';
       res.setHeader('Cache-Control', 'no-cache');
       if (hydrated) {

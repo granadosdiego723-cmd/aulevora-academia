@@ -148,8 +148,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void completeGoogleRedirectSignIn().then((res) => {
       if (res.errorCode) {
         if (res.errorCode.includes('unauthorized-domain')) {
+          const host = typeof window !== 'undefined' ? window.location.hostname : 'este dominio';
           setAuthError(
-            'Este dominio aún no está autorizado en Firebase Authentication. El administrador debe añadirlo en Firebase Console → Authentication → Settings → Authorized domains.'
+            `El dominio "${host}" aún no está autorizado en Firebase Authentication. Agrégalo en Firebase Console → Authentication → Settings → Authorized domains.`
           );
         } else if (res.errorCode.includes('network-request-failed')) {
           setAuthError('Error de red al completar el inicio de sesión con Google.');
@@ -203,8 +204,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (code.includes('popup-closed-by-user') || code.includes('cancelled-popup-request')) {
           message = 'Cerraste la ventana de inicio de sesión antes de completar el acceso.';
         } else if (code.includes('unauthorized-domain')) {
+          const host = typeof window !== 'undefined' ? window.location.hostname : 'este dominio';
           message =
-            'Este dominio aún no está autorizado en Firebase Authentication. El administrador debe añadirlo en Firebase Console → Authentication → Settings → Authorized domains.';
+            `El dominio "${host}" aún no está autorizado en Firebase Authentication. Agrégalo en Firebase Console → Authentication → Settings → Authorized domains.`;
         } else if (code.includes('network-request-failed')) {
           message =
             'Error de red al conectar con Google Authentication. Revisa tu conexión e intenta nuevamente.';

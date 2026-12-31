@@ -120,7 +120,7 @@ export function AdminSalesTab({
   const platformUrl =
     typeof window !== 'undefined' && window.location.origin
       ? window.location.origin
-      : 'https://aulevora.com';
+      : 'https://aulevora-academia-1.onrender.com';
 
   const defaultTemplates = useMemo(
     () => ({

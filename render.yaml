@@ -18,6 +18,8 @@ services:
       - key: VITE_WHATSAPP_NUMBER
         value: "522204698077"
       - key: APP_URL
+        value: https://aulevora-academia-1.onrender.com
+      - key: GOOGLE_SITE_VERIFICATION
         sync: false
       - key: GEMINI_API_KEY
         sync: false

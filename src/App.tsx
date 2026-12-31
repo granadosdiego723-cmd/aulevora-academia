@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import type { LegalDocSlug, PageRoute, SchoolId } from './types/academy';
 import type { CollectionCourseCode } from './data/collectionBridge';
+import { getCourseById } from './data/academyData';
 import { LEGAL_DOC_SLUGS } from './data/legalCatalog';
 import { AuthProvider } from './context/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -206,6 +207,35 @@ function NexusAppShell() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    const courseTitle =
+      route === 'curso' ? getCourseById(selectedCourseId)?.title : undefined;
+    const titles: Record<PageRoute, string> = {
+      inicio: 'AULEVORA — Academia Digital · 13 Cursos Online',
+      academia: 'La Academia · AULEVORA Academia Digital',
+      escuelas: 'Escuelas y Áreas · AULEVORA Academia Digital',
+      catalogo: 'Catálogo de 13 Cursos · AULEVORA Academia Digital',
+      coleccion: 'Aula Digital · AULEVORA Academia Digital',
+      curso: courseTitle
+        ? `${courseTitle} · AULEVORA`
+        : 'Programa Académico · AULEVORA',
+      talleres: 'Talleres y Masterclasses · AULEVORA',
+      freelab: 'Espacio Abierto · AULEVORA Academia Digital',
+      asistente: 'Orientación Académica · AULEVORA',
+      inscripciones: 'Inscripciones ($250 MXN) · AULEVORA',
+      contacto: 'Contacto Oficial · AULEVORA Academia Digital',
+      acceso: 'Acceso al Campus · AULEVORA',
+      legal: 'Centro Legal y Privacidad · AULEVORA',
+      verificar: 'Verificar Constancia Oficial · AULEVORA',
+      control: 'Control Institucional · AULEVORA',
+      admin: 'Administración · AULEVORA',
+      faculty: 'Portal Docente · AULEVORA',
+      campus: 'Mi Campus · AULEVORA Academia Digital',
+      'not-found': 'Página no encontrada · AULEVORA',
+    };
+    document.title = titles[route] || 'AULEVORA — Academia Digital · 13 Cursos Online';
+  }, [route, selectedCourseId]);
 
   const handleOpenLegalDoc = useCallback(
     (slug?: LegalDocSlug) => {
