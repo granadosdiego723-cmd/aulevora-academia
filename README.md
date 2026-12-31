@@ -1,19 +1,38 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Aulevora Academia Digital
 
-# Run and deploy your AI Studio app
+**Aprende. Crea. Transforma.**
 
-This contains everything you need to run your app locally.
-https://ai.studio/apps/3594c38e-5b11-4a5d-99fb-721756c9333e
+Plataforma educativa en línea con programas autogestivos, módulos interactivos, evaluaciones finales y constancias institucionales verificables.
 
-## Run Locally
+## Requisitos
 
-**Prerequisites:**  Node.js
+- Node.js 22
+- npm
+- Variables de entorno locales configuradas a partir de [`.env.example`](./.env.example)
 
+## Desarrollo local
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run dev
+```
+
+## Validación antes de publicar
+
+```bash
+npm run lint
+npm run test:security
+npm run build
+```
+
+El comando `lint` ejecuta TypeScript con `--noEmit`; `build` genera la aplicación optimizada con Vite.
+
+## Producción
+
+La plataforma se despliega en Render mediante Docker. El servidor Express sirve la SPA, sus rutas públicas de verificación de constancias, los endpoints protegidos y los archivos estáticos. Configura las variables secretas en el panel de Render; no guardes claves privadas ni cuentas de servicio en el repositorio.
+
+Consulta `render.yaml`, `Dockerfile`, `firebase.json` y `firestore.rules` para la configuración de producción.
+
+## Marca
+
+Aulevora Academia Digital · Aprende. Crea. Transforma.
