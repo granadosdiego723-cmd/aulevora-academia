@@ -24,7 +24,6 @@ const PRIMARY_LINKS: Array<{ route: PageRoute; label: string }> = [
   { route: 'escuelas', label: 'Áreas' },
   { route: 'inscripciones', label: 'Comprar' },
   { route: 'verificar', label: 'Verificar constancia' },
-  { route: 'contacto', label: 'WhatsApp' },
 ];
 
 const PORTAL_CTA: Record<PortalRoute, { route: PortalRoute; label: string }> = {
