@@ -148,7 +148,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                 Incluye en cada programa ($250 MXN)
               </p>
               <ul className="space-y-2 text-xs sm:text-sm text-[#C4CAD4]">
-                <li>· 5 a 6 módulos prácticos estructurados paso a paso</li>
+                <li>· 6 módulos académicos estructurados paso a paso</li>
                 <li>· Cuestionarios interactivos calificados en servidor</li>
                 <li>· Evaluación final automática y constancia institucional en PDF</li>
                 <li>· Progreso sincronizado con tu cuenta de Google en AULEVORA CAMPUS</li>
