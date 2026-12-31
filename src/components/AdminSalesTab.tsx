@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -106,6 +106,10 @@ export function AdminSalesTab({
   const [templateCourseId, setTemplateCourseId] = useState(COURSES[0]?.id || '');
   const [templateStudentName, setTemplateStudentName] = useState('[Nombre]');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+  }, []);
 
   const selectedTemplateCourse = useMemo(
     () => COURSES.find((c) => c.id === templateCourseId) ?? COURSES[0],
@@ -285,7 +289,11 @@ export function AdminSalesTab({
       return;
     }
     setCopiedKey(key);
-    setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedKey((prev) => (prev === key ? null : prev));
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   return (
