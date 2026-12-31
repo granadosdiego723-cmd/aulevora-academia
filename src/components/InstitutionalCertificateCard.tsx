@@ -37,9 +37,12 @@ export function InstitutionalCertificateCard({
   const [copyError, setCopyError] = useState<string | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const downloadTimerRef = useRef<number | null>(null);
+  const downloadLockRef = useRef(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 
   const handleDownload = async () => {
+    if (downloadLockRef.current) return;
+    downloadLockRef.current = true;
     setDownloading(true);
     setDownloadError(null);
     try {
@@ -63,6 +66,7 @@ export function InstitutionalCertificateCard({
     } catch {
       setDownloadError('No se pudo generar el archivo PDF en este momento. Intenta nuevamente.');
     } finally {
+      downloadLockRef.current = false;
       setDownloading(false);
     }
   };
