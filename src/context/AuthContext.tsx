@@ -127,7 +127,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           }
           // Non-blocking profile metadata alignment (deduplicated per session & skips write if unchanged)
           void syncUserProfile(targetUser).catch((syncErr) => {
-            console.warn('Background profile metadata sync warning:', syncErr);
+            console.error('[AuthContext] Background profile metadata sync failed.', syncErr);
           });
           return session;
         } catch (err) {
