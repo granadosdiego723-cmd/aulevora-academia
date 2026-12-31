@@ -727,7 +727,16 @@ export async function flushPendingCourseProgress(
     if (snap.exists()) {
       cloudRec = normalizeRecord(user.uid, courseCode, snap.data() as Record<string, unknown>);
     }
-  } catch {
+  } catch (error) {
+    console.error('[StudentProgress] Pending progress could not read its cloud baseline; local backup remains queued.', {
+      courseCode,
+      userIdSuffix: user.uid.slice(-6),
+      errorCode:
+        typeof error === 'object' && error !== null && 'code' in error
+          ? String((error as { code?: unknown }).code)
+          : 'unknown',
+      error,
+    });
     return null;
   }
 
