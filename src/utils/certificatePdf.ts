@@ -199,9 +199,15 @@ export function buildCertificatePdfDocument(
 
   doc.setTextColor(12, 20, 38);
   doc.setFont('times', 'bold');
-  const nameSize = studentName.length > 42 ? 19 : studentName.length > 30 ? 22 : 26;
+  const maxNameWidth = pageW - 44;
+  let nameSize = 26;
   doc.setFontSize(nameSize);
-  doc.text(studentName, centerX, 85, { align: 'center', maxWidth: pageW - 44 });
+  while (doc.getTextWidth(studentName) > maxNameWidth && nameSize > 11) {
+    nameSize -= 0.5;
+    doc.setFontSize(nameSize);
+  }
+  // Keep the full student name on one line so it cannot collide with the underline below.
+  doc.text(studentName, centerX, 85, { align: 'center' });
 
   doc.setDrawColor(148, 163, 184);
   doc.setLineWidth(0.4);
@@ -228,9 +234,15 @@ export function buildCertificatePdfDocument(
 
   doc.setTextColor(15, 23, 42);
   doc.setFont('helvetica', 'bold');
-  const titleFontSize = courseTitle.length > 48 ? 13.5 : 15.5;
+  const maxCourseTitleWidth = pageW - 72;
+  let titleFontSize = 15.5;
   doc.setFontSize(titleFontSize);
-  doc.text(courseTitle, centerX, 120.5, { align: 'center', maxWidth: pageW - 72 });
+  while (doc.getTextWidth(courseTitle) > maxCourseTitleWidth && titleFontSize > 9.5) {
+    titleFontSize -= 0.5;
+    doc.setFontSize(titleFontSize);
+  }
+  // Fit the full course title on one line within its bordered area.
+  doc.text(courseTitle, centerX, 120.5, { align: 'center' });
 
   // 8. Metadata Grid + Institutional Seal & Signature
   const metaY = 139;
