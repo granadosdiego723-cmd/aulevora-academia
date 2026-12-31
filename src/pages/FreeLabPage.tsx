@@ -556,29 +556,29 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
               {recommendedPathway.selected.map((course, idx) => (
                 <div
                   key={course.id}
-                  className="p-5 rounded-xl bg-[#090B14] hairline-border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-5 rounded-xl bg-[#090B14] hairline-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0"
                 >
-                  <div className="space-y-1">
-                    <p className="font-mono-tabular text-xs text-[#C4CAD4]">
+                  <div className="space-y-1 min-w-0 flex-1">
+                    <p className="font-mono-tabular text-xs text-[#C4CAD4] break-words">
                       Paso 0{idx + 1} · {course.code} · {course.durationLabel} · $250 MXN
                     </p>
-                    <h4 className="font-display text-lg font-semibold text-[#F4F5FA]">
+                    <h4 className="font-display text-lg font-semibold text-[#F4F5FA] break-words">
                       {course.title}
                     </h4>
-                    <p className="text-xs text-[#C4CAD4]">{course.summary}</p>
+                    <p className="text-xs text-[#C4CAD4] break-words">{course.summary}</p>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto shrink-0">
                     <button
                       type="button"
                       onClick={() => onSelectCourse(course.id)}
-                      className="px-3.5 py-2 text-xs font-medium rounded-lg bg-[#101426] hover:bg-[#171E38] text-[#F4F5FA] hairline-border whitespace-nowrap cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 text-xs font-medium rounded-lg bg-[#101426] hover:bg-[#171E38] text-[#F4F5FA] hairline-border sm:whitespace-nowrap cursor-pointer"
                     >
                       Ver detalle
                     </button>
                     <button
                       type="button"
                       onClick={() => onStartEnrollment(course.id)}
-                      className="px-3.5 py-2 text-xs font-medium rounded-lg nexus-btn-primary whitespace-nowrap cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 text-xs font-medium nexus-btn-primary sm:whitespace-nowrap cursor-pointer"
                     >
                       Comprar ($250 MXN)
                     </button>
