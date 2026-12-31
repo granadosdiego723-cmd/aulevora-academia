@@ -309,6 +309,7 @@ export function CampusPage({
 
   useEffect(() => {
     let cancelled = false;
+    const requestId = ++courseContentRequestIdRef.current;
     const requestedUid = user?.uid;
     if (!selectedCourseId || !user) {
       setCourseLessons([]);
@@ -330,14 +331,22 @@ export function CampusPage({
       listCourseGrades(selectedCourseId, user.uid).catch(() => []),
     ])
       .then(([les, res, ass, grd]) => {
-        if (cancelled || auth.currentUser?.uid !== requestedUid) return;
+        if (
+          cancelled ||
+          requestId !== courseContentRequestIdRef.current ||
+          auth.currentUser?.uid !== requestedUid
+        ) return;
         setCourseLessons(les);
         setCourseResources(res);
         setCourseAssessments(ass);
         setCourseGrades(grd);
       })
       .catch((error: unknown) => {
-        if (!cancelled && auth.currentUser?.uid === requestedUid) {
+        if (
+          !cancelled &&
+          requestId === courseContentRequestIdRef.current &&
+          auth.currentUser?.uid === requestedUid
+        ) {
           console.error('[CampusPage] Could not load selected course content.', {
             courseId: selectedCourseId,
             error,
@@ -346,12 +355,19 @@ export function CampusPage({
         }
       })
       .finally(() => {
-        if (!cancelled && auth.currentUser?.uid === requestedUid) {
+        if (
+          !cancelled &&
+          requestId === courseContentRequestIdRef.current &&
+          auth.currentUser?.uid === requestedUid
+        ) {
           setLoadingCourseContent(false);
         }
       });
     return () => {
       cancelled = true;
+      if (requestId === courseContentRequestIdRef.current) {
+        courseContentRequestIdRef.current += 1;
+      }
     };
   }, [selectedCourseId, user]);
 
@@ -475,7 +491,13 @@ export function CampusPage({
               <button
                 type="button"
                 onClick={() => {
-                  void signOut().then(() => onNavigate('acceso'));
+                  void signOut().then(() => {
+                    if (!auth.currentUser) {
+                      onNavigate('acceso');
+                    } else {
+                      setErrorMsg('No fue posible cerrar la sesión. Intenta nuevamente.');
+                    }
+                  });
                 }}
                 className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#9BA3BE] hover:text-[#F4F5FA] transition-colors cursor-pointer"
               >
