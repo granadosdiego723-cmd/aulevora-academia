@@ -11,7 +11,7 @@ services:
       - key: PORT
         value: "8080"
       - key: SUPER_ADMIN_EMAIL
-        value: granadosdiego723@gmail.com
+        sync: false
       - key: WHATSAPP_NUMBER
         value: "522204698077"
       - key: VITE_WHATSAPP_NUMBER
