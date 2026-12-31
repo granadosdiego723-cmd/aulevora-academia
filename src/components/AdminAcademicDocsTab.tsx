@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { MarkdownArticle } from './MarkdownArticle';
 import { NexusLoader } from './MotionPrimitives';
+import { copyTextToClipboard } from '../utils/clipboard';
 import { auth } from '../services/firebase';
 
 interface AdminCourseMeta {
@@ -194,13 +195,9 @@ export function AdminAcademicDocsTab() {
 
   const handleCopyJson = async () => {
     if (!schemaText) return;
-    try {
-      await navigator.clipboard.writeText(schemaText);
-      setCopiedJson(true);
-      window.setTimeout(() => setCopiedJson(false), 1800);
-    } catch {
-      setCopiedJson(false);
-    }
+    const copied = await copyTextToClipboard(schemaText);
+    setCopiedJson(copied);
+    window.setTimeout(() => setCopiedJson(false), 1800);
   };
 
   const activeTabMeta = INTERNAL_DOC_TABS.find((t) => t.id === activeDoc);
