@@ -1308,7 +1308,7 @@ export function CollectionPage({
               id="mobile-module-switcher"
               value={activeArea}
               onChange={(e) => handleSelectArea(e.target.value as StudentViewArea)}
-              className="flex-1 min-w-0 min-h-[40px] rounded-lg bg-[#111933] border border-white/15 px-3 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC] focus:outline-none focus:border-[#3B82F6]"
+              className="flex-1 min-w-0 min-h-[44px] rounded-lg bg-[#111933] border border-white/15 px-3 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC] focus:outline-none focus:border-[#3B82F6]"
             >
               <option value="OVERVIEW">Ficha del curso</option>
               {selectedCourse.modules.map((mod) => {
@@ -1345,7 +1345,7 @@ export function CollectionPage({
                 disabled={!prevArea}
                 onClick={() => prevArea && handleSelectArea(prevArea)}
                 aria-label="Sección anterior"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -1354,7 +1354,7 @@ export function CollectionPage({
                 disabled={!nextArea}
                 onClick={() => nextArea && handleSelectArea(nextArea)}
                 aria-label="Siguiente sección"
-                className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#111933] border border-white/15 text-[#E2E8F5] disabled:opacity-35 cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -2531,7 +2531,7 @@ export function CollectionPage({
                         setActiveOverviewIdx((i) => Math.max(0, i - 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior: {studentOverviewSections[safeOverviewIdx - 1]?.shortLabel}
@@ -2549,7 +2549,7 @@ export function CollectionPage({
                         }
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior:{' '}
@@ -2568,7 +2568,7 @@ export function CollectionPage({
                         setShowActivitiesView(true);
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior: Actividades de aprendizaje
@@ -2581,7 +2581,7 @@ export function CollectionPage({
                         setActiveSubtopicIdx((i) => Math.max(0, i - 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior: {moduleSubtopics[safeSubtopicIdx - 1]?.badge}
@@ -2590,7 +2590,7 @@ export function CollectionPage({
                     <button
                       type="button"
                       onClick={() => handleSelectArea(prevArea)}
-                      className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-start flex-wrap gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary cursor-pointer text-center"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       Anterior: {getAreaShortLabel(prevArea)}
@@ -2606,7 +2606,7 @@ export function CollectionPage({
                         setActiveOverviewIdx((i) => Math.min(studentOverviewSections.length - 1, i + 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
                       Siguiente: {studentOverviewSections[safeOverviewIdx + 1]?.shortLabel}
                       <ArrowRight className="w-4 h-4" />
@@ -2623,7 +2623,7 @@ export function CollectionPage({
                         setActiveSubtopicIdx(partESubtopicIdx);
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
                       Siguiente: {moduleSubtopics[partESubtopicIdx]?.badge} (
                       {moduleSubtopics[partESubtopicIdx]?.shortTitle})
@@ -2641,7 +2641,7 @@ export function CollectionPage({
                         setShowActivitiesView(true);
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
                       Siguiente: Actividades de aprendizaje
                       <ArrowRight className="w-4 h-4" />
@@ -2657,7 +2657,7 @@ export function CollectionPage({
                         setActiveSubtopicIdx((i) => Math.min(moduleSubtopics.length - 1, i + 1));
                         scrollToContentPanel();
                       }}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
                       Siguiente: {moduleSubtopics[safeSubtopicIdx + 1]?.badge} (
                       {moduleSubtopics[safeSubtopicIdx + 1]?.shortTitle})
@@ -2667,7 +2667,7 @@ export function CollectionPage({
                     <button
                       type="button"
                       onClick={() => handleSelectArea(nextArea)}
-                      className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center sm:justify-end flex-wrap gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer text-center"
                     >
                       {nextArea === 'PROJECT_EVAL'
                         ? 'Ir a la Evaluación final'
