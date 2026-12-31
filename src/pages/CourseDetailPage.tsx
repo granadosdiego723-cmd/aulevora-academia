@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Eye, FileDown, ShoppingBag, Wrench } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
@@ -13,6 +13,7 @@ import { buildCourseWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevora
 
 interface CourseDetailPageProps {
   courseId: string;
+  openPreviewOnLoad?: boolean;
   onBack: () => void;
   onStartEnrollment: (courseId: string) => void;
   onAskAssistant: (prompt: string) => void;
@@ -21,6 +22,7 @@ interface CourseDetailPageProps {
 
 export function CourseDetailPage({
   courseId,
+  openPreviewOnLoad = false,
   onBack,
   onStartEnrollment,
   onAskAssistant,
@@ -28,7 +30,11 @@ export function CourseDetailPage({
 }: CourseDetailPageProps) {
   const course = getCourseById(courseId);
   const [openModule, setOpenModule] = useState<number | null>(0);
-  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(openPreviewOnLoad);
+
+  useEffect(() => {
+    setPreviewOpen(openPreviewOnLoad);
+  }, [courseId, openPreviewOnLoad]);
 
   if (!course) {
     return (

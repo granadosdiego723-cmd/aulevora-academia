@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -20,6 +20,7 @@ import {
   revokeSalesAccessApi,
   updateSalesPaymentApi,
 } from '../services/salesService';
+import { copyTextToClipboard } from '../utils/clipboard';
 import type {
   CourseAuthorizationRecord,
   PaymentLinkRecord,
@@ -105,6 +106,10 @@ export function AdminSalesTab({
   const [templateCourseId, setTemplateCourseId] = useState(COURSES[0]?.id || '');
   const [templateStudentName, setTemplateStudentName] = useState('[Nombre]');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+  }, []);
 
   const selectedTemplateCourse = useMemo(
     () => COURSES.find((c) => c.id === templateCourseId) ?? COURSES[0],
@@ -278,13 +283,17 @@ export function AdminSalesTab({
 
   const handleCopyTemplate = async (key: 'info' | 'confirm' | 'enabled') => {
     const text = customTemplates[key] ?? defaultTemplates[key];
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedKey(key);
-      setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
-    } catch {
+    const copied = await copyTextToClipboard(text);
+    if (!copied) {
       onError('No se pudo copiar la plantilla.');
+      return;
     }
+    setCopiedKey(key);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedKey((prev) => (prev === key ? null : prev));
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   return (

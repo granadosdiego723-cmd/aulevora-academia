@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Copy, Play, RotateCcw } from 'lucide-react';
 import { COURSES, SCHOOLS } from '../data/academyData';
 import type { SchoolId } from '../types/academy';
 import { EDITORIAL_IMAGES, EditorialImageFrame } from '../components/MotionPrimitives';
+import { copyTextToClipboard } from '../utils/clipboard';
 
 interface FreeLabPageProps {
   onSelectCourse: (courseId: string) => void;
@@ -26,6 +27,16 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
   );
   const [includeGuardrails, setIncludeGuardrails] = useState(true);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  const copyFeedbackTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyFeedbackTimerRef.current !== null) {
+        window.clearTimeout(copyFeedbackTimerRef.current);
+      }
+    };
+  }, []);
 
   const builtPrompt = useMemo(() => {
     const lines = [
@@ -89,12 +100,15 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
   }, [targetSchool, learningGoal, weeklyHours]);
 
   const handleCopyPrompt = async () => {
-    try {
-      await navigator.clipboard.writeText(builtPrompt);
-      setCopiedPrompt(true);
-      window.setTimeout(() => setCopiedPrompt(false), 1800);
-    } catch {
-      setCopiedPrompt(false);
+    const copied = await copyTextToClipboard(builtPrompt);
+    setCopiedPrompt(copied);
+    setCopyError(copied ? null : 'No se pudo copiar el prompt. Selecciona el texto y cópialo manualmente.');
+    if (copyFeedbackTimerRef.current !== null) window.clearTimeout(copyFeedbackTimerRef.current);
+    if (copied) {
+      copyFeedbackTimerRef.current = window.setTimeout(() => {
+        setCopiedPrompt(false);
+        copyFeedbackTimerRef.current = null;
+      }, 1800);
     }
   };
 
@@ -178,6 +192,7 @@ export function FreeLabPage({ onSelectCourse, onStartEnrollment }: FreeLabPagePr
                 {copiedPrompt ? 'Copiado' : 'Copiar prompt'}
               </button>
             </div>
+            {copyError && <p role="status" className="text-xs text-amber-300">{copyError}</p>}
 
             <pre className="p-5 rounded-lg bg-[#090B14] hairline-border font-mono-tabular text-xs sm:text-sm text-[#F4F5FA] whitespace-pre-wrap leading-relaxed">
               {builtPrompt}

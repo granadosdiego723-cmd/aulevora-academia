@@ -36,6 +36,7 @@ import {
   getModuleCountForCourse,
   makeCanonicalUnitKey,
   mergeCourseProgressSafely,
+  VALID_AREAS,
 } from '../src/utils/progressMerge.ts';
 import { extractStudentManualSections } from '../src/utils/courseDocParser.ts';
 
@@ -171,7 +172,7 @@ function createTestCollectionServer() {
   return { app, persistedAttempts };
 }
 
-test('Phase 1 & 3: All 9 active courses have valid JSON schemas and 100% extractable server quiz keys', () => {
+test('Phase 1 & 3: All 13 active courses have valid JSON schemas and 100% extractable server quiz keys', () => {
   const allModuleIds: CollectionQuizId[] = [
     '01_MODULO_1',
     '02_MODULO_2',
@@ -182,6 +183,17 @@ test('Phase 1 & 3: All 9 active courses have valid JSON schemas and 100% extract
   ];
 
   assert.equal(ORDERED_COURSE_CODES.length, 13, 'Exactly 13 active courses must be registered');
+  assert.equal(
+    COURSES.length,
+    ORDERED_COURSE_CODES.length,
+    'The active public catalog and the student progress course registry must stay in sync'
+  );
+  for (const code of ORDERED_COURSE_CODES) {
+    assert.ok(
+      COURSES.some((course) => course.id === COLLECTION_TO_CATALOG_ID[code]),
+      `${code} must resolve to an active public catalog course`
+    );
+  }
 
   for (const code of ORDERED_COURSE_CODES) {
     // Validate JSON schema parses cleanly
@@ -206,7 +218,7 @@ test('Phase 1 & 3: All 9 active courses have valid JSON schemas and 100% extract
   }
 });
 
-test('Commercial Catalog & Privacy: Exactly 11 active programs at $250 MXN, 35 archived preserved, visual kits active, zero founder PII in public source', () => {
+test('Commercial Catalog & Privacy: Exactly 13 active programs at $250 MXN, 35 archived preserved, visual kits active, zero founder PII in public source', () => {
   assert.equal(COURSES.length, 13, 'Public catalog must expose exactly 13 active programs');
   assert.equal(ARCHIVED_COURSES.length, 35, 'Legacy 35 courses must remain archived without deletion');
   assert.equal(ALL_COURSES.length, 48);
@@ -347,7 +359,7 @@ test('Phase 1: Authorized student endpoints NEVER expose teacher answer keys, in
   }
 });
 
-test('Public Free Preview: GET /api/collection/:code/preview serves ONLY Lesson 1.1 for all 10 courses without leaking paid lessons or quiz keys', async () => {
+test('Public Free Preview: GET /api/collection/:code/preview serves ONLY Lesson 1.1 for all 13 courses without leaking paid lessons or quiz keys', async () => {
   const { app } = createTestCollectionServer();
   const server = http.createServer(app);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -405,8 +417,23 @@ test('Public Free Preview: GET /api/collection/:code/preview serves ONLY Lesson 
 
     // Firestore rules must include NX-SA-101, NX-AC-101 and hardened formativeActivities subcollection
     const rulesText = fs.readFileSync(path.resolve(process.cwd(), 'firestore.rules'), 'utf8');
-    assert.match(rulesText, /'NX-SA-101'/, 'firestore.rules must allow NX-SA-101 in isValidCollectionCode');
-    assert.match(rulesText, /'NX-AC-101'/, 'firestore.rules must allow NX-AC-101 in isValidCollectionCode');
+    for (const courseCode of ORDERED_COURSE_CODES) {
+      assert.match(
+        rulesText,
+        new RegExp(`'${courseCode}'`),
+        `firestore.rules must allow ${courseCode} in isValidCollectionCode`
+      );
+    }
+    assert.doesNotMatch(
+      rulesText,
+      /'NX-ED-101'|'NX-VC-101'/,
+      'firestore.rules must not contain obsolete collection course aliases'
+    );
+    assert.match(
+      rulesText,
+      /'INTERACTIVE_LAB'/,
+      'firestore.rules must allow the interactive-lab view as a valid saved course position'
+    );
     assert.match(rulesText, /match \/formativeActivities\/\{courseCode\}/, 'firestore.rules must guard formativeActivities');
     assert.match(rulesText, /function isValidFormativeActivitiesProgress\(data\)/, 'firestore.rules must validate formativeActivities schema');
   } finally {
@@ -667,6 +694,11 @@ test('Phase 6 & 7: Production Server Security Headers, Structured JSON Errors, H
     const homeRes = await fetch(`${base}/`, { headers: { 'X-Forwarded-Proto': 'https' } });
     assert.equal(homeRes.status, 200);
     assert.equal(homeRes.headers.get('x-powered-by'), null);
+
+    // Direct preview URL must also hydrate the SPA after a browser refresh on Render/Docker.
+    const previewRes = await fetch(`${base}/preview/ai-intro-ia-cero`);
+    assert.equal(previewRes.status, 200);
+    assert.match(previewRes.headers.get('content-type') || '', /text\/html/i);
     assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(homeRes.headers.get('x-frame-options'), 'DENY');
     assert.equal(homeRes.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
@@ -848,9 +880,23 @@ test('Phase 4 & Persistence: Idempotent progress merge preserves multi-device pr
     ),
     100
   );
+
+  // Invalid/non-finite module totals must never leak NaN into a student-facing percentage.
+  const malformedTotalProgress = calculateStudentProgressPercent(
+    ['01_MODULO_1'],
+    {},
+    '',
+    '',
+    Number.NaN
+  );
+  assert.equal(Number.isFinite(malformedTotalProgress), true);
+  assert.ok(malformedTotalProgress >= 0 && malformedTotalProgress <= 100);
+
+  // Reloadable course positions must include the interactive lab as well as modules/evaluations.
+  assert.equal(VALID_AREAS.has('INTERACTIVE_LAB'), true);
 });
 
-test('UX Integrity: Student course manual sections are numbered sequentially 1..9 without skipping 9/10 across all 5 courses', () => {
+test('UX Integrity: Student course manual sections are numbered sequentially 1..9 without skipping 9/10 across all 13 courses', () => {
   for (const code of ORDERED_COURSE_CODES) {
     const raw = fs.readFileSync(
       path.resolve(process.cwd(), 'docs/primera-coleccion', code, '00_MANUAL_GENERAL.md'),
@@ -1501,7 +1547,7 @@ test('AULEVORA Module Presentation PDF Endpoint: enforces auth, per-course autho
   }
 });
 
-test('AULEVORA 11-Course Paywall Lock: ALL 11 courses (including TikTok, Literatura, Series Animadas & Cine Stop Motion e IA) return 401 unauth and 403 COURSE_NOT_AUTHORIZED for unpaid students across docs, PDFs, and quizzes', async () => {
+test('AULEVORA 13-Course Paywall Lock: ALL 13 courses (including TikTok, Literatura, Series Animadas & Cine Stop Motion e IA) return 401 unauth and 403 COURSE_NOT_AUTHORIZED for unpaid students across docs, PDFs, and quizzes', async () => {
   const { app } = createTestCollectionServer();
   const server = http.createServer(app);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));

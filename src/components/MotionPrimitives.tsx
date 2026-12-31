@@ -130,6 +130,13 @@ export function RevealBlock({
   direction = 'up',
 }: RevealBlockProps) {
   const prefersReduced = useReducedMotion();
+  const [fallbackVisible, setFallbackVisible] = useState(false);
+
+  useEffect(() => {
+    if (prefersReduced || typeof window === 'undefined') return;
+    const fallbackTimer = window.setTimeout(() => setFallbackVisible(true), 1600);
+    return () => window.clearTimeout(fallbackTimer);
+  }, [prefersReduced]);
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
@@ -145,8 +152,9 @@ export function RevealBlock({
   return (
     <motion.div
       initial={initialOffset}
+      animate={fallbackVisible ? { opacity: 1, x: 0, y: 0 } : undefined}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.01, margin: '0px 0px 120px 0px' }}
+      viewport={{ once: true, amount: 0.01, margin: '0px 0px 220px 0px' }}
       transition={{ duration: 0.34, delay: Math.min(delay, 0.16), ease: NEXUS_EASE }}
       className={className}
     >
@@ -186,17 +194,25 @@ export function MaskedEditorialHeading({
       setRevealed(true);
       return;
     }
+    const fallbackTimer =
+      typeof window === 'undefined'
+        ? null
+        : window.setTimeout(() => setRevealed(true), 1600);
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
+          if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
           setRevealed(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 160px 0px' }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, [prefersReduced, as]);
 
   if (prefersReduced) {
@@ -322,6 +338,13 @@ export function AnimatedDividerLine({
   accentHex = '#3B82F6',
 }: AnimatedDividerLineProps) {
   const prefersReduced = useReducedMotion();
+  const [fallbackVisible, setFallbackVisible] = useState(false);
+  useEffect(() => {
+    if (prefersReduced || typeof window === 'undefined') return;
+    const fallbackTimer = window.setTimeout(() => setFallbackVisible(true), 1600);
+    return () => window.clearTimeout(fallbackTimer);
+  }, [prefersReduced]);
+
   const style = {
     background: `linear-gradient(90deg, transparent 0%, ${accentHex}66 25%, #EF444466 75%, transparent 100%)`,
   };
@@ -334,8 +357,9 @@ export function AnimatedDividerLine({
     <motion.div
       aria-hidden="true"
       initial={{ scaleX: 0, opacity: 0.25 }}
+      animate={fallbackVisible ? { scaleX: 1, opacity: 1 } : undefined}
       whileInView={{ scaleX: 1, opacity: 1 }}
-      viewport={{ once: true, amount: 0.4 }}
+      viewport={{ once: true, amount: 0.1, margin: '0px 0px 160px 0px' }}
       transition={{ duration: 0.65, ease: NEXUS_EASE }}
       className={`h-px w-full origin-center ${className}`}
       style={style}

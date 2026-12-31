@@ -1568,7 +1568,9 @@ async function startServer() {
       appType: 'spa',
     });
 
-    app.get(['/', '/index.html', '/verificar', '/verificar/:folio'], async (req, res, next) => {
+    app.get(
+      ['/', '/index.html', '/verificar', '/verificar/:folio', '/preview/:courseId'],
+      async (req, res, next) => {
       try {
         const rawHtml = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
@@ -1593,7 +1595,8 @@ async function startServer() {
         normalizedPath === '/' ||
         normalizedPath === '/index.html' ||
         normalizedPath === '/verificar' ||
-        normalizedPath.startsWith('/verificar/');
+        normalizedPath.startsWith('/verificar/') ||
+        /^\/preview\/[A-Za-z0-9_-]+$/i.test(normalizedPath);
       const hydrated = prodHtmlTemplate
         ? injectPublicBaseUrlIntoHtml(prodHtmlTemplate, resolvePublicBaseUrl(req))
         : '';
@@ -1606,11 +1609,9 @@ async function startServer() {
   }
 
   const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`AULEVORA — Academia Digital server running at http://0.0.0.0:${PORT}`);
   });
 
   const gracefulShutdown = (signal: string) => {
-    console.log(`Received ${signal}. Closing AULEVORA server gracefully...`);
     server.close(() => {
       process.exit(0);
     });

@@ -39,6 +39,7 @@ import { DisciplineVisualArtwork } from '../components/DisciplineVisualArtwork';
 import { SpotlightTiltCard } from '../components/CinematicPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
+  COLLECTION_COURSE_BRIDGES,
   isValidCollectionCourseCode,
   toOfficialAuCode,
   type CollectionCourseCode,
@@ -159,8 +160,8 @@ const MODULE_AREA_ORDER: StudentViewArea[] = [
   '04_MODULO_4',
   '05_MODULO_5',
   '06_MODULO_6',
-  'INTERACTIVE_LAB',
   'PROJECT_EVAL',
+  'INTERACTIVE_LAB',
   'RESOURCES',
 ];
 
@@ -235,6 +236,11 @@ export function CollectionPage({
 
   // Real Firestore student progress state (owner-scoped under users/{uid}/courseProgress/{code})
   const [progress, setProgress] = useState<StudentCourseProgressRecord | null>(null);
+  const progressRef = useRef<StudentCourseProgressRecord | null>(null);
+  const mountedRef = useRef(true);
+  const activeUserUidRef = useRef<string | null>(user?.uid ?? null);
+  const progressSaveCountRef = useRef(0);
+  const progressMutationIdRef = useRef(0);
   const [progressLoading, setProgressLoading] = useState(false);
   const [progressSaving, setProgressSaving] = useState(false);
   const [syncStatus, setSyncStatus] = useState<ProgressSyncStatus>('idle');
@@ -242,6 +248,23 @@ export function CollectionPage({
     type: 'ok' | 'warn';
     text: string;
   } | null>(null);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      progressMutationIdRef.current += 1;
+    };
+  }, []);
+
+  useEffect(() => {
+    activeUserUidRef.current = user?.uid ?? null;
+    progressRef.current = null;
+    progressSaveCountRef.current = 0;
+    progressMutationIdRef.current += 1;
+    setProgress(null);
+    setProgressSaving(false);
+  }, [user?.uid]);
 
   useEffect(() => {
     const normalized = initialCourseCode ? initialCourseCode.toUpperCase() : null;
@@ -257,22 +280,34 @@ export function CollectionPage({
   // Load persisted progress from Firestore (and flush any pending offline delta safely)
   useEffect(() => {
     if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) {
+      progressRef.current = null;
       setProgress(null);
       setSyncStatus('idle');
       setProgressNotice(null);
       return;
     }
     let cancelled = false;
+    progressRef.current = null;
+    setProgress(null);
     setProgressLoading(true);
     setProgressNotice(null);
     getStudentCourseProgress(user.uid, selectedCode)
       .then(async (loaded) => {
         if (cancelled) return;
         const record = loaded ?? createEmptyCourseProgress(user.uid, selectedCode);
+        progressRef.current = record;
         setProgress(record);
         setReadingMode(record.readingMode);
-        if (isModuleArea(record.lastArea as StudentViewArea)) {
-          setLastModuleVisited(record.lastArea as StudentViewArea);
+        const restoredArea = MODULE_AREA_ORDER.includes(record.lastArea as StudentViewArea)
+          ? (record.lastArea as StudentViewArea)
+          : 'OVERVIEW';
+        setActiveArea(restoredArea);
+        setActiveSubtopicIdx(
+          restoredArea === 'OVERVIEW' ? 0 : record.lastSubtopicIndex
+        );
+        setShowActivitiesView(false);
+        if (isModuleArea(restoredArea)) {
+          setLastModuleVisited(restoredArea);
         }
         if (record.hasPendingLocalChanges) {
           setSyncStatus('pending_offline');
@@ -295,6 +330,19 @@ export function CollectionPage({
           setSyncStatus('idle');
         }
       })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        console.error('[CollectionPage] Could not restore saved course progress.', {
+          courseCode: selectedCode,
+          userIdSuffix: user.uid.slice(-6),
+          error,
+        });
+        setSyncStatus('error');
+        setProgressNotice({
+          type: 'warn',
+          text: 'No fue posible recuperar el avance de la nube. Se conservará cualquier respaldo local disponible.',
+        });
+      })
       .finally(() => {
         if (!cancelled) setProgressLoading(false);
       });
@@ -306,21 +354,41 @@ export function CollectionPage({
   // Automatically sync pending offline progress when browser reconnects
   useEffect(() => {
     if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) return;
+    let cancelled = false;
+    const requestedUid = user.uid;
+    const requestedCourseCode = selectedCode;
     const handleOnline = () => {
-      void flushPendingCourseProgress(user, selectedCode).then((flushed) => {
-        if (!flushed) return;
-        setProgress(flushed.record);
-        setSyncStatus(flushed.syncStatus);
-        if (flushed.syncedToCloud) {
-          setProgressNotice({
-            type: 'ok',
-            text: 'Conexión restablecida: tu avance se sincronizó con Firestore.',
-          });
-        }
-      });
+      void flushPendingCourseProgress(user, selectedCode)
+        .then((flushed) => {
+          if (
+            cancelled ||
+            !flushed ||
+            activeUserUidRef.current !== requestedUid
+          ) return;
+          setProgress(flushed.record);
+          progressRef.current = flushed.record;
+          setSyncStatus(flushed.syncStatus);
+          if (flushed.syncedToCloud) {
+            setProgressNotice({
+              type: 'ok',
+              text: 'Conexión restablecida: tu avance se sincronizó con Firestore.',
+            });
+          }
+        })
+        .catch((error: unknown) => {
+          if (!cancelled) {
+            console.error('[CollectionPage] Offline progress retry failed.', {
+              courseCode: requestedCourseCode,
+              error,
+            });
+          }
+        });
     };
     window.addEventListener('online', handleOnline);
-    return () => window.removeEventListener('online', handleOnline);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('online', handleOnline);
+    };
   }, [user, selectedCode]);
 
   const persistProgressUpdate = useCallback(
@@ -339,7 +407,8 @@ export function CollectionPage({
       successLabel?: string
     ) => {
       if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) return;
-      const base = progress ?? createEmptyCourseProgress(user.uid, selectedCode);
+      if (activeUserUidRef.current !== user.uid) return;
+      const base = progressRef.current ?? progress ?? createEmptyCourseProgress(user.uid, selectedCode);
       const merged = {
         completedUnits: nextValues.completedUnits ?? base.completedUnits,
         visitedUnits: nextValues.visitedUnits ?? base.visitedUnits,
@@ -358,35 +427,69 @@ export function CollectionPage({
         merged.projectSubmissionUrl,
         getModuleCountForCourse(selectedCode)
       );
-      setProgress({
+      const optimisticRecord = {
         ...base,
         ...merged,
         progressPercent: optimisticPercent,
         updatedAt: new Date(),
-      });
+      };
+      progressRef.current = optimisticRecord;
+      setProgress(optimisticRecord);
+
+      const mutationId = ++progressMutationIdRef.current;
+      progressSaveCountRef.current += 1;
       setProgressSaving(true);
       setSyncStatus('saving');
-      const result = await saveStudentCourseProgress(
-        user,
-        selectedCode as CollectionCourseCode,
-        merged,
-        base.quizScores
-      );
-      setProgressSaving(false);
-      setSyncStatus(result.syncStatus);
-      if (result.syncedToCloud) {
-        setProgress(result.record);
-        if (successLabel) {
-          setProgressNotice({ type: 'ok', text: successLabel });
+      try {
+        const result = await saveStudentCourseProgress(
+          user,
+          selectedCode as CollectionCourseCode,
+          merged,
+          base.quizScores
+        );
+        if (
+          !mountedRef.current ||
+          activeUserUidRef.current !== user.uid ||
+          mutationId !== progressMutationIdRef.current
+        ) {
+          return;
         }
-      } else {
+        progressRef.current = result.record;
         setProgress(result.record);
-        setProgressNotice({
-          type: 'warn',
-          text:
-            result.errorMessage ||
-            'Avance conservado temporalmente en este dispositivo; sincronización con Firestore pendiente.',
+        setSyncStatus(result.syncStatus);
+        if (result.syncedToCloud) {
+          if (successLabel) {
+            setProgressNotice({ type: 'ok', text: successLabel });
+          }
+        } else {
+          setProgressNotice({
+            type: 'warn',
+            text:
+              result.errorMessage ||
+              'Avance conservado temporalmente en este dispositivo; sincronización con Firestore pendiente.',
+          });
+        }
+      } catch (error) {
+        console.error('[CollectionPage] Unexpected error saving student progress.', {
+          courseCode: selectedCode,
+          error,
         });
+        if (
+          mountedRef.current &&
+          activeUserUidRef.current === user.uid &&
+          mutationId === progressMutationIdRef.current
+        ) {
+          setSyncStatus('error');
+          setProgressNotice({
+            type: 'warn',
+            text: 'No fue posible confirmar el guardado. Tu progreso local se mantiene mientras se restablece la sincronización.',
+          });
+        }
+      } finally {
+        progressSaveCountRef.current = Math.max(0, progressSaveCountRef.current - 1);
+        if (mountedRef.current && activeUserUidRef.current === user.uid) {
+          setProgressSaving(progressSaveCountRef.current > 0);
+        }
       }
     },
     [user, selectedCode, progress, activeArea, activeSubtopicIdx, readingMode]
@@ -469,7 +572,11 @@ export function CollectionPage({
     (graded: ServerQuizSubmissionResponse) => {
       setProgress((prev) => {
         if (!prev) return prev;
-        const nextScores = { ...prev.quizScores, [graded.quizId]: graded.scorePercent };
+        const previousBestScore = prev.quizScores[graded.quizId] ?? 0;
+      const nextScores = {
+        ...prev.quizScores,
+        [graded.quizId]: Math.max(previousBestScore, graded.scorePercent),
+      };
         return {
           ...prev,
           quizScores: nextScores,
@@ -615,9 +722,8 @@ export function CollectionPage({
         if (!cancelled && data) {
           setAccessLocked('none');
           setDocMarkdown(data.markdown);
-          setActiveSubtopicIdx(0);
-          setActiveOverviewIdx(0);
-          setShowActivitiesView(false);
+          // The course selection handler and saved-progress restoration own the current
+          // subtopic index. Resetting it here races with Firestore on initial page load.
           setDocLoading(false);
         }
       })
@@ -713,9 +819,17 @@ export function CollectionPage({
   }, [onSelectCourseCode]);
 
   const scrollToContentPanel = useCallback(() => {
-    // Keep reading view calmly anchored without jumping the viewport up on every switch.
-    return;
-  }, []);
+    const scrollBehavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+    if (typeof window === 'undefined') return;
+    window.requestAnimationFrame(() => {
+      const panel = contentPanelRef.current;
+      if (panel) {
+        panel.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
+      }
+    });
+  }, [prefersReducedMotion]);
 
   const handleSelectArea = useCallback(
     (area: StudentViewArea) => {
@@ -737,8 +851,35 @@ export function CollectionPage({
       }
       setActiveArea(area);
       if (isModuleArea(area)) setLastModuleVisited(area);
+      if (
+        area !== activeArea &&
+        user &&
+        progress &&
+        !progressLoading &&
+        accessLocked === 'none'
+      ) {
+        void persistProgressUpdate({
+          lastArea: area,
+          lastSubtopicIndex: 0,
+        });
+      }
+      if (area !== activeArea && typeof window !== 'undefined') {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      }
     },
-    [activeArea, backendDocKey]
+    [
+      activeArea,
+      backendDocKey,
+      prefersReducedMotion,
+      user,
+      progress,
+      progressLoading,
+      accessLocked,
+      persistProgressUpdate,
+    ]
   );
 
   const courseAreaOrder = useMemo<StudentViewArea[]>(() => {
@@ -776,7 +917,7 @@ export function CollectionPage({
             AULA DE ESTUDIO · $250 MXN POR PROGRAMA
           </span>
           <span>
-            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · {indexData?.courses.length ?? 13} programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
+            Oferta Académica <strong className="text-[#F4F5FA]">AULEVORA 01 — STARTER</strong> · {indexData?.courses.length ?? COLLECTION_COURSE_BRIDGES.length} programas prácticos de formación continua (sin RVOE ni acreditación universitaria oficial).
           </span>
         </div>
 
@@ -798,7 +939,7 @@ export function CollectionPage({
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-secondary whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              Ver los {indexData?.courses.length ?? 13} programas
+              Ver los {indexData?.courses.length ?? COLLECTION_COURSE_BRIDGES.length} programas
             </button>
           )}
         </div>
@@ -811,7 +952,7 @@ export function CollectionPage({
               MODO PRUEBA DEL PROPIETARIO ACTIVO (SUPER_ADMIN)
             </p>
             <p className="text-xs sm:text-sm text-[#D6DEEC] leading-relaxed">
-              Tienes acceso completo a los <strong className="text-[#FFFFFF]">{indexData?.courses.length ?? 13} programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
+              Tienes acceso completo a los <strong className="text-[#FFFFFF]">{indexData?.courses.length ?? COLLECTION_COURSE_BRIDGES.length} programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
             </p>
           </div>
           {indexData && !selectedCourse && (
@@ -1077,14 +1218,7 @@ export function CollectionPage({
                           : lastModuleVisited
                         : '01_MODULO_1';
                     handleSelectArea(targetArea);
-                    if (
-                      activeArea === 'OVERVIEW' &&
-                      progress &&
-                      progress.lastArea === targetArea &&
-                      progress.lastSubtopicIndex > 0
-                    ) {
-                      setTimeout(() => setActiveSubtopicIdx(progress.lastSubtopicIndex), 200);
-                    }
+
                   }}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium nexus-btn-primary whitespace-nowrap cursor-pointer"
                 >
@@ -1905,6 +2039,7 @@ export function CollectionPage({
                 </div>
               ) : activeArea === 'INTERACTIVE_LAB' ? (
                 <CourseInteractiveLab
+                  key={selectedCourse.code}
                   courseCode={selectedCourse.code}
                   accentHex={selectedCourse.accentHex}
                 />
@@ -2481,17 +2616,12 @@ export function CollectionPage({
                             {isModCompleted && allModulesCompleted ? (
                               <button
                                 type="button"
-                                disabled={progressSaving}
                                 onClick={() => handleSelectArea('PROJECT_EVAL')}
-                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-55"
+                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer"
                               >
-                                {progressSaving ? (
-                                  <Loader2 className="w-4 h-4 animate-spin" />
-                                ) : (
-                                  <Award className="w-4 h-4" />
-                                )}
-                                {progressSaving ? 'Guardando avance...' : 'Ir a la Evaluación final'}
-                                {!progressSaving && <ArrowRight className="w-4 h-4" />}
+                                <Award className="w-4 h-4" />
+                                Ir a la Evaluación final
+                                <ArrowRight className="w-4 h-4" />
                               </button>
                             ) : isModCompleted && nextMod ? (
                               <button
@@ -2659,7 +2789,9 @@ export function CollectionPage({
                       onClick={() => handleSelectArea(nextArea)}
                       className="inline-flex items-center justify-center sm:justify-end gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
-                      Continuar a {getAreaShortLabel(nextArea)}
+                      {nextArea === 'PROJECT_EVAL'
+                        ? 'Ir a la Evaluación final'
+                        : `Continuar a ${getAreaShortLabel(nextArea)}`}
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   ) : (
@@ -2669,7 +2801,7 @@ export function CollectionPage({
                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium nexus-btn-primary cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
-                      Volver a los {indexData?.courses.length ?? 13} programas
+                      Volver a los {indexData?.courses.length ?? COLLECTION_COURSE_BRIDGES.length} programas
                     </button>
                   )}
                 </div>

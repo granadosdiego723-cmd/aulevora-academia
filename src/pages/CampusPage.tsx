@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -20,7 +20,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { StudentWorkspaceTab } from '../components/StudentWorkspaceTab';
-import { getCourseById, getSchoolById } from '../data/academyData';
+import { COURSES, getCourseById, getSchoolById } from '../data/academyData';
 import { buildSupportWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import {
@@ -52,6 +52,7 @@ import { useAuth } from '../context/AuthContext';
 import { updateProfile } from 'firebase/auth';
 import { doc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import {
+  auth,
   cancelEnrollmentApplication,
   db,
   listCourseResources,
@@ -136,6 +137,28 @@ export function CampusPage({
   const [acceptingInviteId, setAcceptingInviteId] = useState<string | null>(null);
   const [profileNameDraft, setProfileNameDraft] = useState('');
   const [savingProfileName, setSavingProfileName] = useState(false);
+  const campusRequestIdRef = useRef(0);
+  const courseContentRequestIdRef = useRef(0);
+
+  useEffect(() => {
+    campusRequestIdRef.current += 1;
+    courseContentRequestIdRef.current += 1;
+    setAuthorizedCourses([]);
+    setCollectionProgress([]);
+    setSalesRequests([]);
+    setEnrollments([]);
+    setInquiries([]);
+    setCertificates([]);
+    setInstitutionalCerts([]);
+    setMemberships([]);
+    setPayments([]);
+    setPendingInvites([]);
+    setSelectedCourseId('');
+    setCourseLessons([]);
+    setCourseResources([]);
+    setCourseAssessments([]);
+    setCourseGrades([]);
+  }, [user?.uid]);
 
   useEffect(() => {
     if (rbacSession?.displayName) {
@@ -145,7 +168,7 @@ export function CampusPage({
 
   const handleSaveProfileName = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
+    if (!user || savingProfileName) return;
     const trimmed = profileNameDraft.trim();
     if (trimmed.length < 3 || trimmed.includes('@')) {
       setErrorMsg('Escribe tu nombre completo real (sin correo electrónico, mínimo 3 caracteres).');
@@ -174,6 +197,8 @@ export function CampusPage({
 
   const loadCampusData = useCallback(async () => {
     if (!user) return;
+    const requestId = ++campusRequestIdRef.current;
+    const requestedUid = user.uid;
     setLoading(true);
     setErrorMsg(null);
     try {
@@ -200,6 +225,12 @@ export function CampusPage({
         user.email ? listPendingInvitationsForEmail(user.email) : Promise.resolve([]),
         listAllStudentCourseProgress(user.uid),
       ]);
+      if (
+        requestId !== campusRequestIdRef.current ||
+        auth.currentUser?.uid !== requestedUid
+      ) {
+        return;
+      }
       const activeAuth = authList.filter((item) => item.status === 'active');
       setAuthorizedCourses(activeAuth);
       setSalesRequests(salesList);
@@ -248,25 +279,50 @@ export function CampusPage({
       setSelectedCourseId((prev) =>
         activeAuth.some((c) => c.courseId === prev) ? prev : activeAuth[0]?.courseId || ''
       );
-    } catch {
-      setErrorMsg('No fue posible cargar tus datos personales de AULEVORA CAMPUS.');
+    } catch (error) {
+      if (
+        requestId === campusRequestIdRef.current &&
+        auth.currentUser?.uid === requestedUid
+      ) {
+        console.error('[CampusPage] Could not load campus data.', {
+          userIdSuffix: requestedUid.slice(-6),
+          error,
+        });
+        setErrorMsg('No fue posible cargar tus datos personales de AULEVORA CAMPUS.');
+      }
     } finally {
-      setLoading(false);
+      if (
+        requestId === campusRequestIdRef.current &&
+        auth.currentUser?.uid === requestedUid
+      ) {
+        setLoading(false);
+      }
     }
   }, [user]);
 
   useEffect(() => {
     void loadCampusData();
+    return () => {
+      campusRequestIdRef.current += 1;
+    };
   }, [loadCampusData]);
 
   useEffect(() => {
+    let cancelled = false;
+    const requestId = ++courseContentRequestIdRef.current;
+    const requestedUid = user?.uid;
     if (!selectedCourseId || !user) {
       setCourseLessons([]);
       setCourseResources([]);
       setCourseAssessments([]);
       setCourseGrades([]);
+      setLoadingCourseContent(false);
       return;
     }
+    setCourseLessons([]);
+    setCourseResources([]);
+    setCourseAssessments([]);
+    setCourseGrades([]);
     setLoadingCourseContent(true);
     Promise.all([
       listCourseLessons(selectedCourseId, true).catch(() => []),
@@ -275,12 +331,44 @@ export function CampusPage({
       listCourseGrades(selectedCourseId, user.uid).catch(() => []),
     ])
       .then(([les, res, ass, grd]) => {
+        if (
+          cancelled ||
+          requestId !== courseContentRequestIdRef.current ||
+          auth.currentUser?.uid !== requestedUid
+        ) return;
         setCourseLessons(les);
         setCourseResources(res);
         setCourseAssessments(ass);
         setCourseGrades(grd);
       })
-      .finally(() => setLoadingCourseContent(false));
+      .catch((error: unknown) => {
+        if (
+          !cancelled &&
+          requestId === courseContentRequestIdRef.current &&
+          auth.currentUser?.uid === requestedUid
+        ) {
+          console.error('[CampusPage] Could not load selected course content.', {
+            courseId: selectedCourseId,
+            error,
+          });
+          setErrorMsg('No fue posible cargar el contenido del programa seleccionado.');
+        }
+      })
+      .finally(() => {
+        if (
+          !cancelled &&
+          requestId === courseContentRequestIdRef.current &&
+          auth.currentUser?.uid === requestedUid
+        ) {
+          setLoadingCourseContent(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+      if (requestId === courseContentRequestIdRef.current) {
+        courseContentRequestIdRef.current += 1;
+      }
+    };
   }, [selectedCourseId, user]);
 
   const handleCancelEnrollment = async (enrollmentId: string) => {
@@ -403,7 +491,13 @@ export function CampusPage({
               <button
                 type="button"
                 onClick={() => {
-                  void signOut().then(() => onNavigate('acceso'));
+                  void signOut().then(() => {
+                    if (!auth.currentUser) {
+                      onNavigate('acceso');
+                    } else {
+                      setErrorMsg('No fue posible cerrar la sesión. Intenta nuevamente.');
+                    }
+                  });
                 }}
                 className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#9BA3BE] hover:text-[#F4F5FA] transition-colors cursor-pointer"
               >
@@ -1285,7 +1379,7 @@ export function CampusPage({
                     onClick={() => onNavigate('catalogo')}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                   >
-                    Explorar los 11 programas ($250 MXN)
+                    Explorar los {COURSES.length} programas ($250 MXN)
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </section>
@@ -1511,7 +1605,7 @@ export function CampusPage({
                         onClick={() => onNavigate('catalogo')}
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                       >
-                        Explorar los 11 programas ($250 MXN)
+                        Explorar los {COURSES.length} programas ($250 MXN)
                         <ArrowRight className="w-4 h-4" />
                       </button>
                       <a

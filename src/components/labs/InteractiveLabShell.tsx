@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Brain,
   Check,
@@ -84,29 +84,76 @@ export function InteractiveLabShell({
   children,
 }: InteractiveLabShellProps) {
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
   const [foundationOpen, setFoundationOpen] = useState(true);
+  const copyFeedbackTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyFeedbackTimerRef.current !== null) {
+        window.clearTimeout(copyFeedbackTimerRef.current);
+      }
+    };
+  }, []);
+
+  const showCopyFeedback = (success: boolean) => {
+    if (copyFeedbackTimerRef.current !== null) {
+      window.clearTimeout(copyFeedbackTimerRef.current);
+    }
+    setCopied(success);
+    setCopyError(
+      success
+        ? null
+        : 'No se pudo copiar automáticamente. Selecciona el texto del resultado y cópialo manualmente.'
+    );
+    copyFeedbackTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      setCopyError(null);
+      copyFeedbackTimerRef.current = null;
+    }, 3200);
+  };
+
+  const tryLegacyClipboardCopy = (text: string): boolean => {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.readOnly = true;
+    textarea.setAttribute('aria-hidden', 'true');
+    textarea.tabIndex = -1;
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    textarea.style.top = '0';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    try {
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      return document.execCommand('copy') === true;
+    } catch {
+      return false;
+    } finally {
+      document.body.removeChild(textarea);
+    }
+  };
 
   const handleCopy = async () => {
-    if (!outputText) return;
+    const textToCopy = outputText?.trim();
+    if (!textToCopy) return;
+
+    let copiedSuccessfully = false;
     try {
-      await navigator.clipboard.writeText(outputText);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = outputText;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      } finally {
-        document.body.removeChild(textarea);
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(textToCopy);
+        copiedSuccessfully = true;
       }
+    } catch {
+      // Continue with the legacy selection/execCommand fallback below.
     }
+
+    if (!copiedSuccessfully && typeof document !== 'undefined') {
+      copiedSuccessfully = tryLegacyClipboardCopy(textToCopy);
+    }
+    showCopyFeedback(copiedSuccessfully);
   };
 
   const scoreTone =
@@ -156,24 +203,29 @@ export function InteractiveLabShell({
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {outputText !== undefined && (
-              <button
-                type="button"
-                onClick={handleCopy}
-                disabled={!outputText.trim()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#162140] hover:bg-[#1D2B54] text-[#F4F5FA] border border-[rgba(244,245,250,0.16)] transition-colors cursor-pointer disabled:opacity-50"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    ¡Copiado!
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    {copyButtonLabel}
-                  </>
-                )}
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => void handleCopy()}
+                  disabled={!outputText.trim()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#162140] hover:bg-[#1D2B54] text-[#F4F5FA] border border-[rgba(244,245,250,0.16)] transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      ¡Copiado!
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      {copyButtonLabel}
+                    </>
+                  )}
+                </button>
+                <span className="sr-only" role="status" aria-live="polite">
+                  {copied ? 'Resultado copiado.' : copyError ?? ''}
+                </span>
+              </>
             )}
             <button
               type="button"

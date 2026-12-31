@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import {
+  COURSES,
   INSTITUTIONAL_FAQ,
   METHODOLOGY_STAGES,
 } from '../data/academyData';
@@ -42,7 +43,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
               AULEVORA — Academia Digital surgió con una premisa directa: los desafíos contemporáneos no caben dentro de una sola disciplina. Quien construye tecnología necesita sensibilidad estética y ética; quien diseña o lidera necesita comprender los sistemas técnicos que sostienen su trabajo.
             </p>
             <p className="text-sm text-[#9BA3BE] leading-relaxed">
-              Por eso organizamos nuestra propuesta en cinco áreas complementarias, 11 programas oficiales 100 % asíncronos ($250 MXN cada uno) y una metodología iterativa orientada a proyectos verificables.
+              Por eso organizamos nuestra propuesta en cinco áreas complementarias, {COURSES.length} programas oficiales 100 % asíncronos ($250 MXN cada uno) y una metodología iterativa orientada a proyectos verificables.
             </p>
           </div>
         </div>
@@ -136,7 +137,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                 <span className="text-[#F87171] font-semibold">$250 MXN por programa</span>
               </div>
               <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#FFFFFF]">
-                Estudia a tu ritmo con los 11 programas oficiales
+                Estudia a tu ritmo con los {COURSES.length} programas oficiales
               </h3>
               <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
                 Todos los programas de AULEVORA — Academia Digital operan exclusivamente en modalidad 100 % asíncrona. No existen sesiones obligatorias en vivo: accedes al temario modular, ejercicios guiados, prácticas opcionales y evaluación final calificada en servidor cuando mejor se adapte a tu agenda.
@@ -147,7 +148,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                 Incluye en cada programa ($250 MXN)
               </p>
               <ul className="space-y-2 text-xs sm:text-sm text-[#C4CAD4]">
-                <li>· 5 a 6 módulos prácticos estructurados paso a paso</li>
+                <li>· 6 módulos académicos estructurados paso a paso</li>
                 <li>· Cuestionarios interactivos calificados en servidor</li>
                 <li>· Evaluación final automática y constancia institucional en PDF</li>
                 <li>· Progreso sincronizado con tu cuenta de Google en AULEVORA CAMPUS</li>
@@ -236,7 +237,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
               Preguntas frecuentes
             </h2>
             <p className="text-sm text-[#9BA3BE] leading-relaxed">
-              Información transparente sobre nuestros 11 programas oficiales 100 % asíncronos ($250 MXN cada uno), el acceso al Campus con Google y el contacto oficial por WhatsApp (+52 220 469 8077).
+              Información transparente sobre nuestros {COURSES.length} programas oficiales 100 % asíncronos ($250 MXN cada uno), el acceso al Campus con Google y el contacto oficial por WhatsApp (+52 220 469 8077).
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <button

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Award, Check, Copy, Download, ExternalLink, Loader2, ShieldCheck } from 'lucide-react';
 import { AULEVORA_FAST_SPRING, CERTIFICATE_UNLOCK_VARIANTS } from '../lib/motionSystem';
+import { copyTextToClipboard } from '../utils/clipboard';
 import {
   CERTIFICATE_INSTITUTIONAL_DISCLAIMER,
   downloadCertificatePdf,
@@ -33,9 +34,15 @@ export function InstitutionalCertificateCard({
   const [downloading, setDownloading] = useState(false);
   const [downloadedRecently, setDownloadedRecently] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  const downloadTimerRef = useRef<number | null>(null);
+  const downloadLockRef = useRef(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 
   const handleDownload = async () => {
+    if (downloadLockRef.current) return;
+    downloadLockRef.current = true;
     setDownloading(true);
     setDownloadError(null);
     try {
@@ -51,22 +58,36 @@ export function InstitutionalCertificateCard({
         quizScorePercent: certificate.quizScorePercent,
       });
       setDownloadedRecently(true);
-      setTimeout(() => setDownloadedRecently(false), 2600);
+      if (downloadTimerRef.current !== null) window.clearTimeout(downloadTimerRef.current);
+      downloadTimerRef.current = window.setTimeout(() => {
+        setDownloadedRecently(false);
+        downloadTimerRef.current = null;
+      }, 2600);
     } catch {
       setDownloadError('No se pudo generar el archivo PDF en este momento. Intenta nuevamente.');
     } finally {
+      downloadLockRef.current = false;
       setDownloading(false);
     }
   };
 
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      if (downloadTimerRef.current !== null) window.clearTimeout(downloadTimerRef.current);
+    };
+  }, []);
+
   const handleCopyFolio = async () => {
-    try {
-      await navigator.clipboard.writeText(certificate.folio || certificate.verificationCode);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
-      // Ignore clipboard permission errors
-    }
+    const success = await copyTextToClipboard(certificate.folio || certificate.verificationCode);
+    setCopied(success);
+    setCopyError(success ? null : 'No se pudo copiar el folio. Puedes seleccionarlo y copiarlo manualmente.');
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      setCopyError(null);
+      copyTimerRef.current = null;
+    }, 2200);
   };
 
   const folio = certificate.folio || certificate.verificationCode;
@@ -157,6 +178,9 @@ export function InstitutionalCertificateCard({
                 {copied ? <Check className="w-3.5 h-3.5 text-[#34D399]" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
             </div>
+            {copyError && (
+              <p role="status" className="text-[11px] text-amber-300">{copyError}</p>
+            )}
           </div>
         </div>
 

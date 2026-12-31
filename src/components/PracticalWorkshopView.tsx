@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { copyTextToClipboard } from '../utils/clipboard';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -103,8 +104,18 @@ export function PracticalWorkshopView({
   );
   const [copiedTemplate, setCopiedTemplate] = useState(false);
   const [copiedExample, setCopiedExample] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  const copyFeedbackTimerRef = useRef<number | null>(null);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const stepPanelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyFeedbackTimerRef.current !== null) {
+        window.clearTimeout(copyFeedbackTimerRef.current);
+      }
+    };
+  }, []);
 
   // Reload state cleanly when switching course or signed-in user
   useEffect(() => {
@@ -221,13 +232,15 @@ export function PracticalWorkshopView({
   );
 
   const handleCopyTemplate = useCallback(async () => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
-    try {
-      await navigator.clipboard.writeText(workshop.downloadableTemplateMarkdown);
-      setCopiedTemplate(true);
-      setTimeout(() => setCopiedTemplate(false), 2000);
-    } catch {
-      // Clipboard blocked
+    const copied = await copyTextToClipboard(workshop.downloadableTemplateMarkdown);
+    setCopiedTemplate(copied);
+    setCopyError(copied ? null : 'No se pudo copiar la plantilla. Selecciona el texto y cópialo manualmente.');
+    if (copyFeedbackTimerRef.current !== null) window.clearTimeout(copyFeedbackTimerRef.current);
+    if (copied) {
+      copyFeedbackTimerRef.current = window.setTimeout(() => {
+        setCopiedTemplate(false);
+        copyFeedbackTimerRef.current = null;
+      }, 2000);
     }
   }, [workshop.downloadableTemplateMarkdown]);
 
@@ -247,13 +260,15 @@ export function PracticalWorkshopView({
   }, [workshop.downloadableTemplateMarkdown, workshop.downloadableTemplateName]);
 
   const handleCopyVisualExample = useCallback(async (text: string) => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedExample(true);
-      setTimeout(() => setCopiedExample(false), 1800);
-    } catch {
-      // Clipboard blocked
+    const copied = await copyTextToClipboard(text);
+    setCopiedExample(copied);
+    setCopyError(copied ? null : 'No se pudo copiar el ejemplo. Selecciona el texto y cópialo manualmente.');
+    if (copyFeedbackTimerRef.current !== null) window.clearTimeout(copyFeedbackTimerRef.current);
+    if (copied) {
+      copyFeedbackTimerRef.current = window.setTimeout(() => {
+        setCopiedExample(false);
+        copyFeedbackTimerRef.current = null;
+      }, 1800);
     }
   }, []);
 
@@ -703,6 +718,7 @@ export function PracticalWorkshopView({
               </button>
             </div>
           </div>
+          {copyError && <p role="status" className="text-xs text-amber-300">{copyError}</p>}
           <pre className="rounded-xl bg-[#060A16] border border-white/10 p-4 text-xs font-mono-tabular text-[#D6DEEC] whitespace-pre-wrap max-h-64 overflow-y-auto leading-relaxed">
             {workshop.downloadableTemplateMarkdown}
           </pre>

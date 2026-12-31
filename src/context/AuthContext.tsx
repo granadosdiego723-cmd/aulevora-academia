@@ -48,6 +48,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [sessionLoading, setSessionLoading] = useState(false);
   const [sessionError, setSessionError] = useState<string | null>(null);
   const requestSeqRef = useRef(0);
+  const authActionInFlightRef = useRef(false);
+  const resolvedSessionUidRef = useRef<string | null>(null);
   const inFlightSessionRef = useRef<{
     uid: string;
     promise: Promise<RbacSessionInfo | null>;
@@ -67,10 +69,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         requestSeqRef.current += 1;
         inFlightSessionRef.current = null;
         resolvedSessionCacheRef.current = null;
+        resolvedSessionUidRef.current = null;
         setRbacSession(null);
         setSessionError(null);
         setSessionLoading(false);
         return null;
+      }
+
+      if (resolvedSessionUidRef.current !== targetUser.uid) {
+        // Clear the previous account's permissions immediately; never render its portal
+        // while the newly authenticated account is waiting for server-side RBAC validation.
+        resolvedSessionUidRef.current = targetUser.uid;
+        resolvedSessionCacheRef.current = null;
+        setRbacSession(null);
+        setSessionError(null);
       }
 
       const cached = resolvedSessionCacheRef.current;
@@ -115,7 +127,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           }
           // Non-blocking profile metadata alignment (deduplicated per session & skips write if unchanged)
           void syncUserProfile(targetUser).catch((syncErr) => {
-            console.warn('Background profile metadata sync warning:', syncErr);
+            console.error('[AuthContext] Background profile metadata sync failed.', syncErr);
           });
           return session;
         } catch (err) {
@@ -168,6 +180,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const executeGoogleSignIn = useCallback(
     async (forceSelectAccount: boolean) => {
+      if (authActionInFlightRef.current) return null;
+      authActionInFlightRef.current = true;
       setAuthBusy(true);
       setAuthError(null);
       setSessionError(null);
@@ -212,6 +226,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setAuthError(message);
         return null;
       } finally {
+        authActionInFlightRef.current = false;
         setAuthBusy(false);
       }
     },
@@ -234,6 +249,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [signInAndResolveSession]);
 
   const signOut = useCallback(async () => {
+    if (authActionInFlightRef.current) return;
+    authActionInFlightRef.current = true;
     setAuthBusy(true);
     setAuthError(null);
     setSessionError(null);
@@ -242,10 +259,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     resolvedSessionCacheRef.current = null;
     try {
       await signOutUser();
+      setUser(null);
       setRbacSession(null);
+      setSessionError(null);
     } catch {
       setAuthError('No se pudo cerrar sesión correctamente. Intenta de nuevo.');
     } finally {
+      authActionInFlightRef.current = false;
       setAuthBusy(false);
     }
   }, []);

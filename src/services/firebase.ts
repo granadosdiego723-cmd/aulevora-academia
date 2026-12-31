@@ -28,6 +28,7 @@ import {
   where,
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
+import { COURSES } from '../data/academyData';
 import type {
   AuditActionType,
   AuditLogRecord,
@@ -193,7 +194,13 @@ export async function completeGoogleRedirectSignIn(): Promise<{
 }
 
 export async function signOutUser(): Promise<void> {
-  syncedProfileSignatures.clear();
+  const currentUid = auth.currentUser?.uid;
+  if (currentUid) {
+    // Remove only in-memory profile-sync bookkeeping. Pending course progress remains
+    // namespaced by UID in localStorage so an offline student never loses recovery data.
+    syncedProfileSignatures.delete(currentUid);
+    inFlightProfileSyncs.delete(currentUid);
+  }
   await signOut(auth);
 }
 
@@ -697,7 +704,7 @@ export async function getPlatformSettings(): Promise<PlatformSettingsRecord> {
         admissionsOpen: true,
         facultyPublishingEnabled: true,
         governanceNotice:
-          'Catálogo oficial AULEVORA (11 programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.',
+          `Catálogo oficial AULEVORA (${COURSES.length} programas 100 % asíncronos, $250 MXN) activo con acceso controlado por rol.`,
         updatedBy: 'Sin modificar aún',
         updatedAt: null,
       };

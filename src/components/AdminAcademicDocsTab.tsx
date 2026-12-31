@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Check,
@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { MarkdownArticle } from './MarkdownArticle';
 import { NexusLoader } from './MotionPrimitives';
+import { copyTextToClipboard } from '../utils/clipboard';
 import { auth } from '../services/firebase';
 
 interface AdminCourseMeta {
@@ -82,6 +83,10 @@ export function AdminAcademicDocsTab() {
   const [loadingDoc, setLoadingDoc] = useState(false);
   const [docError, setDocError] = useState<string | null>(null);
   const [copiedJson, setCopiedJson] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -194,12 +199,14 @@ export function AdminAcademicDocsTab() {
 
   const handleCopyJson = async () => {
     if (!schemaText) return;
-    try {
-      await navigator.clipboard.writeText(schemaText);
-      setCopiedJson(true);
-      window.setTimeout(() => setCopiedJson(false), 1800);
-    } catch {
-      setCopiedJson(false);
+    const copied = await copyTextToClipboard(schemaText);
+    setCopiedJson(copied);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    if (copied) {
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedJson(false);
+        copyTimerRef.current = null;
+      }, 1800);
     }
   };
 

@@ -889,7 +889,7 @@ service cloud.firestore {
     // Assumed Data Model — Collection: users/{userId}/courseProgress/{courseCode}
     // Owner-scoped self-study progress for Primera Colección courses (never official instructor grades/certificates):
     //   - userId: string (required, immutable, must equal request.auth.uid)
-    //   - courseCode: string (required, immutable, enum of 5 authorized collection codes)
+    //   - courseCode: string (required, immutable, one of the 13 canonical collection course codes)
     //   - catalogCourseId: string (required, immutable, 1..64 chars)
     //   - completedUnits: list (required, max 80 strings)
     //   - completedModules: list (required, max 6 strings)
@@ -904,14 +904,14 @@ service cloud.firestore {
     function isValidCollectionCode(val) {
       return val is string && val in [
         'NX-AI-101',
-        'NX-ED-101',
+        'NX-NV-101',
         'NX-DS-101',
         'NX-MP-101',
         'NX-BI-103',
         'NX-BI-102',
         'NX-WR-101',
         'NX-AV-101',
-        'NX-VC-101',
+        'NX-EV-101',
         'NX-TK-101',
         'NX-LR-101',
         'NX-SA-101',
@@ -929,6 +929,7 @@ service cloud.firestore {
         '05_MODULO_5',
         '06_MODULO_6',
         'PROJECT_EVAL',
+        'INTERACTIVE_LAB',
         'RESOURCES'
       ];
     }

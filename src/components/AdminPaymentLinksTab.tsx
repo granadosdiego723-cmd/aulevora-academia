@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   Check,
@@ -27,6 +27,7 @@ import {
   saveTransferInstructionsApi,
 } from '../services/salesService';
 import { fetchPublicStoreConfig, OFFICIAL_WHATSAPP_NUMBER } from '../config/aulevoraConfig';
+import { copyTextToClipboard } from '../utils/clipboard';
 import type {
   PaymentLinkRecord,
   PaymentLinkStatus,
@@ -64,6 +65,10 @@ export function AdminPaymentLinksTab({
   >({});
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+  }, []);
 
   // Transfer instructions state
   const [tEnabled, setTEnabled] = useState(transferInstructions?.enabled ?? false);
@@ -286,13 +291,17 @@ export function AdminPaymentLinksTab({
   };
 
   const handleCopy = async (id: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);
-    } catch {
+    const copied = await copyTextToClipboard(text);
+    if (!copied) {
       onError('No se pudo copiar al portapapeles. Cópialo manualmente.');
+      return;
     }
+    setCopiedId(id);
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedId((prev) => (prev === id ? null : prev));
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   const handleSaveTransfer = async (e: React.FormEvent) => {
