@@ -49,6 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [sessionError, setSessionError] = useState<string | null>(null);
   const requestSeqRef = useRef(0);
   const authActionInFlightRef = useRef(false);
+  const resolvedSessionUidRef = useRef<string | null>(null);
   const inFlightSessionRef = useRef<{
     uid: string;
     promise: Promise<RbacSessionInfo | null>;
@@ -68,10 +69,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         requestSeqRef.current += 1;
         inFlightSessionRef.current = null;
         resolvedSessionCacheRef.current = null;
+        resolvedSessionUidRef.current = null;
         setRbacSession(null);
         setSessionError(null);
         setSessionLoading(false);
         return null;
+      }
+
+      if (resolvedSessionUidRef.current !== targetUser.uid) {
+        // Clear the previous account's permissions immediately; never render its portal
+        // while the newly authenticated account is waiting for server-side RBAC validation.
+        resolvedSessionUidRef.current = targetUser.uid;
+        resolvedSessionCacheRef.current = null;
+        setRbacSession(null);
+        setSessionError(null);
       }
 
       const cached = resolvedSessionCacheRef.current;
