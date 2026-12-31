@@ -180,7 +180,7 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: NEXUS_EASE }}
-            className="lg:hidden bg-[#0E1422] border-b border-[#243049] px-5 py-5 shadow-2xl"
+            className="lg:hidden max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-[#0E1422] border-b border-[#243049] px-5 py-5 shadow-2xl"
           >
             <nav aria-label="Navegación móvil" className="flex flex-col gap-1.5">
               {[
