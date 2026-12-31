@@ -195,7 +195,7 @@ export function FinalQuizExperience({
   // =========================================================================
   if (!allModulesCompleted) {
     return (
-      <div className="space-y-6">
+      <div className="au-quiz-shell space-y-6 min-w-0">
         <div className="rounded-2xl bg-[#101426] border border-[#F59E0B]/35 p-6 sm:p-8 space-y-5">
           <div className="flex items-start gap-4">
             <div className="w-11 h-11 rounded-xl bg-[#F59E0B]/15 border border-[#F59E0B]/35 flex items-center justify-center shrink-0">
@@ -262,7 +262,7 @@ export function FinalQuizExperience({
   // =========================================================================
   if (stage === 'intro') {
     return (
-      <div className="space-y-6">
+      <div className="au-quiz-shell space-y-6 min-w-0">
         <div className="rounded-2xl bg-[#101426] border border-[#3B82F6]/35 p-6 sm:p-8 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-2">
@@ -377,7 +377,7 @@ export function FinalQuizExperience({
     const progressPct = Math.round(((currentIdx + 1) / questions.length) * 100);
 
     return (
-      <div className="space-y-5">
+      <div className="au-quiz-shell space-y-5 min-w-0">
         {/* Quiz Header & Progress Bar */}
         <div className="rounded-2xl bg-[#101426] border border-[rgba(244,245,250,0.1)] p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -451,7 +451,7 @@ export function FinalQuizExperience({
                     key={q.id}
                     type="button"
                     onClick={() => goToQuestion(idx)}
-                    className={`w-8 h-8 rounded-lg font-mono-tabular text-xs font-semibold transition-colors cursor-pointer border ${
+                    className={`w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg font-mono-tabular text-xs font-semibold transition-colors cursor-pointer border ${
                       isCurrent
                         ? 'bg-[#2563EB] text-[#FFFFFF] border-[#60A5FA]'
                         : isAnswered
@@ -671,7 +671,7 @@ export function FinalQuizExperience({
     const allAnswered = answeredCount === questions.length;
 
     return (
-      <div className="rounded-2xl bg-[#101426] border border-[rgba(244,245,250,0.1)] p-6 sm:p-8 space-y-6">
+      <div className="au-quiz-shell rounded-2xl bg-[#101426] border border-[rgba(244,245,250,0.1)] p-6 sm:p-8 space-y-6 min-w-0">
         <div className="space-y-1.5">
           <p className="font-mono-tabular text-xs text-[#60A5FA] uppercase">
             Resumen previo al envío · {quizData.officialCode}
