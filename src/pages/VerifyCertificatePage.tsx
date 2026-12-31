@@ -97,8 +97,6 @@ export function VerifyCertificatePage({
           <img
             src="/aulevora-logo.jpg"
             alt="Logotipo oficial de AULEVORA Academia Digital"
-            loading="lazy"
-            decoding="async"
             className="h-12 w-auto object-contain rounded-lg border border-[rgba(244,245,250,0.12)] shrink-0"
           />
           <div className="space-y-1.5">
@@ -166,11 +164,11 @@ export function VerifyCertificatePage({
                   <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-6 h-6 text-emerald-400" />
                   </div>
-                  <div className="space-y-1">
+                  <div className="space-y-1 min-w-0">
                     <span className="inline-block font-mono-tabular text-[11px] uppercase tracking-wider text-emerald-300">
                       Constancia institucional verificada
                     </span>
-                    <h2 className="font-display text-xl sm:text-2xl font-bold text-[#FFFFFF]">
+                    <h2 className="font-display text-xl sm:text-2xl font-bold text-[#FFFFFF] break-words">
                       {result.studentName}
                     </h2>
                     <p className="text-xs text-[#AEB8C6]">
@@ -189,7 +187,7 @@ export function VerifyCertificatePage({
                   <p className="text-[11px] font-mono-tabular uppercase text-[#9BA3BE]">
                     Programa finalizado
                   </p>
-                  <p className="font-display font-semibold text-[#FFFFFF] mt-1">
+                  <p className="font-display font-semibold text-[#FFFFFF] mt-1 break-words">
                     {result.courseTitle}
                   </p>
                   <p className="font-mono-tabular text-xs text-[#60A5FA] mt-0.5">
