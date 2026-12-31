@@ -36,6 +36,7 @@ export function InstitutionalCertificateCard({
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
   const copyTimerRef = useRef<number | null>(null);
+  const downloadTimerRef = useRef<number | null>(null);
   const [downloadError, setDownloadError] = useState<string | null>(null);
 
   const handleDownload = async () => {
@@ -54,7 +55,11 @@ export function InstitutionalCertificateCard({
         quizScorePercent: certificate.quizScorePercent,
       });
       setDownloadedRecently(true);
-      setTimeout(() => setDownloadedRecently(false), 2600);
+      if (downloadTimerRef.current !== null) window.clearTimeout(downloadTimerRef.current);
+      downloadTimerRef.current = window.setTimeout(() => {
+        setDownloadedRecently(false);
+        downloadTimerRef.current = null;
+      }, 2600);
     } catch {
       setDownloadError('No se pudo generar el archivo PDF en este momento. Intenta nuevamente.');
     } finally {
@@ -65,6 +70,7 @@ export function InstitutionalCertificateCard({
   useEffect(() => {
     return () => {
       if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      if (downloadTimerRef.current !== null) window.clearTimeout(downloadTimerRef.current);
     };
   }, []);
 
