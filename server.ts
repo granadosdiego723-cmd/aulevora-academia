@@ -180,11 +180,19 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
     };
   }
 
+  if (q.includes('foto') || q.includes('cámara') || q.includes('camara') || q.includes('revelado') || q.includes('raw') || q.includes('retrato')) {
+    return {
+      reply:
+        'Para fotografía te recomendamos Fotografía Digital: Técnica, Composición y Revelado Profesional (AU-EV-101, $250 MXN, 100 % asíncrono): 6 módulos prácticos para cámara mirrorless/DSLR o celular en modo Pro/RAW, cubriendo Triángulo de Exposición, composición, luz natural y LED, géneros, revelado RAW y curaduría de portafolio.',
+      recommendedCourseIds: ['med-fotografia-digital', 'des-intro-diseno-grafico', 'med-edicion-principiantes'],
+    };
+  }
+
   if (q.includes('media') || q.includes('video') || q.includes('edici') || q.includes('reel') || q.includes('youtube') || q.includes('guion') || q.includes('cine')) {
     return {
       reply:
-        'En Producción Audiovisual y Medios de AULEVORA dispones de programas 100 % asíncronos ($250 MXN cada uno): Edición de Video con Ayuda de IA (AU-EV-101), Producción de Micro-Novelas y Series Virales con IA (AU-NV-101), Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Series Animadas con IA (AU-SA-101), Videos Digitales desde Cero (AU-MP-101) y Videos con Inteligencia Artificial (AU-AV-101).',
-      recommendedCourseIds: ['med-edicion-video-ia', 'med-micro-novelas-ia', 'med-videos-ia-cero'],
+        'En Producción Audiovisual y Medios de AULEVORA dispones de programas 100 % asíncronos ($250 MXN cada uno): Fotografía Digital: Técnica, Composición y Revelado Profesional (AU-EV-101), Producción de Micro-Novelas y Series Virales con IA (AU-NV-101), Cine Stop Motion e Inteligencia Artificial (AU-AC-101), Series Animadas con IA (AU-SA-101), Videos Digitales desde Cero (AU-MP-101) y Videos con Inteligencia Artificial (AU-AV-101).',
+      recommendedCourseIds: ['med-fotografia-digital', 'med-micro-novelas-ia', 'med-videos-ia-cero'],
     };
   }
 
@@ -207,15 +215,15 @@ function buildExplicitDemoReply(message: string): { reply: string; recommendedCo
   if (q.includes('ia') || q.includes('inteligencia') || q.includes('prompt')) {
     return {
       reply:
-        'Para comenzar con inteligencia artificial en AULEVORA te recomendamos Introducción a la Inteligencia Artificial desde Cero (AU-AI-101), Edición de Video con Ayuda de IA (AU-EV-101), Micro-Novelas con IA (AU-NV-101), Cine Stop Motion e IA (AU-AC-101), Videos con IA (AU-AV-101), TikTok con IA (AU-TK-101) o Series Animadas con IA (AU-SA-101), cada uno por $250 MXN.',
-      recommendedCourseIds: ['ai-intro-ia-cero', 'med-edicion-video-ia', 'med-micro-novelas-ia'],
+        'Para comenzar con inteligencia artificial en AULEVORA te recomendamos Introducción a la Inteligencia Artificial desde Cero (AU-AI-101), Micro-Novelas con IA (AU-NV-101), Cine Stop Motion e IA (AU-AC-101), Videos con IA (AU-AV-101), TikTok con IA (AU-TK-101) o Series Animadas con IA (AU-SA-101), cada uno por $250 MXN.',
+      recommendedCourseIds: ['ai-intro-ia-cero', 'med-micro-novelas-ia', 'med-videos-ia-cero'],
     };
   }
 
   return {
     reply:
-      `AULEVORA — Academia Digital (Aprende. Crea. Transforma.) ofrece ${COURSES.length} programas oficiales 100 % asíncronos por un precio único de $250 MXN cada uno: Inteligencia Artificial (AU-AI-101), Micro-Novelas y Series Virales con IA (AU-NV-101), Edición de Video con Ayuda de IA (AU-EV-101), Diseño Gráfico (AU-DS-101), Series Animadas con IA (AU-SA-101), Cine Stop Motion e IA (AU-AC-101), Videos Digitales (AU-MP-101), Marketing Digital (AU-BI-103), Emprendimiento Digital (AU-BI-102), Novelas con IA (AU-WR-101), Videos con IA (AU-AV-101), TikTok con IA (AU-TK-101) y Literatura y Redacción Creativa con IA (AU-LR-101). También puedes escribirnos por WhatsApp al +52 220 469 8077.`,
-    recommendedCourseIds: ['ai-intro-ia-cero', 'med-micro-novelas-ia', 'med-edicion-video-ia'],
+      `AULEVORA — Academia Digital (Aprende. Crea. Transforma.) ofrece ${COURSES.length} programas oficiales 100 % asíncronos por un precio único de $250 MXN cada uno: Inteligencia Artificial (AU-AI-101), Micro-Novelas y Series Virales con IA (AU-NV-101), Fotografía Digital: Técnica, Composición y Revelado Profesional (AU-EV-101), Diseño Gráfico (AU-DS-101), Series Animadas con IA (AU-SA-101), Cine Stop Motion e IA (AU-AC-101), Videos Digitales (AU-MP-101), Marketing Digital (AU-BI-103), Emprendimiento Digital (AU-BI-102), Novelas con IA (AU-WR-101), Videos con IA (AU-AV-101), TikTok con IA (AU-TK-101) y Literatura y Redacción Creativa con IA (AU-LR-101). También puedes escribirnos por WhatsApp al +52 220 469 8077.`,
+    recommendedCourseIds: ['ai-intro-ia-cero', 'med-fotografia-digital', 'med-micro-novelas-ia'],
   };
 }
 

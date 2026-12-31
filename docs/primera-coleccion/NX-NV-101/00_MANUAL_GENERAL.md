@@ -32,7 +32,7 @@
 
 **Producción de Micro-Novelas y Series Virales con IA (`AU-NV-101`)** se dedica exclusivamente al formato de **micro-novela fotorrealista costumbrista y surrealista** en vertical (`9:16`): personajes humanos o sobrenaturales creíbles que habitan cocinas, patios o salas rústicas reales mientras enfrentan situaciones absurdas y cotidianas (como una matriarca regañando a la Muerte por no desgranar maíz o una «Noticia de Última Hora» disparatada en una televisión vieja).
 
-Este programa **se diferencia claramente** de `AU-EV-101` (edición y postproducción asistida por IA), de `AU-AV-101` (videos unitarios con IA) y de `AU-WR-101` (novela literaria escrita). Su enfoque entero está en sostener **rostro, vestuario, luz, acento regional y ritmo de «Parte 1 / Parte 2»** entre episodios fotorrealistas.
+Este programa **se diferencia claramente** de `AU-EV-101` (fotografía fija, composición y revelado digital), de `AU-AV-101` (videos unitarios con IA) y de `AU-WR-101` (novela literaria escrita). Su enfoque entero está en sostener **rostro, vestuario, luz, acento regional y ritmo de «Parte 1 / Parte 2»** entre episodios fotorrealistas.
 
 ---
 

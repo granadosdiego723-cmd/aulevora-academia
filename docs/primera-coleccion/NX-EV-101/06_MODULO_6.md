@@ -1,476 +1,499 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 
-# MÓDULO 6: Flujo Integral, Transparencia IA y Gestión de Proyectos de Edición
-**Curso:** Edición de Video con Ayuda de IA (`AU-EV-101`) | **Nivel:** AULEVORA Oficial | **Escuela:** AULEVORA Media & Production
+---
+
+# MÓDULO 6: Curaduría, Portafolio y Proyecto Aplicado
+
+**Curso:** Fotografía Digital: Técnica, Composición y Revelado Profesional (`AU-EV-101`) | **Nivel:** AULEVORA Oficial | **Escuela:** AULEVORA Media & Production
+
+---
 
 ## A. Identificación
 
-- **Duración estimada:** 2 horas (30 % teoría aplicada, 70 % práctica de *pipeline*, experimentación A/B, divulgación y archivo).
-- **Objetivo particular:** Integrar un flujo completo con IA, optimizar retención mediante pruebas A/B, aplicar transparencia ética y licencias, y respaldar proyectos de forma escalable.
-- **Resultados de aprendizaje:**
-  1. Articular un *pipeline* repetible desde el archivo bruto hasta el master y sus versiones verticales reduciendo revisiones innecesarias.
-  2. Diseñar pruebas A/B de ganchos, portadas y cortes breves para mejorar retención con métricas reales.
-  3. Aplicar divulgación transparente de contenido generado o alterado con IA (C2PA, TikTok, YouTube, Meta) y verificar licencias comerciales básicas.
-  4. Implementar respaldos en regla 3-2-1, nomenclatura limpia y documentación práctica de criterios para clientes o canales propios.
+- **Número y nombre del módulo:** Módulo 6 — Curaduría, Portafolio y Proyecto Aplicado.
+- **Duración estimada:** 2 horas (120 minutos: 30 % criterios curatoriales, archivo y derechos / 70 % selección de serie, presentación profesional y autoevaluación con rúbrica).
+- **Objetivo particular:** Seleccionar y secuenciar una serie fotográfica coherente de `5 a 8` imágenes mediante *culling* riguroso, blindar tu archivo digital con la regla `3-2-1` y metadatos `IPTC`, y presentar un portafolio profesional evaluado mediante una rúbrica objetiva de 4 ejes.
+- **Resultados de aprendizaje del módulo:**
+  1. Ejecutar un proceso profesional de selección (**culling en dos pasadas**) para destilar sesiones completas en series sólidas de **`5 a 8` fotografías** sin duplicados.
+  2. Secuenciar una serie fotográfica equilibrando variedad de planos, cohesión cromática y ritmo narrativo (apertura potente y cierre memorable).
+  3. Implementar una arquitectura de archivo escalable con **regla de respaldo `3-2-1`**, **carpetas con fecha ISO**, **metadatos `EXIF/IPTC`** y criterios responsables de derechos de autor.
+  4. Producir y autoevaluar tu **Miniserie Fotográfica Aplicada de Portafolio** mediante una **rúbrica de 20 puntos** (exposición, composición, luz y revelado/curaduría).
+
+---
 
 ## B. Introducción
 
-Dominar herramientas aisladas —un recorte automático en CapCut, limpieza de voz en Descript, reencuadre en Premiere Pro o etalonaje en DaVinci Resolve— ahorra minutos, pero no transforma por sí solo la productividad de un canal ni de un estudio. El salto real ocurre cuando conectas cada fase en un **pipeline disciplinado** que reduce idas y vueltas, mide con datos qué ganchos retienen audiencia y protege tus archivos ante fallos de disco o cambios de equipo.
+Un portafolio fotográfico siempre se evalúa por su **imagen más débil**, jamás por la cantidad total de fotos publicadas. Compartir `45` fotos casi repetidas de la misma pose diluye tus mejores logros; presentar una serie cuidada de **`6` o `7` imágenes** con variedad de escalas de plano, luz coherente y revelado uniforme eleva al instante la percepción profesional de tu trabajo.
 
-Además, producir video asistido por inteligencia artificial en 2026 conlleva una responsabilidad profesional ineludible: informar con honestidad cuando una voz, imagen o escena ha sido generada o alterada significativamente, y respetar las licencias de música, metraje y recursos de terceros. *Nota educativa: este módulo ofrece orientaciones prácticas de producción y buenas prácticas; no constituye asesoría legal, fiscal ni dictamen de propiedad intelectual.*
+La frontera entre «alguien que toma buenas fotos sueltas» y un **fotógrafo consistente** descansa sobre tres pilares silenciosos: **curaduría exigente (*culling*)**, **archivo protegido con metadatos de autoría** y **presentación limpia** adaptada a redes, web o clientes.
+
+**Importancia del módulo:** Aquí cierras el ciclo completo de `AU-EV-101`, reuniendo exposición, composición, luz, géneros y revelado en un sistema sostenible de archivo y portafolio listo para mostrar al mundo.
+
+**Relación curricular:**
+- **Módulo anterior:** En el **Módulo 5** dominaste el revelado `RAW` no destructivo y la exportación exacta `sRGB` / `300 PPI`.
+- **Módulo siguiente:** Cierre de `AU-EV-101` — listo para repasar las **10 Flashcards de Repaso Activo** y presentar tu **Evaluación Final Autocalificable** para obtener tu Constancia Digital.
+
+---
 
 ## C. Temas desarrollados
 
-### Lección 6.1: Integración de un *pipeline* completo (de archivo bruto a master + versiones verticales) optimizando tiempo y revisiones
+### Lección 6.1: Criterios de selección (*culling*) en dos pasadas y coherencia de serie (5–8 fotos)
 
 #### 1. Título
-Integración de un *pipeline* completo (de archivo bruto a master + versiones verticales) optimizando tiempo y revisiones
+
+Criterios de selección (*culling*) en dos pasadas y coherencia de serie (5–8 fotos)
 
 #### 2. Objetivo
-Diseñar y operar un flujo de trabajo secuencial desde la ingesta del material bruto hasta el paquete multiplataforma, evitando retrabajos y rondas interminables de cambios.
+
+Aplicar un método objetivo de descarte técnico y selección narrativa que transforme cientos de tomas brutas en series breves, variadas y cohesivas antes de invertir tiempo en revelado.
 
 #### 3. Explicación conceptual completa
-Un **pipeline de edición** es la cadena ordenada de etapas con entradas claras, criterios de cierre y puntos de aprobación definidos. Cuando se edita sin *pipeline* —colorizando antes de aprobar el corte, agregando subtítulos antes de limpiar la voz o sacando clips verticales mientras el video horizontal sigue cambiando—, cada corrección obliga a rehacer tres pasos ya terminados.
 
-En un flujo optimizado de 2026, la inteligencia artificial se inserta donde más tiempo libera sin quitar control creativo al editor: **ingesta y respaldo**, **transcripción y primer armado (*assembly cut*)** en Descript o Premiere Pro, **edición de ritmo y estructura** (*rough cut* para aprobación de guion y mensaje), **acabados** (limpieza vocal, música, color `Rec. 709`, subtítulos dinámicos), **derivación vertical** (*Auto/Smart Reframe* hacia `9:16` / `4:5`), **QC final** y **empaquetado**. Separar la aprobación de *estructura* de la aprobación de *estilo* es la regla de oro para reducir revisiones a la mitad.
+El **culling** es la disciplina editorial de revisar una sesión completa, descartar lo que no suma y elegir exclusivamente las imágenes ganadoras **antes** de comenzar a revelar. Quienes intentan revelar mientras seleccionan pierden horas editando tomas casi iguales y terminan publicando fotos mediocres por apego al esfuerzo invertido.
 
-Para equipos pequeños o creadores individuales, este *pipeline* funciona igual de bien si aplicas **procesamiento por lotes (*batching*)**. En lugar de grabar un clip, editarlo completo, exportarlo, publicarlo y volver a montar las luces para el siguiente, agrupa tareas por modo mental: una sesión para grabar varias piezas seguidas, un bloque para hacer los primeros armados por texto y otra sesión dedicada únicamente a acabados de color, subtítulos y cola de exportación. Cambiar de contexto mental constantemente es el mayor enemigo de la velocidad en edición.
+El flujo profesional más ágil y objetivo es el **culling en dos pasadas**:
 
-También resulta clave definir qué se hace en cada herramienta si combinas dos editores. Por ejemplo, en un podcast con video puedes transcribir y quitar muletillas en **Descript**, exportar el corte en XML hacia **Premiere Pro** o **DaVinci Resolve** para multicámara, color y mezcla final, y guardar un par de plantillas rápidas en **CapCut** únicamente cuando el cliente pide una tendencia diaria vertical. La regla es clara: un solo proyecto maestro como fuente de verdad, nunca tres proyectos paralelos desincronizados.
+- **Pasada 1 — Filtro técnico rápido (`2–3 segundos` por foto):** Revisa a pantalla completa comprobando nitidez al `100 %` en ojos o punto crítico. Marca como **Rechazadas (`X`)** toda foto trepidada, fuera de foco, con ojos cerrados, gesto incómodo o altas luces quemadas sin remedio. No reveles ni dudes todavía.
+- **Pasada 2 — Filtro narrativo y variedad (elección de serie `5–8` fotos):** De las tomas técnicamente impecables, elige solo las que **aportan información o emoción nueva**. Si tienes cuatro fotos casi idénticas del mismo ángulo, **conserva únicamente una** —la que combine mejor expresión, luz y limpieza de bordes.
 
-#### 4. Desarrollo de los conceptos principales
-- **Puerta de aprobación 1 (estructura):** Revisa solo guion, orden y duración antes de pulir color, transiciones o subtítulos.
-- **Puerta de aprobación 2 (acabados):** Una vez bloqueado el corte (*picture lock*), aplica etalonaje, diseño sonoro, subtítulos finales y gráficos.
-- **Derivación en cascada:** Nunca derives clips `9:16` antes del *picture lock* del `16:9`; de lo contrario repetirás cada recorte dos veces.
-- **IA en tareas repetitivas, humano en criterio:** Transcripción, eliminación de muletillas y reencuadre inicial con IA; gancho, tono emocional y precisión factual siempre revisados por el editor.
-- **Límite de rondas:** Acuerda dos rondas claras de revisión consolidada en un solo mensaje con marcas de tiempo (por ejemplo, Frame.io o comentarios en Drive), no mensajes sueltos por chat.
-- **Proxies ligeros desde el minuto uno:** Si editas 4K en una laptop de gama media, genera proxies `720p` o `1080p` ProRes Proxy/DNxHR LB al importar para que el *timeline* responda al instante.
-- **Marca de tiempo quemada en borradores:** Exporta los *rough cuts* con un pequeño *timecode* en una esquina para que el cliente diga "corta de `02:14` a `02:28`" sin ambigüedades.
-
-| Etapa del *pipeline* | Acción clave | Apoyo IA recomendado | Criterio para avanzar |
-| :--- | :--- | :--- | :--- |
-| 1. Ingesta y copia | Volcado, carpetas y proxies | Etiquetado/búsqueda por texto | Respaldo inicial verificado |
-| 2. Primer armado | Quitar silencios y tomas falsas | Descript / *Text-Based Editing* | Historia base coherente |
-| 3. *Picture lock* | Ritmo, B-roll y gancho | Detección de escenas | Aprobación de estructura |
-| 4. Acabados | Color, voz, música, subtítulos | *Enhance Speech*, subtítulos IA | Audio `-14 LUFS`, `Rec. 709` |
-| 5. Derivados | Versiones `9:16` y `4:5` | *Auto/Smart Reframe* | Zonas seguras revisadas |
-| 6. QC y empaquetado | Auditoría y lotes | *Presets* y colas de render | `LEEME_ENTREGA.txt` listo |
-
-#### 5. Ejemplo concreto
-Un podcast semanal se grababa en 4K y el editor hacía color, subtítulos y clips verticales desde el primer día. Cuando el invitado pedía recortar una anécdota de cuatro minutos, había que reacomodar música, subtítulos y tres Reels ya exportados. Al adoptar *picture lock* y derivación en cascada, los cambios grandes se resuelven en el primer armado de texto en Descript/Premiere en quince minutos, sin desperdiciar acabados.
-
-#### Profundización aplicada: estudio de contenido educativo en Lima
-Un pequeño estudio en Lima produce cada semana un curso en video y 12 clips promocionales para clientes de tecnología y finanzas. Antes, las revisiones llegaban por notas dispersas en WhatsApp y el equipo pasaba el viernes rehaciendo subtítulos. Implementaron un *pipeline* de cuatro hitos con enlaces de revisión marcados por tiempo, edición basada en texto para la aprobación rápida del *rough cut* y una sola tarde dedicada al color en DaVinci Resolve y exportación por lotes. Redujeron casi a la mitad las horas dedicadas a correcciones y lograron entregar de forma predecible cada jueves.
-
-#### Matriz comparativa y criterios de decisión: herramienta eje según tipo de producción
-
-| Tipo de proyecto | Herramienta eje recomendada | Complemento IA ágil | Razón principal |
-| :--- | :--- | :--- | :--- |
-| Podcast / entrevista educativa | Descript | Premiere o DaVinci para color | Corte rápido desde transcripción |
-| Canal diario vertical | CapCut escritorio | Limpieza vocal / subtítulos IA | Velocidad de plantillas y ritmos |
-| Campaña marca / documental | DaVinci Resolve o Premiere Pro | *Auto Reframe* + *Enhance Speech* | Control fino de color, audio y lotes |
-
-#### Análisis paso a paso en la práctica: arranque de un proyecto con *pipeline*
-1. **Crea la estructura estándar de carpetas** antes de importar un solo clip (`01_BRUTOS`, `02_PROXIES`, `03_AUDIO`, `04_GRAFICOS`, `05_PROYECTOS`, `06_SALIDAS`).
-2. **Haz el primer corte por texto** eliminando silencios largos, repeticiones y tomas fallidas.
-3. **Solicita aprobación de *picture lock*** enviando una vista previa ligera en `720p` con marca de tiempo visible.
-4. **Aplica color, mezcla y subtítulos finales** una sola vez sobre la versión bloqueada.
-5. **Deriva las versiones verticales y ejecuta el lote** siguiendo los *presets* del Módulo 5.
-
-> **Referencia de tiempos típicos en un episodio semanal:** en un flujo bien estructurado, el corte inicial asistido por IA (transcripción y eliminación de pausas en Descript o Premiere) ocupa cerca del 20 % del tiempo total; la narrativa, *B-roll* y aprobación de *picture lock* alrededor del 35 %; los acabados de audio, color `Rec. 709` y subtítulos un 25 %; y la derivación vertical, el QC final y el empaquetado por lotes el 20 % restante. Si hoy pasas la mitad de tus horas rehaciendo subtítulos o reexportando cambios de guion, tu cuello de botella no es la velocidad del equipo sino la ausencia de una puerta de aprobación antes de acabados.
-
-#### Reflexión guiada y autochequeo
-Un cliente aprueba el guion pero pide cambiar el orden de dos bloques cuando ya aplicaste color, música y tres clips `9:16`. ¿Qué paso del *pipeline* faltó y cómo lo proteges?
-
-**Análisis guiado:** Faltó formalizar el *picture lock* antes de pasar a acabados y derivación vertical. Para evitarlo, envía siempre un *rough cut* sin color ni subtítulos finales pidiendo confirmación explícita de estructura y duración antes de pulir.
-
-#### 6. Errores frecuentes o confusiones
-- Pulir subtítulos y transiciones antes de aprobar la historia.
-- Recibir correcciones fragmentadas por distintos chats sin marcas de tiempo.
-- Saltar la creación de proxies en equipos limitados al editar 4K.
-- No separar claramente borradores (`v01`) de la versión aprobada (`FINAL`).
-
-#### 7. Resumen de ideas esenciales
-- El *pipeline* ordena el trabajo y evita rehacer acabados cuando cambia el guion.
-- Aplica *picture lock* antes de etalonar, subtitular y derivar versiones verticales.
-- Usa la IA en transcripción, armado inicial y reencuadre, reservando el criterio editorial para ti.
-
----
-
-### Lección 6.2: Pruebas A/B de ganchos, portadas y versiones cortas para optimizar retención real con datos
-
-#### 1. Título
-Pruebas A/B de ganchos, portadas y versiones cortas para optimizar retención real con datos
-
-#### 2. Objetivo
-Planificar y analizar pruebas A/B simples de primeros tres segundos, miniaturas/portadas y cortes alternos para mejorar la retención usando métricas observables en lugar de intuición.
-
-#### 3. Explicación conceptual completa
-En plataformas digitales, decidir si un video "funcionó" solo por opiniones personales lleva al estancamiento. Una **prueba A/B** compara dos variantes de un único elemento —manteniendo igual el resto— para medir cuál retiene o convierte mejor. Cuando cambias al mismo tiempo el gancho, la música, la duración y la portada, nunca sabrás qué factor produjo el cambio.
-
-En 2026 resulta sumamente rápido crear variantes controladas gracias a la IA: puedes probar dos aperturas de `3–5 segundos` (una pregunta directa vs. una demostración visual del resultado), dos portadas con distintos encuadres y textos breves (como en las pruebas de miniaturas de YouTube Studio) o dos cortes cortos (`25 s` vs. `45 s`) en Reels/TikTok o anuncios. Las tres métricas guía para interpretar resultados sin complicarse son: **tasa de clics o apertura (CTR)** para portadas/títulos, **retención de los primeros 3 a 5 segundos** para ganchos, y **duración media de visualización / tasa de finalización** para el ritmo del corte.
-
-No necesitas herramientas complejas de analítica para sacar conclusiones útiles. Basta con mantener una hoja de cálculo sencilla con cinco columnas: `Fecha/Pieza`, `Variable probada`, `Variante A`, `Variante B`, `Métrica ganadora y aprendizaje`. Al cabo de un mes tendrás evidencia real de cómo responde *tu* audiencia concreta —que a menudo difiere de los consejos genéricos que circulan en redes sociales—.
-
-Además, recuerda leer siempre las métricas en conjunto: una portada llamativa con un `CTR` altísimo pero una caída abrupta en el segundo diez revela una promesa rota (la audiencia hizo clic esperando algo distinto). Por el contrario, una pieza con `CTR` modesto pero retención altísima y muchos guardados suele ser una mina de oro que solo necesita un mejor empaque exterior (nueva portada y título más específico) para despegar.
+Para que tu serie de **`5 a 8` imágenes** se lea como un reportaje editorial y no como tomas desconectadas, alterna tres escalas de plano bajo una misma línea visual:
+1. **Apertura / Plano general (`1–2` fotos):** Sitúa el lugar, la atmósfera y la hora de luz.
+2. **Desarrollo / Planos medios y retratos (`3–4` fotos):** Muestran acción, carácter y vínculo humano o funcional.
+3. **Detalles y cierre (`1–2` fotos):** Texturas táctiles, manos u objetos clave, rematando con una imagen serena y memorable.
 
 #### 4. Desarrollo de los conceptos principales
-- **Una variable por prueba:** Aísla portada, gancho o duración; nunca mezcles cambios si buscas aprendizaje fiable.
-- **Tamaño y tiempo mínimos:** No concluyas en dos horas con 80 vistas; deja correr la prueba el tiempo suficiente para acumular impresiones comparables.
-- **Banco de ganchos desde la grabación:** Pide al presentador grabar 2 o 3 aperturas distintas en la misma toma para editar variantes en minutos.
-- **Interpretación honesta:** Un gancho agresivo puede subir los primeros 3 segundos pero hundir la retención al segundo 15 si no cumple lo que promete.
 
-| Elemento probado | Qué variar exactamente | Métrica principal | Error común |
-| :--- | :--- | :--- | :--- |
-| Portada / miniatura | Encuadre, contraste o texto (2–4 palabras) | CTR / porcentaje de clics | Repetir el título completo |
-| Gancho (`0–5 s`) | Promesa directa vs. resultado visual | Retención al segundo 3–5 | Empezar con saludo lento |
-| Versión corta | Corte ágil `25 s` vs. explicación `45 s` | Retención media / finalización | Acelerar tanto que no se entienda |
-| Llamado a la acción | CTA al medio vs. CTA al cierre | Clics / comentarios / guardados | Pedir tres acciones distintas |
-
-#### 5. Ejemplo concreto
-Un canal de fotografía graba un video sobre iluminación con una lámpara económica. Prepara dos portadas (una técnica con texto técnico y otra contrastando *antes/después* con dos palabras) y dos clips verticales: la variante A inicia con "Hola, hoy veremos iluminación..." y la variante B muestra de inmediato el cambio de foto y pregunta "¿Cómo logré esto con una sola lámpara?". En la medición, la variante B retiene mejor en el arranque y la portada *antes/después* eleva la tasa de clic en YouTube.
-
-#### Profundización aplicada: comercio electrónico de accesorios en Santiago de Chile
-Una tienda de accesorios de escritorio en Santiago lanzaba anuncios de `15 segundos` en Meta Ads cambiando todo el video cada semana, sin aprender qué funcionaba. Al adoptar un protocolo de pruebas A/B desde el mismo rodaje, conservaron intacto el cuerpo del anuncio y solo exportaron tres ganchos distintos desde Premiere Pro (`G1`: problema de cables desordenados, `G2`: plano detalle del producto montado, `G3`: testimonio rápido). Al comparar el rendimiento en la primera semana con presupuestos equivalentes, identificaron un gancho ganador que después replicaron como plantilla en sus lanzamientos del trimestre.
-
-#### Matriz comparativa y criterios de decisión: cuándo iterar el gancho, el cuerpo o la portada
-
-| Patrón en métricas | Diagnóstico probable | Qué ajustar en la siguiente prueba |
+| Regla curatorial | Acción concreta | Impacto en tu portafolio |
 | :--- | :--- | :--- |
-| CTR bajo, retención alta | Buen video pero empaque débil | Cambia portada y título |
-| CTR alto, caída brusca al `0:05` | Gancho engañoso o lento | Reescribe los primeros 3–5 s |
-| Buen inicio, caída constante a mitad | Ritmo plano o exceso de relleno | Recorta pausas e inserta *B-roll* |
-| Retención alta, pocos guardados/clics | Falta dirección clara | Simplifica el llamado a la acción |
-
-#### Análisis paso a paso en la práctica: ejecución de una prueba A/B
-1. **Define una hipótesis breve:** Ejemplo: "Mostrar el resultado en el segundo 1 mejorará la retención inicial frente al saludo".
-2. **Produce dos variantes idénticas salvo esa variable** (duplicando la secuencia en tu editor).
-3. **Nombra los archivos con código de prueba** (`HOOK_A_SALUDO.mp4`, `HOOK_B_RESULTADO.mp4`).
-4. **Publica o pauta en condiciones comparables** (misma audiencia, horario y presupuesto similar).
-5. **Documenta el aprendizaje en una hoja simple** para reutilizar lo que sí funcionó en el próximo guion.
-
-> **Guía práctica para redactar 3 ganchos en 5 minutos antes de grabar:** (1) *Resultado primero*: muestra el logro final en el primer plano y di cómo se alcanzó; (2) *Error común*: señala un fallo concreto que tu audiencia comete hoy; (3) *Pregunta directa con promesa*: plantea una duda específica y adelanta qué verá en el siguiente minuto. Probar dos de estos en el mismo video te ofrece datos reales sin duplicar el trabajo de edición.
-
-#### Reflexión guiada y autochequeo
-Un video tiene una retención altísima del 70 %, pero casi nadie hace clic cuando aparece en recomendaciones. ¿Cambias el ritmo de edición dentro del video o pruebas otra portada y título?
-
-**Análisis guiado:** El problema no está dentro del video (retiene muy bien), sino en el empaque previo. Conviene realizar una prueba A/B de portada y título para elevar el CTR sin tocar la edición interior.
-
-#### 6. Errores frecuentes o confusiones
-- Cambiar tres elementos a la vez y atribuir el éxito a uno solo.
-- Declarar ganador un clip con muy pocas visualizaciones.
-- Usar ganchos sensacionalistas (*clickbait*) que rompen la promesa y desploman la retención.
-- No registrar resultados y repetir las mismas pruebas meses después.
-
-#### 7. Resumen de ideas esenciales
-- Las pruebas A/B convierten la edición en aprendizaje acumulativo basado en datos.
-- Aísla una variable por vez: portada (`CTR`), gancho (`0–5 s`) o corte corto (finalización).
-- Grabar 2–3 aperturas en el rodaje te permite experimentar en minutos durante la edición.
-
----
-
-### Lección 6.3: Ética, divulgación transparente de IA (**C2PA**, TikTok, YouTube, Meta) y licencias de música/metraje (**Creative Commons**, uso comercial)
-
-#### 1. Título
-Ética, divulgación transparente de IA (**C2PA**, TikTok, YouTube, Meta) y licencias de música/metraje (**Creative Commons**, uso comercial)
-
-#### 2. Objetivo
-Aplicar criterios claros de ética, transparencia y etiquetado de IA (incluyendo estándares C2PA y reglas de plataformas) junto con verificación básica de licencias comerciales de música y metraje.
-
-#### 3. Explicación conceptual completa
-> **Aviso educativo:** El contenido de esta lección tiene fines estrictamente formativos y de buenas prácticas de producción digital. No constituye asesoría legal ni sustituye la revisión de un profesional en propiedad intelectual o de los términos vigentes de cada plataforma.
-
-En 2026, el uso de inteligencia artificial para generar voz, cambiar fondos, doblar idiomas o crear clips realistas obliga a distinguir entre **asistencia técnica menor** (por ejemplo, quitar ruido de fondo, generar subtítulos o corregir ligeramente la luz) y **contenido sintético o alterado significativamente** (hacer que una persona real parezca decir algo que nunca dijo, simular un evento realista inexistente o generar escenas fotorrealistas con IA).
-
-Para respaldar la transparencia de origen nació **C2PA (*Coalition for Content Provenance and Authenticity*)**, un estándar técnico abierto que permite incrustar metadatos verificables (*Content Credentials*) sobre cómo fue capturado o editado un archivo. Paralelamente, las plataformas principales han establecido políticas de etiquetado propio:
-- **YouTube** exige declarar en *YouTube Studio* cuando un video contiene contenido realista alterado o generado sintéticamente que pueda confundir al espectador.
-- **TikTok** pide activar la etiqueta de *contenido generado por IA* en piezas realistas creadas o modificadas sustancialmente con IA, y puede detectar metadatos de procedencia como C2PA.
-- **Meta** (Instagram y Facebook) aplica etiquetas informativas (*AI info*) tanto por declaración del creador como mediante detección de señales técnicas en archivos publicados.
-
-Respecto a **música y metraje de apoyo**, usar un audio viral en tu perfil personal no significa que tengas licencia para **uso comercial o anuncios pagados**. Cuando uses recursos externos, verifica siempre el tipo de licencia —por ejemplo, **Creative Commons**— y confirma si permite uso comercial (`CC BY` sí exige atribución; `NC` prohíbe uso comercial; `ND` impide crear obras derivadas o recortadas sin permiso) o adquiere bibliotecas con licencia comercial documentada. Asimismo, consulta los criterios generales de **OMPI (WIPO)** y la **U.S. Copyright Office** sobre autoría humana y materiales asistidos por IA antes de registrar o comercializar piezas de alto valor.
-
-También conviene aplicar un **filtro editorial humano** antes de publicar cualquier guion, subtítulo o imagen apoyada en IA. Los modelos generativos pueden cometer errores factuales plausibles, inventar cifras, confundir nombres propios o producir manos, logotipos y textos de fondo deformados en escenas generadas. Revisar el contexto, verificar datos clave en fuentes confiables y confirmar que el recurso no reproduzca marcas registradas ni rostros de terceros sin permiso forma parte directa del control profesional de un editor.
-
-#### 4. Desarrollo de los conceptos principales
-- **Cuándo divulgar IA:** Siempre que un espectador promedio pudiera creer que una escena, voz o testimonio realista ocurrió en la realidad cuando fue generado o alterado por IA.
-- **Cuándo normalmente no se exige etiqueta:** Ajustes técnicos rutinarios (reducción de ruido, corte de silencios, subtítulos automáticos, corrección de color básica).
-- **Respeto a la imagen y la voz humana:** Nunca clones la voz o el rostro de un cliente, actor o tercero sin consentimiento explícito por escrito.
-- **Preservar metadatos C2PA:** Evita pasar innecesariamente tus masters por herramientas que borran metadatos de procedencia cuando publiques piezas con credenciales de autenticidad.
-- **Comprobantes de licencia:** Guarda en la carpeta del proyecto el recibo o enlace de licencia de cada canción, fuente tipográfica y clip de stock.
-
-- **Divulgación en tres pasos dentro de cada plataforma:** En **YouTube Studio** marca la casilla de *Contenido alterado o sintético* al subir un video realista generado o modificado sustancialmente con IA; en **TikTok** activa el interruptor *Contenido generado por IA* en las opciones de publicación; en **Meta (Instagram/Facebook)** respeta y mantén visible la etiqueta informativa *AI info* cuando el contenido cumpla con ese criterio. Esta verificación tarda diez segundos al subir la pieza y reduce riesgos de desinformación, advertencias o pérdida de confianza en tu comunidad.
-
-- **Documentación mínima para equipos pequeños:** Guarda una sola tabla compartida con columnas para `Proyecto`, `Plataforma`, `¿Usa IA sintética?`, `¿Etiqueta activada?`, `Tipo de licencia musical` y `Ubicación del comprobante`. Cuando trabajas con dos o más clientes, esa bitácora te respalda ante cualquier duda futura sin depender de la memoria ni de buscar facturas antiguas en el correo electrónico.
-
-| Tipo de recurso / uso IA | ¿Requiere transparencia / licencia? | Buena práctica |
-| :--- | :--- | :--- |
-| Limpieza vocal, subtítulos, color básico | Generalmente no exige etiqueta pública | Verificar fidelidad del contenido |
-| Voz clonada o escena realista generada con IA | Sí (etiqueta de plataforma + consentimiento si es persona real) | Activar divulgación en YouTube/TikTok/Meta |
-| Música `CC BY` | Sí (atribución visible) | Incluir autor, obra y licencia en descripción |
-| Música `CC BY-NC` | Prohibido en uso comercial / anuncios | Sustituir por pista comercial licenciada |
-| Metraje de stock comercial | Según contrato de la librería | Archivar comprobante en `04_LICENCIAS` |
+| **Primero descartar, luego revelar** | Separa el *culling* del revelado en bloques distintos | Ahorra `60 %` de tiempo y sube el listón de calidad |
+| **Cero duplicados** | Ante dos fotos muy parecidas, elimina una sin dudar | Cada foto justifica plenamente su lugar |
+| **Variedad de planos** | Alterna plano general, plano medio y detalle | Sostiene ritmo visual y evita monotonía |
+| **Coherencia estética** | Mismo Balance de Blancos, contraste y paleta en toda la serie | Unidad profesional reconocible en un vistazo |
+| **Secuencia apertura–cierre** | Coloca tu imagen más impactante primero y la segunda mejor al final | Máxima retención en galería, PDF o carrusel |
 
 #### 5. Ejemplo concreto
-Un canal de historia genera recreaciones fotorrealistas de calles antiguas con IA y usa música con licencia `CC BY-NC` encontrada en un foro. Al subir el video monetizado sin activar la etiqueta de contenido sintético en YouTube Studio ni revisar la restricción *No Comercial* (`NC`), se expone a reclamos de derechos y pérdida de confianza de su audiencia. Al activar la divulgación de IA, añadir una nota breve en descripción y cambiar la música por una pista `CC BY` o de licencia comercial documentada, el flujo queda transparente y ordenado.
 
-#### Profundización aplicada: productora independiente en Medellín realizando campañas con locución sintética
-Una productora en Medellín crea anuncios locales para pymes. Para agilizar cambios de precio de última hora, un cliente pide usar una voz sintética que imite al dueño de la marca. Antes de grabar o clonar nada, la productora documenta un acuerdo simple de autorización de voz por escrito, informa cuándo la locución fue ajustada con IA, conserva las capturas de licencia comercial de la música de fondo (separando la pista usada en orgánico de la aprobada para pauta pagada) y activa las etiquetas correspondientes al publicar en Meta y TikTok. Esta disciplina evita conflictos con clientes y protege la reputación de la agencia.
+Tras una hora fotografiando una panadería artesanal regresas con `140` archivos `RAW`. En la **Pasada 1** (`10 min`) descartas `85` tomas por micro-trepidación, parpadeos o encuadres sucios. En la **Pasada 2** (`15 min`) destilas las `55` restantes a **7 imágenes exactas**: (1) plano general de la panadería con luz matutina, (2) manos amasando harina a contraluz, (3) retrato a `45°` de la panadera sonriendo con naturalidad, (4) detalle de corteza dorada recién horneada, (5) plano vertical del vapor elevándose, (6) mostrador con clientes en desenfoque suave y (7) cierre minimalista de una hogaza sobre mesa de madera. Todas comparten la misma temperatura cálida equilibrada.
 
-#### Matriz comparativa y criterios de decisión: licencias Creative Commons frecuentes
+#### Profundización aplicada: De álbumes de 80 fotos a series editoriales de 7 imágenes
 
-| Licencia | ¿Permite uso comercial? | ¿Permite editar/recortar? | Obligación clave |
-| :--- | :--- | :--- | :--- |
-| `CC BY` | Sí | Sí | Dar crédito al autor y licencia |
-| `CC BY-SA` | Sí | Sí | Crédito y misma licencia en derivados |
-| `CC BY-NC` | No | Sí | Solo fines no comerciales |
-| `CC BY-ND` | Sí (sin alterar) | No | No recortar ni remezclar |
-| `CC0` | Sí | Sí | Dominio público / sin atribución obligatoria |
+Una fotógrafa de gastronomía y cafeterías en Mérida subía galerías de 35–40 fotos por cada visita, incluyendo seis tomas casi iguales del mismo capuchino movido cinco grados. Sus clientes decían «muy bonito», pero pocas veces le pedían campañas editoriales.
 
-#### Análisis paso a paso en la práctica: auditoría rápida de ética y licencias
-1. **Clasifica el uso de IA** en la pieza: ¿solo asistencia técnica o contenido realista generado/alterado?
-2. **Verifica consentimiento escrito** si aparece o se clona la voz/imagen de una persona identificable.
-3. **Revisa cada pista musical y clip externo** comprobando si permite uso comercial y anuncios.
-4. **Activa las etiquetas de divulgación** al subir en YouTube Studio, TikTok o Meta según corresponda.
-5. **Archiva los comprobantes y créditos** dentro de la carpeta del proyecto (`07_LICENCIAS`).
+Adoptó la disciplina del **culling estricto a `6–8` fotografías por historia**, alternando arquitectura del local, manos del barista, producto héroe y un detalle íntimo, todas con idéntica línea tonal. Sus carruseles comenzaron a guardarse y compartirse tres veces más y empezó a cerrar paquetes mensuales con marcas locales.
 
-> **Nota rápida sobre música comercial y plataformas:** cuando un cliente publica contenido orgánico con audios en tendencia dentro de TikTok o Instagram, esa música suele estar cubierta únicamente por los acuerdos de uso dentro de la app para perfiles personales o no comerciales; rara vez habilita su descarga y uso en anuncios pagados, YouTube o sitios web externos. Para campañas que viajan entre plataformas, usa siempre una biblioteca comercial con licencia documentada o pistas `CC BY`/`CC0` verificadas, y deja constancia en el `LEEME_ENTREGA.txt` sobre qué archivo lleva audio apto para pauta pagada.
+#### Caso rápido de diagnóstico: «Me cuesta borrar fotos buenas parecidas»
+
+Tienes tres tomas impecables de la misma persona mirando a cámara en la misma postura y no sabes cuál dejar. **Método de desempate en 10 segundos:** Ponlas lado a lado en modo Comparación (`C` en Lightroom o mesa de luz en Darktable), amplía al `100 %` en los ojos (descarta la menos filosa), revisa bordes y fondo (descarta la que tenga mayor distracción) y elige finalmente la que muestre **expresión más genuina en ojos y boca**. Archiva las otras dos sin publicarlas.
+
+#### Análisis paso a paso en la práctica: Ejecuta tu *culling* en 15 minutos
+
+1. **Importa toda la sesión** sin mover ningún deslizador de revelado todavía.
+2. **Pasada 1 rápida:** Marca con `X` (rechazo) todo fallo técnico evidente y filtra para ocultar rechazadas.
+3. **Pasada 2 por grupos de escena:** Dentro de cada pose o locación, otorga `1 estrella` solo a la ganadora absoluta.
+4. **Ordena tus `5–8` elegidas** en vista de cuadrícula verificando variedad de planos (general, medio, detalle) y unidad de color.
+5. **Deja reposar 24 horas si es portafolio personal** y confirma con ojos frescos si sobra alguna imagen.
 
 #### Reflexión guiada y autochequeo
-Encuentras una canción gratuita con licencia `CC BY-NC` y quieres usarla en un video patrocinado en YouTube porque "no cobras por la descarga del video". ¿Es apropiado usarla?
 
-**Análisis guiado:** No. La restricción `NC` (*No Comercial*) suele incompatibilizarse con contenido patrocinado, monetizado o promocional de marca. Debes sustituirla por una pista `CC BY`, `CC0` o de catálogo comercial con licencia verificada y guardar el comprobante.
+**Pregunta:** En una serie de 6 fotografías urbanas tomadas a color en hora dorada, decides incluir en el puesto 4 una fotografía en blanco y negro de alto contraste de una calle nublada tomada otro día porque «individualmente te gusta mucho». ¿Fortalece o debilita la serie?
+
+**Análisis guiado:** **Debilita la serie**, porque rompe abruptamente la unidad cromática, lumínica y narrativa del conjunto. Una gran foto que no pertenece a esa historia debe reservarse para otra colección coherente en blanco y negro en lugar de incrustarse a la fuerza.
 
 #### 6. Errores frecuentes o confusiones
-- Pensar que "encontré el audio en redes" equivale a permiso para anuncios pagados.
-- Ocultar el uso de voces o escenas sintéticas realistas para "que parezca real".
-- Clonar la voz de terceros sin autorización explícita.
-- Ignorar los créditos exigidos en licencias `CC BY`.
+
+- **Mito:** «Entregar muchas fotos demuestra mayor valor profesional». **Realidad:** Los clientes y editores valoran la curaduría exigente; recibir `120` fotos repetidas genera fatiga y oculta tus mejores aciertos.
+- **Mito:** «Si me costó mucho esfuerzo tomar una foto, debo incluirla aunque esté ligeramente desenfocada». **Realidad:** El espectador no sabe cuánto te costó; solo ve el resultado final.
+- **Mito:** «Es mejor revelar todo primero para ver cuál queda mejor». **Realidad:** Desperdicia horas valiosas en archivos que igualmente terminarás descartando.
 
 #### 7. Resumen de ideas esenciales
-- La transparencia en IA (C2PA y etiquetas de YouTube, TikTok y Meta) protege la confianza de tu audiencia.
-- Separa siempre asistencia técnica menor de contenido sintético realista.
-- Verifica licencias (`Creative Commons` o comerciales) antes de publicar o pautar, y archiva comprobantes.
+
+- Separa siempre el *culling* (dos pasadas: técnica → narrativa) del revelado.
+- Construye series de `5 a 8` imágenes variadas (general, medio, detalle) bajo una sola coherencia visual.
+- Abre con tu imagen más poderosa y cierra con una toma memorable.
 
 ---
 
-### Lección 6.4: Archivo escalable, respaldo en regla 3-2-1, nomenclatura limpia y documentación de criterios para clientes o canales propios
+### Lección 6.2: Respaldo profesional (`3-2-1`), nomenclatura, metadatos `IPTC` y derechos de autor
 
 #### 1. Título
-Archivo escalable, respaldo en regla 3-2-1, nomenclatura limpia y documentación de criterios para clientes o canales propios
+
+Respaldo profesional (`3-2-1`), nomenclatura, metadatos `IPTC` y derechos de autor
 
 #### 2. Objetivo
-Establecer un sistema de respaldo en regla 3-2-1, organización de carpetas escalable y documentación breve para recuperar cualquier proyecto meses después sin pérdida de archivos ni memoria operativa.
+
+Implementar un sistema confiable de preservación de archivos `RAW` bajo la regla `3-2-1`, nomenclatura cronológica ISO y protección de autoría mediante metadatos `IPTC` y acuerdos claros de uso.
 
 #### 3. Explicación conceptual completa
-Un disco duro externo golpeado, un archivo corrupto o el robo de una laptop pueden borrar meses de trabajo en segundos. La **regla de respaldo 3-2-1** es el estándar práctico de la industria para evitar pérdidas catastróficas: mantén **3 copias** de tus datos importantes (el original de trabajo más 2 respaldos), guardadas en **2 tipos de medios distintos** (por ejemplo, SSD local y disco externo HDD o NAS), con al menos **1 copia fuera del sitio** (almacenamiento en nube o disco ubicado en otro inmueble).
 
-A la par del respaldo, un **archivo escalable** necesita nomenclatura limpia y una **documentación mínima de criterios** (un `README_PROYECTO.md` o `.txt` breve) que indique dónde está el proyecto, qué fuentes y LUTs se usaron, qué herramientas de IA intervinieron, qué música tiene licencia comercial y cuál es el enlace del master final. Cuando un cliente regresa seis meses después pidiendo "cambiar solo el teléfono del final", esa pequeña disciplina convierte una tarde de pánico en una corrección de diez minutos.
+En fotografía digital no existe la duda de *si* un disco o tarjeta de memoria va a fallar, sino *cuándo*. Perder una sesión irrepetible o años de portafolio por confiar en una sola memoria destruye tanto memoria personal como credibilidad comercial. El estándar internacional de preservación digital respaldado por **ASMP / dpBestflow** y la Biblioteca del Congreso es la **regla `3-2-1`**:
 
-Una práctica especialmente útil cuando trabajas con clientes recurrentes o canales propios es mantener una **carpeta global de recursos reutilizables** (`00_RECURSOS_MARCA`) fuera de cada proyecto individual. Allí guardas logotipos vectoriales, tipografías con licencia, *presets* de exportación, plantillas de subtítulos dinámicos, cierres animados y cortinillas sonoras aprobadas. Así evitas copiar veinte veces los mismos archivos pesados y garantizas que todos los editores del equipo usen exactamente la última versión del logotipo y los colores oficiales.
+- **3 copias** de todos tus archivos valiosos (copia de trabajo + 2 respaldos).
+- **2 tipos de soporte distintos** (por ejemplo, SSD interno/externo + disco mecánico externo o nube).
+- **1 copia fuera de tu ubicación física** (nube cifrada o disco guardado en otro domicilio/oficina, protegiéndote contra robo, incendio o falla eléctrica).
+- **Ley inquebrantable de tarjetas SD:** Jamás formatees una tarjeta hasta comprobar visualmente que tus archivos `RAW` abren completos en al menos **dos** destinos independientes.
+
+Acompaña tu respaldo con una **arquitectura de carpetas por fecha ISO** (`AAAA-MM-DD_Tema_Lugar`), separando en subcarpetas fijas: `01_RAW`, `02_CATALOGO_AJUSTES`, `03_EXPORT_WEB_sRGB` y `04_EXPORT_PRINT_300PPI`.
+
+Respecto a **metadatos y derechos de autor**, toda cámara incrusta automáticamente datos técnicos **`EXIF`** (modelo, lente, `f`, velocidad, ISO, fecha). Tú debes añadir una plantilla automática de metadatos **`IPTC`** (estándar internacional de prensa y fotografía) con tu **Nombre de Autor**, **Aviso de Copyright (`© 2026 Tu Nombre`)**, **Correo / Portafolio** y **palabras clave**. Así tu obra conserva tu firma profesional dentro del archivo sin necesidad de ensuciar la imagen con marcas de agua gigantes. Asimismo, antes de publicar retratos reconocibles con fines publicitarios o entregar trabajos a clientes, establece por escrito el **alcance de licencia de uso** (personal, redes, comercial o licencias abiertas **Creative Commons** si deseas compartir libremente).
 
 #### 4. Desarrollo de los conceptos principales
-- **Regla 3-2-1 aplicada:** SSD interno (copia 1) + HDD/NAS externo (copia 2) + nube segura cifrada o disco externo en otra oficina/casa (copia 3).
-- **Qué respaldar realmente:** Archivos brutos originales, proyecto de editor (`.prproj`, `.drp`, proyecto CapCut/Descript), gráficos, licencias, `.srt` y master final. No pierdas espacio respaldando *caché* ni *renders* temporales regenerables.
-- **Nomenclatura ordenada por fecha ISO:** Empieza carpetas con `AAAA-MM-DD_CLIENTE_PROYECTO` para que siempre se ordenen cronológicamente solas.
-- **Archivo en frío (*archive*):** Cuando cierres un proyecto, consolida medios en una sola carpeta, borra cachés y verifica que el proyecto abra correctamente desde el respaldo antes de limpiar tu SSD principal.
-- **Documentación viva:** Un texto breve con paleta, tipografías, nivel `LUFS`, *presets* usados y notas de IA asegura consistencia aunque cambie el editor.
 
-- **Verificación semestral de respaldos:** No basta con copiar archivos y olvidar el disco externo en un cajón. Cada seis meses conecta tu HDD o NAS de respaldo, comprueba que se monte sin errores de lectura y abre al azar dos proyectos cerrados del semestre anterior para confirmar que sus archivos brutos, tipografías y secuencias siguen intactos y accesibles.
-
-- **Transición ordenada al entregar un proyecto completo a un cliente:** Cuando el acuerdo contempla entregar el proyecto editable (no solo el `MP4` final), incluye la carpeta consolidada sin cachés, las fuentes o una lista exacta de dónde descargarlas, los comprobantes de licencia aplicables y el `README_PROYECTO.txt`. Esto reduce preguntas posteriores y deja una impresión técnica impecable.
-
-| Elemento del archivo | Dónde guardarlo | Qué incluir |
+| Pilar de archivo | Estándar profesional | Problema que elimina |
 | :--- | :--- | :--- |
-| `01_BRUTOS` | En las 3 copias (3-2-1) | Tarjetas originales intactas |
-| `02_AUDIO_Y_MUSICA` | En las 3 copias (3-2-1) | Voces, SFX y pistas licenciadas |
-| `03_PROYECTOS` | En las 3 copias (3-2-1) | `.prproj`, `.drp`, XML, subtítulos `.srt` |
-| `04_SALIDAS_FINALES` | En las 3 copias (3-2-1) | Master limpio, versiones `9:16` y portadas |
-| `05_LICENCIAS_Y_DOCS` | En las 3 copias (3-2-1) | Recibos, autorizaciones IA, `README_PROYECTO.txt` |
-| Caché / proxies temporales | Solo disco de trabajo | Regenerables; excluir de la nube |
+| **Regla `3-2-1`** | 3 copias · 2 soportes · 1 copia externa/nube | Pérdida irreversible por fallo de disco, borrado o robo |
+| **Carpetas ISO** | `2026-08-14_Panaderia_Centro/` (`01_RAW` a `04_PRINT`) | Búsquedas eternas entre carpetas `Fotos_buenas_final2` |
+| **Metadatos `EXIF` vs. `IPTC`** | `EXIF` = técnica de toma · `IPTC` = autoría, contacto y derechos | Imágenes circulando sin crédito o cubiertas por logos feos |
+| **Licencias y permisos** | Acuerdo escrito de uso y permiso de imagen comercial | Conflictos legales o malentendidos con clientes y modelos |
 
 #### 5. Ejemplo concreto
-Un editor de bodas y eventos corporativos sufre el fallo repentino de su SSD principal dos días antes de la entrega. Gracias a la regla 3-2-1, tiene una copia reciente en su disco externo HDD y otra de los brutos críticos y el archivo del proyecto en la nube. Reinstala el entorno en unas horas, relinka los archivos desde el HDD y entrega en plazo sin perder ni un clip.
 
-#### Profundización aplicada: canal independiente en Buenos Aires preparando relevo de editor
-Un canal de divulgación en Buenos Aires crece y decide contratar a un segundo editor remoto. Como el fundador guardaba tipografías en *Descargas*, música en el escritorio y versiones con nombres ambiguos, el primer mes fue caótico. Antes de delegar, implementaron una carpeta maestra con fecha ISO, respaldos 3-2-1 (SSD de edición, disco externo semanal y carpeta compartida en nube), una hoja de estilo breve (`MANUAL_ESTILO_CANAL.txt` con tipografía, colores hex, sonoridad `-14 LUFS`, *presets* de exportación y criterio de subtítulos) y archivo consolidado al cerrar cada episodio. El nuevo editor pudo producir con el mismo estándar desde la segunda semana.
+Al concluir una sesión comercial copias tu tarjeta SD a tu computadora en `2026-09-05_CafeLocal_Producto/01_RAW`, sincronizas hacia tu disco duro externo de respaldo y respaldas los `RAW` seleccionados en almacenamiento en la nube. Al importar en Lightroom o Darktable se aplica automáticamente tu plantilla `IPTC` con tu nombre, año y correo. Solo tras verificar que las copias abren íntegras, formateas la tarjeta directamente desde el menú de tu cámara.
 
-#### Matriz comparativa y criterios de decisión: estrategia de respaldo según presupuesto
+#### Profundización aplicada: Cómo la regla `3-2-1` salvó un portafolio tras robo de equipo
 
-| Perfil | Copia 1 (trabajo) | Copia 2 (local) | Copia 3 (fuera de sitio) |
+Un fotógrafo independiente sufrió el robo de su mochila con laptop y SSD portátil de regreso de una cobertura. Gracias a que esa misma noche, antes de salir, había dejado sincronizada una copia automática en su disco externo de casa y una copia cifrada en la nube (cumpliendo la regla `3-2-1`), descargó todos los archivos `RAW` al día siguiente y entregó el trabajo completo a tiempo sin perder al cliente.
+
+#### Matriz comparativa y criterios de decisión: Marcas de agua vs. Metadatos `IPTC`
+
+| Recurso | Ventaja | Desventaja | Recomendación 2026 |
 | :--- | :--- | :--- | :--- |
-| Creador individual | SSD interno laptop | HDD externo USB (`2–4 TB`) | Nube con carpeta sincronizada |
-| Editor freelance activo | SSD NVMe trabajo | HDD externo / RAID espejo | Nube de archivo + disco en otro lugar |
-| Estudio pequeño | Estaciones con SSD | NAS local con redundancia | Nube externa o backup cifrado externo |
+| **Marca de agua gigante al centro** | Visible al instante | Arruina estética, fácil de recortar o borrar, proyecta desconfianza | Evitar en portafolio y jamás usar en entregas pagadas |
+| **Metadatos `IPTC` + resolución web `1080–2048 px`** | Protege estética intacta e incrusta autoría y contacto | Algunas redes limpian metadatos al subir | Estándar profesional combinado con enlace visible en biografía |
 
-#### Análisis paso a paso en la práctica: cierre y archivo de un proyecto
-1. **Limpia la estructura final** moviendo borradores descartados a `_OLD`.
-2. **Consolida los archivos necesarios** (por ejemplo, *Project Manager* en Premiere o *Archive Project* en DaVinci Resolve).
-3. **Redacta `README_PROYECTO.txt`** con versión del software, fuentes, LUTs, IA utilizada, licencias y *preset* de exportación.
-4. **Copia a tus 2 respaldos (local y nube/fuera de sitio)** verificando tamaños.
-5. **Prueba abrir el proyecto desde el respaldo** antes de liberar espacio en tu SSD principal.
+#### Análisis paso a paso en la práctica: Configura hoy tu sistema de preservación
 
-**Plantilla mínima de `README_PROYECTO.txt`:**
-- `PROYECTO / FECHA:` `AAAA-MM-DD_CLIENTE_TEMA`
-- `SOFTWARE Y VERSIÓN:` Premiere Pro / DaVinci Resolve / CapCut / Descript
-- `ESTÁNDAR TÉCNICO:` `16:9` `24 fps` + `9:16` `30 fps`, `Rec. 709`, `-14 LUFS`
-- `FUENTES Y COLOR:` tipografía principal + LUT o perfil utilizado
-- `IA EMPLEADA:` transcripción, limpieza de voz, reencuadre o generación (indicar si aplica etiqueta de divulgación)
-- `LICENCIAS:` música, stock y consentimientos archivados en `05_LICENCIAS_Y_DOCS`
-- `RESPALDO 3-2-1:` SSD trabajo + HDD externo + nube verificada.
+1. **Crea tu carpeta maestra `FOTOGRAFIA_2026`** y guarda una subcarpeta plantilla `AAAA-MM-DD_TEMA_LUGAR` con `01_RAW`, `02_AJUSTES`, `03_WEB_sRGB`, `04_PRINT_300PPI`.
+2. **Define tus 3 ubicaciones reales `3-2-1`:** (1) disco principal de trabajo, (2) disco externo físico, (3) nube cifrada o segundo disco fuera de casa.
+3. **Guarda tu plantilla `IPTC` automática** en Lightroom o Darktable con Autor, Copyright y Correo.
+4. **Adopta el hábito de formatear tarjetas siempre en cámara** (nunca en la computadora) y únicamente después de validar dos copias completas.
+5. **Prepara un breve párrafo estándar de licencia** aclarando qué usos incluye cada entrega comercial.
 
 #### Reflexión guiada y autochequeo
-Un estudiante copia todo su proyecto únicamente a dos carpetas diferentes dentro del mismo disco duro de su laptop y dice que "ya tiene respaldo". ¿Por qué eso no cumple la regla 3-2-1?
 
-**Análisis guiado:** Porque las dos carpetas viven en un solo medio físico y en el mismo lugar. Si ese disco falla, se cifra o se pierde la laptop, desaparecen ambas copias a la vez. Necesita un segundo medio distinto (HDD externo/NAS) y una copia fuera de sitio (nube o disco en otro inmueble).
+**Pregunta:** Guardas tus `RAW` en dos carpetas diferentes del mismo disco duro de tu laptop y en una memoria USB guardada en la misma funda de la laptop. ¿Cumples la regla `3-2-1`?
+
+**Análisis guiado:** **No.** Tener dos carpetas en el mismo disco sigue siendo **una sola copia física** ante un fallo de disco, y llevar la USB en la misma mochila incumple el requisito de **1 copia fuera del lugar físico** en caso de robo o extravío.
 
 #### 6. Errores frecuentes o confusiones
-- Guardar respaldos en la misma computadora o en la misma mochila.
-- No probar nunca que el archivo de proyecto realmente abra desde el respaldo.
-- Subir decenas de gigabytes de *caché* temporal a la nube desperdiciando espacio.
-- Olvidar documentar qué fuente tipográfica, música o LUT se usó.
+
+- **Mito:** «La nube sincronizada en tiempo real sola ya es respaldo suficiente». **Realidad:** Si borras accidentalmente una carpeta o sufres ransomware y se sincroniza el borrado, pierdes ambas copias; combina nube con un disco externo desconectado periódicamente.
+- **Mito:** «Si borro los `RAW` después de exportar el `JPEG` ahorro espacio sin problema». **Realidad:** Dentro de dos años tus habilidades de revelado y las herramientas habrán mejorado mucho; conserva los `RAW` de tus mejores selecciones.
+- **Mito:** «Cualquier foto tomada en la calle puede venderse para publicidad sin permiso». **Realidad:** El uso comercial/publicitario de personas reconocibles suele requerir autorización escrita (*model release*) según la legislación vigente.
 
 #### 7. Resumen de ideas esenciales
-- La regla **3-2-1** protege tu trabajo: 3 copias, 2 medios distintos, 1 fuera de sitio.
-- Usa fechas ISO (`AAAA-MM-DD`) y consolida proyectos cerrados excluyendo cachés temporales.
-- Un breve `README_PROYECTO.txt` con licencias, criterios y herramientas IA hace que tus proyectos sean reutilizables y delegables.
+
+- Implementa la regla `3-2-1` y verifica siempre dos copias íntegras antes de formatear una tarjeta SD.
+- Usa nomenclatura por fecha ISO y separa `RAW` de exportaciones web e impresión.
+- Incrusta tus metadatos `IPTC` y deja siempre claro por escrito el alcance de derechos de uso.
 
 ---
 
-### Cuadro comparativo de referencia
+### Lección 6.3: Presentación profesional de portafolio para redes sociales, web y clientes
 
-| Pilar del Módulo 6 | Práctica clave | Riesgo si se descuida | Herramientas / referencia |
+#### 1. Título
+
+Presentación profesional de portafolio para redes sociales, web y clientes
+
+#### 2. Objetivo
+
+Estructurar y presentar tus series fotográficas en redes sociales, galería web y formatos de entrega a clientes con máxima limpieza visual, velocidad y posicionamiento profesional.
+
+#### 3. Explicación conceptual completa
+
+Capturar y revelar grandes fotografías es solo la primera mitad del posicionamiento profesional; **cómo las presentas** decide si un espectador pasa de largo o te contacta para colaborar. Un portafolio sólido responde a tres principios editoriales claros:
+
+1. **Especialización curada por colecciones:** Agrupa tu obra en **`2` o `3` colecciones temáticas definidas** (por ejemplo *Retrato*, *Producto* y *Urbana*) en lugar de mezclar paisajes, mascotas, eventos familiares y experimentos aleatorios en una sola cuadrícula desordenada.
+2. **Presentación diseñada para cada canal:**
+   - **Carruseles en Instagram (`4:5`, `1080 × 1350 px`, `sRGB`):** Publica tus miniseries de `5–8` fotos en orden narrativo (apertura impactante → desarrollo → detalle → cierre). Si combinas horizontales y verticales en un mismo carrusel, colócalas sobre marcos blancos uniformes limpios para evitar recortes automáticos bruscos.
+   - **Portafolio Web (Behance, Adobe Portfolio, sitio propio):** Muestra solo tus mejores **`15–25` fotografías** organizadas por serie, exportadas a `2048 px` (`sRGB`, `JPEG 85 %`) para carga instantánea en móvil, con biografía concisa de 3 líneas y botón claro de contacto.
+   - **Portafolio PDF para clientes:** Un documento horizontal limpio de `8–12` páginas con portada sobria, 1–2 miniseries con breve ficha técnica (objetivo + enfoque de luz), formatos de entrega y datos de contacto.
+3. **Experiencia de entrega profesional a clientes:** Nunca entregues carpetas sucias con nombres de cámara (`DSC_8492.JPG`). Renombra secuencialmente (`01_Marca_Producto.jpg`, `02_Marca_Producto.jpg`...), entrega dos carpetas claras (`01_Web_Redes_sRGB` y `02_Alta_Resolucion_Impresion`) mediante un enlace limpio de galería o nube con instrucciones breves de descarga.
+
+#### 4. Desarrollo de los conceptos principales
+
+- **Calidad sobre volumen:** `18` fotografías consistentes y limpias consiguen mucho más prestigio y trabajo que `120` fotografías desiguales.
+- **Breve contexto de autor (`1–2 líneas`):** Explicar brevemente tu intención y control lumínico (*«Serie documental con luz natural de ventana a `45°` y revelado en Darktable»*) transmite dominio técnico real.
+- **Prueba en pantalla móvil:** Más del `80 %` de quienes revisen tu portafolio lo verán primero en un teléfono; comprueba siempre cómo se ve tu cuadrícula y tu PDF en pantalla pequeña antes de compartir el enlace.
+
+| Canal de presentación | Cantidad ideal | Formato técnico | Clave de impacto |
+| :--- | :---: | :--- | :--- |
+| **Carrusel Instagram** | `5–8` fotos | `JPEG sRGB` `1080 × 1350 px` | Primera foto magnética + unidad de color |
+| **Galería Web / Behance** | `15–25` fotos (`2–3` series) | `JPEG sRGB` `2048 px` (`85 %`) | Navegación limpia y contacto en 1 clic |
+| **Entrega a cliente** | Selección curada numerada | `Web sRGB` + `Alta Res. 300 PPI` | Carpetas limpias, metadatos `IPTC` y guía breve |
+
+#### 5. Ejemplo concreto
+
+Al terminar el curso, un estudiante quiere ofrecer fotografía de producto y ambiente a cafeterías de su ciudad. En vez de enviar 30 imágenes sueltas por mensajería, prepara una **miniserie de 6 fotografías impecables** de café y panadería presentada en un PDF horizontal de 8 páginas y una galería online `sRGB`: portada sobria, 6 tomas variadas (local, barista a `45°`, tres productos con fondo limpio y detalle de crema) con unidad cromática impecable y página final de contacto. Consigue sus dos primeros clientes locales en menos de un mes.
+
+#### Profundización aplicada: Por qué una entrega ordenada genera recomendaciones inmediatas
+
+Dos fotógrafos con nivel técnico similar entregaron sesiones de retrato corporativo a pequeñas empresas. El primero envió `65` archivos `IMG_xxxx.JPG` sin renombrar ni separar tamaños en una carpeta desordenada. El segundo entregó `12` retratos curados, numerados con el nombre de cada integrante, divididos en `Web_LinkedIn_sRGB` (`2048 px`) e `Impresion_300PPI`, con un breve mensaje agradeciendo la sesión. La empresa volvió a contratar al segundo para tres eventos más ese mismo año únicamente por la claridad profesional de su entrega.
+
+#### Caso rápido de diagnóstico: «Esperaré a comprar una cámara más cara para armar mi portafolio»
+
+Es la excusa más común para postergar indefinidamente la publicación de tu trabajo. En la práctica, ningún cliente o espectador pregunta qué modelo de cámara usaste si la **luz a `45°`, la composición en capas, la nitidez al ojo y el revelado natural `sRGB`** son impecables. Publicar hoy tu primera serie coherente (incluso hecha con celular Pro `RAW` o cámara inicial) activa aprendizaje real y oportunidades concretas.
+
+#### Análisis paso a paso en la práctica: Publica tu primera serie profesional
+
+1. **Selecciona 1 sola historia de `5–8` fotografías** ya pasadas por *culling* y revelado coherente.
+2. **Secuencia el orden:** Foto 1 = mayor impacto visual; Fotos 2–6 = alternancia de planos; Última foto = cierre limpio.
+3. **Exporta en `sRGB`** al tamaño exacto del canal elegido (`1080 × 1350 px` o `2048 px`).
+4. **Redacta 2 líneas honestas de contexto** (lugar, intención y luz) sin tecnicismos vacíos.
+5. **Revisa en tu teléfono** antes de publicar o enviar el enlace.
+
+#### Reflexión guiada y autochequeo
+
+**Pregunta:** Un cliente te pide las fotos de su nueva tienda en línea para subirlas a Instagram y también para imprimir carteles en el mostrador. ¿Por qué conviene entregarle dos carpetas separadas en lugar de una sola con todos los archivos?
+
+**Análisis guiado:** Porque Instagram exige archivos ligeros redimensionados en **`sRGB`** (`1080–2048 px`) que evitan recompresión destructiva y cargan rápido, mientras la imprenta requiere archivos de **resolución nativa completa a `300 PPI`**. Separarlos en `01_Web_Redes_sRGB` y `02_Impresion_300PPI` garantiza que el cliente jamás suba archivos equivocados ni imprima miniaturas pixeladas.
+
+#### 6. Errores frecuentes o confusiones
+
+- **Mito:** «Debo mostrar absolutamente todos los géneros que he probado alguna vez». **Realidad:** Muestra únicamente el tipo de fotografía que deseas seguir creando y ofreciendo.
+- **Mito:** «Las entregas comerciales se envían por chat normal para comodidad del cliente». **Realidad:** El chat normal destruye la resolución; usa siempre galería web o enlace de descarga directa.
+- **Mito:** «Si una foto mía es vertical y otra horizontal, Instagram las ajusta bien solas». **Realidad:** Sin cuidar proporciones ni márgenes, las redes cortan cabezas o pies automáticamente.
+
+#### 7. Resumen de ideas esenciales
+
+- Organiza tu portafolio en `2–3` colecciones breves y coherentes (`5–8` fotos por serie).
+- Adapta dimensiones `sRGB` a cada canal y entrega a clientes carpetas numeradas y separadas por uso.
+- Publica tu trabajo hoy con criterio profesional sin esperar al equipo perfecto.
+
+---
+
+### Lección 6.4: Guía de Miniserie Aplicada de Portafolio y Rúbrica de Autoevaluación
+
+#### 1. Título
+
+Guía de Miniserie Aplicada de Portafolio y Rúbrica de Autoevaluación
+
+#### 2. Objetivo
+
+Integrar los seis módulos del programa en una miniserie fotográfica propia de `5 a 8` imágenes y evaluarla con rigor mediante una rúbrica objetiva de cuatro ejes técnicos y estéticos.
+
+#### 3. Explicación conceptual completa
+
+Para consolidar todo lo dominado en **Fotografía Digital: Técnica, Composición y Revelado Profesional**, ejecuta esta **Miniserie Fotográfica Aplicada de Portafolio** (práctica autoguiada opcional pensada para que termines el programa con una obra real lista para publicar o mostrar a clientes):
+
+##### Especificaciones de tu Miniserie Aplicada (`5 a 8` fotografías)
+
+1. **Tema único y claro:** Elige una sola historia o género concreto (ej. *Un oficio local*, *Retrato ambiental con luz de ventana*, *Catálogo de 1 producto artesanal*, *Crónica urbana en hora dorada* o *Atmósfera nocturna de tu barrio*).
+2. **Captura controlada en Manual / Pro:** Dispara en formato **`RAW` o `DNG`** (cámara o celular) aplicando el **Checklist de 5 Segundos** y un **Balance de Blancos constante** sin luces mixtas.
+3. **Variedad narrativa de planos:** Incluye dentro de tus `5–8` imágenes al menos **1 plano general de contexto**, **2–3 planos medios o retratos** y **1–2 planos detalle**, cuidando horizontes nivelados, tres capas y cero cortes en articulaciones.
+4. **Revelado coherente no destructivo:** Revela la serie completa en **Lightroom**, **Darktable** o **Snapseed** manteniendo unidad de color, piel natural y contraste equilibrado sin filtros destructivos.
+5. **Curaduría, archivo y salida técnica:** Aplica *culling* en 2 pasadas, organiza en `01_RAW` a `04_PRINT`, respalda bajo la regla **`3-2-1`**, incrusta tus metadatos **`IPTC`** y exporta numerada en **`sRGB`** (`1080 × 1350 px` o `2048 px`).
+
+##### Rúbrica profesional de autoevaluación (`20 puntos` máximos)
+
+Evalúa tu propia miniserie con honestidad clínica antes de publicarla:
+
+| Eje evaluado | Nivel inicial (`1–2 pts`) | Nivel sólido (`3–4 pts`) | Nivel profesional (`5 pts`) |
 | :--- | :--- | :--- | :--- |
-| *Pipeline* integral | *Picture lock* antes de acabados y `9:16` | Retrabajo constante y caos | Descript, Premiere, DaVinci, CapCut |
-| Pruebas A/B | Una variable por prueba (CTR / `0–5 s`) | Decisiones por intuición | YouTube Studio, Meta Ads, hojas de control |
-| Ética y licencias | C2PA, etiquetas IA, *Creative Commons* | Desconfianza o reclamos | C2PA, YouTube/TikTok/Meta, WIPO/USCO |
-| Archivo y 3-2-1 | 3 copias, 2 medios, 1 fuera + `README` | Pérdida total de proyectos | SSD + HDD/NAS + nube segura |
+| **1. Exposición, foco y nitidez** | Altas luces quemadas, trepidación o foco fuera del punto clave. | Exposición correcta en casi todas; leve ruido o foco mejorable en 1 toma. | Histograma limpio en todas, foco clavado en ojos/detalle y cero trepidación accidental. |
+| **2. Composición y óptica** | Horizontes caídos, cortes en articulaciones o fondos distractores. | Encuadre limpio con tercios y buena focal, poca variedad de escalas. | Tres capas, líneas guía/espacio negativo, bordes impecables y variedad de planos (general, medio, detalle). |
+| **3. Manejo de luz y color** | Luz cenital dura sin intención o mezcla de temperaturas cálidas/frías. | Buena luz natural o LED a `45°` con Balance de Blancos estable. | Luz moldeada con volumen claro, sombras ricas, *catchlight* y Kelvin coherente en toda la serie. |
+| **4. Revelado, curaduría y entrega** | Filtros exagerados, piel artificial o tomas repetidas. | Revelado natural y `5–8` fotos ordenadas en `sRGB`. | Serie cohesiva sin duplicados, textura orgánica, exportación `sRGB` limpia, metadatos `IPTC` y respaldo `3-2-1`. |
+
+> **Lectura de tu puntaje:** `17–20 puntos` = Miniserie lista para portafolio público y clientes; `13–16 puntos` = Muy buena base, detecta el eje más bajo y pule o repite `1–2` tomas; `< 13 puntos` = Repasa el módulo correspondiente y realiza una nueva salida aplicando el Checklist de 5 Segundos.
+
+#### 4. Desarrollo de los conceptos principales
+
+- **Aprendizaje por ciclos cortos:** Terminar y auditar una miniserie real de 6 fotos en un fin de semana te da más oficio que meses de teoría sin cámara en mano.
+- **Distancia crítica de 24 horas:** Deja descansar tu selección un día antes de aplicar la rúbrica; con ojos descansados detectarás de inmediato cualquier ajuste exagerado o toma redundante.
+- **Acreditación institucional AULEVORA:** Esta miniserie es tu práctica aplicada de portafolio; tu Constancia Digital oficial se emite automáticamente al completar los 6 módulos y aprobar la Evaluación Final autocalificable (mínimo `7/10`).
+
+#### 5. Ejemplo concreto
+
+Un estudiante dedica una tarde de sábado a fotografiar a su abuelo carpintero usando su teléfono en modo Pro `DNG` junto a la ventana del taller. Dispara `95` tomas, descarta `88` mediante *culling* en dos pasadas, revela `7` imágenes coherentes en **Darktable** (plano general del taller, 3 planos medios cepillando madera, retrato a `45°` con *catchlight* y 2 detalles de virutas y formones), exporta en `sRGB 2048 px` con metadatos `IPTC`, respalda con regla `3-2-1` y obtiene `19/20` en la rúbrica. Publica su serie y consigue su primer encargo remunerado de retrato artesanal.
+
+#### Profundización aplicada: Cómo usar la rúbrica para mejorar cada nueva sesión
+
+Muchos fotógrafos autodidactas se estancan porque solo evalúan sus fotos con un vago *«me gusta / no me gusta»*. Cuando auditas cada nueva miniserie puntuando del `1 al 5` los cuatro ejes (Exposición, Composición, Luz y Revelado/Curaduría), conviertes el gusto subjetivo en un diagnóstico concreto: si sacaste `5` en Exposición y `3` en Luz, sabes exactamente qué entrenar el siguiente fin de semana.
+
+#### Análisis paso a paso en la práctica: Plan de ejecución de fin de semana
+
+1. **Viernes (`15 min`):** Define tema único, locación y mejor horario de luz (hora dorada o ventana indirecta).
+2. **Sábado (`45–60 min`):** Captura `60–100` tomas `RAW/DNG` aplicando el Checklist de 5 Segundos y asegurando variedad de planos (general, medio, detalle).
+3. **Sábado noche (`15 min`):** Descarga en carpeta ISO `01_RAW`, ejecuta respaldo `3-2-1` y haz la Pasada 1 de *culling*.
+4. **Domingo (`45 min`):** Pasada 2 a `5–8` fotos, revelado no destructivo coherente, exportación `sRGB` con plantilla `IPTC` y autoevaluación honesta con la rúbrica de 20 puntos.
+5. **Domingo tarde:** Publica tu serie en tu portafolio o redes y celebra tu progreso visible.
+
+#### Reflexión guiada y autochequeo
+
+**Pregunta:** Al aplicar la rúbrica a tu miniserie de 6 fotografías obtienes `5/5` en Exposición, `5/5` en Luz, `5/5` en Composición y `2/5` en Revelado/Curaduría porque dos fotos se ven muy frías y otras cuatro muy cálidas con saturación excesiva. ¿Necesitas volver a salir a tomar las fotos desde cero?
+
+**Análisis guiado:** **No.** Como tus archivos `RAW` originales tienen exposición, luz y composición impecables (`15/15`), basta volver al revelador no destructivo, igualar el Balance de Blancos en toda la serie, aplicar la regla del `70 %` bajando la saturación excesiva y volver a exportar en `sRGB`.
+
+#### 6. Errores frecuentes o confusiones
+
+- **Mito:** «No puedo publicar mi miniserie hasta que todas mis fotos sean dignas de National Geographic». **Realidad:** El perfeccionismo paralizante frena el crecimiento; publicar series honestas de `17+/20` construye trayectoria real.
+- **Mito:** «Si solo tengo 5 fotos impecables debo meter 3 flojas para llegar a 8». **Realidad:** Publica las **5 impecables**; nunca rellenes una serie con fotos débiles.
+- **Mito:** «Ya terminé el curso, así que puedo abandonar el Checklist de 5 Segundos». **Realidad:** El checklist es justamente lo que sostiene tu consistencia profesional año tras año.
+
+#### 7. Resumen de ideas esenciales
+
+- Cierra el programa produciendo una miniserie real de `5 a 8` fotografías coherentes de principio a fin.
+- Usa la rúbrica de 4 ejes (`20 puntos`) para diagnosticar objetivamente cada nueva serie.
+- Mantén siempre tu flujo: captura controlada → *culling* en 2 pasadas → revelado limpio → `sRGB`/`300 PPI` → respaldo `3-2-1`.
+
+---
+
+### Cuadro comparativo de referencia (Módulo 6)
+
+| Etapa de cierre | Método profesional | Resultado tangible |
+| :--- | :--- | :--- |
+| **Selección (*Culling*)** | 2 pasadas (técnica → narrativa) | `5–8` fotografías sin duplicados ni fallos |
+| **Secuenciación** | Apertura fuerte + variedad de planos + cierre | Historia visual con ritmo y coherencia |
+| **Archivo y autoría** | Carpetas ISO + regla `3-2-1` + `IPTC` | Negativos protegidos y obra firmada |
+| **Portafolio y rúbrica** | `sRGB` limpio + rúbrica de 20 puntos | Miniserie lista para redes o clientes |
+
+---
+
+### Micro-ejercicio práctico (10–15 minutos): Auditoría *Culling* y Plantilla `IPTC`
+
+**Objetivo:** Entrenar tu criterio curatorial y dejar configurada tu protección profesional de archivo desde hoy.
+
+1. **Simulacro de *Culling* en 2 pasadas (6 min):** Abre una carpeta propia con `25–40` fotos de una salida reciente. En 3 minutos descarta todo fallo técnico (foco, movimiento, luces quemadas). En otros 3 minutos reduce lo que quede a exactamente **5 fotografías** que formen una historia variada sin tomas repetidas.
+2. **Estructura de carpetas y regla `3-2-1` (4 min):** Crea hoy tu carpeta modelo `AAAA-MM-DD_Serie_Portafolio` con subcarpetas `01_RAW`, `02_AJUSTES`, `03_WEB_sRGB` y `04_PRINT_300PPI`, y define explícitamente cuáles serán tus **3 copias en 2 soportes + 1 nube/externo**.
+3. **Plantilla de autoría `IPTC` (4 min):** Redacta y guarda en tu editor (Lightroom, Darktable o ficha de metadatos) tus campos fijos: `Autor`, `© 2026 [Tu Nombre]`, `Correo/Portafolio` y aplica la rúbrica de 4 ejes a tus 5 fotos elegidas.
+
+---
 
 ## E. Evaluación del módulo
 
 ### Pregunta 1
-En un *pipeline* con IA, ¿en qué momento conviene derivar las versiones verticales `9:16` y `4:5` a partir del video principal `16:9`?
-- A) Antes de ordenar los brutos.
-- B) Apenas se aprueba el guion escrito, antes de grabar.
-- C) Después del *picture lock* (estructura y ritmo aprobados) para evitar rehacer recortes si cambia la historia.
-- D) Nunca; deben editarse completamente a ciegas sin ver el master.
+¿En qué consiste el método profesional de **culling en dos pasadas** antes de revelar una sesión?
 
-**Respuesta correcta:** C
-**Retroalimentación:** Bloquear primero la estructura (*picture lock*) evita duplicar trabajo en subtítulos, color y reencuadres verticales.
+- A) Revelar todas las 200 fotografías una por una y luego borrar las que no gusten.
+- B) Pasada 1: descartar rápidamente fallos técnicos (foco, trepidación, luces quemadas); Pasada 2: elegir las `5–8` tomas con mayor fuerza narrativa y variedad sin duplicados.
+- C) Elegir únicamente las fotos con el peso en megabytes más alto.
+- D) Conservar todas las fotos idénticas en ráfaga para entregar mayor volumen.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Separar el descarte técnico de la selección narrativa evita desperdiciar horas revelando fotos defectuosas o repetitivas.
 
 ### Pregunta 2
-Un video tiene excelente retención del 68 %, pero muy baja tasa de clics (`CTR`) en recomendaciones. ¿Qué prueba A/B conviene lanzar primero?
-- A) Probar una nueva portada y un título más claro sin modificar el interior del video.
-- B) Cambiar la música del minuto cinco.
-- C) Borrar el video y volverlo a exportar en `60 fps`.
-- D) Acortar los créditos finales en dos segundos.
+Un portafolio profesional suele juzgarse por:
 
-**Respuesta correcta:** A
-**Retroalimentación:** Alta retención con bajo `CTR` indica buen contenido pero empaque poco atractivo; prueba portada y título aislando esa variable.
+- A) La marca y precio de la cámara con la que fueron tomadas las fotos.
+- B) La fotografía más débil de la serie; por eso conviene mostrar `5–8` imágenes impecables antes que `40` desiguales.
+- C) La cantidad total de gigabytes subidos a la web.
+- D) El tamaño de la marca de agua colocada sobre el rostro del sujeto.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Una sola foto floja o repetida rebaja la percepción de todo el conjunto; la curaduría exigente eleva inmediatamente tu nivel percibido.
 
 ### Pregunta 3
-Quieres saber si tu nuevo gancho visual funciona mejor que empezar con un saludo. ¿Qué regla hace válida tu prueba A/B?
-- A) Cambiar gancho, música, duración y portada al mismo tiempo.
-- B) Mantener todo igual y cambiar solo el gancho (`0–5 s`) midiendo la retención inicial en condiciones comparables.
-- C) Declarar ganador al video tras 30 vistas.
-- D) Usar un título engañoso que no coincida con el video.
+¿Qué exige exactamente la **regla de respaldo `3-2-1`** para proteger tus archivos `RAW` y portafolio?
 
-**Respuesta correcta:** B
-**Retroalimentación:** Aislar una sola variable en condiciones comparables permite atribuir la mejora con claridad al gancho.
-
-### Pregunta 4
-¿Qué estándar abierto permite adjuntar metadatos verificables de origen e historial de edición (*Content Credentials*) en archivos digitales?
-- A) `WAV`
-- B) `CBR`
-- C) `SRT`
-- D) `C2PA`
-
-**Respuesta correcta:** D
-**Retroalimentación:** C2PA (*Coalition for Content Provenance and Authenticity*) define credenciales de contenido para documentar procedencia y cambios con transparencia.
-
-### Pregunta 5
-Publicas un video educativo donde generaste escenas fotorrealistas con IA que simulan hechos históricos como si fueran filmaciones reales. ¿Qué práctica es la más responsable?
-- A) Ocultarlo para que la audiencia piense que es material de archivo real.
-- B) Activar la divulgación de contenido alterado/sintético de la plataforma (YouTube, TikTok o Meta) y aclararlo brevemente en pantalla o descripción.
-- C) Exportar a `480p` para que nadie note la IA.
-- D) Quitar todos los créditos del proyecto.
-
-**Respuesta correcta:** B
-**Retroalimentación:** Las plataformas exigen declarar contenido realista generado o alterado con IA; la transparencia protege la credibilidad del canal.
-
-### Pregunta 6
-Encuentras una pista musical gratuita con licencia `CC BY-NC` para un anuncio pagado de un cliente. ¿Puedes usarla?
-- A) No; `NC` restringe el uso comercial y promocional, por lo que conviene usar una pista `CC BY`, `CC0` o licencia comercial documentada.
-- B) Sí, porque no pagaste por descargarla.
-- C) Sí, si la aceleras un 5 %.
-- D) Sí, si bajas el volumen por debajo de `-10 dB`.
+- A) 3 copias de tus archivos, en 2 tipos de medios distintos, con al menos 1 copia fuera de tu ubicación física (por ejemplo nube o disco externo en otro lugar).
+- B) 3 carpetas distintas dentro del mismo disco duro de tu laptop.
+- C) Formatear la tarjeta SD al menos 3 veces antes de respaldar.
+- D) Subir 1 copia comprimida a redes sociales y borrar los `RAW`.
 
 **Respuesta correcta:** A
-**Retroalimentación:** `CC BY-NC` prohíbe usos comerciales; en anuncios o patrocinios se requieren pistas que autoricen expresamente uso comercial.
+**Retroalimentación:** La regla `3-2-1` protege frente a fallas de disco, borrado accidental, robo o siniestro en una sola ubicación física.
 
-### Pregunta 7
-Antes de clonar la voz de una persona real mediante IA para actualizar anuncios de una marca, ¿qué condición ética es indispensable?
-- A) Que el clip dure menos de diez segundos.
-- B) Usar música libre de derechos.
-- C) Contar con consentimiento explícito y documentado de esa persona.
-- D) Exportar en `H.265`.
+### Pregunta 4
+¿Cuál es la diferencia práctica entre los metadatos **`EXIF`** y los metadatos **`IPTC`**?
 
-**Respuesta correcta:** C
-**Retroalimentación:** Clonar la identidad vocal o visual de alguien exige autorización explícita y documentada, independientemente de la duración.
+- A) `EXIF` guarda automáticamente los datos técnicos del disparo (cámara, lente, `f`, velocidad, ISO) y `IPTC` almacena información editorial, autoría, contacto y derechos de copyright.
+- B) `EXIF` es solo para video y `IPTC` es un formato de compresión de color.
+- C) Ambos se borran siempre al guardar un archivo `RAW`.
+- D) `IPTC` cambia el Balance de Blancos de la imagen.
 
-### Pregunta 8
-¿Cuál de las siguientes configuraciones cumple realmente la regla de respaldo **3-2-1**?
-- A) Tres carpetas iguales dentro del mismo SSD de la laptop.
-- B) El original en un SSD interno, una copia en un HDD externo local y una tercera copia en la nube o en un disco guardado en otro inmueble.
-- C) Dos copias en dos memorias USB guardadas siempre dentro de la misma mochila.
-- D) Subir únicamente el `MP4` final a Instagram sin guardar brutos ni proyecto.
+**Respuesta correcta:** A
+**Retroalimentación:** Configurar una plantilla `IPTC` incrusta tu nombre, copyright y contacto de forma limpia dentro de tus fotografías sin ensuciar visualmente la imagen.
+
+### Pregunta 5
+Al construir una miniserie fotográfica coherente de 6 imágenes, ¿qué combinación de planos sostiene mejor el interés visual?
+
+- A) Seis fotografías idénticas del mismo ángulo exacto y la misma distancia.
+- B) Alternar plano general de contexto, planos medios/protagonistas y planos detalle bajo una misma línea de luz y color.
+- C) Mezclar seis estilos de filtros completamente opuestos (sepia, neón, blanco y negro, HDR extremo).
+- D) Colocar la fotografía menos interesante primero para guardar la sorpresa al final.
 
 **Respuesta correcta:** B
-**Retroalimentación:** La regla 3-2-1 exige 3 copias, en 2 medios físicos distintos, con al menos 1 fuera de la ubicación principal.
+**Retroalimentación:** Combinar escalas de plano con cohesión estética crea narrativa editorial, mientras abrir con la imagen más fuerte atrapa al espectador al instante.
+
+### Pregunta 6
+¿Cuándo es seguro formatear la tarjeta SD después de una sesión fotográfica importante?
+
+- A) Inmediatamente después de ver las miniaturas en la pantalla de la cámara.
+- B) Únicamente después de verificar que los archivos se copiaron íntegros y abren correctamente en al menos dos destinos independientes de respaldo.
+- C) Antes de copiar los archivos a la computadora para ahorrar espacio.
+- D) Justo después de subir 1 foto de muestra a historias de Instagram.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Verificar la integridad de al menos dos copias antes de formatear elimina el riesgo de perder una sesión irremplazable por archivos corruptos.
+
+### Pregunta 7
+Tienes que entregar una sesión de producto a un cliente local. ¿Cuál es la forma más profesional de estructurar la entrega?
+
+- A) Enviar 50 archivos llamados `IMG_4921.JPG` por mensajería comprimida.
+- B) Entregar una selección curada y numerada en dos carpetas limpias (`Web_Redes_sRGB` y `Alta_Resolucion_Impresion`) con metadatos `IPTC` y enlace organizado.
+- C) Entregar únicamente los archivos `RAW` sin revelar.
+- D) Colocar un logotipo gigante semitransparente atravesando todo el producto en la entrega pagada.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Separar versiones optimizadas por destino y entregar archivos numerados facilita la vida al cliente y proyecta profesionalismo inmediato.
+
+### Pregunta 8
+En una serie de retratos realizada con clientes o modelos reconocibles que deseas utilizar con fines publicitarios o comerciales, ¿qué práctica responsable corresponde?
+
+- A) Publicarlos para anuncios comerciales sin avisar porque los tomaste con tu cámara.
+- B) Contar con consentimiento claro y acuerdo escrito sobre el alcance de uso comercial e imagen de la persona.
+- C) Borrar todos los metadatos de fecha y autor.
+- D) Recortar únicamente los ojos para evitar pedir permiso.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Acordar por escrito permisos de uso de imagen y alcance de licencia protege legal y éticamente tanto al fotógrafo como a los retratados.
 
 ### Pregunta 9
-Al archivar un proyecto cerrado para liberar espacio en tu disco de trabajo, ¿qué elemento NO conviene subir a tu respaldo en nube porque se regenera solo y ocupa espacio innecesario?
-- A) El archivo de proyecto (`.prproj`, `.drp`).
-- B) Los comprobantes de licencias y el `README_PROYECTO.txt`.
-- C) Los archivos de *caché* y previsualizaciones temporales.
-- D) Los clips originales de cámara.
+En tu autoevaluación con la rúbrica de 4 ejes, notas que tu miniserie tiene excelente luz y exposición, pero tres fotos muestran postes detrás de la cabeza y horizontes torcidos. ¿Qué eje debes priorizar en tu siguiente práctica?
 
-**Respuesta correcta:** C
-**Retroalimentación:** Las cachés y *renders* temporales pueden regenerarse en cualquier momento; respaldar brutos, proyecto, licencias y salidas finales optimiza costo y tiempo.
+- A) Composición y auditoría de bordes (Módulo 2).
+- B) Profundidad de bits del archivo `RAW`.
+- C) Cambio a una cámara más costosa.
+- D) Subir la temperatura Kelvin a `9000K`.
+
+**Respuesta correcta:** A
+**Retroalimentación:** La rúbrica diagnostica con precisión qué habilidad entrenar; horizontes y fondo detrás del sujeto pertenecen directamente a composición y auditoría de bordes.
 
 ### Pregunta 10
-¿Qué aporta incluir un breve `README_PROYECTO.txt` con tipografías, LUTs, IA utilizada, licencias y `LUFS` en la carpeta maestra?
-- A) Permite saltar el control de calidad del audio.
-- B) Convierte automáticamente archivos `H.264` en `ProRes`.
-- C) Reemplaza la necesidad de respaldar los brutos.
-- D) Facilita que tú u otro editor reabra, corrija o delegue el proyecto meses después manteniendo consistencia técnica y legal.
+¿Cuál es la mejor estructura de nombres de carpeta para localizar cualquier sesión fotográfica años después sin depender de la memoria?
 
-**Respuesta correcta:** D
-**Retroalimentación:** La documentación breve conserva la memoria operativa del proyecto para reediciones, auditorías y trabajo en equipo.
+- A) `Fotos_nuevas_final_definitivo`
+- B) `AAAA-MM-DD_Tema_Lugar` (ejemplo `2026-08-14_Panaderia_Centro`) con subcarpetas `01_RAW`, `02_AJUSTES`, `03_WEB_sRGB` y `04_PRINT_300PPI`.
+- C) Guardar todas las sesiones del año revueltas en la carpeta *Descargas*.
+- D) Usar símbolos especiales (`?`, `/`, `*`) en todos los nombres.
+
+**Respuesta correcta:** B
+**Retroalimentación:** La fecha ISO al inicio ordena automáticamente todas tus sesiones cronológicamente en cualquier sistema operativo y mantiene separados negativos y exportaciones.
+
+---
 
 ## F. Cierre
 
 ### Síntesis
-Este módulo integró el cierre completo de la producción moderna asistida por IA: un *pipeline* disciplinado que separa estructura (*picture lock*) de acabados y derivados verticales; pruebas A/B simples orientadas por métricas reales (`CTR`, `0–5 s`, finalización); ética, transparencia IA (**C2PA** y divulgación en plataformas) junto con verificación básica de licencias; y un sistema escalable de archivo bajo la regla **3-2-1** con documentación clara.
+
+Has completado el recorrido completo de **Fotografía Digital: Técnica, Composición y Revelado Profesional (`AU-EV-101`)**: desde el control total del Triángulo de Exposición e histograma, pasando por composición óptica, dominio de la luz natural y LED accesible, protocolos de cuatro géneros y revelado `RAW` no destructivo, hasta la curaduría de portafolio, respaldo `3-2-1`, metadatos `IPTC` y autoevaluación con rúbrica.
 
 ### Conceptos clave
-- ***Pipeline* y *picture lock*:** Aprobación por etapas antes de color, subtítulos y derivados `9:16`.
-- **Pruebas A/B:** Una variable por experimento (portada, gancho, duración).
-- **Transparencia IA y licencias:** C2PA, etiquetas de plataforma, *Creative Commons* (`BY`, `NC`, `ND`, `CC0`).
-- **Archivo 3-2-1:** 3 copias, 2 medios, 1 fuera de sitio + `README_PROYECTO.txt`.
 
-### Qué debes dominar antes de avanzar
-- Diagramar tu *pipeline* semanal separando armado inicial, *picture lock*, acabados y derivación vertical.
-- Diseñar una prueba A/B sencilla de gancho o portada y medirla con `CTR` o retención inicial.
-- Identificar cuándo divulgar uso de IA y qué restricciones implica una licencia `CC BY-NC`.
-- Comprobar que tus proyectos activos tengan respaldo en regla 3-2-1 y nomenclatura limpia.
+- **Culling en dos pasadas:** técnica primero, narrativa y variedad después (`5–8` imágenes).
+- **Regla `3-2-1` y carpetas ISO:** preservación segura de tus negativos `RAW` a largo plazo.
+- **Metadatos `EXIF` / `IPTC` y licencias:** trazabilidad de autoría y acuerdos claros de uso.
+- **Rúbrica de 4 ejes:** autoevaluación objetiva en exposición, composición, luz y revelado.
+
+### Qué debes dominar antes de la evaluación final
+
+Antes de presentar la **Evaluación Final Autocalificable** (10 preguntas de escenario, mínimo `7/10` para emitir automáticamente tu Constancia Digital), repasa el **Mazo de 10 Flashcards de Repaso Activo** y verifica que manejas con soltura las decisiones de los seis módulos.
 
 ### Referencias bibliográficas verificadas
-- **C2PA — Content Credentials & Specification:** [https://c2pa.org/](https://c2pa.org/) y [https://spec.c2pa.org/](https://spec.c2pa.org/)
-- **YouTube Help — Divulgación de contenido alterado o sintético:** [https://support.google.com/youtube/](https://support.google.com/youtube/)
-- **TikTok Support — Etiquetado de contenido generado por IA:** [https://support.tiktok.com/](https://support.tiktok.com/)
-- **Meta Business Help Center — Información de IA:** [https://www.facebook.com/business/help/](https://www.facebook.com/business/help/)
-- **Creative Commons — Licencias:** [https://creativecommons.org/share-your-work/cclicenses/](https://creativecommons.org/share-your-work/cclicenses/)
-- **WIPO / OMPI — Propiedad intelectual:** [https://www.wipo.int/](https://www.wipo.int/)
-- **U.S. Copyright Office — Artificial Intelligence:** [https://www.copyright.gov/ai/](https://www.copyright.gov/ai/)
-- **Blackmagic Design — DaVinci Resolve Training:** [https://www.blackmagicdesign.com/products/davinciresolve/training](https://www.blackmagicdesign.com/products/davinciresolve/training)
-- **Adobe Learn — Tutoriales Creative Cloud:** [https://helpx.adobe.com/creative-cloud/tutorials-explore.html](https://helpx.adobe.com/creative-cloud/tutorials-explore.html)
+
+- ASMP & Library of Congress. *dpBestflow: Digital Photography Best Practices and Workflow (3-2-1 Backup & Metadata)*. Disponible en: https://www.dpbestflow.org/
+- IPTC (International Press Telecommunications Council). *Photo Metadata Standard*. Disponible en: https://iptc.org/standards/photo-metadata/
+- Creative Commons. *About CC Licenses*. Disponible en: https://creativecommons.org/share-your-work/cclicenses/
+- Adobe Learn. *Curating & Organizing Your Photography Portfolio*. Disponible en: https://helpx.adobe.com/lightroom-cc/tutorials.html
+- Adams, A. (1980–1983). *The Camera / The Negative / The Print*. Little, Brown and Company.

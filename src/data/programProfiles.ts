@@ -122,34 +122,34 @@ export const PROGRAM_PROFILES: Record<string, ProgramProfile> = {
   },
   'AU-EV-101': {
     code: 'AU-EV-101',
-    disciplineTag: 'Postproducción y Edición con IA',
-    accentVariant: 'red',
+    disciplineTag: 'Fotografía Digital y Revelado',
+    accentVariant: 'blue',
     heroFocus:
-      'Transforma metraje real en piezas dinámicas con edición basada en texto, audio limpio, subtítulos, color y exportación multiplataforma.',
-    deliverableLabel: 'Pipeline de edición con IA y master multiplataforma',
+      'Domina el modo manual, el Triángulo de Exposición, la luz natural y LED, la composición óptica, el revelado RAW y la curaduría de portafolio con cámara o celular en modo Pro.',
+    deliverableLabel: 'Miniserie fotográfica curada (5–8 imágenes) revelada en RAW y lista para web/impresión',
     transferablePrinciple:
-      'La IA acelera cortes, limpieza y subtítulos, pero el ritmo narrativo, el criterio de retención y el control de calidad humano definen el acabado profesional.',
+      'El equipo no hace la fotografía: controlar la luz, la exposición y la intención compositiva antes del disparo produce imágenes profesionales tanto en cámara mirrorless/DSLR como en celular en modo Pro/RAW.',
     tools: [
       {
-        name: 'CapCut',
-        tier: 'Gratuita con límites',
-        role: 'Auto Cutout, subtítulos dinámicos y flujo rápido vertical 9:16.',
-      },
-      {
-        name: 'DaVinci Resolve',
+        name: 'Cámara mirrorless/DSLR o Celular en modo Pro/RAW',
         tier: 'Gratuita',
-        role: 'Organización, proxies, corrección de color, Fairlight y presets de exportación.',
+        role: 'Control manual de apertura, obturación, ISO, balance de blancos en Kelvin y captura RAW/DNG.',
       },
       {
-        name: 'Premiere Pro (funciones IA)',
+        name: 'Darktable',
+        tier: 'Gratuita',
+        role: 'Revelado RAW no destructivo, curvas, HSL, reducción de ruido, metadatos y exportación sRGB/impresión en computadora.',
+      },
+      {
+        name: 'Adobe Lightroom / Lightroom Mobile',
         tier: 'De pago (con alternativa gratuita)',
-        role: 'Text-Based Editing, Auto Reframe, Remix musical y mejora vocal.',
-        alternative: 'DaVinci Resolve (edición y audio gratuitos).',
+        role: 'Catálogo, culling, revelado RAW profesional, máscaras locales y presets de exportación.',
+        alternative: 'Darktable (escritorio 100 % gratuito) o RawTherapee.',
       },
       {
-        name: 'Descript',
-        tier: 'Gratuita con límites',
-        role: 'Edición basada en transcripción, borrado de silencios/muletillas y Studio Sound.',
+        name: 'Snapseed',
+        tier: 'Gratuita',
+        role: 'Revelado móvil de archivos DNG/RAW, curvas tonales, balance de blancos y ajuste selectivo sin suscripción.',
       },
     ],
   },

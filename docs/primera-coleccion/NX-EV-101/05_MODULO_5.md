@@ -1,478 +1,506 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 
-# MÓDULO 5: Exportación Profesional y Flujo de Entrega Rápido
-**Curso:** Edición de Video con Ayuda de IA (`AU-EV-101`) | **Nivel:** AULEVORA Oficial | **Escuela:** AULEVORA Media & Production
+---
+
+# MÓDULO 5: Revelado Digital, Color y Exportación
+
+**Curso:** Fotografía Digital: Técnica, Composición y Revelado Profesional (`AU-EV-101`) | **Nivel:** AULEVORA Oficial | **Escuela:** AULEVORA Media & Production
+
+---
 
 ## A. Identificación
 
-- **Duración estimada:** 2 horas (30 % teoría aplicada, 70 % práctica de configuración, auditoría y empaquetado).
-- **Objetivo particular:** Configurar exportaciones limpias sin pérdida visible, auditar la calidad cuadro por cuadro y automatizar salidas multiplataforma listas para publicación inmediata.
-- **Resultados de aprendizaje:**
-  1. Seleccionar contenedores, códecs de video y audio, resoluciones y tasas de fotogramas acordes al material fuente y al destino.
-  2. Ajustar tasas de bits (*bitrate*) para TikTok, Reels, Shorts, YouTube `16:9` y anuncios evitando recompresión agresiva.
-  3. Ejecutar un control de calidad (QC) técnico y perceptual cuadro por cuadro en escritorio y móvil antes de publicar.
-  4. Crear ajustes preestablecidos (*presets*) y paquetes de salida ordenados que aceleren entregas recurrentes.
+- **Número y nombre del módulo:** Módulo 5 — Revelado Digital, Color y Exportación.
+- **Duración estimada:** 2 horas (120 minutos: 30 % ciencia de archivos y perfiles de color / 70 % flujo real de revelado no destructivo y exportación técnica).
+- **Objetivo particular:** Revelar archivos `RAW/DNG` siguiendo una secuencia lógica no destructiva aplicable en **Adobe Lightroom**, **Darktable** (gratuito) o **Snapseed** móvil, logrando color natural, texturas limpias y exportaciones exactas para web/Instagram frente a impresión.
+- **Resultados de aprendizaje del módulo:**
+  1. Diferenciar técnicamente **`RAW` (`12–14 bits`) frente a `JPEG` (`8 bits`)** y aprovechar el margen real del negativo digital para rescatar luces, sombras y Balance de Blancos.
+  2. Aplicar un **flujo ordenado de revelado no destructivo**: corrección de lente/horizonte, Balance de Blancos, exposición, recuperación tonal y curva en S sutil.
+  3. Refinar el color selectivamente mediante **HSL** protegiendo el canal de piel, controlar ruido cromático y de luminancia sin plastificar texturas y dosificar **nitidez con máscara**.
+  4. Configurar parámetros precisos de **exportación para Instagram/web (`sRGB`, dimensiones y calidad)** frente a **impresión fotográfica (`300 PPI`, resolución nativa y gestión ICC)**.
+
+---
 
 ## B. Introducción
 
-Un montaje con ritmo preciso, color equilibrado y audio limpio puede perder impacto en los últimos noventa segundos si se exporta con parámetros erróneos. En 2026, exportar ya no es solo "sacar un `MP4`": es negociar técnicamente entre tu línea de tiempo y los motores de transcodificación de TikTok, Meta, YouTube y las plataformas publicitarias. Cada servidor recodifica el archivo al subirlo; cuando tu configuración choca con lo que espera, surgen bloques en sombras, subtítulos borrosos, audio saturado o saltos de movimiento.
+Muchos aficionados asocian «editar una fotografía» con aplicar un filtro exagerado que aplasta los colores y delata artificio en un segundo. El **revelado digital profesional** es exactamente lo opuesto: es la continuación contemporánea del laboratorio analógico, donde interpretas con precisión los datos crudos de tu sensor para revelar la luz, el volumen y la atmósfera auténtica que viste en el momento del disparo.
 
-El uso diario de herramientas con IA —reencuadre automático, subtítulos dinámicos, mejora de voz o eliminación de silencios en CapCut, DaVinci Resolve, Premiere Pro y Descript— añade puntos de revisión obligatorios antes de liberar el archivo. Con un enfoque de 30 % fundamentos y 70 % aplicación directa, este módulo te enseña a elegir códecs, calibrar *bitrate*, auditar el archivo final y automatizar entregas multiplataforma.
+Un revelado impecable nunca hace que el espectador piense *«qué filtro usó»*; hace que piense *«qué luz, qué color y qué nitidez tan extraordinarias»*.
+
+**Importancia del módulo:** Aquí aprendes un flujo universal de cinco pasos que funciona exactamente igual en **Lightroom**, **Darktable** (gratuito y de código abierto) y **Snapseed** móvil (con soporte nativo para `DNG`), además de dominar los ajustes técnicos de exportación que evitan colores apagados en Instagram o píxeles rotos al imprimir.
+
+**Relación curricular:**
+- **Módulo anterior:** En el **Módulo 4** capturaste archivos `RAW/DNG` sólidos en cuatro géneros reales aplicando el Checklist de 5 Segundos.
+- **Módulo siguiente:** En el **Módulo 6** organizarás tus fotografías reveladas mediante *culling* en dos pasadas, respaldo `3-2-1`, metadatos `IPTC` y curaduría de tu miniserie de portafolio.
+
+---
 
 ## C. Temas desarrollados
 
-### Lección 5.1: Códecs, contenedores, resolución y tasa de fotogramas (`MP4`, `H.264`/`H.265`, `AAC`, `48 kHz`, `24/30/60 fps`) sin pérdida visible
+### Lección 5.1: Diferencia práctica entre `RAW` y `JPEG`: por qué el `RAW` salva luces y sombras
 
 #### 1. Título
-Códecs, contenedores, resolución y tasa de fotogramas (`MP4`, `H.264`/`H.265`, `AAC`, `48 kHz`, `24/30/60 fps`) sin pérdida visible
+
+Diferencia práctica entre `RAW` y `JPEG`: por qué el `RAW` salva luces y sombras
 
 #### 2. Objetivo
-Distinguir la función del contenedor, códec, audio, resolución y tasa de fotogramas para exportar archivos nítidos, ligeros y compatibles con cualquier plataforma.
+
+Comprender qué información retiene el archivo `RAW/DNG` frente a la compresión destructiva del `JPEG` para decidir con criterio cuándo disparar en `RAW` y cómo maximizar su rango dinámico.
 
 #### 3. Explicación conceptual completa
-Es común confundir `MP4` con `H.264`. El **contenedor** (`MP4`, `MOV`) actúa como caja que agrupa pistas de video, audio, metadatos de color y subtítulos cerrados. El **códec** es el algoritmo que comprime y descomprime esas pistas. Para publicación digital, `MP4` con video `H.264` (AVC) y audio `AAC` sigue siendo el estándar universal porque funciona sin complementos en navegadores, celulares, televisores y equipos antiguos. `H.265` (HEVC) comprime con mayor eficiencia —muy útil para subir 4K o ahorrar datos en conexiones lentas—, pero exige hardware moderno para decodificar sin tirones.
 
-En **audio**, la regla para video digital es `AAC-LC` estéreo a `48 kHz` (`192–320 kbps`). Mezclar música en `44.1 kHz` con pistas de voz en `48 kHz` sin conversión controlada puede provocar desfases leves en videos largos o chasquidos aislados. Si recibes una pista de voz exportada desde una herramienta externa con IA (por ejemplo, limpieza de audio por navegador), revisa sus propiedades en el panel de medios antes de colocarla en la línea de tiempo.
+Cuando disparas en **`JPEG`**, el procesador interno de tu cámara o teléfono interpreta la lectura del sensor, incrusta definitivamente el Balance de Blancos, aplica contraste y enfoque fijos, comprime los tonos a **`8 bits` por canal** (`256` niveles por canal RGB) y **descarta para siempre** toda la información sobrante para entregar un archivo ligero listo para compartir. Si después intentas recuperar unas nubes muy brillantes o aclarar un rostro en sombra profunda, aparecen bandas escalonadas (*banding*), bloques de compresión y manchas sucias porque esos datos fueron borrados al disparar.
 
-La **resolución** define los píxeles de cada cuadro: `1920 × 1080` (horizontal), `1080 × 1920` (vertical) y `3840 × 2160` (4K). Respeta la resolución útil de tu captura; escalar `720p` a `4K` solo multiplica peso y tiempo de render sin añadir detalle real. Una excepción puntual es subir un master `1440p` o `4K` a YouTube cuando tu edición `1080p` contiene gráficos vectoriales muy finos o texto pequeño, porque YouTube suele asignar códecs de reproducción más limpios a resoluciones mayores. Aun así, esa práctica nunca sustituye una grabación nítida. Por su parte, la **tasa de fotogramas** (`fps`) fija la estética del movimiento: `24 fps` aporta fluidez cinematográfica, `30 fps` equilibra nitidez en tutoriales y redes sociales, y `60 fps` destaca en deportes, videojuegos o capturas rápidas. Exporta siempre a la cadencia del material principal para evitar microsaltos (*judder*).
+Cuando disparas en **`RAW`** (`.CR3`, `.NEF`, `.ARW`, `.RAF` en cámaras o **`.DNG`** en smartphones modo Pro), el sensor guarda los datos crudos sin compresión destructiva a **`12` o `14 bits` por canal** (`4 096` a `16 384` niveles tonales por canal). Ese negativo digital proporciona tres ventajas prácticas inigualables:
 
-Un factor adicional que muchos editores pasan por alto es la **relación de aspecto de píxel** y el **escaneo progresivo**. En producción web de 2026 siempre debes trabajar con píxeles cuadrados (`1.0`) y escaneo progresivo (`Progressive`), nunca entrelazado (`Upper/Lower Field`). Si importas material antiguo de archivo o grabaciones de videoconferencia antiguas, verifica que no aparezcan líneas en forma de peine durante los movimientos laterales; si aparecen, aplica desentrelazado antes de exportar.
-
-Finalmente, recuerda distinguir entre **codificación acelerada por hardware (GPU)** y **codificación por software (CPU)**. La GPU resulta excelente para sacar borradores y revisiones rápidas en minutos, mientras que la CPU (especialmente en `H.264` VBR de dos pasadas) suele generar degradados más limpios en paredes lisas, cielos y fondos oscuros con poco movimiento. Cuando un proyecto importante tenga muchas escenas nocturnas o iluminación suave, vale la pena invertir unos minutos extra en codificación por software.
-
-#### 4. Desarrollo de los conceptos principales
-- **Contenedor (`MP4` vs. `MOV`):** `MP4` optimiza distribución web y compatibilidad; `MOV` se prefiere para masters intermedios (ProRes/DNxHR) antes de la copia final.
-- **Códec (`H.264` vs. `H.265`):** `H.264` cuando no controlas el dispositivo del espectador; `H.265` en 4K o envíos en nube con ancho de banda limitado.
-- **Color `Rec. 709`:** Exporta en `Rec. 709` `4:2:0` (`8 bits` en `H.264`, hasta `10 bits` en `H.265`). Salir en HDR o Log sin transformar deja la imagen lavada en pantallas SDR.
-- **Audio `AAC 48 kHz`:** Tras aplicar IA de limpieza vocal (Descript, Premiere o DaVinci), confirma que la salida permanezca en estéreo limpio y `48 kHz`.
-- **Fotogramas clave (*keyframe*):** Ajustar un *keyframe* cada 1–2 segundos agiliza la búsqueda y el procesamiento en plataformas de streaming.
-- **Píxel cuadrado y progresivo:** Confirma `PAR 1.0` y escaneo `Progressive` para evitar deformaciones geométricas o líneas de movimiento en pantallas digitales.
-- **Profundidad de bits (`8 bits` vs. `10 bits`):** `H.264` en `8 bits` ofrece máxima compatibilidad; si grabaste en `10 bits` y haces etalonaje fino en DaVinci Resolve, `H.265 Main10` reduce el escalonamiento en cielos y degradados para YouTube 4K.
-- **Conversión de `fps` sin artefactos:** Si debes mezclar clips de `60 fps` en una secuencia de `24 fps`, úsalos en cámara lenta (`40 %`) para *b-roll*; evita forzar *frame blending* sobre entrevistas habladas.
-- **Rutas exactas en editores de 2026:** En **Premiere Pro** revisa *Exportar > Video > Más* (perfil, nivel, etiquetas de color y *Range*); en **DaVinci Resolve** entra a *Deliver > Custom Export > Video*; en **CapCut escritorio** selecciona *Exportar > Personalizado*; en **Descript** verifica *Publish/Export > Resolution & Frame Rate*.
-
-| Parámetro | Estándar universal | Alternativa 4K / ligera | Nota práctica |
-| :--- | :--- | :--- | :--- |
-| Contenedor | `MP4` | `MP4` | Máxima compatibilidad web y móvil |
-| Video | `H.264` High | `H.265` Main10 | `H.264` compatible; `H.265` menor peso |
-| Resolución | `1920 × 1080` / `1080 × 1920` | `3840 × 2160` | Vertical casi no requiere 4K real |
-| Cadencia | `24` o `30 fps` | `60 fps` (origen 60) | Nunca mezcles sin criterio |
-| Audio | `AAC-LC 48 kHz` | `AAC-LC 48 kHz` | `192 kbps` vertical; `320 kbps` YouTube |
-
-#### 5. Ejemplo concreto
-Un tutorial grabado en `4K 23.976 fps` con apoyos de pantalla en `1080p 30 fps` se exporta por error en `MOV` `60 fps`. El resultado pesa el triple y los gestos pierden naturalidad por repetición desigual de cuadros. Al fijar la secuencia en `23.976 fps`, normalizar a `Rec. 709` y exportar en `MP4` (`H.264` o `H.265`) con `AAC 48 kHz / 320 kbps`, la imagen queda estable, ligera y lista para YouTube.
-
-#### Profundización aplicada: productora boutique en Ciudad de México con cámara principal y celulares
-Una productora en la colonia Roma graba entrevistas con Sony `4K 24 fps` (`Rec. 709`) y apoyos con celulares en `1080p 60 fps` con HDR activo. Antes, cada editor exportaba distinto y los clientes reportaban muros grises y archivos `MOV` de `4 GB`. Al estandarizar en DaVinci Resolve y Premiere Pro —secuencia en `24 fps`, tomas de celular `60 fps` ralentizadas al 40 % para *b-roll*, conversión HDR a `Rec. 709` y salida `MP4 / H.264 / AAC 48 kHz`—, eliminaron las quejas por color y agilizaron las revisiones en Frame.io y Google Drive.
-
-Además, dejaron documentada una regla adicional para cuando el equipo recibe clips de **pantalla de Zoom o Google Meet** en `25 fps` o tasa variable (*VFR*): antes de editar en Premiere o DaVinci, esos clips se transcodifican a tasa constante (`CFR`) a `24` o `30 fps` y audio `48 kHz`. Así evitan microcortes y desfases acumulados en entrevistas remotas de más de veinte minutos.
-
-#### Matriz comparativa y criterios de decisión: códec según etapa
-
-| Escenario | Contenedor y códec | Ventaja clave | Cuándo evitarlo |
-| :--- | :--- | :--- | :--- |
-| TikTok, Reels, Shorts | `MP4` + `H.264` + `AAC 48 kHz` | Procesamiento predecible | Archivo maestro único |
-| YouTube 4K con subida lenta | `MP4` + `H.265` + `AAC 48 kHz` | Menor peso con nitidez | Equipos antiguos sin HEVC |
-| Revisión rápida de cliente | `MP4` + `H.264` ligero | Abre al instante en móvil | Publicación pública final |
-| Master intermedio | `MOV` + ProRes 422 / DNxHR | Casi sin pérdida | Subida directa a redes |
-
-#### Análisis paso a paso en la práctica: preparación previa al render
-1. **Valida la secuencia:** Confirma resolución y `fps` en Premiere (*Ajustes de secuencia*), DaVinci (*Project Settings > Master Settings*), CapCut (*Exportar*) o Descript (*Composition Settings*).
-2. **Normaliza a `Rec. 709`:** Asegura que no queden clips Log/HDR sin conversión; en Mac revisa etiquetas de color en DaVinci Resolve.
-3. **Confirma audio `48 kHz` estéreo:** Verifica que la limpieza de voz por IA no haya dejado un solo canal activo.
-4. **Configura `MP4`, `H.264` High, progresivo y píxel cuadrado (`1.0`).**
-5. **Prueba un tramo de 10 segundos** con movimiento, texto y fondo oscuro antes de renderizar el video completo.
-
-> **Chequeo rápido de compatibilidad (antes de salir de la lección):** si tu archivo final se reproduce sin trabas en VLC, Chrome/Safari y un teléfono gama media sin pérdida de color ni desfase en el audio, elegiste bien contenedor, códec, `fps` y frecuencia de muestreo. Si ves colores más pálidos en navegador que en tu editor, revisa la conversión a `Rec. 709` y la etiqueta gamma; si el peso supera lo esperado para `1080p`, confirma que no dejaste activo un códec intermedio como ProRes ni un `fps` inflado.
-
-#### Reflexión guiada y autochequeo
-Una creadora graba en `1080p 30 fps`, añade música en `48 kHz` sobre un micrófono en `44.1 kHz` y exporta a `4K 60 fps` para "verse profesional". El archivo pesa el triple y las manos se ven raras. ¿Qué debe corregir?
-
-**Análisis guiado:** Regresar secuencia y exportación a `30 fps` (evitar cuadros inventados), mantener `1080p` nativo salvo estrategia específica de YouTube y unificar el audio en `48 kHz AAC-LC` para eliminar conversiones defectuosas.
-
-#### 6. Errores frecuentes o confusiones
-- Creer que `MP4` garantiza calidad sin revisar códec ni *bitrate*.
-- Exportar `60 fps` cuando el rodaje principal fue a `24` o `30 fps`.
-- Dejar el audio en `44.1 kHz` o `96 kbps` (siseo metálico en la voz).
-- Reexportar repetidamente un `MP4` ya comprimido en otra app en lugar de volver al proyecto original.
-
-#### 7. Resumen de ideas esenciales
-- El **contenedor** (`MP4`/`MOV`) envuelve las pistas; el **códec** (`H.264`/`H.265`/`AAC`) las comprime.
-- `MP4` + `H.264` + `AAC 48 kHz` es el estándar de compatibilidad universal.
-- Respeta resolución, `fps` y espacio de color `Rec. 709` de tu cámara protagonista.
-
----
-
-### Lección 5.2: Configuración exacta de *bitrate* según plataforma (TikTok, Instagram Reels, YouTube Shorts, YouTube `16:9` 1080p/4K y anuncios)
-
-#### 1. Título
-Configuración exacta de *bitrate* según plataforma (TikTok, Instagram Reels, YouTube Shorts, YouTube `16:9` 1080p/4K y anuncios)
-
-#### 2. Objetivo
-Aplicar rangos de *bitrate* y modos de codificación calibrados para cada plataforma evitando macrobloques y recompresiones agresivas.
-
-#### 3. Explicación conceptual completa
-La **tasa de bits** (*bitrate*, en `Mbps`) indica cuántos datos recibe cada segundo de video. Si es demasiado baja, el códec pierde detalle en escenas complejas —confeti, follaje, agua, ruido o subtítulos rápidos— y genera bloques y degradados escalonados (*banding*). Si es excesivamente alta, dispara el tiempo de subida y suele provocar que el servidor móvil aplique una transcodificación aún más agresiva.
-
-Los tres modos de control más usados en Premiere Pro, DaVinci Resolve y CapCut son: **CBR** (tasa constante, rápida pero ineficiente), **VBR 1 pasada** (tasa variable ágil para uso diario) y **VBR 2 pasadas** (analiza todo el video antes de repartir bits, ideal para YouTube y anuncios). En la ayuda oficial de YouTube para SDR `16:9`, la referencia es `8 Mbps` (`1080p 24–30 fps`), `12 Mbps` (`1080p 48–60 fps`), `35–45 Mbps` (`4K 24–30 fps`) y `53–68 Mbps` (`4K 48–60 fps`). Para TikTok, Reels y Shorts en `1080 × 1920`, el rango práctico profesional es `10–15 Mbps` (hasta `18 Mbps` a `60 fps`).
-
-Para calcular rápidamente cuánto pesará un archivo antes de exportarlo, puedes usar una regla mental muy útil: divide el *bitrate* en `Mbps` entre `8` para obtener megabytes por segundo (`MB/s`), y multiplica por `60` para conocer el peso aproximado por minuto. Por ejemplo, `12 Mbps` equivalen a `1.5 MB/s`, es decir, unos **`90 MB` por cada minuto** de video (sumando un margen pequeño para audio y metadatos del contenedor). Así puedes comprobar al instante si tu video de `15 segundos` para anuncios pesará unos `22 MB` manejables o si se te fue la mano y acabará en `180 MB` lentos de cargar en datos celulares.
-
-Cuando trabajas con **DaVinci Resolve**, también puedes alternar entre limitar el flujo mediante *Restrict to (Kb/s)* —por ejemplo, `12000 Kb/s` equivalen a `12 Mbps`— o usar calidad automática (*Best/High*). En entregas para clientes y plataformas publicitarias conviene fijar siempre el límite numérico en `Kb/s`, porque un modo automático sin techo puede disparar picos innecesarios en tomas con mucho ruido de cámara o grano cinematográfico añadido.
+1. **Recuperación real de rango dinámico:** Rescatas detalle fino en altas luces próximas al blanco y levantas sombras oscuras manteniendo degradados limpios.
+2. **Balance de Blancos `100 %` reversible:** Si fotografiaste por error en `3200K` bajo luz solar, en `RAW` cambias a `5500K` en un clic con idéntica pureza que si lo hubieras ajustado en cámara.
+3. **Edición no destructiva:** Ningún deslizador altera el archivo original; tus ediciones se almacenan como instrucciones de texto reversibles (archivos *sidecar* `.xmp` o catálogo).
 
 #### 4. Desarrollo de los conceptos principales
-- ***Target* vs. *Maximum* en VBR:** Deja el máximo entre 20 % y 40 % arriba del objetivo para proteger cortes rápidos y transiciones.
-- **Anuncios móviles (Meta/TikTok Ads):** Prioriza `8–12 Mbps` con inicio rápido web (*Fast Start*) para carga instantánea en 4G/5G.
-- **Subtítulos dinámicos de IA:** Contornos finos y sombras sufren por debajo de `8 Mbps` en `1080p`; sitúate en la parte alta del rango.
-- **CapCut escritorio:** Usa el modo *Personalizado* a `12–15 Mbps` en `H.264` en lugar de perfiles automáticos demasiado bajos.
-- **Ruido digital y grano fílmico:** El grano artificial o un ISO alto multiplican el esfuerzo del códec porque cada fotograma parece distinto al anterior. Aplica una reducción de ruido ligera antes de exportar escenas nocturnas para que el *bitrate* se invierta en rostros y texto.
-- **Conversión mental `Kb/s` a `Mbps`:** DaVinci Resolve suele pedir el *bitrate* en `Kb/s`; recuerda que `10 Mbps = 10000 Kb/s`, `12 Mbps = 12000 Kb/s` y `40 Mbps = 40000 Kb/s`.
-- **Diferencia entre subida web y subida móvil:** En Instagram y TikTok, subir el archivo final desde computadora de escritorio (navegador) o desde el móvil vía cable/AirDrop/Google Drive sin pasar por apps de mensajería preserva intacta tu codificación antes de que actúe el servidor.
 
-| Plataforma | Resolución | `fps` | Modo / códec | *Bitrate* video | Audio `AAC` |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| TikTok | `1080 × 1920` | `30/60` | `H.264` VBR | `10–15 Mbps` | `48 kHz, 192 kbps` |
-| Instagram Reels | `1080 × 1920` | `30/60` | `H.264` VBR | `10–14 Mbps` | `48 kHz, 192 kbps` |
-| YouTube Shorts | `1080 × 1920` | `30/60` | `H.264` VBR 2p | `12–16 Mbps` | `48 kHz, 256–320 kbps` |
-| YouTube `16:9` 1080p | `1920 × 1080` | `24–30/60` | `H.264` VBR 2p | `8–12` (`12–16` a 60) | `48 kHz, 320 kbps` |
-| YouTube `16:9` 4K | `3840 × 2160` | `24–30/60` | `H.264`/`H.265` | `35–45` (`53–68` a 60) | `48 kHz, 320 kbps` |
-| Anuncios móviles | `1080 × 1920` / `1350` | `24–30` | `H.264` *Fast Start* | `8–12 Mbps` | `48 kHz, 192 kbps` |
-
-#### 5. Ejemplo concreto
-Un anuncio de 30 segundos para Instagram se exporta en `4K` vertical a `55 Mbps` (`200+ MB`). Al subirlo por datos móviles, el servidor lo recomprime con fuerza y aparecen halos en el texto de oferta. Al bajarlo a `1080 × 1920`, `30 fps`, `H.264` VBR 2 pasadas (`11/14 Mbps`) con `AAC 48 kHz / 192 kbps` y *Fast Start*, pesa `43 MB`, carga rápido y mantiene intactas las letras.
-
-#### Profundización aplicada: tostadora de café de especialidad en Guadalajara
-Una tostadora en Guadalajara graba un lote estacional para tres salidas: documental de 6 minutos en YouTube `4K`, cinco recetas verticales y tres anuncios de `15 s` para Meta Ads. En vez de aplicar `45 Mbps` a todo, segmentan en DaVinci Resolve y Media Encoder: documental `4K 24 fps` a `40 Mbps` (`320 kbps` audio), verticales `1080 × 1920` a `12/15 Mbps` y anuncios `1080 × 1350` / `1920` a `9/12 Mbps` con *Fast Start*. Los anuncios arrancan al instante en celular y las texturas del tostador conservan limpieza en YouTube.
-
-Además, como parte del flujo práctico, el equipo probó subir la misma cápsula vertical en `12 Mbps` frente a `35 Mbps` en modo privado desde el teléfono con red 4G. Confirmaron que la versión de `12 Mbps` tardó menos de un tercio en procesarse y ofreció la misma legibilidad real en los títulos de receta, validando su estándar trimestral sin adivinar.
-
-#### Matriz comparativa y criterios de decisión: modo de codificación
-
-| Prioridad | Ajuste recomendado | Ventaja | Sacrificio |
-| :--- | :--- | :--- | :--- |
-| Velocidad diaria | `H.264` VBR 1p (GPU) | Render muy rápido | Menor eficiencia en sombras |
-| Máxima limpieza | `H.264` VBR 2p (CPU) | Reparto inteligente de bits | Render más lento |
-| 4K con subida lenta | `H.265` `22–35 Mbps` | Menor peso | Mayor carga en PC antiguos |
-| Anuncio móvil ágil | `H.264` `8–12 Mbps` *Fast Start* | Arranque instantáneo | No apto para cine/TV |
-
-#### Análisis paso a paso en la práctica: calibración en tu editor
-1. **Confirma destino y resolución útil** (`1080p` vertical para TikTok/Reels/Shorts).
-2. **Elige modo de control:** *VBR 2 pasadas* para videos clave; *1 pasada* para pruebas.
-3. **Ajusta objetivo y máximo en `Mbps`** según la tabla por plataforma.
-4. **Revisa el tamaño estimado:** `1 min` de `1080p` a `12 Mbps` ronda `90 MB`.
-5. **Prueba en privado o borrador** en tu teléfono antes de publicar.
-
-> **Regla rápida de diagnóstico de compresión:** si notas cuadriculación solo en escenas oscuras o con confeti/agua, sube el *bitrate* objetivo un 20–30 % o activa `VBR 2 pasadas`; si los bordes de los subtítulos dinámicos se ven borrosos, asegúrate de estar al menos en `10–12 Mbps` para `1080p` vertical y evita recomprimir archivos ya exportados. Recuerda también que el audio `AAC` a `320 kbps` apenas suma peso total (`~2.4 MB` por minuto) frente a la mejora de claridad que aporta en música y voz procesada con IA.
-
-#### Reflexión guiada y autochequeo
-Un reel musical de 45 segundos con flashes y subtítulos se exporta en `CBR 4 Mbps` para pesar poco y termina cuadriculado en Instagram. ¿Qué lo corrige?
-
-**Análisis guiado:** Cambiar `CBR 4 Mbps` por `VBR` (`12 Mbps` objetivo, `15–16 Mbps` máximo) en `H.264`. El archivo rondará `65–75 MB` y protegerá flashes y letras sin volverse pesado.
-
-#### 6. Errores frecuentes o confusiones
-- Aplicar `50–80 Mbps` en vertical pensando que mejora el feed móvil.
-- Usar `2–5 Mbps` en `1080p` definitivo.
-- Olvidar la reducción ligera de ruido en escenas nocturnas (el grano devora *bitrate*).
-- Enviar el archivo por WhatsApp en modo estándar en lugar de *documento* antes de subirlo.
-
-#### 7. Resumen de ideas esenciales
-- El *bitrate* debe calibrarse por plataforma, resolución y movimiento.
-- `VBR 2 pasadas` protege escenas difíciles; `10–15 Mbps` cubre la mayoría de verticales `1080p`.
-- Verifica siempre en borrador/privado cómo respondió el servidor real.
-
----
-
-### Lección 5.3: Control de calidad final (QC) cuadro por cuadro: picos de audio, desfase labial, errores de subtítulos, zonas seguras y compresión móvil
-
-#### 1. Título
-Control de calidad final (QC) cuadro por cuadro: picos de audio, desfase labial, errores de subtítulos, zonas seguras y compresión móvil
-
-#### 2. Objetivo
-Ejecutar una lista de verificación de control de calidad sobre el archivo ya exportado para detectar errores técnicos, editoriales y visuales antes de publicar.
-
-#### 3. Explicación conceptual completa
-Revisar el video solo dentro de la línea de tiempo es engañoso: el render puede introducir fotogramas negros finales, picos de audio al codificar a `AAC`, pistas silenciadas o desfases provocados por herramientas de IA. El **QC profesional** exige reproducir el archivo `MP4` definitivo **completo y fuera del editor**, primero en escritorio con audífonos y después en un teléfono real.
-
-Los cinco frentes obligatorios son: **picos y sonoridad** (`True Peak ≤ -1.0 dBTP` y sonoridad cercana a `-14 LUFS`), **desfase labial** (revisar consonantes *p*, *b*, *t* en inicio, mitad y cierre), **precisión de subtítulos IA** (nombres propios, cifras, tildes y modismos), **zonas seguras** (`9:16` despejado de botones y descripciones) e **integridad visual tras compresión móvil** (degradados, bordes de máscaras IA y ausencia de cuadros negros).
-
-Cuando el volumen de producción es alto, conviene aplicar además la regla de los **ojos frescos**: si acabas de pasar cuatro horas editando la misma pieza, tu cerebro rellena automáticamente las palabras que *cree* haber escrito en los subtítulos y perdona saltos de volumen a los que ya te acostumbraste. Hacer una pausa de diez minutos, levantarte de la silla y regresar a ver el `MP4` en pantalla completa —o pedir a un compañero que revise únicamente el archivo exportado— aumenta de inmediato la detección de errores antes de publicar.
-
-También es crucial revisar cómo se comporta el **primer fotograma** del video. Muchas plataformas usan el segundo `0.0` como miniatura temporal en el feed o en los resultados de búsqueda si no cargas una portada personalizada. Un cuadro negro o un parpadeo a mitad de una transición al inicio resta clics y genera sensación de descuido. En el cierre, verifica que no se haya quedado un efecto de sonido o un clip invisible kilómetros adelante en la línea de tiempo que añada treinta segundos vacíos al final del archivo.
-
-#### 4. Desarrollo de los conceptos principales
-- **Fuera del editor:** Abre el archivo en VLC o QuickTime para ver lo mismo que recibirá tu audiencia.
-- **Medidores reales:** Usa *Loudness Meter* en DaVinci (*Fairlight*) o Premiere Pro; complementa escuchando en bocina de teléfono.
-- **Pasada en silencio y con sonido:** La pasada con audio evalúa mezcla y sincronía; la pasada en silencio confirma que subtítulos y gráficos sostienen el mensaje.
-- **Auditoría de IA:** Revisa máscaras (*Magic Mask*, recorte CapCut) y reencuadres (*Auto Reframe*) en movimientos rápidos.
-- **Inicio y final limpios:** Confirma que no haya cuadros negros iniciales ni segundos vacíos al final.
-- **Ortografía regional y marcas en IA:** Crea un diccionario mental de errores típicos de transcripción automática en tu nicho (acrónimos, apellidos, software en inglés, unidades de medida y precios con decimales).
-- **Prueba con brillo real y modo oscuro:** En un teléfono al 60 % de brillo, los textos gris claro sobre fondo blanco o los rojos saturados sobre negro pierden contraste drásticamente frente a lo que viste en tu monitor de escritorio.
-- **Continuidad de volumen entre escenas:** Verifica que la música no suba de golpe en el corte a *B-roll* ni que un clip de invitado por Zoom suene 10 dB más bajo que la cámara principal.
-
-| Frente de QC | Qué inspeccionar | Criterio de aprobación | Acción si falla |
-| :--- | :--- | :--- | :--- |
-| Audio | *True Peak*, `LUFS`, voz vs. música | `≤ -1.0 dBTP`, voz clara en celular | Limitar/normalizar y reexportar |
-| Sincronía labial | *p*, *b*, *t* en 3 puntos | 0 a ±1 fotograma | Realinear audio y reexportar |
-| Subtítulos IA | Nombres, cifras, ortografía | 0 erratas, lectura cómoda | Corregir pista y reexportar |
-| Zonas seguras `9:16` | Textos, precios, logos, CTA | Libres de interfaz de la app | Reubicar al centro seguro |
-| Imagen y IA | Cuadros negros, *banding*, bordes | Sin *glitches* ni cortes raros | Ajustar máscara o *bitrate* |
-
-#### 5. Ejemplo concreto
-Un creador revisa un tutorial solo dentro de Descript y lo publica directo. Al instante le señalan tres fallos: una marca mal escrita en el subtítulo del segundo 8, el precio tapado por la descripción de Reels y la música demasiado alta en el altavoz del celular. Tres minutos de QC sobre el `MP4` exportado y en borrador móvil habrían corregido todo en una sola reexportación.
-
-#### Profundización aplicada: academia digital en Bogotá con 15–20 clips semanales
-Una academia en Bogotá duplicó su ritmo con subtítulos IA y mejora vocal, pero aparecieron modismos mal transcritos, pequeños desfases tras procesar audio en apps externas y fechas tapadas por el botón *Más información* de Meta Ads. Implantaron un checklist de 5 pasos en 4 minutos (reproducción completa en VLC, prueba en altavoz móvil, lectura crítica de subtítulos, superposición de interfaz real y revisión de degradados en teléfono). Las correcciones tras publicar cayeron drásticamente.
-
-Como refuerzo adicional, cuando un anuncio o clip supera los cinco minutos o incluye cifras sensibles (precios, fechas límite, teléfonos de contacto), asignaron un estado de archivo explícito: `_BORRADOR_QC` pasa a `_APROBADO` únicamente después de marcar los cinco puntos en una hoja compartida. Esa pequeña etiqueta eliminó por completo los envíos accidentales de versiones sin revisar.
-
-#### Matriz comparativa y criterios de decisión: escritorio vs. móvil
-
-| Aspecto auditado | Mejor entorno | Razón práctica |
+| Criterio técnico | Archivo `RAW` / `DNG` | Archivo `JPEG` |
 | :--- | :--- | :--- |
-| Degradados oscuros y bordes IA | Monitor de escritorio | Revela *banding*, ruido y recortes |
-| Picos, clics y respiraciones | Audífonos cerrados | Aísla defectos sutiles |
-| Legibilidad de subtítulos | Teléfono (brillo 60 %) | Tamaño y distancia reales |
-| Zonas seguras e interfaz | Teléfono (modo borrador) | Botones reales de cada app |
-| Balance voz/música | Altavoz del teléfono | Escucha sin audífonos |
+| **Profundidad de color** | `12–14 bits` (`4 096–16 384` niveles/canal) | `8 bits` (`256` niveles/canal) |
+| **Compresión** | Sin pérdida visual (datos crudos del sensor) | Con pérdida irreversible |
+| **Cambio de Balance de Blancos** | Totalmente reversible sin degradación | Limitado; introduce tintes y bandas |
+| **Recuperación de luces/sombras** | Muy alta (`+2` a `+3` pasos en sombras, `~1–2` en luces) | Muy baja; rompe degradados rápido |
+| **Peso aproximado** | `15–50 MB` por toma | `2–8 MB` por toma |
+| **Uso óptimo** | Sesiones importantes, alto contraste, nocturna, portafolio | Registro rápido sin edición o envíos inmediatos |
 
-#### Análisis paso a paso en la práctica: pasada de QC
-1. **Reproduce el `MP4` completo sin pausas** anotando minuto y segundo de cualquier distracción.
-2. **Chequea sincronía labial** al inicio, mitad y cierre (confirma `48 kHz` si hay *drift*).
-3. **Lee cada subtítulo IA** deteniéndote en nombres propios, siglas, porcentajes y precios.
-4. **Valida zonas seguras `9:16`** con plantilla guía y confirmación visual en celular.
-5. **Revisa el primer y último segundo** para evitar cuadros negros o música cortada en seco.
-
-> **Lista rápida de rescate si falla el QC:** no "parches" el archivo exportado metiéndolo en otro editor. Abre siempre el proyecto original, anota los dos o tres minutos exactos con error, corrige todo en una sola vuelta (por ejemplo: limitar el pico de voz, corregir una errata en la pista de subtítulos y mover el CTA unos píxeles hacia arriba) y exporta una única versión limpia numerada (`v02`). Esto ahorra tiempo, conserva la máxima calidad de imagen y evita perder el control de cuál es el archivo definitivo.
-
-#### Reflexión guiada y autochequeo
-Una entrevista suena impecable en tus audífonos de estudio, pero en el celular del cliente "se escucha bajita y golpeada en una parte". ¿Qué omitiste?
-
-**Análisis guiado:** Faltó medir `LUFS` y `True Peak` (mezcla muy baja con un pico aislado que saturó el `AAC`) y faltó escucharla en la bocina integrada del teléfono. Solución: normalizar cerca de `-14 LUFS`, limitar en `-1.0 dBTP` y probar en móvil real.
-
-#### 6. Errores frecuentes o confusiones
-- Revisar solo dentro del programa de edición.
-- Confiar sin leer en subtítulos automáticos de IA.
-- Ignorar los márgenes inferior y derecho en `9:16`.
-- Omitir la prueba en altavoz de celular o los últimos 10 segundos del archivo.
-
-#### 7. Resumen de ideas esenciales
-- El QC se ejecuta siempre sobre el archivo exportado, nunca solo en el *timeline*.
-- Audita audio (`-1.0 dBTP` / `~ -14 LUFS`), sincronía, subtítulos IA, zonas seguras e imagen.
-- Combina escritorio con audífonos y teléfono real en modo borrador.
-
----
-
-### Lección 5.4: Automatización de versiones multiplataforma, *presets* de exportación y empaquetado rápido para entrega profesional
-
-#### 1. Título
-Automatización de versiones multiplataforma, *presets* de exportación y empaquetado rápido para entrega profesional
-
-#### 2. Objetivo
-Construir un sistema de *presets*, colas de render y carpetas estandarizadas para generar y entregar versiones multiplataforma con rapidez y cero errores de archivo.
-
-#### 3. Explicación conceptual completa
-De una sola grabación nacen hoy varias salidas: master `16:9` para YouTube, cápsulas `9:16` para TikTok/Reels/Shorts, anuncio `4:5`, copia limpia sin subtítulos y archivo `.srt` separado. Configurar parámetros a mano cada vez quema tiempo y provoca errores humanos. La solución profesional integra **presets validados** (combinación guardada de códec, *bitrate*, resolución y audio), **colas de render por lotes** (Media Encoder en Premiere o *Render Queue* en DaVinci Resolve) y **empaquetado estandarizado** con carpetas fijas, nomenclatura descriptiva y un resumen breve de entrega.
-
-La verdadera potencia de este sistema aparece cuando lo combinas con **variables dinámicas** y **plantillas de proyecto**. En DaVinci Resolve, desde la página *Deliver*, puedes configurar el nombre de salida para que tome automáticamente el nombre de la línea de tiempo (`%Timeline Name`), la resolución (`%Resolution`) y la fecha, enviando cada formato a su subcarpeta correspondiente sin escribir a mano un solo carácter. En Premiere Pro, puedes duplicar una secuencia maestra `16:9` usando *Auto Reframe Sequence*, ajustar los encuadres donde la IA necesite ayuda y mandar todas las variantes en bloque a **Adobe Media Encoder** mientras sigues trabajando o cierras tu jornada.
-
-Si tu flujo principal nace en **Descript** (ideal para podcasts y cursos hablados), no intentes forzar allí todo el empaquetado complejo si el cliente exige etalonaje o cuatro relaciones de aspecto distintas: realiza el corte ágil por texto y la limpieza vocal en Descript, exporta la línea de tiempo en XML hacia Premiere Pro o DaVinci Resolve y ejecuta el lote final con tus *presets* validados. Así aprovechas lo mejor de cada herramienta sin sacrificar consistencia técnica.
-
-#### 4. Desarrollo de los conceptos principales
-- **Nomenclatura limpia:** `[PROYECTO]_[DESTINO]_[RELACION]_[FPS]_[SUB/CLEAN]_[FECHA].mp4` (sin tildes ni espacios).
-- **Copia limpia (*clean feed*):** Guarda siempre una versión sin subtítulos quemados para traducir con IA o reutilizar en futuras campañas.
-- **Subtítulos `.srt` separados:** Mejoran accesibilidad y SEO en YouTube, LinkedIn y plataformas de cursos.
-- **Reencuadre IA previo al lote:** Revisa visualmente *Auto Reframe* / *Smart Reframe* antes de enviar a la cola.
-- **Resumen breve (`LEEME_ENTREGA.txt`):** Lista archivos, duraciones, formato, confirmación de QC y notas de música.
-- **Portadas y miniaturas integradas en el paquete:** Guarda siempre las portadas en la misma carpeta (`03_PORTADAS`) con el mismo prefijo del video al que corresponden, en formato `JPG` o `PNG` legible y sin superar el peso máximo de la plataforma.
-- **Separación de borradores (`_OLD`):** Cada vez que generes una `v02` por un cambio de último minuto, mueve la `v01` a una subcarpeta `_OLD` para que el equipo de publicación solo vea la versión vigente.
-- **Comprobación de espacio libre en disco:** Antes de lanzar una cola por lotes de 6 a 10 exportaciones, confirma que tu disco destino tenga al menos el doble de espacio libre del peso estimado del lote.
-
-| Herramienta (2026) | *Presets* propios | Automatización por lotes | Mejor uso |
-| :--- | :--- | :--- | :--- |
-| Premiere Pro + Media Encoder | Guardar desde *Exportar* | Cola de secuencias con varios *presets* | Agencias y múltiples formatos |
-| DaVinci Resolve | *Deliver > Create New Preset* | *Render Queue* con variables dinámicas | Color exigente y copias limpias |
-| CapCut escritorio | Ajustes personalizados recientes | Duplicar proyecto por relación | Contenido vertical diario ágil |
-| Descript | Ajustes de composición | Exportación o envío XML a Premiere/DaVinci | Podcasts y video basado en guion |
+- **Opción híbrida (`RAW + JPEG`):** Si estás aprendiendo o un cliente pide ver avances rápidos al momento, dispara en `RAW + JPEG` (disponible en casi todas las cámaras y muchos teléfonos Pro): compartes el `JPEG` solo como referencia y revelas el `RAW` para tu entrega definitiva.
 
 #### 5. Ejemplo concreto
-Un editor de un canal de finanzas tardaba dos horas cada viernes exportando un video `16:9`, cuatro clips `9:16` y un anuncio `4:5`. Al crear cuatro *presets* validados en Media Encoder y una carpeta plantilla, el tiempo activo frente a pantalla bajó a menos de veinte minutos.
 
-#### Profundización aplicada: clínica dental en Monterrey con entregas semanales
-Una clínica con tres sucursales mezclaba versiones aprobadas, borradores y clips con música comercial en pauta pagada. Crearon tres *presets* bloqueados en DaVinci Resolve (`YT_1080_12M`, `REELS_9x16_12M`, `ADS_CLEAN_10M`), carpetas fijas (`01_ORG`, `02_ADS`, `03_PORTADAS`, `04_SRT`), carpeta `_OLD` para descartes y un `LEEME_ENTREGA.txt` que indica qué archivos son aptos para pauta pagada. Desaparecieron los errores de publicación.
+Capturas una iglesia histórica al atardecer con el cielo dorado brillante y la fachada en sombra. Sobre la copia `JPEG`, bajar Altas luces convierte las nubes en gris sucio sin textura y subir Sombras llena la piedra de motas verdosas. Sobre el archivo `RAW`/`DNG` del mismo instante, bajar Altas luces (`-65`) y levantar Sombras (`+45`) recupera limpiamente tanto el dorado de las nubes como la cantera detallada del edificio.
 
-#### Matriz comparativa y criterios de decisión: niveles de paquete
+#### Profundización aplicada: Rescate de una sesión de graduación en exteriores en Puebla
 
-| Nivel | Contenido del paquete | Cuándo usarlo |
-| :--- | :--- | :--- |
-| Mínimo | `1 MP4` final + portada | Publicación propia diaria |
-| Multiplataforma estándar | `16:9` + clips `9:16` + portadas + `.srt` | Canales semanales |
-| Profesional cliente/agencia | Todo lo anterior + copia limpia + `4:5` + `LEEME_ENTREGA.txt` | Clientes, pauta o traducciones IA |
+Un estudiante cubrió la graduación al aire libre de un familiar con togas negras bajo sol fuerte de las 4:00 p. m. Como había activado `RAW` siguiendo el Checklist de 5 Segundos, pudo proteger la piel iluminada y las camisas blancas sin quemar el histograma, sabiendo que las togas negras quedarían un poco oscuras en cámara.
 
-#### Análisis paso a paso en la práctica: sistema de *presets*
-1. **Define tus 3–5 formatos fijos** (YouTube `16:9`, Vertical `9:16`, Anuncio `9:16`/`4:5` y Copia limpia).
-2. **Valida cada *preset* con QC completo** antes de guardarlo con nombre claro.
-3. **Crea una `_PLANTILLA_ENTREGA` de subcarpetas** y duplícala por cada proyecto.
-4. **Carga la cola de render por lotes** verificando rutas y nombres únicos.
-5. **Incluye una nota breve de entrega** con duraciones, subtítulos y estado de QC.
+Al abrir los `RAW` en **Darktable**, levantó suavemente las sombras de las togas, redujo los brillos intensos en el cielo y corrigió un ligero tinte verdoso rebotado del pasto sobre los rostros. Si hubiera disparado únicamente en `JPEG`, las togas se habrían llenado de ruido grisáceo y los rostros habrían quedado manchados.
 
-**Ejemplo real de archivo `LEEME_ENTREGA.txt`:**
-- `PROYECTO:` Campaña Lote Estacional — Q4
-- `01_YOUTUBE_16x9/` -> `CAFE_YT_16x9_24fps_4K_SUB.mp4` (`06:12`) + `CAFE_YT_ES.srt`
-- `02_VERTICAL_9x16/` -> 3 cápsulas `1080×1920`, `30 fps`, `H.264 12 Mbps` (listas para Reels/TikTok/Shorts)
-- `03_ANUNCIOS/` -> 2 cortes de `15 s` (`9:16` y `4:5`) con *Fast Start* y música licenciada para pauta pagada
-- `04_CLEAN/` -> copia maestra `16:9` sin subtítulos quemados
-- `QC:` aprobado en escritorio + audífonos + móvil real (`-14 LUFS`, pico `≤ -1.0 dBTP`).
+#### Caso rápido de diagnóstico: «Mis fotos `RAW` se ven más apagadas que mis `JPEG`»
+
+Es la primera duda de casi todo principiante al activar `RAW`: al abrirlos en pantalla se ven más planos, menos saturados y con menor nitidez que los `JPEG` automáticos del teléfono o cámara. **Motivo:** No es falta de calidad; es la prueba de que el archivo está crudo, sin el contraste ni la saturación prefabricados del fabricante, dejando en tus manos el control total de luz, contraste y color.
+
+#### Análisis paso a paso en la práctica: Cómo activar `RAW/DNG` hoy en tu equipo
+
+1. **En cámara *mirrorless*/DSLR:** Entra a *Menú > Calidad de imagen* y selecciona **`RAW`** (o `RAW + JPEG Fine`).
+2. **En smartphone Android:** Abre la app de Cámara → modo **Pro** → ícono superior **`RAW` / `DNG`** (o usa *Open Camera* activando *Camera2 API > RAW DNG*).
+3. **En iPhone compatible:** Entra a *Configuración > Cámara > Formatos* y activa **Apple ProRAW** (o utiliza una app con captura `DNG`), luego enciende el botón `RAW` en el visor cuando la escena lo amerite.
+4. **Reserva espacio suficiente:** Un viaje o sesión de 100 fotos `RAW` ocupa entre `2` y `4 GB`; limpia memoria antes de salir.
+5. **Recuerda exportar siempre al terminar:** Comparte `JPEG sRGB` revelados, nunca los archivos `RAW` sin procesar.
 
 #### Reflexión guiada y autochequeo
-Un cliente pide de urgencia YouTube `16:9`, Reels `9:16`, anuncio `4:5`, copia limpia para Brasil y `.srt` en español. ¿Qué riesgo corres sin *presets* y cómo lo evitas?
 
-**Análisis guiado:** El riesgo es el error por fatiga (pistas mal apagadas, relación errónea o archivos sobrescritos). Se evita cargando las cinco salidas en cola con *presets* prevalidados, subcarpetas separadas y nombres explícitos antes de iniciar el lote.
+**Pregunta:** Fotografiaste un paisaje en `RAW`, pero el cielo quedó completamente cortado fuera del límite derecho del histograma (`+3 EV` sobreexpuesto). ¿El formato `RAW` podrá reconstruir las nubes que había en esa zona?
+
+**Análisis guiado:** **No.** Cuando un píxel alcanza la saturación absoluta del sensor (blanco puro `255` en los tres canales), no existe información registrada que recuperar. `RAW` ofrece enorme margen en zonas cercanas al límite, pero **nunca sustituye una buena medición de exposición** protegiendo altas luces en cámara.
 
 #### 6. Errores frecuentes o confusiones
-- Nombrar archivos como `final.mp4`, `final_final.mp4` o `final_ok.mp4`.
-- No guardar copia limpia sin subtítulos quemados.
-- Dejar borradores viejos mezclados con versiones aprobadas.
-- Lanzar una cola larga sin verificar espacio libre en disco.
+
+- **Mito:** «Disparar en `RAW` arregla fotos movidas o fuera de foco». **Realidad:** `RAW` maximiza luz, color y rango dinámico, pero nunca reemplaza nitidez óptica ni velocidad segura.
+- **Mito:** «El `RAW` se sube directamente a Instagram o WhatsApp». **Realidad:** Es tu negativo maestro; siempre debes revelarlo y exportarlo en `JPEG sRGB`.
+- **Mito:** «Todos los `RAW` son iguales y se abren en cualquier programa viejo». **Realidad:** Cada marca usa su extensión (`.CR3`, `.NEF`, `.ARW`) y conviene mantener actualizado tu revelador (Lightroom, Darktable o Adobe DNG Converter gratuito).
 
 #### 7. Resumen de ideas esenciales
-- Los *presets* validados garantizan consistencia y ahorran decisiones repetitivas.
-- Las colas por lotes automatizan múltiples formatos en una sola tanda.
-- Nomenclatura limpia, copia limpia, `.srt` aparte y un breve `LEEME_ENTREGA.txt` profesionalizan cada entrega.
+
+- `RAW/DNG` guarda `12–14 bits` sin compresión destructiva, multiplicando el margen de recuperación de luces, sombras y Balance de Blancos.
+- Un `RAW` luce plano al inicio porque espera tus decisiones editoriales de revelado.
+- Activa `RAW` en toda sesión relevante y protégelo siempre con exposición sin altas luces quemadas.
 
 ---
 
-### Cuadro comparativo de referencia
+### Lección 5.2: Flujo de revelado no destructivo: Lightroom, Darktable y Snapseed
 
-| Eje técnico | Estándar recomendado | Riesgo si se omite | Herramientas 2026 |
+#### 1. Título
+
+Flujo de revelado no destructivo: Lightroom, Darktable y Snapseed
+
+#### 2. Objetivo
+
+Ejecutar una secuencia lógica y universal de revelado base (geometría, balance de blancos, exposición, rango tonal y curva) aplicable en cualquier revelador de escritorio o móvil.
+
+#### 3. Explicación conceptual completa
+
+El principal obstáculo al aprender revelado digital es el desorden: mover primero saturación, luego probar diez *presets*, después tocar contraste y terminar con colores irreales. Todo revelador serio —**Adobe Lightroom**, **Darktable** (gratuito, código abierto y de nivel profesional) y **Snapseed** (gratuito en móvil con motor `RAW/DNG`)— responde a la misma **secuencia lógica de cinco pasos**:
+
+1. **Correcciones ópticas y geometría:** Activa el perfil de lente (corrige viñeteado y distorsión de barril) y elimina aberración cromática (halos morados/verdes en bordes de alto contraste). Nivela el horizonte con precisión y ajusta el recorte solo si es estrictamente necesario.
+2. **Balance de Blancos (`Temperatura` y `Matiz`):** Usa el cuentagotas sobre un gris/blanco neutro real o ajusta manualmente hasta que blancos y tonos de piel luzcan fieles sin dominantes.
+3. **Exposición y recuperación de rango:** Ajusta **Exposición** guiándote por los medios tonos (especialmente el rostro o sujeto principal). Baja **Altas luces** para recuperar detalle en zonas luminosas y levanta **Sombras** con moderación para revelar textura sin aplanar la foto.
+4. **Anclaje de punto blanco y punto negro:** Ajusta **Blancos** y **Negros** observando el histograma para que la fotografía tenga riqueza y contraste real sin quemar ni empastar extremos.
+5. **Curva de tonos (Curva en «S» suave):** Eleva sutilmente el cuarto superior (luces) y baja apenas el cuarto inferior (sombras) para añadir profundidad tridimensional mucho más refinada que empujar el deslizador bruto de Contraste.
+
+#### 4. Desarrollo de los conceptos principales
+
+| Paso del flujo | En **Lightroom / Lr Mobile** | En **Darktable** (gratuito) | En **Snapseed** (móvil gratuito) |
 | :--- | :--- | :--- | :--- |
-| Contenedor y códec | `MP4` + `H.264`/`H.265` + `AAC 48 kHz` | Incompatibilidad o desfase | CapCut, DaVinci, Premiere, Descript |
-| Resolución y `fps` | Igualar origen (`24/30/60`); `Rec. 709` | Microsaltos o color lavado | Todas |
-| *Bitrate* | Vertical `10–15`; Ads `8–12`; YT 4K `35–45 Mbps` | Macrobloques o recompresión | Media Encoder, DaVinci, CapCut |
-| QC final | Archivo exportado + escritorio + móvil (`-1.0 dBTP`) | Picos, erratas IA, texto tapado | VLC, Fairlight/Premiere, móvil |
-| Empaquetado | *Presets*, lotes, `.srt`, copia limpia | Errores de versión y retrabajo | Media Encoder, *Render Queue*, nube |
+| **1. Óptica / Nivel** | Correcciones de lente + Recortar | Corrección de lente + Rotar y perspectiva | Recortar + Rotar / Perspectiva |
+| **2. Color neutro** | Temperatura + Matiz | Calibración de color / Balance de blancos | Balance de blancos (`RAW` / Ajustar) |
+| **3. Luz y tono** | Exposición, Altas luces, Sombras, Blancos, Negros | Exposición + Fílmico RGB / Sigmoid | Revelado `RAW` + Mejorar foto |
+| **4. Contraste fino** | Curva de tonos (S sutil) | Curva tonal / Ecualizador de tonos | Curvas (RGB) |
+
+- **La regla del `70 %` (antídoto contra la sobre-edición):** Al terminar de revelar, descansa la vista `30 segundos`, pulsa la tecla de comparación «antes y después» y reduce un `20–30 %` cualquier deslizador agresivo. La vista se acostumbra rápidamente al exceso de contraste y saturación.
+- **Revelado por lotes coherente:** Revela una foto representativa de la escena y sincroniza únicamente ajustes base (perfil de lente, WB, curva, estilo) hacia el resto de tomas bajo la misma luz para sostener unidad de serie en minutos.
+
+#### 5. Ejemplo concreto
+
+Abres un archivo `.DNG` capturado con tu celular en un mercado artesanal dentro de **Snapseed** (o un `.ARW` de cámara en **Darktable**). En menos de tres minutos: enderezas el horizonte `1.1°`, neutralizas un ligero tinte frío fijando Balance de Blancos diurno, bajas Altas luces `-50` para rescatar la textura del toldo blanco, subes Sombras `+30` para iluminar limpiamente el rostro del artesano, fijas Negros en `-12` para devolver contraste y trazas una curva en S delicada. La foto respira naturalidad y profundidad.
+
+#### Profundización aplicada: Migración a software gratuito sin perder calidad profesional
+
+Un fotógrafo aficionado en Veracruz pensaba que no podía revelar profesionalmente sus `RAW` porque no deseaba pagar suscripciones mensuales. Instaló **Darktable** en su laptop (y **Snapseed** en su teléfono para pruebas rápidas en campo).
+
+Al aplicar exactamente la secuencia universal de cinco pasos —usando *Exposición*, *Calibración de color*, *Sigmoid/Fílmico RGB* y *Ecualizador de tonos*— logró revelados indistinguibles de un flujo comercial, comprobando que el resultado depende de **entender luz y color**, no del precio del software.
+
+#### Caso rápido de diagnóstico: Aspecto plano artificial («efecto HDR antiguo»)
+
+Abres un retrato en exterior y empujas por costumbre `Altas luces -100` y `Sombras +100`. De inmediato aparecen halos grisáceos alrededor del cabello y el rostro pierde por completo volumen tridimensional. **Solución:** Devuelve ambos deslizadores hacia valores moderados (`Altas luces -35` a `-60`, `Sombras +20` a `+40`) y restablece el punto **Negro** (`-10` a `-20`) mirando el histograma para recuperar sombras limpias y profundidad real.
+
+#### Análisis paso a paso en la práctica: Revela tu primer `RAW` en 5 minutos
+
+1. **Ajusta el brillo de tu pantalla al `50–65 %`** en una habitación con luz normal (nunca al `100 %` a oscuras).
+2. **Activa corrección de lente y endereza horizontes/verticales.**
+3. **Neutraliza Balance de Blancos** antes de tocar cualquier otro color.
+4. **Equilibra Exposición, Luces, Sombras, Blancos y Negros** guiándote por el histograma.
+5. **Añade curva en S sutil**, descansa la vista 20 segundos y compara el antes/después aplicando la regla del `70 %`.
+
+#### Reflexión guiada y autochequeo
+
+**Pregunta:** Revelaste diez fotos de noche en un cuarto totalmente a oscuras con el brillo de tu monitor al `100 %`. Al enviarlas por celular a un cliente te dice que todas se ven demasiado oscuras. ¿Por qué pasó y cómo lo evitas?
+
+**Análisis guiado:** Un monitor al `100 %` de brillo en un cuarto oscuro hace que tu ojo perciba brillante una fotografía que en realidad está subexpuesta `-1` a `-1.5 EV`. Trabaja con luz ambiental moderada, brillo de pantalla alrededor del `50–60 %` y **valida siempre la luminosidad con el histograma**.
+
+#### 6. Errores frecuentes o confusiones
+
+- **Mito:** «Aplicar un *preset* popular al principio arregla una foto mal expuesta». **Realidad:** Los *presets* asumen exposición y Balance de Blancos ya equilibrados; aplicarlos primero multiplica cualquier defecto técnico.
+- **Mito:** «Un software gratuito como Darktable o Snapseed limita el resultado final». **Realidad:** Ambos operan sobre datos `RAW/DNG` reales de forma no destructiva con calidad plenamente profesional.
+- **Mito:** «Mientras más deslizadores mueva, más profesional es el revelado». **Realidad:** Los mejores revelados mueven pocos controles con precisión quirúrgica.
+
+#### 7. Resumen de ideas esenciales
+
+- Respeta siempre la secuencia: óptica/horizonte → WB → exposición/tono → blancos/negros → curva en S.
+- El flujo es 100 % transferible entre Lightroom, Darktable gratuito y Snapseed móvil.
+- Aplica la regla del `70 %` y controla el brillo del monitor guiándote por el histograma.
+
+---
+
+### Lección 5.3: Color (HSL), tonos de piel, reducción de ruido y enfoque selectivo
+
+#### 1. Título
+
+Color (HSL), tonos de piel, reducción de ruido y enfoque selectivo
+
+#### 2. Objetivo
+
+Modular colores por canal sin distorsionar la piel humana, equilibrar reducción de ruido preservando texturas orgánicas y aplicar nitidez localizada únicamente en bordes importantes.
+
+#### 3. Explicación conceptual completa
+
+Con la luz y el contraste resueltos, llega el refinamiento fino de color y textura. En vez de empujar el deslizador de **Saturación** global (que infla todos los canales por igual, quema rojos/amarillos y vuelve anaranjada la piel), utiliza dos herramientas precisas:
+
+1. **Intensidad (*Vibrance*):** Eleva progresivamente los colores más apagados mientras protege automáticamente los tonos ya saturados y la piel humana.
+2. **Panel HSL (Matiz / *Hue*, Saturación y Luminancia):** Controla independientemente ocho familias cromáticas (`Rojo, Naranja, Amarillo, Verde, Aguamarina, Azul, Púrpura, Magenta`).
+   - **Tono de piel natural:** Reside fundamentalmente en el canal **Naranja** (con apoyo menor en Rojo y Amarillo). Si una piel luce muy intensa o rojiza, bajar ligeramente la *Saturación del Naranja* (`-5` a `-15`) y elevar suavemente su *Luminancia* (`+5` a `+15`) devuelve luminosidad y salud natural sin tocar el fondo.
+   - **Cielos y follaje elegantes:** Bajar un poco la *Saturación del Verde* (`-15`) evita verdes neón artificiales; bajar la *Luminancia del Azul* (`-10` a `-20`) profundiza un cielo claro al instante.
+
+En **Reducción de ruido**, distingue siempre ambos canales:
+- **Ruido de color (motas moradas y verdes):** Límpialo casi totalmente (`~25` en Lightroom o eliminación cromática en Darktable); despeja las sombras sin sacrificar nitidez.
+- **Ruido de luminancia (grano fino tipo película):** Modéralo con cautela (`10–35` según ISO). Llevarlo a extremos borra poros, pestañas y tramas de tela produciendo un acabado plástico artificial.
+
+Para el **Enfoque (Nitidez)**, usa siempre el control de **Máscara (*Masking*)**: al deslizarlo hacia la derecha (`60–85` en retratos, previsualizando con `Alt`/`Option` en Lightroom), la nitidez actúa **exclusivamente sobre bordes nítidos** (ojos, labios, líneas arquitectónicas) y deja intactos el cielo, la piel lisa y el *bokeh* sin amplificar grano.
+
+#### 4. Desarrollo de los conceptos principales
+
+| Control de refinamiento | Para qué sirve | Rango seguro habitual | Efecto si se exagera |
+| :--- | :--- | :---: | :--- |
+| **Intensidad (*Vibrance*)** | Revitaliza tonos apagados cuidando piel | `+10` a `+25` | Colores sobrecargados poco creíbles |
+| **HSL — Canal Naranja** | Refina calidez y brillo de la piel | Sat `-10..0` · Lum `0..+15` | Piel grisácea (muy bajo) o radiactiva (muy alto) |
+| **Ruido de color vs. Luminancia** | Limpia motas cromáticas y grano alto | Color `20–30` · Lum `10–35` | Texturas derretidas tipo «cera» o acuarela |
+| **Enfoque + Máscara** | Afila contornos sin granular fondos | Enfoque `35–55` · Máscara `60–85` | Halos blancos duros y ruido en el *bokeh* |
+
+- **Claridad / Textura con criterio:** Evita subir *Claridad* sobre retratos (endurece ojeras y arrugas); úsala con mesura (`+10` a `+20`) en arquitectura, madera, paisajes o producto rústico.
+- **Reducción de ruido con IA (cuando está disponible):** Herramientas modernas sobre `RAW` (*Denoise IA* en Lightroom o perfiles avanzados de Darktable) rescatan sorprendentemente tomas de `ISO 6400`, siempre que se apliquen a intensidad moderada (`30–50 %`) para conservar microtextura orgánica.
+
+#### 5. Ejemplo concreto
+
+Revelas un retrato nocturno tomado a `ISO 3200` frente a luces de calle. Las sombras presentan motas verdes/magenta y la piel absorbió un exceso de rojo. Aplicas reducción de **ruido de color (`25`)**, **luminancia moderada (`22`)** para mantener textura de cejas y suéter, suavizas el canal **Naranja** en HSL (`Saturación -8`, `Luminancia +8`), y aplicas **Enfoque (`45`) con Máscara (`75`)** para afilar únicamente los ojos dejando el fondo nocturno cremoso y limpio.
+
+#### Profundización aplicada: Armonía de color en fotografía de naturaleza y retrato exterior
+
+Un fotógrafo de retratos en parques notaba que sus fotos siempre lucían «chillonas» aunque el rostro estuviera bien iluminado. Al revisar en HSL descubrió que el césped y los árboles bajo sol lateral producían un verde amarillento muy saturado que competía visualmente con la cara del retratado.
+
+Bastó reducir la *Saturación del Verde* (`-20`) y desplazar ligeramente el *Matiz del Amarillo/Verde* hacia un tono bosque más sobrio en HSL: instantáneamente el rostro recobró todo el protagonismo y toda la serie adquirió una paleta editorial coherente.
+
+#### Caso rápido de diagnóstico: Retrato con rostro «de cera» y sin poros
+
+Aplicaste `Reducción de luminancia +85` y `Claridad -40` en un retrato a `ISO 1600` intentando suavizar el grano. El resultado eliminó cejas, pestañas y textura real de la piel haciendo que la persona parezca una figura de plástico. **Corrección:** Mantén *Claridad* cerca de `0`, reduce *Luminancia* a `20–30` y acepta un micro-grano fino: el grano monocromático sutil se percibe natural y cinematográfico en pantalla e impresión.
+
+#### Análisis paso a paso en la práctica: Pulido de color y detalle en 4 pasos
+
+1. **Prefiere *Intensidad* (`+10` a `+20`)** en vez de *Saturación* global.
+2. **Audita piel, cielo y vegetación en HSL:** ajusta sutilmente Naranja (piel), Azul (cielo) y Verde (follaje).
+3. **Zoom al `100 %` en sombras para ruido:** limpia ruido de color primero y dosifica luminancia hasta conservar textura real.
+4. **Aplica Enfoque con Máscara alta (`60–85`)** revisando que los bordes se vean limpios sin halos blancos.
+
+#### Reflexión guiada y autochequeo
+
+**Pregunta:** En un retrato con fondo de cielo azul claro y ojos muy nítidos, subiste el Enfoque a `+70` dejando la Máscara en `0`. Al ampliar el cielo ves mucho grano artificial. ¿Qué único deslizador corrige el cielo sin quitar nitidez a los ojos?
+
+**Análisis guiado:** Sube la **Máscara (*Masking*)** del panel de Enfoque hacia `65–80`. Así el algoritmo desactiva la nitidez sobre el cielo liso y la mantiene exclusivamente sobre los contornos contrastados de ojos, pestañas y cabello.
+
+#### 6. Errores frecuentes o confusiones
+
+- **Mito:** «Subir saturación `+50` hace las fotos más impactantes». **Realidad:** Satura canales al extremo, rompe degradados en pétalos/cielos y produce pieles anaranjadas artificiales.
+- **Mito:** «El objetivo de la reducción de ruido es dejar `0 %` grano». **Realidad:** Eliminar todo el grano borra el detalle fino; el objetivo es eliminar motas de color y suavizar el grano sin perder realismo.
+- **Mito:** «La *Claridad* siempre da más nitidez». **Realidad:** *Claridad* aumenta el contraste de tonos medios (microcontraste) y suele generar halos oscuros si se abusa.
+
+#### 7. Resumen de ideas esenciales
+
+- Usa *Intensidad* y **HSL** (cuidando siempre el canal Naranja en retratos) en lugar de saturación global bruta.
+- Elimina ruido de color, dosifica el ruido de luminancia y conserva microtextura orgánica.
+- Combina siempre Enfoque moderado con una **Máscara** adecuada para proteger cielos y *bokeh*.
+
+---
+
+### Lección 5.4: Exportación óptima para Instagram/Web vs. Impresión (`sRGB` y `300 PPI`)
+
+#### 1. Título
+
+Exportación óptima para Instagram/Web vs. Impresión (`sRGB` y `300 PPI`)
+
+#### 2. Objetivo
+
+Configurar perfiles de color, dimensiones en píxeles, resolución `PPI` y nitidez de salida para garantizar fidelidad cromática y máxima nitidez tanto en plataformas digitales como en papel impreso.
+
+#### 3. Explicación conceptual completa
+
+Uno de los fallos técnicos más frustrantes ocurre al final del proceso: revelas durante veinte minutos una foto impecable, pero al publicarla en Instagram o enviarla a un cliente los colores aparecen lavados y verdosos, o los bordes se pixelan por recompresión agresiva. Casi siempre la causa reside en dos parámetros de exportación mal configurados: **el espacio de color** y **las dimensiones en píxeles**.
+
+1. **Espacio de color (`sRGB` obligatorio para pantallas y web):** Aunque los reveladores trabajen internamente en espacios amplios (`ProPhoto RGB` o `Adobe RGB`), los navegadores web, aplicaciones móviles y redes sociales interpretan **`sRGB`**. Exportar en `Adobe RGB` o `ProPhoto RGB` para publicar en internet provoca que las plataformas ignoren el perfil y muestren colores apagados y pieles grises.
+2. **Dimensiones controladas para Instagram y Web:** Subir archivos enormes de `6000 × 4000 px` obliga al servidor de Instagram a reescalar agresivamente tu foto, degradando nitidez. Redimensionar tú mismo en exportación —**`1080 × 1350 px` (`4:5` vertical)** para Instagram (máxima visibilidad en pantalla móvil) o **`2048 px` en el borde largo** para portafolios web y Facebook— con calidad `80–85 %` y enfoque moderado para pantalla conserva todo el detalle limpio.
+3. **Exportación para impresión fotográfica:** Aquí **nunca** reduzcas dimensiones. Exporta a **resolución nativa completa**, fija **`300 PPI`** (píxeles por pulgada, estándar de nitidez a distancia de lectura; gran formato visto de lejos tolera `150–240 PPI`), en `JPEG` calidad `95–100 %` o `TIFF 16 bits` según pida la imprenta, usando perfil `sRGB` o el **perfil ICC específico** entregado por el laboratorio.
+
+#### 4. Desarrollo de los conceptos principales
+
+| Parámetro de exportación | Instagram (`4:5` vertical) | Web / Portafolio / Galería | Impresión fotográfica profesional |
+| :--- | :--- | :--- | :--- |
+| **Formato** | `JPEG` | `JPEG` (o `WebP` en web) | `JPEG (95–100 %)` o `TIFF 16 bits` |
+| **Espacio de color** | **`sRGB`** (obligatorio) | **`sRGB`** (obligatorio) | **`sRGB`** o perfil `ICC` del laboratorio |
+| **Dimensiones en píxeles** | `1080 × 1350 px` (`4:5`) o `1080 × 1080 px` | `2048 px` en el borde largo | Resolución nativa completa (sin reducir) |
+| **Resolución (`PPI`)** | No afecta en pantalla (`72–96`) | No afecta en pantalla (`72–96`) | **`300 PPI`** (gran formato: `150–240 PPI`) |
+| **Calidad / Compresión** | `80–85 %` | `80–85 %` | `95–100 %` (o sin compresión en TIFF) |
+| **Enfoque de salida** | Pantalla · Estándar | Pantalla · Estándar | Papel brillo o mate · Estándar/Alto |
+
+- **Diferencia clara entre píxeles y `PPI`:** En una pantalla digital **solo importan las dimensiones en píxeles** (`1080 × 1350 px`); una foto de `1080 px` a `72 PPI` y otra de `1080 px` a `300 PPI` son idénticas en web. `PPI` únicamente indica a la impresora cuántos píxeles empaquetar por cada pulgada física de papel.
+
+#### 5. Ejemplo concreto
+
+Al terminar de revelar una serie de 6 retratos en **Lightroom** o **Darktable**, guardas dos *presets* de exportación reutilizables:
+- **`01_WEB_IG_sRGB`:** `JPEG`, **`sRGB`**, `1080 px` ancho (`4:5`) o `2048 px` borde largo, calidad `85 %`, enfoque para pantalla estándar, metadatos de copyright incluidos.
+- **`02_PRINT_300PPI`:** `JPEG` calidad `100 %` (o `TIFF`), tamaño original sin reducir, **`300 PPI`**, enfoque para papel mate/brillo.
+Con dos clics entregas siempre resultados fieles sin volver a memorizar ajustes.
+
+#### Profundización aplicada: Solución al problema de «colores apagados en Instagram»
+
+Una fotógrafa de moda en Guadalajara exportaba sus editoriales en `Adobe RGB` pensando que «como tiene más colores se verá mejor en Instagram». Cada vez que subía una sesión, los rojos intensos se veían opacos y los rostros perdían calidez respecto a su monitor.
+
+Al cambiar únicamente el espacio de color de salida a **`sRGB`** y fijar el borde largo en `1080 px` (`4:5`, `85 %`), los colores publicados coincidieron fielmente con su pantalla desde la primera prueba y la compresión de la red dejó de suavizar los detalles de las telas.
+
+#### Caso rápido de diagnóstico: Entrega a cliente que se ve borrosa por mensajería
+
+Enviaste tus fotos impecables de `2048 px` a un cliente usando el envío normal de fotos de un chat móvil; la app recomprimió los archivos a `~120 KB` llenando los degradados de cuadros pixelados. **Solución:** Comparte entregas finales siempre por enlace de galería web, carpeta en la nube (`Drive`/`Dropbox`) o enviándolas como **Archivo / Documento** sin compresión.
+
+#### Análisis paso a paso en la práctica: Crea tus 2 *presets* permanentes de exportación
+
+1. **Abre el cuadro de Exportar** en Lightroom o Darktable (o ajustes de exportación en Snapseed).
+2. **Crea el preset Web/Redes:** Formato `JPEG`, Calidad `85 %`, Espacio **`sRGB`**, Redimensionar borde largo `2048 px` (o `1080 px` ancho para Instagram `4:5`), Enfoque Pantalla Estándar.
+3. **Crea el preset Impresión:** Formato `JPEG 100 %` (o `TIFF`), sin redimensionar, **`300 PPI`**, espacio `sRGB` (o perfil ICC de imprenta), Enfoque Papel Estándar.
+4. **Configura la inclusión de metadatos `IPTC` de autoría** en ambos presets (manteniendo fuera datos privados como coordenadas GPS domésticas si no son necesarias).
+5. **Prueba visual:** Abre la copia exportada en tu teléfono y verifica color y nitidez antes de entregar o publicar.
+
+#### Reflexión guiada y autochequeo
+
+**Pregunta:** Un cliente quiere imprimir un retrato tuyo de `6000 × 4000 px` en un cuadro de `50 × 33 cm` (`~20 × 13 pulgadas`). ¿Cuántos `PPI` reales entrega ese archivo sin interpolar y es suficiente para impresión de galería?
+
+**Análisis guiado:** `6000 px / 20 pulgadas = 300 PPI` exactos (`4000 / 13.3 = 300 PPI`). Entrega exactamente el estándar profesional de **`300 PPI`** para impresión fotográfica de alta calidad sin necesidad de inventar píxeles.
+
+#### 6. Errores frecuentes o confusiones
+
+- **Mito:** «Exportar a `ProPhoto RGB` da mejores colores en internet». **Realidad:** Provoca desplazamiento cromático y colores deslavados en navegadores y redes; web y redes exigen **`sRGB`**.
+- **Mito:** «Cambiar `72 PPI` a `300 PPI` mejora la nitidez de una foto en Instagram». **Realidad:** En web solo importan las dimensiones en píxeles; `PPI` afecta exclusivamente a la impresión física.
+- **Mito:** «Exportar en `JPEG` calidad `100 %` a `6000 px` se ve mejor en redes que `85 %` a `1080–2048 px`». **Realidad:** El archivo pesado dispara la recompresión automática agresiva de la plataforma, perdiendo más nitidez que un archivo optimizado por ti.
+
+#### 7. Resumen de ideas esenciales
+
+- Exporta siempre en **`sRGB`** para cualquier destino web, red social o dispositivo móvil.
+- Controla tú mismo el tamaño para redes (`1080 × 1350 px` en `4:5` / `2048 px` web, calidad `80–85 %`).
+- Para impresión conserva tamaño nativo completo a **`300 PPI`** y consulta el perfil ICC del laboratorio si imprimes gran formato.
+
+---
+
+### Cuadro comparativo de referencia (Módulo 5)
+
+| Fase de revelado | Herramienta clave | Meta visual | Límite de seguridad |
+| :--- | :--- | :--- | :--- |
+| **Captura base** | `RAW` / `DNG` (`12–14 bits`) | Máximo rango dinámico | No quemar altas luces extremas |
+| **Tono y luz** | WB, Exposición, Curva S | Blancos neutros y volumen | Evitar `Sombras +100` tipo *HDR* |
+| **Color y detalle** | HSL (Naranja), Ruido, Máscara | Piel natural y bordes nítidos | No plastificar con reducción excesiva |
+| **Salida técnica** | `sRGB` Web vs. `300 PPI` Print | Fidelidad exacta en destino | Jamás subir `ProPhoto RGB` a redes |
+
+---
+
+### Micro-ejercicio práctico (10–15 minutos): Revelado limpio de 1 archivo `RAW/DNG`
+
+**Objetivo:** Aplicar el flujo completo de 5 pasos + exportación `sRGB` en la herramienta que ya tengas disponible (**Lightroom**, **Darktable** gratuito o **Snapseed** móvil).
+
+1. **Abre tu `RAW/DNG` (1 min):** Elige una fotografía propia tomada en los Módulos 1–4 con buen contraste (ventana, exterior o nocturna).
+2. **Aplica los 5 pasos en orden (8 min):**
+   - Nivela horizonte y activa corrección de lente.
+   - Ajusta Balance de Blancos hasta lograr tonos neutros reales.
+   - Equilibra Exposición, baja Altas luces si hay zonas muy claras, levanta ligeramente Sombras y define punto negro/blanco mirando el histograma.
+   - Traza una curva en S sutil y refina 1 o 2 colores en HSL (cuidando el canal Naranja si hay piel).
+   - Limpia ruido de color, dosifica luminancia y aplica nitidez moderada con máscara en bordes.
+3. **Regla del `70 %` + Exportación (4 min):** Descansa la vista 20 segundos, compara el antes/después (reduce `20 %` cualquier ajuste exagerado) y exporta dos copias: una **`sRGB` `2048 px`** (calidad `85 %`) para web y otra **`1080 × 1350 px` `sRGB`** para móvil.
+
+---
 
 ## E. Evaluación del módulo
 
 ### Pregunta 1
-Un curso grabado en `1080p 30 fps` con micrófono a `48 kHz` debe abrir sin fallos en equipos de oficina antiguos, navegadores y móviles. ¿Qué ajuste eliges?
-- A) `MP4`, `H.264`, `AAC 48 kHz`, `30 fps`
-- B) `MOV`, `ProRes 422`, `44.1 kHz`, `60 fps`
-- C) `MKV`, `H.265` 10 bits, `MP3`, `24 fps`
-- D) `MP4`, `H.265` 12 bits, `44.1 kHz`, `60 fps`
+¿Cuál es la ventaja técnica decisiva de disparar en formato `RAW`/`DNG` (`12–14 bits`) frente a `JPEG` (`8 bits`) en escenas de alto contraste?
 
-**Respuesta correcta:** A
-**Retroalimentación:** `MP4` + `H.264` + `AAC 48 kHz` respetando `30 fps` garantiza compatibilidad universal sin peso extra ni alteración de cadencia.
+- A) Los archivos `RAW` ocupan menos espacio en la tarjeta de memoria que los `JPEG`.
+- B) `RAW` conserva miles de niveles tonales adicionales por canal que permiten recuperar altas luces, levantar sombras y corregir el Balance de Blancos sin bandas ni degradación.
+- C) `RAW` se publica directamente en Instagram sin necesidad de exportar.
+- D) `RAW` enfoca automáticamente sujetos desenfocados.
+
+**Respuesta correcta:** B
+**Retroalimentación:** La mayor profundidad de bits y ausencia de compresión destructiva convierten al `RAW` en un negativo digital con amplio margen de recuperación.
 
 ### Pregunta 2
-Un editor exporta un Reel `1080 × 1920` a `CBR 65 Mbps`, tarda mucho en subir y pierde nitidez en el feed. ¿Cuál es la causa más probable?
-- A) TikTok e Instagram rechazan `MP4` mayores de 30 s.
-- B) El audio debe bajarse a `64 kbps`.
-- C) Todo video vertical exige `60 fps` y `CBR 80 Mbps`.
-- D) Un *bitrate* excesivo para `1080p` vertical suele activar recompresión agresiva sin mejorar la imagen frente a `10–15 Mbps`.
+En un flujo profesional de revelado no destructivo, ¿cuál es el orden más lógico para trabajar una fotografía?
 
-**Respuesta correcta:** D
-**Retroalimentación:** El exceso de *bitrate* en vertical no evita la transcodificación; trabajar en `10–15 Mbps` VBR logra mejor equilibrio.
+- A) Aplicar primero un filtro creativo de color, luego subir saturación y al final corregir el horizonte y la exposición.
+- B) Corrección óptica/horizonte → Balance de Blancos → Exposición y rango tonal (luces/sombras/blancos/negros) → Curva y HSL → Ruido y enfoque.
+- C) Exportar primero a `JPEG` pequeño y revelar sobre esa copia reducida.
+- D) Subir `Sombras +100` y `Altas luces -100` como primer paso obligatorio.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Corregir primero geometría, color neutro y exposición base evita distorsionar colores y garantiza que los ajustes finos posteriores respondan con precisión.
 
 ### Pregunta 3
-Para subir un documental SDR en `4K` a `24 fps` a YouTube `16:9`, ¿qué rango orientativo recomienda la guía oficial de YouTube?
-- A) `4–6 Mbps`
-- B) `8–10 Mbps`
-- C) `35–45 Mbps`
-- D) `120–150 Mbps`
+Al revelar un retrato ves que la piel del rostro quedó ligeramente rojiza y demasiado saturada, pero te gusta el resto de los colores de la ropa y el fondo. ¿Qué ajuste puntual resuelve el problema?
 
-**Respuesta correcta:** C
-**Retroalimentación:** La ayuda oficial de YouTube sitúa el rango recomendado para SDR `4K` (`24–30 fps`) en `35–45 Mbps`.
+- A) Bajar la saturación global a `-60` dejando toda la imagen casi gris.
+- B) Ajustar selectivamente en el panel **HSL** el canal **Naranja** (y ligeramente **Rojo**), reduciendo un poco su saturación y ajustando su luminancia.
+- C) Subir la *Claridad* a `+80`.
+- D) Cambiar el espacio de color de salida a `ProPhoto RGB`.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Los tonos de piel humana residen principalmente en el canal Naranja; refinarlo en HSL corrige el rostro sin apagar los demás colores de la escena.
 
 ### Pregunta 4
-Durante el QC notas desfase labial progresivo al final de una entrevista procesada con limpieza de voz IA. ¿Qué debes hacer?
-- A) Verificar `48 kHz` y tasa de cuadros coincidente, realinear en el editor y reexportar.
-- B) Publicarla igual y aclararlo en comentarios.
-- C) Subir la música para disimular el retraso.
-- D) Reexportar el mismo `MP4` dos veces en `H.265`.
+Tras subir tus retratos revelados a Instagram notas que los colores se ven apagados y distintos a como lucían en tu editor. ¿Cuál es la causa más frecuente?
 
-**Respuesta correcta:** A
-**Retroalimentación:** El desfase progresivo suele provenir de frecuencias de muestreo distintas; se corrige en el proyecto original antes de reexportar.
+- A) Haber exportado en `sRGB` a `1080 px`.
+- B) Haber exportado en un espacio de color amplio como `Adobe RGB` o `ProPhoto RGB` en lugar de **`sRGB`**.
+- C) Haber activado la corrección de perfil de lente.
+- D) Haber usado revelado no destructivo.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Las redes sociales y navegadores estándar esperan **`sRGB`**; otros espacios de color sin conversión adecuada sufren desplazamiento y pérdida de saturación.
 
 ### Pregunta 5
-Al revisar un `9:16` en borrador de Instagram, la descripción inferior tapa el precio de oferta. ¿Qué falló?
-- A) El espacio de color `Rec. 709`.
-- B) Las zonas seguras (*safe zones*) verticales.
-- C) El escaneo progresivo.
-- D) La distancia de *keyframe*.
+En una fotografía tomada a `ISO 3200`, ¿qué combinación de reducción de ruido conserva el mejor aspecto natural?
+
+- A) Llevar la reducción de luminancia al `100 %` aunque la piel quede completamente plástica.
+- B) Limpiar eficazmente el **ruido de color** (motas magenta/verdes) y dosificar moderadamente el **ruido de luminancia** para conservar textura real.
+- C) No tocar el ruido de color y subir el enfoque sin máscara al `100 %`.
+- D) Subir la exposición `+3 EV` después de exportar a `JPEG`.
 
 **Respuesta correcta:** B
-**Retroalimentación:** Los textos clave deben mantenerse en el área segura central y confirmarse en un teléfono real.
+**Retroalimentación:** Eliminar el ruido cromático limpia la imagen sin destruir detalle, mientras una reducción moderada de luminancia evita el efecto encerado artificial.
 
 ### Pregunta 6
-En anuncios móviles para Meta Ads (`1080 × 1920`), ¿qué aporta activar *Fast Start* con `H.264` a `8–12 Mbps`?
-- A) Omite la revisión de políticas publicitarias.
-- B) Convierte el audio en 5.1.
-- C) Permite arranque instantáneo en streaming progresivo con buena legibilidad de textos.
-- D) Reescala automáticamente a `4K`.
+¿Qué función cumple el control de **Máscara (*Masking*)** dentro de la herramienta de Enfoque / Nitidez?
 
-**Respuesta correcta:** C
-**Retroalimentación:** *Fast Start* adelanta los metadatos del `MP4`, reduciendo abandono por espera en conexiones móviles.
-
-### Pregunta 7
-¿Por qué el QC debe realizarse sobre el `MP4` exportado y no solo en el *timeline*?
-- A) Porque los editores no reproducen estéreo.
-- B) Porque VLC aumenta la resolución.
-- C) Porque revisar en el editor borra subtítulos.
-- D) Porque la codificación puede crear picos de audio, fallos de IA, cambios de color o cuadros negros ausentes en el *timeline*.
-
-**Respuesta correcta:** D
-**Retroalimentación:** Solo revisar el archivo real fuera del editor valida lo que recibirá el público tras el render.
-
-### Pregunta 8
-En entregas semanales con cuatro formatos distintos, ¿qué práctica reduce más tiempo y errores?
-- A) Configurar cada exportación desde cero.
-- B) Nombrar todo `final.mp4`, `final2.mp4`, `final_ok.mp4`.
-- C) Usar *presets* validados, colas por lotes, subcarpetas fijas y nombres descriptivos.
-- D) Exportar solo `9:16` y estirarlo a `16:9`.
-
-**Respuesta correcta:** C
-**Retroalimentación:** *Presets* y colas de render automatizan la consistencia técnica y eliminan errores manuales.
-
-### Pregunta 9
-¿Qué referencia de audio evita saturación en `AAC` y mantiene sonoridad pareja en plataformas digitales?
-- A) Picos en `+3.0 dB`.
-- B) *True Peak* `≤ -1.0 dBTP` y sonoridad cercana a `-14 LUFS`.
-- C) Exportar en `22 kHz` mono.
-- D) Guiarse solo por la barra visual sin medir.
+- A) Oscurece las esquinas de la fotografía creando una viñeta.
+- B) Restringe el enfoque únicamente a los bordes de alto contraste (como ojos o arquitectura) evitando amplificar el ruido en cielos lisos o fondos desenfocados.
+- C) Convierte la imagen a blanco y negro.
+- D) Cambia el tamaño del archivo a `300 PPI`.
 
 **Respuesta correcta:** B
-**Retroalimentación:** Dejar margen en `-1.0 dBTP` evita recorte al comprimir en `AAC` y `-14 LUFS` mantiene volumen consistente.
+**Retroalimentación:** La máscara de enfoque protege áreas lisas y bokeh del grano innecesario, concentrando la nitidez donde el ojo busca detalle.
 
-### Pregunta 10
-Un cliente prevé traducir tu video con IA al inglés y portugués en dos meses. ¿Qué conviene incluir desde hoy?
-- A) Una copia limpia (*clean feed*) sin subtítulos incrustados más el archivo `.srt` separado.
-- B) Solo el video con subtítulos grandes quemados.
-- C) Una captura del *timeline*.
-- D) Un `MP4` comprimido a `3 Mbps`.
+### Pregunta 7
+¿Qué opción gratuita y de código abierto permite revelar archivos `RAW` de forma profesional y no destructiva en computadora (Windows, macOS y Linux)?
+
+- A) **Darktable** (y alternativas libres como RawTherapee).
+- B) Un visor básico de texto plano.
+- C) Un compresor ZIP.
+- D) Exclusivamente filtros automáticos de redes sociales.
 
 **Respuesta correcta:** A
-**Retroalimentación:** La copia limpia con `.srt` aparte permite traducir o doblar con IA sin reeditar el proyecto.
+**Retroalimentación:** Darktable ofrece revelado no destructivo avanzado sobre `RAW`, gestión de color, curvas, máscaras y perfiles de lente sin costo de licencia.
+
+### Pregunta 8
+Vas a enviar una fotografía a un laboratorio para imprimirla en papel fotográfico en tamaño grande (`40 × 60 cm`). ¿Qué configuración de exportación es adecuada?
+
+- A) Reducir a `1080 px` en `JPEG` calidad `60 %`.
+- B) Exportar a resolución nativa completa (sin reducir píxeles), `300 PPI` (o lo indicado por la imprenta), máxima calidad (`JPEG 95–100 %` o `TIFF`) y perfil de color compatible (`sRGB` o perfil ICC del laboratorio).
+- C) Hacer una captura de pantalla del celular.
+- D) Subirla primero a una red social y descargarla comprimida.
+
+**Respuesta correcta:** B
+**Retroalimentación:** La impresión exige la máxima cantidad de píxeles originales y compresión mínima para preservar detalle fino y degradados sobre papel.
+
+### Pregunta 9
+¿Por qué conviene usar **Intensidad (*Vibrance*)** en lugar de **Saturación** global cuando deseas dar vida a una fotografía con personas?
+
+- A) Porque *Intensidad* borra automáticamente el fondo.
+- B) Porque *Intensidad* realza primero los colores menos saturados y protege los colores ya vivos y los tonos de piel frente a la sobresaturación.
+- C) Porque *Intensidad* convierte `8 bits` en `14 bits`.
+- D) Porque *Saturación* solo afecta al color azul.
+
+**Respuesta correcta:** B
+**Retroalimentación:** *Vibrance* actúa de forma inteligente y progresiva, evitando que rostros y tonos cálidos se quemen al revitalizar una imagen.
+
+### Pregunta 10
+¿Qué significa que Lightroom, Darktable o Snapseed trabajen mediante **revelado no destructivo**?
+
+- A) Que el archivo original `RAW` se sobrescribe permanentemente en cada ajuste.
+- B) Que los ajustes se guardan como instrucciones reversibles independientes sin alterar los datos originales del archivo `RAW`, permitiendo volver atrás en cualquier momento.
+- C) Que la fotografía no puede exportarse a `JPEG`.
+- D) Que no se requiere copia de respaldo de las tarjetas SD.
+
+**Respuesta correcta:** B
+**Retroalimentación:** En el revelado no destructivo tu negativo digital original permanece intacto; las ediciones solo se aplican al generar una copia exportada.
+
+---
 
 ## F. Cierre
 
 ### Síntesis
-Exportar profesionalmente exige respetar el origen (`MP4`, `H.264`/`H.265`, `AAC 48 kHz`, `24/30/60 fps`, `Rec. 709`), calibrar el *bitrate* según plataforma, auditar el archivo real con QC de cinco puntos en escritorio y móvil, y automatizar salidas mediante *presets*, colas de render y empaquetado ordenado.
+
+Ahora manejas el cuarto oscuro digital con método: entiendes el valor real del `RAW` (`12–14 bits`), aplicas una secuencia no destructiva replicable en **Lightroom**, **Darktable** y **Snapseed**, cuidas los tonos de piel y la textura con HSL/máscara de enfoque, y exportas con precisión en `sRGB` para web o `300 PPI` para impresión.
 
 ### Conceptos clave
-- **Contenedor vs. códec:** `MP4`/`MOV` frente a `H.264`, `H.265`, `AAC`.
-- **Calibración:** `VBR 1/2 pasadas`, rangos por plataforma y *Fast Start*.
-- **QC final:** `True Peak ≤ -1.0 dBTP`, `~ -14 LUFS`, sincronía, subtítulos IA y zonas seguras.
-- **Automatización:** *Presets*, lotes, copia limpia (*clean feed*) y `.srt`.
+
+- **`RAW/DNG` vs. `JPEG`:** rango dinámico de `12–14 bits` y Balance de Blancos `100 %` reversible.
+- **Secuencia de revelado:** óptica → WB → exposición/tono → curva S → HSL → ruido y enfoque con máscara.
+- **Tono de piel y naturalidad:** control del canal Naranja, *Vibrance* y regla del `70 %`.
+- **Exportación por destino:** `sRGB` `1080–2048 px` para redes/web vs. tamaño nativo `300 PPI` para impresión.
 
 ### Qué debes dominar antes de avanzar
-- Configurar un *preset* propio para `16:9` y otro para `9:16`.
-- Explicar por qué un *bitrate* excesivo daña la entrega vertical.
-- Ejecutar un QC completo en escritorio y teléfono real antes de publicar.
-- Organizar paquetes multiplataforma sin nombres ambiguos.
+
+Antes de entrar al **Módulo 6: Curaduría, Portafolio y Proyecto Aplicado**, crea al menos dos *presets* de exportación propios (uno web `sRGB` y otro para impresión) y confirma que puedes revelar un `RAW` en menos de cinco minutos manteniendo tonos naturales.
 
 ### Referencias bibliográficas verificadas
-- YouTube Help — Recommended upload encoding settings: [https://support.google.com/youtube/answer/1722171](https://support.google.com/youtube/answer/1722171)
-- Blackmagic Design — DaVinci Resolve Training: [https://www.blackmagicdesign.com/products/davinciresolve/training](https://www.blackmagicdesign.com/products/davinciresolve/training)
-- Adobe Learn — Tutoriales de Premiere Pro y Media Encoder: [https://helpx.adobe.com/creative-cloud/tutorials-explore.html](https://helpx.adobe.com/creative-cloud/tutorials-explore.html)
-- Meta Business Help Center: [https://www.facebook.com/business/help/](https://www.facebook.com/business/help/)
-- TikTok Support: [https://support.tiktok.com/](https://support.tiktok.com/)
+
+- Adobe Help Center. *Lightroom & Camera Raw: Non-Destructive Editing & Export Guide*. Disponible en: https://helpx.adobe.com/lightroom-cc/tutorials.html
+- darktable Project. *darktable Official User Manual*. Disponible en: https://docs.darktable.org/
+- Cambridge in Colour. *RAW vs. JPEG & Color Management (sRGB / Adobe RGB)*. Disponible en: https://www.cambridgeincolour.com/tutorials/color-space-conversion.htm
+- International Color Consortium (ICC). *sRGB Color Space Specification*. Disponible en: https://www.color.org/srgb.xalter
+- Google Support. *Snapseed Help & RAW (DNG) Editing*. Disponible en: https://support.google.com/snapseed/

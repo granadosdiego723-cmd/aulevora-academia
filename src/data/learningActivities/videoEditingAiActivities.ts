@@ -5,355 +5,347 @@ export const NX_EV_101_ACTIVITIES: CourseLearningActivitiesMap = {
     {
       id: 'nx-ev-101-m1-a1',
       kind: 'order_sequence',
-      title: 'Flujo moderno de edición asistida por IA',
+      title: 'Calibración del modo manual antes de disparar',
       objective:
-        'Ordenar las fases iniciales desde la descarga del metraje hasta el primer corte limpio.',
+        'Ordenar las decisiones técnicas del Triángulo de Exposición para controlar luz y estética sin modo automático.',
       difficulty: 'Inicial',
       steps: [
-        { id: 's1', text: 'Organizar carpetas (Video, Audio, B-roll, Música, Export) y generar proxies si aplica.' },
-        { id: 's2', text: 'Transcribir la pista principal para realizar edición basada en texto.' },
-        { id: 's3', text: 'Eliminar silencios prolongados, muletillas y tomas fallidas en el timeline.' },
-        { id: 's4', text: 'Revisar el corte base para confirmar que el mensaje conserva sentido y naturalidad.' },
+        { id: 's1', text: 'Activar captura RAW/DNG y elegir la apertura (f-stop) según la profundidad de campo deseada.' },
+        { id: 's2', text: 'Fijar la velocidad de obturación mínima para congelar acción o evitar trepidación a mano alzada.' },
+        { id: 's3', text: 'Ajustar el ISO lo más cercano posible al ISO base (100) para mantener mínimo ruido y máximo rango dinámico.' },
+        { id: 's4', text: 'Verificar el histograma para confirmar que no haya altas luces quemadas y elegir AF-S o AF-C.' },
       ],
       conceptExplanation:
-        'La IA acelera la limpieza inicial del metraje, pero la organización de archivos y el criterio humano sobre el corte final siguen siendo indispensables.',
+        'Decidir primero la intención creativa (apertura y obturación), usar el ISO como ajuste de respaldo y validar en el histograma elimina el azar del modo automático.',
       pedagogicalJustification:
-        'Practicar el orden correcto evita editar a ciegas o perder material original en proyectos largos.',
+        'Seguir una secuencia estable convierte el modo manual en un hábito rápido en cámara y celular Pro.',
     },
     {
       id: 'nx-ev-101-m1-a2',
-      kind: 'identify_error',
-      title: 'Mal uso de la eliminación automática de silencios',
+      kind: 'fill_blanks',
+      title: 'Completar relaciones clave del Triángulo de Exposición',
       objective:
-        'Detectar cuándo una automatización perjudica la naturalidad de una conversación grabada.',
+        'Afianzar el vocabulario técnico exacto de apertura, obturación, ISO e histograma.',
       difficulty: 'Intermedia',
-      statement:
-        '«Aplicaré un corte automático de silencios con 0 milisegundos de margen en una entrevista emotiva y exportaré sin escuchar el resultado porque la IA siempre decide mejor el ritmo».',
-      options: [
+      sentences: [
         {
-          id: 'o1',
-          text: 'El error es eliminar pausas con margen cero y no revisar manualmente: corta respiraciones, mata la intención emocional y genera saltos bruscos.',
+          id: 'b1',
+          before: 'Un número f más bajo (como f/1.8) abre más el diafragma y reduce la ',
+          after: ', desenfocando el fondo.',
+          correctAnswer: 'profundidad de campo',
+          acceptedAnswers: ['profundidad de campo'],
         },
         {
-          id: 'o2',
-          text: 'El error es utilizar archivos de audio estéreo en una entrevista.',
+          id: 'b2',
+          before: 'Para evitar altas luces quemadas bajo el sol debemos revisar objetivamente el ',
+          after: ' en lugar de confiar solo en el brillo de la pantalla.',
+          correctAnswer: 'histograma',
+          acceptedAnswers: ['histograma'],
         },
         {
-          id: 'o3',
-          text: 'El error es guardar el proyecto en carpetas organizadas.',
+          id: 'b3',
+          before: 'Al fotografiar sujetos corriendo hacia la cámara conviene activar el modo de enfoque continuo llamado ',
+          after: '.',
+          correctAnswer: 'AF-C',
+          acceptedAnswers: ['af-c', 'afc'],
         },
       ],
-      correctOptionId: 'o1',
+      wordBank: ['profundidad de campo', 'histograma', 'AF-C', 'Kelvin', 'sRGB'],
       conceptExplanation:
-        'Un margen de respiración adecuado (p. ej. 80–150 ms según el tono) y la escucha crítica preservan la humanidad del discurso.',
+        'Dominar los términos exactos permite traducir cualquier intención visual en ajustes precisos dentro de cámara o celular modo Pro.',
       pedagogicalJustification:
-        'Aprender a calibrar automatizaciones evita ediciones robóticas en entrevistas y narrativas.',
+        'La recuperación activa de conceptos técnicos consolida la memoria operativa antes de salir a disparar.',
     },
   ],
   '02_MODULO_2': [
     {
       id: 'nx-ev-101-m2-a1',
       kind: 'match_columns',
-      title: 'Herramientas de ritmo visual y retención',
+      title: 'Distancia focal y recurso compositivo',
       objective:
-        'Relacionar cada técnica de montaje con su efecto directo en la atención del espectador.',
+        'Relacionar cada herramienta óptica o compositiva con su efecto narrativo real en la imagen.',
       difficulty: 'Inicial',
-      leftHeader: 'Técnica de edición',
-      rightHeader: 'Efecto en el espectador',
+      leftHeader: 'Recurso óptico / compositivo',
+      rightHeader: 'Efecto narrativo principal',
       pairs: [
         {
           id: 'p1',
-          left: 'Gancho en los primeros 3 s',
-          right: 'Plantea el beneficio, conflicto o pregunta central para frenar el abandono inmediato.',
+          left: 'Gran angular (16–28 mm)',
+          right: 'Amplía el espacio, exagera la perspectiva y envuelve al espectador en el contexto.',
         },
         {
           id: 'p2',
-          left: 'J-cut / L-cut',
-          right: 'Suaviza la transición entre planos permitiendo que el audio entre o salga antes que el corte visual.',
+          left: 'Teleobjetivo corto (85–135 mm)',
+          right: 'Comprime el fondo, favorece las proporciones faciales y aísla limpiamente al retratado.',
         },
         {
           id: 'p3',
-          left: 'B-roll contextual',
-          right: 'Ilustra con imágenes de apoyo lo que narra la voz, rompiendo la monotonía del plano fijo.',
+          left: 'Capas (1.er plano, sujeto, fondo)',
+          right: 'Genera sensación tridimensional y guía la mirada hacia el protagonista.',
         },
         {
           id: 'p4',
-          left: 'Variación de encuadre (zoom sutil)',
-          right: 'Aporta dinamismo y enfatiza frases clave sin necesitar una segunda cámara.',
+          left: 'Espacio negativo',
+          right: 'Da aire visual al sujeto y refuerza calma, escala o dirección de la mirada.',
         },
       ],
       conceptExplanation:
-        'La retención depende más de la claridad narrativa y el contraste rítmico que de acumular transiciones llamativas.',
+        'Cada distancia focal y elemento compositivo comunica una emoción distinta; elegirlos con intención eleva la narrativa sin depender de retoques.',
       pedagogicalJustification:
-        'Conectar cada recurso técnico con su impacto psicológico ayuda a editar con intención.',
+        'Conectar óptica con intención visual entrena la mirada fotográfica antes de presionar el disparador.',
     },
     {
       id: 'nx-ev-101-m2-a2',
       kind: 'application_case',
-      title: 'Selección de B-roll inteligente para un video explicativo',
+      title: 'Corrección de encuadre antes del clic',
       objective:
-        'Elegir la cobertura visual que mejor refuerza una explicación técnica.',
+        'Resolver distractores de fondo, horizonte y cortes anatómicos directamente en la toma.',
       difficulty: 'Aplicación',
       scenario:
-        'En un video sobre productividad, el presentador explica durante 18 segundos cómo dividir una jornada en bloques de 90 minutos.',
-      question: '¿Qué combinación visual mantiene mayor retención y comprensión?',
+        'Estás haciendo un retrato en un malecón: el mar detrás sale inclinado, una farola coincide exactamente detrás de la cabeza del sujeto y el encuadre corta justo en las rodillas.',
+      question: '¿Qué combinación de ajustes previos al disparo resuelve todos los problemas?',
       options: [
         {
           id: 'o1',
-          text: 'Alternar plano del presentador con un gráfico limpio de los bloques de 90 minutos y B-roll breve de escritorio ordenado.',
+          text: 'Activar la cuadrícula para nivelar el horizonte, dar un paso lateral para despejar la farola y reencuadrar cortando a mitad de muslo o cuerpo completo.',
         },
         {
           id: 'o2',
-          text: 'Colocar efectos de explosión y transiciones giratorias cada segundo sin relación con el tema.',
+          text: 'Subir el ISO al máximo para desenfocar la farola.',
         },
         {
           id: 'o3',
-          text: 'Dejar el mismo plano estático sin ningún texto ni imagen de apoyo durante todo el video.',
+          text: 'Disparar así y esperar recortar un 60 % de la imagen después.',
         },
       ],
       correctOptionId: 'o1',
       conceptExplanation:
-        'El B-roll y los apoyos gráficos deben traducir visualmente la idea hablada en lugar de competir con ella.',
+        'Nivelar el horizonte, limpiar los bordes moviendo tu posición y evitar cortes sobre articulaciones produce encuadres sólidos desde cámara.',
       pedagogicalJustification:
-        'Evaluar escenarios reales fortalece el criterio editorial frente al uso automático de efectos.',
+        'Practicar la auditoría de bordes evita perder resolución y tiempo corrigiendo errores básicos en edición.',
     },
   ],
   '03_MODULO_3': [
     {
       id: 'nx-ev-101-m3-a1',
-      kind: 'fill_blanks',
-      title: 'Estándares de audio y subtítulos con IA',
+      kind: 'classify_concepts',
+      title: 'Clasificación de fuentes y cualidades de luz',
       objective:
-        'Recordar los valores y prácticas clave para voz clara y subtítulos accesibles.',
+        'Distinguir con rapidez entre luz dura, luz suave y ajustes de temperatura de color en campo.',
       difficulty: 'Inicial',
-      wordBank: ['-14 LUFS', 'subtítulos', 'música adaptativa', 'limpieza de voz'],
-      sentences: [
-        {
-          id: 'b1',
-          before: 'Una sonoridad de referencia habitual para plataformas digitales y YouTube ronda los ',
-          after: '.',
-          correctAnswer: '-14 LUFS',
-        },
-        {
-          id: 'b2',
-          before: 'Aplicar ',
-          after: ' atenúa ruido ambiental y reverberación manteniendo el timbre natural del hablante.',
-          correctAnswer: 'limpieza de voz',
-        },
-        {
-          id: 'b3',
-          before: 'Revisar ortografía y tiempos de los ',
-          after: ' generados por IA evita errores en nombres propios y cifras.',
-          correctAnswer: 'subtítulos',
-        },
+      categories: [
+        { id: 'c_dura', label: 'Luz dura (sombras definidas)' },
+        { id: 'c_suave', label: 'Luz suave (sombras graduales)' },
+        { id: 'c_kelvin', label: 'Control de color (Kelvin / WB)' },
+      ],
+      items: [
+        { id: 'i1', text: 'Sol directo del mediodía sin difusor ni sombra', correctCategoryId: 'c_dura' },
+        { id: 'i2', text: 'Cielo completamente nublado o ventana con cortina blanca cercana', correctCategoryId: 'c_suave' },
+        { id: 'i3', text: 'Fijar 5500K constantes para evitar saltos cromáticos entre tomas', correctCategoryId: 'c_kelvin' },
+        { id: 'i4', text: 'Flash integrado frontal desnudo en cámara o celular', correctCategoryId: 'c_dura' },
+        { id: 'i5', text: 'Panel LED rebotado contra una pared blanca amplia cercana al sujeto', correctCategoryId: 'c_suave' },
+        { id: 'i6', text: 'Apagar focos cálidos de 2800K al fotografiar junto a ventana de 6000K', correctCategoryId: 'c_kelvin' },
       ],
       conceptExplanation:
-        'Los espectadores perdonan una imagen sencilla, pero abandonan rápido un video con audio saturado o subtítulos mal sincronizados.',
+        'Separar tamaño relativo de fuente (calidad) y temperatura Kelvin (color) simplifica cualquier decisión de iluminación natural o LED.',
       pedagogicalJustification:
-        'Fijar parámetros de referencia permite verificar calidad sonora de forma objetiva.',
+        'Clasificar escenarios reales entrena la lectura visual de la luz antes de sacar la cámara.',
     },
     {
       id: 'nx-ev-101-m3-a2',
       kind: 'identify_error',
-      title: 'Equilibrio entre música de fondo y voz',
+      title: 'Error con fuente pequeña a gran distancia',
       objective:
-        'Reconocer el error de mezcla que impide entender el diálogo en altavoces de celular.',
+        'Reconocer cómo el tamaño relativo de la fuente de luz determina la suavidad de las sombras.',
       difficulty: 'Intermedia',
       statement:
-        '«Dejaré la música instrumental al mismo volumen que la voz principal durante todo el video y publicaré los subtítulos automáticos sin corregir faltas ni signos».',
+        '«Para suavizar las sombras duras de mi panel LED pequeño en un retrato, lo voy a alejar 4 metros del modelo sin poner ningún difusor».',
       options: [
         {
           id: 'o1',
-          text: 'El error es no jerarquizar la voz (ducking / reducción de música) y omitir la revisión humana de los subtítulos automáticos.',
+          text: 'El error es alejar la fuente: cuanto más lejos está una luz pequeña, menor es su tamaño relativo respecto al sujeto y más duras se vuelven las sombras. Hay que acercarla y usar un difusor o rebotarla en una superficie blanca.',
         },
         {
           id: 'o2',
-          text: 'El error es usar subtítulos en videos verticales.',
+          text: 'El error es usar luz LED continua en lugar de luz de vela.',
         },
         {
           id: 'o3',
-          text: 'El error es normalizar el volumen de la pista de voz.',
+          text: 'El error es fijar el balance de blancos a la temperatura del LED.',
         },
       ],
       correctOptionId: 'o1',
       conceptExplanation:
-        'La música debe acompañar sin competir con las frecuencias de la voz, y todo subtítulo automático requiere revisión rápida de exactitud.',
+        'La suavidad depende del tamaño aparente de la fuente respecto al sujeto: acercar el difusor o rebotar la luz contra una pared blanca multiplica la suavidad.',
       pedagogicalJustification:
-        'Prevenir estos errores mejora de inmediato la accesibilidad y retención del video.',
+        'Dominar la física simple del tamaño relativo evita comprar equipo costoso por diagnosticar mal la dureza de la luz.',
     },
   ],
   '04_MODULO_4': [
     {
       id: 'nx-ev-101-m4-a1',
-      kind: 'classify_concepts',
-      title: 'Corrección de color vs. reencuadre y rotoscopia',
-      objective:
-        'Clasificar tareas de posproducción asistidas por IA según su objetivo técnico.',
-      difficulty: 'Inicial',
-      categories: [
-        { id: 'color', label: 'Color e imagen' },
-        { id: 'espacio', label: 'Encuadre y recorte' },
-      ],
-      items: [
-        { id: 'i1', text: 'Emparejar exposición y balance de blancos entre dos cámaras (Color Match)', correctCategoryId: 'color' },
-        { id: 'i2', text: 'Recorte inteligente del sujeto sin pantalla verde', correctCategoryId: 'espacio' },
-        { id: 'i3', text: 'Conversión automática de 16:9 horizontal a 9:16 vertical (Auto Reframe)', correctCategoryId: 'espacio' },
-        { id: 'i4', text: 'Ajuste de saturación y contraste para un look consistente', correctCategoryId: 'color' },
-      ],
-      conceptExplanation:
-        'Separar el ajuste cromático del encuadre permite mantener un orden limpio en la fase de acabado visual.',
-      pedagogicalJustification:
-        'Ayuda a diagnosticar en qué etapa del flujo resolver cada problema visual.',
-    },
-    {
-      id: 'nx-ev-101-m4-a2',
       kind: 'application_case',
-      title: 'Reencuadrar una entrevista de 16:9 a 9:16 con precisión',
+      title: 'Configuración rápida según género fotográfico',
       objective:
-        'Aplicar el criterio correcto cuando Auto Reframe corta a uno de los participantes.',
+        'Seleccionar el conjunto de parámetros adecuado para una toma nocturna urbana sin trepidación.',
       difficulty: 'Aplicación',
       scenario:
-        'Convertiste una entrevista horizontal de dos personas a formato vertical 9:16, pero el seguimiento automático se queda enfocado en el micrófono del centro.',
-      question: '¿Cómo se corrige de forma profesional?',
+        'Necesitas fotografiar la fachada iluminada de un teatro histórico de noche manteniendo calles limpias, sin grano excesivo y con luces de letreros sin quemar.',
+      question: '¿Qué combinación técnica ofrece la mayor calidad?',
       options: [
         {
           id: 'o1',
-          text: 'Revisar el encuadre con keyframes manuales para seguir a quien habla en cada intervención y mantener aire superior natural.',
+          text: 'Montar la cámara o celular en trípode/soporte firme, usar ISO 100–200, f/8, obturación lenta (1–4 s), temporizador de 2 s y RAW protegiendo los letreros luminosos.',
         },
         {
           id: 'o2',
-          text: 'Estirar horizontalmente el video hasta deformar los rostros para que quepan ambos.',
+          text: 'Disparar a mano alzada a 1/4 s con ISO 25600 y flash integrado encendido.',
         },
         {
           id: 'o3',
-          text: 'Dejar el corte centrado porque la herramienta automática no debe tocarse.',
+          text: 'Usar f/1.4, 1/2000 s e ISO 51200 en JPEG automático.',
         },
       ],
       correctOptionId: 'o1',
       conceptExplanation:
-        'El reencuadre automático ahorra tiempo, pero los keyframes puntuales garantizan composición estética y respeto a las proporciones.',
+        'El trípode y el temporizador de 2 s permiten usar ISO bajo y obturación prolongada, entregando archivos nítidos y limpios en baja luz.',
       pedagogicalJustification:
-        'Combina eficiencia de IA con supervisión creativa de encuadre.',
+        'Adaptar la estrategia a cada género evita fotos borrosas o llenas de ruido en escenas nocturnas.',
+    },
+    {
+      id: 'nx-ev-101-m4-a2',
+      kind: 'order_sequence',
+      title: 'Checklist rápido de 5 segundos antes del disparo',
+      objective:
+        'Interiorizar una rutina preventiva para evitar errores repetitivos al cambiar de escenario.',
+      difficulty: 'Inicial',
+      steps: [
+        { id: 's1', text: 'Confirmar formato RAW/DNG activo y que no quede un ISO alto heredado de otra sesión.' },
+        { id: 's2', text: 'Comprobar velocidad de obturación segura para la focal o movimiento del sujeto.' },
+        { id: 's3', text: 'Situar el punto de enfoque exactamente en el ojo cercano o plano crítico del objeto.' },
+        { id: 's4', text: 'Revisar el histograma y barrer los cuatro bordes del visor para limpiar distractores.' },
+      ],
+      conceptExplanation:
+        'Una verificación breve antes de la primera toma de cada locación elimina el 90 % de los errores técnicos irreversibles.',
+      pedagogicalJustification:
+        'Los profesionales no confían en la memoria; confían en checklists rápidos y repetibles.',
     },
   ],
   '05_MODULO_5': [
     {
       id: 'nx-ev-101-m5-a1',
-      kind: 'match_columns',
-      title: 'Parámetros esenciales de exportación y entrega',
+      kind: 'order_sequence',
+      title: 'Orden lógico de revelado RAW no destructivo',
       objective:
-        'Asociar cada concepto técnico de salida con su función en calidad y peso de archivo.',
-      difficulty: 'Inicial',
-      leftHeader: 'Parámetro',
-      rightHeader: 'Impacto en la entrega',
-      pairs: [
-        {
-          id: 'p1',
-          left: 'Códec H.264 / H.265',
-          right: 'Define la compatibilidad y eficiencia de compresión en reproductores y redes.',
-        },
-        {
-          id: 'p2',
-          left: 'Bitrate (Mbps)',
-          right: 'Controla la cantidad de detalle por segundo y el tamaño final del archivo.',
-        },
-        {
-          id: 'p3',
-          left: 'Control de calidad (QC)',
-          right: 'Revisión final de cuadros negros, saltos de audio, subtítulos y zona segura antes de publicar.',
-        },
-        {
-          id: 'p4',
-          left: 'Preset multiplataforma',
-          right: 'Permite exportar versiones 16:9, 9:16 y 1:1 con consistencia y menor tiempo operativo.',
-        },
+        'Secuenciar las etapas de edición en Lightroom, Darktable o Snapseed sin generar artefactos.',
+      difficulty: 'Intermedia',
+      steps: [
+        { id: 's1', text: 'Corregir perfil de lente, horizonte y encuadre base.' },
+        { id: 's2', text: 'Equilibrar balance de blancos, exposición general, altas luces, sombras, blancos y negros.' },
+        { id: 's3', text: 'Refinar contraste tonal con curva en S suave y ajustar color selectivo por canales HSL cuidando pieles.' },
+        { id: 's4', text: 'Aplicar reducción de ruido moderada, enfoque de salida y exportar en sRGB (web) o 300 PPI (impresión).' },
       ],
       conceptExplanation:
-        'Configurar correctamente códec, bitrate y QC evita que plataformas como YouTube o Instagram degraden la nitidez tras la subida.',
+        'Resolver geometría, exposición y blancos antes de estilizar el color evita saturaciones artificiales y retrabajos.',
       pedagogicalJustification:
-        'Conectar teoría de compresión con entrega real reduce errores de último minuto.',
+        'Este orden universal funciona igual en Lightroom, Darktable gratuito y Snapseed móvil.',
     },
     {
       id: 'nx-ev-101-m5-a2',
-      kind: 'order_sequence',
-      title: 'Lista de verificación antes de entregar un video final',
+      kind: 'identify_error',
+      title: 'Error de espacio de color al exportar para redes sociales',
       objective:
-        'Establecer el orden de control de calidad previo a la publicación.',
+        'Diagnosticar por qué una foto bien revelada cambia de color al publicarse en Instagram o la web.',
       difficulty: 'Intermedia',
-      steps: [
-        { id: 's1', text: 'Verificar que el master no tenga cuadros negros, clips desconectados ni errores de texto.' },
-        { id: 's2', text: 'Confirmar niveles de audio equilibrados y ausencia de saturación en picos.' },
-        { id: 's3', text: 'Exportar usando el preset adecuado de resolución, fps y bitrate por plataforma.' },
-        { id: 's4', text: 'Reproducir el archivo exportado completo fuera del editor antes de enviarlo o publicarlo.' },
+      statement:
+        '«Exportaré mis fotos para Instagram en TIFF de 16 bits con espacio de color ProPhoto RGB para que se vean mucho más vibrantes en cualquier celular».',
+      options: [
+        {
+          id: 'o1',
+          text: 'El error es usar TIFF y ProPhoto RGB para redes: las apps recomprimen y malinterpretan perfiles amplios apagando los colores. Para web/redes se exporta JPEG en perfil sRGB a 1080–2048 px.',
+        },
+        {
+          id: 'o2',
+          text: 'El error es haber disparado originalmente en archivo RAW.',
+        },
+        {
+          id: 'o3',
+          text: 'El error es ajustar las altas luces antes que la curva tonal.',
+        },
       ],
+      correctOptionId: 'o1',
       conceptExplanation:
-        'Reproducir el archivo final fuera del editor detecta fallos de exportación que no siempre se ven en la vista previa del timeline.',
+        'sRGB garantiza fidelidad cromática en navegadores y pantallas móviles; los perfiles amplios y archivos sin compresión se reservan para archivo maestro o imprenta.',
       pedagogicalJustification:
-        'Convierte el control de calidad en un hábito reproducible.',
+        'Elegir el perfil de exportación correcto protege horas de revelado frente a la compresión de plataformas.',
     },
   ],
   '06_MODULO_6': [
     {
       id: 'nx-ev-101-m6-a1',
-      kind: 'fill_blanks',
-      title: 'Respaldo, licencias y transparencia en flujos IA',
+      kind: 'match_columns',
+      title: 'Pilares de curaduría, archivo y portafolio',
       objective:
-        'Consolidar prácticas profesionales de conservación de proyectos y uso responsable.',
+        'Relacionar cada buena práctica profesional con el problema que evita.',
       difficulty: 'Inicial',
-      wordBank: ['3-2-1', 'licencias', 'transparencia', 'A/B'],
-      sentences: [
+      leftHeader: 'Práctica profesional',
+      rightHeader: 'Beneficio directo',
+      pairs: [
         {
-          id: 'b1',
-          before: 'La regla de respaldo ',
-          after: ' sugiere 3 copias, en 2 medios distintos, con 1 copia fuera del sitio principal.',
-          correctAnswer: '3-2-1',
+          id: 'p1',
+          left: 'Culling en 2 pasadas',
+          right: 'Separa el descarte técnico rápido de la selección narrativa para dejar solo tus mejores 5–8 tomas.',
         },
         {
-          id: 'b2',
-          before: 'Documentar el origen y ',
-          after: ' de música, tipografías y recursos evita reclamos en entregas comerciales.',
-          correctAnswer: 'licencias',
+          id: 'p2',
+          left: 'Regla de respaldo 3-2-1',
+          right: 'Protege tus RAW y masters contra fallos de disco, robo o borrado accidental.',
         },
         {
-          id: 'b3',
-          before: 'Realizar pruebas ',
-          after: ' en los primeros 3 segundos ayuda a validar qué gancho retiene mejor.',
-          correctAnswer: 'A/B',
+          id: 'p3',
+          left: 'Metadatos IPTC / Copyright',
+          right: 'Incrusta autoría, contacto y año dentro del archivo digital sin invadir la foto con marcas gigantes.',
+        },
+        {
+          id: 'p4',
+          left: 'Coherencia de planos y color',
+          right: 'Convierte fotos aisladas en una serie visual profesional con inicio, desarrollo y cierre.',
         },
       ],
       conceptExplanation:
-        'La calidad de un editor moderno se mide tanto por el corte final como por el orden de sus respaldos, licencias y métricas.',
+        'Tu portafolio se juzga por tu foto más débil: curar con rigor, respaldar y presentar con coherencia diferencia al aficionado del fotógrafo profesional.',
       pedagogicalJustification:
-        'Promueve hábitos sostenibles para proyectos personales y de clientes.',
+        'Consolidar hábitos de gestión y curaduría prepara el salto a publicaciones y encargos reales.',
     },
     {
       id: 'nx-ev-101-m6-a2',
-      kind: 'identify_error',
-      title: 'Fallo crítico de gestión y archivo en proyectos con IA',
+      kind: 'application_case',
+      title: 'Curaduría final de miniserie fotográfica',
       objective:
-        'Detectar riesgos de pérdida de trabajo y cumplimiento al cerrar una entrega.',
-      difficulty: 'Intermedia',
-      statement:
-        '«En cuanto exporto el MP4 borro el proyecto original, no guardo respaldo de las pistas ni de las licencias musicales y entrego sin avisar qué escenas incluyeron generación con IA».',
+        'Aplicar criterios de selección y narrativa visual al armar una entrega de 6 fotografías.',
+      difficulty: 'Aplicación',
+      scenario:
+        'Tienes 120 fotos de un taller artesanal: 15 son técnicamente nítidas, pero 6 de ellas repiten casi el mismo ángulo del artesano y 2 tienen un filtro sepia completamente distinto al resto.',
+      question: '¿Cómo armas la miniserie final para tu portafolio?',
       options: [
         {
           id: 'o1',
-          text: 'Impide hacer correcciones futuras, expone al cliente a reclamos de derechos y omite transparencia ética sobre recursos generativos.',
+          text: 'Seleccionar 6–7 tomas variadas (plano general del taller, retratos en acción y detalles de manos/herramientas) con revelado coherente y eliminar repetidas o filtros ajenos.',
         },
         {
           id: 'o2',
-          text: 'El único inconveniente es usar demasiada memoria RAM durante el render.',
+          text: 'Publicar las 15 fotos juntas con estilos de color distintos para demostrar variedad de filtros.',
         },
         {
           id: 'o3',
-          text: 'No presenta ningún riesgo mientras el video esté guardado en el celular.',
+          text: 'Borrar todos los archivos RAW inmediatamente después de subir los JPEG a redes.',
         },
       ],
       correctOptionId: 'o1',
       conceptExplanation:
-        'Archivar el proyecto limpio, registrar licencias y declarar recursos IA son pilares de una entrega profesional.',
+        'Variar escalas de plano manteniendo unidad cromática y luz consistente hace que la serie cuente una historia clara y profesional.',
       pedagogicalJustification:
-        'Integra técnica, ética y organización en un estándar realista de trabajo.',
+        'Tomar decisiones firmes de curaduría es la habilidad final que transforma técnica en portafolio.',
     },
   ],
 };

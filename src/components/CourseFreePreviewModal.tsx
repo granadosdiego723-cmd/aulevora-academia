@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { MarkdownArticle } from './MarkdownArticle';
 import { FlashcardDeck } from './FlashcardDeck';
+import { getModuleVisualDiagram } from '../data/moduleVisuals';
 
 interface PreviewPayload {
   code: string;
@@ -248,6 +249,104 @@ export function CourseFreePreviewModal({
                   <div className="rounded-xl border border-[#38BDF8]/25 bg-[#0D1730] px-4 py-3 text-xs sm:text-sm text-[#CBD2E8] leading-relaxed">
                     Estás leyendo un fragmento real del <strong className="text-[#FFFFFF]">Módulo 1 (Lección 1.1)</strong> tal como aparece dentro del aula digital de AULEVORA. También puedes probar arriba nuestras <strong className="text-[#FFFFFF]">Flashcards de Repaso Activo</strong>.
                   </div>
+
+                  {(() => {
+                    const m1Diagram = getModuleVisualDiagram(courseCode, '01_MODULO_1');
+                    if (!m1Diagram) return null;
+                    const isPhotography =
+                      courseCode.toUpperCase() === 'NX-EV-101' ||
+                      courseCode.toUpperCase() === 'AU-EV-101';
+                    return (
+                      <section className="rounded-2xl border border-[#24325C] bg-[#0B1228] p-4 sm:p-5 space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <p
+                              className="font-mono-tabular text-[10px] uppercase tracking-[0.18em] font-semibold"
+                              style={{ color: accentHex }}
+                            >
+                              Esquema visual incluido · {m1Diagram.kicker}
+                            </p>
+                            <h3 className="font-display text-base sm:text-lg font-bold text-[#FFFFFF] mt-0.5">
+                              {m1Diagram.title}
+                            </h3>
+                          </div>
+                          <span className="font-mono-tabular text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md border border-[#24325C] bg-[#101A36] text-[#CBD2E8]">
+                            Muestra real M1
+                          </span>
+                        </div>
+
+                        {isPhotography && (
+                          <div className="rounded-xl border border-[#F59E0B]/30 bg-[#080F22] p-3 sm:p-4">
+                            <svg
+                              viewBox="0 0 560 225"
+                              className="w-full h-auto max-h-56 mx-auto"
+                              role="img"
+                              aria-label="Diagrama visual del Triángulo de Exposición: Apertura, Obturación e ISO"
+                            >
+                              <polygon
+                                points="280,28 110,185 450,185"
+                                fill="rgba(245, 158, 11, 0.08)"
+                                stroke="#F59E0B"
+                                strokeWidth="2.5"
+                              />
+                              <circle cx="280" cy="130" r="34" fill="#0F1B3A" stroke="#38BDF8" strokeWidth="1.5" />
+                              <text x="280" y="126" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700">
+                                EXPOSICIÓN
+                              </text>
+                              <text x="280" y="140" textAnchor="middle" fill="#93C5FD" fontSize="9">
+                                Histograma
+                              </text>
+
+                              <circle cx="280" cy="28" r="10" fill="#F59E0B" />
+                              <text x="280" y="14" textAnchor="middle" fill="#FCD34D" fontSize="11" fontWeight="700">
+                                APERTURA (f/1.8 – f/16) · Profundidad de campo
+                              </text>
+
+                              <circle cx="110" cy="185" r="10" fill="#38BDF8" />
+                              <text x="110" y="207" textAnchor="middle" fill="#7DD3FC" fontSize="11" fontWeight="700">
+                                OBTURACIÓN (1/4000 – 1 s)
+                              </text>
+                              <text x="110" y="220" textAnchor="middle" fill="#CBD5E1" fontSize="9.5">
+                                Congelar vs. barrido
+                              </text>
+
+                              <circle cx="450" cy="185" r="10" fill="#34D399" />
+                              <text x="450" y="207" textAnchor="middle" fill="#6EE7B7" fontSize="11" fontWeight="700">
+                                ISO (100 – 6400+)
+                              </text>
+                              <text x="450" y="220" textAnchor="middle" fill="#CBD5E1" fontSize="9.5">
+                                Sensibilidad y ruido
+                              </text>
+                            </svg>
+                          </div>
+                        )}
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {m1Diagram.nodes.map((node) => (
+                            <div
+                              key={node.id}
+                              className="rounded-xl border border-[#1E2B52] bg-[#0F1833]/80 p-3 space-y-1"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono-tabular text-[11px] font-bold text-[#FFFFFF]">
+                                  {node.code} · {node.label}
+                                </span>
+                                {node.shortMetric && (
+                                  <span
+                                    className="font-mono-tabular text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#142044]"
+                                    style={{ color: accentHex }}
+                                  >
+                                    {node.shortMetric}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-xs text-[#C4CAD4] leading-relaxed">{node.summary}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    );
+                  })()}
 
                   <MarkdownArticle
                     markdown={data.previewMarkdown}

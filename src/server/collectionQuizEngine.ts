@@ -64,7 +64,7 @@ export const COLLECTION_TO_CATALOG_ID: Record<CollectionCourseCode, string> = {
   'NX-AV-101': 'med-videos-ia-cero',
   'NX-TK-101': 'ai-tiktok-ia',
   'NX-LR-101': 'lit-literatura-redaccion-ia',
-  'NX-EV-101': 'med-edicion-video-ia',
+  'NX-EV-101': 'med-fotografia-digital',
   'NX-SA-101': 'med-series-animadas-ia',
   'NX-AC-101': 'med-stop-motion-ia',
 };

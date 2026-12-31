@@ -56,9 +56,9 @@ const COURSES_CONFIG: CourseConfig[] = [
   {
     internalCode: 'NX-EV-101',
     officialCode: 'AU-EV-101',
-    title: 'Edición de Video con Ayuda de IA',
+    title: 'Fotografía Digital: Técnica, Composición y Revelado Profesional',
     school: 'AULEVORA Media & Production',
-    accentRgb: [234, 88, 12],
+    accentRgb: [245, 158, 11],
   },
   {
     internalCode: 'NX-SA-101',

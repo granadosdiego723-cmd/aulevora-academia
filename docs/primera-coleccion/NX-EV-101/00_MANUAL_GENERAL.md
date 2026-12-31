@@ -3,7 +3,7 @@
 ---
 
 # MANUAL GENERAL DEL PROGRAMA
-## Edición de Video con Ayuda de IA (`AU-EV-101`)
+## Fotografía Digital: Técnica, Composición y Revelado Profesional (`AU-EV-101`)
 
 ---
 
@@ -13,37 +13,39 @@
 | :--- | :--- |
 | **Código oficial** | `AU-EV-101` |
 | **Código interno** | `NX-EV-101` |
-| **Nombre del programa** | Edición de Video con Ayuda de IA |
+| **Nombre del programa** | Fotografía Digital: Técnica, Composición y Revelado Profesional |
 | **Escuela académica** | AULEVORA Media & Production |
-| **Área disciplinar** | Postproducción Digital, Montaje Asistido por IA y Entrega Multiplataforma |
-| **Nivel** | AULEVORA 01 — STARTER |
-| **Modalidad** | 100 % en línea · Autogestiva · Sin clases en vivo |
-| **Duración estimada** | 12 horas académicas (6 módulos de 2 horas + flashcards de repaso activo y evaluaciones) |
-| **Extensión curricular** | 6 módulos · 24 lecciones desarrolladas · 60 reactivos modulares · Flashcards de Repaso Activo · 10 reactivos finales situacionales |
-| **Enfoque práctico** | 30 % teoría esencial / 70 % aplicación real paso a paso |
+| **Área disciplinar** | Fotografía Digital, Control Manual, Iluminación, Composición y Revelado RAW |
+| **Nivel** | Principiante a Intermedio (AULEVORA 01 — STARTER) |
+| **Modalidad** | 100 % Online · A tu ritmo · Autogestivo |
+| **Duración estimada** | 12 horas académicas (6 módulos prácticos + flashcards de repaso activo y evaluaciones) |
+| **Extensión curricular** | 6 módulos · 24 lecciones desarrolladas · 60 reactivos modulares · 10 Flashcards de Repaso Activo · 10 reactivos finales situacionales |
+| **Enfoque práctico** | 30 % teoría esencial / 70 % práctica aplicable en cámara mirrorless/DSLR o celular en modo Pro/RAW |
 | **Precio individual** | $250 MXN |
-| **Constancia** | Constancia institucional PDF verificable al aprobar la Evaluación final (mínimo 7/10, intentos ilimitados) |
+| **Constancia** | Constancia Digital institucional PDF verificable al aprobar la Evaluación final (mínimo 7/10, intentos ilimitados) |
 | **Validez académica** | Formación continua no escolarizada. No cuenta con RVOE ni acreditación universitaria oficial. |
 
 ---
 
 ## 2. Presentación institucional
 
-**AULEVORA — Academia Digital** (*Aprende. Crea. Transforma.*) ofrece formación práctica diseñada para resolver habilidades técnicas vigentes con claridad editorial, ejemplos concretos y criterios profesionales transferibles entre herramientas.
+**AULEVORA — Academia Digital** (*Aprende. Crea. Transforma.*) diseña programas prácticos orientados a resultados reales, con rigor técnico, esquemas visuales claros y criterios transferibles entre marcas y equipos.
 
-**Edición de Video con Ayuda de IA (`AU-EV-101`)** enseña a transformar metraje real (grabado con celular, cámara o videollamada) en piezas limpias, dinámicas y listas para publicar en **TikTok, Instagram Reels, YouTube Shorts, YouTube `16:9` y anuncios cortos**, reduciendo horas de trabajo repetitivo mediante **edición basada en texto, eliminación automática de silencios, mejora vocal, subtítulos dinámicos, *Magic Mask*/rotoscopia, reencuadre inteligente y presets multiplataforma**.
+**Fotografía Digital: Técnica, Composición y Revelado Profesional (`AU-EV-101`)** está pensado tanto para quienes fotografían con cámara dedicada (*mirrorless* o DSLR) como para quienes inician con un teléfono moderno en **modo Pro / RAW (DNG)**. En seis módulos estructurados pasarás de disparar en modo automático sin prever resultados a controlar exposición, composición óptica, dirección y temperatura de la luz, flujo por géneros, revelado no destructivo y curaduría de portafolio.
 
 ---
 
-## 3. Descripción del curso
+## 3. Promesa y descripción del curso
 
-Aprenderás un flujo profesional de postproducción asistida por IA de principio a fin, con proporción **30 % teoría / 70 % práctica**: organizar material y *proxies*, cortar desde la transcripción, pulir ritmo con *B-roll* inteligente y *J/L-cuts*, limpiar voz y normalizar hacia **`-14 LUFS` / `-1.0 dBTP`**, ajustar color y recortar fondos sin pantalla verde, reencuadrar `16:9 → 9:16`, mejorar resolución, exportar con *bitrate* óptimo por plataforma y gestionar archivos con respaldo `3-2-1`, transparencia **`C2PA`** y licencias válidas.
+**Promesa concreta:** Dominar el modo manual, la luz, la composición, el revelado digital y la curaduría de portafolio para lograr fotografías profesionales consistentes sin depender del modo automático.
+
+A lo largo de seis módulos prácticos aprenderás a equilibrar apertura (`f-stop`), velocidad de obturación, ISO, medición e histograma; dirigir la mirada mediante tercios, líneas guía, capas de profundidad y distancia focal; modelar luz natural y luz continua LED accesible; ejecutar retrato, fotografía urbana (*street*), producto y fotografía nocturna con un checklist de 5 segundos; revelar archivos `RAW` de manera no destructiva en **Lightroom**, **Darktable** (gratuito) o **Snapseed** móvil; y construir una miniserie coherente de 5 a 8 imágenes respaldada con la regla `3-2-1` y metadatos `IPTC`.
 
 ---
 
 ## 4. Objetivo general
 
-Dominar un *pipeline* completo de edición de video asistida por inteligencia artificial en 2026 —desde la ingesta del metraje hasta la entrega multiplataforma optimizada— combinando criterios editoriales de ritmo, audio, color y retención con herramientas vigentes y uso responsable.
+Desarrollar criterio técnico, estético y operativo completo en fotografía digital —desde la captura en modo manual hasta el revelado `RAW`, la exportación correcta para web e impresión y la presentación de portafolio— obteniendo imágenes nítidas, bien expuestas y narrativamente consistentes en cualquier escenario.
 
 ---
 
@@ -51,19 +53,20 @@ Dominar un *pipeline* completo de edición de video asistida por inteligencia ar
 
 Al concluir el programa serás capaz de:
 
-1. Organizar metraje, carpetas y *proxies*, armando cortes maestros rápidamente con edición basada en texto y eliminación automática de silencios y muletillas.
-2. Diseñar ganchos de apertura (0–3 s), cortes dinámicos, inserción de *B-roll* inteligente, *punch-ins* y *J/L-cuts* para sostener la retención real.
-3. Limpiar y equilibrar voz con IA evitando efecto robótico, normalizar mezclas (**ITU-R BS.1770 / EBU R128**, `-14 LUFS`, `-1.0 dBTP`, `48 kHz`), adaptar música y generar subtítulos dinámicos accesibles (**W3C WAI**).
-4. Aplicar corrección de color asistida (*Color Match*), recorte de fondo/rotoscopia sin pantalla verde, reencuadre automático `16:9 → 9:16` y mejora controlada de resolución.
-5. Exportar con códec, resolución y *bitrate* óptimos por plataforma (`MP4`, `H.264/H.265`, `AAC`), ejecutando control de calidad (QC) cuadro por cuadro y *presets* reutilizables.
-6. Documentar versiones A/B, divulgación transparente de IA (`C2PA`, TikTok, YouTube, Meta), licencias abiertas (**Creative Commons**) y archivo escalable con regla `3-2-1`.
+1. Controlar el **Triángulo de Exposición** (apertura, obturación e ISO), leer el histograma en tiempo real y elegir el modo de enfoque adecuado (`AF-S`, `AF-C` o manual) en cámara o teléfono modo Pro.
+2. Componer escenas con intención utilizando regla de tercios, líneas guía, espacio negativo, capas de profundidad y selección consciente de distancia focal, evitando errores frecuentes de encuadre.
+3. Identificar y modificar dirección, calidad (dura vs. suave) y temperatura de color (**Kelvin**) en luz natural y esquemas económicos con LED y rebotadores.
+4. Aplicar flujos de toma específicos para retrato, fotografía urbana, producto/objetos y baja luz/nocturna, apoyándote en un checklist previo al disparo.
+5. Ejecutar un flujo completo de revelado digital no destructivo sobre archivos `RAW` (exposición, balance de blancos, curvas, HSL, ruido y nitidez) y exportar en perfil `sRGB` para web/Instagram o a `300 PPI` para impresión.
+6. Realizar curaduría (*culling*) en dos pasadas para presentar series de 5 a 8 fotografías coherentes, protegidas con respaldo `3-2-1`, metadatos `EXIF/IPTC` y criterios de derechos de autor.
 
 ---
 
 ## 6. Perfil de ingreso
 
-- Creadores de contenido, editores principiantes, *community managers*, educadores o emprendedores que graban video y desean editar más rápido con acabado profesional.
-- **No se requiere** experiencia previa en postproducción avanzada ni licencias de pago obligatorias.
+- Principiantes absolutos que desean abandonar el modo automático y entender de verdad cómo responde su cámara o celular.
+- Fotógrafos aficionados, creadores de contenido, diseñadores y emprendedores que buscan consistencia técnica, mejor manejo de la luz y revelado profesional sin perder naturalidad.
+- **No se requiere** equipo costoso ni suscripciones de pago obligatorias.
 
 ---
 
@@ -73,37 +76,37 @@ Al concluir el programa serás capaz de:
 
 Para cursar y acreditar `AU-EV-101` sin costos obligatorios adicionales necesitas únicamente:
 
-- **Conocimientos previos:** Ninguno en postproducción avanzada ni edición profesional; basta con manejo básico de archivos, carpetas y navegación web.
-- **Dispositivo:** Computadora portátil o de escritorio (Windows, macOS o Linux, recomendada para editar en línea de tiempo con comodidad) o teléfono/tableta moderno con al menos **3 GB de espacio libre** para clips de práctica, *proxies* y exportaciones.
-- **Conexión a internet:** Estable para consultar los módulos en línea, flashcards, evaluaciones y descargar software gratuito de edición.
+- **Conocimientos previos:** Ninguno en fotografía manual ni revelado digital; empezarás desde cero entendiendo paso a paso tu cámara o teléfono.
+- **Equipo de captura:** Cualquier cámara digital (*mirrorless*, DSLR o compacta con controles manuales) **o** un teléfono inteligente con modo Pro/Manual y captura `RAW/DNG` (nativa o mediante apps gratuitas compatibles).
+- **Dispositivo de revelado:** Computadora (Windows, macOS o Linux) o teléfono/tableta para practicar revelado no destructivo.
+- **Conexión a internet:** Estable para consultar los módulos, flashcards de repaso activo, evaluaciones y descargar software gratuito de revelado.
 - **Navegador web actualizado:** Google Chrome, Mozilla Firefox, Microsoft Edge o Safari.
-- **Audio básico:** Audífonos convencionales para monitorear limpieza vocal, niveles de mezcla y sincronización de subtítulos.
-- **Costo adicional obligatorio:** **$0 MXN** (todas las prácticas pueden realizarse con editores gratuitos o capas gratuitas vigentes).
+- **Costo adicional obligatorio:** **$0 MXN** (todas las prácticas pueden completarse con software gratuito o de código abierto).
 
 ### Herramientas recomendadas (gratuitas y opcionales)
 
-| Etapa del *pipeline* | Opciones gratuitas / código abierto | Opciones *freemium* / de pago | Principio transferible |
+| Etapa del flujo | Opciones gratuitas / código abierto | Opciones comerciales opcionales | Principio transferible |
 | :--- | :--- | :--- | :--- |
-| **Organización, texto y cortes** | **DaVinci Resolve** (edición gratuita), Shotcut | **Descript**, **Premiere Pro** (Text-Based Editing), **CapCut** | Nomenclatura clara, corte maestro y pausas naturales |
-| **Limpieza de voz y mezcla** | **Audacity** (código abierto), Fairlight en Resolve | Herramientas de mejora vocal IA integradas en Premiere/Descript | Voz clara primero, `-14 LUFS`, `-1.0 dBTP`, sin efecto robótico |
-| **Subtítulos dinámicos** | Generación manual/SRT + estilos en Resolve/CapCut | Subtítulos automáticos IA con revisión humana | Zona segura `9:16`, alto contraste y **W3C WAI** |
-| **Color, rotoscopia y *reframe*** | Corrección de color base en DaVinci Resolve | *Magic Mask* (Resolve Studio), *Auto Reframe* (Premiere), *Auto Cutout* (CapCut) | Piel natural, seguimiento estable y márgenes seguros |
-| **Exportación y respaldo** | DaVinci Resolve, HandBrake (código abierto) | *Presets* de entrega en Premiere/CapCut | `MP4 / H.264 / AAC 48 kHz`, QC y regla `3-2-1` |
+| **Captura Pro / RAW** | Modo Pro nativo de cámara o teléfono, Open Camera (Android) | Cámara *mirrorless*/DSLR, Halide / ProRAW (iOS) | Control manual de `f`, velocidad, `ISO`, `WB` e histograma |
+| **Revelado RAW escritorio** | **Darktable** (código abierto), **RawTherapee** | **Adobe Lightroom / Lightroom Classic**, Capture One | Revelado no destructivo, tono base, curvas, HSL y enfoque |
+| **Revelado móvil** | **Snapseed** (gratuito, soporta DNG) | **Adobe Lightroom Mobile** | Ajustes limpios sin filtros destructivos ni halos |
+| **Iluminación accesible** | Luz de ventana, cortina blanca difusora, cartulina blanca/negra | Rebotador plegable 5-en-1, panel LED bicolor | Tamaño relativo de fuente, ángulo 45° y balance Kelvin |
+| **Respaldo y metadatos** | Carpetas por fecha ISO, ExifTool, respaldo `3-2-1` | Catálogos en nube + NAS local | 3 copias, 2 medios, 1 copia externa y derechos `IPTC` |
 
-> **Nota de vigencia (`2026-12-30`):** Las funciones de IA, créditos y condiciones comerciales de terceros cambian con frecuencia. Verifica siempre las especificaciones vigentes en la documentación oficial de cada herramienta.
+> **Nota de vigencia (`2026`):** Los menús específicos varían ligeramente según fabricante o versión de software, pero las leyes ópticas, el Triángulo de Exposición, la lectura del histograma, la teoría de la luz y los espacios de color (`sRGB`, `300 PPI`) son estándares universales.
 
 ---
 
 ## 8. Mapa curricular de seis módulos (24 lecciones)
 
-| Módulo | Título del módulo | Enfoque práctico (30 % teoría / 70 % práctica) | Duración |
+| Módulo | Título del módulo | Enfoque práctico (cámara y celular Pro/RAW) | Duración |
 | :---: | :--- | :--- | :---: |
-| **M1** | Fundamentos de Edición Moderna y Flujo de Trabajo con IA | Organización, *proxies*, edición basada en texto y eliminación de silencios | 2 h |
-| **M2** | Ritmo, Narrativa y Retención | Gancho 0–3 s, cortes dinámicos, *B-roll* inteligente y curvas de retención | 2 h |
-| **M3** | Audio Profesional y Subtítulos Automatizados con IA | Limpieza de voz, `-14 LUFS`, música adaptativa y subtítulos **W3C WAI** | 2 h |
-| **M4** | Color, Efectos Visuales y Reencuadre Inteligente | *Color Match*, rotoscopia sin pantalla verde, `16:9 → 9:16` y *upscaling* | 2 h |
-| **M5** | Exportación Profesional y Flujo de Entrega Rápido | Códecs, *bitrate* por plataforma, QC cuadro por cuadro y *presets* | 2 h |
-| **M6** | Flujo Integral, Transparencia IA y Gestión de Proyectos | *Pipeline* completo, pruebas A/B, **C2PA**, licencias y respaldo `3-2-1` | 2 h |
+| **M1** | Control Total y Triángulo de Exposición | Apertura (`f-stop`), obturación, ISO, medición, histograma y enfoque (`AF-S`/`AF-C`/MF) | 2 h |
+| **M2** | Composición, Óptica y Narrativa Visual | Tercios, líneas guía, espacio negativo, capas, distancia focal y corrección de encuadre | 2 h |
+| **M3** | Dominio de la Luz Natural y Artificial | Dirección, dureza/suavidad, temperatura Kelvin, hora dorada, ventana y LED + rebotador | 2 h |
+| **M4** | Práctica por Géneros y Flujo de Toma | Retrato, urbana (*street*), producto/objetos, nocturna y checklist de 5 segundos | 2 h |
+| **M5** | Revelado Digital, Color y Exportación | RAW vs. JPEG, flujo Lightroom/Darktable/Snapseed, curvas, HSL, ruido y Web vs. Impresión | 2 h |
+| **M6** | Curaduría, Portafolio y Proyecto Aplicado | *Culling* en 2 pasadas, serie 5–8 fotos, respaldo `3-2-1`, metadatos `IPTC` y rúbrica | 2 h |
 
 ---
 
@@ -111,21 +114,21 @@ Para cursar y acreditar `AU-EV-101` sin costos obligatorios adicionales necesita
 
 | Componente | Descripción | Peso / Requisito |
 | :--- | :--- | :--- |
-| **1. Módulos obligatorios** | 6 módulos con lecturas, 6 presentaciones PDF de 13 páginas y 6 cuestionarios de escenario (10 preguntas c/u). | **80 %** del avance total |
-| **2. Flashcards de Repaso Activo** | **Mazo interactivo de 9 tarjetas aplicadas** (Práctica de Recuperación / Efecto de Prueba de Roediger y Karpicke, 2006) para consolidar criterios técnicos antes de la evaluación. | Repaso activo complementario |
-| **3. Evaluación final** | Cuestionario independiente de **10 preguntas situacionales** calificado en servidor. Mínimo **7 / 10**, intentos ilimitados. | **20 %** del avance · Constancia automática al aprobar |
+| **1. Módulos obligatorios** | 6 módulos con lecciones ilustradas, tablas de referencia, micro-ejercicios de 10–15 min, presentaciones PDF descargables y 6 cuestionarios modulares (10 preguntas c/u). | **80 %** del avance total |
+| **2. Flashcards de Repaso Activo** | **Mazo interactivo de 10 tarjetas prácticas de escenario** (incluyendo 3 tarjetas abiertas en la Vista Previa) para consolidar criterios técnicos por recuperación activa. | Repaso activo complementario |
+| **3. Evaluación final autocalificable** | Cuestionario independiente de **10 preguntas situacionales de opción múltiple** con retroalimentación detallada. Mínimo **7 / 10**, intentos ilimitados. | **20 %** del avance · Constancia Digital automática al aprobar |
 
-### Advertencia sobre alcance legal y ético
+### Alcance informativo sobre derechos de autor
 
-Las referencias a divulgación de contenido sintético (`C2PA`, TikTok, YouTube y Meta), licencias **Creative Commons** y criterios de derechos de autor (USCO *Part 2*, 2025; OMPI/WIPO) tienen fines estrictamente educativos e informativos; **no constituyen asesoría legal**.
+Las orientaciones sobre derechos de autor, metadatos `IPTC`, permisos de imagen y licencias **Creative Commons** incluidas en el Módulo 6 tienen finalidad educativa y práctica; no sustituyen asesoría jurídica especializada según la legislación local de cada país.
 
 ---
 
 ## 10. Competencias que desarrollarás
 
-- Ingesta ordenada de metraje, uso de *proxies* y armado acelerado mediante edición basada en texto.
-- Dirección de ritmo, ganchos de 3 segundos, *B-roll* inteligente, *punch-ins* y cortes *J/L*.
-- Limpieza vocal sin artefactos, mezcla normalizada (`-14 LUFS`, `-1.0 dBTP`, `48 kHz`) y subtitulado accesible.
-- Corrección de color consistente, recorte de fondo sin pantalla verde, reencuadre automático `16:9 → 9:16` y *upscaling* limpio.
-- Exportación técnica optimizada por plataforma, control de calidad final y automatización con *presets*.
-- Pruebas A/B orientadas a retención, cumplimiento de transparencia `C2PA` y respaldo de proyectos con regla `3-2-1`.
+- Control manual preciso del Triángulo de Exposición, medición e histograma sin depender del modo automático.
+- Composición narrativa con manejo intencional de óptica, perspectiva, capas y bordes limpios.
+- Lectura y modelado de luz natural y artificial económica con balance de blancos consistente en Kelvin.
+- Ejecución fluida de cuatro géneros fotográficos reales respaldada por un checklist pre-disparo de 5 segundos.
+- Revelado `RAW` no destructivo con tonos naturales y exportación técnica sin desviaciones de color (`sRGB` y `300 PPI`).
+- Curaduría exigente (*culling*), archivo protegido con regla `3-2-1`, metadatos de autoría y presentación profesional de portafolio.

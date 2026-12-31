@@ -1,4 +1,4 @@
-> **Aviso institucional:** Instrumentos de evaluación internos de **AULEVORA — Academia Digital** para `AU-EV-101` (*Edición de Video con Ayuda de IA*). La clave docente incluida en la Sección 5 se filtra en servidor y solo es accesible para `INSTRUCTOR` / `SUPER_ADMIN`. Formación continua sin RVOE.
+> **Aviso institucional:** Instrumentos de evaluación internos de **AULEVORA — Academia Digital** para `AU-EV-101` (*Fotografía Digital: Técnica, Composición y Revelado Profesional*). La clave docente incluida en la Sección 5 se filtra en servidor y solo es accesible para `INSTRUCTOR` / `SUPER_ADMIN`. Formación continua sin RVOE.
 
 ---
 
@@ -8,245 +8,226 @@
 
 ## 1. Examen diagnóstico (10 preguntas)
 
-**Pregunta 1.** ¿Cuál es la principal ventaja de la *edición basada en texto* (como Descript o Premiere Pro) al iniciar un proyecto hablado?
-- A) Añade música aleatoria sin escucharse.
-- B) Permite localizar ideas, borrar muletillas y armar el corte maestro editando la transcripción como un documento.
-- C) Convierte cualquier video en una presentación estática sin audio.
-- D) Reemplaza el control de calidad final.
+**Pregunta 1.** ¿Cuál de las tres variables del Triángulo de Exposición controla simultáneamente la entrada de luz y la profundidad de campo (*bokeh*)?
+- A) El Balance de Blancos en grados Kelvin.
+- B) La apertura del diafragma (`f-stop`).
+- C) El tamaño de la tarjeta de memoria SD.
+- D) El espacio de color `sRGB`.
 **Respuesta correcta:** B
 
-**Pregunta 2.** ¿Por qué conviene usar *proxies* al editar clips pesados en 4K?
-- A) Para reducir la resolución final del video exportado.
-- B) Para trabajar con copias ligeras temporales que aseguran reproducción fluida sin perder la calidad del archivo original al exportar.
-- C) Para borrar permanentemente el metraje bruto.
-- D) Para eliminar la pista de audio.
-**Respuesta correcta:** B
-
-**Pregunta 3.** Al eliminar silencios automáticamente con IA en un tutorial, ¿qué ajuste evita cortes robóticos y antinaturales?
-- A) Borrar absolutamente cualquier pausa mayor a 0.01 segundos.
-- B) Conservar un pequeño margen (*padding*) antes y después de cada frase para respetar respiraciones naturales.
-- C) Subir la velocidad del video al triple.
-- D) Silenciar también las consonantes iniciales.
-**Respuesta correcta:** B
-
-**Pregunta 4.** ¿Qué función cumple un *B-roll* inteligente insertado sobre un corte de voz?
-- A) Confundir al espectador con imágenes sin relación.
-- B) Ilustrar visualmente lo explicado, ocultar cortes bruscos (*jump cuts*) y sostener la retención visual.
-- C) Alargar el video sin aportar contexto.
-- D) Ocultar los subtítulos en zona segura.
-**Respuesta correcta:** B
-
-**Pregunta 5.** Al aplicar limpieza de voz con IA en un video grabado en cuarto con eco, ¿qué síntoma indica que abusaste de la intensidad?
-- A) La voz suena clara, natural y cálida.
-- B) La voz adquiere un tono metálico, ahogado o «robótico» y se pierden consonantes.
-- C) El archivo pesa exactamente el doble.
-- D) Desaparece la línea de tiempo.
-**Respuesta correcta:** B
-
-**Pregunta 6.** ¿Cuál es la referencia habitual de sonoridad integrada y techo de pico real para video vertical en TikTok, Reels y Shorts?
-- A) `0 LUFS` sin limitador.
-- B) `-14 LUFS` integrados con techo `-1.0 dBTP` a `48 kHz`.
-- C) `-40 LUFS` para que se escuche muy bajo.
-- D) `+6 dBTP` con distorsión.
-**Respuesta correcta:** B
-
-**Pregunta 7.** ¿Para qué sirve el *reencuadre automático* (`16:9 → 9:16`)?
-- A) Para recortar siempre el borde derecho sin importar dónde esté el hablante.
-- B) Para adaptar un video horizontal a vertical siguiendo dinámicamente al sujeto principal con fotogramas clave ajustables.
-- C) Para cambiar el idioma del audio.
-- D) Para comprimir el archivo a GIF.
-**Respuesta correcta:** B
-
-**Pregunta 8.** ¿Qué herramienta permite aislar a una persona del fondo sin pantalla verde?
-- A) Un filtro blanco y negro básico.
-- B) Rotoscopia asistida por IA (*Magic Mask* en DaVinci Resolve o *Auto Cutout* en CapCut).
-- C) Cambiar la tasa de fotogramas a 12 fps.
-- D) Recortar el 50 % superior de la pantalla.
-**Respuesta correcta:** B
-
-**Pregunta 9.** ¿Qué combinación de exportación ofrece máxima compatibilidad y calidad en redes sociales y YouTube?
-- A) Contenedor `.MP4`, códec `H.264` (o `H.265` para 4K), audio `AAC` a `48 kHz`.
-- B) Archivo `.BMP` sin sonido.
-- C) Audio en `8 kHz` con compresión telefónica.
-- D) Exportar únicamente la transcripción de texto.
+**Pregunta 2.** Si fotografías un retrato a mano alzada con un objetivo de `85 mm` usando `1/15 s` y la toma sale borrosa con doble contorno general, ¿qué falló?
+- A) Velocidad de obturación demasiado lenta provocando trepidación por pulso.
+- B) Uso de formato `RAW`.
+- C) Haber activado la cuadrícula de tercios.
+- D) Tener el ISO en `100`.
 **Respuesta correcta:** A
 
-**Pregunta 10.** ¿Qué garantiza la regla de respaldo **3-2-1** en un proyecto de edición?
-- A) 3 copias del proyecto, en 2 medios distintos, con 1 copia fuera del sitio/en la nube.
-- B) 3 videos iguales subidos el mismo minuto.
-- C) 2 horas de silencio y 1 canción repetida.
-- D) Guardar todo exclusivamente en una sola memoria USB.
+**Pregunta 3.** ¿Qué indica un pico cortado y pegado contra el borde derecho del histograma?
+- A) Sombras demasiado oscuras.
+- B) Altas luces quemadas (*clipping*) con pérdida irreversible de detalle en las zonas brillantes.
+- C) Enfoque automático en modo `AF-C`.
+- D) Máxima nitidez óptica del lente.
+**Respuesta correcta:** B
+
+**Pregunta 4.** ¿Cuál es el modo de enfoque más adecuado para fotografiar a una mascota o atleta corriendo hacia la cámara?
+- A) `AF-S` (enfoque sencillo bloqueado).
+- B) `AF-C` (enfoque automático continuo).
+- C) Enfoque fijo al infinito.
+- D) Desactivar el obturador.
+**Respuesta correcta:** B
+
+**Pregunta 5.** ¿Por qué acercar demasiado la lente `1x` (`24 mm`) de un celular al rostro de una persona suele deformar sus facciones?
+- A) Porque el gran angular exige distancia muy corta y exagera la perspectiva entre nariz y orejas.
+- B) Porque los celulares no pueden enfocar rostros en modo Pro.
+- C) Porque el formato `DNG` estira los bordes.
+- D) Porque el histograma se desplaza a la izquierda.
+**Respuesta correcta:** A
+
+**Pregunta 6.** En un retrato humano, ¿dónde debes evitar siempre realizar el recorte del encuadre?
+- A) A mitad del muslo o del antebrazo.
+- B) Exactamente sobre articulaciones (cuello, codos, muñecas, rodillas o tobillos).
+- C) Dejando cuerpo completo con aire bajo los pies.
+- D) En los tercios del encuadre.
+**Respuesta correcta:** B
+
+**Pregunta 7.** ¿Qué característica física determina si una luz produce sombras suaves o sombras duras?
+- A) El precio del foco o marca de la cámara.
+- B) El tamaño aparente de la fuente luminosa en relación con el sujeto y su distancia.
+- C) La capacidad en gigabytes de la tarjeta SD.
+- D) El espacio de color `sRGB`.
+**Respuesta correcta:** B
+
+**Pregunta 8.** ¿Por qué conviene disparar en `RAW` / `DNG` (`12–14 bits`) en sesiones importantes o de alto contraste?
+- A) Porque ocupa menos espacio que un `JPEG`.
+- B) Porque conserva miles de niveles tonales editables de forma no destructiva para rescatar luces, sombras y corregir el Balance de Blancos sin bandas.
+- C) Porque se sube directamente a Instagram sin exportar.
+- D) Porque corrige fotos movidas automáticamente.
+**Respuesta correcta:** B
+
+**Pregunta 9.** ¿Qué espacio de color debes elegir al exportar fotografías para Instagram, sitios web y pantallas móviles?
+- A) `ProPhoto RGB`.
+- B) `CMYK` sin perfil.
+- C) `sRGB`.
+- D) Escala de grises de 2 bits.
+**Respuesta correcta:** C
+
+**Pregunta 10.** ¿Qué establece la regla profesional de respaldo **3-2-1**?
+- A) 3 copias de tus archivos, en 2 tipos de soporte distintos, con al menos 1 copia fuera de tu ubicación física o en la nube.
+- B) 3 carpetas distintas dentro de la misma memoria USB.
+- C) Subir 1 foto a redes y borrar el original.
+- D) Formatear la tarjeta SD antes de respaldar.
 **Respuesta correcta:** A
 
 ---
 
 ## 4. Examen final integrador (20 preguntas)
 
-**Pregunta 1.** Recibes 90 minutos de metraje bruto desordenado (`DSC_001.mp4`...) para un video de 4 minutos. ¿Cuál es el primer paso profesional antes de empezar a cortar?
-- A) Importar todo al azar en una sola pista sin carpetas.
-- B) Organizar en carpetas (`01_Brutos`, `02_Audio`, `03_BRoll`, `04_Graficos`, `05_Exports`), crear *proxies* si es pesado y transcribir para corte maestro.
-- C) Aplicar filtros de color antes de escuchar el contenido.
-- D) Exportar directamente a 4K para revisar errores después.
+**Pregunta 1.** Tu cámara marca exposición correcta en `f/2.8`, `1/125 s`, `ISO 100`. Si cierras 2 pasos a `f/5.6` para tener nítida a una pareja y no deseas subir el ISO, ¿qué velocidad conserva exactamente el mismo brillo?
+- A) `1/500 s`
+- B) `1/30 s`
+- C) `1/250 s`
+- D) `1/1000 s`
 **Respuesta correcta:** B
 
-**Pregunta 2.** En una entrevista de 45 minutos grabada con Premiere Pro o Descript, ¿qué técnica ahorra más tiempo para encontrar los 3 mejores momentos?
-- A) Verla completa en cámara lenta 0.5x anotando en papel.
-- B) Usar edición basada en texto para buscar palabras clave, marcar fragmentos y armar la selección inicial en minutos.
-- C) Cortar aleatoriamente cada 10 segundos sin escuchar.
-- D) Subir el video completo sin editar.
+**Pregunta 2.** En un salón con poca luz sin flash, solo puedes congelar a un músico a `1/250 s` y `f/2.8` subiendo de `ISO 400` a `ISO 3200`. ¿Cuál es la mejor decisión técnica?
+- A) Bajar a `1/30 s` para quedarte en `ISO 400` aunque el músico salga movido.
+- B) Subir a `ISO 3200` para congelar la acción con nitidez y aplicar limpieza moderada de ruido sobre el archivo `RAW`.
+- C) Cerrar a `f/16` para mejorar el contraste.
+- D) Disparar únicamente en `JPEG` subexpuesto `-3 EV`.
 **Respuesta correcta:** B
 
-**Pregunta 3.** Al ejecutar un detector automático de silencios en un video educativo, las palabras quedan pegadas y cuesta respirar al escuchar. ¿Cómo lo corriges?
-- A) Dejar *padding* (margen de 80–150 ms) alrededor de las frases y revisar manualmente los cambios de idea.
-- B) Aplicar el filtro tres veces seguidas.
-- C) Borrar la pista de voz completa.
-- D) Añadir eco fuerte en toda la grabación.
+**Pregunta 3.** Al fotografiar nieve brillante al sol, el exposímetro en `0` entrega la nieve de color gris apagado. ¿Por qué sucede y cómo se corrige?
+- A) El exposímetro promedia hacia gris medio `18 %`; debes compensar en positivo (`+1` a `+1.5 EV`) vigilando no cortar el extremo derecho del histograma.
+- B) La nieve desactiva el enfoque `AF-S`.
+- C) Debes compensar `-2 EV` para hacerla más blanca.
+- D) Debes bajar el Balance de Blancos a `2200K`.
 **Respuesta correcta:** A
 
-**Pregunta 4.** En los primeros 3 segundos de un Reel de 45 segundos, ¿qué apertura retiene mejor?
-- A) «Hola, qué tal, antes de empezar suscríbete y dale like…»
-- B) Entrar directo con la promesa visual/verbal del problema y el cambio de plano o texto clave desde el segundo cero.
-- C) Una cortinilla animada de logotipo de 8 segundos.
-- D) Pantalla negra con música baja.
+**Pregunta 4.** ¿Qué configuración de obturación y técnica permite lograr un barrido creativo (*panning*) siguiendo a un ciclista en movimiento lateral?
+- A) `1/4000 s` con la cámara inmóvil sobre trípode.
+- B) `1/30 s` a `1/60 s` en `AF-C`, acompañando suavemente con el cuerpo el recorrido del ciclista durante el disparo.
+- C) `10 segundos` a mano alzada.
+- D) Flash directo a `f/22`.
 **Respuesta correcta:** B
 
-**Pregunta 5.** Un video hablando a cámara tiene una gráfica de retención que cae fuertemente entre el segundo 12 y el segundo 22. ¿Qué ajuste de montaje mejora ese tramo?
-- A) Dejar el mismo plano estático otros 20 segundos.
-- B) Incorporar *B-roll* relevante, un ligero *punch-in* (10–15 %) o gráfico breve que renueve el estímulo visual justo en ese tramo.
-- C) Bajar el volumen de la voz a la mitad.
-- D) Quitar los subtítulos.
+**Pregunta 5.** ¿Qué acción física en un smartphone con apertura fija `f/1.8` genera la separación óptica más natural del fondo sin depender de recortes sintéticos?
+- A) Pegar al sujeto directamente contra la pared.
+- B) Separar al sujeto varios metros del fondo y usar la lente telefoto `2x`/`3x` cuidando el foco al ojo.
+- C) Subir el ISO a `6400` al sol.
+- D) Usar el ultra gran angular `0.5x` a 20 centímetros del rostro.
 **Respuesta correcta:** B
 
-**Pregunta 6.** ¿Para qué se emplea un corte *J-cut* en un video explicativo o entrevista?
-- A) Para adelantar ligeramente el audio del siguiente clip sobre el final de la imagen actual y suavizar la transición.
-- B) Para congelar el último fotograma 10 segundos.
-- C) Para invertir los colores del video.
-- D) Para borrar las pausas musicales.
+**Pregunta 6.** En un retrato donde la persona mira hacia el borde izquierdo del encuadre, ¿dónde debes ubicarla para respetar la ley de la mirada?
+- A) En el tercio derecho, dejando espacio negativo abierto hacia la izquierda.
+- B) Pegada contra el borde izquierdo mirando fuera de la foto.
+- C) Recortada a la altura del cuello en la esquina superior.
+- D) Oculta tras un objeto muy brillante.
 **Respuesta correcta:** A
 
-**Pregunta 7.** Un cliente envía un video grabado con celular junto a un ventilador. Al activar mejora vocal IA al 100 %, su voz suena bajo el agua. ¿Qué debes hacer?
-- A) Dejarlo al 100 % y entregarlo así.
-- B) Bajar la mezcla de limpieza (ej. 35–60 %) y aplicar ecualización suave para equilibrar limpieza y naturalidad vocal.
-- C) Subir la música hasta tapar la voz.
-- D) Repetir la mejora al 100 % tres veces.
+**Pregunta 7.** ¿Qué efecto visual caracteriza al teleobjetivo (`85–135 mm` o `3x` móvil) frente a un gran angular (`24 mm`) en un retrato ambiental?
+- A) Distorsiona las orejas hacia adelante.
+- B) Comprime visualmente la perspectiva acercando y magnificando el fondo con desenfoque limpio y proporciones faciales naturales.
+- C) Vuelve imposible el enfoque al ojo.
+- D) Oscurece siempre el cielo.
 **Respuesta correcta:** B
 
-**Pregunta 8.** ¿Por qué es fundamental aplicar *ducking* (atenuar música `-24` a `-32 dB` bajo diálogo) al editar para redes móviles?
-- A) Porque los altavoces pequeños de teléfono mezclan frecuencias medias y la música alta enmascara la voz.
-- B) Porque TikTok prohíbe tener música en videos verticales.
-- C) Porque reduce el tamaño del archivo MP4 a la mitad.
-- D) Porque elimina la necesidad de exportar en `48 kHz`.
+**Pregunta 8.** Durante tu auditoría de 2 segundos por los cuatro bordes antes de disparar un retrato, detectas un poste saliendo justo detrás de la cabeza. ¿Cómo lo resuelves?
+- A) Disparando así y dependiendo de retoques posteriores.
+- B) Dando un paso lateral o ajustando ligeramente la altura de cámara para despejar la silueta antes de apretar el disparador.
+- C) Subiendo la velocidad a `1/4000 s`.
+- D) Cambiando el formato a `JPEG`.
+**Respuesta correcta:** B
+
+**Pregunta 9.** ¿Qué esquema de iluminación accesible con una ventana lateral y dos cartulinas produce volumen escultórico con sombras más profundas y dramáticas?
+- A) Ventana a `45°` y cartulina negra (*negative fill*) en el lado opuesto para absorber rebotes.
+- B) Flash integrado frontal a máxima potencia.
+- C) Encender focos cálidos de techo junto a la ventana fría.
+- D) Colocar al sujeto bajo el sol vertical del mediodía.
 **Respuesta correcta:** A
 
-**Pregunta 9.** Necesitas ajustar una canción de 3 minutos para que cierre con final natural en un video de 42 segundos. ¿Qué función IA resuelve esto limpiamente?
-- A) Cortar en seco a mitad de compás en el segundo 42.
-- B) *Auto-remix* / ajuste adaptativo de música (ej. *Remix* en Premiere o ajuste inteligente de duración) con *fade out* suave.
-- C) Acelerar la canción al cuádruple.
-- D) Quitar todos los graves de la voz.
-**Respuesta correcta:** B
-
-**Pregunta 10.** ¿Qué paso obligatorio debes realizar SIEMPRE después de generar subtítulos automáticos con IA?
-- A) Publicarlos sin leer aunque escriban mal nombres propios o términos técnicos.
-- B) Revisar ortografía, puntuación, nombres propios, sincronización y ubicación dentro de zona segura (**W3C WAI**).
-- C) Ponerlos de color amarillo pálido sobre fondo blanco.
-- D) Colocarlos exactamente debajo de los botones de interacción laterales.
-**Respuesta correcta:** B
-
-**Pregunta 11.** Grabaste una entrevista con dos cámaras y una luce azulada mientras la otra luce anaranjada. ¿Qué proceso asistido por IA unifica ambos planos?
-- A) *Color Match* / igualación de balance de blancos, exposición y tono de piel natural.
-- B) *Upscaling* 8K.
-- C) Reducción automática de silencios.
-- D) Subtitulado automático.
+**Pregunta 10.** En una habitación tienes una ventana de luz diurna (`6000K`) y lámparas interiores cálidas (`2800K`) encendidas al mismo tiempo. Los colores en la piel salen mezclados. ¿Qué debes hacer?
+- A) Apagar las lámparas interiores y trabajar únicamente con la luz natural de la ventana fijando un Kelvin coherente.
+- B) Subir la saturación al máximo.
+- C) Disparar en `AWB` y `JPEG`.
+- D) Alejar la cámara diez metros.
 **Respuesta correcta:** A
 
-**Pregunta 12.** Usaste *Auto Cutout* / *Magic Mask* para recortar al hablante sin pantalla verde, pero el borde del cabello parpadea ligeramente. ¿Cómo mejoras el resultado?
-- A) Aumentando el *bitrate* a 200 Mbps.
-- B) Ajustando suavizado/pluma (*feather*) del borde, revisando fotogramas difíciles con máscara manual y eligiendo un fondo con luminancia compatible.
-- C) Quitando la pista de voz.
-- D) Aplicando zoom de 400 %.
+**Pregunta 11.** Si alejas un panel LED pequeño tres metros detrás de donde estaba, ¿qué ocurre con la calidad de las sombras sobre tu sujeto?
+- A) Las sombras se vuelven mucho más suaves.
+- B) La luz pierde intensidad y las sombras se vuelven más duras porque el tamaño relativo de la fuente disminuye.
+- C) La temperatura cambia automáticamente a `8000K`.
+- D) Aumenta la profundidad de campo del lente.
 **Respuesta correcta:** B
 
-**Pregunta 13.** Al aplicar *Auto Reframe* (`16:9 → 9:16`) en un tutorial donde muestras tu rostro y a la vez una pantalla a la derecha, el seguimiento automático oscila entre ambos. ¿Cuál es la mejor solución?
-- A) Dejar que la cámara maree al espectador.
-- B) Revisar los *keyframes* generados por la IA y fijar una composición dividida (arriba pantalla, abajo rostro) o cortes intencionales.
-- C) Recortar la pantalla por completo aunque no se entienda el tutorial.
-- D) Exportar en cuadrado sin ajustar texto.
-**Respuesta correcta:** B
-
-**Pregunta 14.** Un clip antiguo de 720p pasa por *upscaling* IA excesivo y las caras lucen artificialmente afiladas («enceradas»). ¿Cuál es la decisión técnica correcta?
-- A) Volver a escalar otra vez a 8K.
-- B) Moderar la intensidad de nitidez/reducción de ruido, preservar grano natural sutil y escalar solo lo necesario (ej. 1080p).
-- C) Aumentar la saturación al 100 %.
-- D) Eliminar todos los *B-rolls*.
-**Respuesta correcta:** B
-
-**Pregunta 15.** ¿Por qué configurar un *bitrate* adecuado (ej. `8–15 Mbps` para vertical 1080p o mayor para 4K según plataforma) mejora el video subido?
-- A) Evita pixelación y bloques de compresión cuando la plataforma re-codifica el archivo para millones de pantallas.
-- B) Hace que el archivo sea incompatible con celulares.
-- C) Garantiza 1 millón de vistas.
-- D) Cambia automáticamente el audio a estéreo falso.
+**Pregunta 12.** Al mediodía soleado sin estudio ni modificadores, ¿dónde consigues la luz natural más favorecedora para un retrato?
+- A) En sombra abierta (borde de un pórtico o edificio mirando hacia el cielo abierto), evitando manchas irregulares de sol entre ramas.
+- B) Mirando directamente hacia el sol cenital.
+- C) Bajo un árbol con parches duros de sol en el rostro.
+- D) En un cuarto sin ventanas con flash del teléfono.
 **Respuesta correcta:** A
 
-**Pregunta 16.** Antes de enviar un video final al cliente o publicarlo, ¿qué debe verificarse en el **QC cuadro por cuadro**?
-- A) Solo que la miniatura sea bonita.
-- B) Reproducción completa con audífonos y bocina de móvil: picos de audio, desfase labial, errores de subtítulos, zonas seguras y artefactos en cortes.
-- C) Únicamente el peso en megabytes del archivo.
-- D) Que no tenga ningún corte en toda la pieza.
+**Pregunta 13.** En fotografía de producto sobre mesa (una botella de vidrio con etiqueta), ¿qué combinación técnica entrega máxima nitidez y reflejos limpios?
+- A) A mano alzada a `f/1.8` con gran angular `24 mm`.
+- B) Trípode + temporizador `2 s`, `ISO 100`, `f/8–f/11`, focal `50–85 mm` (`2x`/`3x`), fondo curvo mate y difusores amplios laterales.
+- C) Flash frontal a `ISO 3200`.
+- D) Zoom digital `10x` en formato `JPEG`.
 **Respuesta correcta:** B
 
-**Pregunta 17.** ¿Cómo ahorras horas al entregar siempre el mismo video en YouTube `16:9`, Reels `9:16` y TikTok?
-- A) Recrear cada ajuste de exportación desde cero en cada proyecto.
-- B) Guardar *presets* de exportación nombrados por plataforma y secuencias maestras con carpetas reutilizables.
-- C) Grabar el video tres veces desde cero con distintos teléfonos.
-- D) Mandar archivos sin comprimir de 40 GB por WhatsApp.
-**Respuesta correcta:** B
-
-**Pregunta 18.** Publicas dos versiones del mismo anuncio cambiando **únicamente el gancho de los primeros 3 segundos**. ¿Qué buena práctica estás aplicando?
-- A) Prueba A/B controlada para medir con datos qué apertura sostiene mejor retención.
-- B) Duplicar archivos por error.
-- C) Incumplir políticas de derechos de autor.
-- D) Eliminar la edición basada en texto.
+**Pregunta 14.** En fotografía urbana (*street*), ¿por qué suele trabajarse con `f/5.6–f/8`, `1/250–1/500 s` y la técnica de «pesca»?
+- A) Porque garantiza profundidad de campo suficiente, congela pasos humanos y permite esperar el gesto decisivo sobre una luz y geometría ya resueltas.
+- B) Porque obliga a cargar trípode pesado en cada esquina.
+- C) Porque elimina la necesidad de revisar la composición.
+- D) Porque reduce el archivo `RAW` a `8 bits`.
 **Respuesta correcta:** A
 
-**Pregunta 19.** Al incorporar clips sintéticos realistas o voces generadas con IA en un proyecto comercial, ¿qué estándar y acción aseguran transparencia?
-- A) Ocultar el origen y borrar metadatos.
-- B) Conservar trazabilidad (`C2PA` cuando aplique), activar la etiqueta de divulgación en TikTok/YouTube/Meta y verificar licencias válidas de música y metraje.
-- C) Usar canciones comerciales famosas sin permiso.
-- D) Clonar voces de clientes sin consentimiento.
+**Pregunta 15.** En fotografía nocturna de arquitectura con trípode, ¿por qué conviene usar `ISO 100–200`, `MF` con *focus peaking* y temporizador de `2 s`?
+- A) Para maximizar rango dinámico y limpieza, clavar el foco sin que el AF «cace» en la oscuridad y evitar vibraciones del dedo en exposiciones largas.
+- B) Para acelerar la velocidad a `1/4000 s`.
+- C) Para simular luz del mediodía.
+- D) Para evitar usar el formato `RAW`.
+**Respuesta correcta:** A
+
+**Pregunta 16.** ¿Cuál es el orden recomendado en un flujo profesional de revelado `RAW` en Lightroom, Darktable o Snapseed?
+- A) Preset creativo → Saturación `+50` → Horizonte.
+- B) Óptica/horizonte → Balance de Blancos → Exposición y rango tonal (luces/sombras/blancos/negros) → Curva S y HSL → Ruido y enfoque con máscara.
+- C) Exportar a `JPEG` pequeño → Revelar curvas → Imprimir.
+- D) Subir claridad al `+100` antes de tocar exposición.
 **Respuesta correcta:** B
 
-**Pregunta 20.** ¿Cuál es la nomenclatura de archivos más limpia para entregar versiones sin confundir revisiones?
-- A) `final_final_este_si_v2_bueno.mp4`
-- B) `2026-12-30_Cliente_Tema_9x16_v03_MASTER.mp4`
-- C) `video123.mp4`
-- D) `sin_titulo.mov`
+**Pregunta 17.** En un retrato revelado, la piel luce demasiado anaranjada/intensa mientras el fondo está perfecto. ¿Qué ajuste puntual mantiene el equilibrio natural?
+- A) Reducir ligeramente la saturación y ajustar la luminancia del canal **Naranja** en el panel **HSL**.
+- B) Desaturar toda la imagen a `-80`.
+- C) Exportar en `ProPhoto RGB`.
+- D) Subir la reducción de luminancia a `100`.
+**Respuesta correcta:** A
+
+**Pregunta 18.** ¿Qué configuración de exportación evita colores lavados y compresión destructiva al publicar una serie vertical en Instagram?
+- A) `ProPhoto RGB` a `6000 × 4000 px` en `TIFF`.
+- B) `JPEG`, perfil **`sRGB`**, proporción `4:5` (`1080 × 1350 px`), calidad `80–85 %` y enfoque moderado para pantalla.
+- C) `Adobe RGB` a `300 PPI` sin redimensionar.
+- D) Subir el archivo `.DNG` crudo sin revelar.
 **Respuesta correcta:** B
+
+**Pregunta 19.** Al seleccionar una serie de portafolio de una sesión de 150 tomas, ¿cómo aplicas correctamente el *culling* en dos pasadas?
+- A) Pasada 1 descarta fallos técnicos (foco, movimiento, luces quemadas); Pasada 2 selecciona `5–8` fotografías variadas y coherentes sin duplicados antes de revelar.
+- B) Revelas las 150 fotos completas y publicas 60 seguidas.
+- C) Eliges al azar 10 archivos por orden de captura.
+- D) Conservas todas las tomas repetidas para demostrar trabajo.
+**Respuesta correcta:** A
+
+**Pregunta 20.** ¿Qué información debes incrustar en tu plantilla automática de metadatos **`IPTC`** y qué regla debes cumplir antes de formatear tu tarjeta SD?
+- A) Incrustar nombre de autor, año de copyright y contacto en `IPTC`, y verificar integridad en al menos dos soportes independientes (regla `3-2-1`) antes de formatear.
+- B) Borrar los metadatos `EXIF` y formatear la tarjeta al terminar de disparar en la calle.
+- C) Colocar una marca de agua cubriendo todo el centro de la foto y guardar solo en una memoria USB.
+- D) Cambiar el espacio de color a `CMYK` antes de guardar en la nube.
+**Respuesta correcta:** A
 
 ---
 
-## 5. Clave de respuestas separada para el equipo docente
+## 5. Clave docente
 
-### Clave Examen Final Integrador (20 reactivos)
+### Clave del Examen Diagnóstico
+1. B | 2. A | 3. B | 4. B | 5. A | 6. B | 7. B | 8. B | 9. C | 10. A
 
-| # | Respuesta | Justificación técnica y pedagógica |
-| :---: | :---: | :--- |
-| 1 | **B** | Carpetas estandarizadas, *proxies* y transcripción aceleran todo el *pipeline* y evitan enlaces perdidos. |
-| 2 | **B** | La edición basada en texto permite ubicar conceptos y recortar selecciones maestras mucho más rápido que el *scrubbing* lineal. |
-| 3 | **A** | Dejar `80–150 ms` de margen preserva respiraciones naturales y evita cortes bruscos. |
-| 4 | **B** | Los primeros 3 segundos deben entregar promesa visual/verbal inmediata sin saludos ni cortinillas largas. |
-| 5 | **B** | *B-roll*, *punch-in* sutil y apoyos visuales renuevan atención donde cae la curva de retención. |
-| 6 | **A** | El *J-cut* anticipa el audio del clip entrante, generando transiciones conversacionales fluidas. |
-| 7 | **B** | Dosificar la intensidad de mejora vocal evita el timbre metálico/robótico y conserva naturalidad. |
-| 8 | **A** | El *ducking* (`-24` a `-32 dB`) asegura inteligibilidad en altavoces pequeños de smartphone. |
-| 9 | **B** | *Auto-remix* ajusta la música respetando compases y cierre natural sin cortes abruptos. |
-| 10 | **B** | Los subtítulos automáticos siempre exigen revisión humana y respeto a zonas seguras y pautas W3C WAI. |
-| 11 | **A** | *Color Match* unifica cámaras distintas manteniendo tonos de piel consistentes y creíbles. |
-| 12 | **B** | Suavizado de borde y ajuste manual en fotogramas complejos corrigen el parpadeo en rotoscopia. |
-| 13 | **B** | Los *keyframes* de *Auto Reframe* deben revisarse manualmente; una pantalla dividida mejora claridad en tutoriales. |
-| 14 | **B** | Moderar *upscaling* y reducción de ruido preserva textura realista sin efecto encerado. |
-| 15 | **A** | El *bitrate* equilibrado minimiza artefactos tras la recompresión automática de cada plataforma. |
-| 16 | **B** | El QC real se hace viendo y escuchando la exportación completa en condiciones similares al usuario final. |
-| 17 | **B** | Los *presets* por plataforma estandarizan entregas rápidas y reproducibles sin errores humanos. |
-| 18 | **A** | Aislar una sola variable (el gancho 0–3 s) permite atribuir causalmente la mejora de retención. |
-| 19 | **B** | Respetar `C2PA`, etiquetado de plataformas y licencias abiertas protege cuenta, marca y reputación. |
-| 20 | **B** | Fecha ISO + proyecto + formato + versión + estado evita sobrescrituras y confusiones en equipo o con clientes. |
+### Clave del Examen Final Integrador (20 preguntas)
+1. B | 2. B | 3. A | 4. B | 5. B | 6. A | 7. B | 8. B | 9. A | 10. A | 11. B | 12. A | 13. B | 14. A | 15. A | 16. B | 17. A | 18. B | 19. A | 20. A

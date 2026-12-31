@@ -1,539 +1,494 @@
 # AULEVORA — Academia Digital — PRIMERA COLECCIÓN ACADÉMICA
 
-# MÓDULO 4: Color, Efectos Visuales y Reencuadre Inteligente
+---
 
-**Curso:** Edición de Video con Ayuda de IA (`AU-EV-101`) | **Nivel:** AULEVORA Oficial | **Escuela:** AULEVORA Media & Production
+# MÓDULO 4: Práctica por Géneros y Flujo de Toma
+
+**Curso:** Fotografía Digital: Técnica, Composición y Revelado Profesional (`AU-EV-101`) | **Nivel:** AULEVORA Oficial | **Escuela:** AULEVORA Media & Production
+
+---
 
 ## A. Identificación
 
-- **Duración estimada:** 2 h
-- **Enfoque:** 30 % teoría esencial / 70 % aplicación real (DaVinci Resolve, Premiere Pro IA, CapCut, Descript y flujos multiplataforma).
-- **Objetivo particular:** Aplicar corrección de color, recorte inteligente, reencuadre automático y restauración visual con IA para elevar consistencia estética sin artefactos de sobre-procesamiento.
+- **Número y nombre del módulo:** Módulo 4 — Práctica por Géneros y Flujo de Toma.
+- **Duración estimada:** 2 horas (120 minutos: 30 % criterios de género / 70 % protocolos de campo y checklist operativo en cuatro escenarios reales).
+- **Objetivo particular:** Traducir el dominio técnico de exposición, composición y luz en protocolos ágiles y repetibles para cuatro géneros reales —retrato, fotografía urbana (*street*), producto/objetos y fotografía nocturna— blindados por un checklist pre-disparo de cinco segundos.
+- **Resultados de aprendizaje del módulo:**
+  1. Ejecutar **retratos** expresivos con enfoque exacto al ojo más cercano, separación física del fondo y dirección cómoda del sujeto.
+  2. Aplicar anticipación, técnica de «pesca», velocidades seguras y ética respetuosa en **fotografía urbana (*street*)**.
+  3. Montar sesiones limpias de **producto y objetos** controlando reflejos, limpieza física, estabilidad sobre trípode y profundidad de campo completa.
+  4. Capturar **fotografía nocturna y en baja luz** con apoyo firme o luz motivada urbana, integrando sistemáticamente un **checklist rápido de 5 segundos** previo al disparo.
 
-### Resultados de aprendizaje
-
-1. Equilibrar exposición, balance de blancos, *Color Match* entre cámaras y tonos de piel naturales con apoyo de ámbitos (*scopes*) e IA.
-2. Ejecutar rotoscopia y recorte de fondo sin pantalla verde (*Magic Mask*, *Auto Cutout* y máscaras de seguimiento) cuidando bordes, cabello y movimiento.
-3. Reencuadrar secuencias `16:9` a `9:16` mediante *Auto Reframe* / *Smart Reframe*, corrigiendo cortes incómodos y márgenes móviles.
-4. Aplicar *upscaling*, reducción de ruido visual y estabilización inteligente sin aspecto plástico, halo ni recorte excesivo.
+---
 
 ## B. Introducción
 
-Una vez que la narrativa, el audio y los subtítulos están sólidos, la imagen define el salto visual entre un video doméstico y una producción profesional. El espectador nota de inmediato cuando una cámara se ve azulada y la otra anaranjada, cuando un recorte de fondo parpadea sobre el cabello o cuando un reencuadre vertical corta el rostro del presentador a mitad de la frase.
+Dominar los parámetros teóricos en casa es apenas la mitad del oficio; la prueba real ocurre en campo, cuando tienes pocos minutos con una persona nerviosa, un instante irrepetible cruza un haz de luz callejero, un frasco de vidrio refleja toda tu habitación o anochece sobre una plaza histórica. Cada género fotográfico reorganiza tus prioridades en segundos: en retrato mandan el **ojo nítido y la luz sobre el rostro**; en urbana, la **anticipación y la velocidad**; en producto, la **estabilidad y la limpieza de detalles**; y en nocturna, el **soporte físico y el control de luces puntuales**.
 
-En 2026, las herramientas de visión por computadora integradas en **DaVinci Resolve** (*Color Match*, *Magic Mask*, *Smart Reframe*, *Super Scale*, *Noise Reduction*), **Premiere Pro** (*Auto Color*, *Auto Match*, *Auto Reframe*, *Warp Stabilizer*), **CapCut** (*Auto Cutout*, *Auto Reframe*, *Image Enhancement*) y complementos de **Descript** reducen drásticamente el trabajo repetitivo de máscaras, seguimiento y color.
+**Importancia del módulo:** Aquí conviertes la teoría de los tres módulos anteriores en **reflejos de campo concretos**, válidos tanto en cámara *mirrorless*/DSLR como en smartphone modo Pro/RAW, cerrando con un checklist de 5 segundos que elimina el `90 %` de las fotos arruinadas antes de apretar el disparador.
 
-Sin embargo, la automatización visual tiene un riesgo evidente: el **sobre-procesamiento**. Pieles cerosas, negros lavados, bordes recortados con «dientes de sierra» y estabilizaciones con efecto gelatina delatan un uso sin criterio. Con un equilibrio **30 % teoría / 70 % práctica**, este módulo te entrena para usar la IA como asistente de precisión guiado por ámbitos reales y ojo crítico.
+**Relación curricular:**
+- **Módulo anterior:** En el **Módulo 3** aprendiste a leer y moldear dirección, suavidad y temperatura Kelvin en luz natural y esquemas accesibles con LED.
+- **Módulo siguiente:** En el **Módulo 5** llevarás tus archivos `RAW/DNG` bien capturados al cuarto oscuro digital (Lightroom, Darktable gratuito y Snapseed) para revelar color, tono y exportación óptima.
+
+---
 
 ## C. Temas desarrollados
 
-### Lección 4.1: Corrección de color asistida por IA (balance de blancos, exposición, *Color Match* entre cámaras y consistencia natural de piel)
+### Lección 4.1: Retrato: enfoque al ojo, separación de fondo y dirección natural
 
 #### 1. Título
 
-Corrección de color asistida por IA: balance de blancos, exposición, *Color Match* entre cámaras y consistencia natural de piel.
+Retrato: enfoque al ojo, separación de fondo y dirección natural
 
 #### 2. Objetivo
 
-Corregir exposición y dominantes de color, igualar planos de distintas cámaras con *Color Match* y proteger la naturalidad de los tonos de piel usando ámbitos digitales e IA.
+Lograr retratos humanos expresivos y técnicamente limpios priorizando la nitidez del ojo más cercano, la distancia física al fondo, la óptica favorecedora y la dirección relajada de poses.
 
 #### 3. Explicación conceptual completa
 
-En postproducción conviene separar dos etapas distintas: **corrección primaria** (equilibrar exposición, contraste y balance de blancos para que la imagen se vea fiel y consistente) y **gradación creativa** (*color grading*, que aporta intención estética o atmósfera una vez equilibrada la base).
+Cuando observamos el retrato de una persona, nuestros ojos buscan instantáneamente su mirada. Si la oreja, el suéter o la punta de la nariz salen nítidos pero los ojos aparecen ligeramente suaves, la fotografía pierde conexión de inmediato. De ahí la primera ley del retrato profesional: **enfoca siempre en el ojo más cercano a la cámara** (mediante detección *Eye-AF*, moviendo el punto único de enfoque en cámara o tocando exactamente el ojo en tu teléfono).
 
-Las funciones de IA analizan histogramas, rostros y referencias cromáticas para proponer ajustes automáticos de exposición y coincidencia entre planos (*Color Match* / *Shot Match*). Aunque ahorran minutos en líneas de tiempo multicámara, **nunca debes confiar únicamente en el monitor sin revisar los ámbitos (*scopes*)**:
+Para separar con elegancia a la persona del entorno no dependas solo de abrir el diafragma al máximo: **aleja físicamente al sujeto al menos `2–3 metros` del fondo**. Un retrato capturado a `f/4` con `85 mm` (o lente `2x`/`3x` en celular) y tres metros de aire detrás produce un volumen mucho más creíble y limpio que un `f/1.8` con el modelo recargado contra una pared cercana.
 
-- **Waveform (Forma de onda):** muestra la luminancia de izquierda a derecha (`0` negros puros, `100` blancos puros). Ayuda a evitar zonas quemadas o sombras empastadas.
-- **RGB Parade:** separa rojo, verde y azul; en un objeto blanco o gris neutro, las tres canales deben alinearse a la misma altura para eliminar dominantes de color.
-- **Vectorscopio (*Vectorscope*):** revela saturación y matiz, incluyendo la **línea de tono de piel** (*skin tone line*). Todos los tonos de piel humana —claros, medios u oscuros— se agrupan cerca de esa línea diagonal; solo cambia su luminancia y saturación.
+La altura de cámara y la dirección verbal completan la ecuación. Fotografiar a la **altura de los ojos** construye cercanía horizontal; unos centímetros arriba estiliza ligeramente la mandíbula; demasiado abajo suele incomodar salvo intención heroica deliberada. Y en lugar de pedir *«sonríe a la cámara»* (que congela sonrisas tensas), dirige con **micro-acciones físicas concretas**: *«gira tus hombros `30°` hacia la ventana, apoya el peso en tu pierna trasera, exhala despacio y mira hacia el lente»*.
 
 #### 4. Desarrollo de los conceptos principales
 
-- **Balance de blancos (*White Balance*):** neutraliza dominantes cálidas (tungsteno/atardecer) o frías (sombra/LED barato) antes de igualar cámaras.
-- **Exposición y rango dinámico:** prioriza recuperar luces altas en rostros y levantar sombras sin disparar el ruido digital.
-- ***Color Match* entre cámaras:** permite seleccionar un plano maestro correctamente corregido y replicar su curva tonal y cromática sobre clips de una segunda cámara (por ejemplo, una cámara principal y un teléfono auxiliar).
-- **Consistencia de piel (*Skin Tone*):** el ojo humano detecta al instante rostros verdosos, magenta o excesivamente naranjas. Se recomienda aislar o verificar siempre la zona del rostro sobre el vectorscopio tras aplicar cualquier filtro automático o *LUT*.
+- **Ajustes base de retrato:** Focal `50–85 mm` (móvil `2x`/`3x`), apertura `f/2.0–f/2.8` (1 persona) o `f/4–f/5.6` (pareja/grupo), velocidad mínima `1/160 s–1/250 s`, `AF-S` o `AF-C` con foco al ojo.
+- **Luz infalible de retrato:** Ventana lateral o sombra abierta a `45°`, confirmando siempre un brillo vivo (*catchlight*) en ambos ojos.
+- **Definición de mandíbula y manos:** Pedir que adelante ligeramente la frente dos centímetros hacia el lente estiliza el cuello; dar a las manos algo natural que sostener (una taza, lentes, bolsillo o solapa) elimina la rigidez instantáneamente.
 
-| Problema cromático | Señal en ámbitos (*scopes*) | Herramienta IA recomendada | Ajuste manual complementario | Resultado buscado |
-| --- | --- | --- | --- | --- |
-| Imagen muy azul o verdosa | Canales RGB desalineados en *Parade* | *Auto Color* / *White Balance* | Deslizador *Temperature* y *Tint* | Blancos y grises neutros reales |
-| Exposición irregular | Picos sobre `100` o aplastados en `0` | *Auto Tone* / *Auto Contrast* | Ruedas *Lift / Gamma / Gain* | Detalle legible en piel y fondo |
-| Diferencia entre cámara A y B | Curvas y saturación distintas | *Color Match* (Premiere) / *Shot Match* (DaVinci) | Igualar negros y matiz de piel | Transición invisible entre cortes |
-| Piel naranja o pálida | Vectorscopio desviado de línea de piel | *Color Slice* / máscara facial | Bajar saturación selectiva o *Hue* | Tono natural en cualquier tez |
-| *LUT* aplicado con exceso | Saturación excesiva y negros rotos | Ajustar intensidad de *LUT* | Reducir opacidad a `40 %–70 %` | Estilo cinematográfico equilibrado |
+| Escenario de retrato | Focal recomendada | Apertura / Velocidad | Clave de dirección |
+| :--- | :---: | :---: | :--- |
+| **Retrato individual editorial** | `85 mm` (`3x` móvil) | `f/2.0–2.8` · `1/200 s` | Ojo cercano nítido + hombros a `30°` |
+| **Retrato ambiental en taller/oficina** | `35–50 mm` (`1.5x–2x`) | `f/2.8–4.0` · `1/160 s` | Sujeto trabajando + `2+ m` al fondo |
+| **Pareja o familia** | `50 mm` (`2x`) | `f/4.0–5.6` · `1/250 s` | Alinear rostros en el mismo plano focal |
 
 #### 5. Ejemplo concreto
 
-Editas una entrevista grabada con una cámara *mirrorless* frente al sujeto (tono neutro) y un teléfono en plano lateral (imagen ligeramente verdosa por la luz LED del techo). Ejecutas *Color Match* en Premiere Pro o *Shot Match* en DaVinci Resolve usando el plano principal como referencia. La IA alinea brillo y saturación en segundos; luego revisas el *RGB Parade* para corregir un leve tinte verde en el canal `G` del teléfono y verificas en el vectorscopio que las mejillas del entrevistado caigan sobre la línea de tono de piel en ambos ángulos.
+Retratas a una arquitecta en su despacho para su perfil profesional. En lugar de sentarla pegada al librero bajo un foco fluorescente, apagas el techo, la colocas de pie a metro y medio de una ventana lateral con tres metros libres detrás hacia la sala en sombra, seleccionas `50 mm` (`2x` en celular) a `f/2.8` y `1/200 s`, clavas el foco en su ojo más cercano y le pides sostener sus planos enrollados mientras gira el torso `30°`. Obtienes naturalidad, volumen y nitidez impecable en diez minutos.
 
-#### Profundización aplicada: cápsula gastronómica en estudio casero de Monterrey
+#### Profundización aplicada: Sesiones de marca personal para profesionistas en Aguascalientes
 
-Un creador de contenido gastronómico en Monterrey graba recetas con luz natural de ventana durante dos horas. Al amanecer la luz es fría y al mediodía se vuelve muy cálida y contrastada; además, añade tomas cenitales con su smartphone. Al pegar los clips sin corrección, los platos cambian de color en cada corte y las salsas pierden apetencia.
+Un fotógrafo que ofrecía retratos de perfil para profesionistas notaba que sus clientes llegaban muy rígidos, cruzaban los brazos tensos y decían *«yo nunca salgo bien en fotos»*. Aunque su iluminación era correcta, las expresiones se veían acartonadas.
 
-En **DaVinci Resolve**, el editor corrige primero un plano maestro del plato terminado usando *Waveform* y *RGB Parade*. Después agrupa los clips por condición lumínica, aplica *Color Match* / *Shot Match* tomando el plano maestro como referencia, suaviza los reflejos de aceite reduciendo *Highlights* y ajusta ligeramente la saturación en amarillos y rojos para que los ingredientes luzcan frescos sin verse fosforescentes. Finalmente comprueba en el vectorscopio que las manos del cocinero mantengan un tono uniforme en toda la receta.
+Cambió los primeros cinco minutos de cada sesión por un **protocolo de relajación en movimiento**: mostrar la primera buena foto en pantalla para generar confianza, pedir caminar dos pasos despacio, ajustar una prenda o reír tras exhalar profundo mientras él disparaba a `1/250 s` con `AF-C` al ojo. Las expresiones naturales se multiplicaron y sus recomendaciones boca a boca crecieron de inmediato.
 
-#### Matriz comparativa y criterios de decisión: corrección de color IA
+#### Caso rápido de diagnóstico: Retrato con gafas llenas de reflejos verdes
 
-| Herramienta | Función IA principal | Ámbitos (*scopes*) | Control de piel | Ideal para |
-| --- | --- | --- | --- | --- |
-| **DaVinci Resolve** | *Auto Balance*, *Shot Match*, *Color Slice* | Profesionales y completos | Sobresaliente (*Vectorscope* + *Power Windows*) | Producción exigente y multicámara |
-| **Premiere Pro** | *Auto Color*, *Color Match* (*Lumetri*) | Muy sólidos (*Lumetri Scopes*) | Muy bueno (*HSL Secondary*) | Cursos, corporativo y flujos rápidos |
-| **CapCut** | *Auto Adjust*, *Color Match* básico | Limitados / ausentes en móvil | Filtros básicos | Reels ágiles en pantallas calibradas |
-| **Descript** | Ajustes visuales básicos | No especializados | Básico | Ediciones habladas simples sin gradación compleja |
+Tu retratado usa lentes graduados y la ventana lateral dibuja un rectángulo blanco o un reflejo verde justo sobre sus pupilas. **Solución sin Photoshop:** Gira el rostro apenas `10°–15°` respecto a la ventana o eleva la cámara unos centímetros inclinando ligeramente las patillas hacia arriba en la parte trasera de las orejas (bajando imperceptiblemente el frente del cristal `2–3°`). El reflejo desaparece por completo de los ojos en la toma original.
 
-#### Análisis paso a paso en la práctica: igualación multicámara profesional
+#### Análisis paso a paso en la práctica: Flujo completo de retrato en 5 minutos
 
-1. **Selecciona y corrige el plano maestro:** elige el ángulo principal mejor expuesto y neutraliza balance de blancos y exposición mirando *Waveform* y *RGB Parade*. Asegura que no haya pieles quemadas sobre `100` ni sombras empastadas sin detalle.
-2. **Aplica *Color Match* / *Shot Match*:** pide a la IA igualar los planos secundarios respecto al plano maestro para acelerar el emparejamiento inicial entre cámaras distintas o cambios leves de luz.
-3. **Ajusta manualmente las desviaciones:** revisa negros (*Lift*), medios (*Gamma*) y luces (*Gain*) para que ninguna cámara quede más lavada, azulada o contrastada que la otra.
-4. **Verifica el vectorscopio de piel:** aísla brevemente el rostro del hablante y confirma que su vector descanse cerca de la línea diagonal de tono de piel sin caer en exceso de magenta o verde.
-5. **Revisa el corte en secuencia:** reproduce `5 segundos` antes y después de cada cambio de cámara; si notas un salto de color, afina *Temperature* o *Tint* hasta volverlo imperceptible para la audiencia.
-
-**Lista rápida de control visual:**
-- Los objetos blancos y grises lucen neutros en todos los ángulos.
-- La piel conserva textura natural y coincide entre cortes de la misma escena.
-- Ningún *LUT* creativo se aplicó antes de completar la corrección primaria.
+1. **Busca primero la luz y un fondo despejado** (`2+ m` detrás del sujeto) antes de acomodar a la persona.
+2. **Configura equipo base:** `50–85 mm` (`2x`/`3x`), `f/2.2–f/4`, `1/200 s`, `RAW`, foco al ojo.
+3. **Haz la auditoría de 2 segundos:** revisa *catchlight*, horizonte, ausencia de postes tras la cabeza y cortes entre articulaciones.
+4. **Dirige con acciones simples** (postura de pies, giro de hombros, qué hacer con las manos, exhalación).
+5. **Amplía al `100 %` en los ojos** tras las primeras tres fotos para validar nitidez real antes de avanzar.
 
 #### Reflexión guiada y autochequeo
 
-¿Por qué aplicar un *LUT* cinematográfico al `100 %` directamente sobre clips sin corrección primaria suele arruinar los tonos de piel?
+**Pregunta:** En un retrato de pareja al aire libre con `50 mm f/1.8`, ella está `35 cm` delante de él y sale perfectamente nítida, mientras él aparece borroso. ¿Cómo corriges la siguiente foto sin perder el fondo suave?
 
-**Análisis guiado:** Los *LUTs* asumen una base balanceada y expuesta correctamente. Si el clip entra muy azul, subexpuesto o con cámaras desiguales, el *LUT* amplifica esos errores y desplaza la piel fuera de su línea natural en el vectorscopio. Siempre corrige primero exposición y balance, y luego dosifica el *LUT* (`40 %–70 %`).
+**Análisis guiado:** Pide que ambos junten sus mejillas o se coloquen a la **misma distancia exacta del sensor**, cierra ligeramente el diafragma hacia `f/3.5–f/4` y asegúrate de mantener al menos `3–4 metros` de distancia respecto a los árboles del fondo.
 
 #### 6. Errores frecuentes o confusiones
 
-- **Confiar solo en una pantalla con brillo automático:** distorsiona la percepción real de contraste y saturación.
-- **Usar *LUTs* para «arreglar» errores de cámara:** un *LUT* estiliza, no sustituye corrección primaria.
-- **Saturar en exceso los tonos de piel:** vuelve artificial el rostro en pantallas OLED de teléfonos modernos.
-- **Igualar cámaras solo al inicio del clip:** si la luz solar cambió durante la grabación, se necesitan fotogramas clave o correcciones por tramo.
+- **Mito:** «Decir *di whisky* produce buenas sonrisas». **Realidad:** Genera sonrisas tensas que no llegan a los ojos; conversar brevemente y capturar la micro-expresión justo después de una exhalación o risa real funciona mucho mejor.
+- **Mito:** «En retrato siempre hay que disparar a `1/60 s` porque la persona está quieta». **Realidad:** Micro-movimientos de cabeza, pestañas o respiración restan nitidez; parte siempre de `1/160 s–1/250 s`.
+- **Mito:** «Un buen retrato exige un fondo completamente irreconocible». **Realidad:** El retrato ambiental con contexto limpio y legible cuenta historias mucho más ricas.
 
 #### 7. Resumen de ideas esenciales
 
-- Separa siempre **corrección primaria** (balance y exposición) de **gradación creativa** (*LUT* y estilo).
-- Apóyate en *Waveform*, *RGB Parade* y *Vectorscope* para complementar la IA.
-- Usa *Color Match* como punto de partida rápido en multicámara y afina manualmente.
-- Protege la línea de tono de piel como indicador principal de naturalidad.
+- Foco clavado en el ojo más cercano + *catchlight* visible en la mirada.
+- Separa físicamente al sujeto del fondo (`2+ m`) y elige focales de `50–85 mm` (`2x`/`3x`).
+- Velocidad mínima `1/160–1/250 s` y dirección basada en acciones físicas cómodas.
 
 ---
 
-### Lección 4.2: Recorte de fondo y rotoscopia inteligente sin pantalla verde (*Magic Mask* en DaVinci, *Auto Cutout* en CapCut, máscaras de seguimiento)
+### Lección 4.2: Fotografía urbana (*street*): anticipación, velocidad y lectura del instante
 
 #### 1. Título
 
-Recorte de fondo y rotoscopia inteligente sin pantalla verde: *Magic Mask*, *Auto Cutout* y máscaras de seguimiento.
+Fotografía urbana (*street*): anticipación, velocidad y lectura del instante
 
 #### 2. Objetivo
 
-Separar sujetos del fondo sin pantalla verde usando rotoscopia asistida por IA y máscaras de seguimiento, refinando bordes, cabello y movimiento para evitar parpadeos o halos.
+Capturar momentos urbanos auténticos dominando la técnica de «pesca» de escenarios, configuraciones de reacción instantánea y criterios éticos en la vía pública.
 
 #### 3. Explicación conceptual completa
 
-Tradicionalmente, aislar a una persona para colocar texto detrás de ella, cambiar el escenario o corregir solo su iluminación exigía grabar frente a una pantalla verde (*chroma key*) o trazar máscaras fotograma a fotograma durante horas. En 2026, la **segmentación semántica por IA** identifica siluetas humanas, prendas y objetos en movimiento en cuestión de segundos.
+La fotografía urbana (*street photography*) observa la vida cotidiana en espacios públicos combinando geometría, luz cambiante y gestos humanos irrepetibles. La mayoría de principiantes regresan de caminar dos horas con fotos desordenadas porque **persiguen a las personas con la cámara mal configurada** y disparan cuando el momento ya pasó.
 
-Existen dos enfoques complementarios:
+Los fotógrafos callejeros consistentes aplican dos métodos de campo:
 
-- **Recorte completo de fondo (*Auto Cutout* / *Remove Background*):** elimina automáticamente todo el entorno alrededor de la persona. CapCut y utilidades sociales lo ejecutan con un clic; resulta muy eficaz en clips frontales bien iluminados, aunque sufre si la ropa tiene el mismo color que la pared.
-- **Rotoscopia y máscaras de seguimiento (*Magic Mask* / *Roto Brush*):** en **DaVinci Resolve**, *Magic Mask* permite dibujar un simple trazo sobre la persona u objeto para que la IA lo rastree durante todo el clip generando un canal alfa editable. En **Premiere Pro**, las máscaras de seguimiento combinadas con *Ultra Key* o flujos de *Object Mask* permiten aislar áreas puntuales para aplicar efectos selectivos (texto detrás del sujeto, desenfoque de fondo o color localizado).
+1. **La técnica de la «pesca» (escenario primero, sujeto después):** Buscas primero una luz espectacular (un rayo solar colándose entre edificios, una sombra geométrica, un muro de color vibrante o un charco reflectante). Mides exposición, afinas el encuadre y **esperas 2 a 5 minutos** a que un caminante con silueta, vestimenta o gesto interesante cruce justo por el punto luminoso.
+2. **Cámara preconfigurada en modo reacción:** Focal ágil `28–35 mm` (o `1x` en celular), apertura media **`f/5.6–f/8`** (amplia profundidad de campo que perdona pequeñas imprecisiones de foco), velocidad mínima **`1/250 s–1/500 s`** para congelar pasos, **`ISO Auto`** (con tope `3200` en cámara / `800` en móvil) y enfoque continuo `AF-C` (o enfoque por zona preenfocado a `2.5–3 m`).
 
-La calidad del recorte se decide siempre en los **bordes** (cabello suelto, dedos en movimiento rápido, hombros) y en la **coherencia lumínica** entre el sujeto recortado y el nuevo fondo.
+En todo momento aplica **ética urbana consciente**: actúa con naturalidad, respeto y empatía; evita fotografiar personas en situación vulnerable, accidentes o menores sin consentimiento. Si alguien nota tu cámara y pregunta, sonríe y responde con honestidad qué estabas fotografiando (la luz, la arquitectura o la escena urbana); la transparencia desarma casi cualquier tensión.
 
 #### 4. Desarrollo de los conceptos principales
 
-- **Contraste figura-fondo:** cuanto más separado esté el sujeto de la pared (profundidad y diferencia tonal), más limpio será el borde generado por la IA.
-- **Refinamiento de borde (*Feather*, *Choke* y *Denoise*):** suavizar ligeramente el contorno (`1–3 px`) y contraer `1 px` si aparece halo evita el aspecto de «calcomanía pegada».
-- **Texto detrás del sujeto (*Depth Text*):** una de las aplicaciones más usadas en contenido educativo y *storytelling* en 2026; basta duplicar el clip en la pista superior, recortar al hablante y ubicar el título en la capa intermedia.
-- **Coherencia con el fondo nuevo:** al sustituir un entorno, iguala dirección de luz, temperatura de color y un ligero desenfoque de profundidad en la capa trasera para integrar la escena.
+- **Ráfaga breve (`3–4 fotos`):** Cuando una persona camina, disparar una ráfaga corta te permite elegir luego el instante exacto de «paso abierto» donde piernas y brazos forman una silueta dinámica y clara.
+- **Exposición para las altas luces en calle soleada:** En calles con contraste extremo de sol y sombra, mide la luz sobre la franja soleada: las sombras caerán en negro profundo y el sujeto iluminado brillará como bajo un reflector de teatro (*chiaroscuro* urbano).
+- **Observa yuxtaposiciones:** Carteles publicitarios dialogando con transeúntes, colores repetidos (ej. camisa roja frente a puerta roja), reflejos en vitrinas y lluvia nocturna.
 
-| Escenario | Técnica recomendada | Herramienta ágil | Herramienta precisa | Riesgo principal |
-| --- | --- | --- | --- | --- |
-| Título detrás del presentador | Duplicar clip + recorte superior | CapCut (*Auto Cutout*) | DaVinci Resolve (*Magic Mask*) | Halo alrededor del cabello fino |
-| Desenfoque sutil del fondo | Máscara invertida + *Gaussian Blur* | CapCut | DaVinci (*Magic Mask* + *Blur*) | Borde artificial en hombros |
-| Cambio total de escenario | Recorte de sujeto + igualación de color | CapCut | DaVinci Resolve (*Fusion/Color*) | Diferencia de luz o temperatura |
-| Corregir luz solo en el rostro | Máscara ovalada con seguimiento (*Tracking*) | — | Premiere Pro / DaVinci Resolve | Pérdida de seguimiento en giros rápidos |
+| Estrategia urbana | Configuración recomendada | Ventaja operativa |
+| :--- | :--- | :--- |
+| **Pesca de luz / geometría** | `f/5.6–f/8` · `1/500 s` · `AF-S` en el punto elegido | Composición y luz perfectas antes de que llegue el sujeto |
+| **Caminata dinámica** | `28–35 mm` · `f/5.6` · `1/500 s` · `ISO Auto` · `AF-C` | Reacción en menos de un segundo sin mover diales |
+| **Barrido urbano creativo** | `1/30–1/50 s` · `AF-C` · ráfaga | Sensación cinematográfica de ritmo citadino |
 
 #### 5. Ejemplo concreto
 
-Para destacar el título de una lección en formato vertical `9:16`, duplicas el clip principal donde hablas sentado a un metro de la pared. Colocas el texto grande **«3 CLAVES DE AUDIO»** entre ambas capas y activas *Auto Cutout* en CapCut (o *Magic Mask* en DaVinci Resolve) sobre la copia superior. Al activar un suave *feather* de borde (`1.5 px`) y verificar fotograma a fotograma cuando levantas la mano, tus hombros y cabeza cubren parcialmente el título creando profundidad editorial limpia.
+A las 5:45 p. m., un haz de sol rasante ilumina únicamente una franja estrecha de unas escalinatas mientras el resto de la plaza permanece en penumbra. En lugar de deambular sin rumbo, mides exposición para esa franja iluminada (`f/5.6`, `1/500 s`, `ISO 200`), alineas las diagonales limpias de los escalones y esperas cuatro minutos hasta que una mujer con sombrero cruza exactamente por el centro del rayo de luz. Capturas una escena digna de exhibición con cero edición agresiva.
 
-#### Profundización aplicada: serie de cápsulas médicas en consultorio de Lima
+#### Profundización aplicada: Crónica de mercados tradicionales en Ciudad de México
 
-Una clínica dental en Lima graba cápsulas educativas rápidas en un consultorio pequeño sin espacio para instalar pantalla verde. El equipo desea colocar animaciones explicativas y titulares detrás del especialista para dinamizar los primeros cinco segundos de cada video.
+Una estudiante deseaba documentar el ritmo matutino de un mercado local pero las primeras dos visitas regresó solo con fotos lejanas de espaldas por timidez.
 
-Al probar *Auto Cutout* automático sobre una bata blanca frente a una pared clara, los hombros parpadeaban y desaparecían por momentos. La solución fue doble: en rodaje, encendieron una pequeña luz lateral cálida detrás del doctor para separar su silueta y pidieron usar filipina azul marino; en postproducción, usaron ***Magic Mask*** en DaVinci Resolve en modo *Better* con trazos de inclusión/exclusión en las mangas, refinando suavemente el borde. El resultado eliminó el parpadeo y logró una integración profesional sin tela verde.
+En la tercera visita cambió el enfoque: primero compró un café y conversó dos minutos con dos locatarios pidiendo permiso amable para fotografiar el color de sus puestos y el vapor del comal; después aplicó la técnica de la pesca en una entrada donde entraba luz oblicua de las 8:00 a. m. Al combinar cercanía respetuosa con luz elegida de antemano, consiguió retratos frontales auténticos y escenas llenas de vida.
 
-#### Matriz comparativa y criterios de decisión: recorte y rotoscopia
+#### Matriz comparativa y criterios de decisión: `28–35 mm` vs. `50 mm` en calle
 
-| Herramienta | Función principal | Calidad en cabello / bordes | Uso de recursos | Mejor contexto |
-| --- | --- | --- | --- | --- |
-| **DaVinci Resolve** | *Magic Mask* (`Color` y `Fusion`) | Sobresaliente en modo *Better* | Alta demanda de GPU | Entregas pro, *depth text* y color selectivo |
-| **CapCut** | *Auto Cutout* / *Custom Cutout* | Buena en planos frontales | Baja / optimizada | Reels y TikToks veloces |
-| **Premiere Pro** | Máscaras de seguimiento y *effects* selectivos | Muy buena para formas y luz | Media | Resalte selectivo y flujos corporativos |
-| **Descript** | Eliminación básica de fondo (*Green Screen* IA) | Funcional en estudio simple | Baja (procesamiento ágil) | Pódcasts en video y tutoriales directos |
+| Focal urbana | Sensación para el espectador | Nivel de exigencia física | Mejor uso |
+| :--- | :--- | :--- | :--- |
+| **`28–35 mm` (`1x` móvil)** | Inmersión («estás dentro de la escena») | Requiere acercarte más y cuidar bordes amplios | Capas múltiples, arquitectura + gente, mercados |
+| **`50 mm` (`2x` móvil)** | Observación natural y equilibrada | Distancia cómoda media | Gestos, retratos callejeros, yuxtaposiciones limpias |
 
-#### Análisis paso a paso en la práctica: rotoscopia limpia sin parpadeo
+#### Análisis paso a paso en la práctica: Salida urbana productiva de 30 minutos
 
-1. **Verifica la toma antes de recortar:** comprueba si existe suficiente contraste entre ropa/cabello y fondo; si es un plano largo con movimiento brusco, limita el recorte solo a los segundos de impacto necesarios (`3–6 s`).
-2. **Genera la máscara base con IA:** usa *Magic Mask* (trazos de inclusión en torso y cabeza) o *Auto Cutout* en la capa duplicada superior para aislar al hablante del entorno.
-3. **Reproduce en cámara lenta revisando bordes:** inspecciona cuadros donde aparezcan dedos rápidos, huecos entre brazos y torso o parpadeo en el cabello fino.
-4. **Refina contorno e integración:** aplica *feather* suave (`1–2 px`), ligera contracción si hay halo brillante e iguala temperatura, dirección de luz y desenfoque respecto al fondo nuevo.
-5. **Renderiza caché si hay lentitud:** guarda caché inteligente o exporta la capa recortada con canal alfa para reproducir fluido durante el resto del montaje.
-
-**Criterio práctico para no sobreusar la técnica:**
-- Si el recorte parpadea incluso tras refinar bordes, suele verse más profesional suavizar el fondo original con desenfoque leve que forzar una sustitución artificial.
+1. **Preconfigura antes de caminar:** `f/5.6–f/8`, `1/500 s`, `ISO Auto` con tope, `RAW`, `AF-C`.
+2. **Camina los primeros 10 minutos buscando solo luz y fondos limpios** (no personas).
+3. **Detente 5 minutos en el mejor cruce de luz** aplicando la técnica de la pesca.
+4. **Dispara ráfagas breves de 3 fotos** cuando el sujeto entre en tu tercio clave.
+5. **Revisa encuadre y sigue con actitud relajada**, evitando bloquear el paso peatonal.
 
 #### Reflexión guiada y autochequeo
 
-¿Por qué un sujeto vestido de blanco frente a una pared blanca produce bordes parpadeantes en *Auto Cutout*, y cómo lo resuelves antes y durante la edición?
+**Pregunta:** Fotografías una avenida soleada con sombras muy profundas usando medición matricial y notas que las paredes iluminadas salen quemadas en blanco plano. ¿Cómo ajustas la exposición para lograr un contraste urbano dramático limpio?
 
-**Análisis guiado:** Los algoritmos de segmentación pierden referencia de luminancia y color cuando la figura se confunde con el fondo. Antes de editar, separa al sujeto de la pared, contrasta el vestuario o agrega luz de recorte; en edición, usa trazos de corrección manual (*Magic Mask* en modo *Better*) y limita el recorte a tramos estables.
+**Análisis guiado:** Cambia a medición puntual sobre la franja soleada (o compensa `-1.5` a `-2 EV` en manual revisando que el borde derecho del histograma no se recorte). Así las zonas soleadas conservan toda su textura y color mientras las sombras profundas limpian automáticamente el desorden del fondo.
 
 #### 6. Errores frecuentes o confusiones
 
-- **Abusar del recorte durante todo el video:** en piezas largas, un solo parpadeo distrae; resérvalo para ganchos visuales o planos clave.
-- **Descuidar la iluminación al cambiar de fondo:** un sujeto con luz fría frontal sobre un atardecer cálido siempre luce falso.
-- **Olvidar revisar movimientos de manos:** las extremidades rápidas generan desenfoque de movimiento (*motion blur*) difícil para la IA.
-- **No limpiar el caché de seguimiento:** modificar la duración o velocidad del clip después de rastrear puede romper la máscara.
+- **Mito:** «Para hacer fotografía urbana hay que esconder la cámara y disparar a escondidas». **Realidad:** Actuar con nerviosismo genera desconfianza; una postura natural, abierta y respetuosa pasa inadvertida y facilita interacciones amables.
+- **Mito:** «Cuanto más desenfocado el fondo (`f/1.4`), mejor la foto callejera». **Realidad:** En urbana el entorno cuenta la mitad de la historia; `f/5.6–f/8` preserva contexto y asegura foco ágil.
+- **Mito:** «Si no pasa algo extraordinario en un minuto, la esquina no sirve». **Realidad:** La paciencia de 3 a 5 minutos sobre buena luz produce las mejores imágenes callejeras.
 
 #### 7. Resumen de ideas esenciales
 
-- El contraste entre sujeto y fondo multiplica la precisión de *Magic Mask* y *Auto Cutout*.
-- Usa **texto detrás del sujeto** y desenfoque sutil para dar profundidad sin pantalla verde.
-- Refina siempre bordes (*feather*, *choke*) e iguala luz/color respecto al fondo nuevo.
-- Revisa cuadros con movimiento rápido de manos y cabello antes de exportar.
+- Encuentra primero la luz y el fondo limpio (técnica de la pesca); luego espera al sujeto.
+- Preconfigura `f/5.6–f/8`, `1/250–1/500 s`, `ISO Auto` y `AF-C` para reaccionar al instante.
+- Combina paciencia, ráfagas breves y respeto ético en el espacio público.
 
 ---
 
-### Lección 4.3: Reencuadre automático `16:9 → 9:16` (*Auto Reframe* / *Smart Reframe*): seguimiento de rostro, corrección de cortes incómodos y márgenes móviles
+### Lección 4.3: Fotografía de producto y objetos: nitidez total, orden y control de reflejos
 
 #### 1. Título
 
-Reencuadre automático `16:9 → 9:16`: *Auto Reframe*, *Smart Reframe*, seguimiento de rostro y márgenes móviles.
+Fotografía de producto y objetos: nitidez total, orden y control de reflejos
 
 #### 2. Objetivo
 
-Transformar videos horizontales (`16:9`) en piezas verticales (`9:16`) ágiles y naturales mediante seguimiento inteligente, corrigiendo recortes incómodos, saltos de cámara y márgenes de seguridad.
+Ejecutar fotografías limpias de producto y objetos cotidianos dominando preparación física, fondo continuo mate, profundidad de campo completa y modelado de reflejos sobre superficies brillantes.
 
 #### 3. Explicación conceptual completa
 
-Hoy casi todo video horizontal nace con el objetivo paralelo de alimentar versiones verticales para Reels, TikTok y Shorts. Recortar simplemente el centro de una imagen `16:9` (`1920×1080`) para llevarla a `9:16` (`1080×1920`) descarta más de dos tercios del ancho visual, cortando con frecuencia a invitados sentados a los lados o alejando al hablante cuando se mueve.
+En fotografía de producto el sujeto no se mueve ni parpadea, pero el escrutinio visual es total: una mota de polvo, una huella dactilar en el vidrio, una etiqueta ligeramente chueca o un logotipo borroso destruyen de inmediato la confianza comercial.
 
-El **reencuadre inteligente (*Auto Reframe* en Premiere Pro, *Smart Reframe* en DaVinci Resolve, *Auto Reframe* en CapCut)** emplea detección de rostros y objetos de interés para generar automáticamente fotogramas clave (*keyframes*) de posición horizontal (`X`), manteniendo al sujeto centrado dentro del marco vertical.
+La regla número uno de producto es física, no digital: **cinco minutos de preparación física ahorran una hora de retoque**. Limpia cada pieza con paño de microfibra o aire soplado, alinea tapas y etiquetas perfectamente al frente y plancha cualquier tela. Para evitar una línea dura de pared detrás, monta un **ciclorama casero (fondo continuo)**: fija una cartulina mate amplia (blanca, crema, gris o negra) formando una curva suave desde la pared hacia la superficie de la mesa.
 
-Sin embargo, el algoritmo no entiende la **intención narrativa**: ante dos personas dialogando puede saltar frenéticamente de un lado a otro, o recortar una gráfica importante mostrada en pantalla. Por ello, **la IA hace el 80 % del seguimiento base y el editor corrige el 20 % final** mediante cortes limpios, pantallas divididas (*split screen*) o encuadres fijos.
+En parámetros técnicos, evita aperturas muy abiertas (`f/1.8`) que dejan desenfocada la mitad del envase: cierra al punto dulce **`f/5.6–f/11`**. Como el objeto permanece inmóvil, fija la cámara o smartphone en un **trípode** (o pila sólida de libros), usa **`ISO 100`**, activa el **temporizador de `2 segundos`** para impedir cualquier vibración del dedo y emplea focales de **`50–85 mm` (`2x`/`3x` en móvil)** para mantener las líneas verticales del producto perfectamente paralelas sin abombamiento.
 
 #### 4. Desarrollo de los conceptos principales
 
-- **Seguimiento facial y *Motion Preset*:** en Premiere Pro puedes elegir velocidad de seguimiento (*Slower Motion* para entrevistas estables, *Default* para vlogs y *Faster Motion* para deporte o acción).
-- **Resolución y pérdida de nitidez:** al pasar de `1920×1080` (`16:9`) a un recorte vertical real (`608×1080` escalado a `1080×1920`), la imagen pierde detalle si no grabaste en **4K (`3840×2160`)**. Grabar en 4K permite obtener un `9:16` nítido sin *upscaling* agresivo.
-- **Corrección de cortes incómodos:** nunca permitas que el recorte corte justo la barbilla, los ojos o las manos al señalar. Ajusta *aire superior* (*headroom*) y suaviza movimientos innecesarios.
-- **Entrevistas de dos personas:** si ambos hablantes salen en un mismo plano horizontal abierto, conviene alternar manualmente cortes duros hacia quien habla o usar una composición **split screen vertical** (arriba/abajo) en lugar de perseguirlos con cámara mareante.
+- **Ajustes base de producto:** Trípode + temporizador `2 s`, focal `50–85 mm` (`2x`/`3x`), `f/5.6–f/11`, `ISO 100`, velocidad según luz (puede ser `1/10 s` o `1/4 s` sobre trípode), `AF-S` o `MF` clavado en el logotipo.
+- **Control de vidrio, metal y cerámica brillante:** Los objetos reflectantes actúan como espejos; para lograr degradados de estudio, coloca **grandes superficies difusoras blancas** (papel vegetal o cartulinas iluminadas desde afuera) a los lados y bloquea reflejos oscuros indeseados con cartulina negra en los bordes para dar contorno al cristal.
+- **Tres ángulos comerciales ganadores:** (1) **A nivel del producto (`0°`)** para darle presencia heroica; (2) **`45°` natural** simulando la mirada real del comprador; (3) **Cenital (`90°`, *flat lay*)** ideal para kits, papelería y recetas.
 
-| Tipo de escena `16:9` | Estrategia ideal hacia `9:16` | Ajuste clave | Cuándo intervenir manualmente |
-| --- | --- | --- | --- |
-| Presentador solo al centro | *Auto Reframe* (*Slower Motion*) | Desactivar seguimiento nervioso | Cuando gesticula o muestra un objeto lateral |
-| Entrevista de dos personas | Corte duro por hablante o *split screen* | Desactivar *pan* automático continuo | En réplicas rápidas o risas simultáneas |
-| Tutorial con pantalla compartida | Composición superior (pantalla) + inferior (rostro) | No recortar texto lateral | Siempre que haya menús o cifras pequeñas |
-| Acción o deporte | *Auto Reframe* (*Faster Motion*) | Dejar margen hacia dirección de movimiento | Al cambiar bruscamente de plano |
+| Tipo de superficie | Reto principal | Solución lumínica práctica |
+| :--- | :--- | :--- |
+| **Mate (cartón, cerámica rústica, tela)** | Falta de relieve si la luz es frontal | Luz lateral `45°–70°` suave + cartulina de relleno opuesta |
+| **Brillante (metal, frascos, cosméticos)** | Refleja la habitación y lámparas puntuales | Difusores grandes laterales + tiras negras para definir bordes |
+| **Vidrio transparente / líquidos** | Se ve opaco con luz frontal | Contraluz difuso detrás del frasco + rebote suave frontal en etiqueta |
 
 #### 5. Ejemplo concreto
 
-Conviertes un pódcast horizontal de `4K` (`3840×2160`) en un clip vertical de `50 segundos` para Shorts. Al ejecutar *Auto Reframe* en Premiere Pro en modo *Default*, el seguimiento funciona bien cuando habla el anfitrión, pero marea al saltar hacia el invitado en respuestas cortas. Cambias a `Slower Motion` para el anfitrión, conviertes los intercambios rápidos en un **corte limpio fijo** sobre quien habla y desplazas el encuadre ligeramente hacia arriba para reservar espacio libre a los subtítulos dinámicos `9:16`.
+Fotografías una bolsa de café de especialidad y una taza artesanal para una tienda en línea. Curvas una cartulina beige mate desde la pared hacia una mesa pegada a una ventana lateral (`45°`), pones una cartulina blanca opuesta para rellenar suavemente la sombra, limpias con pincel cada grano suelto, fijas tu cámara (o celular Pro `RAW` en trípode) a `2x`, `f/8`, `ISO 100` con temporizador de `2 s`. Toda la tipografía del empaque y el esmalte de la taza salen nítidos de punta a punta.
 
-#### Profundización aplicada: pódcast empresarial grabado en Buenos Aires
+#### Profundización aplicada: Catálogo casero de cosmética natural en Querétaro
 
-Un estudio de pódcasts en Buenos Aires graba episodios semanales de una hora en `16:9` con una sola cámara amplia que encuadra a dos socios frente a una mesa. El equipo genera clips diarios para Instagram Reels y LinkedIn. Al aplicar *Auto Reframe* de forma ciega, el encuadre oscilaba constantemente entre ambos invitados cada vez que alguno asentía con la cabeza, y el logotipo de la mesa aparecía partido a la mitad.
+Una marca emergente de aceites esenciales gastaba meses posponiendo su tienda web porque las fotos que tomaban con el celular a mano alzada en la cocina salían amarillentas, con los frascos inclinados y el reflejo de la alacena en cada botella ámbar.
 
-El equipo creó una plantilla híbrida en **DaVinci Resolve**: para monólogos largos usan *Smart Reframe* con seguimiento suavizado; para diálogos rápidos alternan dos encuadres fijos (`Cámara Virtual A` y `Cámara Virtual B`) cortando exactamente donde entra la voz, y en momentos de reacción simultánea aplican pantalla dividida vertical con una delgada línea separadora. Así, el espectador disfruta ritmo televisivo sin mareo visual.
+Con un montaje fijo en una esquina junto a la ventana (cartulina crema curva, dos hojas grandes de papel vegetal sujetas con pinzas a los costados como difusores y un pequeño trípode de escritorio en modo `RAW` `2x` con temporizador `2 s`), fotografiaron los 18 productos en una sola tarde con consistencia de catálogo comercial y cero reflejos domésticos.
 
-#### Matriz comparativa y criterios de decisión: reencuadre inteligente
+#### Caso rápido de diagnóstico: Botella perfectamente enfocada adelante pero borrosa atrás
 
-| Herramienta | Función IA | Control de *keyframes* | Mejor caso de uso | Precaución |
-| --- | --- | --- | --- | --- |
-| **Premiere Pro** | *Auto Reframe Sequence* | Total (*Overwrite generated path*) | Transformar secuencias completas `16:9 → 9:16` | Ajusta textos y gráficos tras reencuadrar |
-| **DaVinci Resolve** | *Smart Reframe* | Total en inspector de *Position* | Clips de alta calidad y flujos multicámara | Verifica modo *Auto* vs. *Reference Point* |
-| **CapCut** | *Auto Reframe* / *Camera Tracking* | Bueno y muy rápido | Cortes cortos directos a TikTok/Reels | Pérdida de flexibilidad en planos con dos personas |
-| **Descript** | Reencuadre por layout y escenas | Simple mediante plantillas | Pódcasts en video y resúmenes rápidos | Menor precisión en escenas de acción rápida |
+Fotografías una caja diagonal de perfume con tu cámara a `50 mm f/2.0` a `40 cm` de distancia: el borde frontal está nítido pero la mitad trasera del nombre de la marca se lee borrosa. **Corrección:** Como estás sobre trípode, cierra el diafragma a **`f/8` o `f/11`** (dejando que la obturación baje a `1/4 s` con `ISO 100` y temporizador `2 s`). Toda la profundidad del empaque quedará impecablemente nítida.
 
-#### Análisis paso a paso en la práctica: conversión limpia `16:9 → 9:16`
+#### Análisis paso a paso en la práctica: Sesión de producto en 15 minutos
 
-1. **Duplica la secuencia original:** nunca apliques reencuadre destructivo sobre el proyecto maestro `16:9`, pues perderías la composición horizontal para YouTube o web.
-2. **Aplica *Auto Reframe* / *Smart Reframe*:** crea el lienzo vertical (`1080×1920`) seleccionando `Slower Motion` para entrevistas estables, `Default` para vlogs o `Faster Motion` para acción.
-3. **Revisa transiciones, ojos y *headroom*:** verifica que ningún corte parta el rostro, las manos con producto o las palabras clave de una gráfica lateral.
-4. **Resuelve planos compartidos:** sustituye desplazamientos mareantes entre dos personas por cortes fijos por hablante o una composición *split screen* vertical clara y equilibrada.
-5. **Reacomoda gráficos y subtítulos:** sitúa los textos dentro de las zonas seguras `9:16` (despejando `15 %` superior, `20–25 %` inferior y `15 %` derecho) y comprueba la vista previa en un teléfono real.
-
-**Ventaja clave de grabar en 4K:**
-- Desde `1080p` (`1920×1080`), el recorte vertical nativo se reduce a `608×1080` píxeles y pierde detalle al escalar; desde `4K` (`3840×2160`), el recorte vertical conserva `1215×2160` píxeles reales, manteniendo nitidez superior sin depender de *upscaling*.
+1. **Prepara y limpia el objeto** (microfibra, alinea etiquetas, retira polvo).
+2. **Monta el fondo curvo mate** pegado a una ventana lateral o panel LED difuso a `45°` (apaga focos de techo).
+3. **Coloca cámara/móvil en trípode** a `50–85 mm` (`2x`/`3x`), nivelado exactamente según el ángulo elegido (`0°`, `45°` o `90°`).
+4. **Configura `RAW`, `ISO 100`, `f/8` (o `2x` Pro), `WB` fijo y temporizador `2 s`**.
+5. **Revisa reflejos en el objeto al `100 %`** moviendo cartulinas blancas o negras a los lados hasta limpiar cada brillo antes de hacer la serie definitiva.
 
 #### Reflexión guiada y autochequeo
 
-¿Por qué grabar tu video horizontal en **4K** hace una diferencia enorme cuando luego lo reencuadras automáticamente a `9:16` (`1080×1920`)?
+**Pregunta:** Fotografía una copa de vino tinto con luz frontal directa y el vino se ve negro opaco sin brillo. ¿Qué cambio de luz devuelve el color rubí luminoso al líquido?
 
-**Análisis guiado:** Al recortar verticalmente un archivo `1080p` (`1920×1080`), el área útil horizontal mide apenas `608×1080` píxeles y debe estirarse para llenar `1080×1920`, perdiendo nitidez. Desde `4K` (`3840×2160`), el recorte vertical conserva **`1215×2160`** píxeles reales —más resolución nativa que Full HD— logrando un vertical impecable sin *upscaling* artificial.
+**Análisis guiado:** Coloca una fuente difusa detrás de la copa (ventana trasera o panel LED detrás de papel vegetal blanco) con dos cartulinas negras estrechas fuera de cuadro a los lados para perfilar los bordes oscuros del cristal. La luz atravesando el vino iluminará al instante su transparencia rubí.
 
 #### 6. Errores frecuentes o confusiones
 
-- **Mantener gráficos horizontales sin reescalar:** el texto original de `16:9` queda cortado por los lados en `9:16`.
-- **Permitir que la IA salte entre dos caras por gestos pequeños:** genera sensación de cámara inestable.
-- **No revisar el *headroom* (aire superior):** dejar demasiado techo vacío obliga a bajar al presentador justo detrás de los subtítulos.
-- **Reencuadrar antes de limpiar cortes:** es mejor finalizar la edición narrativa y después convertir a vertical.
+- **Mito:** «Solo necesito una caja de luz barata con LEDs arriba para tener fotos pro». **Realidad:** Muchas cajas baratas iluminan plano desde arriba creando reflejos cuadrados feos; una ventana lateral + cartulina curva + papel difusor entrega luz mucho más natural y moldeable.
+- **Mito:** «Puedo limpiar el polvo y los reflejos después en Photoshop». **Realidad:** Un minuto con paño de microfibra y difusor bien puesto ahorra horas de retoque imperfecto.
+- **Mito:** «El gran angular `1x` acercado sirve para cualquier objeto». **Realidad:** Deforma cajas y botellas; aléjate y usa `50–85 mm` (`2x`/`3x`).
 
 #### 7. Resumen de ideas esenciales
 
-- Usa *Auto Reframe* / *Smart Reframe* como base rápida y corrige manualmente saltos y cortes incómodos.
-- Prefiere grabar en **4K** si tu flujo `16:9` alimentará entregas verticales nítidas.
-- En dos personas, prioriza cortes limpios por hablante o *split screen* sobre seguimiento mareante.
-- Reubica siempre gráficos y subtítulos dentro de zonas seguras `9:16`.
+- Limpieza física impecable y fondo curvo mate antes del primer disparo.
+- Trípode + temporizador `2 s`, `ISO 100`, `f/5.6–f/11` y focal `50–85 mm` (`2x`/`3x`).
+- En vidrio y metal controla los reflejos con grandes superficies difusoras blancas y acentos negros.
 
 ---
 
-### Lección 4.4: Mejora de resolución (*upscaling*), reducción de ruido visual y estabilización inteligente sin artefactos de sobre-procesamiento
+### Lección 4.4: Fotografía nocturna/baja luz y checklist rápido de 5 segundos previo al disparo
 
 #### 1. Título
 
-Mejora de resolución (*upscaling*), reducción de ruido visual y estabilización inteligente sin artefactos de sobre-procesamiento.
+Fotografía nocturna/baja luz y checklist rápido de 5 segundos previo al disparo
 
 #### 2. Objetivo
 
-Rescatar material con baja resolución, ruido en poca luz o movimiento de cámara mediante *upscaling*, reducción de ruido y estabilización con IA manteniendo textura orgánica sin aspecto plástico ni efecto gelatina.
+Capturar fotografías nocturnas limpias sin ruido destructivo ni farolas quemadas e incorporar un checklist operativo de cinco segundos que blindará tu consistencia en cualquier género.
 
 #### 3. Explicación conceptual completa
 
-No siempre llega a la línea de tiempo el material ideal: clips antiguos de archivo en `720p`, entrevistas nocturnas con grano digital intenso o tomas grabadas caminando sin estabilizador físico. Las herramientas de restauración visual con IA en **DaVinci Resolve** (*Super Scale*, *Temporal/Spatial Noise Reduction*, *Camera Stabilization*), **Premiere Pro** (*Warp Stabilizer*, *Enhance* / complementos) y **CapCut** (*Image Enhancement*, *Stabilize*) permiten recuperar claridad útil.
+Al caer la noche, el sensor enfrenta dos desafíos simultáneos: **escasez extrema de luz** y **contraste altísimo** entre sombras casi negras y puntos luminosos intensos (farolas, escaparates, neones, faros de autos). Resolver la noche con calidad exige elegir entre dos protocolos claros:
 
-Sin embargo, el **sobre-procesamiento visual** se nota tan rápido como una voz robótica:
+1. **Escenas estáticas con trípode o apoyo físico (ciudad, arquitectura, estelas de tráfico):** Fija **`ISO 100–200`**, apertura **`f/5.6–f/8`** (que además dibuja estrellas limpias en las farolas), activa **temporizador de `2 segundos`**, cambia a **enfoque manual (`MF` con *Focus Peaking* o ampliación digital en pantalla)** y deja que la velocidad baje a **`1 s – 10 s`** vigilando que el histograma no corte los neones.
+2. **A mano alzada (personas de noche, lluvia, retratos urbanos):** Abre el diafragma al máximo (`f/1.8–f/2.8`), mantén velocidad mínima segura (`1/60 s–1/125 s`), sube el **ISO** con confianza (`1600–6400` en cámara; `800–1600` o modo RAW estable en móvil) y busca **luz motivada real**: coloca a tu sujeto mirando hacia un escaparate iluminado, una parada luminosa o bajo una farola cálida.
 
-- **Exceso de *upscaling* o nitidez (*sharpening*):** crea halos blancos en bordes, poros artificiales y un aspecto «ceroso» o de pintura digital.
-- **Exceso de reducción de ruido (*denoise*):** borra la textura fina de piel, ropa y cabello, dejando rostros planos como muñecos de plástico.
-- **Exceso de estabilización:** cuando la cámara tiembla con desenfoque de movimiento (*motion blur*) o *rolling shutter*, forzar la estabilización produce deformación en los bordes (**efecto gelatina**) y un recorte excesivo (*crop*) que reduce la resolución efectiva.
+Para asegurar que ninguno de los cuatro géneros te sorprenda con un ajuste olvidado, ejecuta siempre el **Checklist Pre-Disparo de 5 Segundos** al iniciar cada nueva escena:
+
+| Paso | Verificación (1 segundo cada una) | Qué fallo grave previene |
+| :---: | :--- | :--- |
+| **1** | **Formato `RAW / DNG` y `WB` coherente** | Perder recuperación tonal o colores saltando entre tomas |
+| **2** | **Velocidad segura + ISO acorde a la luz actual** | Fotos trepidadas o ISO `3200` heredado de la noche anterior |
+| **3** | **Apertura según sujetos (`f/2.8` vs. `f/8`)** | Segundo rostro o etiqueta de producto fuera de foco |
+| **4** | **Foco exacto (`AF-S`/`AF-C`/`MF`) en ojo o punto crítico** | Foco clavado en el fondo o en el hombro |
+| **5** | **Histograma sin corte derecho + 4 bordes limpios** | Cielos/piel quemados, horizonte caído y postes tras la cabeza |
 
 #### 4. Desarrollo de los conceptos principales
 
-- ***Upscaling* inteligente (*Super Scale* / *Enhance*):** reconstruye detalle coherente al escalar `720p` o `1080p` hacia `4K`. En DaVinci Resolve, *Super Scale* (`2x`) ofrece mejores resultados con ajustes moderados de nitidez y reducción de ruido.
-- **Reducción de ruido temporal vs. espacial:** la **temporal** compara fotogramas consecutivos y conserva mejor la textura real (ideal para estáticos y poca luz); la **espacial** suaviza cada cuadro individualmente y conviene usarla en dosis bajas (`5–15`) para evitar piel plástica.
-- **Estabilización inteligente:** *Warp Stabilizer* en Premiere Pro funciona mejor con **Smoothness bajo (`5 %–15 %`)** en planos a mano que el `50 %` predeterminado. En planos con movimiento intencional suave, el modo *No Motion* solo debe aplicarse a tomas de trípode falsas.
-- **Orden óptimo de restauración:** cuando un clip necesita varias mejoras, procesa primero **reducción de ruido suave**, después **estabilización** y al final ***upscaling* o nitidez sutil**.
-
-| Defecto visual | Herramienta IA | Parámetro inicial seguro | Artefacto de exceso | Señal para detenerse |
-| --- | --- | --- | --- | --- |
-| Baja resolución (`720p` → `1080p/4K`) | *Super Scale* (DaVinci) / *Enhance* (CapCut) | `2x`, *Sharpness* bajo | Halos y rostros «pintados» | Cuando bordes lucen trazados a lápiz |
-| Grano digital nocturno | *Noise Reduction* temporal + espacial leve | Temporal `2–3` cuadros, espacial suave | Piel plástica o estelas fantasma | Al desaparecer textura de tela o poros |
-| Temblor al caminar | *Warp Stabilizer* / *Stabilize* | *Smoothness* `8 %–15 %` | Efecto gelatina o zoom excesivo | Cuando el *crop* supera `15 %–20 %` |
-| *Rolling shutter* leve | Modo *Subspace Warp* o *Perspective* | Probar *Position, Scale, Rotation* primero | Ondulación en paredes y postes | Si el fondo respira o se deforma |
+- **Magia de la Hora Azul (`20–35 min` tras el ocaso):** El cielo mantiene un azul profundo con detalle que contrasta de maravilla con las luces cálidas de la ciudad, superando por mucho a un cielo negro vacío de medianoche.
+- **Protección de neones y escaparates:** Subexponer ligeramente (`-0.5` a `-1 EV`) en `RAW` preserva el color intenso de letreros y farolas evitando que se conviertan en manchas blancas vacías.
+- **Estabilidad corporal sin trípode:** Apoya la espalda contra un muro o poste, pega ambos codos a las costillas, sostén la cámara con ambas manos (o el teléfono contra una baranda firme) y presiona suavemente al terminar de exhalar.
 
 #### 5. Ejemplo concreto
 
-Rescatas una toma nocturna de `1080p` grabada a pulso durante un evento. Al aplicar *Noise Reduction* agresivo al máximo, estabilización al `50 %` y nitidez extra, la escena pierde realismo: las caras se ven lisas y las paredes oscilan. Al ajustar *Noise Reduction* con prioridad temporal moderada, bajar *Warp Stabilizer* a `12 %` (cambiando el método a *Position, Scale, Rotation*) y añadir solo un toque de *sharpen* mínimo, la imagen recupera estabilidad, detalle y textura natural.
+Caminas por el centro histórico tras una lluvia nocturna sin trípode. En vez de disparar el flash (que solo iluminaría dos metros adelante dejando un fondo negro plano), apoyas firmemente tu cámara o smartphone Pro contra el borde de una jardinera de piedra, activas `RAW/DNG`, `ISO 200`, `1/2 s`, temporizador de `2 s`, enfocas manualmente sobre el reflejo rojo y dorado de un letrero sobre el adoquín mojado y recorres tu Checklist de 5 Segundos. El resultado tiene limpieza de estudio, reflejos vivos y color profundo.
 
-#### Profundización aplicada: cobertura documental de concierto cultural en Medellín
+#### Profundización aplicada: Retratos nocturnos con vitrinas en Guadalajara y Ciudad de México
 
-Un equipo pequeño en Medellín cubre un festival musical nocturno con cámara en mano. Los planos del escenario tienen `ISO` alto con ruido visible y vibraciones del público. Para la entrega en YouTube `4K`, aplican un flujo controlado en **DaVinci Resolve**: primero ejecutan reducción de ruido **temporal** moderada (manteniendo grano muy sutil en las sombras para no perder atmósfera cinematográfica), luego estabilizan únicamente los tramos temblorosos limitando el recorte máximo al `12 %`, y finalmente escalan los clips clave de `1080p` a `4K` con *Super Scale* en perfil suave. El resultado conserva emoción de directo sin aspecto sintético.
+Un aficionado evitaba fotografiar a sus amigos de noche porque sus fotos salían borrosas o llenas de flash duro. Aprendió a ver los **escaparates iluminados de tiendas y cafeterías** como enormes paneles difusores gratuitos ya instalados en la calle: colocó a su modelo a metro y medio de una vitrina luminosa orientada a `45°`, abrió a `f/2.0`, `1/100 s`, `ISO 1600`, enfocó al ojo y dejó las luces cálidas de la avenida desenfocadas detrás (*bokeh* nocturno). Sus retratos nocturnos se volvieron los más elogiados de su portafolio.
 
-#### Matriz comparativa y criterios de decisión: restauración visual IA
+#### Matriz comparativa y criterios de decisión: Fotografía nocturna con trípode vs. a mano alzada
 
-| Herramienta | *Upscaling* | Reducción de ruido | Estabilización | Mejor uso |
-| --- | --- | --- | --- | --- |
-| **DaVinci Resolve** | *Super Scale* (Studio) | Temporal + Espacial de referencia | Muy precisa y rápida | Documentales, cine digital y rescate pro |
-| **Premiere Pro** | *Scale* estándar / flujos dedicados | Complementaria / efectos de limpieza | *Warp Stabilizer* muy flexible | Correcciones cotidianas y entregas corporativas |
-| **CapCut** | *Image Enhancement* / *HD* rápido | Básica automática | *Stabilize* en un clic | Clips móviles rápidos para redes |
-| **Descript** | Limitado | Limitada | Básica | Contenido hablado grabado en cámara fija |
+| Escenario nocturno | Parámetros clave | Herramienta esencial | Qué vigilar |
+| :--- | :--- | :--- | :--- |
+| **Arquitectura / Estelas de autos** | `ISO 100–200` · `f/8` · `2–10 s` | Trípode o muro firme + `2 s` + `MF` | Vibración de viento/pasos y farolas quemadas |
+| **Retrato nocturno callejero** | `f/1.8–2.8` · `1/80–1/125 s` · `ISO 1600–3200` | Escaparate / neón cercano + `RAW` | Ojo nítido y balance de color de neones |
 
-#### Análisis paso a paso en la práctica: restauración sin artefactos
+#### Análisis paso a paso en la práctica: Cómo lograr una nocturna impecable sobre apoyo firme
 
-1. **Haz zoom al `100 %` antes de empezar:** evalúa grano real, enfoque óptico y bordes en tamaño nativo para saber exactamente qué necesita rescate y no sobre-corregir.
-2. **Aplica reducción de ruido temporal primero:** limpia solo el parpadeo cromático molesto en sombras conservando una fina textura orgánica en piel, cabello y tela.
-3. **Estabiliza con método conservador:** prueba *Position, Scale, Rotation* y *Smoothness* bajo (`8–15 %`) vigilando que el recorte (*crop*) no degrade nitidez ni ondule líneas verticales.
-4. **Escala (*upscale*) con moderación:** usa `2x` cuando realmente sea necesario y evita sumar filtros adicionales de nitidez si ya aparecen halos blancos en bordes contrastados.
-5. **Compara en pantalla completa:** reproduce `10 segundos` en movimiento real alternando antes/después; si el clip luce «plástico» o gelatinoso, retrocede la intensidad un `20 %` hasta recuperar naturalidad.
-
-**Señales inequívocas de sobre-procesamiento visual:**
-- Rostros demasiado lisos sin poros ni textura real (exceso de *denoise* espacial).
-- Halos claros alrededor de camisas, cabello o letreros (exceso de *sharpening*).
-- Paredes o postes que «respiran» o se curvan al mover la cámara (exceso de estabilización).
+1. **Llega durante la Hora Azul** cuando ya encendieron farolas pero el cielo aún conserva tono azul.
+2. **Estabiliza totalmente el equipo** en trípode, barandal plano o mochila rígida.
+3. **Configura `RAW`, `ISO 100–200`, `f/8`, temporizador `2 s`** y ajusta exposición entre `1 s` y `8 s`.
+4. **Cambia a enfoque manual (`MF`)** ampliando en pantalla una luz o esquina arquitectónica hasta verla filosa.
+5. **Dispara y revisa el histograma + zoom al `100 %`** confirmando nitidez total y colores limpios en las luces.
 
 #### Reflexión guiada y autochequeo
 
-¿Por qué un exceso de *sharpening* y reducción de ruido espacial suele verse *peor* que dejar un poco de grano fino natural?
+**Pregunta:** Sales el domingo a las 10:00 a. m. a fotografiar a tu familia en el parque después de haber practicado fotografía nocturna el sábado. Haces treinta fotos y todas salen con exceso de ruido o sobreexpuestas. ¿Qué paso del Checklist de 5 Segundos omitiste?
 
-**Análisis guiado:** El ojo humano asocia un grano fino homogéneo con óptica real y cine. Al borrarlo por completo y acentuar artificialmente los bordes, el cerebro detecta un aspecto sintético y «ceroso» (*uncanny*). Conservar una ligera textura natural siempre resulta más creíble.
+**Análisis guiado:** Omitiste el **Paso 2 (Velocidad segura + ISO acorde a la luz actual)**: dejaste heredado `ISO 3200` o `6400` de la noche anterior en lugar de devolverlo a `ISO 100` (o `ISO Auto`) al empezar la nueva sesión diurna.
 
 #### 6. Errores frecuentes o confusiones
 
-- **Esperar que el *upscaling* enfoque un plano fuera de foco real:** la IA inventa bordes, pero no corrige un desenfoque óptico severo.
-- **Usar *Warp Stabilizer* en `50 %` por defecto:** casi siempre recorta demasiado y genera ondulación en manos y fondos.
-- **Apilar filtros de nitidez en cada capa:** multiplica halos blancos y ruido en la exportación final.
-- **Evaluar solo en miniatura:** los artefactos de plástico y gelatina se notan en reproducción normal a pantalla completa.
+- **Mito:** «El flash integrado de la cámara sirve para iluminar plazas o edificios de noche». **Realidad:** El flash integrado apenas alcanza 2–3 metros; quema a quien esté enfrente y deja todo el paisaje nocturno completamente oscuro.
+- **Mito:** «De noche hay que dejar el autofoco automático peleando en la oscuridad». **Realidad:** En baja luz el AF suele «cazar» y fallar; `MF` con *Focus Peaking* o zoom en pantalla clava el foco a la primera.
+- **Mito:** «Los checklists son solo para principiantes». **Realidad:** Pilotos y fotógrafos comerciales usan checklists rápidos justamente para evitar errores tontos bajo presión.
 
 #### 7. Resumen de ideas esenciales
 
-- Orden ideal: **ruido temporal moderado → estabilización conservadora → *upscaling* / nitidez sutil**.
-- Evita piel plástica, halos de enfoque y efecto gelatina respetando la textura real.
-- Vigila el porcentaje de recorte (*crop*) al estabilizar para no sacrificar resolución.
-- Audita siempre antes/después en movimiento real a pantalla completa.
+- De noche, un apoyo físico + `ISO 100–200` + temporizador `2 s` + `MF` entrega máxima limpieza.
+- A mano alzada en baja luz, aprovecha escaparates, vitrinas y neones como fuentes de luz motivadas.
+- Ejecuta siempre el **Checklist de 5 Segundos** al iniciar cada escenario nuevo.
 
 ---
 
-### Cuadro comparativo de referencia
+### Cuadro comparativo de referencia (Módulo 4)
 
-| Etapa visual | Criterio técnico clave | Opción ágil (`9:16`) | Opción pro (`16:9` / 4K) | Indicador de calidad |
-| --- | --- | --- | --- | --- |
-| **Color e igualación** | *Scopes* (`Waveform`, `RGB Parade`, `Vectorscope`), *Color Match* y piel natural | CapCut (*Auto Adjust*) | DaVinci Resolve / Premiere (*Lumetri*) | Cortes invisibles y piel sobre su línea |
-| **Recorte y rotoscopia** | Contraste figura-fondo, borde suave (`1–2 px`) e integración de luz | CapCut (*Auto Cutout*) | DaVinci (*Magic Mask*) / Premiere | Sin parpadeo en cabello ni halo |
-| **Reencuadre `16:9 → 9:16`** | *Auto/Smart Reframe*, fuente `4K` ideal y cortes limpios en 2 personas | CapCut (*Auto Reframe*) | Premiere (*Auto Reframe*) / DaVinci | Sujeto centrado sin mareo ni textos cortados |
-| **Restauración IA** | Ruido temporal → estabilización baja → *upscale* suave | CapCut (*Stabilize / HD*) | DaVinci (*Super Scale / NR*) / Premiere | Detalle útil sin plástico ni gelatina |
+| Género | Focal ideal | Apertura base | Velocidad base | ISO / Enfoque | Clave decisiva |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **Retrato** | `50–85 mm` (`2x–3x`) | `f/2.0–f/4.0` | `1/160–1/250 s` | `ISO 100–400` · Ojo (`AF-S`/`AF-C`) | Ojo más cercano + `2 m` al fondo |
+| **Urbana (*Street*)** | `28–50 mm` (`1x–2x`) | `f/5.6–f/8.0` | `1/250–1/500 s` | `ISO Auto` · `AF-C` / Zona | Elegir luz/fondo y esperar instante |
+| **Producto** | `50–85 mm` (`2x–3x`) | `f/5.6–f/11` | Según trípode (`2 s`) | `ISO 100` · `AF-S` / `MF` | Limpieza física + fondo curvo mate |
+| **Nocturna** | `24–50 mm` | `f/1.8–2.8` (mano) / `f/8` (trípode) | `1/80 s` (mano) / `2–10 s` (trípode) | `ISO 100–200` (trípode) · `MF` | Apoyo firme + proteger neones |
 
-#### Protocolo maestro de revisión visual antes de exportar
+---
 
-Antes de renderizar la entrega final, inspecciona la línea de tiempo con cuatro verificaciones concretas: (1) **saltos de color en cortes multicámara**, asegurando que ningún plano cambie bruscamente temperatura o saturación de piel; (2) **bordes de máscaras y rotoscopia** cuadro por cuadro durante movimientos de manos o cabeza para descartar parpadeos o halos brillantes; (3) **encuadre vertical en móvil** verificando aire superior (*headroom*), cortes limpios en diálogos y márgenes seguros sin textos amputados; y (4) **textura real en pantalla completa** confirmando que el ruido temporal, la estabilización y el *upscaling* no generen rostros plásticos ni efecto gelatina en paredes.
+### Micro-ejercicio práctico (10–15 minutos): Dos géneros con tu Checklist de 5 Segundos
+
+**Objetivo:** Poner a prueba tus reflejos técnicos cambiando de un género estático a uno dinámico sin perder calidad.
+
+1. **Toma de Producto (6 min):** Elige un objeto cotidiano (taza, perfume, libro o auricular). Limpia polvo/huellas, improvisa un fondo curvo con una cartulina o hoja grande junto a una ventana lateral, apoya la cámara o teléfono firmemente y aplica el **Checklist de 5 Segundos** (`RAW`, `ISO 100`, `f/5.6–f/8` o `2x`, foco al detalle principal, bordes limpios, temporizador `2 s`). Toma 3 ángulos (`0°`, `45°` y cenital `90°`).
+2. **Toma de Retrato o Escena Urbana (6 min):** Reconfigura tu equipo en menos de 10 segundos para un retrato a `45°` de la ventana (ojo más cercano enfocado, `1/200 s`, sujeto separado del fondo) **o** una escena callejera aplicando la técnica de la pesca (`1/500 s`, `AF-C`).
+3. **Auditoría rápida (2 min):** Amplía al `100 %` tu foto de producto y tu retrato/escena urbana para confirmar foco clavado, cero trepidación y altas luces intactas.
+
+---
 
 ## E. Evaluación del módulo
 
 ### Pregunta 1
-Al usar *Auto Color* en una entrevista multicámara, la cámara secundaria sigue viéndose ligeramente verdosa y la piel luce pálida. ¿Qué ámbito (*scope*) y ajuste confirman una corrección precisa?
+Al fotografiar un retrato en ángulo de tres cuartos a `f/2.0`, ¿dónde debe ubicarse exactamente el punto de enfoque?
 
-- A) Subir saturación global al `200 %` guiándote solo por el brillo del monitor.
-- B) Revisar *RGB Parade* para alinear canales neutros y verificar el *Vectorscope* para situar el rostro cerca de la línea de tono de piel.
-- C) Aplicar un *LUT* cinematográfico al `100 %` sobre el clip verdoso.
-- D) Convertir la cámara secundaria a `720p`.
+- A) En la punta de la nariz.
+- B) En el ojo más cercano a la cámara.
+- C) En el hombro más alejado.
+- D) En la pared del fondo.
 
 **Respuesta correcta:** B
-
-**Retroalimentación:** *RGB Parade* muestra objetivamente si existe exceso de rojo, verde o azul en zonas neutras, mientras que el *Vectorscope* confirma si la piel del hablante se ubica sobre la línea diagonal natural sin depender de una pantalla descalibrada.
+**Retroalimentación:** Con poca profundidad de campo, el ojo más cercano a la cámara concentra la conexión visual del espectador; si sale suave, el retrato pierde fuerza.
 
 ### Pregunta 2
-Un clip de *LUT* creativo aplicado directamente sobre metraje sin corregir produce rostros naranjas y sombras aplastadas. ¿Cuál es la secuencia correcta?
+En fotografía urbana (*street*), ¿en qué consiste la técnica de la «pesca»?
 
-- A) Corrección primaria (exposición y balance) primero; luego *LUT* dosificado entre `40 %` y `70 %`.
-- B) Aplicar dos *LUTs* opuestos al `100 %`.
-- C) Activar *Auto Cutout* para equilibrar el color.
-- D) Subir la temperatura `+50` antes de exportar.
-
-**Respuesta correcta:** A
-
-**Retroalimentación:** Un *LUT* creativo está diseñado para operar sobre una señal previamente equilibrada. Si se aplica sin corrección primaria, amplifica dominantes de color y errores de exposición, destruyendo la naturalidad del rostro y el detalle en sombras.
-
-### Pregunta 3
-En un consultorio sin pantalla verde, *Auto Cutout* parpadea en los hombros de un doctor con bata blanca frente a pared blanca. ¿Qué combinación resuelve mejor el problema?
-
-- A) Subir la nitidez al máximo en CapCut.
-- B) Reducir la resolución del video a `480p`.
-- C) Activar *Warp Stabilizer* al `80 %`.
-- D) Mejorar separación (vestuario contrastante o luz trasera) y usar rotoscopia precisa (*Magic Mask* en modo *Better*) con refinamiento de borde.
-
-**Respuesta correcta:** D
-
-**Retroalimentación:** La segmentación por IA necesita contraste claro entre figura y fondo para trazar bordes estables. Separar tonalmente al sujeto (vestuario o luz lateral) y combinarlo con trazos de refinamiento en *Magic Mask* elimina el parpadeo sin requerir tela verde.
-
-### Pregunta 4
-¿Cómo se logra el efecto editorial de **texto detrás del presentador** sin pantalla verde?
-
-- A) Bajando la opacidad del video principal al `10 %`.
-- B) Invirtiendo horizontalmente el subtítulo `.srt`.
-- C) Duplicando el clip en una pista superior, aplicando recorte IA al hablante y ubicando el título en la capa intermedia.
-- D) Aplicando *Color Match* sobre la tipografía.
-
-**Respuesta correcta:** C
-
-**Retroalimentación:** La técnica de *depth text* se construye mediante tres capas sincronizadas: el video original abajo, el título gráfico en medio y una copia del clip recortada con IA en la pista superior para que los hombros y la cabeza oculten parcialmente las letras.
-
-### Pregunta 5
-Al pasar un pódcast horizontal `16:9` de dos personas a `9:16`, *Auto Reframe* oscila sin parar entre ambos rostros. ¿Qué decisión mejora la experiencia?
-
-- A) Alternar cortes fijos limpios por hablante o usar composición *split screen* vertical.
-- B) Acelerar la pista de seguimiento al máximo.
-- C) Dejar la cámara fija apuntando solo a la pared central.
-- D) Quitar el audio del segundo invitado.
-
-**Respuesta correcta:** A
-
-**Retroalimentación:** El seguimiento automático no siempre distingue gestos secundarios de turnos reales de palabra. Sustituir desplazamientos nerviosos por cortes limpios hacia quien habla o una pantalla dividida vertical ofrece estabilidad y ritmo profesional.
-
-### Pregunta 6
-¿Por qué grabar el video horizontal en **4K** beneficia tanto al reencuadre automático `9:16`?
-
-- A) Porque elimina automáticamente el ruido del micrófono.
-- B) Porque los archivos ocupan menos memoria que `720p`.
-- C) Porque bloquea las zonas seguras de TikTok.
-- D) Porque el recorte vertical conserva `1215×2160` píxeles reales, superando Full HD sin perder nitidez.
-
-**Respuesta correcta:** D
-
-**Retroalimentación:** Al recortar verticalmente un clip `1080p` solo quedan `608×1080` píxeles que deben estirarse para llenar `1080×1920`, perdiendo definición. Desde una fuente `4K` (`3840×2160`) obtienes `1215×2160` píxeles nativos, preservando nitidez real sin *upscaling* agresivo.
-
-### Pregunta 7
-Al aplicar *Warp Stabilizer* con valor predeterminado `50 %` a una caminata a pulso, las paredes ondulan y se recorta demasiado la imagen. ¿Qué ajuste corrige el efecto gelatina?
-
-- A) Subir *Smoothness* a `95 %`.
-- B) Aplicar un *LUT* blanco y negro.
-- C) Bajar *Smoothness* a `8 %–15 %` y probar el método *Position, Scale, Rotation* cuidando que el *crop* sea bajo.
-- D) Repetir el estabilizador tres veces seguidas.
-
-**Respuesta correcta:** C
-
-**Retroalimentación:** El ajuste predeterminado del `50 %` suele resultar excesivo en planos a mano con *rolling shutter*. Reducir el suavizado (`8 %–15 %`) y emplear métodos rígidos (*Position, Scale, Rotation*) controla el temblor molesto sin deformar la arquitectura del fondo.
-
-### Pregunta 8
-¿Cuál es el orden más seguro cuando un clip requiere reducción de ruido, estabilización y *upscaling*?
-
-- A) *Upscaling* agresivo → nitidez extra → ruido espacial.
-- B) Reducción de ruido temporal moderada → estabilización conservadora → *upscaling* / nitidez sutil.
-- C) Estabilización al `100 %` → *LUT* al `100 %` → *denoise*.
-- D) Nitidez extrema primero para resaltar el grano antes de borrarlo.
+- A) Caminar corriendo detrás de desconocidos disparando en automático.
+- B) Elegir primero un fondo limpio y un haz de luz interesante, fijar exposición y encuadre, y esperar a que un sujeto adecuado cruce la escena.
+- C) Fotografiar únicamente puertos pesqueros al amanecer.
+- D) Disparar con trípode a `10 segundos` de exposición a personas caminando.
 
 **Respuesta correcta:** B
+**Retroalimentación:** Asegurar primero la geometría y la luz te permite concentrarte por completo en el gesto y el instante decisivo del sujeto.
 
-**Retroalimentación:** Limpiar primero el ruido temporal evita que los algoritmos de estabilización y escalado confundan grano digital con detalle real y terminen amplificando artefactos o generando bordes artificiales.
+### Pregunta 3
+Fotografías un envase cosmético de vidrio para un catálogo comercial. El texto de la etiqueta frontal sale nítido, pero la tapa y los bordes del producto salen desenfocados y se ve el reflejo de tu sala en el frasco. ¿Qué dos correcciones resuelven el problema?
 
-### Pregunta 9
-Al aplicar *Noise Reduction* espacial al máximo sobre una entrevista nocturna, los rostros se ven lisos como plástico. ¿Qué ajuste devuelve naturalidad?
+- A) Abrir a `f/1.4` y acercar más el lente gran angular.
+- B) Cerrar el diafragma hacia `f/8–f/11` sobre trípode y rodear el objeto con superficies difusoras blancas amplias para crear reflejos limpios.
+- C) Subir el ISO a `6400` y disparar con flash frontal.
+- D) Quitar el formato `RAW` y recortar la foto a la mitad.
 
-- A) Añadir más reducción espacial hasta `100 %`.
-- B) Subir exposición `+3` puntos.
-- C) Priorizar reducción **temporal** moderada y conservar una fina textura orgánica en piel y ropa.
-- D) Cambiar el proyecto a `44.1 kHz`.
+**Respuesta correcta:** B
+**Retroalimentación:** Cerrar hacia `f/8–f/11` mantiene todo el objeto nítido, mientras los difusores amplios sustituyen reflejos caóticos por degradados limpios de estudio.
 
-**Respuesta correcta:** C
+### Pregunta 4
+¿Por qué conviene usar un temporizador de `2 segundos` (o disparador remoto) cuando realizas fotografía nocturna o de producto sobre trípode?
 
-**Retroalimentación:** La reducción temporal analiza la coherencia entre fotogramas consecutivos y conserva mejor la textura real de poros, cabello y telas. Usar reducción espacial en exceso alisa cada cuadro de manera artificial produciendo el aspecto plástico.
+- A) Porque duplica la potencia de la luz ambiental.
+- B) Porque evita que la vibración de tu dedo al presionar el botón trepide la imagen durante exposiciones lentas.
+- C) Porque activa automáticamente el modo `AF-C`.
+- D) Porque convierte JPEG en RAW.
 
-### Pregunta 10
-Al revisar una toma rescatada con *upscaling* y *sharpening*, aparecen halos blancos marcados en los bordes de los objetos. ¿Qué indica?
+**Respuesta correcta:** B
+**Retroalimentación:** En exposiciones lentas (`1/4 s` a varios segundos), incluso el leve golpe mecánico del dedo sobre el obturador genera micro-vibraciones visibles al ampliar.
 
-- A) Sobre-procesamiento de nitidez; conviene reducir *Sharpness* hasta eliminar el halo preservando bordes naturales.
-- B) Que el clip ya cumplió estándar `EBU R128`.
-- C) Que el video se exportó correctamente en `4K`.
-- D) Falta de *ducking* en la música.
+### Pregunta 5
+En un retrato exterior con tu celular o cámara, el fondo aparece demasiado presente y desordenado aunque ya abriste al máximo tu diafragma. ¿Qué acción física mejora al instante la separación?
+
+- A) Acercar al sujeto aún más contra la pared del fondo.
+- B) Alejar al sujeto varios metros del fondo y emplear una distancia focal más larga (`50–85 mm` o lente `2x`/`3x` en móvil).
+- C) Bajar la velocidad a `1/15 s`.
+- D) Subir el Balance de Blancos a `8000K`.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Aumentar la distancia entre sujeto y fondo y trabajar con focales medias/telefoto incrementa físicamente el desenfoque natural del fondo.
+
+### Pregunta 6
+¿Por qué la «hora azul» (`20–30 minutos` tras la puesta de sol) es uno de los mejores momentos para fotografía nocturna urbana?
+
+- A) Porque el cielo aún conserva un tono azul profundo con detalle que contrasta armoniosamente con las luces cálidas encendidas de la ciudad.
+- B) Porque no existe ningún tipo de ruido digital a ninguna sensibilidad ISO.
+- C) Porque permite fotografiar sin enfocar.
+- D) Porque todas las calles quedan completamente vacías.
 
 **Respuesta correcta:** A
+**Retroalimentación:** El equilibrio entre el azul profundo del cielo crepuscular y las farolas cálidas genera mucho más color y profundidad que un cielo negro plano a medianoche.
 
-**Retroalimentación:** Los halos blancos alrededor de contornos contrastados son el síntoma más evidente de sobre-procesamiento de nitidez. Retroceder el deslizador de *Sharpness* devuelve un borde orgánico sin perder la sensación real de enfoque.
+### Pregunta 7
+¿Qué velocidad de obturación mínima conviene fijar en fotografía urbana diurna para congelar personas caminando con paso firme sin trepidación?
+
+- A) `1/15 s`
+- B) `1/250 s – 1/500 s`
+- C) `2 segundos`
+- D) `1/4 s`
+
+**Respuesta correcta:** B
+**Retroalimentación:** Entre `1/250 s` y `1/500 s` congelas con solvencia el movimiento de pies, manos y gestos urbanos cotidianos.
+
+### Pregunta 8
+Llegas a una sesión de día tras haber fotografiado de noche el día anterior. ¿Qué punto del **Checklist de 5 Segundos** te salva de tomar toda la sesión con ruido excesivo?
+
+- A) Verificar únicamente el espacio libre en la mochila.
+- B) Revisar velocidad segura e ISO acorde a la luz actual (devolver ISO a `100` o `ISO Auto` con tope).
+- C) Activar el temporizador de `10 segundos`.
+- D) Cambiar el nombre de la carpeta en la computadora.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Comprobar el ISO al comenzar cada nueva escena evita el clásico error de fotografiar a pleno sol con `ISO 3200–6400` heredado de la noche anterior.
+
+### Pregunta 9
+Al fotografiar a una persona de noche en la calle sin trípode ni flash externo, ¿cuál es el recurso más efectivo para obtener buena luz en su rostro?
+
+- A) Colocarla en un callejón completamente oscuro y subir la exposición en edición.
+- B) Orientar su rostro hacia una fuente existente cercana como un escaparate iluminado, letrero luminoso o farola cálida, abriendo diafragma y vigilando velocidad segura.
+- C) Disparar el flash directo desde 15 metros de distancia.
+- D) Cerrar el diafragma a `f/16`.
+
+**Respuesta correcta:** B
+**Retroalimentación:** Aprovechar escaparates y luces urbanas existentes funciona como un *softbox* callejero gratuito que ilumina el rostro manteniendo la atmósfera nocturna real.
+
+### Pregunta 10
+En fotografía de producto sobre mesa, ¿para qué sirve colocar una cartulina mate en curva continua entre la pared y la superficie horizontal?
+
+- A) Para crear un fondo infinito limpio sin línea dura de esquina detrás del producto.
+- B) Para aumentar la temperatura Kelvin a `9000K`.
+- C) Para reemplazar el enfoque manual.
+- D) Para oscurecer el histograma.
+
+**Respuesta correcta:** A
+**Retroalimentación:** La curva suave elimina la arista entre mesa y pared, concentrando toda la atención visual sobre la silueta y textura del objeto.
+
+---
 
 ## F. Cierre
 
 ### Síntesis
 
-En este módulo elevaste el acabado visual de tus producciones combinando criterios técnicos e IA: corrección de color guiada por ámbitos (*Waveform*, *RGB Parade*, *Vectorscope*), *Color Match* y tonos de piel consistentes; rotoscopia y recorte sin pantalla verde (*Magic Mask* y *Auto Cutout*); reencuadre inteligente `16:9 → 9:16` con control editorial de cortes y márgenes; y restauración visual (*upscaling*, ruido temporal y estabilización) evitando piel plástica, halos y efecto gelatina.
+Ya cuentas con protocolos prácticos listos para salir a fotografiar cuatro escenarios reales —retrato, fotografía urbana, producto y nocturna— apoyados en un Checklist de 5 Segundos que convierte la técnica en hábito automático.
 
 ### Conceptos clave
 
-- **Ámbitos y piel:** validación objetiva con *Waveform*, *RGB Parade* y *Vectorscope*.
-- **Segmentación sin croma:** contraste figura-fondo, borde suave e integración lumínica.
-- **Reencuadre híbrido:** *Auto/Smart Reframe* asistido por cortes limpios y fuente `4K`.
-- **Restauración moderada:** ruido temporal → estabilización baja → *upscale* sutil.
+- **Retrato:** ojo más cercano, *catchlight*, separación del fondo y focal `50–85 mm` (`2x–3x`).
+- **Urbana (*Street*):** técnica de pesca (luz + fondo primero), `1/250–1/500 s`, `f/5.6–f/8` y respeto ético.
+- **Producto:** limpieza física previa, fondo continuo mate, trípode, `f/5.6–f/11`, `ISO 100` y temporizador `2 s`.
+- **Nocturna y Checklist 5 s:** apoyo firme o luz motivada de vitrina + auditoría de `RAW/WB`, velocidad/ISO, apertura, foco e histograma/bordes.
 
 ### Qué debes dominar antes de avanzar
 
-1. Igualar dos cámaras con *Color Match* verificando piel en el vectorscopio.
-2. Recortar un sujeto sin pantalla verde cuidando cabello, manos y bordes.
-3. Transformar un clip `16:9` en `9:16` sin cortes incómodos ni textos tapados.
-4. Restaurar una toma nocturna o movida sin aspecto plástico ni efecto gelatina.
+Antes de pasar al **Módulo 5: Revelado Digital, Color y Exportación**, memoriza los 5 puntos de tu Checklist Pre-Disparo y asegúrate de tener al menos 3 archivos `RAW` (o `DNG` de celular) listos para practicar el revelado no destructivo.
 
 ### Referencias bibliográficas verificadas
 
-- Blackmagic Design. *DaVinci Resolve Training* (Color, *Magic Mask*, *Smart Reframe*, *Super Scale*): https://www.blackmagicdesign.com/products/davinciresolve/training
-- Adobe. *Adobe Learn — Premiere Pro & Audio/Color* (*Lumetri*, *Color Match*, *Auto Reframe*, *Warp Stabilizer*): https://helpx.adobe.com/creative-cloud/tutorials-explore.html
-- CapCut. *CapCut Official* (*Auto Cutout*, *Auto Reframe* y mejora visual): https://www.capcut.com/
-- Descript. *Descript Help Center* (layouts, reencuadre y edición visual): https://help.descript.com/
-- Audacity Team. *Audacity Reference Manual*: https://manual.audacityteam.org/
-- W3C. *Web Accessibility Initiative (WAI) — Media Accessibility*: https://www.w3.org/WAI/media/av/
-- Creative Commons. *About CC Licenses*: https://creativecommons.org/share-your-work/cclicenses/
+- Peterson, B. (2016). *Understanding Exposure* (4.ª ed.). Amphoto Books.
+- Cambridge in Colour. *Portrait & Low-Light Photography Tutorials*. Disponible en: https://www.cambridgeincolour.com/tutorials.htm
+- Adobe Learn. *Portrait, Street, Product & Night Photography Guides*. Disponible en: https://www.adobe.com/creativecloud/photography/discover.html
+- Nikon Learn & Explore. *Shooting by Genre: Portraits, Street & Night*. Disponible en: https://www.nikonusa.com/learn-and-explore
+- Canon Europe. *Low-Light & Product Photography Techniques*. Disponible en: https://www.canon-europe.com/get-inspired/tips-and-techniques/

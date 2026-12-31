@@ -22,7 +22,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AI-101_Modulo_1_Fundamentos_De_La_Inteligencia_Artificial.pdf",
     "publicPath": "/presentaciones/AU-AI-101/AU-AI-101_Modulo_1_Fundamentos_De_La_Inteligencia_Artificial.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 225,
     "highlights": [
       "¿Qué es la Inteligencia Artificial? Concepto, alcances y lenguaje no antropomórfico",
       "IA, automatización y programación tradicional: diferencias esenciales",
@@ -38,7 +38,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AI-101_Modulo_2_Datos_Algoritmos_Y_Modelos_El.pdf",
     "publicPath": "/presentaciones/AU-AI-101/AU-AI-101_Modulo_2_Datos_Algoritmos_Y_Modelos_El.pdf",
     "pageCount": 13,
-    "fileSizeKb": 273,
+    "fileSizeKb": 222,
     "highlights": [
       "Datos como materia prima: tipos, calidad y preparación básica",
       "Algoritmos y modelos: de las reglas explícitas al aprendizaje a partir de patrones",
@@ -54,7 +54,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AI-101_Modulo_3_Aprendizaje_Automatico_Y_Aprendizaje_Profundo.pdf",
     "publicPath": "/presentaciones/AU-AI-101/AU-AI-101_Modulo_3_Aprendizaje_Automatico_Y_Aprendizaje_Profundo.pdf",
     "pageCount": 13,
-    "fileSizeKb": 273,
+    "fileSizeKb": 223,
     "highlights": [
       "Aprendizaje automático (Machine Learning): supervisado, no supervisado y por refuerzo",
       "Aprendizaje profundo (Deep Learning) y redes neuronales artificiales explicadas sin matemáticas complejas",
@@ -70,7 +70,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AI-101_Modulo_4_Inteligencia_Artificial_Generativa_Y_Modelos.pdf",
     "publicPath": "/presentaciones/AU-AI-101/AU-AI-101_Modulo_4_Inteligencia_Artificial_Generativa_Y_Modelos.pdf",
     "pageCount": 13,
-    "fileSizeKb": 273,
+    "fileSizeKb": 222,
     "highlights": [
       "¿Qué es la IA generativa y en qué se diferencia de la IA discriminativa tradicional?",
       "Modelos Grandes de Lenguaje (LLM): tokens, ventana de contexto y generación probabilística",
@@ -86,7 +86,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AI-101_Modulo_5_Ingenieria_De_Instrucciones_Prompts_Y.pdf",
     "publicPath": "/presentaciones/AU-AI-101/AU-AI-101_Modulo_5_Ingenieria_De_Instrucciones_Prompts_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 224,
     "highlights": [
       "Anatomía de un prompt efectivo: rol, contexto, tarea, restricciones y formato",
       "Técnicas esenciales de prompting: zero-shot, few-shot, división en subtareas y texto de referencia",
@@ -102,7 +102,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AI-101_Modulo_6_Limitaciones_Etica_Privacidad_Y_Uso.pdf",
     "publicPath": "/presentaciones/AU-AI-101/AU-AI-101_Modulo_6_Limitaciones_Etica_Privacidad_Y_Uso.pdf",
     "pageCount": 13,
-    "fileSizeKb": 275,
+    "fileSizeKb": 225,
     "highlights": [
       "Limitaciones técnicas de la IA: alucinaciones (confabulaciones), errores de razonamiento y desactualización",
       "Privacidad, protección de datos, propiedad intelectual y seguridad en el uso cotidiano",
@@ -118,7 +118,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-NV-101_Modulo_1_Anatomia_Del_Formato_Novela_Viral.pdf",
     "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_1_Anatomia_Del_Formato_Novela_Viral.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 227,
     "highlights": [
       "Por qué las micro-novelas costumbristas y surrealistas retienen más que los clips aislados",
       "La fórmula del gancho episódico (premisa en 3 s + conflicto inmediato + corte en suspenso)",
@@ -134,10 +134,10 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-NV-101_Modulo_2_Consistencia_De_Personajes_Y_Escenarios.pdf",
     "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_2_Consistencia_De_Personajes_Y_Escenarios.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 230,
     "highlights": [
-      "Hojas de personaje (Character Sheets): frontal, perfil, expresiones base (enojo, asombro, burla) y vestuario ancla (mandil, vestido, camisa fija)",
-      "Referencias de personaje (Character Reference, Style Reference, semillas bloqueadas y LoRAs ligeros) en flujos 2027",
+      "Hojas de personaje (Character Sheets): casting de distintos países, complexión física (somatotipos), rango expresivo fotorrealista y vestuario ancla",
+      "Referencias de personaje (Character Reference, Style Reference, semillas bloqueadas y LoRAs ligeros) en flujos 2026",
       "Coherencia de iluminación, textura fotorrealista y encuadre vertical 9:16 para evitar aspecto «plástico» de IA"
     ]
   },
@@ -150,11 +150,11 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-NV-101_Modulo_3_Guionismo_Episodico_Humor_Local_Y.pdf",
     "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_3_Guionismo_Episodico_Humor_Local_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 278,
+    "fileSizeKb": 228,
     "highlights": [
       "Estructura de guion de 45–60 s en 4 tiempos: Gancho (0–3 s) -> Detonante (3–15 s) -> Escalada (15–45 s) -> Remate / «Parte 2» (45–60 s)",
-      "Diálogos cortos, naturales y con modismos locales sin sonar a traducción robótica",
-      "Disparadores visuales dentro de escena (TV vieja con «Noticia de Última Hora» absurda, objeto inesperado, visita sobrenatural cotidiana)"
+      "Diálogos cortos, naturales y adaptación oral por país (México, Colombia, Argentina, España, Caribe) sin sonar a traducción robótica",
+      "Disparadores visuales dentro de escena (contraste de escala absurda, TV vieja con «Noticia de Última Hora», objeto inesperado y visita sobrenatural)"
     ]
   },
   {
@@ -166,9 +166,9 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-NV-101_Modulo_4_Animacion_De_Escenas_Image_To.pdf",
     "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_4_Animacion_De_Escenas_Image_To.pdf",
     "pageCount": 13,
-    "fileSizeKb": 282,
+    "fileSizeKb": 233,
     "highlights": [
-      "Prompts de movimiento controlados: separar acción del sujeto (señalar, comer, voltear a la TV) de movimiento de cámara (fija documental, ligero zoom in dramático, plano-contraplano)",
+      "Prompts de movimiento controlados: separar sujeto y cámara, y dirigir expresiones faciales (humor seco vs. comedia física con peso real)",
       "Control televisivo de escalas: plano general (ubicación), plano medio (diálogo) y primer plano (remate cómico)",
       "Diagnóstico y rescate de errores frecuentes en video IA (manos extrañas, objetos que desaparecen, física rota) sin quemar créditos"
     ]
@@ -182,10 +182,10 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-NV-101_Modulo_5_Voces_Regionales_Sincronizacion_Labial_Lip.pdf",
     "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_5_Voces_Regionales_Sincronizacion_Labial_Lip.pdf",
     "pageCount": 13,
-    "fileSizeKb": 280,
+    "fileSizeKb": 232,
     "highlights": [
-      "Diseño de voces fijas con IA (edad, rasposidad, velocidad, emoción y acentos regionales sin caricaturizar) vs. consentimiento ético",
-      "Técnica híbrida Speech-to-Speech (grabar tu actuación con el celular y transformarla en la voz del personaje) vs. Text-to-Speech",
+      "Diseño de voces fijas y acentos de distintos países (complexión-voz, Voice Design geográfico, rasposidad y cadencia) vs. consentimiento ético",
+      "Técnica híbrida Speech-to-Speech (propia o con colaboradores nativos) vs. Text-to-Speech multilingüe para voces de otros países",
       "Lip-Sync limpio sobre clips realistas (evitando dos personajes hablando a la vez en el mismo plano para no confundir al modelo)"
     ]
   },
@@ -198,7 +198,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-NV-101_Modulo_6_Montaje_Subtitulos_De_Retencion_Y.pdf",
     "publicPath": "/presentaciones/AU-NV-101/AU-NV-101_Modulo_6_Montaje_Subtitulos_De_Retencion_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 283,
+    "fileSizeKb": 233,
     "highlights": [
       "Edición de ritmo ágil: eliminar pausas muertas, cortes J-cut/L-cut y normalización práctica (-14 LUFS, -1.0 dBTP, 48 kHz)",
       "Subtítulos legibles de retención y zonas seguras 9:16 (TikTok/Reels/Shorts, pautas W3C WAI)",
@@ -214,7 +214,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-DS-101_Modulo_1_Introduccion_Al_Diseno_Grafico_Y.pdf",
     "publicPath": "/presentaciones/AU-DS-101/AU-DS-101_Modulo_1_Introduccion_Al_Diseno_Grafico_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 224,
     "highlights": [
       "1. Título",
       "1. Título",
@@ -230,7 +230,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-DS-101_Modulo_2_Composicion_Principios_De_Gestalt_Y.pdf",
     "publicPath": "/presentaciones/AU-DS-101/AU-DS-101_Modulo_2_Composicion_Principios_De_Gestalt_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 272,
+    "fileSizeKb": 222,
     "highlights": [
       "1. Título",
       "1. Título",
@@ -246,7 +246,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-DS-101_Modulo_3_Tipografia_Funcional_Y_Legibilidad.pdf",
     "publicPath": "/presentaciones/AU-DS-101/AU-DS-101_Modulo_3_Tipografia_Funcional_Y_Legibilidad.pdf",
     "pageCount": 13,
-    "fileSizeKb": 275,
+    "fileSizeKb": 225,
     "highlights": [
       "1. Título",
       "1. Título",
@@ -262,7 +262,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-DS-101_Modulo_4_Teoria_Del_Color_Armonia_Y.pdf",
     "publicPath": "/presentaciones/AU-DS-101/AU-DS-101_Modulo_4_Teoria_Del_Color_Armonia_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 227,
     "highlights": [
       "1. Título",
       "1. Título",
@@ -278,7 +278,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-DS-101_Modulo_5_Composicion_De_Imagenes_Graficos_Vectoriales.pdf",
     "publicPath": "/presentaciones/AU-DS-101/AU-DS-101_Modulo_5_Composicion_De_Imagenes_Graficos_Vectoriales.pdf",
     "pageCount": 13,
-    "fileSizeKb": 277,
+    "fileSizeKb": 227,
     "highlights": [
       "1. Título",
       "1. Título",
@@ -294,7 +294,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-DS-101_Modulo_6_Creacion_De_Piezas_Graficas_E.pdf",
     "publicPath": "/presentaciones/AU-DS-101/AU-DS-101_Modulo_6_Creacion_De_Piezas_Graficas_E.pdf",
     "pageCount": 13,
-    "fileSizeKb": 281,
+    "fileSizeKb": 231,
     "highlights": [
       "1. Título",
       "1. Título",
@@ -306,15 +306,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-EV-101",
     "docKey": "01_MODULO_1",
     "moduleNumber": 1,
-    "moduleTitle": "Fundamentos de Edición Moderna y Flujo de Trabajo con IA",
-    "filename": "AU-EV-101_Modulo_1_Fundamentos_De_Edicion_Moderna_Y.pdf",
-    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_1_Fundamentos_De_Edicion_Moderna_Y.pdf",
+    "moduleTitle": "Control Total y Triángulo de Exposición",
+    "filename": "AU-EV-101_Modulo_1_Control_Total_Y_Triangulo_De.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_1_Control_Total_Y_Triangulo_De.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 224,
     "highlights": [
-      "Organización profesional de metraje, proxies, nomenclatura y carpetas antes de editar",
-      "Edición basada en texto (estilo Descript / Premiere Pro Text-Based Editing) para armar cortes maestros rápido",
-      "Eliminación automática de silencios, muletillas y tomas falsas sin cortar respiraciones naturales"
+      "Apertura (f-stop) y control de la profundidad de campo",
+      "Velocidad de obturación: congelar acción vs. barrido creativo",
+      "ISO, sensibilidad, rango dinámico y matriz del Triángulo de Exposición"
     ]
   },
   {
@@ -322,15 +322,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-EV-101",
     "docKey": "02_MODULO_2",
     "moduleNumber": 2,
-    "moduleTitle": "Ritmo, Narrativa y Retención",
-    "filename": "AU-EV-101_Modulo_2_Ritmo_Narrativa_Y_Retencion.pdf",
-    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_2_Ritmo_Narrativa_Y_Retencion.pdf",
+    "moduleTitle": "Composición, Óptica y Narrativa Visual",
+    "filename": "AU-EV-101_Modulo_2_Composicion_Optica_Y_Narrativa_Visual.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_2_Composicion_Optica_Y_Narrativa_Visual.pdf",
     "pageCount": 13,
-    "fileSizeKb": 273,
+    "fileSizeKb": 222,
     "highlights": [
-      "Estructura del gancho en los primeros 3 segundos: apertura visual, sonora y verbal con intención",
-      "Cortes dinámicos, ritmo de montaje y eliminación de tiempos muertos según formato (9:16 vs. 16:9)",
-      "Selección e inserción inteligente de B-roll (metraje real, gráficos y apoyo con IA) para sostener atención"
+      "Regla de tercios, líneas guía, espacio negativo y peso visual",
+      "Capas de profundidad (primer plano, sujeto y fondo) y marcos naturales",
+      "Elección de distancia focal y perspectiva narrativa"
     ]
   },
   {
@@ -338,15 +338,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-EV-101",
     "docKey": "03_MODULO_3",
     "moduleNumber": 3,
-    "moduleTitle": "Audio Profesional y Subtítulos Automatizados con IA",
-    "filename": "AU-EV-101_Modulo_3_Audio_Profesional_Y_Subtitulos_Automatizados.pdf",
-    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_3_Audio_Profesional_Y_Subtitulos_Automatizados.pdf",
+    "moduleTitle": "Dominio de la Luz Natural y Artificial",
+    "filename": "AU-EV-101_Modulo_3_Dominio_De_La_Luz_Natural.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_3_Dominio_De_La_Luz_Natural.pdf",
     "pageCount": 13,
-    "fileSizeKb": 277,
+    "fileSizeKb": 224,
     "highlights": [
-      "Limpieza y mejora de voz con IA (reducción de ruido, eco de cuarto, aislamiento vocal y prevención del efecto «robótico»)",
-      "Balance de audio, compresión suave, ducking y normalización real (ITU-R BS.1770 / EBU R128, -14 LUFS social vs. -16/-23 LUFS, -1.0 dBTP, 48 kHz)",
-      "Selección y edición de música adaptativa con IA (auto-remix, ajuste de duración, licencias seguras y Creative Commons)"
+      "Dirección de la luz: frontal, lateral, cenital y contraluz",
+      "Calidad de la luz: luz dura vs. luz suave y el secreto del tamaño relativo",
+      "Temperatura de color y Balance de Blancos en grados Kelvin"
     ]
   },
   {
@@ -354,15 +354,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-EV-101",
     "docKey": "04_MODULO_4",
     "moduleNumber": 4,
-    "moduleTitle": "Color, Efectos Visuales y Reencuadre Inteligente",
-    "filename": "AU-EV-101_Modulo_4_Color_Efectos_Visuales_Y_Reencuadre.pdf",
-    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_4_Color_Efectos_Visuales_Y_Reencuadre.pdf",
+    "moduleTitle": "Práctica por Géneros y Flujo de Toma",
+    "filename": "AU-EV-101_Modulo_4_Practica_Por_Generos_Y_Flujo.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_4_Practica_Por_Generos_Y_Flujo.pdf",
     "pageCount": 13,
-    "fileSizeKb": 275,
+    "fileSizeKb": 225,
     "highlights": [
-      "Corrección de color asistida por IA (balance de blancos, exposición, Color Match entre cámaras y consistencia natural de piel)",
-      "Recorte de fondo y rotoscopia inteligente sin pantalla verde (Magic Mask en DaVinci, Auto Cutout en CapCut, máscaras de seguimiento)",
-      "Reencuadre automático 16:9 -> 9:16 (Auto Reframe / Smart Reframe): seguimiento de rostro, corrección de cortes incómodos y márgenes móviles"
+      "Retrato: enfoque al ojo, separación de fondo y dirección natural",
+      "Fotografía urbana (street): anticipación, velocidad y lectura del instante",
+      "Fotografía de producto y objetos: nitidez total, orden y control de reflejos"
     ]
   },
   {
@@ -370,15 +370,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-EV-101",
     "docKey": "05_MODULO_5",
     "moduleNumber": 5,
-    "moduleTitle": "Exportación Profesional y Flujo de Entrega Rápido",
-    "filename": "AU-EV-101_Modulo_5_Exportacion_Profesional_Y_Flujo_De.pdf",
-    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_5_Exportacion_Profesional_Y_Flujo_De.pdf",
+    "moduleTitle": "Revelado Digital, Color y Exportación",
+    "filename": "AU-EV-101_Modulo_5_Revelado_Digital_Color_Y_Exportacion.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_5_Revelado_Digital_Color_Y_Exportacion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 281,
+    "fileSizeKb": 227,
     "highlights": [
-      "Códecs, contenedores, resolución y tasa de fotogramas (MP4, H.264/H.265, AAC, 48 kHz, 24/30/60 fps) sin pérdida visible",
-      "Configuración exacta de bitrate según plataforma (TikTok, Instagram Reels, YouTube Shorts, YouTube 16:9 1080p/4K y anuncios)",
-      "Control de calidad final (QC) cuadro por cuadro: picos de audio, desfase labial, errores de subtítulos, zonas seguras y compresión móvil"
+      "Diferencia práctica entre RAW y JPEG: por qué el RAW salva luces y sombras",
+      "Flujo de revelado no destructivo: Lightroom, Darktable y Snapseed",
+      "Color (HSL), tonos de piel, reducción de ruido y enfoque selectivo"
     ]
   },
   {
@@ -386,15 +386,15 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "officialCode": "AU-EV-101",
     "docKey": "06_MODULO_6",
     "moduleNumber": 6,
-    "moduleTitle": "Flujo Integral, Transparencia IA y Gestión de Proyectos de Edición",
-    "filename": "AU-EV-101_Modulo_6_Flujo_Integral_Transparencia_Ia_Y.pdf",
-    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_6_Flujo_Integral_Transparencia_Ia_Y.pdf",
+    "moduleTitle": "Curaduría, Portafolio y Proyecto Aplicado",
+    "filename": "AU-EV-101_Modulo_6_Curaduria_Portafolio_Y_Proyecto_Aplicado.pdf",
+    "publicPath": "/presentaciones/AU-EV-101/AU-EV-101_Modulo_6_Curaduria_Portafolio_Y_Proyecto_Aplicado.pdf",
     "pageCount": 13,
-    "fileSizeKb": 277,
+    "fileSizeKb": 227,
     "highlights": [
-      "Integración de un pipeline completo (de archivo bruto a master + versiones verticales) optimizando tiempo y revisiones",
-      "Pruebas A/B de ganchos, portadas y versiones cortas para optimizar retención real con datos",
-      "Ética, divulgación transparente de IA (C2PA, TikTok, YouTube, Meta) y licencias de música/metraje (Creative Commons, uso comercial)"
+      "Criterios de selección (culling) en dos pasadas y coherencia de serie (5–8 fotos)",
+      "Respaldo profesional (3-2-1), nomenclatura, metadatos IPTC y derechos de autor",
+      "Presentación profesional de portafolio para redes sociales, web y clientes"
     ]
   },
   {
@@ -406,7 +406,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-SA-101_Modulo_1_Anatomia_De_Las_Micro_Series.pdf",
     "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_1_Anatomia_De_Las_Micro_Series.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 226,
     "highlights": [
       "Origen, estética y economía visual de las frutinovelas y micro-series antropomórficas",
       "Arquetipos caricaturizados, contrapunto dramático y roles del elenco reducido",
@@ -422,7 +422,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-SA-101_Modulo_2_Biblia_De_Temporada_Elenco_Antropomorfico.pdf",
     "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_2_Biblia_De_Temporada_Elenco_Antropomorfico.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 226,
     "highlights": [
       "Diseño de la biblia de serie operativa en una página (universo, tono y reglas de mundo)",
       "Fichas visuales y psicológicas de personaje: silueta, paleta, defecto cómico y firma verbal",
@@ -438,7 +438,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-SA-101_Modulo_3_Guion_Episodico_Comedia_Melodrama_Breve.pdf",
     "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_3_Guion_Episodico_Comedia_Melodrama_Breve.pdf",
     "pageCount": 13,
-    "fileSizeKb": 281,
+    "fileSizeKb": 231,
     "highlights": [
       "Estructura narrativa de 4 tiempos para capítulos de 40 a 65 segundos (adaptación del arco clásico)",
       "Escritura de diálogos rápidos, réplicas económicas y subtexto humorístico/dramático",
@@ -454,7 +454,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-SA-101_Modulo_4_Direccion_De_Arte_Hojas_De.pdf",
     "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_4_Direccion_De_Arte_Hojas_De.pdf",
     "pageCount": 13,
-    "fileSizeKb": 281,
+    "fileSizeKb": 231,
     "highlights": [
       "Principios clásicos de animación aplicados a IA: Staging, Solid Drawing, Exaggeration y Appeal",
       "Construcción de hojas de personaje (Character Turnarounds), referencias frontales y 3/4 (flujo tipo Gen-4 References)",
@@ -470,7 +470,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-SA-101_Modulo_5_Casting_Vocal_Expresivo_Direccion_Con.pdf",
     "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_5_Casting_Vocal_Expresivo_Direccion_Con.pdf",
     "pageCount": 13,
-    "fileSizeKb": 281,
+    "fileSizeKb": 232,
     "highlights": [
       "Diseño de voces distintas por personaje: contraste tímbrico, registro, ritmo y voz propia vs. sintética",
       "Dirección actoral en síntesis vocal: Voice Design, Speech-to-Speech y etiquetas expresivas ([whispers], [sighs], [excited])",
@@ -486,7 +486,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-SA-101_Modulo_6_Montaje_Seriado_Mezcla_De_Audio.pdf",
     "publicPath": "/presentaciones/AU-SA-101/AU-SA-101_Modulo_6_Montaje_Seriado_Mezcla_De_Audio.pdf",
     "pageCount": 13,
-    "fileSizeKb": 287,
+    "fileSizeKb": 237,
     "highlights": [
       "Montaje vertical episódico: cortes en reacción, J-cut/L-cut, transiciones limpias y zoom dramático",
       "Diseño sonoro y mezcla normalizada según ITU-R BS.1770 / EBU R128 (-14 LUFS, -1.0 dBTP, 48 kHz) y ducking",
@@ -502,11 +502,11 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AC-101_Modulo_1_Anatomia_Del_Stop_Motion_Moderno.pdf",
     "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_1_Anatomia_Del_Stop_Motion_Moderno.pdf",
     "pageCount": 13,
-    "fileSizeKb": 280,
+    "fileSizeKb": 230,
     "highlights": [
       "Por qué el stop motion táctil conquista la era digital (El hito de Wildwood)",
       "Lenguaje cinemático cuadro a cuadro: on twos (12 fps), boil y la trampa de la interpolación con IA",
-      "Los tres ecosistemas de producción Stop Motion + IA en 2027"
+      "Los tres ecosistemas de producción Stop Motion + IA en 2026"
     ]
   },
   {
@@ -518,7 +518,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AC-101_Modulo_2_Direccion_De_Arte_Tactil_Personajes.pdf",
     "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_2_Direccion_De_Arte_Tactil_Personajes.pdf",
     "pageCount": 13,
-    "fileSizeKb": 277,
+    "fileSizeKb": 226,
     "highlights": [
       "Diseño de personajes con identidad material (Plastilina, fieltro, madera y silicona)",
       "Previsualización y biblias visuales con IA generativa sin aspecto \"plástico\"",
@@ -534,7 +534,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AC-101_Modulo_3_Escenografia_En_Miniatura_Optica_Macro.pdf",
     "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_3_Escenografia_En_Miniatura_Optica_Macro.pdf",
     "pageCount": 13,
-    "fileSizeKb": 278,
+    "fileSizeKb": 228,
     "highlights": [
       "Escala de sets y perspectiva forzada (Cómo Wildwood construyó un bosque infinito en estudio)",
       "Materiales cotidianos con acabado de cine y técnica de weathering",
@@ -550,7 +550,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AC-101_Modulo_4_Animacion_Cuadro_A_Cuadro_Captura.pdf",
     "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_4_Animacion_Cuadro_A_Cuadro_Captura.pdf",
     "pageCount": 13,
-    "fileSizeKb": 280,
+    "fileSizeKb": 228,
     "highlights": [
       "Principios de animación aplicados a la física real (Espaciado, peso y arcos en milímetros)",
       "Flujo profesional con Dragonframe 5 y alternativas accesibles en móvil",
@@ -566,7 +566,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AC-101_Modulo_5_Posproduccion_Hibrida_Con_Ia_Borrado.pdf",
     "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_5_Posproduccion_Hibrida_Con_Ia_Borrado.pdf",
     "pageCount": 13,
-    "fileSizeKb": 279,
+    "fileSizeKb": 229,
     "highlights": [
       "Borrado inteligente de rigs, soportes y costuras faciales (Clean Plate + IA)",
       "Integración práctico-digital estilo Wildwood (Cielos, niebla, agua y luz interactiva)",
@@ -582,7 +582,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AC-101_Modulo_6_Diseno_Sonoro_Tactil_Montaje_Final.pdf",
     "publicPath": "/presentaciones/AU-AC-101/AU-AC-101_Modulo_6_Diseno_Sonoro_Tactil_Montaje_Final.pdf",
     "pageCount": 13,
-    "fileSizeKb": 281,
+    "fileSizeKb": 230,
     "highlights": [
       "Foley físico y diseño sonoro asistido por IA (El 50 % invisible de la magia táctil)",
       "Dirección de voces, música atmosférica y mezcla profesional (-16 LUFS / -14 LUFS)",
@@ -598,7 +598,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-MP-101_Modulo_1_Fundamentos_De_Comunicacion_Y_Lenguaje.pdf",
     "publicPath": "/presentaciones/AU-MP-101/AU-MP-101_Modulo_1_Fundamentos_De_Comunicacion_Y_Lenguaje.pdf",
     "pageCount": 13,
-    "fileSizeKb": 277,
+    "fileSizeKb": 227,
     "highlights": [
       "¿Qué es la comunicación audiovisual y cómo construye sentido?",
       "Narrativa audiovisual básica: estructura, ritmo y mensaje",
@@ -614,7 +614,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-MP-101_Modulo_2_De_La_Idea_Al_Plan.pdf",
     "publicPath": "/presentaciones/AU-MP-101/AU-MP-101_Modulo_2_De_La_Idea_Al_Plan.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 224,
     "highlights": [
       "Idea, concepto y propuesta audiovisual",
       "Guion audiovisual práctico: del guion literario al guion de dos columnas",
@@ -630,7 +630,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-MP-101_Modulo_3_Encuadre_Composicion_Y_Movimientos_De.pdf",
     "publicPath": "/presentaciones/AU-MP-101/AU-MP-101_Modulo_3_Encuadre_Composicion_Y_Movimientos_De.pdf",
     "pageCount": 13,
-    "fileSizeKb": 270,
+    "fileSizeKb": 221,
     "highlights": [
       "Escala de planos y su función narrativa",
       "Composición visual: regla de tercios, aire y profundidad",
@@ -646,7 +646,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-MP-101_Modulo_4_Iluminacion_Sonido_Y_Grabacion_Con.pdf",
     "publicPath": "/presentaciones/AU-MP-101/AU-MP-101_Modulo_4_Iluminacion_Sonido_Y_Grabacion_Con.pdf",
     "pageCount": 13,
-    "fileSizeKb": 278,
+    "fileSizeKb": 228,
     "highlights": [
       "Fundamentos de iluminación práctica: luz natural y esquema de tres puntos",
       "Captura de sonido limpio en entornos cotidianos",
@@ -662,7 +662,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-MP-101_Modulo_5_Organizacion_De_Material_Edicion_Y.pdf",
     "publicPath": "/presentaciones/AU-MP-101/AU-MP-101_Modulo_5_Organizacion_De_Material_Edicion_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 278,
+    "fileSizeKb": 228,
     "highlights": [
       "Organización de archivos, nomenclatura y respaldo de material audiovisual",
       "Anatomía de un editor no lineal (NLE) y flujo de trabajo transferible",
@@ -678,7 +678,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-MP-101_Modulo_6_Sonorizacion_Exportacion_Y_Adaptacion_Multiplataforma.pdf",
     "publicPath": "/presentaciones/AU-MP-101/AU-MP-101_Modulo_6_Sonorizacion_Exportacion_Y_Adaptacion_Multiplataforma.pdf",
     "pageCount": 13,
-    "fileSizeKb": 279,
+    "fileSizeKb": 230,
     "highlights": [
       "Música, efectos de sonido, transiciones y derechos de autor",
       "Formatos, códecs y parámetros de exportación de video digital",
@@ -694,7 +694,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-103_Modulo_1_Fundamentos_Del_Marketing_Y_Transicion.pdf",
     "publicPath": "/presentaciones/AU-BI-103/AU-BI-103_Modulo_1_Fundamentos_Del_Marketing_Y_Transicion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 226,
     "highlights": [
       "¿Qué es el marketing? Valor, intercambio y la mezcla básica (4P)",
       "Marketing tradicional y digital: diferencias, sinergias y canales",
@@ -710,7 +710,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-103_Modulo_2_Publico_Objetivo_Propuesta_De_Valor.pdf",
     "publicPath": "/presentaciones/AU-BI-103/AU-BI-103_Modulo_2_Publico_Objetivo_Propuesta_De_Valor.pdf",
     "pageCount": 13,
-    "fileSizeKb": 272,
+    "fileSizeKb": 221,
     "highlights": [
       "Segmentación y construcción del buyer persona",
       "Propuesta de valor clara y diferenciación",
@@ -726,7 +726,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-103_Modulo_3_Estrategia_De_Contenidos_Y_Gestion.pdf",
     "publicPath": "/presentaciones/AU-BI-103/AU-BI-103_Modulo_3_Estrategia_De_Contenidos_Y_Gestion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 224,
     "highlights": [
       "Fundamentos del marketing de contenidos: pilares y formatos",
       "Redes sociales: selección de canales y calendario editorial",
@@ -742,7 +742,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-103_Modulo_4_Fundamentos_De_Seo_E_Introduccion.pdf",
     "publicPath": "/presentaciones/AU-BI-103/AU-BI-103_Modulo_4_Fundamentos_De_Seo_E_Introduccion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 277,
+    "fileSizeKb": 226,
     "highlights": [
       "Fundamentos de SEO: rastreo, indexación y contenido útil",
       "SEO local y visibilidad orgánica gratuita",
@@ -758,7 +758,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-103_Modulo_5_Publicidad_Digital_Conceptos_Basicos_Y.pdf",
     "publicPath": "/presentaciones/AU-BI-103/AU-BI-103_Modulo_5_Publicidad_Digital_Conceptos_Basicos_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 224,
     "highlights": [
       "Tráfico orgánico vs. pagado y lógica de subasta publicitaria",
       "Anuncios en buscadores (SEM) y redes sociales: objetivos y formatos",
@@ -774,7 +774,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-103_Modulo_6_Metricas_Analisis_De_Resultados_Y.pdf",
     "publicPath": "/presentaciones/AU-BI-103/AU-BI-103_Modulo_6_Metricas_Analisis_De_Resultados_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 278,
+    "fileSizeKb": 227,
     "highlights": [
       "KPIs y métricas esenciales: alcance, impresiones, CTR, apertura y conversión",
       "Análisis de resultados, Google Analytics 4 y parámetros UTM",
@@ -790,7 +790,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-102_Modulo_1_Idea_Problema_Real_Y_Validacion.pdf",
     "publicPath": "/presentaciones/AU-BI-102/AU-BI-102_Modulo_1_Idea_Problema_Real_Y_Validacion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 224,
     "highlights": [
       "¿Qué es el emprendimiento digital y cómo pasar de la ocurrencia al problema real?",
       "Investigación rápida del cliente: entrevistas, observación y señales de demanda",
@@ -806,7 +806,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-102_Modulo_2_Propuesta_De_Valor_Y_Modelo.pdf",
     "publicPath": "/presentaciones/AU-BI-102/AU-BI-102_Modulo_2_Propuesta_De_Valor_Y_Modelo.pdf",
     "pageCount": 13,
-    "fileSizeKb": 273,
+    "fileSizeKb": 223,
     "highlights": [
       "Lienzo de Propuesta de Valor: tareas, frustraciones y alegrías del cliente",
       "Business Model Canvas: los 9 bloques de un modelo de negocio claro",
@@ -822,7 +822,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-102_Modulo_3_Costos_Precios_Y_Viabilidad_Financiera.pdf",
     "publicPath": "/presentaciones/AU-BI-102/AU-BI-102_Modulo_3_Costos_Precios_Y_Viabilidad_Financiera.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 223,
     "highlights": [
       "Costos fijos, costos variables y el valor de tu propio trabajo",
       "Fijación de precios, margen de contribución y punto de equilibrio",
@@ -838,7 +838,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-102_Modulo_4_Producto_Minimo_Viable_Y_Canales.pdf",
     "publicPath": "/presentaciones/AU-BI-102/AU-BI-102_Modulo_4_Producto_Minimo_Viable_Y_Canales.pdf",
     "pageCount": 13,
-    "fileSizeKb": 278,
+    "fileSizeKb": 228,
     "highlights": [
       "¿Qué es un Producto Mínimo Viable (PMV) y cómo diseñarlo sin sobreinvertir?",
       "Ecosistema de canales digitales gratuitos: WhatsApp Business, redes, ficha local y web sencilla",
@@ -854,7 +854,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-102_Modulo_5_Lanzamiento_Y_Estrategia_De_Primeros.pdf",
     "publicPath": "/presentaciones/AU-BI-102/AU-BI-102_Modulo_5_Lanzamiento_Y_Estrategia_De_Primeros.pdf",
     "pageCount": 13,
-    "fileSizeKb": 277,
+    "fileSizeKb": 226,
     "highlights": [
       "Plan de lanzamiento en 30 días: pre-lanzamiento, apertura piloto y primeros clientes",
       "Medición temprana, aprendizaje validado y decisión de iterar o pivotar",
@@ -870,7 +870,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-BI-102_Modulo_6_Operacion_Sostenible_Retencion_De_Clientes.pdf",
     "publicPath": "/presentaciones/AU-BI-102/AU-BI-102_Modulo_6_Operacion_Sostenible_Retencion_De_Clientes.pdf",
     "pageCount": 13,
-    "fileSizeKb": 275,
+    "fileSizeKb": 225,
     "highlights": [
       "Retención, recompra y relación duradera con clientes en negocios digitales",
       "Estandarización operativa, automatización básica gratuita y control administrativo",
@@ -886,7 +886,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_1_El_Nacimiento_De_Una_Historia.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_1_El_Nacimiento_De_Una_Historia.pdf",
     "pageCount": 13,
-    "fileSizeKb": 273,
+    "fileSizeKb": 223,
     "highlights": [
       "Ideas, semillas narrativas y conceptos que sostienen una novela",
       "Géneros literarios, tono y promesas al lector",
@@ -902,7 +902,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_2_Creacion_De_Personajes_Y_Mundos.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_2_Creacion_De_Personajes_Y_Mundos.pdf",
     "pageCount": 13,
-    "fileSizeKb": 273,
+    "fileSizeKb": 223,
     "highlights": [
       "Protagonistas memorables: deseo, necesidad, herida y arco de transformación",
       "Antagonistas, fuerzas de oposición y personajes secundarios con función narrativa",
@@ -918,7 +918,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_3_Construccion_De_La_Novela.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_3_Construccion_De_La_Novela.pdf",
     "pageCount": 13,
-    "fileSizeKb": 273,
+    "fileSizeKb": 223,
     "highlights": [
       "Estructuras narrativas: inicio, desarrollo y desenlace",
       "Organización de capítulos y diseño de escaleta",
@@ -934,7 +934,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_4_Inteligencia_Artificial_Como_Herramienta_Creativa.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_4_Inteligencia_Artificial_Como_Herramienta_Creativa.pdf",
     "pageCount": 13,
-    "fileSizeKb": 275,
+    "fileSizeKb": 225,
     "highlights": [
       "Criterio autoral y cómo formular instrucciones útiles (prompts narrativos)",
       "Desarrollo de escenas y búsqueda de alternativas narrativas sin ceder el control",
@@ -950,7 +950,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_5_Edicion_Y_Cierre_Editorial.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_5_Edicion_Y_Cierre_Editorial.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 227,
     "highlights": [
       "Revisión integral del manuscrito y coherencia entre capítulos",
       "Corrección de estilo, sinopsis y descripción editorial de la obra",
@@ -966,7 +966,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-WR-101_Modulo_6_Publicacion_Derechos_De_Autor_Distribucion.pdf",
     "publicPath": "/presentaciones/AU-WR-101/AU-WR-101_Modulo_6_Publicacion_Derechos_De_Autor_Distribucion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 278,
+    "fileSizeKb": 228,
     "highlights": [
       "Derechos de autor, autoría humana y transparencia editorial en la era de la IA",
       "Maquetación profesional, formatos de publicación (PDF y EPUB) y metadatos editoriales",
@@ -982,7 +982,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AV-101_Modulo_1_Fundamentos_Del_Video_Con_Ia.pdf",
     "publicPath": "/presentaciones/AU-AV-101/AU-AV-101_Modulo_1_Fundamentos_Del_Video_Con_Ia.pdf",
     "pageCount": 13,
-    "fileSizeKb": 277,
+    "fileSizeKb": 227,
     "highlights": [
       "Qué es la generación audiovisual con IA: capacidades reales y límites",
       "Tipos de herramientas, capas gratuitas vs. pago y uso ético",
@@ -998,7 +998,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AV-101_Modulo_2_Guion_Y_Direccion_Creativa.pdf",
     "publicPath": "/presentaciones/AU-AV-101/AU-AV-101_Modulo_2_Guion_Y_Direccion_Creativa.pdf",
     "pageCount": 13,
-    "fileSizeKb": 272,
+    "fileSizeKb": 223,
     "highlights": [
       "Desarrollo de ideas y estructura narrativa para videos cortos",
       "Escritura de guiones audiovisuales y desglose de escenas",
@@ -1014,7 +1014,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AV-101_Modulo_3_Creacion_De_Imagenes_Y_Personajes.pdf",
     "publicPath": "/presentaciones/AU-AV-101/AU-AV-101_Modulo_3_Creacion_De_Imagenes_Y_Personajes.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 223,
     "highlights": [
       "Diseño de personajes con rasgos claros y repetibles",
       "Construcción de ambientes, escenarios y dirección artística",
@@ -1030,7 +1030,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AV-101_Modulo_4_Generacion_De_Video.pdf",
     "publicPath": "/presentaciones/AU-AV-101/AU-AV-101_Modulo_4_Generacion_De_Video.pdf",
     "pageCount": 13,
-    "fileSizeKb": 270,
+    "fileSizeKb": 221,
     "highlights": [
       "Instrucciones efectivas para generar secuencias en movimiento",
       "Movimiento de cámara, acción de personajes, iluminación y composición",
@@ -1046,7 +1046,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AV-101_Modulo_5_Edicion_Y_Publicacion.pdf",
     "publicPath": "/presentaciones/AU-AV-101/AU-AV-101_Modulo_5_Edicion_Y_Publicacion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 275,
+    "fileSizeKb": 226,
     "highlights": [
       "Montaje audiovisual, ritmo, cortes y coherencia visual",
       "Música, sonido, narración y subtítulos accesibles",
@@ -1062,7 +1062,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-AV-101_Modulo_6_Distribucion_Multiplataforma_Analitica_De_Retencion.pdf",
     "publicPath": "/presentaciones/AU-AV-101/AU-AV-101_Modulo_6_Distribucion_Multiplataforma_Analitica_De_Retencion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 278,
+    "fileSizeKb": 228,
     "highlights": [
       "Estrategia de distribución multiplataforma y empaquetado audiovisual",
       "Lectura de métricas de retención e iteración creativa basada en evidencia",
@@ -1078,7 +1078,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-TK-101_Modulo_1_Estrategia_Digital_Y_Fundamentos_Del.pdf",
     "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_1_Estrategia_Digital_Y_Fundamentos_Del.pdf",
     "pageCount": 13,
-    "fileSizeKb": 269,
+    "fileSizeKb": 219,
     "highlights": [
       "Ecosistema de redes sociales y rol estratégico de TikTok",
       "Psicología de las audiencias y comportamiento de consumo móvil",
@@ -1094,7 +1094,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-TK-101_Modulo_2_Storytelling_Guiones_Y_Formatos_De.pdf",
     "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_2_Storytelling_Guiones_Y_Formatos_De.pdf",
     "pageCount": 13,
-    "fileSizeKb": 272,
+    "fileSizeKb": 222,
     "highlights": [
       "Storytelling digital y narrativa en formato corto",
       "Formatos populares de contenido viral (catálogo diverso)",
@@ -1110,7 +1110,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-TK-101_Modulo_3_Creatividad_Visual_Con_Inteligencia_Artificial.pdf",
     "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_3_Creatividad_Visual_Con_Inteligencia_Artificial.pdf",
     "pageCount": 13,
-    "fileSizeKb": 272,
+    "fileSizeKb": 221,
     "highlights": [
       "Fundamentos de la IA generativa aplicada a medios visuales",
       "Diseño de personajes digitales y consistencia visual",
@@ -1126,7 +1126,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-TK-101_Modulo_4_Produccion_Edicion_Y_Publicacion_De.pdf",
     "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_4_Produccion_Edicion_Y_Publicacion_De.pdf",
     "pageCount": 13,
-    "fileSizeKb": 276,
+    "fileSizeKb": 226,
     "highlights": [
       "Producción audiovisual vertical y estándares técnicos (9:16)",
       "Edición creativa, ritmo visual y subtítulos legibles",
@@ -1142,7 +1142,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-TK-101_Modulo_5_Tiktok_Studio_Analitica_Y_Crecimiento.pdf",
     "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_5_Tiktok_Studio_Analitica_Y_Crecimiento.pdf",
     "pageCount": 13,
-    "fileSizeKb": 274,
+    "fileSizeKb": 225,
     "highlights": [
       "Introducción a TikTok Studio (versión web vs. móvil)",
       "Gestión de contenido, borradores, programación y comentarios",
@@ -1158,7 +1158,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-TK-101_Modulo_6_Monetizacion_Economia_De_Creadores_Y.pdf",
     "publicPath": "/presentaciones/AU-TK-101/AU-TK-101_Modulo_6_Monetizacion_Economia_De_Creadores_Y.pdf",
     "pageCount": 13,
-    "fileSizeKb": 275,
+    "fileSizeKb": 224,
     "highlights": [
       "Panorama de la economía de creadores en 2027 (las 4 vías reales)",
       "Programa de Recompensas para Creadores (Creator Rewards Program) en México",
@@ -1174,7 +1174,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-LR-101_Modulo_1_Fundamentos_De_La_Literatura_El.pdf",
     "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_1_Fundamentos_De_La_Literatura_El.pdf",
     "pageCount": 13,
-    "fileSizeKb": 270,
+    "fileSizeKb": 220,
     "highlights": [
       "Introducción a la literatura",
       "Historia y evolución de la literatura",
@@ -1190,7 +1190,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-LR-101_Modulo_2_Analisis_Literario_Interpretacion_Y_Cultura.pdf",
     "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_2_Analisis_Literario_Interpretacion_Y_Cultura.pdf",
     "pageCount": 13,
-    "fileSizeKb": 261,
+    "fileSizeKb": 211,
     "highlights": [
       "Introducción al análisis literario",
       "Análisis de textos narrativos",
@@ -1206,7 +1206,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-LR-101_Modulo_3_Escritura_Creativa_Y_Desarrollo_De.pdf",
     "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_3_Escritura_Creativa_Y_Desarrollo_De.pdf",
     "pageCount": 13,
-    "fileSizeKb": 263,
+    "fileSizeKb": 214,
     "highlights": [
       "Fundamentos de la escritura creativa",
       "Escritura poética",
@@ -1222,7 +1222,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-LR-101_Modulo_4_Redaccion_Academica_Profesional_Y_Comunicacion.pdf",
     "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_4_Redaccion_Academica_Profesional_Y_Comunicacion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 263,
+    "fileSizeKb": 214,
     "highlights": [
       "Escritura académica",
       "Elaboración de ensayos académicos",
@@ -1238,7 +1238,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-LR-101_Modulo_5_Inteligencia_Artificial_Aplicada_A_La.pdf",
     "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_5_Inteligencia_Artificial_Aplicada_A_La.pdf",
     "pageCount": 13,
-    "fileSizeKb": 266,
+    "fileSizeKb": 217,
     "highlights": [
       "Fundamentos de IA aplicada al lenguaje",
       "Ingeniería de prompts para escritura",
@@ -1254,7 +1254,7 @@ export const MODULE_PRESENTATIONS: ModulePresentationMeta[] = [
     "filename": "AU-LR-101_Modulo_6_Edicion_Produccion_Editorial_Y_Publicacion.pdf",
     "publicPath": "/presentaciones/AU-LR-101/AU-LR-101_Modulo_6_Edicion_Produccion_Editorial_Y_Publicacion.pdf",
     "pageCount": 13,
-    "fileSizeKb": 267,
+    "fileSizeKb": 217,
     "highlights": [
       "Fundamentos del proceso editorial",
       "Corrección y revisión de textos",

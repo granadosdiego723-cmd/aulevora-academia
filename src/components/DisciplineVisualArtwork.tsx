@@ -12,14 +12,16 @@ export type DisciplineKey =
   | 'ai-video'
   | 'literature'
   | 'tiktok-lab'
-  | 'stop-motion';
+  | 'stop-motion'
+  | 'photography';
 
 export function resolveDisciplineKey(code: string): DisciplineKey {
   const upper = code.toUpperCase();
   if (upper.includes('AI-101')) return 'ai';
   if (upper.includes('ED-101')) return 'study';
   if (upper.includes('DS-101')) return 'design';
-  if (upper.includes('EV-101') || upper.includes('NV-101') || upper.includes('SA-101')) return 'video';
+  if (upper.includes('EV-101')) return 'photography';
+  if (upper.includes('NV-101') || upper.includes('SA-101')) return 'video';
   if (upper.includes('AC-101')) return 'stop-motion';
   if (upper.includes('MP-101')) return 'video';
   if (upper.includes('BI-103')) return 'marketing';
@@ -467,6 +469,70 @@ export function DisciplineVisualArtwork({
           />
           <circle cx="204" cy="128" r="2.2" fill={accentHex} />
           <circle cx="298" cy="118" r="2.2" fill="#FBBF24" />
+        </g>
+      )}
+
+      {/* 12. FOTOGRAFÍA DIGITAL (AU-EV-101): Diafragma óptico + retícula de tercios + triángulo de exposición */}
+      {discipline === 'photography' && (
+        <g opacity={isHeader ? 0.62 : 0.52}>
+          {/* Visor con marcas de encuadre y regla de tercios */}
+          <rect
+            x="194"
+            y="18"
+            width="148"
+            height="112"
+            rx="6"
+            fill="none"
+            stroke={accentHex}
+            strokeWidth="1.1"
+            strokeOpacity="0.55"
+          />
+          <path
+            d="M243 18 L243 130 M293 18 L293 130 M194 55 L342 55 M194 93 L342 93"
+            stroke={accentHex}
+            strokeWidth="0.65"
+            strokeDasharray="3 4"
+            strokeOpacity="0.4"
+          />
+          {/* Anillo de lente y palas de diafragma */}
+          <circle cx="268" cy="74" r="34" fill="none" stroke={accentHex} strokeWidth="1.3" strokeOpacity="0.85" />
+          <circle cx="268" cy="74" r="22" fill="none" stroke="#F4F5FA" strokeWidth="0.9" strokeOpacity="0.55" />
+          <motion.polygon
+            points="268,54 285,64 285,84 268,94 251,84 251,64"
+            fill={accentHex}
+            fillOpacity="0.14"
+            stroke="#FBBF24"
+            strokeWidth="1.15"
+            initial={prefersReduced ? false : { opacity: 0.3, scale: 0.92 }}
+            whileInView={{ opacity: 0.95, scale: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={drawTransition}
+          />
+          {/* Triángulo de Exposición (f / s / ISO) */}
+          <motion.path
+            d="M268 42 L298 98 L238 98 Z"
+            fill="none"
+            stroke="#F4F5FA"
+            strokeWidth="1.2"
+            strokeOpacity="0.8"
+            strokeLinejoin="round"
+            initial={prefersReduced ? false : { pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={drawTransition}
+          />
+          <circle cx="268" cy="42" r="2.6" fill="#FBBF24" />
+          <circle cx="298" cy="98" r="2.6" fill={accentHex} />
+          <circle cx="238" cy="98" r="2.6" fill="#38BDF8" />
+          {/* Esquinas del visor AF */}
+          <path
+            d="M204 34 L204 26 L214 26 M332 34 L332 26 L322 26 M204 114 L204 122 L214 122 M332 114 L332 122 L322 122"
+            fill="none"
+            stroke="#F4F5FA"
+            strokeWidth="1.4"
+            strokeOpacity="0.85"
+            strokeLinecap="round"
+          />
         </g>
       )}
     </svg>

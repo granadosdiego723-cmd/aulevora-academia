@@ -122,99 +122,109 @@ export const AI_AND_MEDIA_FLASHCARD_DECKS: Pick<
   'NX-EV-101': {
     courseCode: 'NX-EV-101',
     officialCode: 'AU-EV-101',
-    deckTitle: 'Flashcards de Repaso Activo · Edición de Video con Ayuda de IA',
+    deckTitle: 'Flashcards de Repaso Activo · Fotografía Digital Profesional',
     deckSubtitle:
-      'Refuerza proxies, edición basada en texto, ritmo 0–3 s, audio -14 LUFS, rotoscopia IA y exportación QC.',
+      'Domina el Triángulo de Exposición, composición óptica, luz natural y LED, géneros reales, revelado RAW y curaduría de portafolio.',
     cards: [
       {
         id: 'ev-fc-1',
         moduleRef: 'M1',
         category: 'Decisión técnica',
         front:
-          'Tu computadora se traba al reproducir clips 4K H.265 antes de empezar a cortar. ¿Qué acción resuelve la fluidez sin dañar la calidad del render final?',
+          'Fotografías a un niño corriendo en el parque a plena luz del día, pero sale borroso aunque el fondo está bien expuesto. ¿Qué parámetro del Triángulo de Exposición debes subir primero?',
         back:
-          'Generar archivos Proxy ligeros (720p/1080p en códec amigable para edición) en DaVinci Resolve o Premiere Pro: editas fluido con los proxies y el software exporta automáticamente usando los originales 4K.',
-        takeaway: 'Los proxies aceleran la edición sin reducir la resolución del master final.',
+          'La velocidad de obturación (por ejemplo a 1/500 s o 1/1000 s) combinada con enfoque continuo (AF-C). Para compensar la menor entrada de luz, abre ligeramente el diafragma (f más bajo) o sube un poco el ISO.',
+        takeaway: 'La obturación congela movimiento; AF-C sigue al sujeto en desplazamiento.',
       },
       {
         id: 'ev-fc-2',
-        moduleRef: 'M1',
-        category: 'Escenario real',
-        front:
-          'Tienes una entrevista de 28 minutos con muchas pausas y muletillas y solo 40 minutos para armar el primer corte. ¿Qué función de IA ahorra más tiempo primero?',
-        back:
-          'Edición basada en texto (Text-Based Editing en Premiere Pro, DaVinci Resolve o Descript) + eliminación automática de silencios con margen de respiración (100–200 ms) para no sonar robótico.',
-        takeaway: 'Corta por transcripción primero; afina ritmo y respiraciones en la línea de tiempo.',
-      },
-      {
-        id: 'ev-fc-3',
         moduleRef: 'M2',
         category: 'Error común',
         front:
-          'En un video vertical de 45 s, los primeros 4 segundos muestran un logo animado y un saludo lento («Hola amigos, bienvenidos...»). ¿Qué ocurre en la curva de retención?',
+          'Hiciste un retrato de primer plano con el lente gran angular (24 mm / 1x de celular) a 30 cm del rostro y la persona dice que su nariz se ve gigante. ¿Qué causó esa distorsión?',
         back:
-          'Pierdes más de la mitad de la audiencia antes del segundo 3. Abre con un gancho visual + promesa directa en 0–3 s y usa cortes J/L o B-roll para dar dinamismo desde el primer compás.',
-        takeaway: 'Elimina saludos largos: el conflicto o valor debe arrancar en 0–3 s.',
+          'La perspectiva forzada por disparar demasiado cerca con gran angular. Aléjate del sujeto y utiliza una distancia focal normal o teleobjetivo corto (50–85 mm en cámara o lente 2x/3x en celular) para proporciones naturales.',
+        takeaway: 'La distancia al sujeto controla la perspectiva; 50–85 mm favorece el retrato.',
+      },
+      {
+        id: 'ev-fc-3',
+        moduleRef: 'M3',
+        category: 'Escenario real',
+        front:
+          'Debes hacer un retrato profesional en casa sin luces de estudio y solo tienes una ventana grande con sol indirecto y una cartulina blanca. ¿Cómo armas el esquema?',
+        back:
+          'Coloca a la persona a 45° respecto a la ventana (luz clave suave y direccional) y sostiene la cartulina blanca del lado opuesto a 50–80 cm para rebotar luz y rellenar suavemente la sombra del rostro.',
+        takeaway: 'Ventana lateral a 45° + rebotador blanco = iluminación editorial sin gastar en estudio.',
       },
       {
         id: 'ev-fc-4',
-        moduleRef: 'M2',
+        moduleRef: 'M1',
         category: 'Concepto clave',
         front:
-          '¿Qué diferencia práctica existe entre un J-Cut y un L-Cut al editar entrevistas o explicaciones en video?',
+          'Revisas una foto en la pantalla de tu cámara bajo el sol y parece correcta, pero al revisar el histograma una pared blanca choca pegada al borde derecho. ¿Qué significa?',
         back:
-          'En un J-Cut el audio de la siguiente escena entra antes de que cambie la imagen (anticipa y suaviza el corte); en un L-Cut el audio de la escena actual continúa sobre la siguiente imagen o B-roll.',
-        takeaway: 'Los cortes J/L ocultan el salto visual y mantienen el flujo narrativo.',
+          'Indica altas luces quemadas (clipping): esos píxeles llegaron a blanco puro sin información recuperable. Subexpón 2/3 o 1 paso (bajando tiempo de obturación o cerrando apertura) para proteger el detalle.',
+        takeaway: 'El histograma nunca miente; protege siempre el borde derecho de altas luces.',
       },
       {
         id: 'ev-fc-5',
-        moduleRef: 'M3',
-        category: 'Decisión técnica',
+        moduleRef: 'M2',
+        category: 'Error común',
         front:
-          'Aplicaste un filtro de limpieza vocal con IA al 100 % y la voz suena metálica y artificial. ¿Cómo corrige un editor profesional ese problema?',
+          'Tu retrato tiene buena luz y enfoque, pero un poste metálico parece salir detrás de la cabeza y cortaste la foto justo en las rodillas del modelo. ¿Cómo lo previenes antes de disparar?',
         back:
-          'Reduce la intensidad (mix entre 35 % y 65 %) para conservar armónicos naturales, aplica EQ suave y normaliza la mezcla final hacia -14 LUFS integrados con pico verdadero máximo en -1.0 dBTP.',
-        takeaway: 'La limpieza vocal sutil + -14 LUFS / -1.0 dBTP evita artefactos metálicos.',
+          'Haz un barrido de los cuatro bordes del visor antes del clic: da un paso lateral para limpiar el fondo y corta en zonas anatómicas armónicas (mitad de muslo, cintura o pecho), nunca sobre articulaciones.',
+        takeaway: 'Revisa bordes y evita cortes en cuello, codos, muñecas y rodillas.',
       },
       {
         id: 'ev-fc-6',
         moduleRef: 'M3',
-        category: 'Error común',
+        category: 'Decisión técnica',
         front:
-          'Generaste subtítulos automáticos con IA en 2026 y exportaste de inmediato sin leerlos. ¿Qué 2 fallos críticos suelen colarse?',
+          'Fotografías un café interior iluminado con focos cálidos (~3000K) y las paredes blancas salen completamente anaranjadas. ¿Cómo corriges el color desde la captura?',
         back:
-          'Errores en nombres propios/términos técnicos y ubicación fuera de zona segura (tapados por la interfaz de TikTok/Reels). Revisa texto línea por línea, limita a 2 líneas claras y respeta alto contraste W3C WAI.',
-        takeaway: 'Subtítulo automático = borrador rápido que siempre exige revisión humana y zona segura.',
+          'Ajusta el Balance de Blancos (WB) manualmente hacia tungsteno o ~3000–3400K para neutralizar la dominante cálida y mantener consistencia cromática en toda la sesión (especialmente útil junto con captura RAW).',
+        takeaway: 'Un valor Kelvin fijo evita cambios bruscos de color entre fotos de la misma serie.',
       },
       {
         id: 'ev-fc-7',
         moduleRef: 'M4',
         category: 'Escenario real',
         front:
-          'Necesitas colocar un título detrás de la persona que habla sin haber grabado con pantalla verde. ¿Qué técnica IA aplicas?',
+          'Vas a fotografiar un perfume para catálogo sobre mesa con luz lateral, pero al disparar a f/1.8 solo la tapa sale nítida y el nombre de la marca queda borroso. ¿Cuál es el ajuste correcto?',
         back:
-          'Rotoscopia asistida por IA (Magic Mask en DaVinci Resolve, Auto Cutout en CapCut o Roto Brush) para aislar al sujeto en la pista superior y situar la tipografía entre el fondo y el personaje.',
-        takeaway: 'La máscara neuronal crea profundidad profesional sin croma físico.',
+          'Cierra el diafragma entre f/5.6 y f/11 para lograr profundidad de campo sobre todo el producto, apoya la cámara en trípode o superficie firme, usa temporizador de 2 s e ISO 100.',
+        takeaway: 'En fotografía de producto manda la nitidez integral (f/5.6–f/11) y la estabilidad.',
       },
       {
         id: 'ev-fc-8',
-        moduleRef: 'M4',
-        category: 'Decisión técnica',
+        moduleRef: 'M5',
+        category: 'Concepto clave',
         front:
-          'Usaste Auto Reframe para pasar un video horizontal 16:9 a vertical 9:16, pero en una toma con dos personas el encuadre corta caras. ¿Cuál es el ajuste correcto?',
+          '¿Por qué disparar en RAW (o DNG en celular modo Pro) te da una ventaja enorme frente a JPEG al revelar una puesta de sol con primer plano oscuro?',
         back:
-          'Revisar manualmente las escenas conflictivas con keyframes de posición/escala o alternar planos individuales (split-screen o corte entre hablantes) en lugar de confiar ciegamente en el reencuadre automático.',
-        takeaway: 'Auto Reframe ahorra 80 % del trabajo; el ojo humano resuelve encuadres complejos.',
+          'Porque RAW conserva 12–14 bits de datos crudos del sensor sin compresión destructiva: permite levantar sombras, recuperar detalle del cielo y ajustar balance de blancos en Lightroom, Darktable o Snapseed sin romper gradaciones.',
+        takeaway: 'RAW es el negativo digital que protege rango dinámico y flexibilidad de color.',
       },
       {
         id: 'ev-fc-9',
-        moduleRef: 'M6',
-        category: 'Concepto clave',
+        moduleRef: 'M5',
+        category: 'Decisión técnica',
         front:
-          'Terminaste un proyecto para cliente con material bruto, proyecto editable y master final. ¿Cómo protege tu trabajo la regla 3-2-1?',
+          'Editaste una serie con colores vibrantes en computadora, pero al subirla a Instagram se ve apagada y verdosa. ¿Qué ajuste de exportación causó el problema?',
         back:
-          'Mantener 3 copias de los archivos críticos, en 2 soportes físicos distintos (ej. SSD interno + disco externo) y al menos 1 copia fuera de sitio (nube cifrada), además de un QC final de audio, sincronía y cortes negros.',
-        takeaway: 'Regla 3-2-1 + QC completo antes de entregar evita pérdidas irreversibles.',
+          'Exportaste en un espacio de color amplio (Adobe RGB o ProPhoto RGB) en lugar de sRGB. Para redes sociales y web exporta siempre en JPEG perfil sRGB, 1080–2048 px en el lado largo y nitidez moderada para pantalla.',
+        takeaway: 'Web y redes sociales = sRGB obligatorio; impresión fina = 300 PPI en máxima resolución.',
+      },
+      {
+        id: 'ev-fc-10',
+        moduleRef: 'M6',
+        category: 'Escenario real',
+        front:
+          'Terminaste una sesión con 180 fotos RAW y quieres presentar una serie sólida en tu portafolio sin arriesgar perder archivos. ¿Qué doble disciplina aplicas?',
+        back:
+          'Primero respalda bajo la regla 3-2-1 (3 copias, 2 soportes distintos, 1 en la nube) antes de formatear la tarjeta; luego haz culling en 2 pasadas (descarte técnico + selección narrativa) para publicar solo 5 a 8 imágenes coherentes.',
+        takeaway: 'Regla 3-2-1 protege tu trabajo; un culling exigente eleva el nivel percibido de tu portafolio.',
       },
     ],
   },
