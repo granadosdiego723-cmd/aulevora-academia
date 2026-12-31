@@ -2754,7 +2754,7 @@ export function ModuleVisualDiagramCard({
       {/* Fullscreen High-Clarity Lightbox Zoom Modal */}
       {isZoomOpen && (
         <div
-          className="fixed inset-0 z-[60] bg-[#030612]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[70] bg-[#030612]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`Vista ampliada: ${diagram.title}`}
