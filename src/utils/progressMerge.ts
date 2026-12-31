@@ -37,6 +37,7 @@ export const VALID_AREAS = new Set([
   '05_MODULO_5',
   '06_MODULO_6',
   'PROJECT_EVAL',
+  'INTERACTIVE_LAB',
   'RESOURCES',
 ]);
 
