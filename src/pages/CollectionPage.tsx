@@ -280,12 +280,15 @@ export function CollectionPage({
   // Load persisted progress from Firestore (and flush any pending offline delta safely)
   useEffect(() => {
     if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) {
+      progressRef.current = null;
       setProgress(null);
       setSyncStatus('idle');
       setProgressNotice(null);
       return;
     }
     let cancelled = false;
+    progressRef.current = null;
+    setProgress(null);
     setProgressLoading(true);
     setProgressNotice(null);
     getStudentCourseProgress(user.uid, selectedCode)
