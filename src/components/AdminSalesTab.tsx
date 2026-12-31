@@ -20,6 +20,7 @@ import {
   revokeSalesAccessApi,
   updateSalesPaymentApi,
 } from '../services/salesService';
+import { copyTextToClipboard } from '../utils/clipboard';
 import type {
   CourseAuthorizationRecord,
   PaymentLinkRecord,
@@ -278,13 +279,13 @@ export function AdminSalesTab({
 
   const handleCopyTemplate = async (key: 'info' | 'confirm' | 'enabled') => {
     const text = customTemplates[key] ?? defaultTemplates[key];
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedKey(key);
-      setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
-    } catch {
+    const copied = await copyTextToClipboard(text);
+    if (!copied) {
       onError('No se pudo copiar la plantilla.');
+      return;
     }
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
   };
 
   return (
