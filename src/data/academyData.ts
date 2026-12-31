@@ -2655,7 +2655,7 @@ export const ALL_COURSES: Course[] = STARTER_SEEDS.map((seed) => {
 });
 
 /**
- * Definitive public catalog: EXACTLY 9 active commercial programs ($250 MXN each).
+ * Definitive public catalog: entries with catalogStatus === 'active' are derived into COURSES.
  */
 export const COURSES: Course[] = ALL_COURSES.filter(
   (c) => c.catalogStatus === 'active'
@@ -2861,14 +2861,14 @@ export const WORKSHOPS: WorkshopEvent[] = [
   {
     id: 'ws-nexus-open-day',
     code: 'AU-WS-08',
-    title: 'AULEVORA Open Session: Conoce las Cinco Áreas y los 11 Programas Oficiales',
+    title: `AULEVORA Open Session: Conoce las Cinco Áreas y los ${COURSES.length} Programas Oficiales`,
     format: 'Evento online',
     schoolId: 'business-innovation',
     scheduleLabel: 'Fecha por definir — Próxima convocatoria',
     durationLabel: '90 minutos',
     modality: 'Streaming interactivo',
     description:
-      'Presentación abierta del ecosistema AULEVORA — Academia Digital, recorrido por los 11 programas oficiales 100 % asíncronos ($250 MXN), muestra de AULEVORA Free Lab y espacio de preguntas.',
+      `Presentación abierta del ecosistema AULEVORA — Academia Digital, recorrido por los ${COURSES.length} programas oficiales 100 % asíncronos ($250 MXN), muestra de AULEVORA Free Lab y espacio de preguntas.`,
     publicationStatus: 'Pre-registro de interés',
     audienceNote: 'Evento abierto de orientación académica',
   },
@@ -2948,12 +2948,12 @@ export const INSTITUTIONAL_FAQ = [
   {
     question: '¿Necesito conocimientos previos para empezar en AULEVORA — Academia Digital?',
     answer:
-      'No. Nuestros 11 programas oficiales están diseñados específicamente para público general sin experiencia previa, en modalidad 100 % asíncrona, priorizando explicaciones claras y práctica paso a paso.',
+      `No. Nuestros ${COURSES.length} programas oficiales están diseñados específicamente para público general sin experiencia previa, en modalidad 100 % asíncrona, priorizando explicaciones claras y práctica paso a paso.`,
   },
   {
     question: '¿Cuál es el precio de los programas y cómo se realiza la compra?',
     answer:
-      'Cada uno de los 11 programas oficiales tiene un precio individual único de $250 MXN y se cursa 100 % a tu propio ritmo. Puedes adquirir tu programa mediante enlace de pago autorizado o coordinar atención directa por WhatsApp al +52 220 469 8077; una vez confirmado tu pago, el programa queda habilitado en tu AULEVORA CAMPUS.',
+      `Cada uno de los ${COURSES.length} programas oficiales tiene un precio individual único de $250 MXN y se cursa 100 % a tu propio ritmo. Puedes adquirir tu programa mediante enlace de pago autorizado o coordinar atención directa por WhatsApp al +52 220 469 8077; una vez confirmado tu pago, el programa queda habilitado en tu AULEVORA CAMPUS.`,
   },
   {
     question: '¿Los programas cuentan con RVOE o acreditación universitaria oficial?',
