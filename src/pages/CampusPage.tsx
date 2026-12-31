@@ -20,7 +20,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { StudentWorkspaceTab } from '../components/StudentWorkspaceTab';
-import { getCourseById, getSchoolById } from '../data/academyData';
+import { COURSES, getCourseById, getSchoolById } from '../data/academyData';
 import { buildSupportWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import {
@@ -1285,7 +1285,7 @@ export function CampusPage({
                     onClick={() => onNavigate('catalogo')}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                   >
-                    Explorar los 11 programas ($250 MXN)
+                    Explorar los {COURSES.length} programas ($250 MXN)
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </section>
@@ -1511,7 +1511,7 @@ export function CampusPage({
                         onClick={() => onNavigate('catalogo')}
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                       >
-                        Explorar los 11 programas ($250 MXN)
+                        Explorar los {COURSES.length} programas ($250 MXN)
                         <ArrowRight className="w-4 h-4" />
                       </button>
                       <a
