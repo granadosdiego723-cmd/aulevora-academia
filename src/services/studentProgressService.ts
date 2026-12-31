@@ -6,6 +6,7 @@ import {
   getDocs,
   limit,
   query,
+  runTransaction,
   serverTimestamp,
   setDoc,
   Timestamp,
@@ -187,21 +188,43 @@ function writePendingOfflineSnapshot(
 ): void {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return;
-    window.localStorage.setItem(pendingStorageKey(userId, courseCode), JSON.stringify(snapshot));
-  } catch {
-    // Ignore storage quota errors cleanly
+    const existing = readPendingOfflineSnapshot(userId, courseCode);
+    const safeSnapshot = existing
+      ? mergeCourseProgressSafely(existing, snapshot, getModuleCountForCourse(courseCode))
+      : snapshot;
+    window.localStorage.setItem(
+      pendingStorageKey(userId, courseCode),
+      JSON.stringify(safeSnapshot)
+    );
+  } catch (error) {
+    console.error('[StudentProgress] Could not persist the local recovery snapshot.', {
+      courseCode,
+      userIdSuffix: userId.slice(-6),
+      error,
+    });
   }
 }
 
 function clearPendingOfflineSnapshot(
   userId: string,
-  courseCode: CollectionCourseCode
+  courseCode: CollectionCourseCode,
+  syncedThroughMs?: number
 ): void {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return;
+    if (typeof syncedThroughMs === 'number') {
+      const currentPending = readPendingOfflineSnapshot(userId, courseCode);
+      if (currentPending && currentPending.updatedAtMs > syncedThroughMs) {
+        return;
+      }
+    }
     window.localStorage.removeItem(pendingStorageKey(userId, courseCode));
-  } catch {
-    // Ignore storage errors
+  } catch (error) {
+    console.error('[StudentProgress] Could not clear the synchronized local recovery snapshot.', {
+      courseCode,
+      userIdSuffix: userId.slice(-6),
+      error,
+    });
   }
 }
 
@@ -601,77 +624,63 @@ export async function saveStudentCourseProgress(
   }
 
   try {
-    await withControlledRetries(async () => {
-      await syncUserProfile(user);
+    const committed = await withControlledRetries(
+      () =>
+        runTransaction(db, async (transaction) => {
+          const ref = doc(db, 'users', user.uid, 'courseProgress', courseCode);
+          const existing = await transaction.get(ref);
+          const existingData = existing.exists()
+            ? (existing.data() as Record<string, unknown>)
+            : null;
+          const cloudRecord = existingData
+            ? normalizeRecord(user.uid, courseCode, existingData)
+            : null;
+          const cloudSnapshot = cloudRecord ? recordToMergeSnapshot(cloudRecord) : null;
 
-      const ref = doc(db, 'users', user.uid, 'courseProgress', courseCode);
-      const existing = await getDoc(ref);
-      const existingData = existing.exists()
-        ? (existing.data() as Record<string, unknown>)
-        : null;
+          // A Firestore transaction serializes concurrent tabs/devices. The merge is monotonic
+          // for completed units/modules and timestamp-aware for the last open lesson/view.
+          const mergedSnapshot = mergeCourseProgressSafely(
+            cloudSnapshot,
+            pendingSnapshot,
+            getModuleCountForCourse(courseCode)
+          );
+          const payload = Object.fromEntries(
+            Object.entries({
+              userId: user.uid,
+              courseCode,
+              catalogCourseId,
+              completedUnits: mergedSnapshot.completedUnits,
+              visitedUnits: mergedSnapshot.visitedUnits,
+              completedModules: mergedSnapshot.completedModules,
+              moduleCompletedAt: mergedSnapshot.moduleCompletedAt,
+              quizScores: mergedSnapshot.quizScores,
+              lastArea: mergedSnapshot.lastArea,
+              lastSubtopicIndex: mergedSnapshot.lastSubtopicIndex,
+              readingMode: mergedSnapshot.readingMode,
+              projectNotes: mergedSnapshot.projectNotes,
+              projectSubmissionUrl: mergedSnapshot.projectSubmissionUrl,
+              progressPercent: mergedSnapshot.progressPercent,
+              createdAt: existingData?.createdAt ?? serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            }).filter(([, value]) => value !== undefined)
+          );
 
-      // Preserve quiz results authored by the server and union visit history from the cloud.
-      const storedScores = existingData
-        ? sanitizeQuizScoresMap(existingData.quizScores)
-        : preservedQuizScores;
-      const existingVisited = Array.isArray(existingData?.visitedUnits)
-        ? (existingData.visitedUnits as string[])
-        : [];
-      const existingCompletedAt = sanitizeModuleCompletedAtMap(existingData?.moduleCompletedAt);
-      const mergedCompletedAt: Record<string, string> = {
-        ...sanitizedCompletedAt,
-        ...existingCompletedAt,
-      };
-      for (const modKey of completedModules) {
-        if (!mergedCompletedAt[modKey]) {
-          mergedCompletedAt[modKey] = nowIso;
-        }
-      }
-      const mergedVisited = dedupeCanonicalUnits([
-        ...existingVisited,
-        ...visitedUnits,
-        ...completedUnits,
-      ]);
-      const safeProgressPercent = calculateStudentProgressPercent(
-        completedModules,
-        storedScores,
-        projectNotes,
-        projectSubmissionUrl,
-        getModuleCountForCourse(courseCode)
-      );
+          transaction.set(ref, payload, { merge: true });
+          return {
+            snapshot: mergedSnapshot,
+            createdAt: toDate(existingData?.createdAt) ?? localRecord.createdAt,
+          };
+        }),
+      3
+    );
 
-      const payload = Object.fromEntries(
-        Object.entries({
-          userId: user.uid,
-          courseCode,
-          catalogCourseId,
-          completedUnits,
-          visitedUnits: mergedVisited,
-          completedModules,
-          moduleCompletedAt: mergedCompletedAt,
-          quizScores: storedScores,
-          lastArea,
-          lastSubtopicIndex,
-          readingMode,
-          projectNotes,
-          projectSubmissionUrl,
-          progressPercent: safeProgressPercent,
-          ...(existing.exists() ? {} : { createdAt: serverTimestamp() }),
-          updatedAt: serverTimestamp(),
-        }).filter(([, value]) => value !== undefined)
-      );
+    Object.assign(localRecord, committed.snapshot, {
+      createdAt: committed.createdAt,
+      updatedAt: new Date(),
+      hasPendingLocalChanges: false,
+    });
 
-      // merge:true handles both first-time creation and updates without an updateDoc race.
-      await setDoc(ref, payload, { merge: true });
-
-      localRecord.visitedUnits = mergedVisited;
-      localRecord.moduleCompletedAt = mergedCompletedAt;
-      localRecord.quizScores = storedScores;
-      localRecord.progressPercent = safeProgressPercent;
-      localRecord.createdAt = toDate(existingData?.createdAt) ?? localRecord.createdAt;
-    }, 3);
-
-    clearPendingOfflineSnapshot(user.uid, courseCode);
+    clearPendingOfflineSnapshot(user.uid, courseCode, pendingSnapshot.updatedAtMs);
     return {
       record: { ...localRecord, hasPendingLocalChanges: false },
       syncedToCloud: true,
