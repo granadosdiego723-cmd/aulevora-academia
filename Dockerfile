@@ -15,7 +15,7 @@ COPY public ./public
 COPY src ./src
 COPY server.ts ./server.ts
 
-RUN npm run build
+RUN npm run lint && npm run build
 
 # Stage 2: Minimal non-root production runtime
 FROM node:22-alpine AS runner
