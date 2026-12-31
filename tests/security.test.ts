@@ -36,6 +36,7 @@ import {
   getModuleCountForCourse,
   makeCanonicalUnitKey,
   mergeCourseProgressSafely,
+  VALID_AREAS,
 } from '../src/utils/progressMerge.ts';
 import { extractStudentManualSections } from '../src/utils/courseDocParser.ts';
 
@@ -427,6 +428,11 @@ test('Public Free Preview: GET /api/collection/:code/preview serves ONLY Lesson 
       rulesText,
       /'NX-ED-101'|'NX-VC-101'/,
       'firestore.rules must not contain obsolete collection course aliases'
+    );
+    assert.match(
+      rulesText,
+      /'INTERACTIVE_LAB'/,
+      'firestore.rules must allow the interactive-lab view as a valid saved course position'
     );
     assert.match(rulesText, /match \/formativeActivities\/\{courseCode\}/, 'firestore.rules must guard formativeActivities');
     assert.match(rulesText, /function isValidFormativeActivitiesProgress\(data\)/, 'firestore.rules must validate formativeActivities schema');
@@ -869,6 +875,20 @@ test('Phase 4 & Persistence: Idempotent progress merge preserves multi-device pr
     ),
     100
   );
+
+  // Invalid/non-finite module totals must never leak NaN into a student-facing percentage.
+  const malformedTotalProgress = calculateStudentProgressPercent(
+    ['01_MODULO_1'],
+    {},
+    '',
+    '',
+    Number.NaN
+  );
+  assert.equal(Number.isFinite(malformedTotalProgress), true);
+  assert.ok(malformedTotalProgress >= 0 && malformedTotalProgress <= 100);
+
+  // Reloadable course positions must include the interactive lab as well as modules/evaluations.
+  assert.equal(VALID_AREAS.has('INTERACTIVE_LAB'), true);
 });
 
 test('UX Integrity: Student course manual sections are numbered sequentially 1..9 without skipping 9/10 across all 13 courses', () => {
