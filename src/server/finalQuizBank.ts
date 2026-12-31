@@ -59,7 +59,7 @@ export interface FinalQuizGradingResult {
 
 /**
  * Banco autoritativo de cuestionarios finales (exclusivo del servidor).
- * 11 programas × 10 preguntas aplicadas y basadas en el contenido real de cada programa.
+ * 13 programas × 10 preguntas aplicadas y basadas en el contenido real de cada programa.
  * NUNCA importar este módulo desde código del navegador.
  */
 export const FINAL_QUIZ_BANK: Record<CollectionCourseCode, ServerFinalQuizQuestion[]> = {
