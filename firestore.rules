@@ -929,6 +929,7 @@ service cloud.firestore {
         '05_MODULO_5',
         '06_MODULO_6',
         'PROJECT_EVAL',
+        'INTERACTIVE_LAB',
         'RESOURCES'
       ];
     }
