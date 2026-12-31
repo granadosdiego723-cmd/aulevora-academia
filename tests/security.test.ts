@@ -694,6 +694,11 @@ test('Phase 6 & 7: Production Server Security Headers, Structured JSON Errors, H
     const homeRes = await fetch(`${base}/`, { headers: { 'X-Forwarded-Proto': 'https' } });
     assert.equal(homeRes.status, 200);
     assert.equal(homeRes.headers.get('x-powered-by'), null);
+
+    // Direct preview URL must also hydrate the SPA after a browser refresh on Render/Docker.
+    const previewRes = await fetch(`${base}/preview/ai-intro-ia-cero`);
+    assert.equal(previewRes.status, 200);
+    assert.match(previewRes.headers.get('content-type') || '', /text\/html/i);
     assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(homeRes.headers.get('x-frame-options'), 'DENY');
     assert.equal(homeRes.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
