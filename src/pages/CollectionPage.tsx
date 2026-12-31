@@ -354,21 +354,41 @@ export function CollectionPage({
   // Automatically sync pending offline progress when browser reconnects
   useEffect(() => {
     if (!user || !selectedCode || !isValidCollectionCourseCode(selectedCode)) return;
+    let cancelled = false;
+    const requestedUid = user.uid;
+    const requestedCourseCode = selectedCode;
     const handleOnline = () => {
-      void flushPendingCourseProgress(user, selectedCode).then((flushed) => {
-        if (!flushed) return;
-        setProgress(flushed.record);
-        setSyncStatus(flushed.syncStatus);
-        if (flushed.syncedToCloud) {
-          setProgressNotice({
-            type: 'ok',
-            text: 'Conexión restablecida: tu avance se sincronizó con Firestore.',
-          });
-        }
-      });
+      void flushPendingCourseProgress(user, selectedCode)
+        .then((flushed) => {
+          if (
+            cancelled ||
+            !flushed ||
+            activeUserUidRef.current !== requestedUid
+          ) return;
+          setProgress(flushed.record);
+          progressRef.current = flushed.record;
+          setSyncStatus(flushed.syncStatus);
+          if (flushed.syncedToCloud) {
+            setProgressNotice({
+              type: 'ok',
+              text: 'Conexión restablecida: tu avance se sincronizó con Firestore.',
+            });
+          }
+        })
+        .catch((error: unknown) => {
+          if (!cancelled) {
+            console.error('[CollectionPage] Offline progress retry failed.', {
+              courseCode: requestedCourseCode,
+              error,
+            });
+          }
+        });
     };
     window.addEventListener('online', handleOnline);
-    return () => window.removeEventListener('online', handleOnline);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('online', handleOnline);
+    };
   }, [user, selectedCode]);
 
   const persistProgressUpdate = useCallback(
