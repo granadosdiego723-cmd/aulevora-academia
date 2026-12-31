@@ -169,7 +169,7 @@ export function CourseFreePreviewModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar vista previa gratuita"
-            className="p-2 rounded-lg text-[#9BA3BE] hover:text-[#FFFFFF] hover:bg-[#17203D] border border-transparent hover:border-[rgba(244,245,250,0.12)] transition-colors cursor-pointer shrink-0"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 rounded-lg text-[#9BA3BE] hover:text-[#FFFFFF] hover:bg-[#17203D] border border-transparent hover:border-[rgba(244,245,250,0.12)] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
