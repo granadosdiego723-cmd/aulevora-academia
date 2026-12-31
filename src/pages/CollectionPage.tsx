@@ -552,7 +552,11 @@ export function CollectionPage({
     (graded: ServerQuizSubmissionResponse) => {
       setProgress((prev) => {
         if (!prev) return prev;
-        const nextScores = { ...prev.quizScores, [graded.quizId]: graded.scorePercent };
+        const previousBestScore = prev.quizScores[graded.quizId] ?? 0;
+      const nextScores = {
+        ...prev.quizScores,
+        [graded.quizId]: Math.max(previousBestScore, graded.scorePercent),
+      };
         return {
           ...prev,
           quizScores: nextScores,
