@@ -1609,11 +1609,9 @@ async function startServer() {
   }
 
   const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`AULEVORA — Academia Digital server running at http://0.0.0.0:${PORT}`);
   });
 
   const gracefulShutdown = (signal: string) => {
-    console.log(`Received ${signal}. Closing AULEVORA server gracefully...`);
     server.close(() => {
       process.exit(0);
     });
