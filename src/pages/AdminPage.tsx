@@ -743,7 +743,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-10">
         <div className="flex flex-col lg:flex-row gap-8 items-start">
           {/* 256px Sticky Grouped Sidebar */}
-          <aside className="w-full lg:w-[256px] shrink-0 lg:sticky lg:top-24 nexus-surface rounded-2xl p-5 space-y-5">
+          <aside className="w-full lg:w-[256px] shrink-0 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain nexus-surface rounded-2xl p-5 space-y-5">
             <div className="space-y-1.5 pb-4 border-b border-[rgba(244,245,250,0.09)]">
               <AulevoraLogo size="sm" showText={false} className="mb-1" />
               <div className="flex items-center gap-2 text-[#C83DFF]">
