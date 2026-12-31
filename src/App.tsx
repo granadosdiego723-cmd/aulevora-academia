@@ -2,7 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import type { LegalDocSlug, PageRoute, SchoolId } from './types/academy';
-import type { CollectionCourseCode } from './data/collectionBridge';
+import { isValidCollectionCourseCode, type CollectionCourseCode } from './data/collectionBridge';
 import { LEGAL_DOC_SLUGS } from './data/legalCatalog';
 import { AuthProvider } from './context/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -100,25 +100,68 @@ const VALID_ROUTES: PageRoute[] = [
 
 const PORTAL_ROUTES: PageRoute[] = ['control', 'admin', 'faculty', 'campus'];
 
-function parseHashRoute(): { route: PageRoute; param: string | null; invalidPath?: string } {
+interface ParsedAppRoute {
+  route: PageRoute;
+  param: string | null;
+  invalidPath?: string;
+  openCoursePreview?: boolean;
+}
+
+function safeDecodeRouteParam(value: string): string | null {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return null;
+  }
+}
+
+function parseHashRoute(): ParsedAppRoute {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
 
   if (pathname !== '/' && pathname !== '/index.html' && !raw) {
+    const previewMatch = pathname.match(/^\/preview\/([A-Za-z0-9_-]+)$/i);
+    if (previewMatch) {
+      const courseId = safeDecodeRouteParam(previewMatch[1]);
+      return courseId
+        ? { route: 'curso', param: courseId, openCoursePreview: true }
+        : { route: 'not-found', param: null, invalidPath: pathname };
+    }
+
     const pathMatch = pathname.match(/^\/verificar(?:\/([A-Za-z0-9-]+))?$/i);
     if (pathMatch) {
+      const folio = pathMatch[1] ? safeDecodeRouteParam(pathMatch[1]) : null;
       return {
         route: 'verificar',
-        param: pathMatch[1] ? decodeURIComponent(pathMatch[1]).toUpperCase() : null,
+        param: folio ? folio.toUpperCase() : null,
       };
     }
     return { route: 'not-found', param: null, invalidPath: pathname };
   }
+
   if (!raw) return { route: 'inicio', param: null };
-  const [segment, param] = raw.split('/');
-  if (VALID_ROUTES.includes(segment as PageRoute)) {
-    return { route: segment as PageRoute, param: param ? decodeURIComponent(param) : null };
+  const segments = raw.split('/');
+  const [segment, rawParam] = segments;
+  if (segments.length > 2 || !segment) {
+    return { route: 'not-found', param: null, invalidPath: `#/${raw}` };
   }
+
+  const param = rawParam ? safeDecodeRouteParam(rawParam) : null;
+  if (rawParam && param === null) {
+    return { route: 'not-found', param: null, invalidPath: `#/${raw}` };
+  }
+
+  if (segment === 'preview' && param) {
+    return { route: 'curso', param, openCoursePreview: true };
+  }
+
+  if (VALID_ROUTES.includes(segment as PageRoute)) {
+    if (segment === 'coleccion' && param && !isValidCollectionCourseCode(param.toUpperCase())) {
+      return { route: 'not-found', param: null, invalidPath: `#/${raw}` };
+    }
+    return { route: segment as PageRoute, param };
+  }
+
   return { route: 'not-found', param: null, invalidPath: `#/${raw}` };
 }
 
@@ -134,6 +177,7 @@ function NexusAppShell() {
   const initial = parseHashRoute();
   const [route, setRoute] = useState<PageRoute>(initial.route);
   const [invalidPath, setInvalidPath] = useState<string>(initial.invalidPath ?? '');
+  const [previewCourseOnRoute, setPreviewCourseOnRoute] = useState(Boolean(initial.openCoursePreview));
   const [selectedCourseId, setSelectedCourseId] = useState<string>(
     initial.route === 'curso' && initial.param ? initial.param : 'ai-intro-ia-cero'
   );
@@ -160,6 +204,7 @@ function NexusAppShell() {
   const navigate = useCallback((nextRoute: PageRoute, param?: string | null) => {
     setRoute(nextRoute);
     setInvalidPath('');
+    setPreviewCourseOnRoute(false);
     const nextHash = param ? `#/${nextRoute}/${param}` : `#/${nextRoute}`;
     const isNonRootPath =
       window.location.pathname !== '/' && window.location.pathname !== '/index.html';
@@ -181,15 +226,18 @@ function NexusAppShell() {
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => {
+    const onLocationChange = () => {
       const parsed = parseHashRoute();
       setRoute(parsed.route);
       setInvalidPath(parsed.invalidPath ?? '');
+      setPreviewCourseOnRoute(Boolean(parsed.openCoursePreview));
       if (parsed.route === 'curso' && parsed.param) {
         setSelectedCourseId(parsed.param);
       }
       if (parsed.route === 'coleccion') {
         setSelectedCollectionCode(parsed.param ? parsed.param.toUpperCase() : null);
+      } else {
+        setSelectedCollectionCode(null);
       }
       if (
         parsed.route === 'legal' &&
@@ -203,8 +251,13 @@ function NexusAppShell() {
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    // pushState does not emit hashchange; browser Back/Forward emits popstate.
+    window.addEventListener('hashchange', onLocationChange);
+    window.addEventListener('popstate', onLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', onLocationChange);
+      window.removeEventListener('popstate', onLocationChange);
+    };
   }, []);
 
   const handleOpenLegalDoc = useCallback(
@@ -341,6 +394,7 @@ function NexusAppShell() {
             {route === 'curso' && (
               <CourseDetailPage
                 courseId={selectedCourseId}
+                openPreviewOnLoad={previewCourseOnRoute}
                 onBack={() => navigate('catalogo')}
                 onStartEnrollment={handleStartEnrollment}
                 onAskAssistant={handleOpenAssistant}
