@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   CheckCircle2,
   XCircle,
@@ -49,8 +49,13 @@ export function ServerGradedQuizWidget({
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<ServerQuizSubmissionResponse | null>(null);
+  const submitRequestRef = useRef(false);
+  const requestIdRef = useRef(0);
 
   useEffect(() => {
+    requestIdRef.current += 1;
+    submitRequestRef.current = false;
+    setSubmitting(false);
     setAnswers(Array.from({ length: questionCount }, () => null));
     setResult(null);
     setErrorMsg(null);
@@ -60,6 +65,7 @@ export function ServerGradedQuizWidget({
   const allAnswered = answeredCount === questionCount;
 
   const handleSelect = (qIdx: number, letter: QuizOptionLetter) => {
+    if (submitRequestRef.current) return;
     setAnswers((prev) => {
       const next = [...prev];
       next[qIdx] = letter;
@@ -72,7 +78,9 @@ export function ServerGradedQuizWidget({
   };
 
   const handleSubmit = async () => {
-    if (!allAnswered || submitting) return;
+    if (!allAnswered || submitRequestRef.current) return;
+    submitRequestRef.current = true;
+    const requestId = ++requestIdRef.current;
     setSubmitting(true);
     setErrorMsg(null);
     try {
@@ -81,20 +89,27 @@ export function ServerGradedQuizWidget({
         quizId,
         answers as QuizOptionLetter[]
       );
+      if (requestId !== requestIdRef.current) return;
       setResult(graded);
       onGraded(graded);
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : 'No se pudo calificar el cuestionario en el servidor.'
-      );
+      if (requestId === requestIdRef.current) {
+        setErrorMsg(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo calificar el cuestionario en el servidor.'
+        );
+      }
     } finally {
-      setSubmitting(false);
+      if (requestId === requestIdRef.current) {
+        submitRequestRef.current = false;
+        setSubmitting(false);
+      }
     }
   };
 
   const handleReset = () => {
+    if (submitRequestRef.current) return;
     setAnswers(Array.from({ length: questionCount }, () => null));
     setResult(null);
     setErrorMsg(null);
@@ -340,6 +355,7 @@ export function ServerGradedQuizWidget({
               {answeredCount > 0 && (
                 <button
                   type="button"
+                  disabled={submitting}
                   onClick={handleReset}
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs text-[#9BA3BE] hover:text-[#F4F5FA] border border-[rgba(244,245,250,0.12)] cursor-pointer"
                 >
