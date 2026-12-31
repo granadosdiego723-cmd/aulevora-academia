@@ -495,7 +495,7 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
               <div className="flex flex-wrap gap-1.5 bg-[#101426] hairline-border rounded-xl p-1.5">
                 {[
                   { id: 'lessons' as CourseSubTab, label: `Módulos y Lecciones (${lessons.length})`, icon: Layers },
-                  { id: 'resources' as CourseSubTab, label: `Materiales (${resources.length})`, icon: FilePlus2 },
+                  { id: 'resources' as CourseSubTab, label: `Avisos y Materiales (${resources.length})`, icon: FilePlus2 },
                   { id: 'assessments' as CourseSubTab, label: `Evaluaciones (${assessments.length})`, icon: FileCheck2 },
                   { id: 'grades' as CourseSubTab, label: `Calificaciones (${grades.length})`, icon: Award },
                   { id: 'live' as CourseSubTab, label: `Calendario y LIVE (${liveSessions.length})`, icon: Video },

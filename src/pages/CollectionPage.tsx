@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
+  Bell,
   BookOpen,
   Brain,
   CheckCircle2,
@@ -12,6 +13,7 @@ import {
   Cloud,
   CloudOff,
   Compass,
+  ExternalLink,
   FileText,
   GraduationCap,
   Layers,
@@ -24,6 +26,7 @@ import {
   Play,
   ShieldCheck,
   Sparkles,
+  Video,
 } from 'lucide-react';
 import { FlashcardDeck } from '../components/FlashcardDeck';
 import { getCourseFlashcardDeck } from '../data/flashcards';
@@ -69,7 +72,13 @@ import {
   parseModuleQuizFromMarkdown,
   splitModuleDocumentAroundPartE,
 } from '../utils/moduleQuizParser';
-import type { PageRoute } from '../types/academy';
+import { listCourseResources } from '../services/firebase';
+import { listCourseLiveSessions } from '../services/lmsFirebase';
+import type {
+  CourseLiveSessionRecord,
+  FacultyResourceRecord,
+  PageRoute,
+} from '../types/academy';
 
 interface CollectionDocMeta {
   key: string;
@@ -139,6 +148,7 @@ interface CollectionPageProps {
 
 type StudentViewArea =
   | 'OVERVIEW'
+  | 'NOTICES'
   | '01_MODULO_1'
   | '02_MODULO_2'
   | '03_MODULO_3'
@@ -151,6 +161,7 @@ type StudentViewArea =
 
 const MODULE_AREA_ORDER: StudentViewArea[] = [
   'OVERVIEW',
+  'NOTICES',
   '01_MODULO_1',
   '02_MODULO_2',
   '03_MODULO_3',
@@ -230,6 +241,11 @@ export function CollectionPage({
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const contentPanelRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  // Course-scoped live sessions & instructor notices/materials
+  const [courseLiveSessions, setCourseLiveSessions] = useState<CourseLiveSessionRecord[]>([]);
+  const [courseFacultyResources, setCourseFacultyResources] = useState<FacultyResourceRecord[]>([]);
+  const [loadingNotices, setLoadingNotices] = useState(false);
 
   // Real Firestore student progress state (owner-scoped under users/{uid}/courseProgress/{code})
   const [progress, setProgress] = useState<StudentCourseProgressRecord | null>(null);
@@ -561,6 +577,7 @@ export function CollectionPage({
   const backendDocKey = useMemo(() => {
     if (
       activeArea === 'OVERVIEW' ||
+      activeArea === 'NOTICES' ||
       activeArea === 'FLASHCARDS' ||
       activeArea === 'PROJECT_EVAL'
     ) {
@@ -569,6 +586,32 @@ export function CollectionPage({
     if (activeArea === 'RESOURCES') return '08_GLOSARIO_Y_BIBLIOGRAFIA';
     return activeArea;
   }, [activeArea]);
+
+  // Load instructor notices, complementary materials, and live classes for the active course
+  useEffect(() => {
+    if (!selectedCourse?.courseId || !user) {
+      setCourseLiveSessions([]);
+      setCourseFacultyResources([]);
+      return;
+    }
+    let cancelled = false;
+    setLoadingNotices(true);
+    Promise.all([
+      listCourseLiveSessions(selectedCourse.courseId).catch(() => []),
+      listCourseResources(selectedCourse.courseId).catch(() => []),
+    ])
+      .then(([liveList, resList]) => {
+        if (cancelled) return;
+        setCourseLiveSessions(liveList);
+        setCourseFacultyResources(resList);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingNotices(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCourse?.courseId, user]);
 
   useEffect(() => {
     if (!selectedCourse) return;
@@ -736,6 +779,7 @@ export function CollectionPage({
         setShowActivitiesView(false);
         const nextDocKey =
           area === 'OVERVIEW' ||
+          area === 'NOTICES' ||
           area === 'FLASHCARDS' ||
           area === 'PROJECT_EVAL'
             ? '00_MANUAL_GENERAL'
@@ -772,6 +816,7 @@ export function CollectionPage({
 
   const getAreaShortLabel = (area: StudentViewArea): string => {
     if (area === 'OVERVIEW') return 'Ficha del curso';
+    if (area === 'NOTICES') return 'Avisos y Clases en Vivo';
     if (area === 'FLASHCARDS') return 'Flashcards de Repaso Activo';
     if (area === 'PROJECT_EVAL') return 'Evaluación final y Constancia';
     if (area === 'RESOURCES') return 'Bibliografía y recursos';
@@ -818,27 +863,35 @@ export function CollectionPage({
       </div>
 
       {rbacSession?.role === 'SUPER_ADMIN' && (
-        <div className="rounded-xl border border-[#3B82F6]/45 bg-[#0C152B] px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-xs font-mono-tabular font-semibold text-[#60A5FA] uppercase tracking-wide">
-              MODO PRUEBA DEL PROPIETARIO ACTIVO (SUPER_ADMIN)
-            </p>
-            <p className="text-xs sm:text-sm text-[#D6DEEC] leading-relaxed">
-              Tienes acceso completo a los <strong className="text-[#FFFFFF]">{indexData?.courses.length ?? 13} programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
-            </p>
+        <div className="rounded-xl border border-[#3B82F6]/40 bg-[#0C152B]/90 px-5 py-4 space-y-3.5 overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="space-y-1 min-w-0">
+              <p className="text-xs font-mono-tabular font-semibold text-[#60A5FA] uppercase tracking-wider">
+                Modo prueba del propietario activo (SUPER_ADMIN)
+              </p>
+              <p className="text-xs sm:text-sm text-[#D6DEEC] leading-relaxed max-w-4xl">
+                Tienes acceso completo a los <strong className="text-[#FFFFFF]">{indexData?.courses.length ?? 13} programas</strong>, sus 6 módulos por curso, lecciones, presentaciones académicas PDF descargables, cuestionarios calificados en servidor y guardado de avance en Firestore. Las cuentas estudiantiles siguen protegidas y requieren pago verificado.
+              </p>
+            </div>
           </div>
           {indexData && !selectedCourse && (
-            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-              {indexData.courses.map((c) => (
-                <button
-                  key={c.code}
-                  type="button"
-                  onClick={() => handleOpenCourse(c.code, '01_MODULO_1')}
-                  className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono-tabular font-semibold bg-[#13203D] hover:bg-[#1D3260] text-[#93C5FD] hover:text-[#FFFFFF] border border-[#3B82F6]/40 transition-colors cursor-pointer"
-                >
-                  {c.officialCode || toOfficialAuCode(c.code)}
-                </button>
-              ))}
+            <div className="pt-3 border-t border-[#3B82F6]/20 space-y-2">
+              <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#93C5FD]/80">
+                Acceso rápido a módulos
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {indexData.courses.map((c) => (
+                  <button
+                    key={c.code}
+                    type="button"
+                    title={c.title}
+                    onClick={() => handleOpenCourse(c.code, '01_MODULO_1')}
+                    className="px-2.5 py-1.5 rounded-lg text-[11px] font-mono-tabular font-semibold bg-[#13203D] hover:bg-[#1D3260] text-[#93C5FD] hover:text-[#FFFFFF] border border-[#3B82F6]/35 hover:border-[#60A5FA]/70 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {c.officialCode || toOfficialAuCode(c.code)}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </div>
@@ -1309,6 +1362,9 @@ export function CollectionPage({
               className="flex-1 min-w-0 min-h-[40px] rounded-lg bg-[#111933] border border-white/15 px-3 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC] focus:outline-none focus:border-[#3B82F6]"
             >
               <option value="OVERVIEW">Ficha del curso</option>
+              <option value="NOTICES">
+                Avisos y Clases en Vivo ({courseLiveSessions.length + courseFacultyResources.length})
+              </option>
               {selectedCourse.modules.map((mod) => {
                 const modState = progress
                   ? getModuleStudyState(
@@ -1417,6 +1473,27 @@ export function CollectionPage({
                         style={{ color: activeArea === 'OVERVIEW' ? selectedCourse.accentHex : '#9BA3BE' }}
                       />
                       <span className="leading-snug">Información y programa del curso</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArea('NOTICES')}
+                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                        activeArea === 'NOTICES'
+                          ? 'bg-[#192142] text-[#F4F5FA] border border-[#00E5FF]/55 font-medium'
+                          : 'text-[#E2E8F5] hover:bg-[#141D38] border border-[#00E5FF]/20 bg-[#0B1426]/65'
+                      }`}
+                    >
+                      <Bell
+                        className="w-4 h-4 shrink-0 mt-0.5"
+                        style={{ color: activeArea === 'NOTICES' ? '#00E5FF' : '#60A5FA' }}
+                      />
+                      <span className="leading-snug min-w-0 flex-1">
+                        <span className="font-mono-tabular text-[10px] text-[#00E5FF] block">
+                          Docente · {courseLiveSessions.length} LIVE · {courseFacultyResources.filter((r) => r.resourceType === 'Aviso académico').length} avisos
+                        </span>
+                        <span className="block">Avisos y Clases en Vivo</span>
+                      </span>
                     </button>
 
                     <div className="pt-2 pb-1 px-2">
@@ -1910,6 +1987,205 @@ export function CollectionPage({
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
+                </div>
+              ) : activeArea === 'NOTICES' ? (
+                <div className="space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[rgba(244,245,250,0.1)]">
+                    <div className="space-y-1">
+                      <p className="font-mono-tabular text-xs text-[#00E5FF] uppercase tracking-wider">
+                        Tablón del curso · {selectedCourse.officialCode || toOfficialAuCode(selectedCourse.code)}
+                      </p>
+                      <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F4F5FA]">
+                        Avisos del docente y Clases en Vivo
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#9BA3BE]">
+                        Consulta sesiones en vivo programadas, avisos académicos y materiales extra publicados por el docente de este programa.
+                      </p>
+                    </div>
+                    {(rbacSession?.role === 'INSTRUCTOR' || rbacSession?.role === 'SUPER_ADMIN') && (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(rbacSession.role === 'INSTRUCTOR' ? 'faculty' : 'control')}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium nexus-btn-primary whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
+                      >
+                        <Bell className="w-3.5 h-3.5" />
+                        {rbacSession.role === 'INSTRUCTOR'
+                          ? 'Publicar aviso o clase LIVE'
+                          : 'Gestionar docentes y clases'}
+                      </button>
+                    )}
+                  </div>
+
+                  {loadingNotices ? (
+                    <div className="py-10 flex items-center justify-center gap-2 text-sm text-[#9BA3BE]">
+                      <Loader2 className="w-4 h-4 animate-spin text-[#00E5FF]" />
+                      Cargando avisos y sesiones programadas...
+                    </div>
+                  ) : (
+                    <div className="space-y-5">
+                      {/* Live Classes */}
+                      <section className="rounded-xl border border-[rgba(244,245,250,0.1)] bg-[#0A0E1C]/90 overflow-hidden">
+                        <div className="px-5 py-3.5 border-b border-[rgba(244,245,250,0.08)] flex items-center gap-2">
+                          <Video className="w-4 h-4 text-[#00E5FF]" />
+                          <h3 className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
+                            Clases en vivo y sesiones programadas ({courseLiveSessions.length})
+                          </h3>
+                        </div>
+                        {courseLiveSessions.length === 0 ? (
+                          <div className="p-5 text-xs sm:text-sm text-[#9BA3BE] leading-relaxed">
+                            Todavía no hay sesiones en vivo programadas para este curso. Puedes avanzar a tu ritmo en los 6 módulos y, en cuanto el docente agende una clase LIVE, aparecerá aquí con su fecha, hora y enlace directo.
+                          </div>
+                        ) : (
+                          <div className="divide-y divide-[rgba(244,245,250,0.08)]">
+                            {courseLiveSessions.map((ses) => {
+                              const badge =
+                                ses.status === 'live'
+                                  ? { label: 'EN VIVO AHORA', cls: 'text-emerald-300 border-emerald-400/40 bg-emerald-500/10' }
+                                  : ses.status === 'scheduled'
+                                  ? { label: 'PROGRAMADA', cls: 'text-[#00E5FF] border-[#00E5FF]/40 bg-[#00E5FF]/10' }
+                                  : ses.status === 'completed'
+                                  ? { label: 'FINALIZADA', cls: 'text-[#9BA3BE] border-[#9BA3BE]/30 bg-[#9BA3BE]/10' }
+                                  : { label: 'CANCELADA', cls: 'text-rose-300 border-rose-400/35 bg-rose-500/10' };
+                              return (
+                                <div key={ses.id} className="p-5 space-y-2">
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <p className="font-mono-tabular text-[11px] text-[#00E5FF]">
+                                      {ses.sessionType} · {ses.scheduledDate} · {ses.startTime} ({ses.durationMinutes} min) · {ses.instructorName}
+                                    </p>
+                                    <span className={`px-2 py-0.5 rounded-md border text-[10px] font-mono-tabular font-semibold ${badge.cls}`}>
+                                      {badge.label}
+                                    </span>
+                                  </div>
+                                  <p className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
+                                    {ses.title}
+                                  </p>
+                                  {ses.notes && (
+                                    <p className="text-xs sm:text-sm text-[#C4CAD4] whitespace-pre-line">
+                                      {ses.notes}
+                                    </p>
+                                  )}
+                                  {ses.meetingUrl &&
+                                    ses.meetingUrl.startsWith('https://') &&
+                                    ses.status !== 'cancelled' && (
+                                      <a
+                                        href={ses.meetingUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#132645] hover:bg-[#1B3560] text-[#93C5FD] hover:text-[#FFFFFF] border border-[#00E5FF]/35 transition-colors mt-1"
+                                      >
+                                        <Video className="w-3.5 h-3.5" />
+                                        {ses.status === 'completed'
+                                          ? 'Abrir enlace / grabación'
+                                          : 'Entrar a la clase en vivo'}
+                                        <ExternalLink className="w-3 h-3" />
+                                      </a>
+                                    )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </section>
+
+                      {/* Academic Notices */}
+                      {(() => {
+                        const academicNotices = courseFacultyResources.filter(
+                          (r) => r.resourceType === 'Aviso académico'
+                        );
+                        const extraMaterials = courseFacultyResources.filter(
+                          (r) => r.resourceType !== 'Aviso académico'
+                        );
+                        return (
+                          <>
+                            <section className="rounded-xl border border-[rgba(244,245,250,0.1)] bg-[#0A0E1C]/90 overflow-hidden">
+                              <div className="px-5 py-3.5 border-b border-[rgba(244,245,250,0.08)] flex items-center gap-2">
+                                <Bell className="w-4 h-4 text-[#C83DFF]" />
+                                <h3 className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
+                                  Avisos académicos ({academicNotices.length})
+                                </h3>
+                              </div>
+                              {academicNotices.length === 0 ? (
+                                <div className="p-5 text-xs sm:text-sm text-[#9BA3BE]">
+                                  El docente aún no ha publicado avisos académicos para este curso.
+                                </div>
+                              ) : (
+                                <div className="divide-y divide-[rgba(244,245,250,0.08)]">
+                                  {academicNotices.map((item) => (
+                                    <div key={item.id} className="p-5 space-y-1.5">
+                                      <p className="font-mono-tabular text-[11px] text-[#C83DFF]">
+                                        Aviso académico · {item.instructorName}
+                                        {item.createdAt
+                                          ? ` · ${new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium' }).format(item.createdAt)}`
+                                          : ''}
+                                      </p>
+                                      <p className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
+                                        {item.title}
+                                      </p>
+                                      <p className="text-xs sm:text-sm text-[#C4CAD4] whitespace-pre-line">
+                                        {item.summary}
+                                      </p>
+                                      {item.resourceUrl && item.resourceUrl.startsWith('https://') && (
+                                        <a
+                                          href={item.resourceUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-1 text-xs text-[#00E5FF] hover:underline pt-1"
+                                        >
+                                          Abrir enlace adjunto
+                                          <ExternalLink className="w-3 h-3" />
+                                        </a>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </section>
+
+                            <section className="rounded-xl border border-[rgba(244,245,250,0.1)] bg-[#0A0E1C]/90 overflow-hidden">
+                              <div className="px-5 py-3.5 border-b border-[rgba(244,245,250,0.08)] flex items-center gap-2">
+                                <FileText className="w-4 h-4 text-[#60A5FA]" />
+                                <h3 className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
+                                  Guías y ejercicios extra del docente ({extraMaterials.length})
+                                </h3>
+                              </div>
+                              {extraMaterials.length === 0 ? (
+                                <div className="p-5 text-xs sm:text-sm text-[#9BA3BE]">
+                                  Sin guías o ejercicios complementarios publicados todavía.
+                                </div>
+                              ) : (
+                                <div className="divide-y divide-[rgba(244,245,250,0.08)]">
+                                  {extraMaterials.map((item) => (
+                                    <div key={item.id} className="p-5 space-y-1.5">
+                                      <p className="font-mono-tabular text-[11px] text-[#60A5FA]">
+                                        {item.resourceType} · {item.instructorName}
+                                      </p>
+                                      <p className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
+                                        {item.title}
+                                      </p>
+                                      <p className="text-xs sm:text-sm text-[#C4CAD4] whitespace-pre-line">
+                                        {item.summary}
+                                      </p>
+                                      {item.resourceUrl && item.resourceUrl.startsWith('https://') && (
+                                        <a
+                                          href={item.resourceUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-1 text-xs text-[#00E5FF] hover:underline pt-1"
+                                        >
+                                          Abrir material externo
+                                          <ExternalLink className="w-3 h-3" />
+                                        </a>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </section>
+                          </>
+                        );
+                      })()}
+                    </div>
+                  )}
                 </div>
               ) : activeArea === 'FLASHCARDS' ? (
                 <FlashcardDeck
