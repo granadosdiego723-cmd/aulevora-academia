@@ -103,7 +103,7 @@ export function CoursePreviewModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar vista previa"
-            className="p-2 rounded-xl bg-[#131C36] hover:bg-[#1E2B52] text-[#CBD2E8] hover:text-white border border-[rgba(244,245,250,0.12)] transition-colors cursor-pointer shrink-0"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 rounded-xl bg-[#131C36] hover:bg-[#1E2B52] text-[#CBD2E8] hover:text-white border border-[rgba(244,245,250,0.12)] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
