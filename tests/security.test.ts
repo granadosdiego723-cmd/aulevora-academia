@@ -405,8 +405,18 @@ test('Public Free Preview: GET /api/collection/:code/preview serves ONLY Lesson 
 
     // Firestore rules must include NX-SA-101, NX-AC-101 and hardened formativeActivities subcollection
     const rulesText = fs.readFileSync(path.resolve(process.cwd(), 'firestore.rules'), 'utf8');
-    assert.match(rulesText, /'NX-SA-101'/, 'firestore.rules must allow NX-SA-101 in isValidCollectionCode');
-    assert.match(rulesText, /'NX-AC-101'/, 'firestore.rules must allow NX-AC-101 in isValidCollectionCode');
+    for (const courseCode of ORDERED_COURSE_CODES) {
+      assert.match(
+        rulesText,
+        new RegExp(`'${courseCode}'`),
+        `firestore.rules must allow ${courseCode} in isValidCollectionCode`
+      );
+    }
+    assert.doesNotMatch(
+      rulesText,
+      /'NX-ED-101'|'NX-VC-101'/,
+      'firestore.rules must not contain obsolete collection course aliases'
+    );
     assert.match(rulesText, /match \/formativeActivities\/\{courseCode\}/, 'firestore.rules must guard formativeActivities');
     assert.match(rulesText, /function isValidFormativeActivitiesProgress\(data\)/, 'firestore.rules must validate formativeActivities schema');
   } finally {
