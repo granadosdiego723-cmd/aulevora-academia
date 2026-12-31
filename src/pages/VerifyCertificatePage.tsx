@@ -97,6 +97,8 @@ export function VerifyCertificatePage({
           <img
             src="/aulevora-logo.jpg"
             alt="Logotipo oficial de AULEVORA Academia Digital"
+            loading="lazy"
+            decoding="async"
             className="h-12 w-auto object-contain rounded-lg border border-[rgba(244,245,250,0.12)] shrink-0"
           />
           <div className="space-y-1.5">
