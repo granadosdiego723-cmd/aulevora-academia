@@ -100,6 +100,11 @@ export function FinalQuizExperience({
     setResult(null);
     setErrorMsg(null);
     setExistingCert(null);
+    return () => {
+      courseRequestIdRef.current += 1;
+      startRequestRef.current = false;
+      submitRequestRef.current = false;
+    };
   }, [courseCode]);
 
   // Read-only lookup for an ALREADY-ISSUED certificate ONLY if the student previously passed the final exam.
