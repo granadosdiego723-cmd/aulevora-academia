@@ -26,7 +26,7 @@ import {
   Trash2,
   type LucideIcon,
 } from 'lucide-react';
-import { COURSES, SCHOOLS, WORKSHOPS } from '../data/academyData';
+import { ARCHIVED_COURSES, COURSES, SCHOOLS, WORKSHOPS } from '../data/academyData';
 import { AdminFinanceTabs } from '../components/AdminFinanceTabs';
 import { AdminAcademicDocsTab } from '../components/AdminAcademicDocsTab';
 import { AdminAcademicProgressTab } from '../components/AdminAcademicProgressTab';
@@ -1470,7 +1470,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                 </div>
                 {managedCourses.length === 0 ? (
                   <div className="p-6 text-sm text-[#9BA3BE]">
-                    No has creado cursos adicionales en Firestore todavía. Los 11 programas activos ($250 MXN) permanecen publicados en el catálogo y los 35 programas anteriores se conservan en archivo histórico.
+                    No has creado cursos adicionales en Firestore todavía. Los {COURSES.length} programas activos ($250 MXN) permanecen publicados en el catálogo y los {ARCHIVED_COURSES.length} programas anteriores se conservan en archivo histórico.
                   </div>
                 ) : (
                   <div className="divide-y divide-[rgba(244,245,250,0.08)]">
