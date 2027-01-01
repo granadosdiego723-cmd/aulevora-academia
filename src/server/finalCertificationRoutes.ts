@@ -823,6 +823,8 @@ export function registerFinalCertificationRoutes(
           return;
         }
 
+        if (!requireFinalAssessmentWindow(internalCode, res)) return;
+
         const progress = await readProgress(rbac.uid, internalCode, rbac.bearerToken);
         const requiredModules = getRequiredModuleKeys(internalCode);
         const completedSet = new Set(progress.completedModules);
