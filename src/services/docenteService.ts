@@ -13,8 +13,7 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { getDownloadURL, ref as storageRef, uploadBytes } from 'firebase/storage';
-import { db, storage } from './firebase';
+import { db } from './firebase';
 import { COURSES } from '../data/academyData';
 import { getBridgeByCatalogCourseId } from '../data/collectionBridge';
 import type { CourseLiveSessionRecord, FacultyResourceRecord } from '../types/academy';
@@ -29,6 +28,7 @@ export interface CourseAnnouncementRecord {
   title: string;
   message: string;
   resourceUrl: string;
+  attachmentId: string;
   attachmentUrl: string;
   attachmentName: string;
   attachmentType: CourseMaterialAttachmentType;
@@ -259,7 +259,7 @@ export async function listCoursesWithDetectedInstructors(
 }
 
 // =========================================================================
-// 2. COURSE ANNOUNCEMENTS (courseAnnouncements) & FILE UPLOADS (PDF / PHOTOS)
+// 2. COURSE ANNOUNCEMENTS & DIRECT FIRESTORE ATTACHMENTS (PDF / PHOTOS)
 // =========================================================================
 
 const ALLOWED_UPLOAD_MIMES: Record<string, { ext: string; type: 'pdf' | 'image' }> = {
@@ -269,41 +269,136 @@ const ALLOWED_UPLOAD_MIMES: Record<string, { ext: string; type: 'pdf' | 'image' 
   'image/webp': { ext: 'webp', type: 'image' },
 };
 
-const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB
+const MAX_PDF_BYTES = 700 * 1024; // 700 KB (fits safely inside Firestore 1 MiB doc limit in base64)
+
+function fileToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result ?? '');
+      const commaIdx = result.indexOf(',');
+      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+    };
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo seleccionado.'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function compressImageForFirestore(file: File): Promise<{ blob: Blob; mimeType: string }> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('No se pudo procesar la imagen.'));
+      el.src = objectUrl;
+    });
+    const maxDim = 1280;
+    const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+    const width = Math.max(1, Math.round(img.width * scale));
+    const height = Math.max(1, Math.round(img.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('No se pudo inicializar el compresor de imagen.');
+    ctx.drawImage(img, 0, 0, width, height);
+
+    let quality = 0.82;
+    let blob: Blob | null = null;
+    while (quality >= 0.45) {
+      blob = await new Promise<Blob | null>((res) =>
+        canvas.toBlob((b) => res(b), 'image/jpeg', quality)
+      );
+      if (blob && blob.size <= 680 * 1024) break;
+      quality -= 0.12;
+    }
+    if (!blob || blob.size > 700 * 1024) {
+      throw new Error('La imagen es demasiado grande incluso comprimida. Intenta con una foto más ligera.');
+    }
+    return { blob, mimeType: 'image/jpeg' };
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
 
 export async function uploadCourseMaterialFile(
   courseId: string,
   uploaderUid: string,
   file: File
-): Promise<{ url: string; name: string; type: 'pdf' | 'image' }> {
+): Promise<{ attachmentId: string; url: string; name: string; type: 'pdf' | 'image' }> {
   const mimeRule = ALLOWED_UPLOAD_MIMES[file.type];
   if (!mimeRule) {
     throw new Error('Formato no permitido. Sube únicamente guías PDF o fotos (JPG, PNG, WEBP).');
   }
-  if (file.size <= 0 || file.size > MAX_UPLOAD_BYTES) {
-    throw new Error('El archivo debe pesar menos de 15 MB.');
+
+  let payloadBlob: Blob = file;
+  let finalMime = file.type;
+
+  if (mimeRule.type === 'image') {
+    const compressed = await compressImageForFirestore(file);
+    payloadBlob = compressed.blob;
+    finalMime = compressed.mimeType;
+  } else if (file.size > MAX_PDF_BYTES) {
+    throw new Error(
+      'Los PDF subidos directo deben pesar máximo 700 KB. Para PDFs más pesados, pégalo en el campo "Enlace externo" (Google Drive, Canva, etc.).'
+    );
   }
 
-  const rawBase = file.name.replace(/\.[^/.]+$/, '');
-  const safeBase =
-    rawBase
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-zA-Z0-9_-]+/g, '_')
-      .replace(/^_+|_+$/g, '')
-      .slice(0, 80) || 'material';
-  const safeFileName = `${Date.now()}_${safeBase}.${mimeRule.ext}`;
-  const path = `courseMaterials/${courseId}/${uploaderUid}/${safeFileName}`;
+  const dataBase64 = await fileToBase64(payloadBlob);
+  if (dataBase64.length > 960000) {
+    throw new Error('El archivo excede el tamaño máximo permitido (700 KB).');
+  }
 
-  const fileRef = storageRef(storage, path);
-  await uploadBytes(fileRef, file, { contentType: file.type });
-  const downloadUrl = await getDownloadURL(fileRef);
+  const ref = await addDoc(collection(db, 'courseAttachments'), {
+    courseId,
+    uploaderUid,
+    fileName: file.name.slice(0, 160),
+    mimeType: finalMime,
+    attachmentType: mimeRule.type,
+    dataBase64,
+    sizeBytes: Math.round(payloadBlob.size),
+    createdAt: serverTimestamp(),
+  });
 
   return {
-    url: downloadUrl,
+    attachmentId: ref.id,
+    url: '',
     name: file.name.slice(0, 160),
     type: mimeRule.type,
   };
+}
+
+const ATTACHMENT_CACHE = new Map<string, { blobUrl: string; mimeType: string; fileName: string }>();
+
+export async function resolveCourseAttachmentUrl(
+  attachmentId: string
+): Promise<{ blobUrl: string; mimeType: string; fileName: string } | null> {
+  if (!attachmentId) return null;
+  const cached = ATTACHMENT_CACHE.get(attachmentId);
+  if (cached) return cached;
+  try {
+    const snap = await getDoc(doc(db, 'courseAttachments', attachmentId));
+    if (!snap.exists()) return null;
+    const data = snap.data();
+    const b64 = String(data.dataBase64 ?? '');
+    const mimeType = String(data.mimeType ?? 'application/octet-stream');
+    const fileName = String(data.fileName ?? 'archivo');
+    if (!b64) return null;
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    const blob = new Blob([bytes], { type: mimeType });
+    const blobUrl = URL.createObjectURL(blob);
+    const entry = { blobUrl, mimeType, fileName };
+    ATTACHMENT_CACHE.set(attachmentId, entry);
+    return entry;
+  } catch (err) {
+    console.warn('resolveCourseAttachmentUrl warning:', err);
+    return null;
+  }
 }
 
 export async function listCourseAnnouncements(
@@ -329,6 +424,7 @@ export async function listCourseAnnouncements(
           title: String(data.title ?? ''),
           message: String(data.message ?? ''),
           resourceUrl: typeof data.resourceUrl === 'string' ? data.resourceUrl : '',
+          attachmentId: typeof data.attachmentId === 'string' ? data.attachmentId : '',
           attachmentUrl: typeof data.attachmentUrl === 'string' ? data.attachmentUrl : '',
           attachmentName: typeof data.attachmentName === 'string' ? data.attachmentName : '',
           attachmentType,
@@ -354,6 +450,7 @@ export async function createCourseAnnouncement(input: {
   title: string;
   message: string;
   resourceUrl?: string;
+  attachmentId?: string;
   attachmentUrl?: string;
   attachmentName?: string;
   attachmentType?: CourseMaterialAttachmentType;
@@ -366,18 +463,23 @@ export async function createCourseAnnouncement(input: {
   if (cleanTitle.length < 3) throw new Error('El título del aviso debe tener al menos 3 caracteres.');
   if (cleanMsg.length < 5) throw new Error('El mensaje del aviso debe tener al menos 5 caracteres.');
   const safeUrl = sanitizeOptionalHttps(input.resourceUrl);
+  const safeAttId = (input.attachmentId ?? '').trim().slice(0, 128);
   const safeAttUrl = sanitizeOptionalHttps(input.attachmentUrl);
+  const hasAttachment = Boolean(safeAttId || safeAttUrl);
   const safeAttType: CourseMaterialAttachmentType =
-    safeAttUrl && (input.attachmentType === 'pdf' || input.attachmentType === 'image')
+    hasAttachment && (input.attachmentType === 'pdf' || input.attachmentType === 'image')
       ? input.attachmentType
       : '';
-  const safeAttName = safeAttUrl ? (input.attachmentName ?? 'Archivo adjunto').trim().slice(0, 160) : '';
+  const safeAttName = hasAttachment
+    ? (input.attachmentName ?? 'Archivo adjunto').trim().slice(0, 160)
+    : '';
 
   const ref = await addDoc(collection(db, 'courseAnnouncements'), {
     courseId: input.courseId,
     title: cleanTitle.slice(0, 140),
     message: cleanMsg.slice(0, 1500),
     resourceUrl: safeUrl,
+    attachmentId: safeAttId,
     attachmentUrl: safeAttUrl,
     attachmentName: safeAttName,
     attachmentType: safeAttType,

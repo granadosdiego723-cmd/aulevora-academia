@@ -6,7 +6,6 @@ import {
   ChevronUp,
   Clock,
   ExternalLink,
-  FileText,
   HeartHandshake,
   Pin,
   PlayCircle,
@@ -22,6 +21,7 @@ import {
   type StudentFeedbackRecord,
 } from '../services/docenteService';
 import type { CourseLiveSessionRecord, FacultyResourceRecord } from '../types/academy';
+import { CourseAttachmentPreview } from './CourseAttachmentPreview';
 
 interface StudentDocenteCompanionProps {
   courseId: string;
@@ -100,6 +100,7 @@ export function StudentDocenteCompanion({
         title: r.title,
         message: r.summary,
         resourceUrl: r.resourceUrl ?? '',
+        attachmentId: '',
         attachmentUrl: '',
         attachmentName: '',
         attachmentType: '',
@@ -213,39 +214,13 @@ export function StudentDocenteCompanion({
                     {primaryAnnouncement.message}
                   </p>
                 )}
-                {primaryAnnouncement.attachmentUrl &&
-                  primaryAnnouncement.attachmentType === 'image' && (
-                    <a
-                      href={primaryAnnouncement.attachmentUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block pt-2"
-                    >
-                      <img
-                        src={primaryAnnouncement.attachmentUrl}
-                        alt={primaryAnnouncement.attachmentName || primaryAnnouncement.title}
-                        className="max-h-80 w-auto rounded-xl border border-[#243049] object-contain bg-[#060913]"
-                        loading="lazy"
-                      />
-                    </a>
-                  )}
-                {primaryAnnouncement.attachmentUrl &&
-                  primaryAnnouncement.attachmentType === 'pdf' && (
-                    <div className="pt-2">
-                      <a
-                        href={primaryAnnouncement.attachmentUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-xs sm:text-sm font-semibold text-red-200"
-                      >
-                        <FileText className="w-4 h-4 shrink-0" />
-                        <span className="truncate max-w-[260px]">
-                          {primaryAnnouncement.attachmentName || 'Descargar guía PDF'}
-                        </span>
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                      </a>
-                    </div>
-                  )}
+                <CourseAttachmentPreview
+                  attachmentId={primaryAnnouncement.attachmentId}
+                  attachmentUrl={primaryAnnouncement.attachmentUrl}
+                  attachmentName={primaryAnnouncement.attachmentName}
+                  attachmentType={primaryAnnouncement.attachmentType}
+                  altFallback={primaryAnnouncement.title}
+                />
                 {primaryAnnouncement.resourceUrl && (
                   <a
                     href={primaryAnnouncement.resourceUrl}
@@ -298,32 +273,14 @@ export function StudentDocenteCompanion({
                       <p className="text-xs text-[#D1D8E6] whitespace-pre-line leading-relaxed">
                         {ann.message}
                       </p>
-                      {ann.attachmentUrl && ann.attachmentType === 'image' && (
-                        <a
-                          href={ann.attachmentUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block pt-1.5"
-                        >
-                          <img
-                            src={ann.attachmentUrl}
-                            alt={ann.attachmentName || ann.title}
-                            className="max-h-64 w-auto rounded-lg border border-[#243049] object-contain bg-[#060913]"
-                            loading="lazy"
-                          />
-                        </a>
-                      )}
-                      {ann.attachmentUrl && ann.attachmentType === 'pdf' && (
-                        <a
-                          href={ann.attachmentUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 mt-1 rounded-lg bg-red-500/15 border border-red-400/35 text-xs font-semibold text-red-200"
-                        >
-                          <FileText className="w-3.5 h-3.5 shrink-0" />
-                          {ann.attachmentName || 'Abrir guía PDF'}
-                        </a>
-                      )}
+                      <CourseAttachmentPreview
+                        attachmentId={ann.attachmentId}
+                        attachmentUrl={ann.attachmentUrl}
+                        attachmentName={ann.attachmentName}
+                        attachmentType={ann.attachmentType}
+                        altFallback={ann.title}
+                        compact
+                      />
                       {ann.resourceUrl && (
                         <a
                           href={ann.resourceUrl}

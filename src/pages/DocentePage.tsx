@@ -55,6 +55,7 @@ import {
 } from '../services/docenteService';
 import type { PageRoute } from '../types/academy';
 import { NexusLoader } from '../components/MotionPrimitives';
+import { CourseAttachmentPreview } from '../components/CourseAttachmentPreview';
 
 interface DocentePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -318,8 +319,14 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
       setErrorMsg('Solo se permiten archivos PDF o imágenes (JPG, PNG, WEBP).');
       return;
     }
+    if (file.type === 'application/pdf' && file.size > 700 * 1024) {
+      setErrorMsg(
+        'Para subir un PDF directo el límite es 700 KB. Si tu guía pesa más, súbela a Google Drive y pega el enlace arriba.'
+      );
+      return;
+    }
     if (file.size > 15 * 1024 * 1024) {
-      setErrorMsg('El archivo excede el límite de 15 MB.');
+      setErrorMsg('La imagen excede el límite de 15 MB antes de comprimir.');
       return;
     }
     setErrorMsg(null);
@@ -336,7 +343,7 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
     setErrorMsg(null);
     setSuccessMsg(null);
     try {
-      let uploaded: { url: string; name: string; type: 'pdf' | 'image' } | null = null;
+      let uploaded: { attachmentId: string; url: string; name: string; type: 'pdf' | 'image' } | null = null;
       if (annFile) {
         uploaded = await uploadCourseMaterialFile(selectedCourseId, user.uid, annFile);
       }
@@ -345,6 +352,7 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
         title: annTitle,
         message: annMessage,
         resourceUrl: annResourceUrl,
+        attachmentId: uploaded?.attachmentId ?? '',
         attachmentUrl: uploaded?.url ?? '',
         attachmentName: uploaded?.name ?? '',
         attachmentType: uploaded?.type ?? '',
@@ -1088,7 +1096,7 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
                 {/* Upload PDF guide or Photo */}
                 <div className="space-y-2">
                   <label className="text-xs font-medium text-[#C4CAD4] block" htmlFor="ann-file">
-                    Subir guía PDF o foto (opcional · máx. 15 MB)
+                    Subir foto (se comprime sola) o guía PDF (hasta 700 KB directo · o enlace Drive arriba)
                   </label>
                   <label
                     htmlFor="ann-file"
@@ -1214,38 +1222,13 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
                         {a.message}
                       </p>
 
-                      {a.attachmentUrl && a.attachmentType === 'image' && (
-                        <a
-                          href={a.attachmentUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block pt-1"
-                        >
-                          <img
-                            src={a.attachmentUrl}
-                            alt={a.attachmentName || a.title}
-                            className="max-h-72 w-auto rounded-xl border border-[#243049] object-contain bg-[#060913]"
-                            loading="lazy"
-                          />
-                        </a>
-                      )}
-
-                      {a.attachmentUrl && a.attachmentType === 'pdf' && (
-                        <div className="pt-1">
-                          <a
-                            href={a.attachmentUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-xs font-semibold text-red-200"
-                          >
-                            <FileText className="w-4 h-4 shrink-0" />
-                            <span className="truncate max-w-[260px]">
-                              {a.attachmentName || 'Abrir guía PDF'}
-                            </span>
-                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                          </a>
-                        </div>
-                      )}
+                      <CourseAttachmentPreview
+                        attachmentId={a.attachmentId}
+                        attachmentUrl={a.attachmentUrl}
+                        attachmentName={a.attachmentName}
+                        attachmentType={a.attachmentType}
+                        altFallback={a.title}
+                      />
 
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#9BA3BE]">
                         <span className="inline-flex items-center gap-1.5">

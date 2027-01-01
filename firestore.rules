@@ -2153,7 +2153,7 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'courseId', 'title', 'message', 'resourceUrl', 'pinned',
-          'attachmentUrl', 'attachmentName', 'attachmentType',
+          'attachmentId', 'attachmentUrl', 'attachmentName', 'attachmentType',
           'authorUid', 'authorName', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
@@ -2161,6 +2161,7 @@ service cloud.firestore {
         && data.message is string && data.message.size() >= 5 && data.message.size() <= 1500
         && isSafeOptionalHttpsUrl(data, 'resourceUrl')
         && isSafeOptionalHttpsUrl(data, 'attachmentUrl')
+        && (!('attachmentId' in data) || (data.attachmentId is string && data.attachmentId.size() <= 128))
         && (!('attachmentName' in data) || (data.attachmentName is string && data.attachmentName.size() <= 180))
         && (!('attachmentType' in data) || (data.attachmentType is string && data.attachmentType in ['', 'pdf', 'image']))
         && data.pinned is bool
@@ -2168,6 +2169,25 @@ service cloud.firestore {
         && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 120
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    function isValidCourseAttachment(data) {
+      return data.keys().hasAll([
+          'courseId', 'uploaderUid', 'fileName', 'mimeType', 'attachmentType',
+          'dataBase64', 'sizeBytes', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'courseId', 'uploaderUid', 'fileName', 'mimeType', 'attachmentType',
+          'dataBase64', 'sizeBytes', 'createdAt'
+        ])
+        && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
+        && isValidId(data.uploaderUid)
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 180
+        && data.mimeType is string && data.mimeType in ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
+        && data.attachmentType is string && data.attachmentType in ['pdf', 'image']
+        && data.dataBase64 is string && data.dataBase64.size() >= 10 && data.dataBase64.size() <= 960000
+        && data.sizeBytes is int && data.sizeBytes > 0 && data.sizeBytes <= 720000
+        && data.createdAt is timestamp;
     }
 
     function isValidOptionalLiveSession(data) {
@@ -2232,11 +2252,26 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly([
           'title', 'message', 'resourceUrl', 'pinned',
-          'attachmentUrl', 'attachmentName', 'attachmentType', 'updatedAt'
+          'attachmentId', 'attachmentUrl', 'attachmentName', 'attachmentType', 'updatedAt'
         ])
         && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
       allow delete: if isVerifiedUser()
         && isValidId(announcementId)
+        && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
+    }
+
+    match /courseAttachments/{attachmentId} {
+      allow get: if isSignedIn() && isValidId(attachmentId);
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(attachmentId)
+        && isValidCourseAttachment(incoming())
+        && incoming().uploaderUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && (isSuperAdmin() || isActiveInstructorForCourse(incoming().courseId));
+      allow update: if false;
+      allow delete: if isVerifiedUser()
+        && isValidId(attachmentId)
         && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
     }
 
