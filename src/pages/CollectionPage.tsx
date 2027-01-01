@@ -98,9 +98,11 @@ import {
   downloadCohortCalendarIcs,
   formatCdmxDayAndTime,
   formatCdmxFullDateTime,
+  getFinalAssessmentUnlockDateIso,
   getModuleClassNumber,
   getModuleNumberFromDocKey,
   getModuleUnlockDateIso,
+  isFinalAssessmentUnlockedAt,
 } from '../config/cohortConfig';
 import type {
   CourseInstructorProfileRecord,
@@ -667,16 +669,21 @@ export function CollectionPage({
       }
 
       if (area === 'PROJECT_EVAL') {
-        const unlocked = cohortClock.isModuleUnlocked(6);
-        const unlockIso = getModuleUnlockDateIso(cohortClock.cohort, 6);
-        const classNumber = cohortClock.cohort.unlockMode === 'on_start' ? 1 : 3;
+        // The final assessment is always a last-week activity, even if modules
+        // were configured to unlock together at the start of the cohort.
+        const unlockIso = getFinalAssessmentUnlockDateIso(cohortClock.cohort);
+        const unlocked = isFinalAssessmentUnlockedAt(
+          cohortClock.cohort,
+          cohortClock.effectiveNowMs
+        );
+        const classNumber = 3;
         return {
           locked: !unlocked,
           moduleNumber: 6,
           classNumber,
           unlockIso,
           unlockShortLabel: formatCdmxDayAndTime(unlockIso),
-          message: `La evaluación final se habilitará el ${formatCdmxFullDateTime(
+          message: `La evaluación final se habilitará durante la última semana, el ${formatCdmxFullDateTime(
             unlockIso
           )} al iniciar la Clase ${classNumber}.`,
         };
@@ -3090,6 +3097,10 @@ export function CollectionPage({
                     completed: Boolean(progress?.completedModules.includes(mod.docKey)),
                   }))}
                   allModulesCompleted={allModulesCompleted}
+                  finalAssessmentUnlocked={!activeAreaLock.locked}
+                  finalUnlockDateLabel={formatCdmxFullDateTime(
+                    getFinalAssessmentUnlockDateIso(cohortClock.cohort)
+                  )}
                   previousFinalScore={progress?.quizScores.EXAMEN_FINAL ?? null}
                   onJumpToModule={(docKey) => handleSelectArea(docKey as StudentViewArea)}
                   onQuizCompleted={handleFinalQuizCompleted}
