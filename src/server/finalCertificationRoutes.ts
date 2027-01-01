@@ -1014,6 +1014,9 @@ export function registerFinalCertificationRoutes(
         return;
       }
 
+      // Do not issue a new certificate from an old/legacy pass before the cohort's final week.
+      if (!requireFinalAssessmentWindow(internalCode, res)) return;
+
       // Strictly require a server-verified passing EXAMEN_FINAL attempt before minting any new certificate
       const verifiedFinalAttempt = await hasPassedFinalAttempt(
         rbac.uid,
