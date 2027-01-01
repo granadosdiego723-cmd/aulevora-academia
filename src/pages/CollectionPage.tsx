@@ -705,8 +705,7 @@ export function CollectionPage({
   const moduleSubtopics = useMemo(() => {
     if (
       !docMarkdown ||
-      activeArea === 'OVERVIEW' ||
-      activeArea === 'PROJECT_EVAL'
+      (!isModuleArea(activeArea) && activeArea !== 'RESOURCES')
     ) {
       return [];
     }
@@ -796,6 +795,7 @@ export function CollectionPage({
     (area: StudentViewArea) => {
       if (area !== activeArea) {
         setActiveSubtopicIdx(0);
+        setActiveOverviewIdx(0);
         setShowActivitiesView(false);
         const nextDocKey =
           area === 'OVERVIEW' ||
@@ -2809,31 +2809,26 @@ export function CollectionPage({
                                 : 'Marcar módulo como completado'}
                             </button>
 
-                            {isModCompleted && allModulesCompleted ? (
+                            {allModulesCompleted || !nextMod ? (
                               <button
                                 type="button"
-                                disabled={progressSaving}
                                 onClick={() => handleSelectArea('PROJECT_EVAL')}
-                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-55"
+                                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer"
                               >
-                                {progressSaving ? (
-                                  <Loader2 className="w-4 h-4 animate-spin" />
-                                ) : (
-                                  <Award className="w-4 h-4" />
-                                )}
-                                {progressSaving ? 'Guardando avance...' : 'Ir a la Evaluación final'}
-                                {!progressSaving && <ArrowRight className="w-4 h-4" />}
+                                <Award className="w-4 h-4" />
+                                Ir a la Evaluación final
+                                <ArrowRight className="w-4 h-4" />
                               </button>
-                            ) : isModCompleted && nextMod ? (
+                            ) : (
                               <button
                                 type="button"
                                 onClick={() => handleSelectArea(nextMod.docKey as StudentViewArea)}
-                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-semibold cursor-pointer"
+                                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-semibold cursor-pointer"
                               >
-                                Continuar al Módulo {nextMod.number}
+                                Ir al Módulo {nextMod.number}
                                 <ArrowRight className="w-4 h-4" />
                               </button>
-                            ) : null}
+                            )}
                           </div>
                         </div>
                       </div>
