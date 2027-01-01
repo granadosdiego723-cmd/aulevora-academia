@@ -1472,7 +1472,7 @@ test('AULEVORA Final Assessment: last-week release is enforced by GET and POST s
       completedModules,
       completedUnits: [],
       visitedUnits: [],
-      quizScores: {},
+      quizScores: { EXAMEN_FINAL: 80 },
       moduleCompletedAt: {},
       lastArea: 'PROJECT_EVAL',
       lastSubtopicIndex: 0,
@@ -1483,6 +1483,7 @@ test('AULEVORA Final Assessment: last-week release is enforced by GET and POST s
       exists: true,
     }),
     readExistingCertificate: async () => null,
+    hasPassedFinalQuizAttempt: async () => true,
     persistFinalQuizAndCertificate: async () => {
       persistCalls += 1;
       return { persisted: true, attemptNumber: persistCalls, certificate: null };
@@ -1516,7 +1517,20 @@ test('AULEVORA Final Assessment: last-week release is enforced by GET and POST s
     assert.equal(earlyPost.status, 403);
     const earlyPostBody = (await earlyPost.json()) as { code?: string };
     assert.equal(earlyPostBody.code, 'FINAL_ASSESSMENT_LOCKED');
-    assert.equal(persistCalls, 0, 'No early request may be persisted');
+
+    // A legacy passing score must not be used to mint a new certificate early.
+    const earlyEnsure = await fetch(`${baseUrl}/api/certificates/ensure`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ courseCode: 'AU-AI-101' }),
+    });
+    assert.equal(earlyEnsure.status, 403);
+    const earlyEnsureBody = (await earlyEnsure.json()) as { code?: string };
+    assert.equal(earlyEnsureBody.code, 'FINAL_ASSESSMENT_LOCKED');
+    assert.equal(persistCalls, 0, 'No early request or certificate may be persisted');
 
     // Exact scheduled opening: the exam becomes available and its result is persisted.
     cohortNow = new Date('2027-01-30T10:00:00-06:00');
