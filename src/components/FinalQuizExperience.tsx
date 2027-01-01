@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { AULEVORA_EASE, AULEVORA_FAST_SPRING } from '../lib/motionSystem';
 import {
@@ -41,6 +41,8 @@ interface FinalQuizExperienceProps {
   courseTitle: string;
   modules: ModuleChecklistItem[];
   allModulesCompleted: boolean;
+  finalAssessmentUnlocked: boolean;
+  finalUnlockDateLabel: string;
   previousFinalScore: number | null;
   onJumpToModule: (docKey: string) => void;
   onQuizCompleted: (scorePercent: number, passed: boolean) => void;
@@ -55,6 +57,8 @@ export function FinalQuizExperience({
   courseTitle,
   modules,
   allModulesCompleted,
+  finalAssessmentUnlocked,
+  finalUnlockDateLabel,
   previousFinalScore,
   onJumpToModule,
   onQuizCompleted,
@@ -73,6 +77,9 @@ export function FinalQuizExperience({
   const [result, setResult] = useState<FinalQuizSubmitResponse | null>(null);
   const [existingCert, setExistingCert] = useState<InstitutionalCertificateDTO | null>(null);
   const [checkingExistingCert, setCheckingExistingCert] = useState(false);
+  const startRequestRef = useRef(false);
+  const submitRequestRef = useRef(false);
+  const courseRequestIdRef = useRef(0);
 
   const goToQuestion = useCallback((nextIndex: number) => {
     setCurrentIdx(nextIndex);
@@ -82,9 +89,14 @@ export function FinalQuizExperience({
   const totalModules = modules.length;
   const pendingModules = modules.filter((m) => !m.completed);
 
-  // Reset state when switching program
+  // Reset state and invalidate pending requests when switching program.
   useEffect(() => {
+    courseRequestIdRef.current += 1;
+    startRequestRef.current = false;
+    submitRequestRef.current = false;
     setStage('intro');
+    setLoadingQuiz(false);
+    setSubmitting(false);
     setQuizData(null);
     setAnswers({});
     setCurrentIdx(0);
@@ -92,6 +104,11 @@ export function FinalQuizExperience({
     setResult(null);
     setErrorMsg(null);
     setExistingCert(null);
+    return () => {
+      courseRequestIdRef.current += 1;
+      startRequestRef.current = false;
+      submitRequestRef.current = false;
+    };
   }, [courseCode]);
 
   // Read-only lookup for an ALREADY-ISSUED certificate ONLY if the student previously passed the final exam.
@@ -125,11 +142,23 @@ export function FinalQuizExperience({
   }, [allModulesCompleted, courseCode, officialCode, previousFinalScore]);
 
   const handleStartQuiz = useCallback(async () => {
+    if (
+      !allModulesCompleted ||
+      !finalAssessmentUnlocked ||
+      startRequestRef.current ||
+      submitRequestRef.current
+    ) {
+      return;
+    }
+
+    startRequestRef.current = true;
+    const requestId = ++courseRequestIdRef.current;
     setLoadingQuiz(true);
     setErrorMsg(null);
     setResult(null);
     try {
       const response = await fetchFinalQuizApi(officialCode);
+      if (requestId !== courseRequestIdRef.current) return;
       if (!response.ok) {
         setErrorMsg(response.error);
         return;
@@ -138,19 +167,25 @@ export function FinalQuizExperience({
       if (response.data.existingCertificate) {
         setExistingCert(response.data.existingCertificate);
       }
+      // A retake starts clean; old answers cannot leak into the new attempt.
       setAnswers({});
       setCurrentIdx(0);
       setStage('taking');
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : 'No se pudo cargar el cuestionario final en este momento.'
-      );
+      if (requestId === courseRequestIdRef.current) {
+        setErrorMsg(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo cargar el cuestionario final en este momento.'
+        );
+      }
     } finally {
-      setLoadingQuiz(false);
+      if (requestId === courseRequestIdRef.current) {
+        startRequestRef.current = false;
+        setLoadingQuiz(false);
+      }
     }
-  }, [officialCode]);
+  }, [officialCode, allModulesCompleted, finalAssessmentUnlocked]);
 
   const handleSelectOption = (questionId: string, key: QuizLetter) => {
     setAnswers((prev) => ({ ...prev, [questionId]: key }));
@@ -158,7 +193,15 @@ export function FinalQuizExperience({
   };
 
   const handleSubmitFinalQuiz = async () => {
-    if (!quizData) return;
+    if (
+      !quizData ||
+      !allModulesCompleted ||
+      !finalAssessmentUnlocked ||
+      submitRequestRef.current ||
+      startRequestRef.current
+    ) {
+      return;
+    }
     const unansweredCount = quizData.questions.filter((q) => !answers[q.id]).length;
     if (unansweredCount > 0) {
       setErrorMsg(
@@ -169,10 +212,19 @@ export function FinalQuizExperience({
       return;
     }
 
+    submitRequestRef.current = true;
+    const requestId = ++courseRequestIdRef.current;
     setSubmitting(true);
     setErrorMsg(null);
     try {
       const res = await submitFinalQuizApi(officialCode, answers);
+      if (requestId !== courseRequestIdRef.current) return;
+      if (!res.persistedToFirestore) {
+        setErrorMsg(
+          'La evaluación fue calificada, pero no pudimos confirmar el guardado de tu resultado. No cierres esta pantalla; vuelve a intentarlo en unos momentos.'
+        );
+        return;
+      }
       setResult(res);
       if (res.certificate) {
         setExistingCert(res.certificate);
@@ -180,13 +232,18 @@ export function FinalQuizExperience({
       setStage('result');
       onQuizCompleted(res.scorePercent, res.passed);
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : 'No se pudo calificar tu cuestionario final. Intenta nuevamente.'
-      );
+      if (requestId === courseRequestIdRef.current) {
+        setErrorMsg(
+          err instanceof Error
+            ? err.message
+            : 'No se pudo calificar tu cuestionario final. Intenta nuevamente.'
+        );
+      }
     } finally {
-      setSubmitting(false);
+      if (requestId === courseRequestIdRef.current) {
+        submitRequestRef.current = false;
+        setSubmitting(false);
+      }
     }
   };
 
@@ -251,6 +308,42 @@ export function FinalQuizExperience({
                 </button>
               ))}
             </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // LOCKED BY COHORT SCHEDULE: The final assessment opens only in the last week.
+  // =========================================================================
+  if (!finalAssessmentUnlocked) {
+    return (
+      <div className="space-y-6">
+        <div className="rounded-2xl bg-[#101426] border border-[#F59E0B]/35 p-6 sm:p-8 space-y-4">
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 rounded-xl bg-[#F59E0B]/15 border border-[#F59E0B]/35 flex items-center justify-center shrink-0">
+              <Lock className="w-5 h-5 text-[#FBBF24]" />
+            </div>
+            <div className="space-y-2">
+              <p className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#FBBF24]">
+                Evaluación final · Disponible en la última semana
+              </p>
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#FFFFFF]">
+                Evaluación final y Constancia institucional
+              </h2>
+              <p className="text-sm text-[#D1D8E8] leading-relaxed">
+                La evaluación final se habilita durante la última semana del programa, después de la tercera sesión. Aunque hayas completado los seis módulos antes, el examen permanecerá bloqueado hasta esa fecha.
+              </p>
+              <p className="text-sm font-semibold text-[#FBBF24]">
+                Apertura programada: {finalUnlockDateLabel}
+              </p>
+            </div>
+          </div>
+          <div className="pt-3 border-t border-[rgba(244,245,250,0.09)]">
+            <p className="text-xs text-[#9BA3BE]">
+              Los seis módulos seguirán guardando tu avance. Cuando llegue la fecha de apertura, podrás iniciar el examen desde esta misma sección.
+            </p>
           </div>
         </div>
       </div>
