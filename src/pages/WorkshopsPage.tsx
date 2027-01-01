@@ -15,16 +15,16 @@ interface WorkshopsPageProps {
 
 export function WorkshopsPage({ onNavigate }: WorkshopsPageProps) {
   const whatsappUrl = buildWhatsAppUrl(
-    'Hola, quiero recibir información sobre los 13 programas oficiales 100 % asíncronos de AULEVORA ($250 MXN).'
+    'Hola, quiero recibir información sobre los cursos de AULEVORA en modalidad de 3 sábados ($250 MXN).'
   );
 
   return (
     <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-14 space-y-12">
-      {/* Official Asynchronous Model Banner */}
+      {/* Official 3-Saturday Guided Model Banner */}
       <section className="relative rounded-2xl overflow-hidden hairline-border group">
         <EditorialImageFrame
           src={EDITORIAL_IMAGES.workshopsAuditorium}
-          alt="AULEVORA — Academia Digital, formación 100 % asíncrona"
+          alt="AULEVORA — Academia Digital, formato guiado de 3 sábados"
           title="AULEVORA — Academia Digital"
           accentHex="#3B82F6"
           priority
@@ -34,18 +34,17 @@ export function WorkshopsPage({ onNavigate }: WorkshopsPageProps) {
         <div className="absolute inset-0 flex items-end p-6 sm:p-10 lg:p-12">
           <div className="space-y-4 max-w-3xl">
             <p className="font-mono-tabular text-xs text-[#60A5FA]">
-              AULEVORA — ACADEMIA DIGITAL · MODALIDAD EXCLUSIVA 100 % ASÍNCRONA
+              MODALIDAD GUIADA · 3 SÁBADOS EN VIVO (2 MÓDULOS POR SÁBADO)
             </p>
             <h1
               className="font-display font-bold tracking-tight text-[#FFFFFF] leading-[1.06]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.3rem)' }}
             >
-              No impartimos talleres ni sesiones en vivo
+              Programas guiados durante 3 sábados con respaldo en plataforma
             </h1>
             <p className="text-sm sm:text-base text-[#E5E7EB] max-w-2xl leading-relaxed">
-              Toda la oferta vigente de AULEVORA se concentra exclusivamente en nuestros{' '}
-              <strong>{COURSES.length} programas oficiales 100 % asíncronos ($250 MXN cada uno)</strong>,
-              diseñados para estudiar a tu propio ritmo sin horarios fijos.
+              Toda la oferta vigente de AULEVORA ({COURSES.length} programas oficiales de{' '}
+              <strong>$250 MXN cada uno</strong>) se cursa en 3 sábados consecutivos (2 módulos por sábado) con respaldo completo de materiales en plataforma.
             </p>
           </div>
         </div>
@@ -55,13 +54,13 @@ export function WorkshopsPage({ onNavigate }: WorkshopsPageProps) {
         <div className="lg:col-span-7 space-y-4">
           <div className="inline-flex items-center gap-2 text-xs font-mono-tabular text-[#60A5FA]">
             <Clock className="w-4 h-4" />
-            Sin convocatorias ni formularios de talleres externos
+            3 Sábados consecutivos · Fecha de inicio al confirmar tu pago
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FFFFFF]">
-            Explora los 13 programas activos disponibles hoy
+            Inscríbete y conoce tu fecha de inicio dentro del curso
           </h2>
           <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
-            Cada programa incluye temario modular completo (5 a 6 módulos), ejemplos prácticos, actividades opcionales y evaluación final calificada por el servidor, con acceso directo en AULEVORA CAMPUS al confirmar tu pago de $250 MXN.
+            Al confirmar tu pago ($250 MXN) se habilita tu programa, verás tu fecha de inicio exacta y accedes de inmediato al Módulo 0 de preparación previa; los 6 módulos, presentaciones PDF, flashcards y evaluación final se desbloquean automáticamente al arrancar tus clases.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             {onNavigate && (

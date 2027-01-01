@@ -47,7 +47,7 @@ export function SchoolsPage({
             className="font-display font-bold tracking-tight nexus-neon-heading max-w-4xl leading-[1.06] text-[clamp(2.35rem,4.4vw,3.85rem)]"
           />
           <p className="text-sm sm:text-base text-[#9BA3BE] max-w-3xl leading-relaxed">
-            Nuestra oferta reúne {COURSES.length} programas oficiales 100 % asíncronos de AULEVORA distribuidos en cinco áreas de formación, con precio individual de $250 MXN por programa y aprendizaje práctico paso a paso.
+            Nuestra oferta reúne {COURSES.length} programas guiados durante 3 sábados (2 módulos por sábado) distribuidos en cinco áreas de formación, con respaldo completo en plataforma por $250 MXN cada uno. Al confirmar tu pago verás tu fecha de inicio dentro del curso.
           </p>
 
           {/* Quick School Anchor Strip */}

@@ -130,6 +130,24 @@ interface ParsedReference {
   url?: string;
 }
 
+interface ParsedTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
+interface ParsedStepGuide {
+  lessonLabel: string;
+  title: string;
+  steps: string[];
+}
+
+interface ParsedDeepDive {
+  lessonLabel: string;
+  title: string;
+  text: string;
+}
+
 interface ParsedLesson {
   numberLabel: string;
   title: string;
@@ -138,10 +156,12 @@ interface ParsedLesson {
   conceptBullets: Array<{ term: string; detail: string }>;
   examples: string[];
   applications: string[];
+  deepDives: ParsedDeepDive[];
+  stepGuides: ParsedStepGuide[];
   commonErrors: Array<{ myth: string; reality: string }>;
   summaryPoints: string[];
   references: ParsedReference[];
-  markdownTables: Array<{ headers: string[]; rows: string[][] }>;
+  markdownTables: ParsedTable[];
 }
 
 interface ParsedModule {
@@ -299,14 +319,16 @@ function cleanText(input: string): string {
 
 function cleanQuotedStatement(input: string): string {
   let s = cleanText(input);
-  // Strip outer quotes, stray quotes right before/after terminal punctuation, and leading punctuation
-  for (let pass = 0; pass < 3; pass++) {
-    s = s
-      .replace(/^[\s"'«»“”.,:;–—-]+/, '')
-      .replace(/[\s"'«»“”:;–—-]+$/, '')
-      .replace(/([.!?])["'«»“”]+$/g, '$1')
-      .replace(/["'«»“”]+([.!?])$/g, '$1')
-      .trim();
+  // Strip outer wrapping quotes (only when balanced on both ends) and stray punctuation
+  s = s.replace(/^[\s.,:;–—-]+/, '').replace(/[\s:;–—-]+$/, '').trim();
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith('«') && s.endsWith('»'))) {
+    s = s.slice(1, -1).trim();
+  }
+  // If an odd/unbalanced quote remains at either edge, trim only that orphan quote
+  const quoteCount = (s.match(/"/g) || []).length;
+  if (quoteCount % 2 === 1) {
+    if (s.startsWith('"')) s = s.slice(1).trim();
+    else if (s.endsWith('"')) s = s.slice(0, -1).trim();
   }
   // Capitalize the first alphabetical character (preserving leading ¿ or ¡)
   s = s.replace(/^([¿¡]?)([a-záéíóúñü])/, (_, prefix: string, ch: string) => prefix + ch.toUpperCase());
@@ -315,7 +337,7 @@ function cleanQuotedStatement(input: string): string {
 
 /**
  * Splits Spanish prose into complete sentences without breaking common abbreviations,
- * initials, decimals, or URLs.
+ * initials, numbered inline steps (1. / 2. / 3.), decimals, or URLs.
  */
 function splitIntoCompleteSentences(text: string): string[] {
   const clean = cleanText(text);
@@ -326,6 +348,8 @@ function splitIntoCompleteSentences(text: string): string[] {
     .replace(/https?:\/\/[^\s)]+/g, (m) => m.replace(/\./g, '__DOT__'))
     // Protect decimal numbers (e.g. 2.5, 4.0)
     .replace(/(\d)\.(\d)/g, '$1__DOT__$2')
+    // Protect inline numbered steps (e.g. "1. Planificación:", "3. Revisión:") so we never leave dangling "3."
+    .replace(/(?:^|\s)(\d{1,2})\.(?=\s+[A-ZÁÉÍÓÚÑ¿¡])/g, (m) => m.replace(/\./g, '__DOT__'))
     // Protect common Spanish/academic abbreviations & initials
     .replace(
       /\b(p\.\s*ej|ej|etc|art|arts|núm|num|cap|ed|vol|pp|Dr|Dra|Sr|Sra|Prof|Lic|Ing|vs|aprox|fig|c|a\.\s*C|d\.\s*C|EE\.\s*UU|U\.\s*S|et\s+al)\./gi,
@@ -337,7 +361,7 @@ function splitIntoCompleteSentences(text: string): string[] {
   const rawParts = protectedText
     .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«"(\d])/)
     .map((s) => s.replace(/__DOT__/g, '.').trim())
-    .filter((s) => s.length > 0);
+    .filter((s) => s.length > 0 && !/^\d{1,2}\.$/.test(s));
 
   return rawParts.length > 0 ? rawParts : [clean];
 }
@@ -347,14 +371,12 @@ function splitIntoCompleteSentences(text: string): string[] {
  * NEVER cutting mid-sentence or appending "...".
  */
 function fitCompleteSentences(text: string, targetChars: number): string {
-  const clean = cleanText(text);
+  const clean = cleanText(text).replace(/\s+\d{1,2}\.$/, '').trim();
   if (!clean) return '';
   if (clean.length <= targetChars) return clean;
 
   const sentences = splitIntoCompleteSentences(clean);
   if (sentences.length <= 1) {
-    // Keep the entire first sentence intact so we NEVER cut mid-sentence;
-    // the auto-fit text renderer will gently scale font size if needed.
     return clean;
   }
 
@@ -367,7 +389,7 @@ function fitCompleteSentences(text: string, targetChars: number): string {
       break;
     }
   }
-  return acc;
+  return acc.replace(/\s+\d{1,2}\.$/, '').trim();
 }
 
 function ensureTerminalPunctuation(text: string): string {
@@ -567,173 +589,428 @@ function deduplicateReferences(refs: ParsedReference[]): ParsedReference[] {
   return out;
 }
 
-function parseLessonBlock(rawBlock: string, fallbackIndex: number): ParsedLesson {
-  const headerMatch = rawBlock.match(/^###\s+Lecci[óo]n\s+([\d.]+)\s*[:—-]?\s*(.+)$/im);
-  const numberLabel = headerMatch ? `Lección ${headerMatch[1]}` : `Lección ${fallbackIndex}`;
-  const rawTitle = headerMatch ? cleanText(headerMatch[2]) : `Tema central ${fallbackIndex}`;
+function extractTermBulletsFromBlock(block: string): Array<{ term: string; detail: string }> {
+  const results: Array<{ term: string; detail: string }> = [];
+  const seen = new Set<string>();
 
-  const sec2 = extractSection(rawBlock, /^####\s*2\.\s*[^\n]+$/im, /^####\s*3\./im);
-  const sec3 = extractSection(rawBlock, /^####\s*3\.\s*[^\n]+$/im, /^####\s*4\./im);
-  const sec4 = extractSection(rawBlock, /^####\s*4\.\s*[^\n]+$/im, /^####\s*5\./im);
-  const sec5 = extractSection(rawBlock, /^####\s*5\.\s*[^\n]+$/im, /^####\s*6\./im);
-  const sec6 = extractSection(rawBlock, /^####\s*6\.\s*[^\n]+$/im, /^####\s*7\./im);
-  const sec7 = extractSection(rawBlock, /^####\s*7\.\s*[^\n]+$/im, /^####\s*8\./im);
-  const sec8 = extractSection(rawBlock, /^####\s*8\.\s*[^\n]+$/im, /^####\s*9\./im);
-  const sec9 = extractSection(rawBlock, /^####\s*9\.\s*[^\n]+$/im, /$/);
-
-  const conceptBullets: Array<{ term: string; detail: string }> = [];
-  for (const line of sec4.split(/\r?\n/)) {
-    const m = line.match(/^\s*(?:[-*]|\d+\.)\s+\*\*([^*:]+):?\*\*:?\s*(.+)$/);
-    if (m) {
-      const term = cleanText(m[1]).replace(/:$/, '');
-      const rawDetail = cleanText(m[2]);
-      // Skip subheading lead-in lines like "**Las cinco zonas...** (verificadas en ...):"
-      if (/^\([^)]+\):?$/.test(rawDetail) || rawDetail.endsWith(':')) continue;
-      const detail = rawDetail.replace(/^([¿¡]?)([a-záéíóúñü])/, (_, p: string, c: string) => p + c.toUpperCase());
-      if (term.length >= 2 && detail.length >= 12) {
-        conceptBullets.push({ term, detail });
-      }
-    }
-  }
-  if (conceptBullets.length === 0) {
-    for (const b of extractBullets(sec4)) {
-      const colonIdx = b.indexOf(':');
-      if (colonIdx > 2 && colonIdx < 65) {
-        conceptBullets.push({
-          term: b.slice(0, colonIdx).trim(),
-          detail: b.slice(colonIdx + 1).trim(),
-        });
-      } else {
-        conceptBullets.push({ term: 'Concepto clave', detail: b });
-      }
-    }
-  }
-  // Remove bare formula/heading lead-in bullets whose detail merely repeats a title without definition
-  const cleanedConceptBullets = conceptBullets.filter(
-    (c) =>
-      !(
-        c.term === 'Concepto clave' &&
-        /^F[oó]rmula\s+\d+\s*[—–-]/i.test(c.detail)
-      ) &&
-      !/^F[oó]rmula\s+\d+\s*[—–-]/i.test(c.term) &&
-      !(c.term === 'Concepto clave' && /^F[oó]rmula\b/i.test(c.detail)) &&
-      c.detail.length >= 16
-  );
-
-  const commonErrors: Array<{ myth: string; reality: string }> = [];
-  const sec6Heading = rawBlock.match(/^####\s*6\.\s*([^\n]+)$/im)?.[1] ?? '';
-  const errorSectionText = /errores\s+frecuentes|confusiones|mitos/i.test(sec6Heading) ? sec6 : sec7;
-  for (const rawBullet of extractBullets(errorSectionText)) {
-    const clean = rawBullet.replace(/^(?:Confusi[oó]n|Error(?:\s+frecuente)?|Mito)\s*\d*\s*:\s*/i, '');
-    const splitMatch = clean.match(
-      /^(.+?)(?:Realidad\s*:|En cambio\s*:|Criterio recomendado\s*:|Soluci[oó]n\s*:|Correcci[oó]n\s*:|Enfoque correcto\s*:)(.+)$/i
+  const pushTerm = (rawTerm: string, rawDetail: string) => {
+    const term = cleanText(rawTerm).replace(/:$/, '').trim();
+    const cleanedDetail = cleanText(rawDetail);
+    if (!term || term.length < 2 || term.length > 90) return;
+    if (/^\([^)]+\):?$/.test(cleanedDetail) || cleanedDetail.endsWith(':')) return;
+    if (/^F[oó]rmula\s+\d+\s*[—–-]/i.test(term)) return;
+    if (cleanedDetail.length < 18) return;
+    const detail = cleanedDetail.replace(
+      /^([¿¡]?)([a-záéíóúñü])/,
+      (_, p: string, c: string) => p + c.toUpperCase()
     );
-    if (splitMatch) {
-      commonErrors.push({
-        myth: cleanQuotedStatement(splitMatch[1]),
-        reality: cleanQuotedStatement(splitMatch[2]),
-      });
-    } else {
-      const sep = clean.indexOf(':');
-      if (sep > 6 && sep < 120) {
-        commonErrors.push({
-          myth: cleanQuotedStatement(clean.slice(0, sep)),
-          reality: cleanQuotedStatement(clean.slice(sep + 1)),
-        });
-      } else if (clean.length > 20) {
-        commonErrors.push({
-          myth: cleanQuotedStatement(clean),
-          reality: 'Aplicar verificación paso a paso y el criterio metodológico estructurado del módulo.',
-        });
-      }
+    const key = term
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 26);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    results.push({ term, detail });
+  };
+
+  for (const line of block.split(/\r?\n/)) {
+    // Handles: - **Term (*English*):** detail  OR  1. **Term**: detail
+    const boldMatch = line.match(/^\s*(?:[-*]|\d+\.)\s+\*\*([^*\n]+?)\*\*\s*:?\s*(.+)$/);
+    if (boldMatch) {
+      pushTerm(boldMatch[1], boldMatch[2]);
+      continue;
+    }
+    // Handles: - Term: detail
+    const plainBullet = line.match(/^\s*(?:[-*]|\d+\.)\s+([^:\n]{3,68}):\s+(.+)$/);
+    if (plainBullet && !/^https?$/i.test(plainBullet[1].trim())) {
+      pushTerm(plainBullet[1], plainBullet[2]);
     }
   }
 
-  const sec5NoCode = sec5.replace(
-    /```[\s\S]*?```/g,
-    'Incluye código HTML/CSS/JS funcional completo en la lección digital del campus.'
+  return results;
+}
+
+function splitLessonSubsections(rawBlock: string): Array<{ heading: string; body: string }> {
+  const matches = [...rawBlock.matchAll(/^####\s+([^\n]+)$/gm)];
+  const sections: Array<{ heading: string; body: string }> = [];
+  for (let i = 0; i < matches.length; i++) {
+    const start = (matches[i].index ?? 0) + matches[i][0].length;
+    const end = i + 1 < matches.length ? (matches[i + 1].index ?? rawBlock.length) : rawBlock.length;
+    sections.push({
+      heading: cleanText(matches[i][1]),
+      body: rawBlock.slice(start, end).trim(),
+    });
+  }
+  return sections;
+}
+
+function sanitizeCodeBlocksForSlides(block: string): string {
+  return block.replace(/```[^\n]*\n([\s\S]*?)```/g, (_, inner: string) => {
+    const usefulLines = inner
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l.length > 8 && !/^[{}\[\]<>\/;]+$/.test(l))
+      .slice(0, 2);
+    if (usefulLines.length > 0 && !/<html|function\s*\(|const\s+\w+\s*=/i.test(inner)) {
+      return `Plantilla práctica: ${cleanText(usefulLines.join(' · '))}`;
+    }
+    return 'Incluye plantilla práctica estructurada en la lección digital del campus.';
+  });
+}
+
+function parseErrorBullet(rawBullet: string): { myth: string; reality: string } | null {
+  const clean = cleanText(rawBullet).replace(
+    /^(?:Confusi[oó]n|Error(?:\s+frecuente)?|Mito)\s*\d*\s*[:—–-]\s*/i,
+    ''
   );
-  const examples = extractBullets(sec5NoCode)
-    .map((e) => e.replace(/^\(Ejemplo did[aá]ctico\)\s*/i, '').trim())
-    .filter((e) => e.length > 15);
-  if (examples.length === 0) {
-    examples.push(...extractParagraphs(sec5NoCode).slice(0, 2));
+  if (clean.length < 18) return null;
+
+  const splitMatch = clean.match(
+    /^(.+?)(?:Realidad\s*:|En cambio\s*:|Criterio recomendado\s*:|Soluci[oó]n\s*:|Correcci[oó]n\s*:|C[oó]mo evitarlo\s*:|Enfoque correcto\s*:|Pr[aá]ctica recomendada\s*:)(.+)$/i
+  );
+  if (splitMatch) {
+    return {
+      myth: cleanQuotedStatement(splitMatch[1]),
+      reality: cleanQuotedStatement(splitMatch[2]),
+    };
   }
 
-  const applications = extractBullets(sec6).filter((e) => e.length > 15);
-  if (applications.length === 0) {
-    applications.push(...extractParagraphs(sec6).slice(0, 2));
+  const arrowMatch = clean.match(/^(.+?)\s*(?:->|—)\s*(.+)$/);
+  if (arrowMatch && arrowMatch[1].length >= 12 && arrowMatch[2].length >= 16) {
+    return {
+      myth: cleanQuotedStatement(arrowMatch[1]),
+      reality: cleanQuotedStatement(arrowMatch[2]),
+    };
   }
 
-  const summaryPoints = extractBullets(sec8);
-  const references: ParsedReference[] = [];
-  for (const line of sec9.split(/\r?\n/)) {
-    if (/^\s*(?:[-*]|\d+\.)\s+/.test(line)) {
-      const parsed = parseRawReferenceLine(line);
-      if (parsed) references.push(parsed);
+  const sep = clean.indexOf(':');
+  if (sep > 8 && sep < 130 && clean.length - sep > 18) {
+    return {
+      myth: cleanQuotedStatement(clean.slice(0, sep)),
+      reality: cleanQuotedStatement(clean.slice(sep + 1)),
+    };
+  }
+
+  const sentences = splitIntoCompleteSentences(clean);
+  if (sentences.length >= 2) {
+    return {
+      myth: cleanQuotedStatement(sentences[0]),
+      reality: cleanQuotedStatement(sentences.slice(1).join(' ')),
+    };
+  }
+
+  return null;
+}
+
+function parseLessonBlock(rawBlock: string, fallbackIndex: number): ParsedLesson {
+  const headerLine = rawBlock.match(/^###\s+Lecci[óo]n\s+([\d.]+)(?:\s*[:—-]\s*(.+))?$/im);
+  const numberLabel = headerLine ? `Lección ${headerLine[1]}` : `Lección ${fallbackIndex}`;
+  const inlineTitle = headerLine?.[2] ? cleanText(headerLine[2]) : '';
+
+  const subsections = splitLessonSubsections(rawBlock);
+  const findBodies = (pattern: RegExp) =>
+    subsections.filter((s) => pattern.test(s.heading));
+
+  // 1. Title: prefer inline title, else extract from "#### 1. Título" (fixes NX-DS-101!)
+  const titleSection = findBodies(/^(?:\d+\.\s*)?t[ií]tulo\b/i)[0];
+  const sectionTitleText = titleSection
+    ? cleanText(titleSection.body.split(/\r?\n/).find((l) => l.trim().length > 3) || '')
+    : '';
+  const rawTitle = inlineTitle || sectionTitleText || `Unidad temática ${fallbackIndex}`;
+
+  // 2. Objective: matches Objetivo / Propósito de la unidad
+  const objSection = findBodies(/objetivo|prop[oó]sito/i)[0];
+
+  // 3. Explanation: matches Explicación conceptual / Desarrollo conceptual / Concepto y fundamento técnico
+  const expSections = findBodies(
+    /explicaci[oó]n\s+conceptual|desarrollo\s+conceptual|concepto\s+y\s+fundamento/i
+  );
+  const explanationParagraphs: string[] = [];
+  for (const s of expSections) {
+    explanationParagraphs.push(...extractParagraphs(sanitizeCodeBlocksForSlides(s.body)));
+  }
+
+  // 4. Key Concepts: from Desarrollo de los conceptos / Conceptos clave / Terminología + bold bullets in explanation
+  const conceptSections = findBodies(
+    /desarrollo\s+de\s+los\s+conceptos|conceptos\s+clave|terminolog[ií]a/i
+  );
+  const conceptBullets: Array<{ term: string; detail: string }> = [];
+  const seenTerms = new Set<string>();
+  const addConcept = (c: { term: string; detail: string }) => {
+    const key = c.term
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 26);
+    if (!key || seenTerms.has(key)) return;
+    seenTerms.add(key);
+    conceptBullets.push(c);
+  };
+
+  for (const s of conceptSections) {
+    for (const c of extractTermBulletsFromBlock(s.body)) {
+      addConcept(c);
     }
-  }
-
-  const bodyWithoutCode = rawBlock
-    .replace(/^###\s+[^\n]+\n?/m, '')
-    .replace(/```[\s\S]*?```/g, '')
-    .trim();
-
-  const fallbackParagraphs = extractParagraphs(bodyWithoutCode);
-  const fallbackConcepts: Array<{ term: string; detail: string }> = [];
-  if (cleanedConceptBullets.length === 0 && conceptBullets.length === 0) {
-    for (const line of bodyWithoutCode.split(/\r?\n/)) {
-      const m = line.match(/^\s*(?:[-*]|\d+\.)\s+\*\*([^*:]+):?\*\*:?\s*(.+)$/);
-      if (m) {
-        const term = cleanText(m[1]).replace(/:$/, '');
-        const detail = cleanText(m[2]);
-        if (term.length >= 2 && detail.length >= 12) {
-          fallbackConcepts.push({ term, detail });
+    // Also harvest conceptual rows from any 2+ column table inside Conceptos (e.g. NX-TK-101!)
+    for (const tbl of extractMarkdownTables(s.body)) {
+      for (const row of tbl.rows) {
+        if (row.length >= 2 && row[0].length >= 2 && row[0].length <= 60) {
+          const detail = row.slice(1).filter(Boolean).join(' · ');
+          if (detail.length >= 22) {
+            addConcept({ term: row[0], detail });
+          }
         }
       }
     }
   }
+  // Also harvest structured term bullets inside Explanation (e.g. NX-LR-101, NX-AC-101 M4-M6)
+  for (const s of expSections) {
+    for (const c of extractTermBulletsFromBlock(s.body)) {
+      addConcept(c);
+    }
+  }
 
-  const fallbackErrors: Array<{ myth: string; reality: string }> = [];
-  if (commonErrors.length === 0) {
-    const errBlock = extractSection(bodyWithoutCode, /^####\s*Soluci[oó]n a los 3 errores[^\n]*$/im, /^####\s+/im);
-    if (errBlock) {
-      const errMatches = [...errBlock.matchAll(/^\d+\.\s+\*\*Error:\s*([^*]+)\*\*\s*\n([\s\S]*?)(?=^\d+\.\s+\*\*Error:|$)/gim)];
-      for (const em of errMatches) {
-        const myth = cleanQuotedStatement(em[1]);
-        const solMatch = em[2].match(/\*Soluci[oó]n:\*\s*(.+)/i);
-        const reality = cleanQuotedStatement(solMatch ? solMatch[1] : em[2]);
-        if (myth && reality) fallbackErrors.push({ myth, reality });
+  // 5. Examples: matches Ejemplos concretos / Ejemplo concreto / Ejemplos ilustrativos
+  // Preserves complete scenario + concrete resolution (including sub-bullets under ##### Ejemplo headings!)
+  const exampleSections = findBodies(/ejemplos?\s+(concretos?|ilustrativos?)|^5\.\s*ejemplo/i);
+  const examples: string[] = [];
+  for (const s of exampleSections) {
+    const cleanedBody = sanitizeCodeBlocksForSlides(s.body);
+    // Check if the example section is organized into sub-blocks (##### Ejemplo ... or **Ejemplo ...**)
+    const subBlocks = cleanedBody
+      .split(/(?=^#{5,6}\s+|^\*\*Ejemplo\b)/im)
+      .map((chunk) => chunk.trim())
+      .filter((chunk) => chunk.length > 20);
+
+    if (subBlocks.length > 0 && /^#{5,6}\s+|^\*\*Ejemplo\b/i.test(subBlocks[0])) {
+      for (const chunk of subBlocks.slice(0, 2)) {
+        const lines = chunk.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const rawHeading = cleanText(lines[0] || '')
+          .replace(/^Ejemplo\s+(?:did[aá]ctico|pr[aá]ctico|concreto)?\s*\d*\s*[:—–-]\s*/i, '')
+          .replace(/:$/, '');
+        const rest = lines.slice(1).join('\n');
+        const paras = extractParagraphs(rest);
+        const bullets = extractBullets(rest)
+          .map((b) => ensureTerminalPunctuation(b))
+          .slice(0, 3);
+        const bodyParts = [
+          ...paras.slice(0, 1).map((p) => ensureTerminalPunctuation(p)),
+          ...bullets,
+        ].filter(Boolean);
+        const combined =
+          rawHeading && bodyParts.length > 0
+            ? `${rawHeading}: ${bodyParts.join(' ')}`
+            : bodyParts.join(' ') || rawHeading;
+        if (combined.length > 24) examples.push(combined);
+      }
+    } else {
+      const paras = extractParagraphs(cleanedBody);
+      const bullets = extractBullets(cleanedBody)
+        .map((e) => e.replace(/^\(Ejemplo did[aá]ctico\)\s*/i, '').trim())
+        .filter((e) => e.length > 20);
+      if (paras.length > 0 && bullets.length > 0 && paras[0].length < 150) {
+        // Combine lead-in line + first 3 bullets so the concrete example is self-contained!
+        examples.push(
+          `${ensureTerminalPunctuation(paras[0])} ${bullets
+            .slice(0, 3)
+            .map((b) => ensureTerminalPunctuation(b))
+            .join(' ')}`
+        );
+      } else if (bullets.length > 0) {
+        examples.push(...bullets);
+      } else {
+        examples.push(...paras.slice(0, 2));
       }
     }
   }
 
-  const fallbackChecklist = extractSection(bodyWithoutCode, /^####\s*Checklist de avance[^\n]*$/im, /^####\s+|$/im);
-  const fallbackSummary =
-    summaryPoints.length > 0
-      ? summaryPoints
-      : extractBullets(fallbackChecklist).map((b) => b.replace(/^\[[ xX]?\]\s*/, '').trim());
+  // 6. Applied Deep-Dives: Profundización aplicada / Mini-caso de contraste
+  const deepDiveSections = findBodies(/profundizaci[oó]n\s+aplicada|mini-caso/i);
+  const deepDives: ParsedDeepDive[] = [];
+  for (const s of deepDiveSections) {
+    const cleanedTitle = s.heading
+      .replace(/^(?:\d+\.\s*)?(?:Profundizaci[oó]n\s+aplicada|Mini-caso(?:\s+de\s+contraste)?)\s*[:—–-]?\s*/i, '')
+      .trim();
+    const cleanedBody = sanitizeCodeBlocksForSlides(s.body);
+    const paras = extractParagraphs(cleanedBody);
+    const bullets = extractBullets(cleanedBody);
+    const combined = paras.length > 0 ? paras.join(' ') : bullets.join(' ');
+    if (combined.length >= 30) {
+      deepDives.push({
+        lessonLabel: numberLabel,
+        title: cleanedTitle || rawTitle,
+        text: combined,
+      });
+    }
+    // Harvest any rich term bullets inside Profundización if conceptBullets is thin
+    if (conceptBullets.length < 3) {
+      for (const c of extractTermBulletsFromBlock(s.body)) {
+        addConcept(c);
+      }
+    }
+  }
 
-  const finalExplanation = extractParagraphs(sec3);
-  const finalConcepts =
-    cleanedConceptBullets.length > 0
-      ? cleanedConceptBullets
-      : conceptBullets.length > 0
-        ? conceptBullets
-        : fallbackConcepts;
+  // 7. Step-by-Step Practical Guides: Análisis paso a paso
+  const stepSections = findBodies(/an[aá]lisis\s+paso\s+a\s+paso/i);
+  const stepGuides: ParsedStepGuide[] = [];
+  for (const s of stepSections) {
+    const cleanedTitle = s.heading
+      .replace(/^(?:\d+\.\s*)?An[aá]lisis\s+paso\s+a\s+paso(?:\s+en\s+la\s+pr[aá]ctica)?\s*[:—–-]?\s*/i, '')
+      .trim();
+    const cleanedBody = sanitizeCodeBlocksForSlides(s.body);
+    const steps = extractBullets(cleanedBody).filter((st) => st.length >= 16);
+    if (steps.length >= 2) {
+      stepGuides.push({
+        lessonLabel: numberLabel,
+        title: cleanedTitle || `Aplicación paso a paso (${numberLabel})`,
+        steps: steps.slice(0, 4),
+      });
+    } else {
+      const paras = extractParagraphs(cleanedBody);
+      if (paras.length > 0) {
+        stepGuides.push({
+          lessonLabel: numberLabel,
+          title: cleanedTitle || `Aplicación paso a paso (${numberLabel})`,
+          steps: splitIntoCompleteSentences(paras.join(' ')).slice(0, 4),
+        });
+      }
+    }
+  }
+
+  // 8. Real-world Applications (NEVER pulls Errores frecuentes!)
+  const appSections = findBodies(/aplicaciones?\s+en\s+situaciones|aplicaci[oó]n\s+pr[aá]ctica/i);
+  const applications: string[] = [];
+  for (const s of appSections) {
+    const cleanedBody = sanitizeCodeBlocksForSlides(s.body);
+    const bullets = extractBullets(cleanedBody).filter((b) => b.length > 20);
+    if (bullets.length > 0) {
+      applications.push(...bullets);
+    } else {
+      applications.push(...extractParagraphs(cleanedBody).slice(0, 2));
+    }
+  }
+  // If the course uses Profundización aplicada instead of a separate Aplicaciones heading, use real deep-dives!
+  if (applications.length === 0 && deepDives.length > 0) {
+    for (const dd of deepDives) {
+      applications.push(`${dd.title}: ${dd.text}`);
+    }
+  }
+  if (applications.length === 0 && stepGuides.length > 0) {
+    for (const sg of stepGuides) {
+      applications.push(`${sg.title}: ${sg.steps.slice(0, 2).join(' ')}`);
+    }
+  }
+
+  // 9. Common Errors / Myths vs Reality
+  const errorSections = findBodies(/errores?\s+frecuentes|confusiones|mitos/i);
+  const commonErrors: Array<{ myth: string; reality: string }> = [];
+  for (const s of errorSections) {
+    for (const rawBullet of extractBullets(s.body)) {
+      const parsedErr = parseErrorBullet(rawBullet);
+      if (parsedErr) commonErrors.push(parsedErr);
+    }
+    if (commonErrors.length === 0) {
+      const errMatches = [
+        ...s.body.matchAll(
+          /^\d+\.\s+\*\*Error:\s*([^*]+)\*\*\s*\n([\s\S]*?)(?=^\d+\.\s+\*\*Error:|$)/gim
+        ),
+      ];
+      for (const em of errMatches) {
+        const myth = cleanQuotedStatement(em[1]);
+        const solMatch = em[2].match(/\*Soluci[oó]n:\*\s*(.+)/i);
+        const reality = cleanQuotedStatement(solMatch ? solMatch[1] : em[2]);
+        if (myth && reality) commonErrors.push({ myth, reality });
+      }
+    }
+  }
+
+  // 10. Summary / Essential Ideas (handles both #### 7. Resumen and #### 8. Resumen and Síntesis y puente!)
+  const summarySections = findBodies(
+    /resumen\s+(?:de\s+ideas|de\s+la\s+lecci[oó]n)|s[ií]ntesis\s+y\s+puente|ideas\s+esenciales|checklist\s+de\s+avance/i
+  );
+  const summaryPoints: string[] = [];
+  for (const s of summarySections) {
+    const bullets = extractBullets(s.body).map((b) => b.replace(/^\[[ xX]?\]\s*/, '').trim());
+    if (bullets.length > 0) {
+      summaryPoints.push(...bullets);
+    } else {
+      summaryPoints.push(...extractParagraphs(s.body).slice(0, 2));
+    }
+  }
+
+  // 11. References
+  const refSections = findBodies(/referencias/i);
+  const references: ParsedReference[] = [];
+  for (const s of refSections) {
+    for (const line of s.body.split(/\r?\n/)) {
+      if (/^\s*(?:[-*]|\d+\.)\s+/.test(line)) {
+        const parsed = parseRawReferenceLine(line);
+        if (parsed) references.push(parsed);
+      }
+    }
+  }
+
+  // 12. Decision Matrix & Markdown Tables (preferring Matriz comparativa first!)
+  const markdownTables: ParsedTable[] = [];
+  const matrixSections = findBodies(/matriz\s+(?:comparativa|de\s+dise[ñn]o)|cuadro\s+comparativo/i);
+  for (const s of matrixSections) {
+    const caption = s.heading
+      .replace(/^(?:\d+\.\s*)?Matriz\s+comparativa(?:\s+y\s+criterios\s+de\s+decisi[oó]n)?\s*[:—–-]?\s*/i, '')
+      .trim();
+    for (const tbl of extractMarkdownTables(s.body)) {
+      markdownTables.push({
+        caption: caption || s.heading,
+        headers: tbl.headers,
+        rows: tbl.rows,
+      });
+    }
+  }
+  for (const s of subsections) {
+    if (matrixSections.includes(s)) continue;
+    for (const tbl of extractMarkdownTables(s.body)) {
+      markdownTables.push({
+        caption: s.heading.replace(/^\d+\.\s*/, ''),
+        headers: tbl.headers,
+        rows: tbl.rows,
+      });
+    }
+  }
+
+  // Fallbacks if a lesson uses non-standard formatting
+  const bodyWithoutCode = sanitizeCodeBlocksForSlides(
+    rawBlock.replace(/^###\s+[^\n]+\n?/m, '').trim()
+  );
+  const fallbackParagraphs = extractParagraphs(bodyWithoutCode);
+  const finalExplanation =
+    explanationParagraphs.length > 0 ? explanationParagraphs : fallbackParagraphs;
+  const finalObjective = cleanText(
+    objSection?.body.split(/\n\s*\n/)[0] ||
+      splitIntoCompleteSentences(finalExplanation[0] || '')[0] ||
+      ''
+  );
+
+  // If examples are still empty (e.g. NX-AC-101 M4-M6), promote deepDive as concrete example
+  if (examples.length === 0 && deepDives.length > 0) {
+    examples.push(`${deepDives[0].title}: ${deepDives[0].text}`);
+  }
 
   return {
     numberLabel,
     title: rawTitle,
-    objective: cleanText(sec2.split(/\n\s*\n/)[0] || fallbackParagraphs[0] || ''),
-    explanationParagraphs: finalExplanation.length > 0 ? finalExplanation : fallbackParagraphs,
-    conceptBullets: finalConcepts,
-    examples: examples.length > 0 ? examples : extractBullets(bodyWithoutCode).slice(0, 4),
-    applications: applications.length > 0 ? applications : fallbackParagraphs.slice(1, 3),
-    commonErrors: commonErrors.length > 0 ? commonErrors : fallbackErrors,
-    summaryPoints: fallbackSummary,
+    objective: finalObjective,
+    explanationParagraphs: finalExplanation,
+    conceptBullets,
+    examples: examples.length > 0 ? examples : fallbackParagraphs.slice(1, 3),
+    applications,
+    deepDives,
+    stepGuides,
+    commonErrors,
+    summaryPoints,
     references,
-    markdownTables: extractMarkdownTables(rawBlock),
+    markdownTables,
   };
 }
 
@@ -749,12 +1026,14 @@ function parseModuleMarkdown(
   const title = cleanText(h1Match ? h1Match[1] : schemaTitle || `Módulo ${moduleNumber}`);
 
   const secA = extractSection(raw, /^##\s+A\./im, /^##\s+B\./im);
+  const secBHeader = raw.match(/^##\s+B\.\s*([^\n]+)$/im)?.[1] ?? '';
   const secB = extractSection(raw, /^##\s+B\./im, /^##\s+C\./im);
   const secC = extractSection(raw, /^##\s+C\./im, /^##\s+[DEF]\./im);
+  const secFHeader = raw.match(/^##\s+F\.\s*([^\n]+)$/im)?.[1] ?? '';
   const secF = extractSection(raw, /^##\s+F\./im, /$/);
 
   const objMatch =
-    secA.match(/\*\*Objetivo particular:\*\*\s*([^\n]+)/i) ||
+    secA.match(/\*\*(?:Objetivo particular|Prop[oó]sito formativo):\*\*\s*([^\n]+)/i) ||
     secA.match(/^###\s+Objetivo pr[aá]ctico del m[oó]dulo\s*\n+([^\n]+)/im);
   const rawObj = objMatch ? cleanText(objMatch[1]) : '';
   const schemaDesc =
@@ -763,19 +1042,23 @@ function parseModuleMarkdown(
       : typeof schemaModule?.description === 'string'
         ? cleanText(schemaModule.description)
         : '';
-  const objective =
-    rawObj && (rawObj.length <= 210 || !schemaDesc) ? rawObj : schemaDesc || rawObj;
+  const objective = rawObj || schemaDesc;
 
+  // Handle BOTH standard (A has Resultados, B has Intro) AND NX-LR-101 (B is Objetivos de aprendizaje!)
   let learningOutcomes: string[] = [];
   const resBlock = extractSection(secA, /Resultados de aprendizaje[^\n]*$/im, /$/);
   learningOutcomes = extractBullets(resBlock);
+  const secBIsObjectives = /objetivos?\s+de\s+aprendizaje/i.test(secBHeader);
+  if (learningOutcomes.length === 0 && secBIsObjectives) {
+    learningOutcomes = extractBullets(secB);
+  }
   if (learningOutcomes.length === 0 && Array.isArray(schemaModule?.learning_objectives)) {
     learningOutcomes = (schemaModule.learning_objectives as unknown[])
       .filter((x): x is string => typeof x === 'string')
       .map((x) => cleanText(x));
   }
 
-  const introParagraphs = extractParagraphs(secB);
+  let introParagraphs = secBIsObjectives ? [] : extractParagraphs(secB);
 
   const lessonStarts = [...secC.matchAll(/^###\s+Lecci[óo]n\s+[\d.]+/gim)];
   const lessons: ParsedLesson[] = [];
@@ -786,23 +1069,41 @@ function parseModuleMarkdown(
     lessons.push(parseLessonBlock(chunk, i + 1));
   }
 
-  const synthBlock = extractSection(secF, /^###\s+S[ií]ntesis/im, /^###\s+/im);
-  const conceptsBlock = extractSection(secF, /^###\s+Conceptos clave/im, /^###\s+/im);
-  const masteryBlock = extractSection(secF, /^###\s+Qu[eé] debe dominar/im, /^###\s+/im);
-  const refsBlock = extractSection(secF, /^###\s+Referencias/im, /^###\s+|$/im);
+  // If introParagraphs is empty (e.g. NX-LR-101 where secB is Objectives), build rich intro from Propósito + Lesson 1
+  if (introParagraphs.length === 0) {
+    if (objective) introParagraphs.push(objective);
+    const firstExp = lessons[0]?.explanationParagraphs[0];
+    if (firstExp && firstExp !== objective) introParagraphs.push(firstExp);
+  }
 
-  const synthesis = cleanText(synthBlock || extractParagraphs(secF)[0] || '');
+  const synthBlock = extractSection(secF, /^###\s+S[ií]ntesis[^\n]*$/im, /^###\s+/im);
+  const conceptsBlock = extractSection(secF, /^###\s+Conceptos clave[^\n]*$/im, /^###\s+/im);
+  const masteryBlock = extractSection(secF, /^###\s+Qu[eé] debe dominar[^\n]*$/im, /^###\s+/im);
+  const refsBlock = extractSection(secF, /^###\s+Referencias[^\n]*$/im, /^###\s+|$/im);
+
+  const synthesis = cleanText(
+    synthBlock ||
+      (!/referencias/i.test(secFHeader) ? extractParagraphs(secF)[0] : '') ||
+      lessons
+        .flatMap((l) => l.summaryPoints.slice(0, 1))
+        .slice(0, 3)
+        .join(' ') ||
+      objective
+  );
   const keyConceptsList =
     extractBullets(conceptsBlock).length > 0
       ? extractBullets(conceptsBlock)
-      : lessons.flatMap((l) => l.conceptBullets.map((c) => `${c.term}: ${c.detail}`)).slice(0, 6);
+      : lessons.flatMap((l) => l.conceptBullets.map((c) => c.term)).slice(0, 8);
   const masteryChecklist =
     extractBullets(masteryBlock).length > 0
       ? extractBullets(masteryBlock)
-      : lessons.flatMap((l) => l.summaryPoints).slice(0, 6);
+      : learningOutcomes.length > 0
+        ? learningOutcomes
+        : lessons.flatMap((l) => l.summaryPoints).slice(0, 6);
 
   const moduleRefs: ParsedReference[] = [];
-  for (const line of refsBlock.split(/\r?\n/)) {
+  const rawRefSource = refsBlock || (/referencias/i.test(secFHeader) ? secF : '');
+  for (const line of rawRefSource.split(/\r?\n/)) {
     if (/^\s*(?:[-*]|\d+\.)\s+/.test(line)) {
       const parsed = parseRawReferenceLine(line);
       if (parsed) moduleRefs.push(parsed);
@@ -848,14 +1149,14 @@ function buildModuleGlossary(
 
   const addEntry = (term: string, definition: string) => {
     const t = cleanText(term).replace(/:$/, '');
-    const d = ensureTerminalPunctuation(fitCompleteSentences(definition, 195));
+    const d = ensureTerminalPunctuation(fitCompleteSentences(definition, 260));
     const key = t
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]/g, '')
       .slice(0, 22);
-    if (!key || seen.has(key) || d.length < 18) return;
+    if (!key || seen.has(key) || d.length < 22) return;
     seen.add(key);
     results.push({ term: t, definition: d });
   };
@@ -870,6 +1171,7 @@ function buildModuleGlossary(
     .join(' ')
     .toLowerCase();
 
+  // First prioritize directly relevant course glossary terms
   for (const g of courseGlossary) {
     const probe = g.term
       .toLowerCase()
@@ -878,24 +1180,27 @@ function buildModuleGlossary(
     if (probe.length >= 4 && moduleCorpus.includes(probe)) {
       addEntry(g.term, g.definition);
     }
-    if (results.length >= 6) break;
+    if (results.length >= 5) break;
   }
 
-  for (const lesson of mod.lessons) {
-    for (const c of lesson.conceptBullets) {
-      if (results.length >= 7) break;
-      if (c.term.toLowerCase() !== 'concepto clave') {
+  // Next draw clear definitions evenly across ALL lessons of the module (not just lesson 1!)
+  const maxConceptsPerLesson = Math.max(1, Math.ceil(8 / Math.max(1, mod.lessons.length)));
+  for (let round = 0; round < maxConceptsPerLesson && results.length < 8; round++) {
+    for (const lesson of mod.lessons) {
+      if (results.length >= 8) break;
+      const c = lesson.conceptBullets[round];
+      if (c && c.term.toLowerCase() !== 'concepto clave') {
         addEntry(c.term, c.detail);
       }
     }
   }
 
   for (const g of courseGlossary) {
-    if (results.length >= 6) break;
+    if (results.length >= 7) break;
     addEntry(g.term, g.definition);
   }
 
-  return results.slice(0, 7);
+  return results.slice(0, 8);
 }
 
 const REF_STOPWORDS = new Set([
@@ -1043,7 +1348,7 @@ function buildModulePdf(
   const W = 297;
   const H = 210;
   const M = 14;
-  const TOTAL_PAGES = 13;
+  const TOTAL_PAGES = 15;
 
   doc.setProperties({
     title: `${course.officialCode} — Módulo ${mod.moduleNumber}: ${mod.title}`,
@@ -1143,7 +1448,8 @@ function buildModulePdf(
       doc.setFontSize(floorSize);
       const lines = doc.splitTextToSize(candidate, opts.maxW) as string[];
       const lh = lineHeightMm(floorSize, lineFactor);
-      return { fits: false, size: floorSize, lines, lh, totalH: lines.length * lh };
+      const totalH = lines.length * lh;
+      return { fits: totalH <= opts.maxH + 0.3, size: floorSize, lines, lh, totalH };
     };
 
     // First attempt: full text down to minSize
@@ -1616,275 +1922,378 @@ function buildModulePdf(
   }
 
   // =========================================================================
-  // SLIDE 3: MAPA CONCEPTUAL Y ARQUITECTURA DEL MÓDULO
+  // SLIDE 3: MAPA CONCEPTUAL COMPLETO Y ARQUITECTURA DEL MÓDULO (ALL LESSONS)
   // =========================================================================
   doc.addPage();
-  drawSlideChrome(3, 'Arquitectura temática', 'Mapa conceptual y secuencia de aprendizaje');
+  drawSlideChrome(3, 'Arquitectura temática', 'Mapa conceptual y secuencia completa de aprendizaje');
 
   // Top central axis node
-  drawCard(M + 22, 41, W - M * 2 - 44, 28, COLORS.navy, COLORS.navy);
+  drawCard(M + 14, 40, W - M * 2 - 28, 28, COLORS.navy, COLORS.navy);
   doc.setFont(font.sans, 'bold');
-  doc.setFontSize(7.8);
+  doc.setFontSize(7.6);
   doc.setTextColor(147, 197, 253);
-  doc.text(`EJE CENTRAL DEL MÓDULO ${mod.moduleNumber}`, W / 2, 48, { align: 'center' });
+  doc.text(
+    `EJE CENTRAL DEL MÓDULO ${mod.moduleNumber}  ·  ${mod.lessons.length} LECCIONES ESTRUCTURADAS`,
+    W / 2,
+    46.0,
+    { align: 'center' }
+  );
 
   drawSingleLineFit(mod.title, {
     x: W / 2,
-    y: 55.2,
-    maxW: W - M * 2 - 58,
+    y: 52.6,
+    maxW: W - M * 2 - 44,
     family: font.serif,
     style: 'bold',
-    startSize: 12,
-    minSize: 9.0,
+    startSize: 11.8,
+    minSize: 8.8,
     align: 'center',
     color: COLORS.white,
   });
 
   drawAutoFitText(ensureTerminalPunctuation(fitCompleteSentences(mod.objective, 175)), {
     x: W / 2,
-    y: 61.2,
-    maxW: W - M * 2 - 60,
-    maxH: 7.5,
+    y: 58.4,
+    maxW: W - M * 2 - 40,
+    maxH: 9.5,
     family: font.sans,
     style: 'normal',
-    startSize: 8.2,
-    minSize: 6.9,
-    lineFactor: 1.28,
+    startSize: 7.9,
+    minSize: 6.6,
+    lineFactor: 1.24,
     align: 'center',
     color: [203, 213, 225],
   });
 
-  // Vector connectors
-  doc.setDrawColor(...course.accentRgb);
-  doc.setLineWidth(0.7);
-  doc.line(W / 2, 69, W / 2, 76);
-  const colW = (W - M * 2 - 12) / 3;
-  const colCenters = [M + colW / 2, M + colW + 6 + colW / 2, M + (colW + 6) * 2 + colW / 2];
-  doc.line(colCenters[0], 76, colCenters[2], 76);
-  for (const cx of colCenters) {
-    doc.line(cx, 76, cx, 83);
-    doc.setFillColor(...course.accentRgb);
-    doc.circle(cx, 83, 1.3, 'F');
-  }
+  const mapLessons = mod.lessons;
+  const mapTopY = 71.5;
+  const mapBottomY = 165.5;
+  const mapAvailH = mapBottomY - mapTopY;
 
-  // 3 Lesson Architecture Columns
-  for (let i = 0; i < 3; i++) {
-    const lesson = mod.lessons[i];
-    const cx = M + i * (colW + 6);
-    drawCard(cx, 84, colW, 74, COLORS.white, COLORS.border, course.accentRgb);
+  if (mapLessons.length <= 3) {
+    // 3 spacious columns with real lesson title + core idea + top concepts
+    const colW = (W - M * 2 - 12) / 3;
+    for (let i = 0; i < mapLessons.length; i++) {
+      const lesson = mapLessons[i];
+      const cx = M + i * (colW + 6);
+      drawCard(cx, mapTopY, colW, mapAvailH, COLORS.white, COLORS.border, course.accentRgb);
 
-    doc.setFont(font.sans, 'bold');
-    doc.setFontSize(7.8);
-    doc.setTextColor(...course.accentRgb);
-    doc.text(`LECCIÓN ${mod.moduleNumber}.${i + 1}`, cx + 6, 92.5);
+      doc.setFont(font.sans, 'bold');
+      doc.setFontSize(7.6);
+      doc.setTextColor(...course.accentRgb);
+      doc.text(lesson.numberLabel.toUpperCase(), cx + 5.5, mapTopY + 8);
 
-    const titleRes = drawAutoFitText(lesson?.title || `Unidad temática ${i + 1}`, {
-      x: cx + 6,
-      y: 98.5,
-      maxW: colW - 12,
-      maxH: 15,
-      family: font.serif,
-      style: 'bold',
-      startSize: 10.0,
-      minSize: 8.2,
-      lineFactor: 1.3,
-      color: COLORS.ink,
-    });
-
-    const divY = Math.max(98.5 + titleRes.heightUsed + 1.8, 111.5);
-    doc.setDrawColor(...COLORS.border);
-    doc.setLineWidth(0.25);
-    doc.line(cx + 6, divY, cx + colW - 6, divY);
-
-    const pts =
-      lesson && lesson.conceptBullets.length > 0
-        ? lesson.conceptBullets.slice(0, 3).map((c) => c.term)
-        : (lesson?.summaryPoints || ['Fundamentos y criterios clave del módulo']).slice(0, 3);
-
-    let py = divY + 5.8;
-    const availListH = 154 - py;
-    const slotH = availListH / Math.max(1, pts.length);
-    for (const pt of pts) {
-      if (py > 152) break;
-      doc.setFillColor(...course.accentRgb);
-      doc.circle(cx + 8, py - 1.1, 0.9, 'F');
-      const ptRes = drawAutoFitText(cleanText(pt), {
-        x: cx + 11.5,
-        y: py,
-        maxW: colW - 17,
-        maxH: Math.max(8, slotH - 2),
-        family: font.sans,
-        style: 'normal',
-        startSize: 8.5,
-        minSize: 7.2,
-        lineFactor: 1.35,
-        color: COLORS.slate,
+      const titleRes = drawAutoFitText(lesson.title, {
+        x: cx + 5.5,
+        y: mapTopY + 13.5,
+        maxW: colW - 11,
+        maxH: 15,
+        family: font.serif,
+        style: 'bold',
+        startSize: 9.8,
+        minSize: 8.0,
+        lineFactor: 1.28,
+        color: COLORS.ink,
       });
-      py += Math.max(ptRes.heightUsed + 2.6, slotH);
-    }
 
-    doc.setDrawColor(...course.accentRgb);
-    doc.setLineWidth(0.6);
-    doc.line(colCenters[i], 158, colCenters[i], 164.5);
+      const coreY = Math.max(mapTopY + 13.5 + titleRes.heightUsed + 2.2, mapTopY + 26.5);
+      const coreRes = drawAutoFitText(
+        ensureTerminalPunctuation(fitCompleteSentences(lesson.objective || lesson.explanationParagraphs[0] || '', 150)),
+        {
+          x: cx + 5.5,
+          y: coreY,
+          maxW: colW - 11,
+          maxH: 20,
+          family: font.sans,
+          style: 'italic',
+          startSize: 8.0,
+          minSize: 6.9,
+          lineFactor: 1.32,
+          color: COLORS.slate,
+        }
+      );
+
+      const divY = coreY + coreRes.heightUsed + 2.5;
+      doc.setDrawColor(...COLORS.border);
+      doc.setLineWidth(0.25);
+      doc.line(cx + 5.5, divY, cx + colW - 5.5, divY);
+
+      const pts =
+        lesson.conceptBullets.length > 0
+          ? lesson.conceptBullets.slice(0, 3).map((c) => c.term)
+          : lesson.summaryPoints.slice(0, 3);
+      let py = divY + 5.2;
+      const slotH = Math.max(8, (mapBottomY - 3 - py) / Math.max(1, pts.length));
+      for (const pt of pts) {
+        if (py > mapBottomY - 4) break;
+        doc.setFillColor(...course.accentRgb);
+        doc.circle(cx + 7.5, py - 1.1, 0.9, 'F');
+        const ptRes = drawAutoFitText(cleanText(pt), {
+          x: cx + 11,
+          y: py,
+          maxW: colW - 16,
+          maxH: Math.max(7.5, slotH - 1.5),
+          family: font.sans,
+          style: 'normal',
+          startSize: 8.1,
+          minSize: 6.9,
+          lineFactor: 1.3,
+          color: COLORS.ink,
+        });
+        py += Math.max(ptRes.heightUsed + 2.2, slotH);
+      }
+    }
+  } else {
+    // Adaptive grid covering ALL 4, 6, 8, or 10 lessons cleanly with zero omissions
+    const cols = mapLessons.length <= 4 ? 2 : mapLessons.length <= 6 ? 3 : mapLessons.length <= 8 ? 2 : 2;
+    const rows = Math.ceil(mapLessons.length / cols);
+    const gapX = 5;
+    const gapY = rows >= 4 ? 3.0 : 4.2;
+    const cardW = (W - M * 2 - gapX * (cols - 1)) / cols;
+    const cardH = (mapAvailH - gapY * (rows - 1)) / rows;
+
+    mapLessons.forEach((lesson, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const cx = M + col * (cardW + gapX);
+      const cy = mapTopY + row * (cardH + gapY);
+      drawCard(cx, cy, cardW, cardH, COLORS.white, COLORS.border, course.accentRgb);
+
+      doc.setFont(font.sans, 'bold');
+      doc.setFontSize(rows >= 4 ? 6.6 : 7.4);
+      doc.setTextColor(...course.accentRgb);
+      doc.text(lesson.numberLabel.toUpperCase(), cx + 4.5, cy + (rows >= 4 ? 5.6 : 7.5));
+
+      let descY: number;
+      if (rows >= 4) {
+        // Single crisp fitted title line so 8-lesson & 10-lesson cards ALWAYS show a clear summary below!
+        drawSingleLineFit(lesson.title, {
+          x: cx + 4.5,
+          y: cy + 9.4,
+          maxW: cardW - 9,
+          family: font.serif,
+          style: 'bold',
+          startSize: rows >= 5 ? 8.2 : 8.8,
+          minSize: 6.8,
+          color: COLORS.ink,
+        });
+        descY = cy + 12.8;
+      } else {
+        const titleY = cy + 12.8;
+        const titleRes = drawAutoFitText(lesson.title, {
+          x: cx + 4.5,
+          y: titleY,
+          maxW: cardW - 9,
+          maxH: 12.5,
+          family: font.serif,
+          style: 'bold',
+          startSize: 9.4,
+          minSize: 6.8,
+          lineFactor: 1.22,
+          color: COLORS.ink,
+        });
+        descY = titleY + titleRes.heightUsed + 1.4;
+      }
+
+      const remDescH = cy + cardH - 2.0 - descY;
+      if (remDescH >= 4.2) {
+        const keyLine =
+          lesson.conceptBullets.length > 0 && rows <= 2
+            ? `${fitCompleteSentences(lesson.objective || lesson.explanationParagraphs[0] || '', 120)} Claves: ${lesson.conceptBullets
+                .slice(0, 3)
+                .map((c) => c.term)
+                .join(' · ')}.`
+            : ensureTerminalPunctuation(
+                fitCompleteSentences(
+                  lesson.objective || lesson.explanationParagraphs[0] || '',
+                  rows >= 5 ? 105 : rows >= 4 ? 135 : 155
+                )
+              );
+        drawAutoFitText(keyLine, {
+          x: cx + 4.5,
+          y: descY,
+          maxW: cardW - 9,
+          maxH: remDescH,
+          family: font.sans,
+          style: 'normal',
+          startSize: rows >= 5 ? 6.8 : rows >= 4 ? 7.3 : 8.1,
+          minSize: 6.2,
+          lineFactor: 1.24,
+          color: COLORS.slate,
+        });
+      }
+    });
   }
 
   // Bottom integration bar
-  drawCard(M, 165, W - M * 2, 27, COLORS.tintBlue, course.accentRgb);
+  drawCard(M, 169, W - M * 2, 23, COLORS.tintBlue, course.accentRgb);
   doc.setFont(font.sans, 'bold');
-  doc.setFontSize(8.0);
+  doc.setFontSize(7.8);
   doc.setTextColor(...COLORS.navy);
-  doc.text('INTEGRACIÓN Y DOMINIO ESPERADO AL CONCLUIR EL MÓDULO', M + 7, 172.2);
+  doc.text('INTEGRACIÓN Y DOMINIO ESPERADO AL CONCLUIR EL MÓDULO', M + 6.5, 175.6);
 
   drawAutoFitText(
     ensureTerminalPunctuation(
       fitCompleteSentences(
         mod.synthesis ||
           mod.objective ||
-          'Comprensión articulada de los tres ejes temáticos del módulo para su aplicación práctica y evaluación.',
-        290
+          'Comprensión articulada de todas las lecciones del módulo para su aplicación práctica y evaluación.',
+        280
       )
     ),
     {
-      x: M + 7,
-      y: 178.4,
-      maxW: W - M * 2 - 14,
-      maxH: 12,
+      x: M + 6.5,
+      y: 181.2,
+      maxW: W - M * 2 - 13,
+      maxH: 10.5,
       family: font.sans,
       style: 'normal',
-      startSize: 9.0,
-      minSize: 7.6,
-      lineFactor: 1.38,
+      startSize: 8.6,
+      minSize: 7.2,
+      lineFactor: 1.32,
       color: COLORS.ink,
     }
   );
 
   // =========================================================================
-  // SLIDES 4, 5, 6: DESARROLLO RESUMIDO DE TEMAS CENTRALES (LECCIONES X.1–X.3)
+  // HELPER RENDERERS FOR SLIDES 4–9 (FULL COVERAGE OF ALL LESSONS + DEEP CLARITY)
   // =========================================================================
-  for (let i = 0; i < 3; i++) {
-    const lesson = mod.lessons[i];
-    const pageNum = 4 + i;
+  let currentPage = 3;
+
+  const renderSingleLessonSlide = (lesson: ParsedLesson, idx: number, totalLessons: number) => {
+    currentPage += 1;
     doc.addPage();
     drawSlideChrome(
-      pageNum,
-      `Tema central ${i + 1} de 3  ·  Lección ${mod.moduleNumber}.${i + 1}`,
-      lesson?.title || `Tema central ${mod.moduleNumber}.${i + 1}`
+      currentPage,
+      `Desarrollo conceptual  ·  ${lesson.numberLabel} (${idx + 1} de ${totalLessons})`,
+      lesson.title
     );
 
-    // Objective banner (cleanly auto-fitted)
-    drawCard(M, 40.5, W - M * 2, 17.5, COLORS.tintBlue, COLORS.border);
+    // Objective banner
+    drawCard(M, 40, W - M * 2, 16.5, COLORS.tintBlue, COLORS.border);
     doc.setFont(font.sans, 'bold');
-    doc.setFontSize(7.8);
+    doc.setFontSize(7.6);
     doc.setTextColor(...course.accentRgb);
-    doc.text('OBJETIVO:', M + 5, 47.2);
+    doc.text('OBJETIVO:', M + 5, 46.4);
 
     drawAutoFitText(
-      ensureTerminalPunctuation(fitCompleteSentences(lesson?.objective || mod.objective, 235)),
+      ensureTerminalPunctuation(fitCompleteSentences(lesson.objective || mod.objective, 250)),
       {
-        x: M + 25.5,
-        y: 47.2,
-        maxW: W - M * 2 - 31,
-        maxH: 10.5,
+        x: M + 25,
+        y: 46.4,
+        maxW: W - M * 2 - 30,
+        maxH: 10,
         family: font.sans,
         style: 'normal',
-        startSize: 8.8,
-        minSize: 7.4,
-        lineFactor: 1.36,
+        startSize: 8.6,
+        minSize: 7.2,
+        lineFactor: 1.32,
         color: COLORS.ink,
       }
     );
 
-    // Left panel: Explicación conceptual sintetizada
-    drawCard(M, 62, 134, 91, COLORS.white, COLORS.border, course.accentRgb);
+    // Left panel: Explicación conceptual clara (2–3 full paragraphs, generous budget!)
+    drawCard(M, 60, 135, 95, COLORS.white, COLORS.border, course.accentRgb);
     doc.setFont(font.serif, 'bold');
-    doc.setFontSize(11);
+    doc.setFontSize(10.8);
     doc.setTextColor(...COLORS.navy);
-    doc.text('Explicación conceptual sintetizada', M + 6.5, 72);
+    doc.text('¿Qué es y cómo funciona? (Explicación clara)', M + 6, 69.5);
 
-    const exp1 = fitCompleteSentences(lesson?.explanationParagraphs[0] || lesson?.objective || '', 360);
-    const exp2 = fitCompleteSentences(
-      lesson?.explanationParagraphs[1] || lesson?.explanationParagraphs[2] || '',
-      310
-    );
+    const exp1 = fitCompleteSentences(lesson.explanationParagraphs[0] || lesson.objective || '', 520);
+    const exp2Source = [lesson.explanationParagraphs[1], lesson.explanationParagraphs[2]]
+      .filter(Boolean)
+      .join(' ');
+    const exp2 = fitCompleteSentences(exp2Source, 450);
 
-    let ey = 80;
+    let ey = 77;
     if (exp1 && exp2) {
       const r1 = drawAutoFitText(ensureTerminalPunctuation(exp1), {
-        x: M + 6.5,
+        x: M + 6,
         y: ey,
-        maxW: 121,
-        maxH: 35,
+        maxW: 123,
+        maxH: 39,
         family: font.sans,
         style: 'normal',
-        startSize: 9.2,
-        minSize: 7.7,
-        lineFactor: 1.44,
+        startSize: 8.9,
+        minSize: 7.0,
+        lineFactor: 1.38,
         color: COLORS.ink,
       });
-      ey += r1.heightUsed + 4.2;
-      const remH = 149 - ey;
+      ey += r1.heightUsed + 3.6;
+      const remH = 152 - ey;
       if (remH >= 14) {
         drawAutoFitText(ensureTerminalPunctuation(exp2), {
-          x: M + 6.5,
+          x: M + 6,
           y: ey,
-          maxW: 121,
+          maxW: 123,
           maxH: remH,
           family: font.sans,
           style: 'normal',
-          startSize: 9.0,
-          minSize: 7.6,
-          lineFactor: 1.44,
+          startSize: 8.7,
+          minSize: 6.9,
+          lineFactor: 1.38,
           color: COLORS.slate,
         });
       }
     } else {
-      drawAutoFitText(ensureTerminalPunctuation(exp1 || exp2), {
-        x: M + 6.5,
+      const combinedSingle = ensureTerminalPunctuation(
+        fitCompleteSentences(
+          [exp1 || exp2, lesson.deepDives[0]?.text || lesson.examples[0] || '']
+            .filter(Boolean)
+            .join(' '),
+          820
+        )
+      );
+      drawAutoFitText(combinedSingle, {
+        x: M + 6,
         y: ey,
-        maxW: 121,
-        maxH: 68,
+        maxW: 123,
+        maxH: 74,
         family: font.sans,
         style: 'normal',
-        startSize: 9.5,
-        minSize: 7.9,
-        lineFactor: 1.46,
+        startSize: 9.0,
+        minSize: 7.1,
+        lineFactor: 1.4,
         color: COLORS.ink,
       });
     }
 
-    // Right panel: Claves, características y principios (dynamic non-overflowing items)
-    drawCard(M + 140, 62, 129, 91, COLORS.white, COLORS.border, COLORS.navy);
+    // Right panel: Conceptos clave explicados (generous 240-char multi-sentence definitions!)
+    drawCard(M + 140, 60, 129, 95, COLORS.white, COLORS.border, COLORS.navy);
     doc.setFont(font.serif, 'bold');
-    doc.setFontSize(11);
+    doc.setFontSize(10.8);
     doc.setTextColor(...COLORS.navy);
-    doc.text('Claves, características y principios', M + 146.5, 72);
+    doc.text('Conceptos clave explicados', M + 146, 69.5);
 
     const rawItems =
-      lesson && lesson.conceptBullets.length > 0
+      lesson.conceptBullets.length > 0
         ? lesson.conceptBullets.slice(0, 4)
-        : (lesson?.summaryPoints || []).slice(0, 4).map((s, idx) => ({
-            term: `Principio clave ${idx + 1}`,
+        : lesson.stepGuides[0]?.steps.slice(0, 4).map((st, sIdx) => ({
+            term: `Paso ${sIdx + 1}`,
+            detail: st,
+          })) ||
+          lesson.summaryPoints.slice(0, 4).map((s, sIdx) => ({
+            term: `Idea clave ${sIdx + 1}`,
             detail: s,
           }));
 
-    // Dynamically choose 4 or 3 items so every single sentence fits cleanly with zero overflow
-    const listTopY = 79.5;
-    const listBottomY = 150.0;
+    const listTopY = 76.8;
+    const listBottomY = 152.5;
     const totalAvailH = listBottomY - listTopY;
 
     const preparedItems = rawItems.map((it) => ({
       term: it.term,
-      detail: ensureTerminalPunctuation(fitCompleteSentences(it.detail, 155)),
+      detail: ensureTerminalPunctuation(fitCompleteSentences(it.detail, 240)),
     }));
 
     const measureTotalAt = (items: typeof preparedItems, size: number) =>
       items.reduce((acc, it) => {
-        const m = measureWrappedHeight(it.detail, 112, size, font.sans, 'normal', 1.38);
-        return acc + 4.2 + m.height + 3.0;
+        const m = measureWrappedHeight(it.detail, 113, size, font.sans, 'normal', 1.34);
+        return acc + 4.0 + m.height + 2.8;
       }, 0);
 
     const chosenItems =
-      preparedItems.length >= 4 && measureTotalAt(preparedItems.slice(0, 4), 7.5) <= totalAvailH - 3.5
+      preparedItems.length >= 4 && measureTotalAt(preparedItems.slice(0, 4), 7.2) <= totalAvailH - 2
         ? preparedItems.slice(0, 4)
         : preparedItems.slice(0, Math.min(3, preparedItems.length));
 
@@ -1893,177 +2302,498 @@ function buildModulePdf(
       const item = chosenItems[k];
       const remainingItems = chosenItems.length - k;
       const remainingH = listBottomY - cy;
-      if (remainingH < 11) break;
+      if (remainingH < 10) break;
 
-      // Reserve realistic minimum space for upcoming items so a taller item gets all space it needs
       const upcomingNeeded = chosenItems
         .slice(k + 1)
         .reduce(
           (acc, nextIt) =>
             acc +
-            4.2 +
-            measureWrappedHeight(nextIt.detail, 112, 7.5, font.sans, 'normal', 1.38).height +
-            2.6,
+            4.0 +
+            measureWrappedHeight(nextIt.detail, 113, 7.2, font.sans, 'normal', 1.34).height +
+            2.4,
           0
         );
       const itemSlotH = remainingH / remainingItems;
-      const maxAllowForThis = Math.max(itemSlotH - 5.5, remainingH - upcomingNeeded - 4.8);
+      const maxAllowForThis = Math.max(itemSlotH - 4.8, remainingH - upcomingNeeded - 4.2);
 
       doc.setFillColor(...course.accentRgb);
-      doc.roundedRect(M + 146.5, cy - 2.9, 2.1, 2.1, 0.5, 0.5, 'F');
+      doc.roundedRect(M + 146, cy - 2.8, 2.0, 2.0, 0.5, 0.5, 'F');
 
       drawSingleLineFit(item.term, {
-        x: M + 151,
+        x: M + 150,
         y: cy,
-        maxW: 112,
+        maxW: 113,
         family: font.sans,
         style: 'bold',
-        startSize: 8.8,
-        minSize: 7.4,
+        startSize: 8.6,
+        minSize: 7.2,
         color: COLORS.ink,
       });
 
       const detailRes = drawAutoFitText(item.detail, {
-        x: M + 151,
-        y: cy + 4.2,
-        maxW: 112,
+        x: M + 150,
+        y: cy + 3.9,
+        maxW: 113,
         maxH: Math.max(10, maxAllowForThis),
         family: font.sans,
         style: 'normal',
-        startSize: 8.4,
-        minSize: 7.1,
-        lineFactor: 1.38,
+        startSize: 8.2,
+        minSize: 6.8,
+        lineFactor: 1.34,
         color: COLORS.slate,
       });
-      cy += Math.max(4.2 + detailRes.heightUsed + 3.0, Math.min(itemSlotH, 4.2 + detailRes.heightUsed + 5.0));
+      cy += Math.max(4.0 + detailRes.heightUsed + 2.8, Math.min(itemSlotH, 4.0 + detailRes.heightUsed + 4.5));
     }
 
-    // Bottom synthesis ribbon
-    drawCard(M, 157.5, W - M * 2, 34.5, COLORS.navy, COLORS.navy);
+    // Bottom synthesis ribbon (real summary points + quick concrete example!)
+    drawCard(M, 157.5, W - M * 2, 35.5, COLORS.navy, COLORS.navy);
     doc.setFont(font.sans, 'bold');
-    doc.setFontSize(8.0);
+    doc.setFontSize(7.8);
     doc.setTextColor(...COLORS.gold);
-    doc.text('IDEAS ESENCIALES PARA RECORDAR', M + 6.5, 165);
+    doc.text('IDEAS ESENCIALES Y EJEMPLO RÁPIDO PARA RECORDAR', M + 6, 163.8);
 
-    const keyTakeaways = (lesson?.summaryPoints || [])
-      .slice(0, 3)
-      .map((tk) => ensureTerminalPunctuation(fitCompleteSentences(tk, 130)));
+    const keyTakeaways: string[] = [];
+    for (const sp of lesson.summaryPoints.slice(0, 2)) {
+      keyTakeaways.push(ensureTerminalPunctuation(fitCompleteSentences(sp, 165)));
+    }
+    if (lesson.examples[0]) {
+      keyTakeaways.push(`Ejemplo: ${ensureTerminalPunctuation(fitCompleteSentences(lesson.examples[0], 155))}`);
+    } else if (lesson.summaryPoints[2]) {
+      keyTakeaways.push(ensureTerminalPunctuation(fitCompleteSentences(lesson.summaryPoints[2], 165)));
+    }
     if (keyTakeaways.length === 0) {
       keyTakeaways.push(
-        ensureTerminalPunctuation(fitCompleteSentences(lesson?.objective || mod.objective, 145)),
-        ensureTerminalPunctuation(fitCompleteSentences(lesson?.applications[0] || mod.synthesis, 145))
+        ensureTerminalPunctuation(fitCompleteSentences(lesson.objective || mod.objective, 175)),
+        ensureTerminalPunctuation(fitCompleteSentences(lesson.applications[0] || mod.synthesis, 175))
       );
     }
 
     const takeGap = 5;
-    const takeW = (W - M * 2 - 13 - takeGap * (keyTakeaways.length - 1)) / Math.max(1, keyTakeaways.length);
-    keyTakeaways.forEach((tk, idx) => {
-      const tx = M + 6.5 + idx * (takeW + takeGap);
-      drawAutoFitText(`${idx + 1}. ${tk}`, {
+    const takeW = (W - M * 2 - 12 - takeGap * (keyTakeaways.length - 1)) / Math.max(1, keyTakeaways.length);
+    keyTakeaways.forEach((tk, tIdx) => {
+      const tx = M + 6 + tIdx * (takeW + takeGap);
+      drawAutoFitText(`${tIdx + 1}. ${tk}`, {
         x: tx,
-        y: 171.8,
+        y: 169.5,
         maxW: takeW,
-        maxH: 18,
+        maxH: 22.0,
         family: font.sans,
         style: 'normal',
-        startSize: 8.4,
-        minSize: 7.1,
-        lineFactor: 1.38,
+        startSize: 8.1,
+        minSize: 6.5,
+        lineFactor: 1.3,
         color: [241, 245, 249],
       });
     });
-  }
+  };
 
-  // =========================================================================
-  // SLIDE 7: DEFINICIONES Y CONCEPTOS FUNDAMENTALES
-  // =========================================================================
-  doc.addPage();
-  drawSlideChrome(7, 'Marco conceptual', 'Definiciones y conceptos fundamentales del módulo');
+  const renderPairedLessonsSlide = (
+    pair: ParsedLesson[],
+    startIdx: number,
+    totalLessons: number
+  ) => {
+    currentPage += 1;
+    doc.addPage();
+    const labelRange =
+      pair.length === 2
+        ? `${pair[0].numberLabel} y ${pair[1].numberLabel} (${startIdx + 1}–${startIdx + 2} de ${totalLessons})`
+        : `${pair[0].numberLabel} (${startIdx + 1} de ${totalLessons})`;
+    drawSlideChrome(
+      currentPage,
+      `Desarrollo conceptual completo  ·  ${labelRange}`,
+      pair.length === 2 ? `${pair[0].title}  /  ${pair[1].title}` : pair[0].title
+    );
 
-  const conceptCards: Array<{ term: string; detail: string }> = [];
-  const seenCardTerms = new Set<string>();
-  for (const lesson of mod.lessons) {
-    for (const c of lesson.conceptBullets) {
-      const k = c.term
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .slice(0, 22);
-      if (!seenCardTerms.has(k) && c.term.toLowerCase() !== 'concepto clave') {
-        seenCardTerms.add(k);
-        conceptCards.push(c);
+    const cardW = pair.length === 2 ? (W - M * 2 - 6) / 2 : W - M * 2;
+    pair.forEach((lesson, pIdx) => {
+      const cx = M + pIdx * (cardW + 6);
+      drawCard(cx, 40.5, cardW, 152, COLORS.white, COLORS.border, pIdx === 0 ? course.accentRgb : COLORS.navy);
+
+      doc.setFont(font.sans, 'bold');
+      doc.setFontSize(7.6);
+      doc.setTextColor(...course.accentRgb);
+      doc.text(lesson.numberLabel.toUpperCase(), cx + 5.5, 48.8);
+
+      const tRes = drawAutoFitText(lesson.title, {
+        x: cx + 5.5,
+        y: 54.5,
+        maxW: cardW - 11,
+        maxH: 13.5,
+        family: font.serif,
+        style: 'bold',
+        startSize: 10.2,
+        minSize: 8.2,
+        lineFactor: 1.24,
+        color: COLORS.navy,
+      });
+
+      let yCursor = Math.max(54.5 + tRes.heightUsed + 2.5, 65.5);
+
+      // Conceptual explanation block
+      doc.setFont(font.sans, 'bold');
+      doc.setFontSize(7.4);
+      doc.setTextColor(...COLORS.muted);
+      doc.text('EXPLICACIÓN CONCEPTUAL CLARA', cx + 5.5, yCursor);
+      yCursor += 4.2;
+
+      const expText = ensureTerminalPunctuation(
+        fitCompleteSentences(lesson.explanationParagraphs.slice(0, 2).join(' ') || lesson.objective, 440)
+      );
+      const expRes = drawAutoFitText(expText, {
+        x: cx + 5.5,
+        y: yCursor,
+        maxW: cardW - 11,
+        maxH: 42,
+        family: font.sans,
+        style: 'normal',
+        startSize: 8.5,
+        minSize: 6.9,
+        lineFactor: 1.35,
+        color: COLORS.ink,
+      });
+      yCursor += expRes.heightUsed + 4.2;
+
+      // Key concepts explained
+      doc.setDrawColor(...COLORS.border);
+      doc.setLineWidth(0.25);
+      doc.line(cx + 5.5, yCursor - 1.8, cx + cardW - 5.5, yCursor - 1.8);
+
+      doc.setFont(font.sans, 'bold');
+      doc.setFontSize(7.4);
+      doc.setTextColor(...course.accentRgb);
+      doc.text('CONCEPTOS CLAVE Y APLICACIÓN', cx + 5.5, yCursor + 2.4);
+      yCursor += 6.5;
+
+      const concepts = lesson.conceptBullets.slice(0, 3);
+      const bottomLimit = 166.5;
+      if (concepts.length > 0) {
+        const slotH = (bottomLimit - yCursor) / concepts.length;
+        for (const c of concepts) {
+          if (yCursor > bottomLimit - 6) break;
+          const lineText = `${c.term}: ${ensureTerminalPunctuation(fitCompleteSentences(c.detail, 170))}`;
+          doc.setFillColor(...course.accentRgb);
+          doc.circle(cx + 7.2, yCursor - 1.1, 0.85, 'F');
+          const cRes = drawAutoFitText(lineText, {
+            x: cx + 10.5,
+            y: yCursor,
+            maxW: cardW - 15.5,
+            maxH: Math.max(9, slotH - 1.8),
+            family: font.sans,
+            style: 'normal',
+            startSize: 8.0,
+            minSize: 6.7,
+            lineFactor: 1.32,
+            color: COLORS.slate,
+          });
+          yCursor += Math.max(cRes.heightUsed + 2.2, slotH);
+        }
+      } else if (lesson.examples[0]) {
+        drawAutoFitText(ensureTerminalPunctuation(fitCompleteSentences(lesson.examples[0], 300)), {
+          x: cx + 5.5,
+          y: yCursor,
+          maxW: cardW - 11,
+          maxH: bottomLimit - yCursor,
+          family: font.sans,
+          style: 'normal',
+          startSize: 8.2,
+          minSize: 6.9,
+          lineFactor: 1.34,
+          color: COLORS.slate,
+        });
       }
+
+      // Bottom takeaway footer inside card (generous height so complete sentences never clip)
+      doc.setFillColor(...COLORS.tintBlue);
+      doc.roundedRect(cx + 4.5, 168.5, cardW - 9, 21.5, 1.8, 1.8, 'F');
+      doc.setFont(font.sans, 'bold');
+      doc.setFontSize(7.1);
+      doc.setTextColor(...COLORS.navy);
+      doc.text('CLAVE PRÁCTICA:', cx + 7.5, 173.6);
+      const takeaway = ensureTerminalPunctuation(
+        fitCompleteSentences(lesson.summaryPoints[0] || lesson.examples[0] || lesson.objective, 155)
+      );
+      drawAutoFitText(takeaway, {
+        x: cx + 7.5,
+        y: 177.9,
+        maxW: cardW - 15,
+        maxH: 11.8,
+        family: font.sans,
+        style: 'normal',
+        startSize: 7.7,
+        minSize: 6.5,
+        lineFactor: 1.26,
+        color: COLORS.ink,
+      });
+    });
+  };
+
+  // Build rich deduplicated concept pool evenly across ALL lessons for deep definition slides
+  const allDeepConcepts: Array<{ term: string; detail: string; source: string }> = [];
+  const seenDeepTerms = new Set<string>();
+  const pushDeepConcept = (term: string, detail: string, source: string) => {
+    const k = term
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 24);
+    if (!k || seenDeepTerms.has(k) || term.toLowerCase() === 'concepto clave' || detail.length < 24) return;
+    seenDeepTerms.add(k);
+    allDeepConcepts.push({ term, detail, source });
+  };
+  const maxConceptRounds = Math.max(1, ...mod.lessons.map((l) => l.conceptBullets.length));
+  for (let round = 0; round < maxConceptRounds; round++) {
+    for (const lesson of mod.lessons) {
+      const c = lesson.conceptBullets[round];
+      if (c) pushDeepConcept(c.term, c.detail, lesson.numberLabel);
     }
   }
   const modGlossary = buildModuleGlossary(mod, courseGlossary);
   for (const g of modGlossary) {
-    if (conceptCards.length >= 6) break;
-    const k = g.term
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .slice(0, 22);
-    if (!seenCardTerms.has(k)) {
-      seenCardTerms.add(k);
-      conceptCards.push({ term: g.term, detail: g.definition });
-    }
+    pushDeepConcept(g.term, g.definition, `Módulo ${mod.moduleNumber}`);
   }
 
-  const cardGrid = conceptCards.slice(0, 6);
-  const gColW = (W - M * 2 - 8) / 2;
-  const gRowH = 47;
-  cardGrid.forEach((card, idx) => {
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
-    const x = M + col * (gColW + 8);
-    const y = 41.5 + row * (gRowH + 4.5);
-    drawCard(
-      x,
-      y,
-      gColW,
-      gRowH,
-      COLORS.white,
-      COLORS.border,
-      idx % 2 === 0 ? course.accentRgb : COLORS.navy
+  const renderDeepConceptsSlide = (
+    cards: Array<{ term: string; detail: string; source: string }>,
+    partLabel?: string
+  ) => {
+    currentPage += 1;
+    doc.addPage();
+    drawSlideChrome(
+      currentPage,
+      partLabel ? `Marco conceptual explicado (${partLabel})` : 'Marco conceptual explicado',
+      partLabel
+        ? `Conceptos fundamentales explicados a detalle (${partLabel})`
+        : 'Conceptos fundamentales explicados a detalle'
     );
 
-    drawSingleLineFit(`${idx + 1}. ${card.term}`, {
-      x: x + 6,
-      y: y + 11,
-      maxW: gColW - 12,
-      family: font.serif,
-      style: 'bold',
-      startSize: 10.4,
-      minSize: 8.2,
-      color: COLORS.navy,
-    });
+    const shown = cards.slice(0, 4);
+    const gColW = (W - M * 2 - 8) / 2;
+    const gRowH = shown.length <= 2 ? 148 : 72;
+    const gapY = 5.5;
 
-    drawAutoFitText(ensureTerminalPunctuation(fitCompleteSentences(card.detail, 240)), {
-      x: x + 6,
-      y: y + 18,
-      maxW: gColW - 12,
-      maxH: gRowH - 21.5,
-      family: font.sans,
-      style: 'normal',
-      startSize: 8.9,
-      minSize: 7.4,
-      lineFactor: 1.42,
-      color: COLORS.slate,
+    shown.forEach((card, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = M + col * (gColW + 8);
+      const y = 41.5 + row * (gRowH + gapY);
+      drawCard(
+        x,
+        y,
+        gColW,
+        gRowH,
+        COLORS.white,
+        COLORS.border,
+        idx % 2 === 0 ? course.accentRgb : COLORS.navy
+      );
+
+      doc.setFont(font.sans, 'bold');
+      doc.setFontSize(7.2);
+      doc.setTextColor(...course.accentRgb);
+      doc.text(card.source.toUpperCase(), x + 6, y + 8.5);
+
+      drawSingleLineFit(card.term, {
+        x: x + 6,
+        y: y + 15.2,
+        maxW: gColW - 12,
+        family: font.serif,
+        style: 'bold',
+        startSize: 11.2,
+        minSize: 8.6,
+        color: COLORS.navy,
+      });
+
+      doc.setDrawColor(...COLORS.border);
+      doc.setLineWidth(0.25);
+      doc.line(x + 6, y + 18.2, x + gColW - 6, y + 18.2);
+
+      drawAutoFitText(ensureTerminalPunctuation(fitCompleteSentences(card.detail, 420)), {
+        x: x + 6,
+        y: y + 24,
+        maxW: gColW - 12,
+        maxH: gRowH - 28,
+        family: font.sans,
+        style: 'normal',
+        startSize: 9.2,
+        minSize: 7.4,
+        lineFactor: 1.42,
+        color: COLORS.ink,
+      });
     });
-  });
+  };
+
+  const renderStepByStepSlide = () => {
+    currentPage += 1;
+    doc.addPage();
+    drawSlideChrome(
+      currentPage,
+      'Guía práctica paso a paso',
+      'Cómo aplicar los conceptos del módulo en la práctica'
+    );
+
+    const guides = mod.lessons.flatMap((l) => l.stepGuides);
+    const shownGuides = guides.slice(0, 4);
+
+    if (shownGuides.length > 0) {
+      const cols = shownGuides.length === 3 ? 3 : 2;
+      const rows = Math.ceil(shownGuides.length / cols);
+      const gapX = 6;
+      const gapY = rows >= 2 ? 4.5 : 5.5;
+      const cardW = (W - M * 2 - gapX * (cols - 1)) / cols;
+      const cardH = (152 - gapY * (rows - 1)) / rows;
+
+      shownGuides.forEach((guide, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const cx = M + col * (cardW + gapX);
+        const cy = 40.5 + row * (cardH + gapY);
+        drawCard(cx, cy, cardW, cardH, COLORS.white, COLORS.border, idx % 2 === 0 ? course.accentRgb : COLORS.emerald);
+
+        doc.setFont(font.sans, 'bold');
+        doc.setFontSize(7.3);
+        doc.setTextColor(...course.accentRgb);
+        doc.text(`${guide.lessonLabel.toUpperCase()}  ·  MÉTODO PASO A PASO`, cx + 5.5, cy + 7.6);
+
+        const titleRes = drawAutoFitText(guide.title, {
+          x: cx + 5.5,
+          y: cy + 13.0,
+          maxW: cardW - 11,
+          maxH: rows === 1 ? 15 : 10.5,
+          family: font.serif,
+          style: 'bold',
+          startSize: rows === 1 ? 10.0 : 9.2,
+          minSize: 7.6,
+          lineFactor: 1.24,
+          color: COLORS.navy,
+        });
+
+        let sy = cy + 13.0 + titleRes.heightUsed + 2.6;
+        const stepAreaH = cy + cardH - 3 - sy;
+        const steps = guide.steps.slice(0, rows >= 2 ? 3 : 4);
+        const slotH = stepAreaH / Math.max(1, steps.length);
+
+        steps.forEach((st, sIdx) => {
+          if (sy > cy + cardH - 5.5) return;
+          doc.setFillColor(...COLORS.emerald);
+          doc.circle(cx + 8, sy - 1.0, 2.2, 'F');
+          doc.setTextColor(...COLORS.white);
+          doc.setFont(font.sans, 'bold');
+          doc.setFontSize(6.6);
+          doc.text(String(sIdx + 1), cx + 8, sy - 0.1, { align: 'center' });
+
+          const stRes = drawAutoFitText(
+            ensureTerminalPunctuation(fitCompleteSentences(st, rows === 1 ? 185 : 140)),
+            {
+              x: cx + 12.5,
+              y: sy,
+              maxW: cardW - 17.5,
+              maxH: Math.max(10, slotH - 1.8),
+              family: font.sans,
+              style: 'normal',
+              startSize: rows === 1 ? 8.3 : 7.9,
+              minSize: 6.5,
+              lineFactor: 1.28,
+              color: COLORS.ink,
+            }
+          );
+          sy += Math.max(stRes.heightUsed + 2.2, slotH);
+        });
+      });
+    } else {
+      // Fallback: render applied deep-dives if no explicit step guide existed
+      const fallbackCards = allDeepConcepts.slice(4, 8);
+      const gColW = (W - M * 2 - 8) / 2;
+      const gRowH = 72;
+      fallbackCards.forEach((card, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const x = M + col * (gColW + 8);
+        const y = 41.5 + row * (gRowH + 5.5);
+        drawCard(x, y, gColW, gRowH, COLORS.white, COLORS.border, COLORS.emerald);
+        drawSingleLineFit(card.term, {
+          x: x + 6,
+          y: y + 12,
+          maxW: gColW - 12,
+          family: font.serif,
+          style: 'bold',
+          startSize: 10.6,
+          minSize: 8.2,
+          color: COLORS.navy,
+        });
+        drawAutoFitText(ensureTerminalPunctuation(fitCompleteSentences(card.detail, 380)), {
+          x: x + 6,
+          y: y + 20,
+          maxW: gColW - 12,
+          maxH: gRowH - 24,
+          family: font.sans,
+          style: 'normal',
+          startSize: 9.0,
+          minSize: 7.3,
+          lineFactor: 1.4,
+          color: COLORS.ink,
+        });
+      });
+    }
+  };
 
   // =========================================================================
-  // SLIDE 8: CUADRO COMPARATIVO Y CLASIFICACIÓN (DYNAMIC ROW HEIGHTS)
+  // DISPATCH SLIDES 4–9 (EXACTLY 6 SLIDES COVERING 100% OF MODULE LESSONS!)
   // =========================================================================
+  const lessonCount = mod.lessons.length;
+  if (lessonCount <= 3) {
+    mod.lessons.forEach((lesson, idx) => renderSingleLessonSlide(lesson, idx, lessonCount));
+    // Pad if a module ever had < 3 lessons
+    for (let pad = lessonCount; pad < 3; pad++) {
+      renderDeepConceptsSlide(allDeepConcepts.slice(pad * 2, pad * 2 + 4));
+    }
+    renderDeepConceptsSlide(allDeepConcepts.slice(0, 4), 'Parte 1 de 2');
+    renderDeepConceptsSlide(
+      allDeepConcepts.length > 4 ? allDeepConcepts.slice(4, 8) : allDeepConcepts.slice(0, 4),
+      'Parte 2 de 2'
+    );
+    renderStepByStepSlide();
+  } else if (lessonCount === 4) {
+    mod.lessons.forEach((lesson, idx) => renderSingleLessonSlide(lesson, idx, lessonCount));
+    renderDeepConceptsSlide(allDeepConcepts.slice(0, 4));
+    renderStepByStepSlide();
+  } else if (lessonCount === 5) {
+    mod.lessons.forEach((lesson, idx) => renderSingleLessonSlide(lesson, idx, lessonCount));
+    renderDeepConceptsSlide(allDeepConcepts.slice(0, 4));
+  } else if (lessonCount === 6) {
+    mod.lessons.forEach((lesson, idx) => renderSingleLessonSlide(lesson, idx, lessonCount));
+  } else if (lessonCount <= 8) {
+    for (let i = 0; i < lessonCount; i += 2) {
+      renderPairedLessonsSlide(mod.lessons.slice(i, i + 2), i, lessonCount);
+    }
+    renderDeepConceptsSlide(allDeepConcepts.slice(0, 4));
+    renderStepByStepSlide();
+  } else {
+    // 9–10 lessons (e.g. NX-TK-101 M6 with 10 lessons -> 5 paired slides + 1 deep concepts slide = 6 slides!)
+    for (let i = 0; i < Math.min(10, lessonCount); i += 2) {
+      renderPairedLessonsSlide(mod.lessons.slice(i, i + 2), i, lessonCount);
+    }
+    renderDeepConceptsSlide(allDeepConcepts.slice(0, 4));
+  }
+
+  // =========================================================================
+  // SLIDE 10: CUADRO COMPARATIVO Y CRITERIOS DE DECISIÓN
+  // =========================================================================
+  currentPage += 1;
   doc.addPage();
   drawSlideChrome(
-    8,
+    currentPage,
     'Análisis comparativo y clasificación',
-    'Cuadro comparativo y estructura de criterios clave'
+    'Cuadro comparativo y criterios prácticos de decisión'
   );
 
   const allTables = mod.lessons.flatMap((l) => l.markdownTables);
-  const bestTable = allTables.sort((a, b) => b.rows.length - a.rows.length)[0];
+  // Prefer rich 3–4 column Matriz comparativa tables with 3–5 rows
+  const bestTable = [...allTables].sort((a, b) => {
+    const scoreA = (a.headers.length >= 3 && a.headers.length <= 4 ? 10 : 0) + Math.min(a.rows.length, 5);
+    const scoreB = (b.headers.length >= 3 && b.headers.length <= 4 ? 10 : 0) + Math.min(b.rows.length, 5);
+    return scoreB - scoreA;
+  })[0];
 
   let tableHeaders: string[];
   let tableRows: string[][];
@@ -2074,84 +2804,89 @@ function buildModulePdf(
     tableRows = bestTable.rows
       .slice(0, 5)
       .map((r) =>
-        r.slice(0, tableHeaders.length).map((cell) => fitCompleteSentences(cell, 165))
+        r.slice(0, tableHeaders.length).map((cell) => fitCompleteSentences(cell, 235))
       );
-    tableCaption = `Tabla comparativa de referencia sintetizada del Módulo ${mod.moduleNumber}.`;
+    tableCaption = bestTable.caption
+      ? `Matriz comparativa del Módulo ${mod.moduleNumber}: ${bestTable.caption}.`
+      : `Tabla comparativa de referencia del Módulo ${mod.moduleNumber}.`;
   } else {
-    tableHeaders = ['Eje / Lección', 'Concepto central', 'Criterio de aplicación'];
-    tableRows = mod.lessons.map((l, idx) => [
-      `Lección ${mod.moduleNumber}.${idx + 1}: ${l.title}`,
+    tableHeaders = ['Eje / Lección', 'Concepto central explicado', 'Criterio de aplicación'];
+    tableRows = mod.lessons.slice(0, 5).map((l, idx) => [
+      `${l.numberLabel}: ${l.title}`,
       l.conceptBullets[0]?.term
-        ? `${l.conceptBullets[0].term}: ${fitCompleteSentences(l.conceptBullets[0].detail, 130)}`
-        : fitCompleteSentences(l.objective, 140),
+        ? `${l.conceptBullets[0].term}: ${fitCompleteSentences(l.conceptBullets[0].detail, 175)}`
+        : fitCompleteSentences(l.objective, 185),
       ensureTerminalPunctuation(
-        fitCompleteSentences(l.applications[0] || l.summaryPoints[0] || l.objective, 135)
+        fitCompleteSentences(l.applications[0] || l.summaryPoints[0] || l.objective, 175)
       ),
     ]);
     tableCaption = `Matriz comparativa de ejes temáticos, conceptos clave y aplicación práctica del Módulo ${mod.moduleNumber}.`;
   }
 
-  doc.setFont(font.sans, 'italic');
-  doc.setFontSize(9.0);
-  doc.setTextColor(...COLORS.slate);
-  doc.text(tableCaption, M, 44.5);
+  drawSingleLineFit(tableCaption, {
+    x: M,
+    y: 44.5,
+    maxW: W - M * 2,
+    family: font.sans,
+    style: 'italic',
+    startSize: 8.8,
+    minSize: 7.2,
+    color: COLORS.slate,
+  });
 
   const tX = M;
-  const tY = 49;
+  const tY = 48.5;
   const tW = W - M * 2;
   const colCount = tableHeaders.length;
-  const firstColW = colCount === 2 ? tW * 0.34 : colCount === 3 ? tW * 0.28 : tW * 0.22;
+  const firstColW = colCount === 2 ? tW * 0.34 : colCount === 3 ? tW * 0.27 : tW * 0.21;
   const otherColW = (tW - firstColW) / Math.max(1, colCount - 1);
   const colWidths = tableHeaders.map((_, idx) => (idx === 0 ? firstColW : otherColW));
 
-  // Header row
-  const headerH = 11.5;
+  const headerH = 11.2;
   doc.setFillColor(...COLORS.navy);
   doc.roundedRect(tX, tY, tW, headerH, 2, 2, 'F');
   let curX = tX;
   tableHeaders.forEach((hText, idx) => {
     drawSingleLineFit(hText, {
       x: curX + 4,
-      y: tY + 7.4,
+      y: tY + 7.2,
       maxW: colWidths[idx] - 8,
       family: font.sans,
       style: 'bold',
-      startSize: 8.8,
-      minSize: 7.2,
+      startSize: 8.6,
+      minSize: 7.0,
       color: COLORS.white,
     });
     curX += colWidths[idx];
   });
 
-  // Dynamically compute font size & row heights so ALL cells fit 100% completely
-  const maxTableBodyH = 131;
-  let tableFontSize = 8.6;
+  const maxTableBodyH = 132;
+  let tableFontSize = 8.4;
   let measuredRows: Array<{ height: number; cells: Array<{ lines: string[]; lh: number }> }> = [];
 
-  for (let trySize = 8.6; trySize >= 7.0; trySize = Number((trySize - 0.3).toFixed(2))) {
+  for (let trySize = 8.4; trySize >= 6.6; trySize = Number((trySize - 0.25).toFixed(2))) {
     tableFontSize = trySize;
     measuredRows = tableRows.map((row) => {
       const cells = row.map((cell, cIdx) =>
         measureWrappedHeight(
           cell,
-          colWidths[cIdx] - 8,
+          colWidths[cIdx] - 7.5,
           trySize,
           font.sans,
           cIdx === 0 ? 'bold' : 'normal',
-          1.38
+          1.35
         )
       );
       const maxCellH = Math.max(...cells.map((c) => c.height));
-      return { height: Math.max(16, maxCellH + 8.5), cells };
+      return { height: Math.max(15, maxCellH + 7.5), cells };
     });
     const sumH = measuredRows.reduce((s, r) => s + r.height, 0);
     if (sumH <= maxTableBodyH) break;
   }
 
-  // If still taller than maxTableBodyH (rare 5-row huge table), keep cleanest rows that fit cleanly
   let runningY = tY + headerH;
   measuredRows.forEach((mRow, rIdx) => {
-    if (runningY + mRow.height > tY + headerH + maxTableBodyH + 1) return;
+    if (runningY + mRow.height > tY + headerH + maxTableBodyH + 1.5) return;
     doc.setFillColor(...(rIdx % 2 === 0 ? COLORS.white : COLORS.tintBlue));
     doc.setDrawColor(...COLORS.border);
     doc.setLineWidth(0.25);
@@ -2167,7 +2902,7 @@ function buildModulePdf(
       doc.setFontSize(tableFontSize);
       doc.setTextColor(...(cIdx === 0 ? COLORS.navy : COLORS.ink));
       cell.lines.forEach((line, lIdx) => {
-        doc.text(line, cx + 4, runningY + 6 + lIdx * cell.lh);
+        doc.text(line, cx + 3.8, runningY + 5.6 + lIdx * cell.lh);
       });
       cx += colWidths[cIdx];
     });
@@ -2175,174 +2910,210 @@ function buildModulePdf(
   });
 
   // =========================================================================
-  // SLIDE 9: EJEMPLOS ILUSTRATIVOS Y APLICACIONES EN SITUACIONES REALES
+  // SLIDE 11: EJEMPLOS CONCRETOS Y CASOS APLICADOS REALES (ZERO ERRORS LEAKED!)
   // =========================================================================
+  currentPage += 1;
   doc.addPage();
-  drawSlideChrome(9, 'Casos aplicados', 'Ejemplos ilustrativos y aplicaciones en situaciones reales');
+  drawSlideChrome(currentPage, 'Casos aplicados', 'Ejemplos ilustrativos y aplicaciones en situaciones reales');
 
-  const examplesPool = mod.lessons.flatMap((l, idx) =>
-    l.examples.slice(0, 2).map((ex) => ({
-      tag: `Ejemplo · Lección ${mod.moduleNumber}.${idx + 1}`,
-      text: ensureTerminalPunctuation(fitCompleteSentences(ex, 240)),
+  const examplesPool = mod.lessons.flatMap((l) =>
+    l.examples.slice(0, 1).map((ex) => ({
+      tag: `Ejemplo · ${l.numberLabel}`,
+      text: ensureTerminalPunctuation(fitCompleteSentences(ex, 410)),
     }))
   );
-  const appsPool = mod.lessons.flatMap((l, idx) =>
-    l.applications.slice(0, 2).map((ap) => ({
-      tag: `Aplicación · Lección ${mod.moduleNumber}.${idx + 1}`,
-      text: ensureTerminalPunctuation(fitCompleteSentences(ap, 240)),
-    }))
-  );
+  if (examplesPool.length < 3) {
+    for (const l of mod.lessons) {
+      if (examplesPool.length >= 3) break;
+      for (const ex of l.examples.slice(1, 2)) {
+        examplesPool.push({
+          tag: `Ejemplo · ${l.numberLabel}`,
+          text: ensureTerminalPunctuation(fitCompleteSentences(ex, 410)),
+        });
+      }
+    }
+  }
 
-  // Left half: Ejemplos ilustrativos
+  const appsPool = mod.lessons.flatMap((l) => {
+    const primary = l.deepDives[0]
+      ? `${l.deepDives[0].title}: ${l.deepDives[0].text}`
+      : l.applications[0];
+    return primary
+      ? [
+          {
+            tag: `Caso aplicado · ${l.numberLabel}`,
+            text: ensureTerminalPunctuation(fitCompleteSentences(primary, 410)),
+          },
+        ]
+      : [];
+  });
+  if (appsPool.length < 3) {
+    for (const l of mod.lessons) {
+      if (appsPool.length >= 3) break;
+      for (const ap of l.applications.slice(1, 2)) {
+        appsPool.push({
+          tag: `Aplicación · ${l.numberLabel}`,
+          text: ensureTerminalPunctuation(fitCompleteSentences(ap, 410)),
+        });
+      }
+    }
+  }
+
   doc.setFont(font.serif, 'bold');
   doc.setFontSize(11);
   doc.setTextColor(...COLORS.navy);
   doc.text('Ejemplos ilustrativos del módulo', M, 44.5);
 
   const shownExamples = examplesPool.slice(0, 3);
-  const exCardH = shownExamples.length <= 2 ? 66 : 44.5;
+  const exCardH = shownExamples.length <= 2 ? 68 : 45;
   const exGap = 4.2;
   shownExamples.forEach((ex, idx) => {
     const ey = 48.5 + idx * (exCardH + exGap);
     drawCard(M, ey, 131, exCardH, COLORS.white, COLORS.border, course.accentRgb);
     doc.setFont(font.sans, 'bold');
-    doc.setFontSize(7.6);
+    doc.setFontSize(7.5);
     doc.setTextColor(...course.accentRgb);
-    doc.text(ex.tag.toUpperCase(), M + 6, ey + 8.8);
+    doc.text(ex.tag.toUpperCase(), M + 5.5, ey + 8.4);
 
     drawAutoFitText(ex.text, {
-      x: M + 6,
-      y: ey + 15.2,
-      maxW: 119,
-      maxH: exCardH - 18.5,
+      x: M + 5.5,
+      y: ey + 14.5,
+      maxW: 120,
+      maxH: exCardH - 17.5,
       family: font.sans,
       style: 'normal',
-      startSize: 8.8,
-      minSize: 7.3,
-      lineFactor: 1.4,
+      startSize: 8.6,
+      minSize: 6.9,
+      lineFactor: 1.36,
       color: COLORS.ink,
     });
   });
 
-  // Right half: Aplicaciones reales
   doc.setFont(font.serif, 'bold');
   doc.setFontSize(11);
   doc.setTextColor(...COLORS.navy);
-  doc.text('Aplicaciones en entornos reales', M + 138, 44.5);
+  doc.text('Profundización aplicada en entornos reales', M + 138, 44.5);
 
   const shownApps = appsPool.slice(0, 3);
-  const apCardH = shownApps.length <= 2 ? 66 : 44.5;
+  const apCardH = shownApps.length <= 2 ? 68 : 45;
   shownApps.forEach((ap, idx) => {
     const ay = 48.5 + idx * (apCardH + exGap);
     drawCard(M + 138, ay, 131, apCardH, COLORS.white, COLORS.border, COLORS.emerald);
     doc.setFont(font.sans, 'bold');
-    doc.setFontSize(7.6);
+    doc.setFontSize(7.5);
     doc.setTextColor(...COLORS.emerald);
-    doc.text(ap.tag.toUpperCase(), M + 144, ay + 8.8);
+    doc.text(ap.tag.toUpperCase(), M + 143.5, ay + 8.4);
 
     drawAutoFitText(ap.text, {
-      x: M + 144,
-      y: ay + 15.2,
-      maxW: 119,
-      maxH: apCardH - 18.5,
+      x: M + 143.5,
+      y: ay + 14.5,
+      maxW: 120,
+      maxH: apCardH - 17.5,
       family: font.sans,
       style: 'normal',
-      startSize: 8.8,
-      minSize: 7.3,
-      lineFactor: 1.4,
+      startSize: 8.6,
+      minSize: 6.9,
+      lineFactor: 1.36,
       color: COLORS.ink,
     });
   });
 
   // =========================================================================
-  // SLIDE 10: ERRORES FRECUENTES VS. BUENAS PRÁCTICAS (DYNAMIC ROWS)
+  // SLIDE 12: ERRORES FRECUENTES VS. BUENAS PRÁCTICAS (SPREAD ACROSS LESSONS)
   // =========================================================================
+  currentPage += 1;
   doc.addPage();
-  drawSlideChrome(10, 'Criterio crítico', 'Errores frecuentes y buenas prácticas recomendadas');
+  drawSlideChrome(currentPage, 'Criterio crítico', 'Errores frecuentes y buenas prácticas recomendadas');
 
-  const errorPairs = mod.lessons
-    .flatMap((l) => l.commonErrors)
-    .slice(0, 4)
-    .map((p) => ({
-      myth: ensureTerminalPunctuation(fitCompleteSentences(p.myth, 185)),
-      reality: ensureTerminalPunctuation(fitCompleteSentences(p.reality, 195)),
-    }));
+  // Spread errors evenly across lessons so the slide covers the whole module
+  const rawErrorPairs: Array<{ myth: string; reality: string }> = [];
+  for (let round = 0; round < 3 && rawErrorPairs.length < 4; round++) {
+    for (const l of mod.lessons) {
+      if (rawErrorPairs.length >= 4) break;
+      const err = l.commonErrors[round];
+      if (err) rawErrorPairs.push(err);
+    }
+  }
+
+  const errorPairs = rawErrorPairs.slice(0, 4).map((p) => ({
+    myth: ensureTerminalPunctuation(fitCompleteSentences(p.myth, 220)),
+    reality: ensureTerminalPunctuation(fitCompleteSentences(p.reality, 240)),
+  }));
 
   if (errorPairs.length === 0) {
     errorPairs.push(
       {
-        myth: 'Memorizar conceptos aislados sin relacionarlos con su propósito práctico.',
-        reality: 'Conectar cada definición con un caso concreto y revisar los criterios metodológicos del módulo.',
+        myth: 'Memorizar definiciones aisladas sin comprobar cómo cambian las decisiones prácticas.',
+        reality: 'Conectar cada concepto del módulo con un caso concreto y aplicar la guía paso a paso antes de concluir.',
       },
       {
-        myth: 'Omitir la verificación de resultados antes de avanzar al siguiente tema.',
-        reality: 'Aplicar revisión paso a paso y contrastar siempre contra fuentes técnicas verificables.',
+        myth: 'Saltarse la verificación de resultados antes de avanzar al siguiente tema.',
+        reality: 'Contrastar cada resultado contra los criterios comparativos del módulo y fuentes verificables.',
       }
     );
   }
 
-  // Column headers
   doc.setFillColor(...COLORS.crimson);
   doc.roundedRect(M, 41, 131, 10, 2, 2, 'F');
   doc.setTextColor(...COLORS.white);
   doc.setFont(font.sans, 'bold');
-  doc.setFontSize(8.6);
+  doc.setFontSize(8.5);
   doc.text('ERROR O CONFUSIÓN FRECUENTE (EVITAR)', M + 6, 47.4);
 
   doc.setFillColor(...COLORS.emerald);
   doc.roundedRect(M + 138, 41, 131, 10, 2, 2, 'F');
   doc.text('CRITERIO ACADÉMICO RECOMENDADO (APLICAR)', M + 144, 47.4);
 
-  const maxPairsAvailH = 136;
-  const pairGap = 3.6;
-  const perPairH = Math.min(34, (maxPairsAvailH - pairGap * (errorPairs.length - 1)) / errorPairs.length);
+  const maxPairsAvailH = 138;
+  const pairGap = 3.5;
+  const perPairH = Math.min(35, (maxPairsAvailH - pairGap * (errorPairs.length - 1)) / errorPairs.length);
 
   errorPairs.forEach((pair, idx) => {
-    const py = 54.5 + idx * (perPairH + pairGap);
+    const py = 54 + idx * (perPairH + pairGap);
     drawCard(M, py, 131, perPairH, COLORS.crimsonSoft, COLORS.crimsonBorder);
     doc.setFont(font.sans, 'bold');
-    doc.setFontSize(8.6);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLORS.crimson);
-    doc.text(`${idx + 1}.`, M + 5, py + 7.5);
+    doc.text(`${idx + 1}.`, M + 5, py + 7.2);
     drawAutoFitText(pair.myth, {
-      x: M + 11,
-      y: py + 7.5,
-      maxW: 115,
-      maxH: perPairH - 10.5,
+      x: M + 10.5,
+      y: py + 7.2,
+      maxW: 116,
+      maxH: perPairH - 9.5,
       family: font.sans,
       style: 'normal',
-      startSize: 8.7,
-      minSize: 7.2,
-      lineFactor: 1.38,
+      startSize: 8.5,
+      minSize: 6.9,
+      lineFactor: 1.35,
       color: COLORS.ink,
     });
 
     drawCard(M + 138, py, 131, perPairH, COLORS.emeraldSoft, COLORS.emeraldBorder);
     doc.setFont(font.sans, 'bold');
-    doc.setFontSize(8.6);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLORS.emerald);
-    doc.text(`${idx + 1}.`, M + 143, py + 7.5);
+    doc.text(`${idx + 1}.`, M + 143, py + 7.2);
     drawAutoFitText(pair.reality, {
-      x: M + 149,
-      y: py + 7.5,
-      maxW: 115,
-      maxH: perPairH - 10.5,
+      x: M + 148.5,
+      y: py + 7.2,
+      maxW: 116,
+      maxH: perPairH - 9.5,
       family: font.sans,
       style: 'normal',
-      startSize: 8.7,
-      minSize: 7.2,
-      lineFactor: 1.38,
+      startSize: 8.5,
+      minSize: 6.9,
+      lineFactor: 1.35,
       color: COLORS.ink,
     });
   });
 
   // =========================================================================
-  // SLIDE 11: SÍNTESIS DEL CONOCIMIENTO Y CONCLUSIONES
+  // SLIDE 13: SÍNTESIS DEL CONOCIMIENTO Y CONCLUSIONES
   // =========================================================================
+  currentPage += 1;
   doc.addPage();
-  drawSlideChrome(11, 'Cierre académico', 'Síntesis del conocimiento y conclusiones clave');
+  drawSlideChrome(currentPage, 'Cierre académico', 'Síntesis del conocimiento y conclusiones clave');
 
-  // Top synthesis block
   drawCard(M, 41, W - M * 2, 48, COLORS.navy, COLORS.navy);
   doc.setFont(font.sans, 'bold');
   doc.setFontSize(8.4);
@@ -2352,7 +3123,7 @@ function buildModulePdf(
   const fullSynth = ensureTerminalPunctuation(
     fitCompleteSentences(
       mod.synthesis || mod.lessons.flatMap((l) => l.summaryPoints).slice(0, 3).join(' '),
-      500
+      540
     )
   );
   drawAutoFitText(fullSynth, {
@@ -2362,13 +3133,12 @@ function buildModulePdf(
     maxH: 29,
     family: font.sans,
     style: 'normal',
-    startSize: 9.8,
-    minSize: 8.0,
-    lineFactor: 1.44,
+    startSize: 9.6,
+    minSize: 7.6,
+    lineFactor: 1.42,
     color: COLORS.white,
   });
 
-  // Bottom-left: Qué debes dominar antes de avanzar
   drawCard(M, 94, 134, 98, COLORS.white, COLORS.border, course.accentRgb);
   doc.setFont(font.serif, 'bold');
   doc.setFontSize(11);
@@ -2391,7 +3161,7 @@ function buildModulePdf(
     doc.text(String(idx + 1), M + 9.5, my - 0.1, { align: 'center' });
 
     const res = drawAutoFitText(
-      ensureTerminalPunctuation(fitCompleteSentences(mItem, 175)),
+      ensureTerminalPunctuation(fitCompleteSentences(mItem, 195)),
       {
         x: M + 15,
         y: my,
@@ -2399,16 +3169,15 @@ function buildModulePdf(
         maxH: Math.max(12, mSlotH - 3),
         family: font.sans,
         style: 'normal',
-        startSize: 8.9,
-        minSize: 7.4,
-        lineFactor: 1.4,
+        startSize: 8.8,
+        minSize: 7.2,
+        lineFactor: 1.38,
         color: COLORS.ink,
       }
     );
     my += Math.max(res.heightUsed + 4, mSlotH);
   });
 
-  // Bottom-right: Palabras clave y preparación de evaluación
   drawCard(M + 140, 94, 129, 98, COLORS.tintBlue, COLORS.border, COLORS.crimson);
   doc.setFont(font.serif, 'bold');
   doc.setFontSize(11);
@@ -2429,8 +3198,8 @@ function buildModulePdf(
       maxW: 110,
       family: font.sans,
       style: 'bold',
-      startSize: 8.8,
-      minSize: 7.2,
+      startSize: 8.6,
+      minSize: 7.0,
       color: COLORS.ink,
     });
     ty += tagSlotH;
@@ -2439,7 +3208,7 @@ function buildModulePdf(
   doc.setDrawColor(...COLORS.border);
   doc.line(M + 147, 174, M + 262, 174);
   drawAutoFitText(
-    'Repasa esta síntesis y el glosario antes de resolver la evaluación del módulo en tu campus AULEVORA.',
+    'Repasa esta síntesis, las flashcards activas y el glosario antes de resolver la evaluación en tu campus AULEVORA.',
     {
       x: M + 147,
       y: 180,
@@ -2447,32 +3216,33 @@ function buildModulePdf(
       maxH: 10,
       family: font.sans,
       style: 'italic',
-      startSize: 8.2,
-      minSize: 7.2,
-      lineFactor: 1.38,
+      startSize: 8.1,
+      minSize: 7.0,
+      lineFactor: 1.36,
       color: COLORS.slate,
     }
   );
 
   // =========================================================================
-  // SLIDE 12: GLOSARIO BREVE DE TÉRMINOS CLAVE (DYNAMIC ROW HEIGHTS)
+  // SLIDE 14: GLOSARIO EXPLICADO DE TÉRMINOS CLAVE (DYNAMIC FIT, ZERO DROPS)
   // =========================================================================
+  currentPage += 1;
   doc.addPage();
-  drawSlideChrome(12, 'Vocabulario académico', 'Glosario breve de términos clave del módulo');
+  drawSlideChrome(currentPage, 'Vocabulario académico', 'Glosario explicado de términos clave del módulo');
 
-  const glossaryRows = modGlossary.slice(0, 7);
-  const gStartY = 42;
-  const gHeaderH = 10.5;
+  const gStartY = 41.5;
+  const gHeaderH = 10.2;
   doc.setFillColor(...COLORS.navy);
   doc.roundedRect(M, gStartY, W - M * 2, gHeaderH, 2, 2, 'F');
   doc.setFont(font.sans, 'bold');
-  doc.setFontSize(8.6);
+  doc.setFontSize(8.4);
   doc.setTextColor(...COLORS.white);
-  doc.text('TÉRMINO', M + 5, gStartY + 6.9);
-  doc.text('DEFINICIÓN SINTETIZADA', M + 74, gStartY + 6.9);
+  doc.text('TÉRMINO', M + 5, gStartY + 6.7);
+  doc.text('DEFINICIÓN CLARA Y CONTEXTO DE USO', M + 74, gStartY + 6.7);
 
-  const gAvailH = 139;
-  let gFontSize = 8.6;
+  const gAvailH = 141;
+  let glossaryRows = modGlossary.slice(0, 8);
+  let gFontSize = 8.4;
   let measuredGlossary: Array<{
     termLines: string[];
     termLh: number;
@@ -2481,19 +3251,18 @@ function buildModulePdf(
     rowH: number;
   }> = [];
 
-  for (let trySize = 8.6; trySize >= 7.1; trySize = Number((trySize - 0.3).toFixed(2))) {
-    gFontSize = trySize;
-    measuredGlossary = glossaryRows.map((entry) => {
-      const tM = measureWrappedHeight(entry.term, 62, trySize, font.sans, 'bold', 1.36);
+  const measureGlossaryRows = (rows: GlossaryEntry[], trySize: number) =>
+    rows.map((entry) => {
+      const tM = measureWrappedHeight(entry.term, 62, trySize, font.sans, 'bold', 1.32);
       const dM = measureWrappedHeight(
         entry.definition,
         W - M * 2 - 79,
         trySize,
         font.sans,
         'normal',
-        1.38
+        1.34
       );
-      const rowH = Math.max(16, Math.max(tM.height, dM.height) + 7.5);
+      const rowH = Math.max(14, Math.max(tM.height, dM.height) + 6.2);
       return {
         termLines: tM.lines,
         termLh: tM.lh,
@@ -2502,13 +3271,30 @@ function buildModulePdf(
         rowH,
       };
     });
-    const sumH = measuredGlossary.reduce((s, r) => s + r.rowH, 0);
-    if (sumH <= gAvailH) break;
+
+  let glossaryFitted = false;
+  for (let maxItems = glossaryRows.length; maxItems >= 5 && !glossaryFitted; maxItems--) {
+    const candidateRows = modGlossary.slice(0, maxItems);
+    for (let trySize = 8.4; trySize >= 6.8; trySize = Number((trySize - 0.25).toFixed(2))) {
+      const measured = measureGlossaryRows(candidateRows, trySize);
+      const sumH = measured.reduce((s, r) => s + r.rowH, 0);
+      if (sumH <= gAvailH) {
+        glossaryRows = candidateRows;
+        gFontSize = trySize;
+        measuredGlossary = measured;
+        glossaryFitted = true;
+        break;
+      }
+    }
+  }
+  if (!glossaryFitted) {
+    measuredGlossary = measureGlossaryRows(glossaryRows.slice(0, 6), 6.8);
+    gFontSize = 6.8;
   }
 
   let gy = gStartY + gHeaderH;
   measuredGlossary.forEach((row, idx) => {
-    if (gy + row.rowH > gStartY + gHeaderH + gAvailH + 1) return;
+    if (gy + row.rowH > gStartY + gHeaderH + gAvailH + 1.5) return;
     doc.setFillColor(...(idx % 2 === 0 ? COLORS.white : COLORS.tintBlue));
     doc.setDrawColor(...COLORS.border);
     doc.setLineWidth(0.25);
@@ -2519,25 +3305,26 @@ function buildModulePdf(
     doc.setFontSize(gFontSize);
     doc.setTextColor(...COLORS.navy);
     row.termLines.forEach((line, lIdx) => {
-      doc.text(line, M + 4.5, gy + 5.8 + lIdx * row.termLh);
+      doc.text(line, M + 4.5, gy + 5.2 + lIdx * row.termLh);
     });
 
     doc.setFont(font.sans, 'normal');
     doc.setFontSize(gFontSize);
     doc.setTextColor(...COLORS.ink);
     row.defLines.forEach((line, lIdx) => {
-      doc.text(line, M + 74, gy + 5.8 + lIdx * row.defLh);
+      doc.text(line, M + 74, gy + 5.2 + lIdx * row.defLh);
     });
 
     gy += row.rowH;
   });
 
   // =========================================================================
-  // SLIDE 13: FUENTES Y REFERENCIAS BIBLIOGRÁFICAS VERIFICABLES (ZERO CUTS)
+  // SLIDE 15: FUENTES Y REFERENCIAS BIBLIOGRÁFICAS VERIFICABLES (ZERO CUTS)
   // =========================================================================
+  currentPage += 1;
   doc.addPage();
   drawSlideChrome(
-    13,
+    currentPage,
     'Rigor académico y fuentes',
     'Fuentes y referencias bibliográficas verificables'
   );
@@ -2554,7 +3341,6 @@ function buildModulePdf(
   const refBottomY = 171;
   const refBudgetH = refBottomY - refStartY;
 
-  // Measure all references and pick cleanest font size so EVERY citation & URL is 100% intact
   let refFontSize = 8.6;
   let measuredRefs: Array<{
     citationLines: string[];
@@ -2618,7 +3404,6 @@ function buildModulePdf(
         const ly = urlStartY + uIdx * item.urlLh;
         doc.text(line, M + 15, ly);
       });
-      // Clickable hyperlink box over the URL lines
       const linkW = Math.min(refMaxW, doc.getTextWidth(item.urlLines[0] || item.url) + 2);
       doc.link(M + 15, urlStartY - 3, linkW, item.urlLines.length * item.urlLh + 1, {
         url: item.url,
@@ -2628,7 +3413,6 @@ function buildModulePdf(
     refY += item.blockH;
   });
 
-  // Academic integrity footer banner
   drawCard(M, 179.5, W - M * 2, 13.5, COLORS.tintBlue, COLORS.border);
   doc.setFont(font.sans, 'bold');
   doc.setFontSize(7.6);

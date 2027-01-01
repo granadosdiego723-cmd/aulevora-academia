@@ -50,13 +50,15 @@ export function CatalogPage({
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
         <header className="nexus-surface rounded-3xl p-6 sm:p-10 space-y-5">
           <p className="text-xs font-mono-tabular text-[#9BA3BE] flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-[#60A5FA] font-semibold">AULEVORA — Academia Digital</span>
+            <span className="text-[#F87171] font-semibold">Modalidad Guiada</span>
             <span aria-hidden="true">·</span>
-            <span className="text-[#FFFFFF] font-semibold">Edición 2027</span>
+            <span className="text-[#FFFFFF] font-semibold">3 Sábados en Vivo</span>
             <span aria-hidden="true">·</span>
-            <span>{COURSES.length} programas 100 % asíncronos</span>
+            <span>2 módulos por sábado</span>
             <span aria-hidden="true">·</span>
-            <span className="text-[#F87171] font-semibold">$250 MXN pago único</span>
+            <span className="text-[#60A5FA] font-semibold">
+              Fecha de inicio al confirmar tu pago
+            </span>
           </p>
 
           <div className="space-y-2 max-w-3xl">
@@ -64,7 +66,7 @@ export function CatalogPage({
               Programas Académicos
             </h1>
             <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
-              Explora nuestros {COURSES.length} programas digitales con Flashcards de Repaso Activo, evaluación automática y constancia PDF verificable. Estudia a tu ritmo, sin horarios obligatorios y con clases en vivo opcionales.
+              Explora nuestros {COURSES.length} programas guiados durante 3 sábados (2 módulos por sábado) con respaldo completo de guías, flashcards y constancia PDF en la plataforma ($250 MXN pago único). Al confirmar tu pago verás tu fecha de inicio dentro del curso.
             </p>
           </div>
 
@@ -164,11 +166,11 @@ export function CatalogPage({
                       accentHex="#3B82F6"
                       courseCode={course.code}
                       schoolShortName={school?.shortName || 'AULEVORA'}
-                      level="100 % Asíncrona"
+                      level="3 Sábados en Vivo"
                       title={course.title}
                       className="h-40"
                     />
-                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#DC2626] text-[#FFFFFF] font-mono-tabular text-xs font-bold shadow-md">
+                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#DC2626] text-[#FFFFFF] font-mono-tabular text-xs font-bold shadow-md">
                       $250 MXN
                     </span>
                   </div>
@@ -178,9 +180,9 @@ export function CatalogPage({
                       <p className="text-[11px] font-mono-tabular text-[#9BA3BE] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                         <span className="text-[#60A5FA] font-semibold">{course.code}</span>
                         <span aria-hidden="true">·</span>
-                        <span>100 % Asíncrona</span>
+                        <span>3 Sábados en Vivo</span>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#93C5FD]">Flashcards activas</span>
+                        <span className="text-[#93C5FD]">Respaldo en plataforma</span>
                       </p>
 
                       <h2 className="font-display text-base font-bold text-[#FFFFFF] leading-snug group-hover:text-[#60A5FA] transition-colors">
@@ -196,11 +198,11 @@ export function CatalogPage({
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#AEB8C6]">
                         <span className="inline-flex items-center gap-1">
                           <Layers className="w-3.5 h-3.5 text-[#60A5FA]" />
-                          {course.modules.length} módulos
+                          {course.modules.length} módulos · 2/sábado
                         </span>
                         <span className="inline-flex items-center gap-1">
                           <Clock className="w-3.5 h-3.5 text-[#F87171]" />
-                          {course.totalHours} h · Eval. automática
+                          3 sábados guiados
                         </span>
                       </div>
 
@@ -219,7 +221,7 @@ export function CatalogPage({
                           onClick={() => onSelectCourse(course.id)}
                           className="min-h-[44px] inline-flex items-center justify-center px-3 py-2.5 rounded-xl nexus-btn-secondary text-xs font-semibold cursor-pointer"
                         >
-                          Ver programa
+                          Ver curso
                         </button>
                         <button
                           type="button"
@@ -227,7 +229,7 @@ export function CatalogPage({
                           className="min-h-[44px] inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
-                          Comprar ahora
+                          Inscribirme
                         </button>
                       </div>
                     </div>

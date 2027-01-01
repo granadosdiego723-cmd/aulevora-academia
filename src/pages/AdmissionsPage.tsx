@@ -122,7 +122,7 @@ export function AdmissionsPage({
                     </div>
                     <p className="text-sm font-semibold text-[#FFFFFF] mt-1">{item.title}</p>
                     <p className="text-[11px] text-[#AEB8C6] mt-0.5">
-                      {item.modules.length} módulos · 100 % Asíncrona ·{' '}
+                      {item.modules.length} módulos · 3 sábados en vivo ·{' '}
                       {itemTarget
                         ? itemTarget.source === 'individual'
                           ? 'Pago directo activo'
@@ -147,11 +147,15 @@ export function AdmissionsPage({
                     $250 MXN
                   </span>
                   <span className="px-2.5 py-1 rounded-md bg-[#0E1422] text-[#C4CAD4] border border-[#243049]">
-                    100 % Asíncrona
+                    3 Sábados en Vivo · 2 mód./sábado
                   </span>
                 </div>
                 <h2 className="font-display text-2xl font-bold text-[#FFFFFF]">{course.title}</h2>
                 <p className="text-sm text-[#C4CAD4] leading-relaxed">{course.summary}</p>
+                <p className="rounded-xl bg-[#0D162C] border border-[#3B82F6]/30 px-4 py-3 text-xs text-[#CBD2E8] leading-relaxed">
+                  <strong className="text-[#93C5FD]">Fecha de inicio al confirmar tu pago:</strong>{' '}
+                  Una vez verificado tu pago real, se habilita tu acceso y dentro de tu curso verás tu fecha exacta de inicio, el calendario de tus 3 sábados y el Módulo 0 de preparación previa.
+                </p>
               </div>
 
               {/* Google identity status */}
@@ -167,7 +171,7 @@ export function AdmissionsPage({
                     </p>
                   ) : (
                     <p className="text-xs text-[#C4CAD4]">
-                      Al pulsar &laquo;Comprar ahora&raquo; iniciarás sesión con Google y volverás
+                      Al pulsar &laquo;Pagar e inscribirme&raquo; iniciarás sesión con Google y volverás
                       directamente a este programa.
                     </p>
                   )}
@@ -201,7 +205,7 @@ export function AdmissionsPage({
                         className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl au-btn-red text-sm sm:text-base font-semibold"
                       >
                         <ShoppingBag className="w-4 h-4" />
-                        {`Comprar ahora con ${resolvedCheckout.providerName} ($${resolvedCheckout.priceMxn} MXN)`}
+                        {`Pagar e inscribirme con ${resolvedCheckout.providerName} ($${resolvedCheckout.priceMxn} MXN)`}
                         <ExternalLink className="w-4 h-4" />
                       </a>
                     ) : (
@@ -211,7 +215,7 @@ export function AdmissionsPage({
                         className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl au-btn-red text-sm sm:text-base font-semibold cursor-pointer"
                       >
                         <ShoppingBag className="w-4 h-4" />
-                        Continuar con Google para Comprar ahora (${resolvedCheckout.priceMxn} MXN)
+                        Continuar con Google para inscribirme (${resolvedCheckout.priceMxn} MXN)
                         <ExternalLink className="w-4 h-4" />
                       </button>
                     )}

@@ -37,6 +37,16 @@ import {
   type FirestoreRestValue,
 } from './firebaseAuthVerify.ts';
 import { getModulePresentation } from '../data/modulePresentations.ts';
+import {
+  COHORT_TIMEZONE,
+  buildModuleLockedMessage,
+  getCohortConfigForCourse,
+  getCohortPhase,
+  getModuleClassNumber,
+  getModuleNumberFromDocKey,
+  getModuleUnlockDateIso,
+  isModuleUnlockedAt,
+} from '../config/cohortConfig.ts';
 
 const PRESENTATIONS_ROOT = fs.existsSync(path.resolve(process.cwd(), 'public', 'presentaciones'))
   ? path.resolve(process.cwd(), 'public', 'presentaciones')
@@ -96,6 +106,7 @@ export interface CollectionRouteDeps {
     gradedAtIso: string;
     serverSignature: string;
   }) => Promise<{ persisted: boolean; attemptNumber: number; notice?: string }>;
+  getCohortNow?: () => Date;
 }
 
 function readCourseSchema(code: CollectionCourseCode): Record<string, unknown> | null {
@@ -484,6 +495,58 @@ export function registerCollectionRoutes(
     }
   });
 
+  const getServerNowMs = (): number => {
+    const now = deps.getCohortNow ? deps.getCohortNow() : new Date();
+    const ms = now.getTime();
+    return Number.isFinite(ms) ? ms : Date.now();
+  };
+
+  // Authoritative server clock & cohort schedule status (prevents local-clock bypass)
+  const handleCohortStatus = (codeParam?: string) => {
+    const nowMs = getServerNowMs();
+    const resolvedCode = codeParam ? resolveInternalCourseCode(codeParam) : null;
+    const cohort = getCohortConfigForCourse(resolvedCode ? OFFICIAL_AU_CODES[resolvedCode] : null);
+    const moduleLocks: Record<
+      number,
+      {
+        unlocked: boolean;
+        unlockDateIso: string;
+        classNumber: 1 | 2 | 3;
+        lockedMessage: string;
+      }
+    > = {};
+
+    for (let modNum = 1; modNum <= 6; modNum++) {
+      moduleLocks[modNum] = {
+        unlocked: isModuleUnlockedAt(cohort, modNum, nowMs),
+        unlockDateIso: getModuleUnlockDateIso(cohort, modNum),
+        classNumber: cohort.unlockMode === 'on_start' ? 1 : getModuleClassNumber(modNum),
+        lockedMessage: buildModuleLockedMessage(cohort, modNum),
+      };
+    }
+
+    return {
+      serverNowMs: nowMs,
+      serverNowIso: new Date(nowMs).toISOString(),
+      timezone: COHORT_TIMEZONE,
+      courseCode: resolvedCode,
+      officialCode: resolvedCode ? OFFICIAL_AU_CODES[resolvedCode] : null,
+      phase: getCohortPhase(cohort, nowMs),
+      cohort,
+      moduleLocks,
+    };
+  };
+
+  app.get('/api/cohort/status', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(handleCohortStatus());
+  });
+
+  app.get('/api/cohort/status/:code', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(handleCohortStatus(String(req.params.code || '')));
+  });
+
   // Public free 1-lesson preview endpoint (strictly Lesson 1.1 only — zero paid lessons, zero quizzes, zero answer keys)
   app.get('/api/collection/:code/preview', (req, res) => {
     try {
@@ -565,6 +628,31 @@ export function registerCollectionRoutes(
           return;
         }
 
+        // Server-side cohort lock enforcement for enrolled students (admins/instructors retain preview access)
+        if (rbac.role === 'STUDENT') {
+          const cohort = getCohortConfigForCourse(OFFICIAL_AU_CODES[code] || code);
+          const nowMs = getServerNowMs();
+          const modNum = getModuleNumberFromDocKey(docKey);
+          const targetModule =
+            modNum ?? (docKey === '07_EVALUACIONES_Y_PROYECTO' ? 6 : null);
+
+          if (targetModule !== null && !isModuleUnlockedAt(cohort, targetModule, nowMs)) {
+            const unlockDateIso = getModuleUnlockDateIso(cohort, targetModule);
+            const classNumber =
+              cohort.unlockMode === 'on_start' ? 1 : getModuleClassNumber(targetModule);
+            res.setHeader('Cache-Control', 'no-store');
+            res.status(403).json({
+              code: 'COHORT_MODULE_LOCKED',
+              moduleNumber: targetModule,
+              classNumber,
+              unlockDateIso,
+              serverNowIso: new Date(nowMs).toISOString(),
+              error: buildModuleLockedMessage(cohort, targetModule),
+            });
+            return;
+          }
+        }
+
         const filePath = path.join(COLLECTION_ROOT, code, `${docKey}.md`);
         if (!fs.existsSync(filePath)) {
           res.status(404).json({ error: 'Archivo de contenido no encontrado.' });
@@ -625,6 +713,27 @@ export function registerCollectionRoutes(
               'Acceso restringido: solo los estudiantes con acceso habilitado a este programa pueden descargar sus presentaciones PDF.',
           });
           return;
+        }
+
+        if (rbac.role === 'STUDENT') {
+          const cohort = getCohortConfigForCourse(OFFICIAL_AU_CODES[code] || code);
+          const nowMs = getServerNowMs();
+          const modNum = getModuleNumberFromDocKey(docKey);
+          if (modNum !== null && !isModuleUnlockedAt(cohort, modNum, nowMs)) {
+            const unlockDateIso = getModuleUnlockDateIso(cohort, modNum);
+            const classNumber =
+              cohort.unlockMode === 'on_start' ? 1 : getModuleClassNumber(modNum);
+            res.setHeader('Cache-Control', 'no-store');
+            res.status(403).json({
+              code: 'COHORT_MODULE_LOCKED',
+              moduleNumber: modNum,
+              classNumber,
+              unlockDateIso,
+              serverNowIso: new Date(nowMs).toISOString(),
+              error: buildModuleLockedMessage(cohort, modNum),
+            });
+            return;
+          }
         }
 
         const presentation = getModulePresentation(code, docKey);
@@ -709,6 +818,28 @@ export function registerCollectionRoutes(
               'El cuestionario indicado no pertenece a este curso (usa 01_MODULO_1..06_MODULO_6 o EXAMEN_FINAL).',
           });
           return;
+        }
+
+        if (rbac.role === 'STUDENT') {
+          const cohort = getCohortConfigForCourse(OFFICIAL_AU_CODES[courseCode] || courseCode);
+          const nowMs = getServerNowMs();
+          const targetModule =
+            quizId === 'EXAMEN_FINAL' ? 6 : getModuleNumberFromDocKey(quizId);
+          if (targetModule !== null && !isModuleUnlockedAt(cohort, targetModule, nowMs)) {
+            const unlockDateIso = getModuleUnlockDateIso(cohort, targetModule);
+            const classNumber =
+              cohort.unlockMode === 'on_start' ? 1 : getModuleClassNumber(targetModule);
+            res.setHeader('Cache-Control', 'no-store');
+            res.status(403).json({
+              code: 'COHORT_MODULE_LOCKED',
+              moduleNumber: targetModule,
+              classNumber,
+              unlockDateIso,
+              serverNowIso: new Date(nowMs).toISOString(),
+              error: buildModuleLockedMessage(cohort, targetModule),
+            });
+            return;
+          }
         }
 
         const grading = gradeQuizSubmission(courseCode, quizId, req.body?.answers);

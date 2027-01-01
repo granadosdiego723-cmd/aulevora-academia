@@ -41,7 +41,7 @@ const PORTAL_META: Record<
   },
   campus: {
     title: 'AULEVORA CAMPUS',
-    subtitle: 'Campus personal 100 % asíncrono con tus programas autorizados',
+    subtitle: 'Aula de tu generación intensiva y respaldo de programas autorizados',
   },
 };
 
@@ -108,7 +108,7 @@ export function AccessPage({
           <section className="lg:col-span-6 space-y-6">
             <AulevoraLogo size="md" showText showSlogan />
             <p className="font-mono-tabular text-xs text-[#60A5FA]">
-              Acceso unificado · Modalidad 100 % Asíncrona
+              Acceso unificado · Modalidad Intensiva (1 Semana · 3 Clases en Vivo)
             </p>
             <KineticWordReveal
               as="h1"
@@ -140,7 +140,7 @@ export function AccessPage({
                   AULEVORA CAMPUS
                 </p>
                 <p className="text-xs text-[#C4CAD4] leading-relaxed">
-                  Tus programas autorizados, materiales 100 % asíncronos, tu progreso real y el seguimiento de tus compras.
+                  Tus programas autorizados, fecha de inicio confirmada, Módulo 0 de preparación, clases de 3 sábados y materiales de respaldo.
                 </p>
               </div>
 

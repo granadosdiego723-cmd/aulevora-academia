@@ -51,37 +51,49 @@ const CoursePreviewModal = lazy(() =>
   import('../components/CoursePreviewModal').then((m) => ({ default: m.CoursePreviewModal }))
 );
 
-const ASYNC_FEATURES = [
-  'Clases en vivo opcionales (sin asistencia obligatoria)',
-  'Sin horarios fijos',
-  'Sin sesiones obligatorias en tiempo real',
-  'Acceso a los materiales disponibles en cualquier momento',
-  'Flashcards de Repaso Activo (Práctica de Recuperación) por programa',
-  'Evaluación final automática con retroalimentación inmediata',
-  'Constancia institucional de finalización en PDF con folio verificable',
-  'Aprendizaje 100 % autogestivo desde computadora, tablet o celular',
+const COHORT_PROGRAM_PILLARS = [
+  {
+    step: '01',
+    title: '3 sábados enfocados',
+    desc: 'Sin cursos eternos que se quedan a medias. Avanzas con principio y fin claros durante 3 sábados consecutivos.',
+  },
+  {
+    step: '02',
+    title: 'Clases guiadas en vivo',
+    desc: 'Acompañamiento estructurado cada sábado para aprender con ejemplos reales y resolver tus dudas en el momento.',
+  },
+  {
+    step: '03',
+    title: '2 módulos por sábado',
+    desc: 'Teoría concreta + práctica directa en cada sesión hasta completar los 6 módulos y el cierre del programa.',
+  },
+  {
+    step: '04',
+    title: 'Fecha de inicio al pagar',
+    desc: 'Al confirmar tu pago recibes tu fecha de inicio dentro del curso, acceso al Módulo 0 y desbloqueo de materiales al arrancar.',
+  },
 ];
 
 const HOME_FAQS = [
   {
-    q: '¿Cómo funciona la modalidad 100 % autogestiva en línea?',
-    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios obligatorios ni entregas forzosas: avanzas por tus módulos, repasas con flashcards activas, realizas tu evaluación final y obtienes tu constancia institucional automáticamente. Cuando un docente programa clases en vivo opcionales o grabaciones, puedes sumarte libremente sin que afecte tu avance ni tu constancia.',
+    q: '¿Cómo funcionan las clases durante 3 sábados?',
+    a: 'Cada programa se cursa en 3 sábados consecutivos con clases guiadas en vivo, avanzando 2 módulos por sábado hasta cubrir los 6 módulos y el cierre. Al confirmar tu pago se te indica tu fecha de inicio dentro del curso; antes de arrancar accedes al Módulo 0 de preparación y al llegar cada sábado se habilitan los módulos y descargables en la plataforma.',
+  },
+  {
+    q: '¿Cuándo me dicen mi fecha de inicio?',
+    a: 'En cuanto se confirma tu pago real y se habilita tu programa, verás tu fecha exacta de inicio, el calendario de tus 3 sábados y el acceso al Módulo 0 directamente dentro de tu curso.',
+  },
+  {
+    q: '¿Qué pasa si no puedo conectarme en vivo un sábado?',
+    a: 'Todas las lecciones, presentaciones PDF, actividades prácticas y flashcards permanecen desbloqueadas en tu aula digital una vez iniciada tu generación, para que puedas repasarlas o ponerte al corriente en cualquier momento.',
   },
   {
     q: '¿Cuánto cuesta cada programa y qué incluye?',
-    a: `Cada uno de los ${COURSES.length} programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye acceso a todos los módulos del programa, lecciones estructuradas, diagramas visuales, flashcards de repaso activo, evaluación final con intentos ilimitados gratuitos y constancia institucional de finalización descargable en PDF.`,
+    a: `Cada uno de los ${COURSES.length} programas oficiales de AULEVORA tiene un precio individual de $250 MXN. Incluye las clases guiadas de los 3 sábados, acceso a los 6 módulos en plataforma, presentaciones PDF descargables, flashcards de repaso activo, evaluación final y constancia institucional verificable en PDF.`,
   },
   {
     q: '¿Qué métodos de pago se aceptan?',
-    a: 'Puedes pagar mediante enlace de pago externo con tarjeta o transferencia bancaria en pesos mexicanos (MXN), o coordinar tu compra directamente por WhatsApp al +52 220 469 8077.',
-  },
-  {
-    q: '¿Cómo y cuándo recibo acceso a mi programa?',
-    a: 'El acceso a tu programa se habilita exclusivamente después de confirmar tu pago real, vinculado a tu cuenta de Google. Una vez habilitado, aparece automáticamente en el apartado "Mis programas" de tu Campus.',
-  },
-  {
-    q: '¿Por qué inicio sesión con Google y sin contraseña propia?',
-    a: 'Utilizamos Firebase Authentication con Google para que no tengas que crear ni recordar contraseñas adicionales ni llenar formularios de registro. Tu progreso queda guardado de forma segura en tu cuenta.',
+    a: 'Puedes inscribirte mediante enlace de pago externo con tarjeta o transferencia bancaria en pesos mexicanos (MXN), o coordinar tu pago directamente por WhatsApp al +52 220 469 8077.',
   },
   {
     q: '¿Puedo usar mi Campus desde distintos dispositivos?',
@@ -158,7 +170,7 @@ export function HomePage({
           </div>
         </motion.div>
 
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-14 lg:py-22">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-12 lg:py-20 space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6 relative z-10">
               <motion.p
@@ -167,7 +179,11 @@ export function HomePage({
                 transition={{ duration: 0.34, ease: NEXUS_EASE }}
                 className="text-xs font-mono-tabular text-[#93C5FD] font-semibold tracking-wide"
               >
-                AULEVORA — Academia Digital <span aria-hidden="true" className="text-[#4B5578]">·</span> Edición 2027 <span aria-hidden="true" className="text-[#4B5578]">·</span> 100 % Asíncrona
+                <span className="text-[#F87171]">Academia Digital</span>{' '}
+                <span aria-hidden="true" className="text-[#4B5578]">·</span>{' '}
+                <span className="text-[#FFFFFF]">3 Sábados en Vivo</span>{' '}
+                <span aria-hidden="true" className="text-[#4B5578]">·</span>{' '}
+                6 Módulos con Respaldo en Plataforma
               </motion.p>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.06] au-hero-neon flex flex-wrap gap-x-3 gap-y-1">
@@ -209,7 +225,7 @@ export function HomePage({
                 transition={{ duration: 0.36, delay: 0.2, ease: NEXUS_EASE }}
                 className="text-base sm:text-lg text-[#CBD2E8] leading-relaxed max-w-[58ch]"
               >
-                Domina Inteligencia Artificial, Video, Stop Motion, Diseño, TikTok, Negocios y Escritura Creativa con <strong className="text-[#FFFFFF]">{COURSES.length} programas prácticos</strong> 100 % a tu ritmo. Pago único de <strong className="text-[#FFFFFF]">$250 MXN</strong> con Flashcards de Repaso Activo y constancia PDF verificable.
+                Domina Inteligencia Artificial, Video, Stop Motion, Diseño, TikTok, Negocios y Escritura Creativa con <strong className="text-[#FFFFFF]">clases guiadas durante 3 sábados</strong> (2 módulos por sábado) y respaldo completo en plataforma por <strong className="text-[#FFFFFF]">$250 MXN</strong>.
               </motion.p>
 
               <motion.div
@@ -250,16 +266,16 @@ export function HomePage({
 
               <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#243049] max-w-xl">
                 <div>
-                  <p className="font-display text-2xl font-bold text-[#FFFFFF]">{COURSES.length}</p>
-                  <p className="text-xs text-[#AEB8C6]">Programas AU oficiales</p>
+                  <p className="font-display text-2xl font-bold text-[#FFFFFF]">3 sábados</p>
+                  <p className="text-xs text-[#AEB8C6]">2 módulos por sábado</p>
                 </div>
                 <div>
                   <p className="font-display text-2xl font-bold text-[#F87171]">$250 MXN</p>
                   <p className="text-xs text-[#AEB8C6]">Precio único por curso</p>
                 </div>
                 <div>
-                  <p className="font-display text-2xl font-bold text-[#60A5FA]">100 %</p>
-                  <p className="text-xs text-[#AEB8C6]">Modalidad asíncrona</p>
+                  <p className="font-display text-2xl font-bold text-[#60A5FA]">{COURSES.length}</p>
+                  <p className="text-xs text-[#AEB8C6]">Programas AU oficiales</p>
                 </div>
               </div>
             </div>
@@ -277,16 +293,16 @@ export function HomePage({
                 <div className="rounded-xl bg-[#0E1422] border border-[#243049] p-3.5 space-y-1">
                   <div className="flex items-center gap-1.5 text-[#60A5FA] font-semibold">
                     <Clock className="w-3.5 h-3.5" />
-                    <span>100 % Asíncrona</span>
+                    <span>3 Sábados guiados</span>
                   </div>
-                  <p className="text-[#C4CAD4]">Sin horarios obligatorios; sesiones en vivo opcionales.</p>
+                  <p className="text-[#C4CAD4]">2 módulos por sábado + respaldo en plataforma.</p>
                 </div>
                 <div className="rounded-xl bg-[#0E1422] border border-[#243049] p-3.5 space-y-1">
                   <div className="flex items-center gap-1.5 text-[#F87171] font-semibold">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>Acceso Google</span>
+                    <span>Fecha al inscribirte</span>
                   </div>
-                  <p className="text-[#C4CAD4]">Progreso guardado en tu cuenta.</p>
+                  <p className="text-[#C4CAD4]">Al confirmar tu pago ves tu inicio dentro del curso.</p>
                 </div>
               </div>
             </motion.div>
@@ -344,21 +360,19 @@ export function HomePage({
         </motion.div>
       </div>
 
-      {/* 2. MODALIDAD EDUCATIVA: EDITORIAL ASYMMETRIC RAIL COMPOSITION (NOT REPEATED BOX CARDS) */}
+      {/* 2. ¿CÓMO FUNCIONA ESTE PROGRAMA? (4 PILARES DEL FORMATO INTENSIVO) */}
       <section className="bg-[#080C17]/85 border-b border-[#1E2942] py-16 sm:py-20">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <RevealBlock direction="left" className="lg:col-span-5 space-y-4">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E1526] border border-[#3B82F6]/40 font-mono-tabular text-[11px] font-semibold uppercase text-[#60A5FA]">
-                Modalidad 100 % Asíncrona
-              </span>
+              <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
+                Modalidad Guiada · 3 Sábados
+              </p>
               <MaskedEditorialHeading className="font-display text-3xl sm:text-4xl font-bold text-[#FFFFFF] leading-tight">
-                Estudia a tu ritmo, desde cualquier lugar
+                ¿Cómo funciona este programa?
               </MaskedEditorialHeading>
               <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
-                Aprende a tu propio ritmo. Accede a los materiales digitales disponibles desde
-                cualquier lugar y organiza tus tiempos de aprendizaje sin depender de horarios
-                establecidos.
+                Dejamos atrás los cursos eternos que se quedan a medias. Avanzas acompañado durante 3 sábados (2 módulos por sábado) y todo el contenido queda disponible en la plataforma como respaldo. Al confirmar tu pago se te indica tu fecha de inicio dentro del curso.
               </p>
             </RevealBlock>
 
@@ -367,21 +381,22 @@ export function HomePage({
               initial={prefersReduced ? false : 'hidden'}
               whileInView="visible"
               viewport={{ once: true, amount: 0.01 }}
-              className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1"
+              className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
-              {ASYNC_FEATURES.map((item, idx) => (
+              {COHORT_PROGRAM_PILLARS.map((item) => (
                 <motion.div
-                  key={item}
+                  key={item.step}
                   variants={STAGGER_ITEM_VARIANTS}
-                  className="py-4 border-t border-[#1E2942] hover:border-[#3B82F6]/60 transition-colors flex items-start gap-3 group"
+                  className="nexus-surface rounded-2xl p-5 space-y-2.5"
                 >
-                  <span className="font-mono-tabular text-[11px] text-[#60A5FA]/75 mt-0.5 shrink-0">
-                    0{idx + 1}
-                  </span>
-                  <div className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-110" />
-                    <span className="text-xs sm:text-sm text-[#F5F7FA] leading-snug">{item}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-tabular text-xs font-bold text-[#F87171]">
+                      {item.step}
+                    </span>
+                    <CheckCircle2 className="w-4 h-4 text-[#60A5FA]" />
                   </div>
+                  <h3 className="font-display text-base font-bold text-[#FFFFFF]">{item.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#C4CAD4] leading-relaxed">{item.desc}</p>
                 </motion.div>
               ))}
             </motion.div>
@@ -504,11 +519,11 @@ export function HomePage({
                       accentHex={accentHex}
                       courseCode={course.code}
                       schoolShortName={profile?.disciplineTag || school?.shortName || 'AULEVORA'}
-                      level="100 % Asíncrona"
+                      level="Intensivo · 1 Semana"
                       title={course.title}
                       className="h-36"
                     />
-                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#DC2626] text-[#FFFFFF] font-mono-tabular text-xs font-bold shadow-md">
+                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#DC2626] text-[#FFFFFF] font-mono-tabular text-xs font-bold shadow-md">
                       $250 MXN
                     </span>
                   </div>
@@ -524,9 +539,9 @@ export function HomePage({
                           {course.code}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span>100 % Asíncrona</span>
+                        <span>3 Sábados en Vivo</span>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#93C5FD]">Flashcards activas</span>
+                        <span className="text-[#93C5FD]">Respaldo en plataforma</span>
                       </p>
 
                       <h3 className="font-display text-base font-bold text-[#FFFFFF] leading-snug group-hover:text-[#60A5FA] transition-colors">
@@ -548,9 +563,9 @@ export function HomePage({
                       <div className="flex items-center justify-between text-[11px] text-[#AEB8C6]">
                         <span className="inline-flex items-center gap-1">
                           <Layers className="w-3.5 h-3.5 text-[#60A5FA]" />
-                          {course.modules.length} módulos · {course.totalHours} h
+                          {course.modules.length} módulos · 2/sábado
                         </span>
-                        <span className="text-[#34D399] font-medium">Eval. automática</span>
+                        <span className="text-[#34D399] font-medium">3 sábados</span>
                       </div>
 
                       <button
@@ -568,7 +583,7 @@ export function HomePage({
                           onClick={() => onSelectCourse(course.id)}
                           className="min-h-[44px] inline-flex items-center justify-center px-3 py-2.5 rounded-xl nexus-btn-secondary text-xs font-semibold cursor-pointer"
                         >
-                          Ver programa
+                          Ver curso
                         </button>
                         {directCheckoutUrl ? (
                           <a
@@ -578,7 +593,7 @@ export function HomePage({
                             className="min-h-[44px] inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold"
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
-                            Comprar ahora
+                            Inscribirme
                           </a>
                         ) : (
                           <button
@@ -587,7 +602,7 @@ export function HomePage({
                             className="min-h-[44px] inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl au-btn-red text-xs font-semibold cursor-pointer"
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
-                            Comprar ahora
+                            Inscribirme
                           </button>
                         )}
                       </div>
@@ -625,11 +640,15 @@ export function HomePage({
               { step: '02', title: 'Elegir un curso', desc: 'Selecciona el programa que mejor se adapte a tus metas actuales.' },
               { step: '03', title: 'Iniciar sesión con Google', desc: 'Accede en un clic sin crear contraseñas ni formularios locales.' },
               { step: '04', title: 'Realizar el pago', desc: 'Paga con tarjeta o transferencia vía proveedor externo o WhatsApp.' },
-              { step: '05', title: 'Recibir acceso', desc: 'Tras confirmar el pago, tu programa se habilita en tu cuenta.' },
+              {
+                step: '05',
+                title: 'Fecha de inicio y Módulo 0',
+                desc: 'Tras confirmar tu pago, dentro de tu curso verás tu fecha de inicio, tus 3 sábados de clase y el Módulo 0 de preparación.',
+              },
               {
                 step: '06',
-                title: 'Completar y obtener constancia',
-                desc: 'Avanza a tu ritmo 100 % autogestivo, repasa con flashcards, aprueba el cuestionario final y descarga tu constancia PDF.',
+                title: '3 sábados guiados y constancia',
+                desc: 'Al iniciar tu curso se desbloquean los 6 módulos (2 por sábado); completas tu evaluación y descargas tu constancia PDF.',
               },
             ].map((item, i) => (
               <motion.div

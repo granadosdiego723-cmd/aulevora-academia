@@ -25,7 +25,7 @@ const SUPPORT_CARDS: Array<{
   {
     topic: 'general',
     title: 'Información sobre programas',
-    desc: 'Conoce los 13 programas oficiales ($250 MXN) y la modalidad 100 % asíncrona.',
+    desc: 'Conoce los 13 programas guiados ($250 MXN), sus 3 sábados en vivo y cómo recibir tu fecha de inicio al inscribirte.',
     icon: HelpCircle,
   },
   {

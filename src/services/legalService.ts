@@ -117,28 +117,42 @@ export async function getLegalEntityConfig(): Promise<LegalEntityConfigRecord> {
       return DEFAULT_LEGAL_ENTITY_CONFIG;
     }
     const data = snap.data();
+    const pick = (val: unknown, fallback: string): string => {
+      const s = typeof val === 'string' ? val.trim() : '';
+      return s.length > 0 ? s : fallback;
+    };
+    const storedAnalyticsName = typeof data.analyticsName === 'string' ? data.analyticsName.trim() : '';
+    const hasCustomEntity = typeof data.entityName === 'string' && data.entityName.trim().length > 0;
     return {
       id: snap.id,
-      entityName: String(data.entityName ?? ''),
-      commercialName: String(data.commercialName ?? 'AULEVORA — Academia Digital'),
-      rfc: String(data.rfc ?? ''),
-      address: String(data.address ?? ''),
-      privacyEmail: String(data.privacyEmail ?? ''),
-      supportEmail: String(data.supportEmail ?? ''),
-      phone: String(data.phone ?? ''),
-      websiteUrl: String(data.websiteUrl ?? ''),
-      dataOfficerName: String(data.dataOfficerName ?? ''),
-      jurisdiction: String(data.jurisdiction ?? ''),
+      entityName: pick(data.entityName, DEFAULT_LEGAL_ENTITY_CONFIG.entityName),
+      commercialName: pick(data.commercialName, DEFAULT_LEGAL_ENTITY_CONFIG.commercialName),
+      rfc: pick(data.rfc, DEFAULT_LEGAL_ENTITY_CONFIG.rfc),
+      address: pick(data.address, DEFAULT_LEGAL_ENTITY_CONFIG.address),
+      privacyEmail: pick(data.privacyEmail, DEFAULT_LEGAL_ENTITY_CONFIG.privacyEmail),
+      supportEmail: pick(data.supportEmail, DEFAULT_LEGAL_ENTITY_CONFIG.supportEmail),
+      phone: pick(data.phone, DEFAULT_LEGAL_ENTITY_CONFIG.phone),
+      websiteUrl: pick(data.websiteUrl, DEFAULT_LEGAL_ENTITY_CONFIG.websiteUrl),
+      dataOfficerName: pick(data.dataOfficerName, DEFAULT_LEGAL_ENTITY_CONFIG.dataOfficerName),
+      jurisdiction: pick(data.jurisdiction, DEFAULT_LEGAL_ENTITY_CONFIG.jurisdiction),
       emailProviderStatus:
         data.emailProviderStatus === 'connected' ? 'connected' : 'not_connected',
-      emailProviderName: String(data.emailProviderName ?? ''),
+      emailProviderName: pick(data.emailProviderName, DEFAULT_LEGAL_ENTITY_CONFIG.emailProviderName),
       paymentGatewayStatus:
         data.paymentGatewayStatus === 'connected' ? 'connected' : 'not_connected',
-      paymentGatewayName: String(data.paymentGatewayName ?? ''),
-      analyticsStatus: data.analyticsStatus === 'connected' ? 'connected' : 'not_connected',
-      analyticsName: String(data.analyticsName ?? ''),
-      hostingNotes: String(data.hostingNotes ?? DEFAULT_LEGAL_ENTITY_CONFIG.hostingNotes),
-      updatedBy: String(data.updatedBy ?? DEFAULT_LEGAL_ENTITY_CONFIG.updatedBy),
+      paymentGatewayName: pick(
+        data.paymentGatewayName,
+        DEFAULT_LEGAL_ENTITY_CONFIG.paymentGatewayName
+      ),
+      analyticsStatus:
+        data.analyticsStatus === 'connected'
+          ? 'connected'
+          : !hasCustomEntity && !storedAnalyticsName
+            ? DEFAULT_LEGAL_ENTITY_CONFIG.analyticsStatus
+            : 'not_connected',
+      analyticsName: pick(data.analyticsName, DEFAULT_LEGAL_ENTITY_CONFIG.analyticsName),
+      hostingNotes: pick(data.hostingNotes, DEFAULT_LEGAL_ENTITY_CONFIG.hostingNotes),
+      updatedBy: pick(data.updatedBy, DEFAULT_LEGAL_ENTITY_CONFIG.updatedBy),
       updatedAt: toDate(data.updatedAt),
     };
   } catch {

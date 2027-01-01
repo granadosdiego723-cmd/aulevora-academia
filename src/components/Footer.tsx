@@ -55,8 +55,8 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
               Aprende. Crea. Transforma.
             </p>
             <p className="text-sm text-[#C4CAD4] leading-relaxed max-w-md">
-              Academia digital con {COURSES.length} cursos oficiales <strong className="text-[#FFFFFF]">100 % a tu ritmo</strong>:
-              con clases en vivo opcionales y sin horarios obligatorios. Aprende desde cualquier dispositivo.
+              Academia digital con {COURSES.length} cursos oficiales en <strong className="text-[#FFFFFF]">modalidad guiada de 3 sábados</strong>:
+              clases en vivo (2 módulos por sábado) y respaldo completo en plataforma.
             </p>
               <a
                 href={waUrl}
@@ -138,7 +138,7 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
               ))}
             </ul>
             <p className="text-[11px] font-mono-tabular text-[#AEB8C6] pt-2">
-              Formación continua 100 % asíncrona · $250 MXN por programa · Sin RVOE.
+              Formación guiada · 3 sábados (2 módulos/sábado) · $250 MXN · Sin RVOE.
             </p>
           </div>
         </div>

@@ -7,6 +7,7 @@ import {
   Bell,
   BookOpen,
   Brain,
+  CalendarPlus,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -15,6 +16,7 @@ import {
   Cloud,
   CloudOff,
   Compass,
+  Download,
   ExternalLink,
   FileText,
   GraduationCap,
@@ -29,6 +31,7 @@ import {
   Pin,
   Play,
   PlayCircle,
+  Radio,
   ShieldCheck,
   Sparkles,
   Video,
@@ -85,6 +88,20 @@ import {
   listCourseLiveSessions,
 } from '../services/lmsFirebase';
 import { ensureCourseInstructorsSyncedOnce } from '../services/rbacService';
+import { CohortCountdown } from '../components/CohortCountdown';
+import { CohortAdminSimulatorBar } from '../components/CohortAdminSimulatorBar';
+import { CohortPrepModuleZero } from '../components/CohortPrepModuleZero';
+import { useCohortClock } from '../hooks/useCohortClock';
+import {
+  buildGoogleCalendarUrl,
+  buildModuleLockedMessage,
+  downloadCohortCalendarIcs,
+  formatCdmxDayAndTime,
+  formatCdmxFullDateTime,
+  getModuleClassNumber,
+  getModuleNumberFromDocKey,
+  getModuleUnlockDateIso,
+} from '../config/cohortConfig';
 import type {
   CourseInstructorProfileRecord,
   CourseLiveSessionRecord,
@@ -161,6 +178,7 @@ interface CollectionPageProps {
 }
 
 type StudentViewArea =
+  | 'PREP'
   | 'OVERVIEW'
   | 'NOTICES'
   | '01_MODULO_1'
@@ -174,6 +192,7 @@ type StudentViewArea =
   | 'RESOURCES';
 
 const MODULE_AREA_ORDER: StudentViewArea[] = [
+  'PREP',
   'OVERVIEW',
   'NOTICES',
   '01_MODULO_1',
@@ -238,7 +257,7 @@ export function CollectionPage({
   const [selectedCode, setSelectedCode] = useState<string | null>(
     initialCourseCode ? initialCourseCode.toUpperCase() : null
   );
-  const [activeArea, setActiveArea] = useState<StudentViewArea>('OVERVIEW');
+  const [activeArea, setActiveArea] = useState<StudentViewArea>('PREP');
   const [lastModuleVisited, setLastModuleVisited] = useState<StudentViewArea>('01_MODULO_1');
 
   // Loaded raw markdown per active area
@@ -246,6 +265,7 @@ export function CollectionPage({
   const [docLoading, setDocLoading] = useState(false);
   const [docError, setDocError] = useState<string | null>(null);
   const [accessLocked, setAccessLocked] = useState<'none' | 'auth_required' | 'not_authorized'>('none');
+  const [serverCohortLockNotice, setServerCohortLockNotice] = useState<string | null>(null);
 
   // Student section selectors inside Overview and Modules
   const [activeOverviewIdx, setActiveOverviewIdx] = useState(0);
@@ -279,7 +299,17 @@ export function CollectionPage({
     const normalized = initialCourseCode ? initialCourseCode.toUpperCase() : null;
     setSelectedCode(normalized);
     if (normalized) {
-      setActiveArea('OVERVIEW');
+      // Support optional direct URL deep-link (?modulo=0X_MODULO_X) while preserving cohort lock guard
+      const params =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search)
+          : null;
+      const requestedArea = (params?.get('modulo') || '').trim().toUpperCase();
+      if (MODULE_AREA_ORDER.includes(requestedArea as StudentViewArea)) {
+        setActiveArea(requestedArea as StudentViewArea);
+      } else {
+        setActiveArea('PREP');
+      }
       setActiveOverviewIdx(0);
       setActiveSubtopicIdx(0);
       setShowActivitiesView(false);
@@ -592,8 +622,101 @@ export function CollectionPage({
     return indexData.courses.find((c) => c.code === selectedCode) || null;
   }, [indexData, selectedCode]);
 
+  const cohortClock = useCohortClock(
+    selectedCourse?.officialCode || selectedCourse?.code || null
+  );
+
+  const getAreaCohortLock = useCallback(
+    (
+      area: StudentViewArea
+    ): {
+      locked: boolean;
+      moduleNumber: number | null;
+      classNumber: 1 | 2 | 3;
+      unlockIso: string;
+      unlockShortLabel: string;
+      message: string;
+    } => {
+      if (area === 'PREP' || area === 'OVERVIEW' || area === 'NOTICES') {
+        return {
+          locked: false,
+          moduleNumber: null,
+          classNumber: 1,
+          unlockIso: cohortClock.cohort.startDate,
+          unlockShortLabel: '',
+          message: '',
+        };
+      }
+
+      const modNum = getModuleNumberFromDocKey(area);
+      if (modNum !== null) {
+        const unlocked = cohortClock.isModuleUnlocked(modNum);
+        const unlockIso = getModuleUnlockDateIso(cohortClock.cohort, modNum);
+        const classNumber =
+          cohortClock.cohort.unlockMode === 'on_start'
+            ? 1
+            : getModuleClassNumber(modNum);
+        return {
+          locked: !unlocked,
+          moduleNumber: modNum,
+          classNumber,
+          unlockIso,
+          unlockShortLabel: formatCdmxDayAndTime(unlockIso),
+          message: buildModuleLockedMessage(cohortClock.cohort, modNum),
+        };
+      }
+
+      if (area === 'PROJECT_EVAL') {
+        const unlocked = cohortClock.isModuleUnlocked(6);
+        const unlockIso = getModuleUnlockDateIso(cohortClock.cohort, 6);
+        const classNumber = cohortClock.cohort.unlockMode === 'on_start' ? 1 : 3;
+        return {
+          locked: !unlocked,
+          moduleNumber: 6,
+          classNumber,
+          unlockIso,
+          unlockShortLabel: formatCdmxDayAndTime(unlockIso),
+          message: `La evaluación final se habilitará el ${formatCdmxFullDateTime(
+            unlockIso
+          )} al iniciar la Clase ${classNumber}.`,
+        };
+      }
+
+      // FLASHCARDS and RESOURCES unlock at cohort start
+      if (!cohortClock.hasStarted) {
+        const unlockIso = cohortClock.cohort.startDate;
+        return {
+          locked: true,
+          moduleNumber: null,
+          classNumber: 1,
+          unlockIso,
+          unlockShortLabel: formatCdmxDayAndTime(unlockIso),
+          message: `Este recurso se habilitará el ${formatCdmxFullDateTime(
+            unlockIso
+          )} al iniciar la Clase 1.`,
+        };
+      }
+
+      return {
+        locked: false,
+        moduleNumber: null,
+        classNumber: 1,
+        unlockIso: cohortClock.cohort.startDate,
+        unlockShortLabel: '',
+        message: '',
+      };
+    },
+    [cohortClock]
+  );
+
+  const activeAreaLock = useMemo(
+    () => getAreaCohortLock(activeArea),
+    [getAreaCohortLock, activeArea]
+  );
+
   const backendDocKey = useMemo(() => {
     if (
+      activeArea === 'PREP' ||
       activeArea === 'OVERVIEW' ||
       activeArea === 'NOTICES' ||
       activeArea === 'FLASHCARDS' ||
@@ -672,10 +795,18 @@ export function CollectionPage({
     setDocLoading(true);
     setDocError(null);
     setAccessLocked('none');
+    setServerCohortLockNotice(null);
 
     if (!user) {
       setDocMarkdown('');
       setAccessLocked('auth_required');
+      setDocLoading(false);
+      return;
+    }
+
+    // Direct-access client guard: never load or display locked module content before unlock time
+    if (activeAreaLock.locked) {
+      setDocMarkdown('');
       setDocLoading(false);
       return;
     }
@@ -697,9 +828,22 @@ export function CollectionPage({
           return null;
         }
         if (res.status === 403) {
+          const errPayload = (await res.json().catch(() => null)) as {
+            code?: string;
+            error?: string;
+          } | null;
           if (!cancelled) {
             setDocMarkdown('');
-            setAccessLocked('not_authorized');
+            if (errPayload?.code === 'COHORT_MODULE_LOCKED') {
+              setServerCohortLockNotice(
+                errPayload.error ||
+                  activeAreaLock.message ||
+                  'Este módulo aún no se encuentra habilitado para tu generación.'
+              );
+              setAccessLocked('none');
+            } else {
+              setAccessLocked('not_authorized');
+            }
             setDocLoading(false);
           }
           return null;
@@ -710,6 +854,7 @@ export function CollectionPage({
       .then((data) => {
         if (!cancelled && data) {
           setAccessLocked('none');
+          setServerCohortLockNotice(null);
           setDocMarkdown(data.markdown);
           setActiveSubtopicIdx(0);
           setActiveOverviewIdx(0);
@@ -727,7 +872,13 @@ export function CollectionPage({
     return () => {
       cancelled = true;
     };
-  }, [selectedCourse, backendDocKey, user]);
+  }, [
+    selectedCourse,
+    backendDocKey,
+    user,
+    activeAreaLock.locked,
+    activeAreaLock.message,
+  ]);
 
   // Student-filtered sections (omitting internal ficha técnica, justificación, resumen interno, manual tracking & teacher key)
   const studentOverviewSections = useMemo(() => {
@@ -830,7 +981,9 @@ export function CollectionPage({
       if (area !== activeArea) {
         setActiveSubtopicIdx(0);
         setShowActivitiesView(false);
+        const nextLock = getAreaCohortLock(area);
         const nextDocKey =
+          area === 'PREP' ||
           area === 'OVERVIEW' ||
           area === 'NOTICES' ||
           area === 'FLASHCARDS' ||
@@ -839,7 +992,7 @@ export function CollectionPage({
             : area === 'RESOURCES'
             ? '08_GLOSARIO_Y_BIBLIOGRAFIA'
             : area;
-        if (nextDocKey !== backendDocKey) {
+        if (!nextLock.locked && nextDocKey !== backendDocKey) {
           setDocLoading(true);
           setDocMarkdown('');
         }
@@ -848,7 +1001,7 @@ export function CollectionPage({
       if (isModuleArea(area)) setLastModuleVisited(area);
       scrollToContentPanel();
     },
-    [activeArea, backendDocKey, scrollToContentPanel]
+    [activeArea, backendDocKey, getAreaCohortLock, scrollToContentPanel]
   );
 
   const courseAreaOrder = useMemo<StudentViewArea[]>(() => {
@@ -868,6 +1021,7 @@ export function CollectionPage({
       : null;
 
   const getAreaShortLabel = (area: StudentViewArea): string => {
+    if (area === 'PREP') return 'Módulo 0 · Preparación previa';
     if (area === 'OVERVIEW') return 'Ficha del curso';
     if (area === 'NOTICES') return 'Avisos y Clases en Vivo';
     if (area === 'FLASHCARDS') return 'Flashcards de Repaso Activo';
@@ -980,18 +1134,17 @@ export function CollectionPage({
           <section className="space-y-6 pb-8 border-b border-[rgba(244,245,250,0.09)]">
             <div className="space-y-4 max-w-4xl">
               <p className="font-mono-tabular text-xs sm:text-sm nexus-neon-cyan tracking-wide">
-                AULEVORA — ACADEMIA DIGITAL · {indexData.totals.courses} PROGRAMAS · 100 % EN LÍNEA Y AUTOGESTIVO
+                MODALIDAD GUIADA · 3 SÁBADOS EN VIVO (2 MÓDULOS POR SÁBADO)
               </p>
               <h1
                 className="font-display font-bold tracking-tight nexus-neon-heading leading-[1.06]"
                 style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)' }}
               >
-                {indexData.totals.courses} programas prácticos diseñados para{' '}
-                <span className="nexus-text-gradient">aprender a tu ritmo</span>
+                {indexData.totals.courses} programas guiados durante{' '}
+                <span className="nexus-text-gradient">3 sábados</span>
               </h1>
               <p className="text-base sm:text-lg text-[#9BA3BE] leading-relaxed max-w-3xl">
-                Estudia sin horarios ni entregas manuales con nuestro método{' '}
-                <span className="text-[#F4F5FA] font-medium">Aprender → Aplicar → Acreditar</span>. Completa los módulos a tu propio ritmo, aprueba el cuestionario final automático (mínimo 7/10) y descarga tu constancia institucional en PDF al instante.
+                Avanza acompañado durante 3 sábados (2 módulos por sábado) con respaldo permanente en plataforma. Dentro de cada curso verás tu fecha exacta de inicio, el Módulo 0 de preparación y el desbloqueo automático de módulos, presentaciones PDF y evaluaciones.
               </p>
             </div>
 
@@ -1123,7 +1276,7 @@ export function CollectionPage({
                           </span>
                         </div>
                         <span className="font-mono-tabular text-xs text-[#9BA3BE] whitespace-nowrap shrink-0">
-                          100 % autogestivo · Sin proyectos obligatorios
+                          3 sábados en vivo · 2 mód./sábado
                         </span>
                       </div>
                     </div>
@@ -1186,30 +1339,47 @@ export function CollectionPage({
               </div>
 
               <div className="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const targetArea: StudentViewArea =
-                      activeArea === 'OVERVIEW'
-                        ? progress?.lastArea && isModuleArea(progress.lastArea as StudentViewArea)
-                          ? (progress.lastArea as StudentViewArea)
-                          : lastModuleVisited
-                        : '01_MODULO_1';
-                    handleSelectArea(targetArea);
-                    if (
-                      activeArea === 'OVERVIEW' &&
-                      progress &&
-                      progress.lastArea === targetArea &&
-                      progress.lastSubtopicIndex > 0
-                    ) {
-                      setTimeout(() => setActiveSubtopicIdx(progress.lastSubtopicIndex), 200);
-                    }
-                  }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium nexus-btn-primary whitespace-nowrap cursor-pointer"
-                >
-                  <Play className="w-4 h-4" />
-                  {activeArea === 'OVERVIEW' ? 'Continuar aprendiendo' : 'Ir al Módulo 1'}
-                </button>
+                {!cohortClock.hasStarted ? (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectArea('PREP')}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium nexus-btn-primary whitespace-nowrap cursor-pointer"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    Módulo 0: Preparación previa
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const targetArea: StudentViewArea =
+                        activeArea === 'OVERVIEW' || activeArea === 'PREP'
+                          ? progress?.lastArea &&
+                            isModuleArea(progress.lastArea as StudentViewArea) &&
+                            !getAreaCohortLock(progress.lastArea as StudentViewArea).locked
+                            ? (progress.lastArea as StudentViewArea)
+                            : !getAreaCohortLock(lastModuleVisited).locked
+                            ? lastModuleVisited
+                            : '01_MODULO_1'
+                          : '01_MODULO_1';
+                      handleSelectArea(targetArea);
+                      if (
+                        (activeArea === 'OVERVIEW' || activeArea === 'PREP') &&
+                        progress &&
+                        progress.lastArea === targetArea &&
+                        progress.lastSubtopicIndex > 0
+                      ) {
+                        setTimeout(() => setActiveSubtopicIdx(progress.lastSubtopicIndex), 200);
+                      }
+                    }}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-medium nexus-btn-primary whitespace-nowrap cursor-pointer"
+                  >
+                    <Play className="w-4 h-4" />
+                    {activeArea === 'OVERVIEW' || activeArea === 'PREP'
+                      ? 'Continuar aprendiendo'
+                      : 'Ir al Módulo 1'}
+                  </button>
+                )}
                 {user && rbacSession ? (
                   <button
                     type="button"
@@ -1229,7 +1399,7 @@ export function CollectionPage({
                     onClick={() => onNavigate('inscripciones')}
                     className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium nexus-btn-secondary whitespace-nowrap cursor-pointer"
                   >
-                    Solicitar inscripción
+                    Inscribirme ahora
                   </button>
                 )}
               </div>
@@ -1240,19 +1410,21 @@ export function CollectionPage({
               <div className="rounded-xl bg-[#0A0E1C]/90 border border-[rgba(244,245,250,0.07)] px-3.5 py-2.5">
                 <span className="text-[#9BA3BE] block">Modelo educativo</span>
                 <span className="font-medium text-[#F4F5FA]">
-                  100 % en línea y autogestivo
+                  3 sábados en vivo · Respaldo en plataforma
                 </span>
               </div>
               <div className="rounded-xl bg-[#0A0E1C]/90 border border-[rgba(244,245,250,0.07)] px-3.5 py-2.5">
-                <span className="text-[#9BA3BE] block">Programa modular</span>
+                <span className="text-[#9BA3BE] block">Ritmo del curso</span>
                 <span className="font-medium text-[#F4F5FA]">
-                  {selectedCourse.modulesCount} módulos · {selectedCourse.lessonsCount} lecciones
+                  2 módulos por sábado ({selectedCourse.modulesCount} módulos)
                 </span>
               </div>
               <div className="rounded-xl bg-[#0A0E1C]/90 border border-[rgba(244,245,250,0.07)] px-3.5 py-2.5">
-                <span className="text-[#9BA3BE] block">Cuestionario final</span>
+                <span className="text-[#9BA3BE] block">Desbloqueo actual</span>
                 <span className="font-medium text-[#F4F5FA]">
-                  10 reactivos · Mínimo 7/10 (70 %)
+                  {cohortClock.cohort.unlockMode === 'progressive'
+                    ? 'Progresivo (Sábado 1, 2 y 3)'
+                    : 'Completo al iniciar'}
                 </span>
               </div>
               <div className="rounded-xl bg-[#0A0E1C]/90 border border-[rgba(244,245,250,0.07)] px-3.5 py-2.5">
@@ -1388,7 +1560,7 @@ export function CollectionPage({
                     <button
                       key={c.code}
                       type="button"
-                      onClick={() => handleOpenCourse(c.code, 'OVERVIEW')}
+                      onClick={() => handleOpenCourse(c.code, 'PREP')}
                       className={`px-3 py-1 rounded-lg text-xs font-mono-tabular transition-colors cursor-pointer ${
                         isCurrent
                           ? 'bg-[#1A2242] text-[#22F3FF] border border-[#22F3FF]/45'
@@ -1402,6 +1574,129 @@ export function CollectionPage({
               </div>
             )}
           </section>
+
+          {/* Admin-only Time & Unlock Simulator Bar */}
+          <CohortAdminSimulatorBar
+            canSimulate={cohortClock.canSimulate}
+            simMode={cohortClock.simMode}
+            onChangeSimMode={cohortClock.setSimMode}
+            effectiveUnlockMode={cohortClock.cohort.unlockMode}
+            unlockOverride={cohortClock.unlockOverride}
+            onChangeUnlockOverride={cohortClock.setUnlockOverride}
+          />
+
+          {/* Cohort Classroom Top Banner (Countdown + Google Calendar BEFORE start | Live Class CTA AFTER start) */}
+          {(() => {
+            const firestoreLiveUrl =
+              courseLiveSessions.find(
+                (s) =>
+                  (s.status === 'live' || s.status === 'scheduled') &&
+                  s.meetingUrl &&
+                  s.meetingUrl.startsWith('https://')
+              )?.meetingUrl || null;
+            const currentClassBlock =
+              cohortClock.activeTodayClass ??
+              cohortClock.nextUpcomingClass ??
+              cohortClock.dayBlocks[2];
+            const liveJoinUrl =
+              firestoreLiveUrl ||
+              currentClassBlock?.liveUrl ||
+              cohortClock.cohort.liveClassUrl;
+
+            if (!cohortClock.hasStarted) {
+              return (
+                <section
+                  aria-label="Cuenta regresiva de inicio de generación"
+                  className="rounded-2xl border border-[#3B82F6]/40 bg-[#0A1124]/95 p-5 space-y-4"
+                >
+                  <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                    <div className="space-y-1.5 max-w-2xl">
+                      <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-[#60A5FA] flex items-center gap-2">
+                        <Lock className="w-3.5 h-3.5 text-[#F87171]" />
+                        Fecha de inicio confirmada · {formatCdmxFullDateTime(cohortClock.cohort.startDate)}
+                      </p>
+                      <h2 className="font-display text-lg sm:text-xl font-bold text-[#FFFFFF]">
+                        Mientras arranca el Sábado 1, completa el Módulo 0 de Preparación previa
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#CBD2E8] leading-relaxed">
+                        Tus clases serán durante 3 sábados ({cohortClock.cohort.scheduleLabel}). Los módulos y descargables se desbloquearán automáticamente al llegar cada fecha.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {cohortClock.dayBlocks.map((block) => (
+                        <a
+                          key={block.dayNumber}
+                          href={buildGoogleCalendarUrl(
+                            selectedCourse.title,
+                            block,
+                            cohortClock.cohort
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl nexus-btn-primary text-xs font-semibold whitespace-nowrap"
+                          title={`Agregar Sábado ${block.dayNumber} (${block.dateLabel}) a Google Calendar`}
+                        >
+                          <CalendarPlus className="w-3.5 h-3.5 shrink-0" />
+                          Google Calendar · Sábado {block.dayNumber}
+                        </a>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadCohortCalendarIcs(selectedCourse.title, cohortClock.cohort)
+                        }
+                        className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl nexus-btn-secondary text-xs font-semibold cursor-pointer whitespace-nowrap"
+                      >
+                        <Download className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
+                        Los 3 sábados (.ics)
+                      </button>
+                    </div>
+                  </div>
+                  <CohortCountdown
+                    cohort={cohortClock.cohort}
+                    countdown={cohortClock.countdownToStart}
+                    hasStarted={false}
+                    variant="banner"
+                  />
+                </section>
+              );
+            }
+
+            return (
+              <section
+                aria-label="Acceso a la clase en vivo de hoy"
+                className="rounded-2xl border border-emerald-400/40 bg-gradient-to-r from-[#091A22]/95 via-[#0B1428]/95 to-[#0D162C]/95 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+              >
+                <div className="space-y-1">
+                  <p className="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
+                    <Radio className="w-4 h-4 shrink-0" />
+                    {cohortClock.activeTodayClass
+                      ? `En curso hoy · ${cohortClock.activeTodayClass.title}`
+                      : `${cohortClock.cohort.cohortLabel} · Módulos activos`}
+                  </p>
+                  <p className="font-display text-base sm:text-lg font-bold text-[#FFFFFF]">
+                    {cohortClock.activeTodayClass
+                      ? `Módulos ${cohortClock.activeTodayClass.modules[0]} y ${cohortClock.activeTodayClass.modules[1]} habilitados · ${cohortClock.activeTodayClass.timeRangeLabel}`
+                      : currentClassBlock
+                      ? `Próxima sesión: ${currentClassBlock.title} (${currentClassBlock.shortDateLabel})`
+                      : 'Los 6 módulos y descargables ya se encuentran disponibles.'}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <a
+                    href={liveJoinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-[#FFFFFF] text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+                  >
+                    <Video className="w-4 h-4 shrink-0" />
+                    Entrar a la clase de hoy
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  </a>
+                </div>
+              </section>
+            );
+          })()}
 
           {/* Maestro titular del curso */}
           {(() => {
@@ -1691,11 +1986,13 @@ export function CollectionPage({
               onChange={(e) => handleSelectArea(e.target.value as StudentViewArea)}
               className="flex-1 min-w-0 min-h-[40px] rounded-lg bg-[#111933] border border-white/15 px-3 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC] focus:outline-none focus:border-[#3B82F6]"
             >
+              <option value="PREP">✓ Módulo 0: Preparación previa</option>
               <option value="OVERVIEW">Ficha del curso</option>
               <option value="NOTICES">
                 Avisos y Clases en Vivo ({courseLiveSessions.length + courseFacultyResources.length})
               </option>
               {selectedCourse.modules.map((mod) => {
+                const modLock = getAreaCohortLock(mod.docKey as StudentViewArea);
                 const modState = progress
                   ? getModuleStudyState(
                       mod.docKey,
@@ -1704,24 +2001,40 @@ export function CollectionPage({
                       progress.visitedUnits
                     )
                   : 'not_started';
-                const statePrefix =
-                  modState === 'completed' ? '✓ ' : modState === 'in_progress' ? '◐ ' : '';
+                const statePrefix = modLock.locked
+                  ? '🔒 '
+                  : modState === 'completed'
+                  ? '✓ '
+                  : modState === 'in_progress'
+                  ? '◐ '
+                  : '';
                 return (
                   <option key={mod.moduleId} value={mod.docKey}>
                     {statePrefix}Módulo {mod.number}:{' '}
                     {mod.title.replace(/^Módulo\s+\d+\s*[:—-]\s*/i, '')}
+                    {modLock.locked ? ` (Abre ${modLock.unlockShortLabel})` : ''}
                   </option>
                 );
               })}
-              <option value="FLASHCARDS">★ Flashcards de Repaso Activo</option>
+              <option value="FLASHCARDS">
+                {getAreaCohortLock('FLASHCARDS').locked
+                  ? '🔒 Flashcards de Repaso Activo'
+                  : '★ Flashcards de Repaso Activo'}
+              </option>
               <option value="PROJECT_EVAL">
-                {finalQuizPassed
+                {getAreaCohortLock('PROJECT_EVAL').locked
+                  ? '🔒 Evaluación final y Constancia (Sábado 3)'
+                  : finalQuizPassed
                   ? '✓ Evaluación final y Constancia'
                   : allModulesCompleted
                   ? '★ Evaluación final (Desbloqueada)'
                   : '🔒 Evaluación final y Constancia'}
               </option>
-              <option value="RESOURCES">Bibliografía y recursos</option>
+              <option value="RESOURCES">
+                {getAreaCohortLock('RESOURCES').locked
+                  ? '🔒 Bibliografía y recursos'
+                  : 'Bibliografía y recursos'}
+              </option>
             </select>
             <div className="flex items-center gap-1.5 shrink-0">
               <button
@@ -1789,6 +2102,25 @@ export function CollectionPage({
                   </div>
 
                   <nav aria-label="Navegación del curso" className="space-y-1">
+                    {/* Módulo 0: Única sección de bienvenida desbloqueada antes del inicio */}
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArea('PREP')}
+                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                        activeArea === 'PREP'
+                          ? 'bg-[#192142] text-[#F4F5FA] border border-emerald-400/55 font-medium'
+                          : 'text-[#E8ECFA] hover:bg-[#141D38] border border-emerald-400/25 bg-emerald-500/8'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+                      <span className="leading-snug min-w-0 flex-1">
+                        <span className="font-mono-tabular text-[10px] text-emerald-300 block">
+                          Módulo 0 · Disponible ahora
+                        </span>
+                        <span className="block">Bienvenida y Preparación previa</span>
+                      </span>
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => handleSelectArea('OVERVIEW')}
@@ -1828,12 +2160,14 @@ export function CollectionPage({
 
                     <div className="pt-2 pb-1 px-2">
                       <p className="text-[10px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE]/80">
-                        Módulos y lecciones ({selectedCourse.modulesCount})
+                        Módulos del curso ({selectedCourse.modulesCount})
                       </p>
                     </div>
                     {selectedCourse.modules.map((mod) => {
                       const areaKey = mod.docKey as StudentViewArea;
                       const isActive = activeArea === areaKey;
+                      const modLock = getAreaCohortLock(areaKey);
+                      const classDayNum = getModuleClassNumber(mod.number);
                       const studyState = progress
                         ? getModuleStudyState(
                             areaKey,
@@ -1845,32 +2179,38 @@ export function CollectionPage({
                       const completedDateStr = formatShortCompletionDate(
                         progress?.moduleCompletedAt?.[areaKey]
                       );
-                      const statusLabel =
-                        studyState === 'completed'
-                          ? completedDateStr
-                            ? `Completado · ${completedDateStr}`
-                            : 'Completado'
-                          : studyState === 'in_progress'
-                          ? 'En progreso'
-                          : 'No iniciado';
-                      const statusColor =
-                        studyState === 'completed'
-                          ? 'text-emerald-400'
-                          : studyState === 'in_progress'
-                          ? 'text-[#60A5FA]'
-                          : 'text-[#9BA3BE]';
+                      const statusLabel = modLock.locked
+                        ? `Se desbloquea el ${modLock.unlockShortLabel}`
+                        : studyState === 'completed'
+                        ? completedDateStr
+                          ? `Completado · ${completedDateStr}`
+                          : 'Completado'
+                        : studyState === 'in_progress'
+                        ? 'En progreso'
+                        : 'Disponible';
+                      const statusColor = modLock.locked
+                        ? 'text-amber-300/90'
+                        : studyState === 'completed'
+                        ? 'text-emerald-400'
+                        : studyState === 'in_progress'
+                        ? 'text-[#60A5FA]'
+                        : 'text-[#93C5FD]';
                       return (
                         <button
                           key={mod.moduleId}
                           type="button"
                           onClick={() => handleSelectArea(areaKey)}
-                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-all flex items-start gap-2.5 cursor-pointer ${
+                            modLock.locked ? 'opacity-60 hover:opacity-80' : 'opacity-100'
+                          } ${
                             isActive
-                              ? 'bg-[#192142] text-[#F4F5FA] border border-[#60A5FA]/50 font-medium'
+                              ? 'bg-[#192142] text-[#F4F5FA] border border-[#60A5FA]/50 font-medium opacity-100'
                               : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
                           }`}
                         >
-                          {studyState === 'completed' ? (
+                          {modLock.locked ? (
+                            <Lock className="w-4 h-4 shrink-0 mt-0.5 text-amber-300/85" />
+                          ) : studyState === 'completed' ? (
                             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
                           ) : (
                             <BookOpen
@@ -1880,11 +2220,13 @@ export function CollectionPage({
                           )}
                           <span className="leading-snug min-w-0">
                             <span className="font-mono-tabular text-[10px] text-[#9BA3BE] block">
-                              Módulo {mod.number} ·{' '}
-                              <span className={statusColor}>{statusLabel}</span>
+                              Sábado {classDayNum} · Módulo {mod.number}
                             </span>
                             <span className="block">
                               {mod.title.replace(/^Módulo\s+\d+\s*[:—-]\s*/i, '')}
+                            </span>
+                            <span className={`font-mono-tabular text-[10px] block mt-0.5 ${statusColor}`}>
+                              {statusLabel}
                             </span>
                           </span>
                         </button>
@@ -1896,84 +2238,128 @@ export function CollectionPage({
                         Repaso activo y evaluación
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleSelectArea('FLASHCARDS')}
-                      className={`w-full min-h-[44px] text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
-                        activeArea === 'FLASHCARDS'
-                          ? 'bg-[#192142] text-[#F4F5FA] border border-[#60A5FA]/60 font-medium'
-                          : 'text-[#E8ECFA] hover:bg-[#141D38] border border-[#3B82F6]/25 bg-[#0B1426]/70'
-                      }`}
-                    >
-                      <Brain
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: selectedCourse.accentHex }}
-                      />
-                      <span className="leading-snug min-w-0">
-                        <span className="font-mono-tabular text-[10px] text-[#60A5FA] block">
-                          Práctica de recuperación · {getCourseFlashcardDeck(selectedCourse.code)?.cards.length ?? 9} tarjetas
-                        </span>
-                        <span className="block">Flashcards de Repaso Activo</span>
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleSelectArea('PROJECT_EVAL')}
-                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
-                        activeArea === 'PROJECT_EVAL'
-                          ? 'bg-[#192142] text-[#F4F5FA] border border-[#60A5FA]/60 font-medium'
-                          : allModulesCompleted
-                          ? 'text-[#F4F5FA] hover:bg-[#141D38] border border-emerald-400/35 bg-emerald-500/10'
-                          : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
-                      }`}
-                    >
-                      {allModulesCompleted && finalQuizPassed ? (
-                        <Award className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
-                      ) : allModulesCompleted ? (
-                        <ClipboardList className="w-4 h-4 shrink-0 mt-0.5 text-[#60A5FA]" />
-                      ) : (
-                        <Lock className="w-4 h-4 shrink-0 mt-0.5 text-[#9BA3BE]" />
-                      )}
-                      <span className="leading-snug">
-                        <span
-                          className={`font-mono-tabular text-[10px] block ${
-                            allModulesCompleted && finalQuizPassed
-                              ? 'text-emerald-400'
-                              : allModulesCompleted
-                              ? 'text-[#60A5FA]'
-                              : 'text-[#9BA3BE]'
-                          }`}
-                        >
-                          {allModulesCompleted && finalQuizPassed
-                            ? `Aprobado (${progress?.quizScores.EXAMEN_FINAL}%) · Constancia lista`
-                            : allModulesCompleted
-                            ? 'Desbloqueado · 10 preguntas (opción múltiple)'
-                            : `Bloqueado (${progress?.completedModules.length ?? 0}/${selectedCourse.modulesCount} mód.)`}
-                        </span>
-                        Evaluación final y Constancia
-                      </span>
-                    </button>
+                    {(() => {
+                      const flashcardsLock = getAreaCohortLock('FLASHCARDS');
+                      const evalLock = getAreaCohortLock('PROJECT_EVAL');
+                      const resourcesLock = getAreaCohortLock('RESOURCES');
+                      return (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handleSelectArea('FLASHCARDS')}
+                            className={`w-full min-h-[44px] text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                              flashcardsLock.locked ? 'opacity-60 hover:opacity-80' : ''
+                            } ${
+                              activeArea === 'FLASHCARDS'
+                                ? 'bg-[#192142] text-[#F4F5FA] border border-[#60A5FA]/60 font-medium opacity-100'
+                                : 'text-[#E8ECFA] hover:bg-[#141D38] border border-[#3B82F6]/25 bg-[#0B1426]/70'
+                            }`}
+                          >
+                            {flashcardsLock.locked ? (
+                              <Lock className="w-4 h-4 shrink-0 mt-0.5 text-amber-300/85" />
+                            ) : (
+                              <Brain
+                                className="w-4 h-4 shrink-0 mt-0.5"
+                                style={{ color: selectedCourse.accentHex }}
+                              />
+                            )}
+                            <span className="leading-snug min-w-0">
+                              <span className="font-mono-tabular text-[10px] text-[#60A5FA] block">
+                                {flashcardsLock.locked
+                                  ? `Se desbloquea el ${flashcardsLock.unlockShortLabel}`
+                                  : `Práctica de recuperación · ${getCourseFlashcardDeck(selectedCourse.code)?.cards.length ?? 9} tarjetas`}
+                              </span>
+                              <span className="block">Flashcards de Repaso Activo</span>
+                            </span>
+                          </button>
 
-                    <button
-                      type="button"
-                      onClick={() => handleSelectArea('RESOURCES')}
-                      className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
-                        activeArea === 'RESOURCES'
-                          ? 'bg-[#192142] text-[#F4F5FA] border border-[#60A5FA]/50 font-medium'
-                          : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
-                      }`}
-                    >
-                      <FileText
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: activeArea === 'RESOURCES' ? selectedCourse.accentHex : '#9BA3BE' }}
-                      />
-                      <span className="leading-snug">Bibliografía y recursos</span>
-                    </button>
+                          <button
+                            type="button"
+                            onClick={() => handleSelectArea('PROJECT_EVAL')}
+                            className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                              evalLock.locked ? 'opacity-60 hover:opacity-80' : ''
+                            } ${
+                              activeArea === 'PROJECT_EVAL'
+                                ? 'bg-[#192142] text-[#F4F5FA] border border-[#60A5FA]/60 font-medium opacity-100'
+                                : !evalLock.locked && allModulesCompleted
+                                ? 'text-[#F4F5FA] hover:bg-[#141D38] border border-emerald-400/35 bg-emerald-500/10'
+                                : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
+                            }`}
+                          >
+                            {evalLock.locked ? (
+                              <Lock className="w-4 h-4 shrink-0 mt-0.5 text-amber-300/85" />
+                            ) : allModulesCompleted && finalQuizPassed ? (
+                              <Award className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+                            ) : allModulesCompleted ? (
+                              <ClipboardList className="w-4 h-4 shrink-0 mt-0.5 text-[#60A5FA]" />
+                            ) : (
+                              <Lock className="w-4 h-4 shrink-0 mt-0.5 text-[#9BA3BE]" />
+                            )}
+                            <span className="leading-snug">
+                              <span
+                                className={`font-mono-tabular text-[10px] block ${
+                                  evalLock.locked
+                                    ? 'text-amber-300/90'
+                                    : allModulesCompleted && finalQuizPassed
+                                    ? 'text-emerald-400'
+                                    : allModulesCompleted
+                                    ? 'text-[#60A5FA]'
+                                    : 'text-[#9BA3BE]'
+                                }`}
+                              >
+                                {evalLock.locked
+                                  ? `Se desbloquea el ${evalLock.unlockShortLabel}`
+                                  : allModulesCompleted && finalQuizPassed
+                                  ? `Aprobado (${progress?.quizScores.EXAMEN_FINAL}%) · Constancia lista`
+                                  : allModulesCompleted
+                                  ? 'Desbloqueado · 10 preguntas (opción múltiple)'
+                                  : `Bloqueado (${progress?.completedModules.length ?? 0}/${selectedCourse.modulesCount} mód.)`}
+                              </span>
+                              Evaluación final y Constancia
+                            </span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleSelectArea('RESOURCES')}
+                            className={`w-full text-left px-3 py-2.5 rounded-lg text-xs sm:text-sm transition-colors flex items-start gap-2.5 cursor-pointer ${
+                              resourcesLock.locked ? 'opacity-60 hover:opacity-80' : ''
+                            } ${
+                              activeArea === 'RESOURCES'
+                                ? 'bg-[#192142] text-[#F4F5FA] border border-[#60A5FA]/50 font-medium opacity-100'
+                                : 'text-[#B8C0DA] hover:bg-[#141A33] hover:text-[#F4F5FA] border border-transparent'
+                            }`}
+                          >
+                            {resourcesLock.locked ? (
+                              <Lock className="w-4 h-4 shrink-0 mt-0.5 text-amber-300/85" />
+                            ) : (
+                              <FileText
+                                className="w-4 h-4 shrink-0 mt-0.5"
+                                style={{
+                                  color:
+                                    activeArea === 'RESOURCES'
+                                      ? selectedCourse.accentHex
+                                      : '#9BA3BE',
+                                }}
+                              />
+                            )}
+                            <span className="leading-snug min-w-0">
+                              <span className="block">Bibliografía y recursos</span>
+                              {resourcesLock.locked && (
+                                <span className="font-mono-tabular text-[10px] text-amber-300/90 block">
+                                  Se desbloquea el {resourcesLock.unlockShortLabel}
+                                </span>
+                              )}
+                            </span>
+                          </button>
+                        </>
+                      );
+                    })()}
                   </nav>
                 </div>
 
-                {/* Subtopic Quick Index when inside a Module or Resources */}
-                {moduleSubtopics.length > 1 && !docLoading && (
+                {/* Subtopic Quick Index when inside an UNLOCKED Module or Resources */}
+                {moduleSubtopics.length > 1 && !docLoading && !activeAreaLock.locked && (
                   <div className="rounded-2xl border border-[rgba(244,245,250,0.09)] bg-[#0C1020]/90 p-4 space-y-2">
                     <div className="flex items-center justify-between px-2">
                       <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#9BA3BE]">
@@ -2188,6 +2574,75 @@ export function CollectionPage({
                 <div className="rounded-xl border border-red-400/30 bg-red-950/30 p-6 text-sm text-red-200">
                   {docError}
                 </div>
+              ) : activeAreaLock.locked || serverCohortLockNotice ? (
+                /* DIRECT-ACCESS PROTECTION: LOCKED MODULE / RESOURCE VIEW (ZERO CONTENT OR DOWNLOADS EXPOSED) */
+                <div className="rounded-2xl border border-amber-400/35 bg-[#0B1020] p-6 sm:p-8 space-y-6">
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-amber-500/12 border border-amber-400/40 flex items-center justify-center shrink-0">
+                      <Lock className="w-5 h-5 text-amber-300" />
+                    </div>
+                    <div className="space-y-2">
+                      <p className="font-mono-tabular text-xs uppercase tracking-wider text-amber-300">
+                        Contenido bloqueado hasta la fecha de clase · {cohortClock.cohort.cohortLabel}
+                      </p>
+                      <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F4F5FA]">
+                        {getAreaShortLabel(activeArea)}
+                      </h2>
+                      <p className="text-sm sm:text-base text-[#E2E8F5] leading-relaxed">
+                        {serverCohortLockNotice || activeAreaLock.message}
+                      </p>
+                    </div>
+                  </div>
+
+                  <CohortCountdown
+                    cohort={cohortClock.cohort}
+                    countdown={cohortClock.countdownToStart}
+                    hasStarted={cohortClock.hasStarted}
+                    activeTodayClass={cohortClock.activeTodayClass}
+                    nextUpcomingClass={cohortClock.nextUpcomingClass}
+                    variant="banner"
+                  />
+
+                  <div className="rounded-xl bg-[#070B16] border border-[#243049] p-4 text-xs sm:text-sm text-[#CBD2E8] leading-relaxed">
+                    Las lecciones, presentaciones PDF descargables y actividades de esta sesión permanecen protegidas hasta que inicie el{' '}
+                    <strong className="text-[#FFFFFF]">Sábado {activeAreaLock.classNumber}</strong> (validado con la hora oficial del servidor en CDMX). Mientras tanto puedes completar el Módulo 0 de preparación.
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArea('PREP')}
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl nexus-btn-primary text-xs sm:text-sm font-semibold cursor-pointer"
+                    >
+                      <Sparkles className="w-4 h-4 shrink-0" />
+                      Ir al Módulo 0: Preparación previa
+                    </button>
+                    {cohortClock.dayBlocks[activeAreaLock.classNumber - 1] && (
+                      <a
+                        href={buildGoogleCalendarUrl(
+                          selectedCourse.title,
+                          cohortClock.dayBlocks[activeAreaLock.classNumber - 1],
+                          cohortClock.cohort
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-semibold"
+                      >
+                        <CalendarPlus className="w-4 h-4 text-[#60A5FA] shrink-0" />
+                        Agregar Sábado {activeAreaLock.classNumber} a Google Calendar
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ) : activeArea === 'PREP' ? (
+                <CohortPrepModuleZero
+                  catalogCourseId={firestoreCourseId}
+                  officialCode={selectedCourse.officialCode || toOfficialAuCode(selectedCourse.code)}
+                  courseTitle={selectedCourse.title}
+                  cohort={cohortClock.cohort}
+                  dayBlocks={cohortClock.dayBlocks}
+                  hasStarted={cohortClock.hasStarted}
+                />
               ) : activeArea === 'OVERVIEW' ? (
                 /* CLEAN STUDENT OVERVIEW: ONLY SECTIONS 1–8 & 11 (ZERO INTERNAL ADMIN BLOAT) */
                 <div className="space-y-7">
@@ -2243,27 +2698,40 @@ export function CollectionPage({
                       {/* Interactive 6-Module visual grid when viewing Section 7 (Programa) */}
                       {activeOverviewSection.key === 'programa' && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-2">
-                          {selectedCourse.modules.map((mod) => (
-                            <button
-                              key={mod.moduleId}
-                              type="button"
-                              onClick={() => handleSelectArea(mod.docKey as StudentViewArea)}
-                              className="text-left rounded-xl p-4 bg-[#0B1020] hover:bg-[#151D3A] border border-[rgba(244,245,250,0.09)] hover:border-[#22F3FF]/40 transition-all cursor-pointer group space-y-1.5"
-                            >
-                              <div className="flex items-center justify-between text-xs font-mono-tabular">
-                                <span style={{ color: selectedCourse.accentHex }}>
-                                  Módulo {mod.number}
-                                </span>
-                                <span className="text-[#9BA3BE]">{mod.duration}</span>
-                              </div>
-                              <p className="font-display text-sm font-semibold text-[#F4F5FA] group-hover:text-[#22F3FF] transition-colors">
-                                {mod.title.replace(/^Módulo\s+\d+\s*[:—-]\s*/i, '')}
-                              </p>
-                              <p className="text-xs text-[#9BA3BE] line-clamp-2 leading-relaxed">
-                                {mod.description}
-                              </p>
-                            </button>
-                          ))}
+                          {selectedCourse.modules.map((mod) => {
+                            const modLock = getAreaCohortLock(mod.docKey as StudentViewArea);
+                            return (
+                              <button
+                                key={mod.moduleId}
+                                type="button"
+                                onClick={() => handleSelectArea(mod.docKey as StudentViewArea)}
+                                className={`text-left rounded-xl p-4 bg-[#0B1020] hover:bg-[#151D3A] border border-[rgba(244,245,250,0.09)] hover:border-[#22F3FF]/40 transition-all cursor-pointer group space-y-1.5 ${
+                                  modLock.locked ? 'opacity-65' : ''
+                                }`}
+                              >
+                                <div className="flex items-center justify-between text-xs font-mono-tabular">
+                                  <span
+                                    className="inline-flex items-center gap-1.5"
+                                    style={{ color: modLock.locked ? '#FCD34D' : selectedCourse.accentHex }}
+                                  >
+                                    {modLock.locked && <Lock className="w-3.5 h-3.5" />}
+                                    Día {getModuleClassNumber(mod.number)} · Módulo {mod.number}
+                                  </span>
+                                  <span className="text-[#9BA3BE]">
+                                    {modLock.locked ? modLock.unlockShortLabel : mod.duration}
+                                  </span>
+                                </div>
+                                <p className="font-display text-sm font-semibold text-[#F4F5FA] group-hover:text-[#22F3FF] transition-colors">
+                                  {mod.title.replace(/^Módulo\s+\d+\s*[:—-]\s*/i, '')}
+                                </p>
+                                <p className="text-xs text-[#9BA3BE] line-clamp-2 leading-relaxed">
+                                  {modLock.locked
+                                    ? `Se desbloquea el ${modLock.unlockShortLabel}`
+                                    : mod.description}
+                                </p>
+                              </button>
+                            );
+                          })}
                         </div>
                       )}
 
@@ -2327,14 +2795,14 @@ export function CollectionPage({
                           Tablón del curso · {selectedCourse.officialCode || toOfficialAuCode(selectedCourse.code)}
                         </p>
                         <span className="px-2 py-0.5 rounded-md text-[10px] font-mono-tabular font-semibold bg-emerald-500/12 text-emerald-300 border border-emerald-400/30">
-                          100% Opcional · No afecta tu avance a tu ritmo
+                          {cohortClock.cohort.cohortLabel} · 3 clases en vivo
                         </span>
                       </div>
                       <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F4F5FA]">
-                        Acompañamiento Docente y Clases en Vivo (Opcionales)
+                        Avisos del Docente y Clases en Vivo
                       </h2>
                       <p className="text-xs sm:text-sm text-[#9BA3BE]">
-                        Consulta sesiones en vivo opcionales, grabaciones, avisos fijados y notas de acompañamiento sin perder tu modalidad 100% autogestiva.
+                        Consulta los enlaces de tus sesiones guiadas, grabaciones de respaldo, avisos fijados y notas de acompañamiento de tu generación.
                       </p>
                     </div>
                     {(rbacSession?.role === 'INSTRUCTOR' || rbacSession?.role === 'SUPER_ADMIN') && (

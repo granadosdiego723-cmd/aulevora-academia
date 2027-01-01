@@ -103,7 +103,7 @@ const TEST_USERS: Record<string, ResolvedAuthContext> = {
   },
 };
 
-function createTestCollectionServer() {
+function createTestCollectionServer(cohortNow: Date = new Date('2027-02-01T12:00:00-06:00')) {
   const app = express();
   app.use(express.json());
 
@@ -142,6 +142,7 @@ function createTestCollectionServer() {
   registerCollectionRoutes(app, {
     requireAuth: mockRequireAuth,
     requireFacultyOrAdmin: mockRequireFacultyOrAdmin,
+    getCohortNow: () => cohortNow,
     // Instructor is assigned ONLY to NX-AI-101 ('ai-intro-ia-cero')
     checkInstructorCourseAssignment: async (instructorUid, catalogCourseId) => {
       return (
@@ -237,7 +238,8 @@ test('Commercial Catalog & Privacy: Exactly 11 active programs at $250 MXN, 35 a
   assert.ok(getCourseById(sampleArchived.id));
   assert.equal(isActiveCourseId(sampleArchived.id), false);
 
-  // Confirm founder personal data (name, home address, phone) does NOT appear in public source files
+  // Confirm founder personal data (name, home address, phone) does NOT appear in public marketing/UI source files
+  // (Authorized LFPDPPP legal holder details live exclusively in src/data/legalCatalog.ts per owner request)
   const publicFiles = [
     'index.html',
     'src/pages/HomePage.tsx',
@@ -246,11 +248,10 @@ test('Commercial Catalog & Privacy: Exactly 11 active programs at $250 MXN, 35 a
     'src/components/Footer.tsx',
     'src/components/Navbar.tsx',
     'src/data/academyData.ts',
-    'src/data/legalCatalog.ts',
   ];
   for (const rel of publicFiles) {
     const content = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
-    assert.equal(/Villagomez/i.test(content), false, `${rel} must not contain founder surname`);
+    assert.equal(/Villag[oó]mez/i.test(content), false, `${rel} must not contain founder surname`);
     assert.equal(/Ejido\s*68/i.test(content), false, `${rel} must not contain founder home address`);
   }
 
@@ -958,6 +959,7 @@ test('AULEVORA Scenarios A-G: Manual sales, payment verification, pending accoun
   registerCollectionRoutes(app, {
     requireAuth: mockAuth,
     requireFacultyOrAdmin: mockSuperAdmin,
+    getCohortNow: () => new Date('2027-02-01T12:00:00-06:00'),
     checkStudentCourseAuthorization: async (studentUid, catalogCourseId) => {
       const doc = store.get(`users/${studentUid}/authorizedCourses/${catalogCourseId}`);
       const statusField = doc?.fields?.status;

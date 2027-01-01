@@ -23,7 +23,7 @@ const STARTER_PROMPTS = [
   `Preséntame AULEVORA — Academia Digital y sus ${COURSES.length} programas`,
   'Quiero empezar desde cero con Inteligencia Artificial',
   '¿Qué programas iniciales hay en diseño o creación de video?',
-  '¿Cómo funciona la compra ($250 MXN) y el acceso 100 % asíncrono?',
+  '¿Cómo funcionan las clases durante 3 sábados y el pago de $250 MXN?',
 ];
 
 export function AssistantPanel({
@@ -42,7 +42,7 @@ export function AssistantPanel({
       id: 'welcome',
       role: 'assistant',
       content:
-        `Hola. Soy el Asistente de AULEVORA — Academia Digital. Puedo orientarte sobre nuestros ${COURSES.length} programas oficiales 100 % asíncronos ($250 MXN cada uno), nuestras cinco áreas de formación y el proceso de compra y acceso al Campus.`,
+        `Hola. Soy el Asistente de AULEVORA — Academia Digital. Puedo orientarte sobre nuestros ${COURSES.length} programas guiados durante 3 sábados (2 módulos por sábado, $250 MXN cada uno) con respaldo en plataforma y cómo inscribirte para recibir tu fecha de inicio dentro del curso.`,
       timestamp: 'Ahora',
     },
   ]);

@@ -504,7 +504,7 @@ export function CampusPage({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[rgba(244,245,250,0.09)]">
               <div className="space-y-1">
                 <p className="font-mono-tabular text-xs text-[#60A5FA]">
-                  Espacio personal aislado · Modalidad 100 % asíncrona
+                  Espacio personal aislado · Modalidad Intensiva (1 Semana · 3 Clases en Vivo)
                 </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FFFFFF]">
                   {activeTab === 'courses'
@@ -1526,7 +1526,7 @@ export function CampusPage({
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="space-y-1">
                             <span className="font-mono-tabular text-xs font-semibold text-[#60A5FA]">
-                              {bridge.officialCode} · 100 % en línea y autogestivo
+                              {bridge.officialCode} · Modalidad guiada · 3 sábados (6 módulos)
                             </span>
                             <h3 className="font-display text-lg font-bold text-[#FFFFFF]">
                               {bridge.title}

@@ -42,7 +42,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
               AULEVORA — Academia Digital surgió con una premisa directa: los desafíos contemporáneos no caben dentro de una sola disciplina. Quien construye tecnología necesita sensibilidad estética y ética; quien diseña o lidera necesita comprender los sistemas técnicos que sostienen su trabajo.
             </p>
             <p className="text-sm text-[#9BA3BE] leading-relaxed">
-              Por eso organizamos nuestra propuesta en cinco áreas complementarias, 13 programas oficiales 100 % asíncronos ($250 MXN cada uno) y una metodología iterativa orientada a proyectos verificables.
+              Por eso organizamos nuestra propuesta en cinco áreas complementarias, 13 programas guiados durante 3 sábados ($250 MXN cada uno) con 2 módulos por sábado y respaldo permanente en plataforma.
             </p>
           </div>
         </div>
@@ -90,8 +90,8 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
               {
                 label: '02 · Visión',
                 accent: '#3B82F6',
-                headline: 'Referente digital de formación multidisciplinaria 100 % asíncrona',
-                text: 'Impulsar una comunidad de aprendices, creadores y emprendedores que dominen herramientas digitales actuales a su propio ritmo, sin barreras de horarios.',
+                headline: 'Referente digital de formación práctica guiada',
+                text: 'Impulsar una comunidad de aprendices, creadores y emprendedores que dominen herramientas digitales actuales en sesiones guiadas durante 3 sábados con respaldo permanente en plataforma.',
               },
               {
                 label: '03 · Propósito',
@@ -123,7 +123,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
           <div className="max-w-2xl space-y-2">
             <p className="font-mono-tabular text-xs text-[#60A5FA]">Modalidad Oficial</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#F4F5FA]">
-              100 % a tu ritmo, con clases en vivo opcionales
+              Modalidad Guiada · 3 Sábados en Vivo
             </h2>
           </div>
 
@@ -131,15 +131,15 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-3 text-xs font-mono-tabular">
                 <span className="px-2.5 py-1 rounded-md bg-[#2563EB]/20 text-[#60A5FA] border border-[#3B82F6]/40">
-                  MODALIDAD ÚNICA AULEVORA
+                  FORMATO SABATINO · 3 SÁBADOS
                 </span>
                 <span className="text-[#F87171] font-semibold">$250 MXN por programa</span>
               </div>
               <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#FFFFFF]">
-                Estudia a tu ritmo con los 13 programas oficiales
+                Avanza acompañado durante 3 sábados (2 módulos por sábado)
               </h3>
               <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
-                Todos los programas de AULEVORA — Academia Digital operan en modalidad 100 % autogestiva sin horarios obligatorios. Cuando un docente agenda una clase en vivo opcional o publica grabaciones, puedes sumarte libremente sin que afecte tu avance, tus flashcards ni tu constancia.
+                Cada programa se cursa en 3 sábados consecutivos (Módulos 1–2 el Sábado 1, Módulos 3–4 el Sábado 2 y Módulos 5–6 + cierre el Sábado 3). Al confirmar tu pago verás tu fecha de inicio dentro del curso y los materiales se habilitan al arrancar para repasarlos cuando quieras.
               </p>
             </div>
             <div className="lg:col-span-5 space-y-3 bg-[#0E1422] rounded-xl p-5 border border-[#243049] text-sm text-[#E5E7EB]">
