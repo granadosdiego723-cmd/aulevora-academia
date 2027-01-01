@@ -14,6 +14,7 @@ import {
   Image as ImageIcon,
   Loader2,
   Lock,
+  LogOut,
   Mail,
   MessageSquareHeart,
   Pin,
@@ -90,7 +91,18 @@ function formatShortDate(date: Date | null): string {
 }
 
 export function DocentePage({ onNavigate }: DocentePageProps) {
-  const { user, authReady, rbacSession, sessionLoading } = useAuth();
+  const { user, authReady, rbacSession, sessionLoading, signOut } = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      await signOut();
+      onNavigate('inicio');
+    } finally {
+      setSigningOut(false);
+    }
+  };
 
   const isAuthorizedDocente =
     Boolean(user && rbacSession) &&
@@ -470,6 +482,17 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
             >
               Volver al inicio
             </button>
+            {user && (
+              <button
+                type="button"
+                disabled={signingOut}
+                onClick={() => void handleSignOut()}
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-red-200 text-sm font-semibold cursor-pointer disabled:opacity-50"
+              >
+                <LogOut className="w-4 h-4" />
+                {signingOut ? 'Saliendo...' : 'Cerrar sesión'}
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -525,6 +548,16 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
           >
             <RefreshCw className={`w-4 h-4 ${loadingData ? 'animate-spin' : ''}`} />
             Actualizar
+          </button>
+
+          <button
+            type="button"
+            disabled={signingOut}
+            onClick={() => void handleSignOut()}
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-red-200 text-sm font-semibold cursor-pointer whitespace-nowrap disabled:opacity-50"
+          >
+            <LogOut className="w-4 h-4" />
+            {signingOut ? 'Saliendo...' : 'Cerrar sesión'}
           </button>
         </div>
       </header>
