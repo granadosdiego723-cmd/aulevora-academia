@@ -13,12 +13,15 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { db } from './firebase';
+import { getDownloadURL, ref as storageRef, uploadBytes } from 'firebase/storage';
+import { db, storage } from './firebase';
 import { COURSES } from '../data/academyData';
 import { getBridgeByCatalogCourseId } from '../data/collectionBridge';
 import type { CourseLiveSessionRecord, FacultyResourceRecord } from '../types/academy';
 
 export type OptionalLiveSessionStatus = 'programada' | 'en_vivo' | 'finalizada';
+
+export type CourseMaterialAttachmentType = '' | 'pdf' | 'image';
 
 export interface CourseAnnouncementRecord {
   id: string;
@@ -26,6 +29,9 @@ export interface CourseAnnouncementRecord {
   title: string;
   message: string;
   resourceUrl: string;
+  attachmentUrl: string;
+  attachmentName: string;
+  attachmentType: CourseMaterialAttachmentType;
   pinned: boolean;
   authorUid: string;
   authorName: string;
@@ -253,8 +259,52 @@ export async function listCoursesWithDetectedInstructors(
 }
 
 // =========================================================================
-// 2. COURSE ANNOUNCEMENTS (courseAnnouncements)
+// 2. COURSE ANNOUNCEMENTS (courseAnnouncements) & FILE UPLOADS (PDF / PHOTOS)
 // =========================================================================
+
+const ALLOWED_UPLOAD_MIMES: Record<string, { ext: string; type: 'pdf' | 'image' }> = {
+  'application/pdf': { ext: 'pdf', type: 'pdf' },
+  'image/jpeg': { ext: 'jpg', type: 'image' },
+  'image/png': { ext: 'png', type: 'image' },
+  'image/webp': { ext: 'webp', type: 'image' },
+};
+
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB
+
+export async function uploadCourseMaterialFile(
+  courseId: string,
+  uploaderUid: string,
+  file: File
+): Promise<{ url: string; name: string; type: 'pdf' | 'image' }> {
+  const mimeRule = ALLOWED_UPLOAD_MIMES[file.type];
+  if (!mimeRule) {
+    throw new Error('Formato no permitido. Sube únicamente guías PDF o fotos (JPG, PNG, WEBP).');
+  }
+  if (file.size <= 0 || file.size > MAX_UPLOAD_BYTES) {
+    throw new Error('El archivo debe pesar menos de 15 MB.');
+  }
+
+  const rawBase = file.name.replace(/\.[^/.]+$/, '');
+  const safeBase =
+    rawBase
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9_-]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 80) || 'material';
+  const safeFileName = `${Date.now()}_${safeBase}.${mimeRule.ext}`;
+  const path = `courseMaterials/${courseId}/${uploaderUid}/${safeFileName}`;
+
+  const fileRef = storageRef(storage, path);
+  await uploadBytes(fileRef, file, { contentType: file.type });
+  const downloadUrl = await getDownloadURL(fileRef);
+
+  return {
+    url: downloadUrl,
+    name: file.name.slice(0, 160),
+    type: mimeRule.type,
+  };
+}
 
 export async function listCourseAnnouncements(
   courseId: string
@@ -270,12 +320,18 @@ export async function listCourseAnnouncements(
     return snap.docs
       .map((d) => {
         const data = d.data();
+        const rawAttType = String(data.attachmentType ?? '');
+        const attachmentType: CourseMaterialAttachmentType =
+          rawAttType === 'pdf' || rawAttType === 'image' ? rawAttType : '';
         return {
           id: d.id,
           courseId: String(data.courseId ?? courseId),
           title: String(data.title ?? ''),
           message: String(data.message ?? ''),
           resourceUrl: typeof data.resourceUrl === 'string' ? data.resourceUrl : '',
+          attachmentUrl: typeof data.attachmentUrl === 'string' ? data.attachmentUrl : '',
+          attachmentName: typeof data.attachmentName === 'string' ? data.attachmentName : '',
+          attachmentType,
           pinned: Boolean(data.pinned),
           authorUid: String(data.authorUid ?? ''),
           authorName: String(data.authorName ?? 'Docente AULEVORA'),
@@ -298,6 +354,9 @@ export async function createCourseAnnouncement(input: {
   title: string;
   message: string;
   resourceUrl?: string;
+  attachmentUrl?: string;
+  attachmentName?: string;
+  attachmentType?: CourseMaterialAttachmentType;
   pinned: boolean;
   authorUid: string;
   authorName: string;
@@ -307,12 +366,21 @@ export async function createCourseAnnouncement(input: {
   if (cleanTitle.length < 3) throw new Error('El título del aviso debe tener al menos 3 caracteres.');
   if (cleanMsg.length < 5) throw new Error('El mensaje del aviso debe tener al menos 5 caracteres.');
   const safeUrl = sanitizeOptionalHttps(input.resourceUrl);
+  const safeAttUrl = sanitizeOptionalHttps(input.attachmentUrl);
+  const safeAttType: CourseMaterialAttachmentType =
+    safeAttUrl && (input.attachmentType === 'pdf' || input.attachmentType === 'image')
+      ? input.attachmentType
+      : '';
+  const safeAttName = safeAttUrl ? (input.attachmentName ?? 'Archivo adjunto').trim().slice(0, 160) : '';
 
   const ref = await addDoc(collection(db, 'courseAnnouncements'), {
     courseId: input.courseId,
     title: cleanTitle.slice(0, 140),
     message: cleanMsg.slice(0, 1500),
     resourceUrl: safeUrl,
+    attachmentUrl: safeAttUrl,
+    attachmentName: safeAttName,
+    attachmentType: safeAttType,
     pinned: Boolean(input.pinned),
     authorUid: input.authorUid,
     authorName: (input.authorName || 'Docente AULEVORA').trim().slice(0, 120),
@@ -677,8 +745,8 @@ export function mergeAnnouncementsWithFacultyResources(
     courseTitle: COURSES.find((c) => c.id === ann.courseId)?.title ?? ann.courseId,
     title: ann.title,
     summary: ann.message,
-    resourceType: 'Aviso académico',
-    resourceUrl: ann.resourceUrl || undefined,
+    resourceType: ann.attachmentType === 'pdf' ? 'Guía de sesión' : 'Aviso académico',
+    resourceUrl: ann.attachmentUrl || ann.resourceUrl || undefined,
     instructorUid: ann.authorUid,
     instructorName: ann.authorName || 'Docente AULEVORA',
     createdAt: ann.createdAt ?? undefined,

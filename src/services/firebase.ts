@@ -1,4 +1,5 @@
 import { initializeApp } from 'firebase/app';
+import { getStorage } from 'firebase/storage';
 import {
   browserLocalPersistence,
   getAuth,
@@ -50,6 +51,7 @@ import type {
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
+export const storage = getStorage(app);
 export const persistenceReady = setPersistence(auth, browserLocalPersistence).catch(() => {});
 
 function createGoogleProvider(forceSelectAccount = false): GoogleAuthProvider {

@@ -8,8 +8,10 @@ import {
   Clock,
   Edit3,
   ExternalLink,
+  FileText,
   GraduationCap,
   HeartHandshake,
+  Image as ImageIcon,
   Loader2,
   Lock,
   Mail,
@@ -23,6 +25,7 @@ import {
   Search,
   Sparkles,
   Trash2,
+  Upload,
   UserCheck,
   Users,
   Video,
@@ -43,6 +46,7 @@ import {
   saveStudentFeedback,
   toggleAnnouncementPin,
   updateOptionalLiveSession,
+  uploadCourseMaterialFile,
   type CourseAnnouncementRecord,
   type CourseGroupDirectoryRow,
   type OptionalLiveSessionRecord,
@@ -127,6 +131,8 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
   const [annMessage, setAnnMessage] = useState('');
   const [annResourceUrl, setAnnResourceUrl] = useState('');
   const [annPinned, setAnnPinned] = useState(true);
+  const [annFile, setAnnFile] = useState<File | null>(null);
+  const [annFilePreviewUrl, setAnnFilePreviewUrl] = useState<string | null>(null);
   const [savingAnn, setSavingAnn] = useState(false);
 
   // Student feedback inline editor state
@@ -298,6 +304,31 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
     }
   };
 
+  const handleSelectAnnFile = (file: File | null) => {
+    if (annFilePreviewUrl) {
+      URL.revokeObjectURL(annFilePreviewUrl);
+      setAnnFilePreviewUrl(null);
+    }
+    if (!file) {
+      setAnnFile(null);
+      return;
+    }
+    const allowed = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
+    if (!allowed.includes(file.type)) {
+      setErrorMsg('Solo se permiten archivos PDF o imágenes (JPG, PNG, WEBP).');
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      setErrorMsg('El archivo excede el límite de 15 MB.');
+      return;
+    }
+    setErrorMsg(null);
+    setAnnFile(file);
+    if (file.type.startsWith('image/')) {
+      setAnnFilePreviewUrl(URL.createObjectURL(file));
+    }
+  };
+
   const handleCreateAnnouncement = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || !selectedCourseId) return;
@@ -305,11 +336,18 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
     setErrorMsg(null);
     setSuccessMsg(null);
     try {
+      let uploaded: { url: string; name: string; type: 'pdf' | 'image' } | null = null;
+      if (annFile) {
+        uploaded = await uploadCourseMaterialFile(selectedCourseId, user.uid, annFile);
+      }
       await createCourseAnnouncement({
         courseId: selectedCourseId,
         title: annTitle,
         message: annMessage,
         resourceUrl: annResourceUrl,
+        attachmentUrl: uploaded?.url ?? '',
+        attachmentName: uploaded?.name ?? '',
+        attachmentType: uploaded?.type ?? '',
         pinned: annPinned,
         authorUid: user.uid,
         authorName: user.displayName || 'Docente AULEVORA',
@@ -317,8 +355,13 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
       setAnnTitle('');
       setAnnMessage('');
       setAnnResourceUrl('');
+      handleSelectAnnFile(null);
       setAnnPinned(true);
-      setSuccessMsg('Aviso publicado para los alumnos del curso.');
+      setSuccessMsg(
+        uploaded
+          ? `Aviso con ${uploaded.type === 'pdf' ? 'guía PDF' : 'foto'} publicado para los alumnos del curso.`
+          : 'Aviso publicado para los alumnos del curso.'
+      );
       await loadCourseWorkspace(selectedCourseId);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Error al publicar el aviso.');
@@ -1030,7 +1073,7 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-medium text-[#C4CAD4]" htmlFor="ann-url">
-                    Enlace de recurso complementario (opcional)
+                    Enlace externo (opcional)
                   </label>
                   <input
                     id="ann-url"
@@ -1040,6 +1083,59 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
                     placeholder="https://..."
                     className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#0A1020] border border-[#243049] text-sm text-white placeholder-[#64748B] focus:outline-none focus:border-[#60A5FA]"
                   />
+                </div>
+
+                {/* Upload PDF guide or Photo */}
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-[#C4CAD4] block" htmlFor="ann-file">
+                    Subir guía PDF o foto (opcional · máx. 15 MB)
+                  </label>
+                  <label
+                    htmlFor="ann-file"
+                    className="min-h-[44px] w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-dashed border-[#3B82F6]/50 bg-[#0A1020] hover:bg-[#111B33] text-xs sm:text-sm font-medium text-[#93C5FD] cursor-pointer transition-colors"
+                  >
+                    <Upload className="w-4 h-4 shrink-0" />
+                    {annFile ? 'Cambiar archivo adjunto' : 'Seleccionar PDF o imagen (JPG, PNG, WEBP)'}
+                  </label>
+                  <input
+                    id="ann-file"
+                    type="file"
+                    accept="application/pdf,image/jpeg,image/png,image/webp"
+                    onChange={(e) => handleSelectAnnFile(e.target.files?.[0] ?? null)}
+                    className="sr-only"
+                  />
+
+                  {annFile && (
+                    <div className="rounded-xl bg-[#0A1020] border border-[#243049] p-3 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        {annFilePreviewUrl ? (
+                          <img
+                            src={annFilePreviewUrl}
+                            alt="Vista previa"
+                            className="w-12 h-12 rounded-lg object-cover border border-[#243049] shrink-0"
+                          />
+                        ) : (
+                          <div className="w-10 h-10 rounded-lg bg-red-500/15 border border-red-400/35 flex items-center justify-center shrink-0">
+                            <FileText className="w-5 h-5 text-red-300" />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-white truncate">{annFile.name}</p>
+                          <p className="text-[11px] text-[#9BA3BE]">
+                            {(annFile.size / (1024 * 1024)).toFixed(2)} MB
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectAnnFile(null)}
+                        aria-label="Quitar archivo adjunto"
+                        className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-[#9BA3BE] hover:text-white cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 <label className="flex items-center gap-3 min-h-[44px] cursor-pointer text-sm text-[#D1D8E6]">
@@ -1118,8 +1214,42 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
                         {a.message}
                       </p>
 
+                      {a.attachmentUrl && a.attachmentType === 'image' && (
+                        <a
+                          href={a.attachmentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block pt-1"
+                        >
+                          <img
+                            src={a.attachmentUrl}
+                            alt={a.attachmentName || a.title}
+                            className="max-h-72 w-auto rounded-xl border border-[#243049] object-contain bg-[#060913]"
+                            loading="lazy"
+                          />
+                        </a>
+                      )}
+
+                      {a.attachmentUrl && a.attachmentType === 'pdf' && (
+                        <div className="pt-1">
+                          <a
+                            href={a.attachmentUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-xs font-semibold text-red-200"
+                          >
+                            <FileText className="w-4 h-4 shrink-0" />
+                            <span className="truncate max-w-[260px]">
+                              {a.attachmentName || 'Abrir guía PDF'}
+                            </span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                          </a>
+                        </div>
+                      )}
+
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#9BA3BE]">
-                        <span>
+                        <span className="inline-flex items-center gap-1.5">
+                          {a.attachmentType === 'image' && <ImageIcon className="w-3.5 h-3.5 text-[#60A5FA]" />}
                           {a.authorName} · {formatShortDate(a.createdAt)}
                         </span>
                         {a.resourceUrl && (

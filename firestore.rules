@@ -2153,12 +2153,16 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'courseId', 'title', 'message', 'resourceUrl', 'pinned',
+          'attachmentUrl', 'attachmentName', 'attachmentType',
           'authorUid', 'authorName', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
         && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
         && data.message is string && data.message.size() >= 5 && data.message.size() <= 1500
         && isSafeOptionalHttpsUrl(data, 'resourceUrl')
+        && isSafeOptionalHttpsUrl(data, 'attachmentUrl')
+        && (!('attachmentName' in data) || (data.attachmentName is string && data.attachmentName.size() <= 180))
+        && (!('attachmentType' in data) || (data.attachmentType is string && data.attachmentType in ['', 'pdf', 'image']))
         && data.pinned is bool
         && isValidId(data.authorUid)
         && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 120
@@ -2226,7 +2230,10 @@ service cloud.firestore {
         && incoming().authorUid == existing().authorUid
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'message', 'resourceUrl', 'pinned', 'updatedAt'])
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'message', 'resourceUrl', 'pinned',
+          'attachmentUrl', 'attachmentName', 'attachmentType', 'updatedAt'
+        ])
         && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
       allow delete: if isVerifiedUser()
         && isValidId(announcementId)
