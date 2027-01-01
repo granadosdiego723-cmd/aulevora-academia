@@ -75,6 +75,12 @@ import {
 } from '../utils/moduleQuizParser';
 import { listCourseResources } from '../services/firebase';
 import { listCourseLiveSessions } from '../services/lmsFirebase';
+import {
+  listCourseAnnouncements,
+  listOptionalLiveSessions,
+  mergeAnnouncementsWithFacultyResources,
+  mergeOptionalWithCourseLiveSessions,
+} from '../services/docenteService';
 import type {
   CourseLiveSessionRecord,
   FacultyResourceRecord,
@@ -600,11 +606,13 @@ export function CollectionPage({
     Promise.all([
       listCourseLiveSessions(selectedCourse.courseId).catch(() => []),
       listCourseResources(selectedCourse.courseId).catch(() => []),
+      listOptionalLiveSessions(selectedCourse.courseId).catch(() => []),
+      listCourseAnnouncements(selectedCourse.courseId).catch(() => []),
     ])
-      .then(([liveList, resList]) => {
+      .then(([liveList, resList, optLiveList, annList]) => {
         if (cancelled) return;
-        setCourseLiveSessions(liveList);
-        setCourseFacultyResources(resList);
+        setCourseLiveSessions(mergeOptionalWithCourseLiveSessions(optLiveList, liveList));
+        setCourseFacultyResources(mergeAnnouncementsWithFacultyResources(annList, resList));
       })
       .finally(() => {
         if (!cancelled) setLoadingNotices(false);

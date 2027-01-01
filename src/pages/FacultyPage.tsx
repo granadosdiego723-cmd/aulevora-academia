@@ -32,6 +32,12 @@ import {
   listCourseLiveSessions,
 } from '../services/lmsFirebase';
 import {
+  listCourseAnnouncements,
+  listOptionalLiveSessions,
+  mergeAnnouncementsWithFacultyResources,
+  mergeOptionalWithCourseLiveSessions,
+} from '../services/docenteService';
+import {
   deleteFacultyResourceApi,
   publishFacultyResourceApi,
 } from '../services/rbacService';
@@ -160,21 +166,31 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
     setLoadingWorkspace(true);
     setErrorMsg(null);
     try {
-      const [rosterData, resourceData, lessonData, assessmentData, gradeData, liveData] =
-        await Promise.all([
-          listCourseRoster(courseId),
-          listCourseResources(courseId),
-          listCourseLessons(courseId),
-          listCourseAssessments(courseId),
-          listCourseGrades(courseId),
-          listCourseLiveSessions(courseId),
-        ]);
+      const [
+        rosterData,
+        resourceData,
+        lessonData,
+        assessmentData,
+        gradeData,
+        liveData,
+        annData,
+        optLiveData,
+      ] = await Promise.all([
+        listCourseRoster(courseId),
+        listCourseResources(courseId),
+        listCourseLessons(courseId),
+        listCourseAssessments(courseId),
+        listCourseGrades(courseId),
+        listCourseLiveSessions(courseId),
+        listCourseAnnouncements(courseId).catch(() => []),
+        listOptionalLiveSessions(courseId).catch(() => []),
+      ]);
       setRoster(rosterData);
-      setResources(resourceData);
+      setResources(mergeAnnouncementsWithFacultyResources(annData, resourceData));
       setLessons(lessonData);
       setAssessments(assessmentData);
       setGrades(gradeData);
-      setLiveSessions(liveData);
+      setLiveSessions(mergeOptionalWithCourseLiveSessions(optLiveData, liveData));
     } catch {
       setErrorMsg('No fue posible cargar los datos académicos de este curso asignado.');
     } finally {

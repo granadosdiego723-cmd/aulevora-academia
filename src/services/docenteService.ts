@@ -16,6 +16,7 @@ import {
 import { db } from './firebase';
 import { COURSES } from '../data/academyData';
 import { getBridgeByCatalogCourseId } from '../data/collectionBridge';
+import type { CourseLiveSessionRecord, FacultyResourceRecord } from '../types/academy';
 
 export type OptionalLiveSessionStatus = 'programada' | 'en_vivo' | 'finalizada';
 
@@ -544,4 +545,77 @@ export async function listCourseStudentsWithProgress(
   );
 
   return rows.sort((a, b) => b.progressPercent - a.progressPercent);
+}
+
+// =========================================================================
+// 6. UNIFIED MERGE HELPERS FOR TABLÓN (CollectionPage & CampusPage)
+// =========================================================================
+
+export function mergeAnnouncementsWithFacultyResources(
+  announcements: CourseAnnouncementRecord[],
+  legacyResources: FacultyResourceRecord[]
+): FacultyResourceRecord[] {
+  const fromDocente: FacultyResourceRecord[] = announcements.map((ann) => ({
+    id: `docente-ann-${ann.id}`,
+    courseId: ann.courseId,
+    courseTitle: COURSES.find((c) => c.id === ann.courseId)?.title ?? ann.courseId,
+    title: ann.title,
+    summary: ann.message,
+    resourceType: 'Aviso académico',
+    resourceUrl: ann.resourceUrl || undefined,
+    instructorUid: ann.authorUid,
+    instructorName: ann.authorName || 'Docente AULEVORA',
+    createdAt: ann.createdAt ?? undefined,
+  }));
+
+  const seen = new Set<string>();
+  const merged: FacultyResourceRecord[] = [];
+  for (const item of [...fromDocente, ...legacyResources]) {
+    const key = `${item.resourceType}::${item.title.trim().toLowerCase()}::${item.summary.trim().toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(item);
+  }
+  return merged.sort(
+    (a, b) => (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0)
+  );
+}
+
+export function mergeOptionalWithCourseLiveSessions(
+  optionalSessions: OptionalLiveSessionRecord[],
+  legacySessions: CourseLiveSessionRecord[]
+): CourseLiveSessionRecord[] {
+  const fromDocente: CourseLiveSessionRecord[] = optionalSessions.map((s) => ({
+    id: `docente-live-${s.id}`,
+    courseId: s.courseId,
+    courseTitle: COURSES.find((c) => c.id === s.courseId)?.title ?? s.courseId,
+    title: s.title,
+    sessionType: 'Sesión LIVE',
+    scheduledDate: s.scheduledDate,
+    startTime: s.startTime,
+    durationMinutes: 60,
+    meetingUrl:
+      s.status === 'finalizada' && s.recordingUrl ? s.recordingUrl : s.meetingUrl,
+    notes: s.description || 'Sesión 100% opcional · No afecta tu avance a tu ritmo.',
+    status:
+      s.status === 'en_vivo'
+        ? 'live'
+        : s.status === 'finalizada'
+        ? 'completed'
+        : 'scheduled',
+    instructorUid: s.instructorUid,
+    instructorName: s.instructorName || 'Docente AULEVORA',
+    createdAt: s.createdAt,
+    updatedAt: s.updatedAt,
+  }));
+
+  const seen = new Set<string>();
+  const merged: CourseLiveSessionRecord[] = [];
+  for (const item of [...fromDocente, ...legacySessions]) {
+    const key = `${item.title.trim().toLowerCase()}::${item.scheduledDate}::${item.startTime}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(item);
+  }
+  return merged;
 }

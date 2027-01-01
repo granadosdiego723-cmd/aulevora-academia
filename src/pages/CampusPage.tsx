@@ -72,6 +72,12 @@ import {
   listUserMemberships,
   listUserPayments,
 } from '../services/lmsFirebase';
+import {
+  listCourseAnnouncements,
+  listOptionalLiveSessions,
+  mergeAnnouncementsWithFacultyResources,
+  mergeOptionalWithCourseLiveSessions,
+} from '../services/docenteService';
 import { acceptInstructorInviteApi } from '../services/rbacService';
 import type {
   CertificateRecord,
@@ -306,11 +312,13 @@ export function CampusPage({
       listCourseLiveSessions(selectedCourseId).catch(() => []),
       listCourseAssessments(selectedCourseId, true).catch(() => []),
       listCourseGrades(selectedCourseId, user.uid).catch(() => []),
+      listCourseAnnouncements(selectedCourseId).catch(() => []),
+      listOptionalLiveSessions(selectedCourseId).catch(() => []),
     ])
-      .then(([les, res, live, ass, grd]) => {
+      .then(([les, res, live, ass, grd, annList, optLiveList]) => {
         setCourseLessons(les);
-        setCourseResources(res);
-        setCourseLiveSessions(live);
+        setCourseResources(mergeAnnouncementsWithFacultyResources(annList, res));
+        setCourseLiveSessions(mergeOptionalWithCourseLiveSessions(optLiveList, live));
         setCourseAssessments(ass);
         setCourseGrades(grd);
       })
