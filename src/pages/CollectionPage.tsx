@@ -29,6 +29,7 @@ import {
   Video,
 } from 'lucide-react';
 import { FlashcardDeck } from '../components/FlashcardDeck';
+import { StudentDocenteCompanion } from '../components/StudentDocenteCompanion';
 import { getCourseFlashcardDeck } from '../data/flashcards';
 import {
   getSubtopicDidacticAngles,
@@ -1748,6 +1749,14 @@ export function CollectionPage({
                   {getAreaShortLabel(activeArea)}
                 </span>
               </nav>
+              {accessLocked === 'none' && selectedCourse?.courseId && user?.uid && (
+                <StudentDocenteCompanion
+                  courseId={selectedCourse.courseId}
+                  studentUid={user.uid}
+                  legacyResources={courseFacultyResources}
+                  legacyLiveSessions={courseLiveSessions}
+                />
+              )}
               {docLoading ? (
                 <div className="py-8 space-y-5 animate-pulse" role="status" aria-label="Cargando contenido del módulo">
                   <div className="h-4 w-40 rounded bg-[#1A2444]" />

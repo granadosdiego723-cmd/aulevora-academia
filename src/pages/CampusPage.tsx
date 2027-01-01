@@ -1185,9 +1185,14 @@ export function CampusPage({
                                       <p className="font-mono-tabular text-[11px] text-[#00E5FF] uppercase tracking-wide">
                                         Último aviso del docente · {formatDate(latestNotice.createdAt)}
                                       </p>
-                                      <p className="text-xs sm:text-sm font-medium text-[#F4F5FA] truncate">
+                                      <p className="text-xs sm:text-sm font-semibold text-[#F4F5FA]">
                                         {latestNotice.title}
                                       </p>
+                                      {latestNotice.summary && (
+                                        <p className="text-xs sm:text-sm text-[#D1D8E6] whitespace-pre-line leading-relaxed pt-0.5">
+                                          {latestNotice.summary}
+                                        </p>
+                                      )}
                                     </>
                                   ) : null}
                                 </div>

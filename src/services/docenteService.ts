@@ -1,0 +1,547 @@
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  query,
+  serverTimestamp,
+  setDoc,
+  Timestamp,
+  updateDoc,
+  where,
+} from 'firebase/firestore';
+import { db } from './firebase';
+import { COURSES } from '../data/academyData';
+import { getBridgeByCatalogCourseId } from '../data/collectionBridge';
+
+export type OptionalLiveSessionStatus = 'programada' | 'en_vivo' | 'finalizada';
+
+export interface CourseAnnouncementRecord {
+  id: string;
+  courseId: string;
+  title: string;
+  message: string;
+  resourceUrl: string;
+  pinned: boolean;
+  authorUid: string;
+  authorName: string;
+  createdAt: Date | null;
+  updatedAt: Date | null;
+}
+
+export interface OptionalLiveSessionRecord {
+  id: string;
+  courseId: string;
+  title: string;
+  description: string;
+  scheduledDate: string; // YYYY-MM-DD
+  startTime: string; // HH:mm
+  meetingUrl: string;
+  status: OptionalLiveSessionStatus;
+  recordingUrl: string;
+  instructorUid: string;
+  instructorName: string;
+  createdAt: Date | null;
+  updatedAt: Date | null;
+}
+
+export interface StudentFeedbackRecord {
+  id: string;
+  courseId: string;
+  studentUid: string;
+  studentName: string;
+  message: string;
+  instructorUid: string;
+  instructorName: string;
+  createdAt: Date | null;
+  updatedAt: Date | null;
+}
+
+export interface StudentTrackingRow {
+  studentUid: string;
+  studentName: string;
+  studentEmail: string;
+  progressPercent: number;
+  completedModulesCount: number;
+  finalScorePercent: number | null;
+  lastActivityAt: Date | null;
+  feedback: StudentFeedbackRecord | null;
+}
+
+function toDate(val: unknown): Date | null {
+  if (val instanceof Timestamp) return val.toDate();
+  if (typeof val === 'string' && val.trim()) {
+    const parsed = new Date(val);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+  return null;
+}
+
+function sanitizeOptionalHttps(url: string | undefined): string {
+  const trimmed = (url ?? '').trim();
+  if (!trimmed) return '';
+  if (!/^https:\/\/[^\s]+$/i.test(trimmed)) {
+    throw new Error('Los enlaces deben comenzar con https:// y no contener espacios.');
+  }
+  return trimmed.slice(0, 500);
+}
+
+// =========================================================================
+// 1. DOCENTE COURSE SCOPE RESOLUTION
+// =========================================================================
+
+export async function getDocenteAccessibleCourseIds(
+  uid: string,
+  isSuperAdmin: boolean
+): Promise<string[]> {
+  if (isSuperAdmin) {
+    return COURSES.map((c) => c.id);
+  }
+  const allowed = new Set<string>();
+  try {
+    const userSnap = await getDoc(doc(db, 'users', uid));
+    if (userSnap.exists()) {
+      const data = userSnap.data();
+      if (Array.isArray(data.assignedCourses)) {
+        for (const cid of data.assignedCourses) {
+          if (typeof cid === 'string' && cid.trim()) allowed.add(cid.trim());
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('Could not read users/{uid}.assignedCourses:', err);
+  }
+
+  try {
+    const q = query(
+      collection(db, 'instructorAssignments'),
+      where('instructorUid', '==', uid),
+      limit(60)
+    );
+    const snap = await getDocs(q);
+    for (const d of snap.docs) {
+      const data = d.data();
+      if (data.status === 'active' && typeof data.courseId === 'string') {
+        allowed.add(data.courseId);
+      }
+    }
+  } catch (err) {
+    console.warn('Could not read instructorAssignments:', err);
+  }
+
+  return Array.from(allowed);
+}
+
+// =========================================================================
+// 2. COURSE ANNOUNCEMENTS (courseAnnouncements)
+// =========================================================================
+
+export async function listCourseAnnouncements(
+  courseId: string
+): Promise<CourseAnnouncementRecord[]> {
+  if (!courseId) return [];
+  try {
+    const q = query(
+      collection(db, 'courseAnnouncements'),
+      where('courseId', '==', courseId),
+      limit(50)
+    );
+    const snap = await getDocs(q);
+    return snap.docs
+      .map((d) => {
+        const data = d.data();
+        return {
+          id: d.id,
+          courseId: String(data.courseId ?? courseId),
+          title: String(data.title ?? ''),
+          message: String(data.message ?? ''),
+          resourceUrl: typeof data.resourceUrl === 'string' ? data.resourceUrl : '',
+          pinned: Boolean(data.pinned),
+          authorUid: String(data.authorUid ?? ''),
+          authorName: String(data.authorName ?? 'Docente AULEVORA'),
+          createdAt: toDate(data.createdAt),
+          updatedAt: toDate(data.updatedAt),
+        };
+      })
+      .sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        return (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0);
+      });
+  } catch (err) {
+    console.warn('listCourseAnnouncements warning:', err);
+    return [];
+  }
+}
+
+export async function createCourseAnnouncement(input: {
+  courseId: string;
+  title: string;
+  message: string;
+  resourceUrl?: string;
+  pinned: boolean;
+  authorUid: string;
+  authorName: string;
+}): Promise<string> {
+  const cleanTitle = input.title.trim();
+  const cleanMsg = input.message.trim();
+  if (cleanTitle.length < 3) throw new Error('El título del aviso debe tener al menos 3 caracteres.');
+  if (cleanMsg.length < 5) throw new Error('El mensaje del aviso debe tener al menos 5 caracteres.');
+  const safeUrl = sanitizeOptionalHttps(input.resourceUrl);
+
+  const ref = await addDoc(collection(db, 'courseAnnouncements'), {
+    courseId: input.courseId,
+    title: cleanTitle.slice(0, 140),
+    message: cleanMsg.slice(0, 1500),
+    resourceUrl: safeUrl,
+    pinned: Boolean(input.pinned),
+    authorUid: input.authorUid,
+    authorName: (input.authorName || 'Docente AULEVORA').trim().slice(0, 120),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+export async function toggleAnnouncementPin(
+  announcementId: string,
+  nextPinned: boolean
+): Promise<void> {
+  await updateDoc(doc(db, 'courseAnnouncements', announcementId), {
+    pinned: Boolean(nextPinned),
+    updatedAt: serverTimestamp(),
+  });
+}
+
+export async function deleteCourseAnnouncement(announcementId: string): Promise<void> {
+  await deleteDoc(doc(db, 'courseAnnouncements', announcementId));
+}
+
+// =========================================================================
+// 3. OPTIONAL LIVE SESSIONS (liveSessions)
+// =========================================================================
+
+export async function listOptionalLiveSessions(
+  courseId: string
+): Promise<OptionalLiveSessionRecord[]> {
+  if (!courseId) return [];
+  try {
+    const q = query(
+      collection(db, 'liveSessions'),
+      where('courseId', '==', courseId),
+      limit(50)
+    );
+    const snap = await getDocs(q);
+    return snap.docs
+      .map((d) => {
+        const data = d.data();
+        const rawStatus = String(data.status ?? 'programada');
+        const status: OptionalLiveSessionStatus =
+          rawStatus === 'en_vivo' || rawStatus === 'finalizada' ? rawStatus : 'programada';
+        return {
+          id: d.id,
+          courseId: String(data.courseId ?? courseId),
+          title: String(data.title ?? ''),
+          description: String(data.description ?? ''),
+          scheduledDate: String(data.scheduledDate ?? ''),
+          startTime: String(data.startTime ?? ''),
+          meetingUrl: typeof data.meetingUrl === 'string' ? data.meetingUrl : '',
+          status,
+          recordingUrl: typeof data.recordingUrl === 'string' ? data.recordingUrl : '',
+          instructorUid: String(data.instructorUid ?? ''),
+          instructorName: String(data.instructorName ?? 'Docente AULEVORA'),
+          createdAt: toDate(data.createdAt),
+          updatedAt: toDate(data.updatedAt),
+        };
+      })
+      .sort((a, b) => {
+        const order = { en_vivo: 0, programada: 1, finalizada: 2 };
+        if (order[a.status] !== order[b.status]) return order[a.status] - order[b.status];
+        const da = `${a.scheduledDate}T${a.startTime}`;
+        const dbStr = `${b.scheduledDate}T${b.startTime}`;
+        return a.status === 'finalizada'
+          ? dbStr.localeCompare(da)
+          : da.localeCompare(dbStr);
+      });
+  } catch (err) {
+    console.warn('listOptionalLiveSessions warning:', err);
+    return [];
+  }
+}
+
+export async function createOptionalLiveSession(input: {
+  courseId: string;
+  title: string;
+  description: string;
+  scheduledDate: string;
+  startTime: string;
+  meetingUrl: string;
+  status: OptionalLiveSessionStatus;
+  recordingUrl?: string;
+  instructorUid: string;
+  instructorName: string;
+}): Promise<string> {
+  const cleanTitle = input.title.trim();
+  const cleanDesc = input.description.trim();
+  if (cleanTitle.length < 3) throw new Error('El título de la clase debe tener al menos 3 caracteres.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.scheduledDate.trim())) {
+    throw new Error('Selecciona una fecha válida (AAAA-MM-DD).');
+  }
+  if (!/^\d{2}:\d{2}$/.test(input.startTime.trim())) {
+    throw new Error('Selecciona una hora válida (HH:MM).');
+  }
+  const safeMeetingUrl = sanitizeOptionalHttps(input.meetingUrl);
+  if (!safeMeetingUrl) {
+    throw new Error('Ingresa el enlace HTTPS de transmisión (Google Meet, Zoom o YouTube Live).');
+  }
+  const safeRecordingUrl = sanitizeOptionalHttps(input.recordingUrl);
+
+  const ref = await addDoc(collection(db, 'liveSessions'), {
+    courseId: input.courseId,
+    title: cleanTitle.slice(0, 140),
+    description: cleanDesc.slice(0, 600),
+    scheduledDate: input.scheduledDate.trim(),
+    startTime: input.startTime.trim(),
+    meetingUrl: safeMeetingUrl,
+    status: input.status,
+    recordingUrl: safeRecordingUrl,
+    instructorUid: input.instructorUid,
+    instructorName: (input.instructorName || 'Docente AULEVORA').trim().slice(0, 120),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+export async function updateOptionalLiveSession(
+  sessionId: string,
+  input: {
+    title: string;
+    description: string;
+    scheduledDate: string;
+    startTime: string;
+    meetingUrl: string;
+    status: OptionalLiveSessionStatus;
+    recordingUrl?: string;
+  }
+): Promise<void> {
+  const cleanTitle = input.title.trim();
+  if (cleanTitle.length < 3) throw new Error('El título de la clase debe tener al menos 3 caracteres.');
+  const safeMeetingUrl = sanitizeOptionalHttps(input.meetingUrl);
+  if (!safeMeetingUrl) {
+    throw new Error('El enlace de transmisión debe iniciar con https://');
+  }
+  const safeRecordingUrl = sanitizeOptionalHttps(input.recordingUrl);
+
+  await updateDoc(doc(db, 'liveSessions', sessionId), {
+    title: cleanTitle.slice(0, 140),
+    description: input.description.trim().slice(0, 600),
+    scheduledDate: input.scheduledDate.trim(),
+    startTime: input.startTime.trim(),
+    meetingUrl: safeMeetingUrl,
+    status: input.status,
+    recordingUrl: safeRecordingUrl,
+    updatedAt: serverTimestamp(),
+  });
+}
+
+export async function deleteOptionalLiveSession(sessionId: string): Promise<void> {
+  await deleteDoc(doc(db, 'liveSessions', sessionId));
+}
+
+// =========================================================================
+// 4. HUMAN STUDENT FEEDBACK (studentFeedback)
+// =========================================================================
+
+export function buildStudentFeedbackDocId(courseId: string, studentUid: string): string {
+  return `${courseId}_${studentUid}`;
+}
+
+export async function getStudentCourseFeedback(
+  courseId: string,
+  studentUid: string
+): Promise<StudentFeedbackRecord | null> {
+  if (!courseId || !studentUid) return null;
+  try {
+    const ref = doc(db, 'studentFeedback', buildStudentFeedbackDocId(courseId, studentUid));
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return null;
+    const data = snap.data();
+    return {
+      id: snap.id,
+      courseId: String(data.courseId ?? courseId),
+      studentUid: String(data.studentUid ?? studentUid),
+      studentName: String(data.studentName ?? ''),
+      message: String(data.message ?? ''),
+      instructorUid: String(data.instructorUid ?? ''),
+      instructorName: String(data.instructorName ?? 'Tu docente AULEVORA'),
+      createdAt: toDate(data.createdAt),
+      updatedAt: toDate(data.updatedAt),
+    };
+  } catch (err) {
+    console.warn('getStudentCourseFeedback warning:', err);
+    return null;
+  }
+}
+
+export async function listCourseStudentFeedback(
+  courseId: string
+): Promise<StudentFeedbackRecord[]> {
+  if (!courseId) return [];
+  try {
+    const q = query(
+      collection(db, 'studentFeedback'),
+      where('courseId', '==', courseId),
+      limit(200)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => {
+      const data = d.data();
+      return {
+        id: d.id,
+        courseId: String(data.courseId ?? courseId),
+        studentUid: String(data.studentUid ?? ''),
+        studentName: String(data.studentName ?? ''),
+        message: String(data.message ?? ''),
+        instructorUid: String(data.instructorUid ?? ''),
+        instructorName: String(data.instructorName ?? 'Docente AULEVORA'),
+        createdAt: toDate(data.createdAt),
+        updatedAt: toDate(data.updatedAt),
+      };
+    });
+  } catch (err) {
+    console.warn('listCourseStudentFeedback warning:', err);
+    return [];
+  }
+}
+
+export async function saveStudentFeedback(input: {
+  courseId: string;
+  studentUid: string;
+  studentName: string;
+  message: string;
+  instructorUid: string;
+  instructorName: string;
+}): Promise<void> {
+  const cleanMessage = input.message.trim();
+  if (cleanMessage.length < 3) {
+    throw new Error('Escribe una nota de seguimiento de al menos 3 caracteres.');
+  }
+  const docId = buildStudentFeedbackDocId(input.courseId, input.studentUid);
+  const ref = doc(db, 'studentFeedback', docId);
+  const existing = await getDoc(ref).catch(() => null);
+
+  if (existing?.exists()) {
+    await updateDoc(ref, {
+      message: cleanMessage.slice(0, 1200),
+      instructorUid: input.instructorUid,
+      instructorName: (input.instructorName || 'Docente AULEVORA').trim().slice(0, 120),
+      updatedAt: serverTimestamp(),
+    });
+  } else {
+    await setDoc(
+      ref,
+      {
+        courseId: input.courseId,
+        studentUid: input.studentUid,
+        studentName: (input.studentName || 'Estudiante').trim().slice(0, 120),
+        message: cleanMessage.slice(0, 1200),
+        instructorUid: input.instructorUid,
+        instructorName: (input.instructorName || 'Docente AULEVORA').trim().slice(0, 120),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
+  }
+}
+
+// =========================================================================
+// 5. ENROLLED STUDENTS + PROGRESS MERGE FOR DOCENTE TRACKING
+// =========================================================================
+
+export async function listCourseStudentsWithProgress(
+  courseId: string
+): Promise<StudentTrackingRow[]> {
+  if (!courseId) return [];
+  const bridge = getBridgeByCatalogCourseId(courseId);
+  const courseCode = bridge?.collectionCode ?? null;
+
+  const [authSnap, feedbackList] = await Promise.all([
+    getDocs(query(collection(db, 'courses', courseId, 'authorizations'), limit(200))).catch(
+      () => null
+    ),
+    listCourseStudentFeedback(courseId),
+  ]);
+
+  const feedbackByUid = new Map<string, StudentFeedbackRecord>();
+  for (const fb of feedbackList) {
+    feedbackByUid.set(fb.studentUid, fb);
+  }
+
+  if (!authSnap) return [];
+
+  const activeStudents = authSnap.docs
+    .map((d) => ({ uid: d.id, data: d.data() }))
+    .filter((item) => item.data.status === 'active');
+
+  const rows = await Promise.all(
+    activeStudents.map(async ({ uid, data }) => {
+      let progressPercent = 0;
+      let completedModulesCount = 0;
+      let finalScorePercent: number | null = null;
+      let lastActivityAt: Date | null = toDate(data.updatedAt) ?? toDate(data.createdAt);
+      let studentEmail = typeof data.studentEmail === 'string' ? data.studentEmail : '';
+
+      if (courseCode) {
+        try {
+          const progSnap = await getDoc(doc(db, 'users', uid, 'courseProgress', courseCode));
+          if (progSnap.exists()) {
+            const p = progSnap.data();
+            const rawPct = Number(p.progressPercent ?? 0);
+            progressPercent = Number.isFinite(rawPct) ? Math.min(100, Math.max(0, Math.round(rawPct))) : 0;
+            if (Array.isArray(p.completedModules)) {
+              completedModulesCount = p.completedModules.length;
+            }
+            if (p.quizScores && typeof p.quizScores === 'object') {
+              const exam = (p.quizScores as Record<string, { scorePercent?: number }>).EXAMEN_FINAL;
+              if (exam && typeof exam.scorePercent === 'number') {
+                finalScorePercent = Math.round(exam.scorePercent);
+              }
+            }
+            const progDate = toDate(p.updatedAt);
+            if (progDate) lastActivityAt = progDate;
+          }
+        } catch {
+          // Non-blocking if progress doc doesn't exist yet
+        }
+      }
+
+      if (!studentEmail) {
+        try {
+          const userSnap = await getDoc(doc(db, 'users', uid));
+          if (userSnap.exists() && typeof userSnap.data().email === 'string') {
+            studentEmail = userSnap.data().email;
+          }
+        } catch {
+          // Optional email lookup
+        }
+      }
+
+      return {
+        studentUid: uid,
+        studentName: String(data.studentName ?? 'Estudiante AULEVORA'),
+        studentEmail,
+        progressPercent,
+        completedModulesCount,
+        finalScorePercent,
+        lastActivityAt,
+        feedback: feedbackByUid.get(uid) ?? null,
+      };
+    })
+  );
+
+  return rows.sort((a, b) => b.progressPercent - a.progressPercent);
+}

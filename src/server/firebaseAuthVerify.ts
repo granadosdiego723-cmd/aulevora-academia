@@ -493,8 +493,8 @@ export async function resolveAuthoritativeSession(
       if (storedStatus === 'suspended') {
         status = 'suspended';
       }
-      // Never allow SUPER_ADMIN via Firestore document alone; only INSTRUCTOR or STUDENT
-      if (storedRole === 'INSTRUCTOR' && status === 'active') {
+      // Never allow SUPER_ADMIN via Firestore document alone; only INSTRUCTOR/docente or STUDENT
+      if ((storedRole === 'INSTRUCTOR' || storedRole === 'docente') && status === 'active') {
         role = 'INSTRUCTOR';
         roleSource = 'firestore_profile';
       } else if (storedRole === 'STUDENT') {

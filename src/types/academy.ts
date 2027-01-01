@@ -44,6 +44,7 @@ export type PageRoute =
   | 'acceso'
   | 'legal'
   | 'verificar'
+  | 'docente'
   | 'not-found'
   | PortalRoute;
 

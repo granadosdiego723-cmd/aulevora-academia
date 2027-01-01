@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { BookOpen, Menu, X } from 'lucide-react';
+import { BookOpen, GraduationCap, Menu, X } from 'lucide-react';
 import type { PageRoute, PortalRoute } from '../types/academy';
 import { useAuth } from '../context/AuthContext';
 import { NEXUS_EASE } from './MotionPrimitives';
@@ -101,6 +101,22 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
+          {user &&
+            (rbacSession?.role === 'SUPER_ADMIN' || rbacSession?.role === 'INSTRUCTOR') && (
+              <button
+                type="button"
+                onClick={() => handleNav('docente')}
+                className={`hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  currentRoute === 'docente'
+                    ? 'bg-[#1D4ED8]/30 text-[#FFFFFF] border border-[#60A5FA]'
+                    : 'nexus-btn-secondary text-[#93C5FD]'
+                }`}
+              >
+                <GraduationCap className="w-3.5 h-3.5 text-[#60A5FA]" />
+                Panel Docente
+              </button>
+            )}
+
           {user && rbacSession?.role === 'SUPER_ADMIN' && (
             <button
               type="button"
@@ -175,6 +191,16 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               <div className="my-2 border-t border-[#243049] pt-3 space-y-2">
                 {user && rbacSession ? (
                   <>
+                    {(rbacSession.role === 'SUPER_ADMIN' || rbacSession.role === 'INSTRUCTOR') && (
+                      <button
+                        type="button"
+                        onClick={() => handleNav('docente')}
+                        className="w-full flex items-center gap-2 text-left px-3.5 py-3 rounded-xl text-base font-semibold text-[#FFFFFF] bg-[#1D4ED8]/25 border border-[#60A5FA]/45 min-h-[44px]"
+                      >
+                        <GraduationCap className="w-4 h-4 text-[#60A5FA]" />
+                        Panel Docente (Clases en vivo y avisos)
+                      </button>
+                    )}
                     {rbacSession.role === 'SUPER_ADMIN' && (
                       <button
                         type="button"

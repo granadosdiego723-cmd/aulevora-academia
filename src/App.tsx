@@ -68,6 +68,9 @@ const AdminPage = lazy(() =>
 const FacultyPage = lazy(() =>
   import('./pages/FacultyPage').then((m) => ({ default: m.FacultyPage }))
 );
+const DocentePage = lazy(() =>
+  import('./pages/DocentePage').then((m) => ({ default: m.DocentePage }))
+);
 const CampusPage = lazy(() =>
   import('./pages/CampusPage').then((m) => ({ default: m.CampusPage }))
 );
@@ -93,6 +96,7 @@ const VALID_ROUTES: PageRoute[] = [
   'acceso',
   'legal',
   'verificar',
+  'docente',
   'control',
   'admin',
   'faculty',
@@ -106,6 +110,9 @@ function parseHashRoute(): { route: PageRoute; param: string | null; invalidPath
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
 
   if (pathname !== '/' && pathname !== '/index.html' && !raw) {
+    if (/^\/docente$/i.test(pathname)) {
+      return { route: 'docente', param: null };
+    }
     const pathMatch = pathname.match(/^\/verificar(?:\/([A-Za-z0-9-]+))?$/i);
     if (pathMatch) {
       return {
@@ -228,6 +235,7 @@ function NexusAppShell() {
       acceso: 'Acceso al Campus · AULEVORA',
       legal: 'Centro Legal y Privacidad · AULEVORA',
       verificar: 'Verificar Constancia Oficial · AULEVORA',
+      docente: 'Panel Docente y Clases en Vivo · AULEVORA',
       control: 'Control Institucional · AULEVORA',
       admin: 'Administración · AULEVORA',
       faculty: 'Portal Docente · AULEVORA',
@@ -466,6 +474,8 @@ function NexusAppShell() {
                 onNavigate={navigate}
               />
             )}
+
+            {route === 'docente' && <DocentePage onNavigate={navigate} />}
 
             {route === 'campus' && (
               <PortalGuard
