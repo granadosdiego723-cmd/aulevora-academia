@@ -2590,7 +2590,9 @@ export function CollectionPage({
                     </div>
                     <div className="space-y-2">
                       <p className="font-mono-tabular text-xs uppercase tracking-wider text-amber-300">
-                        Contenido bloqueado hasta la fecha de clase · {cohortClock.cohort.cohortLabel}
+                        {activeArea === 'PROJECT_EVAL'
+                          ? 'Evaluación final bloqueada · última semana'
+                          : `Contenido bloqueado hasta la fecha de clase · ${cohortClock.cohort.cohortLabel}`}
                       </p>
                       <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F4F5FA]">
                         {getAreaShortLabel(activeArea)}
@@ -2611,8 +2613,10 @@ export function CollectionPage({
                   />
 
                   <div className="rounded-xl bg-[#070B16] border border-[#243049] p-4 text-xs sm:text-sm text-[#CBD2E8] leading-relaxed">
-                    Las lecciones, presentaciones PDF descargables y actividades de esta sesión permanecen protegidas hasta que inicie el{' '}
-                    <strong className="text-[#FFFFFF]">Sábado {activeAreaLock.classNumber}</strong> (validado con la hora oficial del servidor en CDMX). Mientras tanto puedes completar el Módulo 0 de preparación.
+                    {activeArea === 'PROJECT_EVAL'
+                      ? 'La evaluación final y la emisión de nuevas constancias permanecen protegidas hasta la última semana del programa: '
+                      : 'Las lecciones, presentaciones PDF descargables y actividades de esta sesión permanecen protegidas hasta que inicie el '}
+                    <strong className="text-[#FFFFFF]">Sábado {activeAreaLock.classNumber}</strong> (validado con la hora oficial del servidor en CDMX). Mientras tanto puedes continuar con tu preparación.
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
