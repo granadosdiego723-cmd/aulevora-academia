@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import {
   ArrowRight,
@@ -17,7 +17,6 @@ import {
 } from '../data/academyData';
 import { getProgramProfile } from '../data/programProfiles';
 import type { Course, PageRoute, SchoolId } from '../types/academy';
-import { CoursePreviewModal } from '../components/CoursePreviewModal';
 import {
   AnimatedDividerLine,
   CourseVisualBanner,
@@ -48,8 +47,12 @@ interface HomePageProps {
   onOpenAssistant: (presetPrompt?: string) => void;
 }
 
+const CoursePreviewModal = lazy(() =>
+  import('../components/CoursePreviewModal').then((m) => ({ default: m.CoursePreviewModal }))
+);
+
 const ASYNC_FEATURES = [
-  'Sin clases en vivo',
+  'Clases en vivo opcionales (sin asistencia obligatoria)',
   'Sin horarios fijos',
   'Sin sesiones obligatorias en tiempo real',
   'Acceso a los materiales disponibles en cualquier momento',
@@ -62,7 +65,7 @@ const ASYNC_FEATURES = [
 const HOME_FAQS = [
   {
     q: '¿Cómo funciona la modalidad 100 % autogestiva en línea?',
-    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios fijos, clases en vivo, entregas obligatorias ni espera por revisión de un profesor: avanzas por tus módulos, repasas con flashcards activas, realizas tu evaluación final y obtienes tu constancia institucional automáticamente.',
+    a: 'Estudias completamente a tu propio ritmo desde computadora, tablet o celular. No hay horarios obligatorios ni entregas forzosas: avanzas por tus módulos, repasas con flashcards activas, realizas tu evaluación final y obtienes tu constancia institucional automáticamente. Cuando un docente programa clases en vivo opcionales o grabaciones, puedes sumarte libremente sin que afecte tu avance ni tu constancia.',
   },
   {
     q: '¿Cuánto cuesta cada programa y qué incluye?',
@@ -276,7 +279,7 @@ export function HomePage({
                     <Clock className="w-3.5 h-3.5" />
                     <span>100 % Asíncrona</span>
                   </div>
-                  <p className="text-[#C4CAD4]">Sin horarios ni clases en vivo.</p>
+                  <p className="text-[#C4CAD4]">Sin horarios obligatorios; sesiones en vivo opcionales.</p>
                 </div>
                 <div className="rounded-xl bg-[#0E1422] border border-[#243049] p-3.5 space-y-1">
                   <div className="flex items-center gap-1.5 text-[#F87171] font-semibold">
@@ -734,12 +737,16 @@ export function HomePage({
         </div>
       </section>
 
-      <CoursePreviewModal
-        course={previewCourse}
-        onClose={() => setPreviewCourse(null)}
-        onEnroll={handleBuyCourse}
-        onViewFullDetail={onSelectCourse}
-      />
+      {previewCourse && (
+        <Suspense fallback={null}>
+          <CoursePreviewModal
+            course={previewCourse}
+            onClose={() => setPreviewCourse(null)}
+            onEnroll={handleBuyCourse}
+            onViewFullDetail={onSelectCourse}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

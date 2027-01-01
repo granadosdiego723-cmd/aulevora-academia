@@ -399,6 +399,7 @@ export function EditorialImageFrame({
         alt={alt}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
         onError={() => setFailed(true)}
         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
       />
@@ -454,6 +455,7 @@ export function CourseVisualBanner({
           alt={imageAlt}
           referrerPolicy="no-referrer"
           loading="lazy"
+          decoding="async"
           onError={() => setFailed(true)}
           style={{ objectPosition: `${focalX}% ${focalY}%` }}
           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] opacity-80 group-hover:opacity-95"

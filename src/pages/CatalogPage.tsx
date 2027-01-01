@@ -1,9 +1,12 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { Clock, Eye, Layers, RotateCcw, Search, ShoppingBag } from 'lucide-react';
 import { ACADEMIC_TRANSPARENCY_NOTICE, COURSES, SCHOOLS } from '../data/academyData';
 import type { Course, SchoolId } from '../types/academy';
 import { CourseVisualBanner } from '../components/MotionPrimitives';
-import { CoursePreviewModal } from '../components/CoursePreviewModal';
+
+const CoursePreviewModal = lazy(() =>
+  import('../components/CoursePreviewModal').then((m) => ({ default: m.CoursePreviewModal }))
+);
 
 interface CatalogPageProps {
   initialSchoolFilter?: SchoolId | 'all';
@@ -61,7 +64,7 @@ export function CatalogPage({
               Programas Académicos
             </h1>
             <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
-              Explora nuestros {COURSES.length} programas digitales con Flashcards de Repaso Activo, evaluación automática y constancia PDF verificable. Estudia a tu ritmo, sin horarios fijos ni clases en vivo.
+              Explora nuestros {COURSES.length} programas digitales con Flashcards de Repaso Activo, evaluación automática y constancia PDF verificable. Estudia a tu ritmo, sin horarios obligatorios y con clases en vivo opcionales.
             </p>
           </div>
 
@@ -240,12 +243,16 @@ export function CatalogPage({
         </div>
       </div>
 
-      <CoursePreviewModal
-        course={previewCourse}
-        onClose={() => setPreviewCourse(null)}
-        onEnroll={onStartEnrollment}
-        onViewFullDetail={onSelectCourse}
-      />
+      {previewCourse && (
+        <Suspense fallback={null}>
+          <CoursePreviewModal
+            course={previewCourse}
+            onClose={() => setPreviewCourse(null)}
+            onEnroll={onStartEnrollment}
+            onViewFullDetail={onSelectCourse}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

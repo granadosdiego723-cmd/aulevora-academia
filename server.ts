@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -1837,6 +1838,77 @@ async function startServer() {
     const prodHtmlTemplate = fs.existsSync(prodIndexPath)
       ? fs.readFileSync(prodIndexPath, 'utf8')
       : '';
+    const distAssetsDir = path.resolve(distPath, 'assets');
+    const compressedAssetCache = new Map<string, { body: Buffer; contentType: string }>();
+    const MAX_COMPRESSED_CACHE_ENTRIES = 120;
+
+    const pickEncoding = (acceptEncodingHeader: string | string[] | undefined): 'br' | 'gzip' | null => {
+      const raw = Array.isArray(acceptEncodingHeader)
+        ? acceptEncodingHeader.join(',')
+        : String(acceptEncodingHeader || '');
+      const lower = raw.toLowerCase();
+      if (lower.includes('br')) return 'br';
+      if (lower.includes('gzip')) return 'gzip';
+      return null;
+    };
+
+    const compressBuffer = (buf: Buffer, encoding: 'br' | 'gzip'): Buffer => {
+      if (encoding === 'br') {
+        return zlib.brotliCompressSync(buf, {
+          params: {
+            [zlib.constants.BROTLI_PARAM_QUALITY]: 4,
+          },
+        });
+      }
+      return zlib.gzipSync(buf, { level: 6 });
+    };
+
+    // Compress immutable hashed JS/CSS/SVG build assets with bounded in-memory cache
+    app.get('/assets/:assetFile', (req, res, next) => {
+      const encoding = pickEncoding(req.headers['accept-encoding']);
+      if (!encoding) {
+        next();
+        return;
+      }
+      const assetFile = req.params.assetFile || '';
+      if (!/^[a-zA-Z0-9._-]+\.(js|css|svg)$/.test(assetFile)) {
+        next();
+        return;
+      }
+      const resolvedFile = path.resolve(distAssetsDir, assetFile);
+      if (!resolvedFile.startsWith(`${distAssetsDir}${path.sep}`) || !fs.existsSync(resolvedFile)) {
+        next();
+        return;
+      }
+
+      const contentType = assetFile.endsWith('.js')
+        ? 'application/javascript; charset=utf-8'
+        : assetFile.endsWith('.css')
+        ? 'text/css; charset=utf-8'
+        : 'image/svg+xml; charset=utf-8';
+      const cacheKey = `${encoding}:${assetFile}`;
+      let cached = compressedAssetCache.get(cacheKey);
+      if (!cached) {
+        const rawBuf = fs.readFileSync(resolvedFile);
+        if (rawBuf.length < 1024) {
+          next();
+          return;
+        }
+        const compressed = compressBuffer(rawBuf, encoding);
+        if (compressedAssetCache.size >= MAX_COMPRESSED_CACHE_ENTRIES) {
+          const oldestKey = compressedAssetCache.keys().next().value;
+          if (oldestKey) compressedAssetCache.delete(oldestKey);
+        }
+        cached = { body: compressed, contentType };
+        compressedAssetCache.set(cacheKey, cached);
+      }
+
+      res.setHeader('Content-Type', cached.contentType);
+      res.setHeader('Content-Encoding', encoding);
+      res.setHeader('Vary', 'Accept-Encoding');
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      res.status(200).send(cached.body);
+    });
 
     app.use(
       express.static(distPath, {
@@ -1866,7 +1938,18 @@ async function startServer() {
         : '';
       res.setHeader('Cache-Control', 'no-cache');
       if (hydrated) {
-        res.status(isKnownEntry ? 200 : 404).type('text/html; charset=utf-8').send(hydrated);
+        const statusCode = isKnownEntry ? 200 : 404;
+        const encoding = pickEncoding(req.headers['accept-encoding']);
+        const rawBuf = Buffer.from(hydrated, 'utf8');
+        if (encoding && rawBuf.length >= 1024) {
+          const compressed = compressBuffer(rawBuf, encoding);
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.setHeader('Content-Encoding', encoding);
+          res.setHeader('Vary', 'Accept-Encoding');
+          res.status(statusCode).send(compressed);
+          return;
+        }
+        res.status(statusCode).type('text/html; charset=utf-8').send(hydrated);
         return;
       }
       res.status(isKnownEntry ? 200 : 404).sendFile(prodIndexPath);

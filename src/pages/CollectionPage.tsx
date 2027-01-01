@@ -45,6 +45,7 @@ import { DisciplineVisualArtwork } from '../components/DisciplineVisualArtwork';
 import { SpotlightTiltCard } from '../components/CinematicPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
+  getBridgeByCollectionCode,
   isValidCollectionCourseCode,
   toOfficialAuCode,
   type CollectionCourseCode,
@@ -111,6 +112,7 @@ interface CollectionCourseSummary {
   code: string;
   officialCode?: string;
   courseId: string;
+  catalogCourseId?: string;
   title: string;
   school: string;
   schoolId: string;
@@ -603,9 +605,19 @@ export function CollectionPage({
     return activeArea;
   }, [activeArea]);
 
+  // Canonical Firestore courseId (matches Panel Docente, Admin, Mi Campus & firestore.rules)
+  const firestoreCourseId = useMemo(() => {
+    if (!selectedCourse) return '';
+    return (
+      selectedCourse.catalogCourseId ||
+      getBridgeByCollectionCode(selectedCourse.code)?.catalogCourseId ||
+      selectedCourse.courseId
+    );
+  }, [selectedCourse]);
+
   // Load public course instructor profile (zero PII, always visible inside the course)
   useEffect(() => {
-    if (!selectedCourse?.courseId) {
+    if (!firestoreCourseId) {
       setCourseInstructorProfile(null);
       return;
     }
@@ -614,18 +626,18 @@ export function CollectionPage({
       if (rbacSession?.role === 'SUPER_ADMIN') {
         await ensureCourseInstructorsSyncedOnce();
       }
-      const profile = await getCourseInstructorProfile(selectedCourse.courseId).catch(() => null);
+      const profile = await getCourseInstructorProfile(firestoreCourseId).catch(() => null);
       if (!cancelled) setCourseInstructorProfile(profile);
     };
     void loadProfile();
     return () => {
       cancelled = true;
     };
-  }, [selectedCourse?.courseId, rbacSession?.role]);
+  }, [firestoreCourseId, rbacSession?.role]);
 
   // Load instructor notices, complementary materials, optional live classes & personal feedback
   useEffect(() => {
-    if (!selectedCourse?.courseId || !user) {
+    if (!firestoreCourseId || !user) {
       setCourseLiveSessions([]);
       setCourseFacultyResources([]);
       setMyStudentFeedback(null);
@@ -636,9 +648,9 @@ export function CollectionPage({
     setLoadingNotices(true);
     setLivePanelOpen(false);
     Promise.all([
-      listCourseLiveSessions(selectedCourse.courseId).catch(() => []),
-      listCourseResources(selectedCourse.courseId).catch(() => []),
-      getMyCourseStudentFeedback(selectedCourse.courseId, user.uid).catch(() => null),
+      listCourseLiveSessions(firestoreCourseId).catch(() => []),
+      listCourseResources(firestoreCourseId).catch(() => []),
+      getMyCourseStudentFeedback(firestoreCourseId, user.uid).catch(() => null),
     ])
       .then(([liveList, resList, feedbackDoc]) => {
         if (cancelled) return;
@@ -652,7 +664,7 @@ export function CollectionPage({
     return () => {
       cancelled = true;
     };
-  }, [selectedCourse?.courseId, user]);
+  }, [firestoreCourseId, user]);
 
   useEffect(() => {
     if (!selectedCourse) return;

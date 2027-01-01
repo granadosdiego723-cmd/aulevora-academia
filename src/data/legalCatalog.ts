@@ -451,8 +451,8 @@ La adquisición de cada programa oficial de {{COMMERCIAL_NAME}} ($250 MXN por cu
 • Técnicos: Cuenta de correo verificada compatible con Google Auth, conexión estable a internet, navegador web actualizado y computadora, tablet o celular.
 • Capacidad legal y menores de edad: Las personas menores de 18 años requieren aceptación y autorización expresa de su madre, padre o tutor legal para formalizar cualquier compra o inscripción.
 
-3. MODALIDAD 100 % ASÍNCRONA Y DURACIÓN
-Todos los programas de {{COMMERCIAL_NAME}} se imparten en modalidad 100 % asíncrona: no incluyen clases en vivo, horarios fijos ni sesiones obligatorias en tiempo real. Cada programa integra entre 5 y 6 módulos estructurados, actividades interactivas, evaluaciones formativas y un proyecto integrador para avanzar completamente al ritmo del estudiante.
+3. MODALIDAD 100 % AUTOGESTIVA Y DURACIÓN
+Todos los programas de {{COMMERCIAL_NAME}} se imparten en modalidad 100 % autogestiva: no exigen horarios fijos ni sesiones obligatorias en tiempo real. Cuando el docente asignado habilita clases en vivo opcionales o grabaciones, la asistencia es voluntaria y nunca bloquea el avance ni la obtención de la constancia. Cada programa integra entre 5 y 6 módulos estructurados, flashcards activas, evaluaciones formativas y recursos prácticos para avanzar completamente al ritmo del estudiante.
 
 4. ACCESO AL CONTENIDO DIGITAL
 Una vez confirmado el pago y habilitado el programa, el estudiante obtiene acceso personal, intransferible y no exclusivo al temario, lecciones digitales, materiales, actividades interactivas y evaluaciones dentro de AULEVORA CAMPUS ([DEFINIR PLAZO DE VIGENCIA / PERMANENCIA EN REVISIÓN JURÍDICA]).

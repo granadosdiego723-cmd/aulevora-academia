@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Eye, FileDown, GraduationCap, ShoppingBag, Wrench } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
@@ -7,13 +7,16 @@ import { getProgramProfile, openToolsGuidePdf } from '../data/programProfiles';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { MaskedEditorialHeading, NEXUS_EASE } from '../components/MotionPrimitives';
 import { DisciplineVisualArtwork } from '../components/DisciplineVisualArtwork';
-import { CoursePreviewModal } from '../components/CoursePreviewModal';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { buildCourseWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
 import { useAuth } from '../context/AuthContext';
 import { getCourseInstructorProfile } from '../services/lmsFirebase';
 import { ensureCourseInstructorsSyncedOnce } from '../services/rbacService';
 import type { CourseInstructorProfileRecord } from '../types/academy';
+
+const CoursePreviewModal = lazy(() =>
+  import('../components/CoursePreviewModal').then((m) => ({ default: m.CoursePreviewModal }))
+);
 
 interface CourseDetailPageProps {
   courseId: string;
@@ -424,12 +427,16 @@ export function CourseDetailPage({
           </aside>
         </section>
       </div>
-      <CoursePreviewModal
-        course={previewOpen ? course : null}
-        onClose={() => setPreviewOpen(false)}
-        onEnroll={onStartEnrollment}
-        onViewFullDetail={() => setPreviewOpen(false)}
-      />
+      {previewOpen && (
+        <Suspense fallback={null}>
+          <CoursePreviewModal
+            course={course}
+            onClose={() => setPreviewOpen(false)}
+            onEnroll={onStartEnrollment}
+            onViewFullDetail={() => setPreviewOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

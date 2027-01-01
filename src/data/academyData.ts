@@ -10,7 +10,7 @@ import type {
 } from '../types/academy';
 
 export const ACADEMIC_TRANSPARENCY_NOTICE =
-  'Programa de formación continua 100 % asíncrona de AULEVORA — Academia Digital. Contenidos digitales estructurados para aprender a tu propio ritmo, sin horarios fijos ni clases en vivo. Precio individual: $250 MXN por programa. No cuenta con RVOE ni acreditación universitaria oficial.';
+  'Programa de formación continua 100 % autogestiva de AULEVORA — Academia Digital. Contenidos digitales estructurados para aprender a tu propio ritmo, sin horarios obligatorios y con clases en vivo opcionales. Precio individual: $250 MXN por programa. No cuenta con RVOE ni acreditación universitaria oficial.';
 
 export const SCHOOLS: School[] = [
   {
