@@ -65,9 +65,6 @@ const ControlPage = lazy(() =>
 const AdminPage = lazy(() =>
   import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
 );
-const FacultyPage = lazy(() =>
-  import('./pages/FacultyPage').then((m) => ({ default: m.FacultyPage }))
-);
 const DocentePage = lazy(() =>
   import('./pages/DocentePage').then((m) => ({ default: m.DocentePage }))
 );
@@ -458,14 +455,7 @@ function NexusAppShell() {
             )}
 
             {route === 'faculty' && (
-              <PortalGuard
-                portal="faculty"
-                portalTitle="AULEVORA FACULTY"
-                allowedRoles={['INSTRUCTOR']}
-                onNavigate={navigate}
-              >
-                <FacultyPage onNavigate={navigate} />
-              </PortalGuard>
+              <DocentePage onNavigate={navigate} />
             )}
 
             {route === 'verificar' && (

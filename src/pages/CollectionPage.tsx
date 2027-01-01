@@ -43,6 +43,7 @@ import { useAuth } from '../context/AuthContext';
 import {
   isValidCollectionCourseCode,
   toOfficialAuCode,
+  getBridgeByCollectionCode,
   type CollectionCourseCode,
 } from '../data/collectionBridge';
 import {
@@ -106,6 +107,7 @@ interface CollectionCourseSummary {
   code: string;
   officialCode?: string;
   courseId: string;
+  catalogCourseId?: string;
   title: string;
   school: string;
   schoolId: string;
@@ -594,9 +596,18 @@ export function CollectionPage({
     return activeArea;
   }, [activeArea]);
 
+  const activeCatalogCourseId = useMemo(() => {
+    if (!selectedCourse) return '';
+    return (
+      selectedCourse.catalogCourseId ||
+      getBridgeByCollectionCode(selectedCourse.code)?.catalogCourseId ||
+      selectedCourse.courseId
+    );
+  }, [selectedCourse]);
+
   // Load instructor notices, complementary materials, and live classes for the active course
   useEffect(() => {
-    if (!selectedCourse?.courseId || !user) {
+    if (!activeCatalogCourseId || !user) {
       setCourseLiveSessions([]);
       setCourseFacultyResources([]);
       return;
@@ -604,10 +615,10 @@ export function CollectionPage({
     let cancelled = false;
     setLoadingNotices(true);
     Promise.all([
-      listCourseLiveSessions(selectedCourse.courseId).catch(() => []),
-      listCourseResources(selectedCourse.courseId).catch(() => []),
-      listOptionalLiveSessions(selectedCourse.courseId).catch(() => []),
-      listCourseAnnouncements(selectedCourse.courseId).catch(() => []),
+      listCourseLiveSessions(activeCatalogCourseId).catch(() => []),
+      listCourseResources(activeCatalogCourseId).catch(() => []),
+      listOptionalLiveSessions(activeCatalogCourseId).catch(() => []),
+      listCourseAnnouncements(activeCatalogCourseId).catch(() => []),
     ])
       .then(([liveList, resList, optLiveList, annList]) => {
         if (cancelled) return;
@@ -620,7 +631,7 @@ export function CollectionPage({
     return () => {
       cancelled = true;
     };
-  }, [selectedCourse?.courseId, user]);
+  }, [activeCatalogCourseId, user]);
 
   useEffect(() => {
     if (!selectedCourse) return;
@@ -1757,9 +1768,9 @@ export function CollectionPage({
                   {getAreaShortLabel(activeArea)}
                 </span>
               </nav>
-              {accessLocked === 'none' && selectedCourse?.courseId && user?.uid && (
+              {accessLocked === 'none' && activeCatalogCourseId && user?.uid && (
                 <StudentDocenteCompanion
-                  courseId={selectedCourse.courseId}
+                  courseId={activeCatalogCourseId}
                   studentUid={user.uid}
                   legacyResources={courseFacultyResources}
                   legacyLiveSessions={courseLiveSessions}
