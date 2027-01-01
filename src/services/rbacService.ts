@@ -2,6 +2,7 @@ import { auth } from './firebase';
 import type {
   AssessmentType,
   AttendanceStatus,
+  CourseStudentSummary,
   FacultyResourceType,
   LiveSessionStatus,
   LiveSessionType,
@@ -285,13 +286,31 @@ export async function publishFacultyResourceApi(payload: {
   summary: string;
   resourceType: FacultyResourceType;
   resourceUrl?: string;
-}): Promise<{ ok: true; id: string; courseId: string }> {
+  pinned?: boolean;
+}): Promise<{ ok: true; id: string; courseId: string; pinned?: boolean }> {
   const headers = await getBearerHeaders();
   const res = await fetch('/api/faculty/resources', {
     method: 'POST',
     headers,
     body: JSON.stringify(payload),
   });
+  return parseJsonResponse(res);
+}
+
+export async function togglePinFacultyResourceApi(
+  courseId: string,
+  resourceId: string,
+  pinned: boolean
+): Promise<{ ok: true; id: string; pinned: boolean }> {
+  const headers = await getBearerHeaders();
+  const res = await fetch(
+    `/api/faculty/resources/${encodeURIComponent(courseId)}/${encodeURIComponent(resourceId)}/pin`,
+    {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ pinned }),
+    }
+  );
   return parseJsonResponse(res);
 }
 
@@ -397,6 +416,7 @@ export async function saveLiveSessionApi(payload: {
   startTime: string;
   durationMinutes: number;
   meetingUrl?: string;
+  recordingUrl?: string;
   notes?: string;
   status: LiveSessionStatus;
 }): Promise<{ ok: true; id: string }> {
@@ -419,4 +439,86 @@ export async function deleteLiveSessionApi(
     { method: 'DELETE', headers }
   );
   return parseJsonResponse(res);
+}
+
+export async function fetchFacultyCourseStudentsApi(
+  courseId: string
+): Promise<{ ok: true; students: CourseStudentSummary[] }> {
+  const headers = await getBearerHeaders();
+  const res = await fetch(`/api/faculty/course-students/${encodeURIComponent(courseId)}`, {
+    headers,
+  });
+  return parseJsonResponse(res);
+}
+
+export async function saveStudentFeedbackApi(payload: {
+  courseId: string;
+  studentUid: string;
+  studentName?: string;
+  message: string;
+}): Promise<{ ok: true; id: string }> {
+  const headers = await getBearerHeaders();
+  const res = await fetch('/api/faculty/student-feedback', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload),
+  });
+  return parseJsonResponse(res);
+}
+
+export async function deleteStudentFeedbackApi(
+  courseId: string,
+  studentUid: string
+): Promise<{ ok: true }> {
+  const headers = await getBearerHeaders();
+  const res = await fetch(
+    `/api/faculty/student-feedback/${encodeURIComponent(courseId)}/${encodeURIComponent(studentUid)}`,
+    { method: 'DELETE', headers }
+  );
+  return parseJsonResponse(res);
+}
+
+export async function saveCourseInstructorProfileApi(payload: {
+  courseId: string;
+  instructorName: string;
+  instructorTitle?: string;
+  instructorBio?: string;
+}): Promise<{ ok: true; courseId: string; instructorName: string }> {
+  const headers = await getBearerHeaders();
+  const res = await fetch('/api/faculty/course-instructor', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload),
+  });
+  return parseJsonResponse(res);
+}
+
+export async function syncCourseInstructorsApi(
+  forceOverwrite = false
+): Promise<{
+  ok: true;
+  syncedCourses: number;
+  totalCoursesWithTeachers: number;
+  profiles: Record<string, { instructorName: string; instructorTitle: string }>;
+}> {
+  const headers = await getBearerHeaders();
+  const res = await fetch('/api/admin/sync-course-instructors', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ forceOverwrite }),
+  });
+  return parseJsonResponse(res);
+}
+
+let autoSyncPromise: Promise<void> | null = null;
+
+export function ensureCourseInstructorsSyncedOnce(): Promise<void> {
+  if (!autoSyncPromise) {
+    autoSyncPromise = syncCourseInstructorsApi(false)
+      .then(() => undefined)
+      .catch(() => {
+        autoSyncPromise = null;
+      });
+  }
+  return autoSyncPromise;
 }

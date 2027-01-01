@@ -1,5 +1,4 @@
 import { initializeApp } from 'firebase/app';
-import { getStorage } from 'firebase/storage';
 import {
   browserLocalPersistence,
   getAuth,
@@ -51,7 +50,6 @@ import type {
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
-export const storage = getStorage(app);
 export const persistenceReady = setPersistence(auth, browserLocalPersistence).catch(() => {});
 
 function createGoogleProvider(forceSelectAccount = false): GoogleAuthProvider {
@@ -146,8 +144,12 @@ function normalizeEnrollmentStatus(val: unknown): EnrollmentStatus {
 }
 
 function normalizeUserRole(val: unknown): UserRole {
-  if (val === 'SUPER_ADMIN' || val === 'INSTRUCTOR') {
-    return val;
+  const upper = String(val ?? '').trim().toUpperCase();
+  if (upper === 'SUPER_ADMIN') {
+    return 'SUPER_ADMIN';
+  }
+  if (upper === 'INSTRUCTOR' || upper === 'DOCENTE') {
+    return 'INSTRUCTOR';
   }
   return 'STUDENT';
 }
@@ -862,11 +864,15 @@ export async function listCourseResources(courseId: string): Promise<FacultyReso
           summary: String(data.summary ?? ''),
           resourceType: (data.resourceType as FacultyResourceType) || 'Guía de sesión',
           resourceUrl: typeof data.resourceUrl === 'string' && data.resourceUrl ? data.resourceUrl : undefined,
+          pinned: Boolean(data.pinned),
           createdAt: toDate(data.createdAt),
           updatedAt: toDate(data.updatedAt),
         };
       })
-      .sort((a, b) => (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0));
+      .sort((a, b) => {
+        if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+        return (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0);
+      });
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
   }

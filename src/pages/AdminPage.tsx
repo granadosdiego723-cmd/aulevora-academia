@@ -56,12 +56,14 @@ import {
   listAllMemberships,
   listAllPayments,
   listAllResourcesGroup,
+  listInstructorInvitations,
   listManagedCourses,
   listManagedWorkshops,
 } from '../services/lmsFirebase';
 import {
   deleteCourseAssessmentApi,
   deleteFacultyResourceApi,
+  ensureCourseInstructorsSyncedOnce,
   manageCourseAuthorizationApi,
   manageInstructorAssignmentApi,
   publishFacultyResourceApi,
@@ -69,6 +71,7 @@ import {
   saveCourseAssessmentApi,
   saveManagedCourseApi,
   saveManagedWorkshopApi,
+  syncCourseInstructorsApi,
 } from '../services/rbacService';
 import type {
   AssessmentType,
@@ -81,6 +84,7 @@ import type {
   FacultyResourceRecord,
   FacultyResourceType,
   InstructorAssignmentRecord,
+  InstructorInvitationRecord,
   ManagedCourseRecord,
   ManagedWorkshopRecord,
   MembershipRecord,
@@ -163,6 +167,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     useState<TransferInstructionsRecord | null>(null);
   const [enrollments, setEnrollments] = useState<EnrollmentRecord[]>([]);
   const [assignments, setAssignments] = useState<InstructorAssignmentRecord[]>([]);
+  const [instructorInvitations, setInstructorInvitations] = useState<InstructorInvitationRecord[]>([]);
   const [workshopRegs, setWorkshopRegs] = useState<WorkshopRegistrationRecord[]>([]);
   const [inquiries, setInquiries] = useState<ContactInquiryRecord[]>([]);
   const [managedCourses, setManagedCourses] = useState<ManagedCourseRecord[]>([]);
@@ -241,6 +246,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     setErrorMsg(null);
     setUsersLoadError(null);
     try {
+      void ensureCourseInstructorsSyncedOnce();
       const results = await Promise.allSettled([
         listAllUsers(),
         listAllEnrollments(),
@@ -258,6 +264,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         listSalesRequests(),
         listPaymentLinks(),
         getTransferInstructions(),
+        listInstructorInvitations(),
       ]);
 
       const [
@@ -277,6 +284,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         salesRes,
         pLinksRes,
         tInstRes,
+        invRes,
       ] = results;
 
       const failedSections: string[] = [];
@@ -336,6 +344,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       if (salesRes.status === 'fulfilled') setSalesRequests(salesRes.value);
       if (pLinksRes.status === 'fulfilled') setPaymentLinks(pLinksRes.value);
       if (tInstRes.status === 'fulfilled') setTransferInstructions(tInstRes.value);
+      if (invRes.status === 'fulfilled') setInstructorInvitations(invRes.value);
 
       if (failedSections.length > 0) {
         setErrorMsg(
@@ -1292,13 +1301,44 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                       Para invitar nuevos docentes o suspender cuentas, utiliza Gestión de Docentes en AULEVORA CONTROL.
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('control')}
-                    className="text-xs text-[#00E5FF] hover:underline shrink-0 cursor-pointer"
-                  >
-                    Gestionar invitaciones en CONTROL
-                  </button>
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <button
+                      type="button"
+                      disabled={busyId === 'sync-instructors'}
+                      onClick={async () => {
+                        setBusyId('sync-instructors');
+                        setErrorMsg(null);
+                        setFeedbackMsg(null);
+                        try {
+                          const res = await syncCourseInstructorsApi(true);
+                          setFeedbackMsg(
+                            `Sincronizados ${res.totalCoursesWithTeachers} curso(s) con sus maestros asignados.`
+                          );
+                        } catch (err) {
+                          setErrorMsg(
+                            err instanceof Error
+                              ? err.message
+                              : 'No se pudo sincronizar el nombre de los maestros.'
+                          );
+                        } finally {
+                          setBusyId(null);
+                        }
+                      }}
+                      className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#090B14] hover:bg-[#171E38] text-xs text-[#00E5FF] hairline-border cursor-pointer disabled:opacity-50"
+                    >
+                      <RefreshCw className={`w-3.5 h-3.5 ${busyId === 'sync-instructors' ? 'animate-spin' : ''}`} />
+                      {busyId === 'sync-instructors'
+                        ? 'Sincronizando...'
+                        : 'Sincronizar maestros con cursos'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('control')}
+                      className="text-xs text-[#00E5FF] hover:underline shrink-0 cursor-pointer"
+                    >
+                      Gestionar invitaciones en CONTROL
+                    </button>
+                  </div>
                 </div>
                 {instructors.length === 0 ? (
                   <p className="text-xs text-[#9BA3BE]">
@@ -1409,6 +1449,45 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                   </div>
                 )}
               </section>
+
+              {instructorInvitations.length > 0 && (
+                <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
+                  <div className="p-5 border-b border-[rgba(244,245,250,0.09)]">
+                    <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
+                      Docentes invitados ({instructorInvitations.length})
+                    </h3>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-[rgba(244,245,250,0.09)] text-xs font-mono-tabular text-[#9BA3BE]">
+                          <th className="py-3 px-5 font-medium">Docente</th>
+                          <th className="py-3 px-4 font-medium">Especialidad</th>
+                          <th className="py-3 px-5 font-medium">Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[rgba(244,245,250,0.07)] text-sm">
+                        {instructorInvitations.map((inv) => (
+                          <tr key={inv.id}>
+                            <td className="py-3 px-5">
+                              <p className="font-medium text-[#F4F5FA]">{inv.fullName}</p>
+                              <p className="text-xs text-[#9BA3BE]">{inv.email}</p>
+                            </td>
+                            <td className="py-3 px-4 text-xs text-[#C4CAD4]">{inv.specialty}</td>
+                            <td className="py-3 px-5 font-mono-tabular text-xs">
+                              {inv.status === 'accepted'
+                                ? 'Aceptada'
+                                : inv.status === 'pending'
+                                ? 'Pendiente de ingreso'
+                                : 'Revocada'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
             </div>
           ) : activeTab === 'schools' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

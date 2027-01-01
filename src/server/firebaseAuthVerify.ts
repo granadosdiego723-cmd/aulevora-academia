@@ -249,6 +249,52 @@ export function readFsNumber(
   return undefined;
 }
 
+export function readFsStringArray(
+  doc: FirestoreRestDocument | null,
+  field: string
+): string[] {
+  const entry = doc?.fields?.[field];
+  if (!entry || !('arrayValue' in entry)) return [];
+  const values = entry.arrayValue.values ?? [];
+  const result: string[] = [];
+  for (const v of values) {
+    if (v && 'stringValue' in v) {
+      result.push(v.stringValue);
+    }
+  }
+  return result;
+}
+
+export function readFsTimestamp(
+  doc: FirestoreRestDocument | null,
+  field: string
+): string | null {
+  const entry = doc?.fields?.[field];
+  if (entry && 'timestampValue' in entry) {
+    return entry.timestampValue;
+  }
+  return null;
+}
+
+export function readFsMapNumber(
+  doc: FirestoreRestDocument | null,
+  mapField: string,
+  key: string
+): number | null {
+  const entry = doc?.fields?.[mapField];
+  if (!entry || !('mapValue' in entry)) return null;
+  const sub = entry.mapValue.fields?.[key];
+  if (!sub) return null;
+  if ('integerValue' in sub) {
+    const n = Number(sub.integerValue);
+    return Number.isFinite(n) ? n : null;
+  }
+  if ('doubleValue' in sub) {
+    return Number.isFinite(sub.doubleValue) ? sub.doubleValue : null;
+  }
+  return null;
+}
+
 export async function firestoreRestGetPublic(
   relativePath: string
 ): Promise<FirestoreRestDocument | null> {
@@ -442,7 +488,7 @@ export function getPortalsForRole(role: UserRole): {
   allowedPortals: PortalRoute[];
 } {
   if (role === 'SUPER_ADMIN') {
-    return { defaultPortal: 'control', allowedPortals: ['control', 'admin'] };
+    return { defaultPortal: 'control', allowedPortals: ['control', 'admin', 'faculty'] };
   }
   if (role === 'INSTRUCTOR') {
     return { defaultPortal: 'faculty', allowedPortals: ['faculty'] };

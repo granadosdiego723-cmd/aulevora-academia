@@ -123,7 +123,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
           <div className="max-w-2xl space-y-2">
             <p className="font-mono-tabular text-xs text-[#60A5FA]">Modalidad Oficial</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#F4F5FA]">
-              100 % Asíncrona: sin clases en vivo ni horarios fijos
+              100 % a tu ritmo, con clases en vivo opcionales
             </h2>
           </div>
 
@@ -139,7 +139,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                 Estudia a tu ritmo con los 13 programas oficiales
               </h3>
               <p className="text-sm sm:text-base text-[#C4CAD4] leading-relaxed">
-                Todos los programas de AULEVORA — Academia Digital operan exclusivamente en modalidad 100 % asíncrona. No existen sesiones obligatorias en vivo: accedes al temario modular, ejercicios guiados, prácticas opcionales y evaluación final calificada en servidor cuando mejor se adapte a tu agenda.
+                Todos los programas de AULEVORA — Academia Digital operan en modalidad 100 % autogestiva sin horarios obligatorios. Cuando un docente agenda una clase en vivo opcional o publica grabaciones, puedes sumarte libremente sin que afecte tu avance, tus flashcards ni tu constancia.
               </p>
             </div>
             <div className="lg:col-span-5 space-y-3 bg-[#0E1422] rounded-xl p-5 border border-[#243049] text-sm text-[#E5E7EB]">

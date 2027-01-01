@@ -8,6 +8,8 @@ import {
   BookOpen,
   Brain,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ClipboardList,
   Clock,
   Cloud,
@@ -21,15 +23,17 @@ import {
   List,
   Loader2,
   Lock,
+  MessageSquareHeart,
   PanelLeftClose,
   PanelLeftOpen,
+  Pin,
   Play,
+  PlayCircle,
   ShieldCheck,
   Sparkles,
   Video,
 } from 'lucide-react';
 import { FlashcardDeck } from '../components/FlashcardDeck';
-import { StudentDocenteCompanion } from '../components/StudentDocenteCompanion';
 import { getCourseFlashcardDeck } from '../data/flashcards';
 import {
   getSubtopicDidacticAngles,
@@ -43,7 +47,6 @@ import { useAuth } from '../context/AuthContext';
 import {
   isValidCollectionCourseCode,
   toOfficialAuCode,
-  getBridgeByCollectionCode,
   type CollectionCourseCode,
 } from '../data/collectionBridge';
 import {
@@ -75,17 +78,18 @@ import {
   splitModuleDocumentAroundPartE,
 } from '../utils/moduleQuizParser';
 import { listCourseResources } from '../services/firebase';
-import { listCourseLiveSessions } from '../services/lmsFirebase';
 import {
-  listCourseAnnouncements,
-  listOptionalLiveSessions,
-  mergeAnnouncementsWithFacultyResources,
-  mergeOptionalWithCourseLiveSessions,
-} from '../services/docenteService';
+  getCourseInstructorProfile,
+  getMyCourseStudentFeedback,
+  listCourseLiveSessions,
+} from '../services/lmsFirebase';
+import { ensureCourseInstructorsSyncedOnce } from '../services/rbacService';
 import type {
+  CourseInstructorProfileRecord,
   CourseLiveSessionRecord,
   FacultyResourceRecord,
   PageRoute,
+  StudentFeedbackRecord,
 } from '../types/academy';
 
 interface CollectionDocMeta {
@@ -107,7 +111,6 @@ interface CollectionCourseSummary {
   code: string;
   officialCode?: string;
   courseId: string;
-  catalogCourseId?: string;
   title: string;
   school: string;
   schoolId: string;
@@ -251,9 +254,13 @@ export function CollectionPage({
   const contentPanelRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  // Course-scoped live sessions & instructor notices/materials
+  // Course-scoped instructor profile, live sessions, notices/materials & personalized feedback
+  const [courseInstructorProfile, setCourseInstructorProfile] =
+    useState<CourseInstructorProfileRecord | null>(null);
   const [courseLiveSessions, setCourseLiveSessions] = useState<CourseLiveSessionRecord[]>([]);
   const [courseFacultyResources, setCourseFacultyResources] = useState<FacultyResourceRecord[]>([]);
+  const [myStudentFeedback, setMyStudentFeedback] = useState<StudentFeedbackRecord | null>(null);
+  const [livePanelOpen, setLivePanelOpen] = useState(false);
   const [loadingNotices, setLoadingNotices] = useState(false);
 
   // Real Firestore student progress state (owner-scoped under users/{uid}/courseProgress/{code})
@@ -596,34 +603,48 @@ export function CollectionPage({
     return activeArea;
   }, [activeArea]);
 
-  const activeCatalogCourseId = useMemo(() => {
-    if (!selectedCourse) return '';
-    return (
-      selectedCourse.catalogCourseId ||
-      getBridgeByCollectionCode(selectedCourse.code)?.catalogCourseId ||
-      selectedCourse.courseId
-    );
-  }, [selectedCourse]);
-
-  // Load instructor notices, complementary materials, and live classes for the active course
+  // Load public course instructor profile (zero PII, always visible inside the course)
   useEffect(() => {
-    if (!activeCatalogCourseId || !user) {
+    if (!selectedCourse?.courseId) {
+      setCourseInstructorProfile(null);
+      return;
+    }
+    let cancelled = false;
+    const loadProfile = async () => {
+      if (rbacSession?.role === 'SUPER_ADMIN') {
+        await ensureCourseInstructorsSyncedOnce();
+      }
+      const profile = await getCourseInstructorProfile(selectedCourse.courseId).catch(() => null);
+      if (!cancelled) setCourseInstructorProfile(profile);
+    };
+    void loadProfile();
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCourse?.courseId, rbacSession?.role]);
+
+  // Load instructor notices, complementary materials, optional live classes & personal feedback
+  useEffect(() => {
+    if (!selectedCourse?.courseId || !user) {
       setCourseLiveSessions([]);
       setCourseFacultyResources([]);
+      setMyStudentFeedback(null);
+      setLivePanelOpen(false);
       return;
     }
     let cancelled = false;
     setLoadingNotices(true);
+    setLivePanelOpen(false);
     Promise.all([
-      listCourseLiveSessions(activeCatalogCourseId).catch(() => []),
-      listCourseResources(activeCatalogCourseId).catch(() => []),
-      listOptionalLiveSessions(activeCatalogCourseId).catch(() => []),
-      listCourseAnnouncements(activeCatalogCourseId).catch(() => []),
+      listCourseLiveSessions(selectedCourse.courseId).catch(() => []),
+      listCourseResources(selectedCourse.courseId).catch(() => []),
+      getMyCourseStudentFeedback(selectedCourse.courseId, user.uid).catch(() => null),
     ])
-      .then(([liveList, resList, optLiveList, annList]) => {
+      .then(([liveList, resList, feedbackDoc]) => {
         if (cancelled) return;
-        setCourseLiveSessions(mergeOptionalWithCourseLiveSessions(optLiveList, liveList));
-        setCourseFacultyResources(mergeAnnouncementsWithFacultyResources(annList, resList));
+        setCourseLiveSessions(liveList);
+        setCourseFacultyResources(resList);
+        setMyStudentFeedback(feedbackDoc);
       })
       .finally(() => {
         if (!cancelled) setLoadingNotices(false);
@@ -631,7 +652,7 @@ export function CollectionPage({
     return () => {
       cancelled = true;
     };
-  }, [activeCatalogCourseId, user]);
+  }, [selectedCourse?.courseId, user]);
 
   useEffect(() => {
     if (!selectedCourse) return;
@@ -705,7 +726,8 @@ export function CollectionPage({
   const moduleSubtopics = useMemo(() => {
     if (
       !docMarkdown ||
-      (!isModuleArea(activeArea) && activeArea !== 'RESOURCES')
+      activeArea === 'OVERVIEW' ||
+      activeArea === 'PROJECT_EVAL'
     ) {
       return [];
     }
@@ -795,7 +817,6 @@ export function CollectionPage({
     (area: StudentViewArea) => {
       if (area !== activeArea) {
         setActiveSubtopicIdx(0);
-        setActiveOverviewIdx(0);
         setShowActivitiesView(false);
         const nextDocKey =
           area === 'OVERVIEW' ||
@@ -1370,6 +1391,283 @@ export function CollectionPage({
             )}
           </section>
 
+          {/* Maestro titular del curso */}
+          {(() => {
+            const resolvedInstructorName =
+              courseInstructorProfile?.instructorName ||
+              courseFacultyResources.find((r) => r.instructorName)?.instructorName ||
+              courseLiveSessions.find((s) => s.instructorName)?.instructorName ||
+              myStudentFeedback?.instructorName ||
+              'Equipo Docente Aulevora';
+            const resolvedInstructorTitle =
+              courseInstructorProfile?.instructorTitle ||
+              'Docente titular · Aulevora Academia Digital';
+            const resolvedInstructorBio = courseInstructorProfile?.instructorBio;
+            const hasMultipleTeachers = resolvedInstructorName.includes(' · ');
+            const initials = resolvedInstructorName
+              .split(/\s+/)
+              .filter((p) => p && p !== '·')
+              .slice(0, 2)
+              .map((part) => part[0]?.toUpperCase() ?? '')
+              .join('');
+
+            return (
+              <section
+                aria-label={hasMultipleTeachers ? 'Maestros del curso' : 'Maestro del curso'}
+                className="nexus-surface rounded-2xl px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+                  <div
+                    className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-display text-sm font-bold text-[#F4F5FA] border border-white/15"
+                    style={{
+                      background: `linear-gradient(135deg, ${selectedCourse.accentHex}33, rgba(168, 85, 247, 0.28))`,
+                    }}
+                    aria-hidden="true"
+                  >
+                    {initials || <GraduationCap className="w-5 h-5 text-[#00E5FF]" />}
+                  </div>
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-[#00E5FF]">
+                        {hasMultipleTeachers ? 'Maestros del curso' : 'Maestro del curso'}
+                      </span>
+                      <span className="text-[11px] text-[#9BA3BE]">· {resolvedInstructorTitle}</span>
+                    </div>
+                    <p className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
+                      {resolvedInstructorName}
+                    </p>
+                    {resolvedInstructorBio && (
+                      <p className="text-xs text-[#C4CAD4] leading-relaxed">
+                        {resolvedInstructorBio}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                {(rbacSession?.role === 'SUPER_ADMIN' || rbacSession?.role === 'INSTRUCTOR') && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('faculty')}
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium nexus-btn-secondary shrink-0 cursor-pointer self-start sm:self-center"
+                  >
+                    <GraduationCap className="w-3.5 h-3.5 text-[#00E5FF]" />
+                    Editar maestro
+                  </button>
+                )}
+              </section>
+            );
+          })()}
+
+          {/* Phase 3: Clean, Collapsible Instructor Accompaniment Strip (100% Self-Paced Friendly) */}
+          {user && accessLocked === 'none' && activeArea !== 'NOTICES' && (() => {
+            const pinnedNotice =
+              courseFacultyResources.find((r) => r.pinned && r.resourceType === 'Aviso académico') ??
+              courseFacultyResources.find((r) => r.pinned) ??
+              null;
+            const upcomingSessions = courseLiveSessions.filter(
+              (s) => s.status === 'live' || s.status === 'scheduled'
+            );
+            const recordedSessions = courseLiveSessions.filter(
+              (s) =>
+                s.status === 'completed' &&
+                Boolean(s.recordingUrl && s.recordingUrl.startsWith('https://'))
+            );
+            const visibleLiveCount = upcomingSessions.length + recordedSessions.length;
+
+            return (
+              <div className="space-y-3">
+                {/* 1. Discreet Banner for Latest Pinned Notice */}
+                {pinnedNotice && (
+                  <div className="rounded-xl border border-[#C83DFF]/30 bg-[#12112B]/90 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <Pin className="w-4 h-4 text-[#D8B4FE] shrink-0 mt-0.5" />
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-[#D8B4FE] px-1.5 py-0.5 rounded bg-[#C83DFF]/15 border border-[#C83DFF]/30">
+                            Aviso fijado del docente
+                          </span>
+                          <span className="text-[11px] text-[#9BA3BE]">
+                            {pinnedNotice.instructorName}
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm font-semibold text-[#F4F5FA]">
+                          {pinnedNotice.title}
+                        </p>
+                        <p className="text-xs text-[#C4CAD4] line-clamp-2">
+                          {pinnedNotice.summary}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {pinnedNotice.resourceUrl && pinnedNotice.resourceUrl.startsWith('https://') && (
+                        <a
+                          href={pinnedNotice.resourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#1B1740] hover:bg-[#272059] text-[#E9D5FF] border border-[#C83DFF]/35 transition-colors"
+                        >
+                          Recurso
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleSelectArea('NOTICES')}
+                        className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium nexus-btn-secondary cursor-pointer"
+                      >
+                        Ver avisos
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* 2. Warm Highlight Card for Personalized Instructor Feedback */}
+                {myStudentFeedback && (
+                  <div className="rounded-xl border border-amber-400/35 bg-gradient-to-r from-[#231914]/95 via-[#1C1726]/95 to-[#13182E]/95 px-4 sm:px-5 py-4 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-amber-300">
+                        <MessageSquareHeart className="w-4 h-4 shrink-0" />
+                        <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider">
+                          Seguimiento de tu docente
+                        </span>
+                      </div>
+                      <span className="font-mono-tabular text-[11px] text-amber-200/80">
+                        {myStudentFeedback.instructorName}
+                        {myStudentFeedback.updatedAt
+                          ? ` · ${formatShortCompletionDate(myStudentFeedback.updatedAt.toISOString())}`
+                          : ''}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#F8F3E8] leading-relaxed whitespace-pre-line">
+                      {myStudentFeedback.message}
+                    </p>
+                  </div>
+                )}
+
+                {/* 3. Collapsible "Clases en Vivo (Opcionales)" Panel */}
+                {visibleLiveCount > 0 && (
+                  <div className="rounded-xl border border-[#00E5FF]/25 bg-[#0B1224]/92 overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setLivePanelOpen((prev) => !prev)}
+                      aria-expanded={livePanelOpen}
+                      className="w-full min-h-[44px] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-left hover:bg-[#101B36]/80 transition-colors cursor-pointer"
+                    >
+                      <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                        <Video className="w-4 h-4 text-[#00E5FF] shrink-0" />
+                        <span className="font-display text-xs sm:text-sm font-semibold text-[#F4F5FA]">
+                          Clases en Vivo (Opcionales)
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-mono-tabular font-semibold bg-emerald-500/12 text-emerald-300 border border-emerald-400/30">
+                          100% Opcional · No afecta tu avance a tu ritmo
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 text-xs text-[#93C5FD] shrink-0">
+                        <span className="font-mono-tabular text-[11px]">
+                          {upcomingSessions.length > 0
+                            ? `${upcomingSessions.length} próxima${upcomingSessions.length === 1 ? '' : 's'}`
+                            : `${recordedSessions.length} grabación${recordedSessions.length === 1 ? '' : 'es'}`}
+                        </span>
+                        {livePanelOpen ? (
+                          <ChevronUp className="w-4 h-4" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4" />
+                        )}
+                      </div>
+                    </button>
+
+                    {livePanelOpen && (
+                      <div className="px-4 pb-4 pt-2 border-t border-[rgba(244,245,250,0.08)] space-y-3">
+                        <div className="divide-y divide-[rgba(244,245,250,0.07)]">
+                          {[...upcomingSessions, ...recordedSessions].map((ses) => {
+                            const isLiveNow = ses.status === 'live';
+                            const isScheduled = ses.status === 'scheduled';
+                            const hasMeeting = Boolean(
+                              ses.meetingUrl && ses.meetingUrl.startsWith('https://')
+                            );
+                            const hasRecording = Boolean(
+                              ses.recordingUrl && ses.recordingUrl.startsWith('https://')
+                            );
+                            return (
+                              <div
+                                key={ses.id}
+                                className="py-3 first:pt-1 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                              >
+                                <div className="space-y-1 min-w-0">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span
+                                      className={`px-2 py-0.5 rounded text-[10px] font-mono-tabular font-semibold border ${
+                                        isLiveNow
+                                          ? 'text-emerald-300 border-emerald-400/40 bg-emerald-500/15'
+                                          : isScheduled
+                                          ? 'text-[#00E5FF] border-[#00E5FF]/35 bg-[#00E5FF]/10'
+                                          : 'text-[#D8B4FE] border-[#C83DFF]/35 bg-[#C83DFF]/10'
+                                      }`}
+                                    >
+                                      {isLiveNow
+                                        ? 'EN VIVO AHORA'
+                                        : isScheduled
+                                        ? 'PRÓXIMA SESIÓN'
+                                        : 'GRABACIÓN DISPONIBLE'}
+                                    </span>
+                                    <span className="font-mono-tabular text-[11px] text-[#9BA3BE]">
+                                      {ses.scheduledDate} · {ses.startTime} ({ses.durationMinutes} min)
+                                    </span>
+                                  </div>
+                                  <p className="text-xs sm:text-sm font-semibold text-[#F4F5FA]">
+                                    {ses.title}
+                                  </p>
+                                  {ses.notes && (
+                                    <p className="text-xs text-[#9BA3BE] line-clamp-2">{ses.notes}</p>
+                                  )}
+                                </div>
+                                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                  {(isLiveNow || isScheduled) && hasMeeting && (
+                                    <a
+                                      href={ses.meetingUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold nexus-btn-primary whitespace-nowrap"
+                                    >
+                                      <Video className="w-3.5 h-3.5" />
+                                      Unirme a la clase
+                                      <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                  )}
+                                  {hasRecording && (
+                                    <a
+                                      href={ses.recordingUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#1C1638] hover:bg-[#271F4F] text-[#E9D5FF] border border-[#C83DFF]/40 whitespace-nowrap transition-colors"
+                                    >
+                                      <PlayCircle className="w-3.5 h-3.5" />
+                                      Ver grabación
+                                      <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <div className="pt-2 border-t border-[rgba(244,245,250,0.06)] flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => handleSelectArea('NOTICES')}
+                            className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-[#93C5FD] hover:text-white cursor-pointer"
+                          >
+                            Ver tablón completo de avisos y sesiones
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+
           {/* Compact Sticky Mobile/Tablet Module Switcher (preserves reading space & 1-tap switching) */}
           <div className="lg:hidden sticky top-16 sm:top-[72px] z-30 px-3 py-2 rounded-xl border border-[#3B82F6]/30 bg-[#0A1022]/95 backdrop-blur-md flex items-center gap-2 shadow-lg">
             <label htmlFor="mobile-module-switcher" className="sr-only">
@@ -1768,14 +2066,6 @@ export function CollectionPage({
                   {getAreaShortLabel(activeArea)}
                 </span>
               </nav>
-              {accessLocked === 'none' && activeCatalogCourseId && user?.uid && (
-                <StudentDocenteCompanion
-                  courseId={activeCatalogCourseId}
-                  studentUid={user.uid}
-                  legacyResources={courseFacultyResources}
-                  legacyLiveSessions={courseLiveSessions}
-                />
-              )}
               {docLoading ? (
                 <div className="py-8 space-y-5 animate-pulse" role="status" aria-label="Cargando contenido del módulo">
                   <div className="h-4 w-40 rounded bg-[#1A2444]" />
@@ -2019,27 +2309,30 @@ export function CollectionPage({
               ) : activeArea === 'NOTICES' ? (
                 <div className="space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[rgba(244,245,250,0.1)]">
-                    <div className="space-y-1">
-                      <p className="font-mono-tabular text-xs text-[#00E5FF] uppercase tracking-wider">
-                        Tablón del curso · {selectedCourse.officialCode || toOfficialAuCode(selectedCourse.code)}
-                      </p>
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="font-mono-tabular text-xs text-[#00E5FF] uppercase tracking-wider">
+                          Tablón del curso · {selectedCourse.officialCode || toOfficialAuCode(selectedCourse.code)}
+                        </p>
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-mono-tabular font-semibold bg-emerald-500/12 text-emerald-300 border border-emerald-400/30">
+                          100% Opcional · No afecta tu avance a tu ritmo
+                        </span>
+                      </div>
                       <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F4F5FA]">
-                        Avisos del docente y Clases en Vivo
+                        Acompañamiento Docente y Clases en Vivo (Opcionales)
                       </h2>
                       <p className="text-xs sm:text-sm text-[#9BA3BE]">
-                        Consulta sesiones en vivo programadas, avisos académicos y materiales extra publicados por el docente de este programa.
+                        Consulta sesiones en vivo opcionales, grabaciones, avisos fijados y notas de acompañamiento sin perder tu modalidad 100% autogestiva.
                       </p>
                     </div>
                     {(rbacSession?.role === 'INSTRUCTOR' || rbacSession?.role === 'SUPER_ADMIN') && (
                       <button
                         type="button"
-                        onClick={() => onNavigate(rbacSession.role === 'INSTRUCTOR' ? 'faculty' : 'control')}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium nexus-btn-primary whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
+                        onClick={() => onNavigate('faculty')}
+                        className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium nexus-btn-primary whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
                       >
                         <Bell className="w-3.5 h-3.5" />
-                        {rbacSession.role === 'INSTRUCTOR'
-                          ? 'Publicar aviso o clase LIVE'
-                          : 'Gestionar docentes y clases'}
+                        Abrir Panel Docente
                       </button>
                     )}
                   </div>
@@ -2047,21 +2340,49 @@ export function CollectionPage({
                   {loadingNotices ? (
                     <div className="py-10 flex items-center justify-center gap-2 text-sm text-[#9BA3BE]">
                       <Loader2 className="w-4 h-4 animate-spin text-[#00E5FF]" />
-                      Cargando avisos y sesiones programadas...
+                      Cargando avisos, acompañamiento y sesiones...
                     </div>
                   ) : (
                     <div className="space-y-5">
-                      {/* Live Classes */}
+                      {/* Personalized Feedback Card if instructor left one */}
+                      {myStudentFeedback && (
+                        <section className="rounded-xl border border-amber-400/40 bg-gradient-to-r from-[#231914]/95 via-[#1C1726]/95 to-[#13182E]/95 p-5 space-y-2.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 text-amber-300">
+                              <MessageSquareHeart className="w-4 h-4 shrink-0" />
+                              <h3 className="font-display text-sm sm:text-base font-semibold">
+                                Seguimiento de tu docente
+                              </h3>
+                            </div>
+                            <span className="font-mono-tabular text-[11px] text-amber-200/80">
+                              {myStudentFeedback.instructorName}
+                              {myStudentFeedback.updatedAt
+                                ? ` · ${formatShortCompletionDate(myStudentFeedback.updatedAt.toISOString())}`
+                                : ''}
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-[#F8F3E8] leading-relaxed whitespace-pre-line">
+                            {myStudentFeedback.message}
+                          </p>
+                        </section>
+                      )}
+
+                      {/* Optional Live Classes */}
                       <section className="rounded-xl border border-[rgba(244,245,250,0.1)] bg-[#0A0E1C]/90 overflow-hidden">
-                        <div className="px-5 py-3.5 border-b border-[rgba(244,245,250,0.08)] flex items-center gap-2">
-                          <Video className="w-4 h-4 text-[#00E5FF]" />
-                          <h3 className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
-                            Clases en vivo y sesiones programadas ({courseLiveSessions.length})
-                          </h3>
+                        <div className="px-5 py-3.5 border-b border-[rgba(244,245,250,0.08)] flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <Video className="w-4 h-4 text-[#00E5FF]" />
+                            <h3 className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
+                              Clases en Vivo (Opcionales) ({courseLiveSessions.length})
+                            </h3>
+                          </div>
+                          <span className="font-mono-tabular text-[10px] text-emerald-300">
+                            No bloquea módulos, flashcards ni constancia
+                          </span>
                         </div>
                         {courseLiveSessions.length === 0 ? (
                           <div className="p-5 text-xs sm:text-sm text-[#9BA3BE] leading-relaxed">
-                            Todavía no hay sesiones en vivo programadas para este curso. Puedes avanzar a tu ritmo en los 6 módulos y, en cuanto el docente agende una clase LIVE, aparecerá aquí con su fecha, hora y enlace directo.
+                            No hay sesiones en vivo programadas por el momento. Tu curso sigue 100% disponible a tu ritmo; cuando tu docente programe una sesión opcional o suba una grabación, aparecerá aquí.
                           </div>
                         ) : (
                           <div className="divide-y divide-[rgba(244,245,250,0.08)]">
@@ -2074,8 +2395,14 @@ export function CollectionPage({
                                   : ses.status === 'completed'
                                   ? { label: 'FINALIZADA', cls: 'text-[#9BA3BE] border-[#9BA3BE]/30 bg-[#9BA3BE]/10' }
                                   : { label: 'CANCELADA', cls: 'text-rose-300 border-rose-400/35 bg-rose-500/10' };
+                              const canJoin =
+                                (ses.status === 'live' || ses.status === 'scheduled') &&
+                                Boolean(ses.meetingUrl && ses.meetingUrl.startsWith('https://'));
+                              const hasRecording =
+                                ses.status !== 'cancelled' &&
+                                Boolean(ses.recordingUrl && ses.recordingUrl.startsWith('https://'));
                               return (
-                                <div key={ses.id} className="p-5 space-y-2">
+                                <div key={ses.id} className="p-5 space-y-2.5">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <p className="font-mono-tabular text-[11px] text-[#00E5FF]">
                                       {ses.sessionType} · {ses.scheduledDate} · {ses.startTime} ({ses.durationMinutes} min) · {ses.instructorName}
@@ -2092,22 +2419,34 @@ export function CollectionPage({
                                       {ses.notes}
                                     </p>
                                   )}
-                                  {ses.meetingUrl &&
-                                    ses.meetingUrl.startsWith('https://') &&
-                                    ses.status !== 'cancelled' && (
-                                      <a
-                                        href={ses.meetingUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#132645] hover:bg-[#1B3560] text-[#93C5FD] hover:text-[#FFFFFF] border border-[#00E5FF]/35 transition-colors mt-1"
-                                      >
-                                        <Video className="w-3.5 h-3.5" />
-                                        {ses.status === 'completed'
-                                          ? 'Abrir enlace / grabación'
-                                          : 'Entrar a la clase en vivo'}
-                                        <ExternalLink className="w-3 h-3" />
-                                      </a>
-                                    )}
+                                  {(canJoin || hasRecording) && (
+                                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                                      {canJoin && (
+                                        <a
+                                          href={ses.meetingUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold nexus-btn-primary"
+                                        >
+                                          <Video className="w-3.5 h-3.5" />
+                                          Unirme a la clase
+                                          <ExternalLink className="w-3 h-3" />
+                                        </a>
+                                      )}
+                                      {hasRecording && (
+                                        <a
+                                          href={ses.recordingUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#1C1638] hover:bg-[#271F4F] text-[#E9D5FF] border border-[#C83DFF]/40 transition-colors"
+                                        >
+                                          <PlayCircle className="w-3.5 h-3.5" />
+                                          Ver grabación
+                                          <ExternalLink className="w-3 h-3" />
+                                        </a>
+                                      )}
+                                    </div>
+                                  )}
                                 </div>
                               );
                             })}
@@ -2115,7 +2454,7 @@ export function CollectionPage({
                         )}
                       </section>
 
-                      {/* Academic Notices */}
+                      {/* Academic Notices & Complementary Materials */}
                       {(() => {
                         const academicNotices = courseFacultyResources.filter(
                           (r) => r.resourceType === 'Aviso académico'
@@ -2129,23 +2468,31 @@ export function CollectionPage({
                               <div className="px-5 py-3.5 border-b border-[rgba(244,245,250,0.08)] flex items-center gap-2">
                                 <Bell className="w-4 h-4 text-[#C83DFF]" />
                                 <h3 className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
-                                  Avisos académicos ({academicNotices.length})
+                                  Avisos del docente ({academicNotices.length})
                                 </h3>
                               </div>
                               {academicNotices.length === 0 ? (
                                 <div className="p-5 text-xs sm:text-sm text-[#9BA3BE]">
-                                  El docente aún no ha publicado avisos académicos para este curso.
+                                  El docente aún no ha publicado avisos para este curso.
                                 </div>
                               ) : (
                                 <div className="divide-y divide-[rgba(244,245,250,0.08)]">
                                   {academicNotices.map((item) => (
                                     <div key={item.id} className="p-5 space-y-1.5">
-                                      <p className="font-mono-tabular text-[11px] text-[#C83DFF]">
-                                        Aviso académico · {item.instructorName}
-                                        {item.createdAt
-                                          ? ` · ${new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium' }).format(item.createdAt)}`
-                                          : ''}
-                                      </p>
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        {item.pinned && (
+                                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#C83DFF]/15 border border-[#C83DFF]/40 font-mono-tabular text-[10px] font-semibold text-[#E9D5FF]">
+                                            <Pin className="w-3 h-3" />
+                                            FIJADO
+                                          </span>
+                                        )}
+                                        <p className="font-mono-tabular text-[11px] text-[#C83DFF]">
+                                          Aviso académico · {item.instructorName}
+                                          {item.createdAt
+                                            ? ` · ${new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium' }).format(item.createdAt)}`
+                                            : ''}
+                                        </p>
+                                      </div>
                                       <p className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
                                         {item.title}
                                       </p>
@@ -2153,15 +2500,17 @@ export function CollectionPage({
                                         {item.summary}
                                       </p>
                                       {item.resourceUrl && item.resourceUrl.startsWith('https://') && (
-                                        <a
-                                          href={item.resourceUrl}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 text-xs text-[#00E5FF] hover:underline pt-1"
-                                        >
-                                          Abrir enlace adjunto
-                                          <ExternalLink className="w-3 h-3" />
-                                        </a>
+                                        <div className="pt-1">
+                                          <a
+                                            href={item.resourceUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#132645] hover:bg-[#1B3560] text-[#93C5FD] border border-[#00E5FF]/30 transition-colors"
+                                          >
+                                            Abrir recurso adjunto
+                                            <ExternalLink className="w-3 h-3" />
+                                          </a>
+                                        </div>
                                       )}
                                     </div>
                                   ))}
@@ -2173,7 +2522,7 @@ export function CollectionPage({
                               <div className="px-5 py-3.5 border-b border-[rgba(244,245,250,0.08)] flex items-center gap-2">
                                 <FileText className="w-4 h-4 text-[#60A5FA]" />
                                 <h3 className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
-                                  Guías y ejercicios extra del docente ({extraMaterials.length})
+                                  Guías y recursos complementarios ({extraMaterials.length})
                                 </h3>
                               </div>
                               {extraMaterials.length === 0 ? (
@@ -2184,9 +2533,17 @@ export function CollectionPage({
                                 <div className="divide-y divide-[rgba(244,245,250,0.08)]">
                                   {extraMaterials.map((item) => (
                                     <div key={item.id} className="p-5 space-y-1.5">
-                                      <p className="font-mono-tabular text-[11px] text-[#60A5FA]">
-                                        {item.resourceType} · {item.instructorName}
-                                      </p>
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        {item.pinned && (
+                                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#C83DFF]/15 border border-[#C83DFF]/40 font-mono-tabular text-[10px] font-semibold text-[#E9D5FF]">
+                                            <Pin className="w-3 h-3" />
+                                            FIJADO
+                                          </span>
+                                        )}
+                                        <p className="font-mono-tabular text-[11px] text-[#60A5FA]">
+                                          {item.resourceType} · {item.instructorName}
+                                        </p>
+                                      </div>
                                       <p className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">
                                         {item.title}
                                       </p>
@@ -2194,15 +2551,17 @@ export function CollectionPage({
                                         {item.summary}
                                       </p>
                                       {item.resourceUrl && item.resourceUrl.startsWith('https://') && (
-                                        <a
-                                          href={item.resourceUrl}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 text-xs text-[#00E5FF] hover:underline pt-1"
-                                        >
-                                          Abrir material externo
-                                          <ExternalLink className="w-3 h-3" />
-                                        </a>
+                                        <div className="pt-1">
+                                          <a
+                                            href={item.resourceUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#132645] hover:bg-[#1B3560] text-[#93C5FD] border border-[#00E5FF]/30 transition-colors"
+                                          >
+                                            Abrir material externo
+                                            <ExternalLink className="w-3 h-3" />
+                                          </a>
+                                        </div>
                                       )}
                                     </div>
                                   ))}
@@ -2809,26 +3168,31 @@ export function CollectionPage({
                                 : 'Marcar módulo como completado'}
                             </button>
 
-                            {allModulesCompleted || !nextMod ? (
+                            {isModCompleted && allModulesCompleted ? (
                               <button
                                 type="button"
+                                disabled={progressSaving}
                                 onClick={() => handleSelectArea('PROJECT_EVAL')}
-                                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer"
+                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl au-btn-red text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-55"
                               >
-                                <Award className="w-4 h-4" />
-                                Ir a la Evaluación final
-                                <ArrowRight className="w-4 h-4" />
+                                {progressSaving ? (
+                                  <Loader2 className="w-4 h-4 animate-spin" />
+                                ) : (
+                                  <Award className="w-4 h-4" />
+                                )}
+                                {progressSaving ? 'Guardando avance...' : 'Ir a la Evaluación final'}
+                                {!progressSaving && <ArrowRight className="w-4 h-4" />}
                               </button>
-                            ) : (
+                            ) : isModCompleted && nextMod ? (
                               <button
                                 type="button"
                                 onClick={() => handleSelectArea(nextMod.docKey as StudentViewArea)}
-                                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-semibold cursor-pointer"
+                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl nexus-btn-secondary text-xs sm:text-sm font-semibold cursor-pointer"
                               >
-                                Ir al Módulo {nextMod.number}
+                                Continuar al Módulo {nextMod.number}
                                 <ArrowRight className="w-4 h-4" />
                               </button>
-                            )}
+                            ) : null}
                           </div>
                         </div>
                       </div>

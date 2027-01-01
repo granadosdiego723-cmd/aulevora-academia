@@ -2,10 +2,12 @@ import { useState } from 'react';
 import {
   Award,
   CalendarDays,
+  Edit3,
   ExternalLink,
   FileCheck2,
   Layers,
   Loader2,
+  PlayCircle,
   Trash2,
   Video,
 } from 'lucide-react';
@@ -91,13 +93,15 @@ export function FacultyCourseTools({
   const [gradeAttendance, setGradeAttendance] = useState<AttendanceStatus>('asistio');
   const [gradeFeedback, setGradeFeedback] = useState('');
 
-  // Live session form
+  // Live session form (supports creating & editing + recordingUrl)
+  const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
   const [sessTitle, setSessTitle] = useState('');
   const [sessType, setSessType] = useState<LiveSessionType>('Sesión LIVE');
   const [sessDate, setSessDate] = useState('');
   const [sessTime, setSessTime] = useState('19:00');
   const [sessDuration, setSessDuration] = useState('60');
   const [sessUrl, setSessUrl] = useState('');
+  const [sessRecordingUrl, setSessRecordingUrl] = useState('');
   const [sessNotes, setSessNotes] = useState('');
   const [sessStatus, setSessStatus] = useState<LiveSessionStatus>('scheduled');
 
@@ -253,11 +257,39 @@ export function FacultyCourseTools({
     }
   };
 
+  const handleStartEditSession = (s: CourseLiveSessionRecord) => {
+    setEditingSessionId(s.id);
+    setSessTitle(s.title);
+    setSessType(s.sessionType);
+    setSessDate(s.scheduledDate);
+    setSessTime(s.startTime);
+    setSessDuration(String(s.durationMinutes || 60));
+    setSessUrl(s.meetingUrl || '');
+    setSessRecordingUrl(s.recordingUrl || '');
+    setSessNotes(s.notes || '');
+    setSessStatus(s.status);
+  };
+
+  const handleCancelEditSession = () => {
+    setEditingSessionId(null);
+    setSessTitle('');
+    setSessType('Sesión LIVE');
+    setSessDate('');
+    setSessTime('19:00');
+    setSessDuration('60');
+    setSessUrl('');
+    setSessRecordingUrl('');
+    setSessNotes('');
+    setSessStatus('scheduled');
+  };
+
   const handleSaveSession = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusyId('save-session');
     try {
+      const wasEditing = Boolean(editingSessionId);
       await saveLiveSessionApi({
+        id: editingSessionId || undefined,
         courseId,
         title: sessTitle.trim(),
         sessionType: sessType,
@@ -265,16 +297,19 @@ export function FacultyCourseTools({
         startTime: sessTime.trim(),
         durationMinutes: Math.max(15, Number(sessDuration) || 60),
         meetingUrl: sessUrl.trim() || undefined,
+        recordingUrl: sessRecordingUrl.trim() || undefined,
         notes: sessNotes.trim() || undefined,
         status: sessStatus,
       });
-      setSessTitle('');
-      setSessUrl('');
-      setSessNotes('');
-      onFeedback('Sesión agendada en el calendario académico del curso.');
+      handleCancelEditSession();
+      onFeedback(
+        wasEditing
+          ? 'Sesión en vivo actualizada (incluyendo estado y grabación).'
+          : 'Sesión en vivo opcional agendada. Ya es visible para los alumnos del curso.'
+      );
       await onReload();
     } catch (err) {
-      onError(err instanceof Error ? err.message : 'Error agendando sesión.');
+      onError(err instanceof Error ? err.message : 'Error guardando sesión.');
     } finally {
       setBusyId(null);
     }
@@ -295,10 +330,19 @@ export function FacultyCourseTools({
         startTime: s.startTime,
         durationMinutes: s.durationMinutes,
         meetingUrl: s.meetingUrl,
+        recordingUrl: s.recordingUrl,
         notes: s.notes,
         status: nextStatus,
       });
-      onFeedback(`Estado de "${s.title}" actualizado a ${nextStatus}.`);
+      const label =
+        nextStatus === 'live'
+          ? 'En vivo'
+          : nextStatus === 'completed'
+          ? 'Finalizada'
+          : nextStatus === 'scheduled'
+          ? 'Programada'
+          : 'Cancelada';
+      onFeedback(`Estado de "${s.title}" actualizado a ${label}.`);
       await onReload();
     } catch (err) {
       onError(err instanceof Error ? err.message : 'Error actualizando sesión.');
@@ -786,19 +830,38 @@ export function FacultyCourseTools({
     );
   }
 
-  // Live Sessions & Class Calendar
+  // Live Sessions & Class Calendar (100% Optional Accompaniment)
   return (
     <div className="space-y-6">
       <form
         onSubmit={handleSaveSession}
-        className="bg-[#101426] hairline-border rounded-xl p-6 space-y-4"
+        className="bg-[#101426] hairline-border rounded-xl p-5 sm:p-6 space-y-4"
       >
-        <div className="flex items-center gap-2 text-[#00E5FF]">
-          <Video className="w-4 h-4" />
-          <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
-            Programar clase o sesión LIVE
-          </h3>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-[#00E5FF]">
+              <Video className="w-4 h-4" />
+              <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
+                {editingSessionId
+                  ? 'Editar clase en vivo / agregar grabación'
+                  : 'Programar clase en vivo opcional'}
+              </h3>
+            </div>
+            <p className="text-xs text-[#9BA3BE]">
+              Las sesiones en vivo son 100 % opcionales: enriquecen el acompañamiento pero nunca bloquean el avance, las flashcards ni la constancia del alumno.
+            </p>
+          </div>
+          {editingSessionId && (
+            <button
+              type="button"
+              onClick={handleCancelEditSession}
+              className="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium bg-[#090B14] text-[#9BA3BE] hover:text-white hairline-border cursor-pointer self-start sm:self-auto"
+            >
+              Cancelar edición
+            </button>
+          )}
         </div>
+
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
           <div className="md:col-span-5 space-y-1.5">
             <label htmlFor="ls-title" className="block text-xs text-[#9BA3BE]">Título de la sesión *</label>
@@ -809,8 +872,8 @@ export function FacultyCourseTools({
               maxLength={140}
               value={sessTitle}
               onChange={(e) => setSessTitle(e.target.value)}
-              placeholder="Ej. Laboratorio LIVE — Semana 1"
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
+              placeholder="Ej. Sesión de dudas y práctica guiada — Módulo 1"
+              className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
             />
           </div>
           <div className="md:col-span-3 space-y-1.5">
@@ -819,7 +882,7 @@ export function FacultyCourseTools({
               id="ls-type"
               value={sessType}
               onChange={(e) => setSessType(e.target.value as LiveSessionType)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
+              className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
             >
               {SESSION_TYPES.map((t) => (
                 <option key={t} value={t} className="bg-[#090B14]">{t}</option>
@@ -834,7 +897,7 @@ export function FacultyCourseTools({
               required
               value={sessDate}
               onChange={(e) => setSessDate(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border font-mono-tabular"
+              className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border font-mono-tabular"
             />
           </div>
           <div className="md:col-span-2 space-y-1.5">
@@ -845,7 +908,7 @@ export function FacultyCourseTools({
               required
               value={sessTime}
               onChange={(e) => setSessTime(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border font-mono-tabular"
+              className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border font-mono-tabular"
             />
           </div>
           <div className="md:col-span-2 space-y-1.5">
@@ -857,12 +920,12 @@ export function FacultyCourseTools({
               max={360}
               value={sessDuration}
               onChange={(e) => setSessDuration(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border font-mono-tabular"
+              className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border font-mono-tabular"
             />
           </div>
           <div className="md:col-span-5 space-y-1.5">
             <label htmlFor="ls-url" className="block text-xs text-[#9BA3BE]">
-              Enlace sala LIVE HTTPS (opcional)
+              Enlace en vivo (Google Meet / Zoom / YouTube Live)
             </label>
             <input
               id="ls-url"
@@ -870,42 +933,61 @@ export function FacultyCourseTools({
               maxLength={500}
               value={sessUrl}
               onChange={(e) => setSessUrl(e.target.value)}
-              placeholder="https://meet.google.com/..."
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
+              placeholder="https://meet.google.com/... o https://zoom.us/..."
+              className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
             />
           </div>
-          <div className="md:col-span-2 space-y-1.5">
+          <div className="md:col-span-5 space-y-1.5">
+            <label htmlFor="ls-rec" className="block text-xs text-[#9BA3BE]">
+              Enlace de grabación HTTPS (opcional, al terminar)
+            </label>
+            <input
+              id="ls-rec"
+              type="url"
+              maxLength={500}
+              value={sessRecordingUrl}
+              onChange={(e) => setSessRecordingUrl(e.target.value)}
+              placeholder="https://youtu.be/... o https://drive.google.com/..."
+              className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
+            />
+          </div>
+          <div className="md:col-span-3 space-y-1.5">
             <label htmlFor="ls-st" className="block text-xs text-[#9BA3BE]">Estado</label>
             <select
               id="ls-st"
               value={sessStatus}
               onChange={(e) => setSessStatus(e.target.value as LiveSessionStatus)}
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
+              className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
             >
               <option value="scheduled" className="bg-[#090B14]">Programada</option>
               <option value="live" className="bg-[#090B14]">En vivo</option>
               <option value="completed" className="bg-[#090B14]">Finalizada</option>
+              <option value="cancelled" className="bg-[#090B14]">Cancelada</option>
             </select>
           </div>
-          <div className="md:col-span-3 space-y-1.5">
-            <label htmlFor="ls-notes" className="block text-xs text-[#9BA3BE]">Notas previas</label>
+          <div className="md:col-span-9 space-y-1.5">
+            <label htmlFor="ls-notes" className="block text-xs text-[#9BA3BE]">Descripción breve / temas a tratar</label>
             <input
               id="ls-notes"
               type="text"
               maxLength={600}
               value={sessNotes}
               onChange={(e) => setSessNotes(e.target.value)}
-              placeholder="Temario o materiales requeridos"
-              className="w-full px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
+              placeholder="Resumen rápido de la sesión o materiales recomendados"
+              className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
             />
           </div>
         </div>
         <button
           type="submit"
           disabled={busyId === 'save-session'}
-          className="px-5 py-2.5 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-sm font-medium text-[#F4F5FA] cursor-pointer disabled:opacity-50"
+          className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-sm font-medium text-[#F4F5FA] cursor-pointer disabled:opacity-50"
         >
-          {busyId === 'save-session' ? 'Agendando...' : 'Agendar sesión'}
+          {busyId === 'save-session'
+            ? 'Guardando...'
+            : editingSessionId
+            ? 'Guardar cambios de sesión'
+            : 'Agendar clase en vivo'}
         </button>
       </form>
 
@@ -913,67 +995,103 @@ export function FacultyCourseTools({
         <div className="p-5 border-b border-[rgba(244,245,250,0.09)] flex items-center gap-2">
           <CalendarDays className="w-4 h-4 text-[#00E5FF]" />
           <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
-            Calendario de clases y sesiones LIVE ({liveSessions.length})
+            Clases en vivo opcionales ({liveSessions.length})
           </h3>
         </div>
         {liveSessions.length === 0 ? (
-          <div className="p-6 text-sm text-[#9BA3BE]">No hay sesiones agendadas aún.</div>
+          <div className="p-6 text-sm text-[#9BA3BE]">
+            No hay sesiones agendadas aún. El curso funciona 100 % a tu ritmo mientras no haya sesiones programadas.
+          </div>
         ) : (
           <div className="divide-y divide-[rgba(244,245,250,0.08)]">
-            {liveSessions.map((s) => (
-              <div key={s.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="space-y-1">
-                  <p className="font-mono-tabular text-[11px] text-[#00E5FF]">
-                    {s.scheduledDate} · {s.startTime} ({s.durationMinutes} min) · {s.sessionType} ·{' '}
-                    <span className="uppercase">{s.status}</span>
-                  </p>
-                  <p className="font-display text-sm font-semibold text-[#F4F5FA]">{s.title}</p>
-                  {s.notes && <p className="text-xs text-[#9BA3BE]">{s.notes}</p>}
-                  {s.meetingUrl && s.meetingUrl.startsWith('https://') && (
-                    <a
-                      href={s.meetingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-[#00E5FF] hover:underline"
-                    >
-                      Abrir sala LIVE
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  {s.status === 'scheduled' && (
+            {liveSessions.map((s) => {
+              const statusLabel =
+                s.status === 'live'
+                  ? 'En vivo'
+                  : s.status === 'scheduled'
+                  ? 'Programada'
+                  : s.status === 'completed'
+                  ? 'Finalizada'
+                  : 'Cancelada';
+              return (
+                <div key={s.id} className="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="space-y-1.5 min-w-0">
+                    <p className="font-mono-tabular text-[11px] text-[#00E5FF]">
+                      {s.scheduledDate} · {s.startTime} ({s.durationMinutes} min) · {s.sessionType} ·{' '}
+                      <span className="uppercase">{statusLabel}</span>
+                    </p>
+                    <p className="font-display text-sm sm:text-base font-semibold text-[#F4F5FA]">{s.title}</p>
+                    {s.notes && <p className="text-xs text-[#9BA3BE]">{s.notes}</p>}
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      {s.meetingUrl && s.meetingUrl.startsWith('https://') && (
+                        <a
+                          href={s.meetingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-[#00E5FF] hover:underline"
+                        >
+                          <Video className="w-3.5 h-3.5" />
+                          Enlace en vivo
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                      {s.recordingUrl && s.recordingUrl.startsWith('https://') && (
+                        <a
+                          href={s.recordingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-emerald-300 hover:underline"
+                        >
+                          <PlayCircle className="w-3.5 h-3.5" />
+                          Ver grabación
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <button
                       type="button"
                       disabled={busyId === s.id}
-                      onClick={() => void handleUpdateSessionStatus(s, 'live')}
-                      className="px-2.5 py-1 rounded bg-[#7653D6] text-xs text-[#F4F5FA] cursor-pointer"
+                      onClick={() => handleStartEditSession(s)}
+                      className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#090B14] hover:bg-[#171E38] text-xs text-[#E2E8F5] hairline-border cursor-pointer"
                     >
-                      Iniciar LIVE
+                      <Edit3 className="w-3.5 h-3.5" />
+                      Editar / Grabación
                     </button>
-                  )}
-                  {s.status === 'live' && (
+                    {s.status === 'scheduled' && (
+                      <button
+                        type="button"
+                        disabled={busyId === s.id}
+                        onClick={() => void handleUpdateSessionStatus(s, 'live')}
+                        className="min-h-[44px] px-3 py-2 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] text-xs font-medium text-[#F4F5FA] cursor-pointer"
+                      >
+                        Iniciar LIVE
+                      </button>
+                    )}
+                    {s.status === 'live' && (
+                      <button
+                        type="button"
+                        disabled={busyId === s.id}
+                        onClick={() => void handleUpdateSessionStatus(s, 'completed')}
+                        className="min-h-[44px] px-3 py-2 rounded-lg bg-[#090B14] text-xs text-[#00E5FF] hairline-border cursor-pointer"
+                      >
+                        Finalizar
+                      </button>
+                    )}
                     <button
                       type="button"
                       disabled={busyId === s.id}
-                      onClick={() => void handleUpdateSessionStatus(s, 'completed')}
-                      className="px-2.5 py-1 rounded bg-[#090B14] text-xs text-[#00E5FF] hairline-border cursor-pointer"
+                      onClick={() => void handleDeleteSession(s.id)}
+                      className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg bg-[#090B14] hairline-border text-[#9BA3BE] hover:text-[#FF8A8A] cursor-pointer"
+                      aria-label={`Eliminar ${s.title}`}
                     >
-                      Finalizar
+                      <Trash2 className="w-4 h-4" />
                     </button>
-                  )}
-                  <button
-                    type="button"
-                    disabled={busyId === s.id}
-                    onClick={() => void handleDeleteSession(s.id)}
-                    className="p-1.5 text-[#9BA3BE] hover:text-[#FF8A8A] cursor-pointer"
-                    aria-label={`Eliminar ${s.title}`}
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

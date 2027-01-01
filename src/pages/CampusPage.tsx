@@ -13,6 +13,9 @@ import {
   GraduationCap,
   Layers,
   LogOut,
+  MessageSquareHeart,
+  Pin,
+  PlayCircle,
   RefreshCw,
   ShoppingBag,
   Sparkles,
@@ -46,7 +49,6 @@ import {
 import { InstitutionalCertificateCard } from '../components/InstitutionalCertificateCard';
 import { listUserSalesRequests } from '../services/salesService';
 import {
-  CourseVisualBanner,
   EDITORIAL_IMAGES,
   NexusLoader,
 } from '../components/MotionPrimitives';
@@ -63,6 +65,8 @@ import {
   syncUserProfile,
 } from '../services/firebase';
 import {
+  getCourseInstructorProfile,
+  getMyCourseStudentFeedback,
   listCourseAssessments,
   listCourseGrades,
   listCourseLessons,
@@ -73,18 +77,16 @@ import {
   listUserPayments,
 } from '../services/lmsFirebase';
 import {
-  listCourseAnnouncements,
-  listOptionalLiveSessions,
-  mergeAnnouncementsWithFacultyResources,
-  mergeOptionalWithCourseLiveSessions,
-} from '../services/docenteService';
-import { acceptInstructorInviteApi } from '../services/rbacService';
+  acceptInstructorInviteApi,
+  ensureCourseInstructorsSyncedOnce,
+} from '../services/rbacService';
 import type {
   CertificateRecord,
   ContactInquiryRecord,
   CourseAssessmentRecord,
   CourseAuthorizationRecord,
   CourseGradeRecord,
+  CourseInstructorProfileRecord,
   CourseLessonRecord,
   CourseLiveSessionRecord,
   EnrollmentRecord,
@@ -94,6 +96,7 @@ import type {
   PageRoute,
   PaymentRecord,
   SalesRequestRecord,
+  StudentFeedbackRecord,
 } from '../types/academy';
 
 interface CampusPageProps {
@@ -139,6 +142,9 @@ export function CampusPage({
   const [courseLiveSessions, setCourseLiveSessions] = useState<CourseLiveSessionRecord[]>([]);
   const [courseAssessments, setCourseAssessments] = useState<CourseAssessmentRecord[]>([]);
   const [courseGrades, setCourseGrades] = useState<CourseGradeRecord[]>([]);
+  const [myStudentFeedback, setMyStudentFeedback] = useState<StudentFeedbackRecord | null>(null);
+  const [courseInstructorProfile, setCourseInstructorProfile] =
+    useState<CourseInstructorProfileRecord | null>(null);
   const [loadingCourseContent, setLoadingCourseContent] = useState(false);
 
   const [loading, setLoading] = useState(true);
@@ -303,27 +309,35 @@ export function CampusPage({
       setCourseLiveSessions([]);
       setCourseAssessments([]);
       setCourseGrades([]);
+      setMyStudentFeedback(null);
+      setCourseInstructorProfile(null);
       return;
     }
     setLoadingCourseContent(true);
-    Promise.all([
-      listCourseLessons(selectedCourseId, true).catch(() => []),
-      listCourseResources(selectedCourseId).catch(() => []),
-      listCourseLiveSessions(selectedCourseId).catch(() => []),
-      listCourseAssessments(selectedCourseId, true).catch(() => []),
-      listCourseGrades(selectedCourseId, user.uid).catch(() => []),
-      listCourseAnnouncements(selectedCourseId).catch(() => []),
-      listOptionalLiveSessions(selectedCourseId).catch(() => []),
-    ])
-      .then(([les, res, live, ass, grd, annList, optLiveList]) => {
-        setCourseLessons(les);
-        setCourseResources(mergeAnnouncementsWithFacultyResources(annList, res));
-        setCourseLiveSessions(mergeOptionalWithCourseLiveSessions(optLiveList, live));
-        setCourseAssessments(ass);
-        setCourseGrades(grd);
-      })
-      .finally(() => setLoadingCourseContent(false));
-  }, [selectedCourseId, user]);
+    const loadSelectedCourseData = async () => {
+      if (rbacSession?.role === 'SUPER_ADMIN') {
+        await ensureCourseInstructorsSyncedOnce();
+      }
+      const [les, res, live, ass, grd, feedbackDoc, instructorProf] = await Promise.all([
+        listCourseLessons(selectedCourseId, true).catch(() => []),
+        listCourseResources(selectedCourseId).catch(() => []),
+        listCourseLiveSessions(selectedCourseId).catch(() => []),
+        listCourseAssessments(selectedCourseId, true).catch(() => []),
+        listCourseGrades(selectedCourseId, user.uid).catch(() => []),
+        getMyCourseStudentFeedback(selectedCourseId, user.uid).catch(() => null),
+        getCourseInstructorProfile(selectedCourseId).catch(() => null),
+      ]);
+      setCourseLessons(les);
+      setCourseResources(res);
+      setCourseLiveSessions(live);
+      setCourseAssessments(ass);
+      setCourseGrades(grd);
+      setMyStudentFeedback(feedbackDoc);
+      setCourseInstructorProfile(instructorProf);
+      setLoadingCourseContent(false);
+    };
+    void loadSelectedCourseData();
+  }, [selectedCourseId, user, rbacSession?.role]);
 
   const handleCancelEnrollment = async (enrollmentId: string) => {
     setCancelingId(enrollmentId);
@@ -898,42 +912,7 @@ export function CampusPage({
                       Todavía no tienes programas en tu biblioteca. Explora nuestra oferta académica
                       y encuentra el programa ideal para ti.
                     </p>
-                    <form
-                onSubmit={handleSaveProfileName}
-                className="p-4 rounded-xl bg-[#090B14] hairline-border space-y-3"
-              >
-                <label
-                  htmlFor="campus-profile-fullname"
-                  className="block text-xs font-medium text-[#F4F5FA]"
-                >
-                  Nombre completo para tus constancias (autogestivo)
-                </label>
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    id="campus-profile-fullname"
-                    type="text"
-                    required
-                    minLength={3}
-                    maxLength={120}
-                    value={profileNameDraft}
-                    onChange={(e) => setProfileNameDraft(e.target.value)}
-                    placeholder="Nombre(s) y Apellidos"
-                    className="flex-1 px-3 py-2 text-sm rounded-lg border"
-                  />
-                  <button
-                    type="submit"
-                    disabled={savingProfileName}
-                    className="px-4 py-2 rounded-lg nexus-btn-primary text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
-                  >
-                    {savingProfileName ? 'Guardando...' : 'Guardar mi nombre'}
-                  </button>
-                </div>
-                <p className="text-[11px] text-[#AEB8C6]">
-                  Este nombre aparecerá destacado en tus nuevas constancias. Las constancias emitidas anteriormente conservan el nombre con el que fueron expedidas.
-                </p>
-              </form>
-
-              <div className="flex flex-wrap gap-3">
+                    <div className="flex flex-wrap gap-3">
                       <button
                         type="button"
                         onClick={() => onNavigate('catalogo')}
@@ -953,94 +932,55 @@ export function CampusPage({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-                  {/* Course Selector */}
-                  <div className="xl:col-span-4 space-y-2.5">
-                    {authorizedCourses.map((authItem) => {
-                      const active = selectedCourseId === authItem.courseId;
-                      return (
-                        <button
-                          key={authItem.id}
-                          type="button"
-                          onClick={() => setSelectedCourseId(authItem.courseId)}
-                          className={`w-full text-left p-4 rounded-2xl transition-all cursor-pointer ${
-                            active
-                              ? 'nexus-surface border-[#00E5FF]/50 shadow-[inset_2px_0_0_#00E5FF]'
-                              : 'bg-[#101426]/60 hairline-border hover:bg-[#101426]'
-                          }`}
-                        >
-                          <p className="font-mono-tabular text-[11px] text-[#00E5FF]">
-                            {authItem.courseCode}
+                <div className="space-y-5">
+                  {selectedCourse && (
+                    <>
+                      {/* Compact Course Switcher Header for Accompaniment, Notices & Materials */}
+                      <section className="nexus-surface rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="space-y-1 min-w-0">
+                          <p className="font-mono-tabular text-[11px] text-[#00E5FF] uppercase">
+                            Acompañamiento docente, avisos y materiales del programa
                           </p>
-                          <p className="font-display text-sm font-semibold text-[#F4F5FA] mt-1">
-                            {authItem.courseTitle}
+                          <h3 className="font-display text-lg font-bold text-[#F4F5FA] truncate">
+                            {selectedCourse.code} — {selectedCourse.title}
+                          </h3>
+                          <p className="inline-flex items-center gap-1.5 text-xs text-[#C4CAD4]">
+                            <GraduationCap className="w-3.5 h-3.5 text-[#00E5FF] shrink-0" />
+                            <span>
+                              Maestro del curso:{' '}
+                              <strong className="text-[#F4F5FA] font-medium">
+                                {courseInstructorProfile?.instructorName ||
+                                  courseResources[0]?.instructorName ||
+                                  courseLiveSessions[0]?.instructorName ||
+                                  myStudentFeedback?.instructorName ||
+                                  'Equipo Docente Aulevora'}
+                              </strong>
+                              {courseInstructorProfile?.instructorTitle
+                                ? ` · ${courseInstructorProfile.instructorTitle}`
+                                : ''}
+                            </span>
                           </p>
-                          <p className="text-[11px] text-[#9BA3BE] mt-1">
-                            Autorizado el {formatDate(authItem.createdAt)}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Selected Course Workspace */}
-                  <div className="xl:col-span-8 space-y-5">
-                    {selectedCourse && (
-                      <>
-                        <section className="nexus-surface rounded-2xl overflow-hidden">
-                          {selectedSchool && (
-                            <CourseVisualBanner
-                              imageUrl={selectedSchool.imageUrl}
-                              imageAlt={selectedSchool.imageAlt}
-                              accentHex={selectedSchool.accentHex}
-                              courseCode={selectedCourse.code}
-                              schoolShortName={selectedSchool.shortName}
-                              level={selectedCourse.level}
-                              title={selectedCourse.title}
-                              className="h-40 sm:h-48"
-                            />
-                          )}
-                          <div className="p-6 space-y-3">
-                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                              <div className="space-y-1">
-                                <p className="font-mono-tabular text-xs text-[#00E5FF]">
-                                  {selectedCourse.code} · {selectedSchool?.name}
-                                </p>
-                                <h3 className="font-display text-xl font-bold text-[#F4F5FA]">
-                                  {selectedCourse.title}
-                                </h3>
-                              </div>
-                              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                                {(() => {
-                                  const bridge = getBridgeByCatalogCourseId(selectedCourse.id);
-                                  if (!bridge || !onOpenCollectionCourse) return null;
-                                  return (
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        onOpenCollectionCourse(bridge.collectionCode)
-                                      }
-                                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg nexus-btn-primary text-xs font-medium cursor-pointer"
-                                    >
-                                      <BookOpen className="w-3.5 h-3.5" />
-                                      Abrir {getModuleCountForCourse(bridge.collectionCode)} módulos ({bridge.officialCode})
-                                    </button>
-                                  );
-                                })()}
-                                <button
-                                  type="button"
-                                  onClick={() => onSelectCourse(selectedCourse.id)}
-                                  className="text-xs text-[#00E5FF] hover:underline shrink-0 cursor-pointer"
-                                >
-                                  Ver ficha académica completa
-                                </button>
-                              </div>
-                            </div>
-                            <p className="text-xs text-[#9BA3BE] leading-relaxed">
-                              {selectedCourse.description}
-                            </p>
+                        </div>
+                        {authorizedCourses.length > 1 && (
+                          <div className="flex items-center gap-2 shrink-0">
+                            <label htmlFor="campus-course-selector" className="text-xs text-[#9BA3BE]">
+                              Ver curso:
+                            </label>
+                            <select
+                              id="campus-course-selector"
+                              value={selectedCourseId}
+                              onChange={(e) => setSelectedCourseId(e.target.value)}
+                              className="min-h-[44px] rounded-xl bg-[#090B14] border border-white/15 px-3 py-2 text-xs text-[#F4F5FA] focus:outline-none focus:border-[#00E5FF]"
+                            >
+                              {authorizedCourses.map((authItem) => (
+                                <option key={authItem.id} value={authItem.courseId}>
+                                  {authItem.courseCode} — {authItem.courseTitle}
+                                </option>
+                              ))}
+                            </select>
                           </div>
-                        </section>
+                        )}
+                      </section>
 
                         {/* Real-Data Student Course Progress Summary (Zero Fabricated Metrics) */}
                         {(() => {
@@ -1160,7 +1100,27 @@ export function CampusPage({
                           );
                         })()}
 
-                        {/* Highlight Banner when there is an active notice or upcoming LIVE class */}
+                        {/* Personalized Instructor Feedback Card (if any) */}
+                        {myStudentFeedback && (
+                          <div className="rounded-xl border border-amber-400/35 bg-gradient-to-r from-[#231914]/95 via-[#1C1726]/95 to-[#13182E]/95 px-4 sm:px-5 py-4 space-y-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex items-center gap-2 text-amber-300">
+                                <MessageSquareHeart className="w-4 h-4 shrink-0" />
+                                <span className="font-mono-tabular text-xs font-semibold uppercase tracking-wider">
+                                  Seguimiento de tu docente
+                                </span>
+                              </div>
+                              <span className="font-mono-tabular text-[11px] text-amber-200/80">
+                                {myStudentFeedback.instructorName} · {formatDate(myStudentFeedback.updatedAt)}
+                              </span>
+                            </div>
+                            <p className="text-xs sm:text-sm text-[#F8F3E8] leading-relaxed whitespace-pre-line">
+                              {myStudentFeedback.message}
+                            </p>
+                          </div>
+                        )}
+
+                        {/* Highlight Banner when there is an active pinned notice or upcoming LIVE class */}
                         {(() => {
                           const noticesOnly = courseResources.filter(
                             (r) => r.resourceType === 'Aviso académico'
@@ -1169,7 +1129,8 @@ export function CampusPage({
                             (s) => s.status === 'live' || s.status === 'scheduled'
                           );
                           const nextLive = activeLive[0];
-                          const latestNotice = noticesOnly[0];
+                          const latestNotice =
+                            noticesOnly.find((n) => n.pinned) ?? noticesOnly[0];
                           if (!nextLive && !latestNotice) return null;
                           return (
                             <div className="rounded-xl border border-[#00E5FF]/35 bg-[#0C172B] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1180,8 +1141,8 @@ export function CampusPage({
                                     <>
                                       <p className="font-mono-tabular text-[11px] text-[#00E5FF] uppercase tracking-wide">
                                         {nextLive.status === 'live'
-                                          ? 'Clase en vivo ahora'
-                                          : 'Próxima clase programada'}{' '}
+                                          ? 'Clase en vivo ahora (Opcional)'
+                                          : 'Próxima clase opcional'}{' '}
                                         · {nextLive.scheduledDate} · {nextLive.startTime}
                                       </p>
                                       <p className="text-xs sm:text-sm font-medium text-[#F4F5FA] truncate">
@@ -1191,16 +1152,11 @@ export function CampusPage({
                                   ) : latestNotice ? (
                                     <>
                                       <p className="font-mono-tabular text-[11px] text-[#00E5FF] uppercase tracking-wide">
-                                        Último aviso del docente · {formatDate(latestNotice.createdAt)}
+                                        {latestNotice.pinned ? 'Aviso fijado del docente' : 'Último aviso del docente'} · {formatDate(latestNotice.createdAt)}
                                       </p>
-                                      <p className="text-xs sm:text-sm font-semibold text-[#F4F5FA]">
+                                      <p className="text-xs sm:text-sm font-medium text-[#F4F5FA] truncate">
                                         {latestNotice.title}
                                       </p>
-                                      {latestNotice.summary && (
-                                        <p className="text-xs sm:text-sm text-[#D1D8E6] whitespace-pre-line leading-relaxed pt-0.5">
-                                          {latestNotice.summary}
-                                        </p>
-                                      )}
                                     </>
                                   ) : null}
                                 </div>
@@ -1208,7 +1164,7 @@ export function CampusPage({
                               <button
                                 type="button"
                                 onClick={() => setCourseViewTab('notices')}
-                                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#132645] hover:bg-[#1B3560] text-[#93C5FD] hover:text-[#FFFFFF] border border-[#00E5FF]/35 transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
+                                className="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium bg-[#132645] hover:bg-[#1B3560] text-[#93C5FD] hover:text-[#FFFFFF] border border-[#00E5FF]/35 transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
                               >
                                 Ver avisos y clases
                               </button>
@@ -1291,19 +1247,22 @@ export function CampusPage({
                                 </section>
                               ) : courseViewTab === 'notices' ? (
                                 <div className="space-y-4">
-                                  {/* Scheduled & Live Classes */}
+                                  {/* Optional Live Classes */}
                                   <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
-                                    <div className="p-4 border-b border-[rgba(244,245,250,0.09)] flex items-center justify-between gap-2">
+                                    <div className="p-4 border-b border-[rgba(244,245,250,0.09)] flex flex-wrap items-center justify-between gap-2">
                                       <div className="flex items-center gap-2">
                                         <Video className="w-4 h-4 text-[#00E5FF]" />
                                         <h4 className="font-display text-sm font-semibold text-[#F4F5FA]">
-                                          Clases en vivo y sesiones programadas ({courseLiveSessions.length})
+                                          Clases en Vivo (Opcionales) ({courseLiveSessions.length})
                                         </h4>
                                       </div>
+                                      <span className="px-2 py-0.5 rounded text-[10px] font-mono-tabular font-semibold bg-emerald-500/12 text-emerald-300 border border-emerald-400/30">
+                                        100% Opcional · No afecta tu avance a tu ritmo
+                                      </span>
                                     </div>
                                     {courseLiveSessions.length === 0 ? (
                                       <div className="p-5 text-xs sm:text-sm text-[#9BA3BE]">
-                                        No hay clases en vivo programadas por el momento. Recuerda que puedes avanzar a tu ritmo en los módulos del curso y, cuando tu docente agende una sesión LIVE, aparecerá aquí con su fecha, hora y enlace de acceso.
+                                        No hay clases en vivo programadas por el momento. Recuerda que puedes avanzar 100% a tu ritmo en los módulos del curso y, cuando tu docente agende una sesión opcional o suba una grabación, aparecerá aquí.
                                       </div>
                                     ) : (
                                       <div className="divide-y divide-[rgba(244,245,250,0.08)]">
@@ -1316,8 +1275,14 @@ export function CampusPage({
                                                 : ses.status === 'completed'
                                                   ? { label: 'FINALIZADA', cls: 'text-[#9BA3BE] border-[#9BA3BE]/30 bg-[#9BA3BE]/10' }
                                                   : { label: 'CANCELADA', cls: 'text-[#FF8A8A] border-[#FF8A8A]/35 bg-[#FF8A8A]/10' };
+                                          const canJoin =
+                                            (ses.status === 'live' || ses.status === 'scheduled') &&
+                                            Boolean(ses.meetingUrl && ses.meetingUrl.startsWith('https://'));
+                                          const hasRecording =
+                                            ses.status !== 'cancelled' &&
+                                            Boolean(ses.recordingUrl && ses.recordingUrl.startsWith('https://'));
                                           return (
-                                            <div key={ses.id} className="p-5 space-y-2">
+                                            <div key={ses.id} className="p-5 space-y-2.5">
                                               <div className="flex flex-wrap items-center justify-between gap-2">
                                                 <p className="font-mono-tabular text-[11px] text-[#00E5FF]">
                                                   {ses.sessionType} · {ses.scheduledDate} · {ses.startTime} ({ses.durationMinutes} min) · {ses.instructorName}
@@ -1334,22 +1299,34 @@ export function CampusPage({
                                                   {ses.notes}
                                                 </p>
                                               )}
-                                              {ses.meetingUrl &&
-                                                ses.meetingUrl.startsWith('https://') &&
-                                                ses.status !== 'cancelled' && (
-                                                  <a
-                                                    href={ses.meetingUrl}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#132645] hover:bg-[#1B3560] text-[#93C5FD] hover:text-[#FFFFFF] border border-[#00E5FF]/35 transition-colors mt-1"
-                                                  >
-                                                    <Video className="w-3.5 h-3.5" />
-                                                    {ses.status === 'completed'
-                                                      ? 'Ver enlace / grabación'
-                                                      : 'Entrar a la clase en vivo'}
-                                                    <ExternalLink className="w-3 h-3" />
-                                                  </a>
-                                                )}
+                                              {(canJoin || hasRecording) && (
+                                                <div className="flex flex-wrap items-center gap-2 pt-1">
+                                                  {canJoin && (
+                                                    <a
+                                                      href={ses.meetingUrl}
+                                                      target="_blank"
+                                                      rel="noopener noreferrer"
+                                                      className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold nexus-btn-primary"
+                                                    >
+                                                      <Video className="w-3.5 h-3.5" />
+                                                      Unirme a la clase
+                                                      <ExternalLink className="w-3 h-3" />
+                                                    </a>
+                                                  )}
+                                                  {hasRecording && (
+                                                    <a
+                                                      href={ses.recordingUrl}
+                                                      target="_blank"
+                                                      rel="noopener noreferrer"
+                                                      className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#1C1638] hover:bg-[#271F4F] text-[#E9D5FF] border border-[#C83DFF]/40 transition-colors"
+                                                    >
+                                                      <PlayCircle className="w-3.5 h-3.5" />
+                                                      Ver grabación
+                                                      <ExternalLink className="w-3 h-3" />
+                                                    </a>
+                                                  )}
+                                                </div>
+                                              )}
                                             </div>
                                           );
                                         })}
@@ -1362,20 +1339,28 @@ export function CampusPage({
                                     <div className="p-4 border-b border-[rgba(244,245,250,0.09)] flex items-center gap-2">
                                       <Bell className="w-4 h-4 text-[#C83DFF]" />
                                       <h4 className="font-display text-sm font-semibold text-[#F4F5FA]">
-                                        Avisos académicos del docente ({noticesList.length})
+                                        Avisos del docente ({noticesList.length})
                                       </h4>
                                     </div>
                                     {noticesList.length === 0 ? (
                                       <div className="p-5 text-xs sm:text-sm text-[#9BA3BE]">
-                                        Tu docente aún no ha publicado avisos académicos para este programa.
+                                        Tu docente aún no ha publicado avisos para este programa.
                                       </div>
                                     ) : (
                                       <div className="divide-y divide-[rgba(244,245,250,0.08)]">
                                         {noticesList.map((res) => (
                                           <div key={res.id} className="p-5 space-y-1.5">
-                                            <p className="font-mono-tabular text-[11px] text-[#C83DFF]">
-                                              Aviso académico · {res.instructorName} · {formatDate(res.createdAt)}
-                                            </p>
+                                            <div className="flex flex-wrap items-center gap-2">
+                                              {res.pinned && (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#C83DFF]/15 border border-[#C83DFF]/40 font-mono-tabular text-[10px] font-semibold text-[#E9D5FF]">
+                                                  <Pin className="w-3 h-3" />
+                                                  FIJADO
+                                                </span>
+                                              )}
+                                              <p className="font-mono-tabular text-[11px] text-[#C83DFF]">
+                                                Aviso académico · {res.instructorName} · {formatDate(res.createdAt)}
+                                              </p>
+                                            </div>
                                             <p className="font-display text-sm font-semibold text-[#F4F5FA]">
                                               {res.title}
                                             </p>
@@ -1383,15 +1368,17 @@ export function CampusPage({
                                               {res.summary}
                                             </p>
                                             {res.resourceUrl && res.resourceUrl.startsWith('https://') && (
-                                              <a
-                                                href={res.resourceUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1 text-xs text-[#00E5FF] hover:underline pt-1"
-                                              >
-                                                Abrir enlace adjunto
-                                                <ExternalLink className="w-3 h-3" />
-                                              </a>
+                                              <div className="pt-1">
+                                                <a
+                                                  href={res.resourceUrl}
+                                                  target="_blank"
+                                                  rel="noopener noreferrer"
+                                                  className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-[#132645] hover:bg-[#1B3560] text-[#93C5FD] border border-[#00E5FF]/30 transition-colors"
+                                                >
+                                                  Abrir recurso adjunto
+                                                  <ExternalLink className="w-3 h-3" />
+                                                </a>
+                                              </div>
                                             )}
                                           </div>
                                         ))}
@@ -1489,8 +1476,7 @@ export function CampusPage({
                     </>
                   )}
                 </div>
-              </div>
-            )}
+              )}
             </div>
           ) : activeTab === 'progress' ? (
             <div className="space-y-5">
@@ -1692,42 +1678,7 @@ export function CampusPage({
                     <p className="text-sm text-[#C4CAD4]">
                       Aún no tienes compras registradas asociadas a esta cuenta de Google.
                     </p>
-                    <form
-                onSubmit={handleSaveProfileName}
-                className="p-4 rounded-xl bg-[#090B14] hairline-border space-y-3"
-              >
-                <label
-                  htmlFor="campus-profile-fullname"
-                  className="block text-xs font-medium text-[#F4F5FA]"
-                >
-                  Nombre completo para tus constancias (autogestivo)
-                </label>
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    id="campus-profile-fullname"
-                    type="text"
-                    required
-                    minLength={3}
-                    maxLength={120}
-                    value={profileNameDraft}
-                    onChange={(e) => setProfileNameDraft(e.target.value)}
-                    placeholder="Nombre(s) y Apellidos"
-                    className="flex-1 px-3 py-2 text-sm rounded-lg border"
-                  />
-                  <button
-                    type="submit"
-                    disabled={savingProfileName}
-                    className="px-4 py-2 rounded-lg nexus-btn-primary text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
-                  >
-                    {savingProfileName ? 'Guardando...' : 'Guardar mi nombre'}
-                  </button>
-                </div>
-                <p className="text-[11px] text-[#AEB8C6]">
-                  Este nombre aparecerá destacado en tus nuevas constancias. Las constancias emitidas anteriormente conservan el nombre con el que fueron expedidas.
-                </p>
-              </form>
-
-              <div className="flex flex-wrap gap-3">
+                    <div className="flex flex-wrap gap-3">
                       <button
                         type="button"
                         onClick={() => onNavigate('catalogo')}

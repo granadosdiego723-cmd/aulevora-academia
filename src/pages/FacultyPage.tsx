@@ -7,39 +7,45 @@ import {
   ExternalLink,
   FileCheck2,
   FilePlus2,
+  GraduationCap,
   Layers,
   LayoutDashboard,
   Loader2,
   LogOut,
+  MessageSquareHeart,
+  Pin,
   RefreshCw,
+  Save,
   Trash2,
   Users,
   Video,
 } from 'lucide-react';
-import { getCourseById, getSchoolById } from '../data/academyData';
+import { COURSES, getCourseById, getSchoolById } from '../data/academyData';
 import { FacultyCourseTools } from '../components/FacultyCourseTools';
 import { CourseVisualBanner, NexusLoader } from '../components/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
 import {
+  listAllInstructorAssignments,
   listCourseResources,
   listCourseRoster,
   listInstructorOwnAssignments,
 } from '../services/firebase';
 import {
+  getCourseInstructorProfile,
   listCourseAssessments,
   listCourseGrades,
   listCourseLessons,
   listCourseLiveSessions,
 } from '../services/lmsFirebase';
 import {
-  listCourseAnnouncements,
-  listOptionalLiveSessions,
-  mergeAnnouncementsWithFacultyResources,
-  mergeOptionalWithCourseLiveSessions,
-} from '../services/docenteService';
-import {
   deleteFacultyResourceApi,
+  deleteStudentFeedbackApi,
+  ensureCourseInstructorsSyncedOnce,
+  fetchFacultyCourseStudentsApi,
   publishFacultyResourceApi,
+  saveCourseInstructorProfileApi,
+  saveStudentFeedbackApi,
+  togglePinFacultyResourceApi,
 } from '../services/rbacService';
 import type {
   CourseAssessmentRecord,
@@ -47,6 +53,7 @@ import type {
   CourseGradeRecord,
   CourseLessonRecord,
   CourseLiveSessionRecord,
+  CourseStudentSummary,
   FacultyResourceRecord,
   FacultyResourceType,
   InstructorAssignmentRecord,
@@ -57,12 +64,12 @@ interface FacultyPageProps {
   onNavigate: (route: PageRoute) => void;
 }
 
-type CourseSubTab = 'lessons' | 'resources' | 'assessments' | 'grades' | 'live' | 'students';
+type CourseSubTab = 'live' | 'resources' | 'students' | 'lessons' | 'assessments' | 'grades';
 
 const RESOURCE_TYPES: FacultyResourceType[] = [
+  'Aviso académico',
   'Guía de sesión',
   'Ejercicio práctico',
-  'Aviso académico',
 ];
 
 function formatDate(date: Date | null | undefined): string {
@@ -70,15 +77,23 @@ function formatDate(date: Date | null | undefined): string {
   return new Intl.DateTimeFormat('es-ES', { dateStyle: 'short' }).format(date);
 }
 
+function formatIsoDate(iso: string | null | undefined): string {
+  if (!iso) return 'Sin actividad registrada';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return 'Sin actividad registrada';
+  return new Intl.DateTimeFormat('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }).format(d);
+}
+
 export function FacultyPage({ onNavigate }: FacultyPageProps) {
   const { user, rbacSession, signOut } = useAuth();
 
   const [assignments, setAssignments] = useState<InstructorAssignmentRecord[]>([]);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('dashboard');
-  const [courseSubTab, setCourseSubTab] = useState<CourseSubTab>('lessons');
+  const [courseSubTab, setCourseSubTab] = useState<CourseSubTab>('live');
 
   // Selected course workspace state
   const [roster, setRoster] = useState<CourseAuthorizationRecord[]>([]);
+  const [studentSummaries, setStudentSummaries] = useState<CourseStudentSummary[]>([]);
   const [resources, setResources] = useState<FacultyResourceRecord[]>([]);
   const [lessons, setLessons] = useState<CourseLessonRecord[]>([]);
   const [assessments, setAssessments] = useState<CourseAssessmentRecord[]>([]);
@@ -100,21 +115,57 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
 
-  // Publish resource form
-  const [resourceType, setResourceType] = useState<FacultyResourceType>('Guía de sesión');
+  // Publish resource / announcement form
+  const [resourceType, setResourceType] = useState<FacultyResourceType>('Aviso académico');
   const [title, setTitle] = useState('');
   const [resourceUrl, setResourceUrl] = useState('');
   const [summary, setSummary] = useState('');
+  const [pinned, setPinned] = useState(true);
   const [publishing, setPublishing] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [pinningId, setPinningId] = useState<string | null>(null);
+
+  // Personalized human feedback editor state
+  const [editingFeedbackUid, setEditingFeedbackUid] = useState<string | null>(null);
+  const [feedbackDraft, setFeedbackDraft] = useState('');
+  const [savingFeedbackUid, setSavingFeedbackUid] = useState<string | null>(null);
+
+  // Course public instructor display card state (visible inside the course)
+  const [instructorNameDraft, setInstructorNameDraft] = useState('');
+  const [instructorTitleDraft, setInstructorTitleDraft] = useState('');
+  const [instructorBioDraft, setInstructorBioDraft] = useState('');
+  const [savingInstructorProfile, setSavingInstructorProfile] = useState(false);
+  const [allCourseAssignments, setAllCourseAssignments] = useState<InstructorAssignmentRecord[]>([]);
+
+  const isOwnerAdmin = rbacSession?.role === 'SUPER_ADMIN';
 
   const loadAssignments = useCallback(async () => {
     if (!user) return;
     setLoadingCourses(true);
     setErrorMsg(null);
     try {
-      const all = await listInstructorOwnAssignments(user.uid);
-      const activeOnly = all.filter((a) => a.status === 'active');
+      let activeOnly: InstructorAssignmentRecord[] = [];
+      if (rbacSession?.role === 'SUPER_ADMIN') {
+        await ensureCourseInstructorsSyncedOnce();
+        const existingAssignments = await listAllInstructorAssignments().catch(() => []);
+        setAllCourseAssignments(existingAssignments.filter((a) => a.status === 'active'));
+        activeOnly = COURSES.map((c) => ({
+          id: `owner_${c.id}`,
+          instructorUid: user.uid,
+          instructorName: rbacSession.displayName || 'Propietario',
+          instructorEmail: rbacSession.email || user.email || '',
+          courseId: c.id,
+          courseCode: c.code,
+          courseTitle: c.title,
+          schoolId: c.schoolId,
+          status: 'active' as const,
+          assignedBy: 'SUPER_ADMIN',
+        }));
+      } else {
+        const all = await listInstructorOwnAssignments(user.uid);
+        activeOnly = all.filter((a) => a.status === 'active');
+        setAllCourseAssignments(activeOnly);
+      }
       setAssignments(activeOnly);
 
       if (activeOnly.length > 0) {
@@ -155,7 +206,7 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
     } finally {
       setLoadingCourses(false);
     }
-  }, [user]);
+  }, [user, rbacSession?.role, rbacSession?.displayName, rbacSession?.email]);
 
   useEffect(() => {
     void loadAssignments();
@@ -173,8 +224,8 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
         assessmentData,
         gradeData,
         liveData,
-        annData,
-        optLiveData,
+        enrichedRes,
+        instructorProfileData,
       ] = await Promise.all([
         listCourseRoster(courseId),
         listCourseResources(courseId),
@@ -182,21 +233,30 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
         listCourseAssessments(courseId),
         listCourseGrades(courseId),
         listCourseLiveSessions(courseId),
-        listCourseAnnouncements(courseId).catch(() => []),
-        listOptionalLiveSessions(courseId).catch(() => []),
+        fetchFacultyCourseStudentsApi(courseId).catch(() => ({ ok: true as const, students: [] })),
+        getCourseInstructorProfile(courseId).catch(() => null),
       ]);
       setRoster(rosterData);
-      setResources(mergeAnnouncementsWithFacultyResources(annData, resourceData));
+      setResources(resourceData);
       setLessons(lessonData);
       setAssessments(assessmentData);
       setGrades(gradeData);
-      setLiveSessions(mergeOptionalWithCourseLiveSessions(optLiveData, liveData));
+      setLiveSessions(liveData);
+      setStudentSummaries(enrichedRes.students);
+      const assignedNames = allCourseAssignments
+        .filter((a) => a.courseId === courseId && a.status === 'active')
+        .map((a) => a.instructorName.trim())
+        .filter(Boolean);
+      const fallbackAssignedName = Array.from(new Set(assignedNames)).join(' · ');
+      setInstructorNameDraft(instructorProfileData?.instructorName || fallbackAssignedName);
+      setInstructorTitleDraft(instructorProfileData?.instructorTitle ?? '');
+      setInstructorBioDraft(instructorProfileData?.instructorBio ?? '');
     } catch {
       setErrorMsg('No fue posible cargar los datos académicos de este curso asignado.');
     } finally {
       setLoadingWorkspace(false);
     }
-  }, []);
+  }, [allCourseAssignments]);
 
   useEffect(() => {
     if (selectedCourseId && selectedCourseId !== 'dashboard') {
@@ -220,6 +280,36 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
   const selectedSchool = selectedCourse ? getSchoolById(selectedCourse.schoolId) : undefined;
   const activeRoster = useMemo(() => roster.filter((r) => r.status === 'active'), [roster]);
 
+  const handleSaveInstructorProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedCourseId || selectedCourseId === 'dashboard') return;
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+
+    const trimmedName = instructorNameDraft.trim();
+    if (trimmedName.length < 2) {
+      setErrorMsg('Escribe el nombre del maestro del curso (mínimo 2 caracteres).');
+      return;
+    }
+
+    setSavingInstructorProfile(true);
+    try {
+      await saveCourseInstructorProfileApi({
+        courseId: selectedCourseId,
+        instructorName: trimmedName,
+        instructorTitle: instructorTitleDraft.trim(),
+        instructorBio: instructorBioDraft.trim(),
+      });
+      setFeedbackMsg(`Nombre del maestro actualizado (${trimmedName}) y visible dentro del curso.`);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'No se pudo guardar el nombre del maestro.'
+      );
+    } finally {
+      setSavingInstructorProfile(false);
+    }
+  };
+
   const handlePublishResource = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedCourseId || selectedCourseId === 'dashboard') return;
@@ -239,18 +329,39 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
         summary: summary.trim(),
         resourceType,
         resourceUrl: resourceUrl.trim() || undefined,
+        pinned,
       });
       setTitle('');
       setSummary('');
       setResourceUrl('');
+      setPinned(resourceType === 'Aviso académico');
       setFeedbackMsg(
-        'Material publicado. Los estudiantes autorizados en este curso ya pueden consultarlo en AULEVORA CAMPUS.'
+        pinned
+          ? 'Aviso fijado y publicado. Ya aparece destacado arriba en el visor del curso.'
+          : 'Recurso publicado. Los estudiantes autorizados ya pueden consultarlo.'
       );
       await loadCourseWorkspace(selectedCourseId);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Error publicando el material docente.');
     } finally {
       setPublishing(false);
+    }
+  };
+
+  const handleTogglePinResource = async (res: FacultyResourceRecord) => {
+    if (!selectedCourseId || selectedCourseId === 'dashboard') return;
+    setPinningId(res.id);
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+    try {
+      const nextPinned = !res.pinned;
+      await togglePinFacultyResourceApi(selectedCourseId, res.id, nextPinned);
+      setFeedbackMsg(nextPinned ? 'Aviso fijado en la parte superior del curso.' : 'Aviso desfijado.');
+      await loadCourseWorkspace(selectedCourseId);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'No fue posible actualizar el estado fijado.');
+    } finally {
+      setPinningId(null);
     }
   };
 
@@ -261,12 +372,58 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
     setFeedbackMsg(null);
     try {
       await deleteFacultyResourceApi(selectedCourseId, resourceId);
-      setFeedbackMsg('Material eliminado del curso.');
+      setFeedbackMsg('Elemento eliminado del curso.');
       await loadCourseWorkspace(selectedCourseId);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'No fue posible eliminar el recurso.');
     } finally {
       setDeletingId(null);
+    }
+  };
+
+  const handleSaveStudentFeedback = async (student: CourseStudentSummary) => {
+    if (!selectedCourseId || selectedCourseId === 'dashboard') return;
+    const msg = feedbackDraft.trim();
+    if (msg.length < 3) {
+      setErrorMsg('Escribe una nota de retroalimentación de al menos 3 caracteres.');
+      return;
+    }
+    setSavingFeedbackUid(student.studentUid);
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+    try {
+      await saveStudentFeedbackApi({
+        courseId: selectedCourseId,
+        studentUid: student.studentUid,
+        studentName: student.studentName,
+        message: msg,
+      });
+      setEditingFeedbackUid(null);
+      setFeedbackDraft('');
+      setFeedbackMsg(`Seguimiento personalizado guardado para ${student.studentName}.`);
+      await loadCourseWorkspace(selectedCourseId);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Error guardando seguimiento personalizado.');
+    } finally {
+      setSavingFeedbackUid(null);
+    }
+  };
+
+  const handleDeleteStudentFeedback = async (student: CourseStudentSummary) => {
+    if (!selectedCourseId || selectedCourseId === 'dashboard') return;
+    setSavingFeedbackUid(student.studentUid);
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+    try {
+      await deleteStudentFeedbackApi(selectedCourseId, student.studentUid);
+      setEditingFeedbackUid(null);
+      setFeedbackDraft('');
+      setFeedbackMsg(`Nota de seguimiento eliminada para ${student.studentName}.`);
+      await loadCourseWorkspace(selectedCourseId);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Error eliminando seguimiento.');
+    } finally {
+      setSavingFeedbackUid(null);
     }
   };
 
@@ -280,10 +437,10 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
               <div className="flex items-center gap-2 text-[#C83DFF]">
                 <BookOpen className="w-4 h-4" />
                 <span className="font-mono-tabular text-[11px] uppercase tracking-wider">
-                  INSTRUCTOR
+                  {isOwnerAdmin ? 'SUPER_ADMIN · DOCENTE' : 'DOCENTE'}
                 </span>
               </div>
-              <h1 className="font-display text-lg font-bold tracking-tight text-[#F4F5FA]">AULEVORA FACULTY</h1>
+              <h1 className="font-display text-lg font-bold tracking-tight text-[#F4F5FA]">PANEL DOCENTE</h1>
               <p className="text-xs text-[#9BA3BE] truncate">{rbacSession?.displayName}</p>
             </div>
 
@@ -507,15 +664,92 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
                 </button>
               </div>
 
-              {/* Sub-Navigation Tabs */}
+              {/* Editable Course Instructor Card (displayed inside the course for students) */}
+              <form
+                onSubmit={handleSaveInstructorProfile}
+                className="bg-[#101426] hairline-border rounded-xl p-4 sm:p-5 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-[#00E5FF]">
+                    <GraduationCap className="w-4 h-4 shrink-0" />
+                    <h3 className="font-display text-sm font-semibold text-[#F4F5FA]">
+                      Maestro titular visible dentro del curso
+                    </h3>
+                  </div>
+                  <span className="text-[11px] text-[#9BA3BE]">
+                    Se muestra en la cabecera del curso y en Mi Campus
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+                  <div className="md:col-span-5 space-y-1">
+                    <label htmlFor="course-instructor-name" className="block text-[11px] text-[#9BA3BE]">
+                      Nombre del maestro (o maestros) *
+                    </label>
+                    <input
+                      id="course-instructor-name"
+                      type="text"
+                      required
+                      maxLength={180}
+                      value={instructorNameDraft}
+                      onChange={(e) => setInstructorNameDraft(e.target.value)}
+                      placeholder="Ej. Mtro. Diego Granados · Mtra. Laura Méndez"
+                      className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border focus:outline-none focus:border-[#00E5FF]"
+                    />
+                  </div>
+                  <div className="md:col-span-4 space-y-1">
+                    <label htmlFor="course-instructor-title" className="block text-[11px] text-[#9BA3BE]">
+                      Especialidad / cargo (opcional)
+                    </label>
+                    <input
+                      id="course-instructor-title"
+                      type="text"
+                      maxLength={120}
+                      value={instructorTitleDraft}
+                      onChange={(e) => setInstructorTitleDraft(e.target.value)}
+                      placeholder="Ej. Docente titular · IA Aplicada"
+                      className="w-full min-h-[44px] px-3 py-2 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border focus:outline-none focus:border-[#00E5FF]"
+                    />
+                  </div>
+                  <div className="md:col-span-3 flex items-end">
+                    <button
+                      type="submit"
+                      disabled={savingInstructorProfile}
+                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg nexus-btn-primary text-xs font-semibold cursor-pointer disabled:opacity-50"
+                    >
+                      {savingInstructorProfile ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Save className="w-3.5 h-3.5" />
+                      )}
+                      {savingInstructorProfile ? 'Guardando...' : 'Guardar maestro'}
+                    </button>
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="course-instructor-bio" className="block text-[11px] text-[#9BA3BE]">
+                    Mensaje breve o semblanza (opcional, máx. 400 caracteres)
+                  </label>
+                  <input
+                    id="course-instructor-bio"
+                    type="text"
+                    maxLength={400}
+                    value={instructorBioDraft}
+                    onChange={(e) => setInstructorBioDraft(e.target.value)}
+                    placeholder="Ej. Acompañamiento académico en proyectos prácticos y resolución de dudas."
+                    className="w-full min-h-[44px] px-3 py-2 text-xs sm:text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border focus:outline-none focus:border-[#00E5FF]"
+                  />
+                </div>
+              </form>
+
+              {/* Sub-Navigation Tabs — 3 Core Accompaniment Tabs First + Extended Tools */}
               <div className="flex flex-wrap gap-1.5 bg-[#101426] hairline-border rounded-xl p-1.5">
                 {[
-                  { id: 'lessons' as CourseSubTab, label: `Módulos y Lecciones (${lessons.length})`, icon: Layers },
-                  { id: 'resources' as CourseSubTab, label: `Avisos y Materiales (${resources.length})`, icon: FilePlus2 },
+                  { id: 'live' as CourseSubTab, label: `Clases en Vivo (${liveSessions.length})`, icon: Video },
+                  { id: 'resources' as CourseSubTab, label: `Avisos y Recursos (${resources.length})`, icon: FilePlus2 },
+                  { id: 'students' as CourseSubTab, label: `Seguimiento Alumnos (${studentSummaries.length || activeRoster.length})`, icon: Users },
+                  { id: 'lessons' as CourseSubTab, label: `Lecciones (${lessons.length})`, icon: Layers },
                   { id: 'assessments' as CourseSubTab, label: `Evaluaciones (${assessments.length})`, icon: FileCheck2 },
                   { id: 'grades' as CourseSubTab, label: `Calificaciones (${grades.length})`, icon: Award },
-                  { id: 'live' as CourseSubTab, label: `Calendario y LIVE (${liveSessions.length})`, icon: Video },
-                  { id: 'students' as CourseSubTab, label: `Estudiantes (${activeRoster.length})`, icon: Users },
                 ].map((tab) => {
                   const Icon = tab.icon;
                   const active = courseSubTab === tab.id;
@@ -524,7 +758,7 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
                       key={tab.id}
                       type="button"
                       onClick={() => setCourseSubTab(tab.id)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                      className={`min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                         active
                           ? 'bg-[#7653D6] text-[#F4F5FA]'
                           : 'text-[#9BA3BE] hover:text-[#F4F5FA] hover:bg-[#090B14]'
@@ -638,10 +872,21 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
                         className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-[#090B14] text-[#F4F5FA] hairline-border"
                       />
                     </div>
+                    <label className="flex items-center gap-2.5 text-xs sm:text-sm text-[#D6DEEC] cursor-pointer select-none pt-1">
+                      <input
+                        type="checkbox"
+                        checked={pinned}
+                        onChange={(e) => setPinned(e.target.checked)}
+                        className="w-4 h-4 rounded accent-[#7653D6]"
+                      />
+                      <span>
+                        Fijar este aviso arriba (se mostrará como banner discreto destacado dentro del curso)
+                      </span>
+                    </label>
                     <button
                       type="submit"
                       disabled={publishing}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] disabled:opacity-60 text-sm font-medium text-[#F4F5FA] cursor-pointer"
+                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#7653D6] hover:bg-[#8765E5] disabled:opacity-60 text-sm font-medium text-[#F4F5FA] cursor-pointer"
                     >
                       {publishing && <Loader2 className="w-4 h-4 animate-spin" />}
                       {publishing ? 'Publicando...' : 'Publicar en el curso'}
@@ -651,39 +896,62 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
                   <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
                     <div className="p-5 border-b border-[rgba(244,245,250,0.09)]">
                       <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
-                        Materiales publicados ({resources.length})
+                        Avisos y recursos publicados ({resources.length})
                       </h3>
                     </div>
                     {resources.length === 0 ? (
                       <div className="p-6 text-sm text-[#9BA3BE]">
-                        Todavía no has publicado guías, ejercicios o avisos en este curso.
+                        Todavía no has publicado avisos, guías o ejercicios en este curso.
                       </div>
                     ) : (
                       <div className="divide-y divide-[rgba(244,245,250,0.08)]">
                         {resources.map((res) => (
                           <div key={res.id} className="p-5 space-y-2">
-                            <div className="flex items-start justify-between gap-3">
-                              <div>
-                                <p className="font-mono-tabular text-[11px] text-[#00E5FF]">
-                                  {res.resourceType} · {formatDate(res.createdAt)}
-                                </p>
+                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                              <div className="space-y-1 min-w-0">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <p className="font-mono-tabular text-[11px] text-[#00E5FF]">
+                                    {res.resourceType} · {formatDate(res.createdAt)}
+                                  </p>
+                                  {res.pinned && (
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono-tabular font-semibold bg-[#7653D6]/20 text-[#D8B4FE] border border-[#7653D6]/40">
+                                      <Pin className="w-3 h-3" />
+                                      FIJADO ARRIBA
+                                    </span>
+                                  )}
+                                </div>
                                 <p className="font-display text-sm font-semibold text-[#F4F5FA]">
                                   {res.title}
                                 </p>
                               </div>
-                              {res.instructorUid === user?.uid && (
+                              <div className="flex items-center gap-2 shrink-0">
                                 <button
                                   type="button"
-                                  disabled={deletingId === res.id}
-                                  onClick={() => void handleDeleteResource(res.id)}
-                                  className="inline-flex items-center gap-1 text-xs text-[#9BA3BE] hover:text-[#FF8A8A] cursor-pointer shrink-0"
+                                  disabled={pinningId === res.id}
+                                  onClick={() => void handleTogglePinResource(res)}
+                                  className="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs bg-[#090B14] hover:bg-[#171E38] text-[#D8B4FE] hairline-border cursor-pointer"
                                 >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                  {deletingId === res.id ? 'Eliminando...' : 'Eliminar'}
+                                  <Pin className="w-3.5 h-3.5" />
+                                  {pinningId === res.id
+                                    ? '...'
+                                    : res.pinned
+                                    ? 'Desfijar'
+                                    : 'Fijar arriba'}
                                 </button>
-                              )}
+                                {(isOwnerAdmin || res.instructorUid === user?.uid) && (
+                                  <button
+                                    type="button"
+                                    disabled={deletingId === res.id}
+                                    onClick={() => void handleDeleteResource(res.id)}
+                                    className="min-h-[44px] inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs bg-[#090B14] hairline-border text-[#9BA3BE] hover:text-[#FF8A8A] cursor-pointer"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                    {deletingId === res.id ? 'Eliminando...' : 'Eliminar'}
+                                  </button>
+                                )}
+                              </div>
                             </div>
-                            <p className="text-xs text-[#9BA3BE] leading-relaxed whitespace-pre-line">
+                            <p className="text-xs sm:text-sm text-[#9BA3BE] leading-relaxed whitespace-pre-line">
                               {res.summary}
                             </p>
                             {res.resourceUrl && res.resourceUrl.startsWith('https://') && (
@@ -706,54 +974,156 @@ export function FacultyPage({ onNavigate }: FacultyPageProps) {
               ) : courseSubTab === 'students' ? (
                 <section className="bg-[#101426] hairline-border rounded-xl overflow-hidden">
                   <div className="p-5 border-b border-[rgba(244,245,250,0.09)] space-y-1">
-                    <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
-                      Estudiantes inscritos en este curso ({roster.length})
-                    </h3>
+                    <div className="flex items-center gap-2 text-[#00E5FF]">
+                      <MessageSquareHeart className="w-4 h-4" />
+                      <h3 className="font-display text-base font-semibold text-[#F4F5FA]">
+                        Seguimiento humano de alumnos ({studentSummaries.length || roster.length})
+                      </h3>
+                    </div>
                     <p className="text-xs text-[#9BA3BE]">
-                      Listado aislado exclusivamente a este curso asignado. Los datos personales privados (correo, teléfono, pagos) permanecen protegidos.
+                      Consulta el avance autogestivo, calificación de evaluación final y última actividad de cada alumno inscrito, y deja una nota personalizada de acompañamiento visible solo para ese estudiante.
                     </p>
                   </div>
-                  {roster.length === 0 ? (
+                  {(studentSummaries.length === 0 && roster.length === 0) ? (
                     <div className="p-6 text-sm text-[#9BA3BE]">
                       Aún no hay estudiantes autorizados en este curso.
                     </div>
                   ) : (
                     <div className="divide-y divide-[rgba(244,245,250,0.08)]">
-                      {roster.map((student) => {
-                        const studentGrades = grades.filter((g) => g.studentUid === student.studentUid);
-                        const avgProgress =
-                          studentGrades.length > 0
-                            ? Math.round(
-                                studentGrades.reduce((sum, g) => sum + g.progressPercent, 0) /
-                                  studentGrades.length
-                              )
-                            : 0;
+                      {(studentSummaries.length > 0
+                        ? studentSummaries
+                        : roster.map((r) => ({
+                            studentUid: r.studentUid,
+                            studentName: r.studentName,
+                            status: r.status,
+                            source: r.source,
+                            authorizedAt: r.createdAt ? r.createdAt.toISOString() : null,
+                            progressPercent: 0,
+                            completedModulesCount: 0,
+                            totalModules: 6,
+                            finalQuizScore: null,
+                            lastActivityAt: r.createdAt ? r.createdAt.toISOString() : null,
+                            feedback: null,
+                          }))
+                      ).map((student) => {
+                        const isEditing = editingFeedbackUid === student.studentUid;
+                        const isSaving = savingFeedbackUid === student.studentUid;
                         return (
-                          <div
-                            key={student.id}
-                            className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                          >
-                            <div>
-                              <p className="text-sm font-medium text-[#F4F5FA]">
-                                {student.studentName}
-                              </p>
-                              <p className="font-mono-tabular text-[11px] text-[#9BA3BE]">
-                                {student.source === 'enrollment' ? 'Admisión aprobada' : 'Acceso directo'} ·{' '}
-                                {studentGrades.length} evaluaciones calificadas
-                              </p>
-                            </div>
-                            <div className="flex items-center gap-4">
-                              <span className="font-mono-tabular text-xs text-[#00E5FF]">
-                                Avance {avgProgress}%
-                              </span>
-                              <span
-                                className={`font-mono-tabular text-xs ${
-                                  student.status === 'active' ? 'text-[#00E5FF]' : 'text-[#9BA3BE]'
-                                }`}
+                          <div key={student.studentUid} className="p-5 space-y-3">
+                            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                              <div className="space-y-1.5 min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <p className="text-sm sm:text-base font-semibold text-[#F4F5FA]">
+                                    {student.studentName}
+                                  </p>
+                                  <span
+                                    className={`px-2 py-0.5 rounded-md text-[10px] font-mono-tabular uppercase border ${
+                                      student.status === 'active'
+                                        ? 'text-emerald-300 border-emerald-400/35 bg-emerald-500/10'
+                                        : 'text-[#9BA3BE] border-white/15 bg-white/5'
+                                    }`}
+                                  >
+                                    {student.status === 'active' ? 'Activo' : 'Revocado'}
+                                  </span>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono-tabular text-[#9BA3BE]">
+                                  <span className="text-[#00E5FF]">
+                                    Avance: {student.progressPercent}% ({student.completedModulesCount}/{student.totalModules} mód.)
+                                  </span>
+                                  <span>
+                                    Evaluación final:{' '}
+                                    <strong className="text-[#F4F5FA]">
+                                      {student.finalQuizScore !== null ? `${student.finalQuizScore}/100` : 'Pendiente'}
+                                    </strong>
+                                  </span>
+                                  <span>Última actividad: {formatIsoDate(student.lastActivityAt)}</span>
+                                </div>
+                                <div className="h-1.5 w-full max-w-md rounded-full bg-[#090B14] overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full bg-gradient-to-r from-[#00E5FF] to-[#7653D6]"
+                                    style={{ width: `${Math.min(100, Math.max(0, student.progressPercent))}%` }}
+                                  />
+                                </div>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (isEditing) {
+                                    setEditingFeedbackUid(null);
+                                    setFeedbackDraft('');
+                                  } else {
+                                    setEditingFeedbackUid(student.studentUid);
+                                    setFeedbackDraft(student.feedback?.message || '');
+                                  }
+                                }}
+                                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-[#132645] hover:bg-[#1B3560] text-[#93C5FD] hover:text-white border border-[#3B82F6]/40 transition-colors cursor-pointer shrink-0 self-start lg:self-center"
                               >
-                                {student.status === 'active' ? 'Activo' : 'Revocado'}
-                              </span>
+                                <MessageSquareHeart className="w-3.5 h-3.5" />
+                                {isEditing
+                                  ? 'Cerrar editor'
+                                  : student.feedback
+                                  ? 'Editar seguimiento'
+                                  : 'Escribir retroalimentación'}
+                              </button>
                             </div>
+
+                            {student.feedback && !isEditing && (
+                              <div className="rounded-xl bg-[#0B1426] border border-[#7653D6]/35 p-3.5 space-y-1">
+                                <p className="font-mono-tabular text-[10px] uppercase tracking-wider text-[#D8B4FE]">
+                                  Nota actual · {student.feedback.instructorName} · {formatIsoDate(student.feedback.updatedAt)}
+                                </p>
+                                <p className="text-xs sm:text-sm text-[#E2E8F5] whitespace-pre-line">
+                                  {student.feedback.message}
+                                </p>
+                              </div>
+                            )}
+
+                            {isEditing && (
+                              <div className="rounded-xl bg-[#090B14] border border-[#3B82F6]/40 p-4 space-y-3">
+                                <label
+                                  htmlFor={`fb-${student.studentUid}`}
+                                  className="block text-xs font-medium text-[#D6DEEC]"
+                                >
+                                  Mensaje personalizado de acompañamiento para {student.studentName}
+                                </label>
+                                <textarea
+                                  id={`fb-${student.studentUid}`}
+                                  rows={3}
+                                  maxLength={1000}
+                                  value={feedbackDraft}
+                                  onChange={(e) => setFeedbackDraft(e.target.value)}
+                                  placeholder="Ej. ¡Excelente avance en los primeros módulos! Te recomiendo repasar las flashcards del Módulo 3 antes del examen final."
+                                  className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-[#101426] text-[#F4F5FA] hairline-border"
+                                />
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <span className="font-mono-tabular text-[11px] text-[#9BA3BE]">
+                                    {feedbackDraft.length}/1000 · Visible solo para este alumno en su curso
+                                  </span>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    {student.feedback && (
+                                      <button
+                                        type="button"
+                                        disabled={isSaving}
+                                        onClick={() => void handleDeleteStudentFeedback(student)}
+                                        className="min-h-[44px] px-3.5 py-2 rounded-lg text-xs text-[#FF8A8A] bg-[#101426] hairline-border cursor-pointer disabled:opacity-50"
+                                      >
+                                        Eliminar nota
+                                      </button>
+                                    )}
+                                    <button
+                                      type="button"
+                                      disabled={isSaving}
+                                      onClick={() => void handleSaveStudentFeedback(student)}
+                                      className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#7653D6] hover:bg-[#8765E5] text-white cursor-pointer disabled:opacity-50"
+                                    >
+                                      {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                                      {isSaving ? 'Guardando...' : 'Guardar retroalimentación'}
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
                           </div>
                         );
                       })}

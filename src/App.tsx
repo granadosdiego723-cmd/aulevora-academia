@@ -65,8 +65,8 @@ const ControlPage = lazy(() =>
 const AdminPage = lazy(() =>
   import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
 );
-const DocentePage = lazy(() =>
-  import('./pages/DocentePage').then((m) => ({ default: m.DocentePage }))
+const FacultyPage = lazy(() =>
+  import('./pages/FacultyPage').then((m) => ({ default: m.FacultyPage }))
 );
 const CampusPage = lazy(() =>
   import('./pages/CampusPage').then((m) => ({ default: m.CampusPage }))
@@ -93,7 +93,6 @@ const VALID_ROUTES: PageRoute[] = [
   'acceso',
   'legal',
   'verificar',
-  'docente',
   'control',
   'admin',
   'faculty',
@@ -107,8 +106,8 @@ function parseHashRoute(): { route: PageRoute; param: string | null; invalidPath
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
 
   if (pathname !== '/' && pathname !== '/index.html' && !raw) {
-    if (/^\/docente$/i.test(pathname)) {
-      return { route: 'docente', param: null };
+    if (pathname.toLowerCase() === '/docente' || pathname.toLowerCase() === '/faculty') {
+      return { route: 'faculty', param: null };
     }
     const pathMatch = pathname.match(/^\/verificar(?:\/([A-Za-z0-9-]+))?$/i);
     if (pathMatch) {
@@ -121,6 +120,9 @@ function parseHashRoute(): { route: PageRoute; param: string | null; invalidPath
   }
   if (!raw) return { route: 'inicio', param: null };
   const [segment, param] = raw.split('/');
+  if (segment.toLowerCase() === 'docente') {
+    return { route: 'faculty', param: param ? decodeURIComponent(param) : null };
+  }
   if (VALID_ROUTES.includes(segment as PageRoute)) {
     return { route: segment as PageRoute, param: param ? decodeURIComponent(param) : null };
   }
@@ -232,7 +234,6 @@ function NexusAppShell() {
       acceso: 'Acceso al Campus · AULEVORA',
       legal: 'Centro Legal y Privacidad · AULEVORA',
       verificar: 'Verificar Constancia Oficial · AULEVORA',
-      docente: 'Panel Docente y Clases en Vivo · AULEVORA',
       control: 'Control Institucional · AULEVORA',
       admin: 'Administración · AULEVORA',
       faculty: 'Portal Docente · AULEVORA',
@@ -455,7 +456,14 @@ function NexusAppShell() {
             )}
 
             {route === 'faculty' && (
-              <DocentePage onNavigate={navigate} />
+              <PortalGuard
+                portal="faculty"
+                portalTitle="AULEVORA FACULTY · PANEL DOCENTE"
+                allowedRoles={['INSTRUCTOR', 'SUPER_ADMIN']}
+                onNavigate={navigate}
+              >
+                <FacultyPage onNavigate={navigate} />
+              </PortalGuard>
             )}
 
             {route === 'verificar' && (
@@ -464,8 +472,6 @@ function NexusAppShell() {
                 onNavigate={navigate}
               />
             )}
-
-            {route === 'docente' && <DocentePage onNavigate={navigate} />}
 
             {route === 'campus' && (
               <PortalGuard

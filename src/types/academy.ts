@@ -44,7 +44,6 @@ export type PageRoute =
   | 'acceso'
   | 'legal'
   | 'verificar'
-  | 'docente'
   | 'not-found'
   | PortalRoute;
 
@@ -289,6 +288,7 @@ export interface FacultyResourceRecord {
   summary: string;
   resourceType: FacultyResourceType;
   resourceUrl?: string;
+  pinned?: boolean;
   createdAt?: Date | null;
   updatedAt?: Date | null;
 }
@@ -360,12 +360,52 @@ export interface CourseLiveSessionRecord {
   startTime: string;
   durationMinutes: number;
   meetingUrl?: string;
+  recordingUrl?: string;
   notes?: string;
   status: LiveSessionStatus;
   instructorUid: string;
   instructorName: string;
   createdAt?: Date | null;
   updatedAt?: Date | null;
+}
+
+export interface StudentFeedbackRecord {
+  id: string;
+  courseId: string;
+  studentUid: string;
+  studentName: string;
+  message: string;
+  instructorUid: string;
+  instructorName: string;
+  createdAt?: Date | null;
+  updatedAt?: Date | null;
+}
+
+export interface CourseInstructorProfileRecord {
+  courseId: string;
+  instructorName: string;
+  instructorTitle?: string;
+  instructorBio?: string;
+  createdAt?: Date | null;
+  updatedAt?: Date | null;
+}
+
+export interface CourseStudentSummary {
+  studentUid: string;
+  studentName: string;
+  status: 'active' | 'revoked';
+  source: string;
+  authorizedAt?: string | null;
+  progressPercent: number;
+  completedModulesCount: number;
+  totalModules: number;
+  finalQuizScore: number | null;
+  lastActivityAt?: string | null;
+  feedback?: {
+    message: string;
+    instructorName: string;
+    updatedAt?: string | null;
+  } | null;
 }
 
 export interface ManagedCourseRecord {

@@ -1,6 +1,8 @@
 import {
   collection,
   collectionGroup,
+  doc,
+  getDoc,
   getDocs,
   limit,
   query,
@@ -15,6 +17,7 @@ import type {
   CourseAssessmentRecord,
   CourseAuthorizationRecord,
   CourseGradeRecord,
+  CourseInstructorProfileRecord,
   CourseLessonRecord,
   CourseLiveSessionRecord,
   FacultyResourceRecord,
@@ -30,6 +33,7 @@ import type {
   PaymentRecord,
   PaymentStatus,
   SchoolId,
+  StudentFeedbackRecord,
   WorkshopFormat,
 } from '../types/academy';
 
@@ -432,6 +436,7 @@ export async function listAllResourcesGroup(): Promise<FacultyResourceRecord[]> 
             typeof data.resourceUrl === 'string' && data.resourceUrl
               ? data.resourceUrl
               : undefined,
+          pinned: Boolean(data.pinned),
           createdAt: toDate(data.createdAt),
           updatedAt: toDate(data.updatedAt),
         };
@@ -454,6 +459,8 @@ function mapLiveSession(id: string, data: Record<string, unknown>, fallbackCours
     durationMinutes: toNum(data.durationMinutes, 60),
     meetingUrl:
       typeof data.meetingUrl === 'string' && data.meetingUrl ? data.meetingUrl : undefined,
+    recordingUrl:
+      typeof data.recordingUrl === 'string' && data.recordingUrl ? data.recordingUrl : undefined,
     notes: typeof data.notes === 'string' && data.notes ? data.notes : undefined,
     status: (data.status === 'live' ||
     data.status === 'completed' ||
@@ -574,5 +581,82 @@ export async function listCourseLiveSessions(courseId: string): Promise<CourseLi
       .sort((a, b) => `${a.scheduledDate} ${a.startTime}`.localeCompare(`${b.scheduledDate} ${b.startTime}`));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
+function mapStudentFeedback(
+  id: string,
+  data: Record<string, unknown>,
+  fallbackCourseId = ''
+): StudentFeedbackRecord {
+  return {
+    id,
+    courseId: String(data.courseId ?? fallbackCourseId),
+    studentUid: String(data.studentUid ?? id),
+    studentName: String(data.studentName ?? ''),
+    message: String(data.message ?? ''),
+    instructorUid: String(data.instructorUid ?? ''),
+    instructorName: String(data.instructorName ?? ''),
+    createdAt: toDate(data.createdAt),
+    updatedAt: toDate(data.updatedAt),
+  };
+}
+
+export async function listCourseStudentFeedback(
+  courseId: string
+): Promise<StudentFeedbackRecord[]> {
+  const path = `courses/${courseId}/studentFeedback`;
+  try {
+    const snap = await getDocs(
+      query(collection(db, 'courses', courseId, 'studentFeedback'), limit(150))
+    );
+    return snap.docs
+      .map((d) => mapStudentFeedback(d.id, d.data(), courseId))
+      .sort((a, b) => (b.updatedAt?.getTime() ?? 0) - (a.updatedAt?.getTime() ?? 0));
+  } catch {
+    return [];
+  }
+}
+
+export async function getMyCourseStudentFeedback(
+  courseId: string,
+  studentUid: string
+): Promise<StudentFeedbackRecord | null> {
+  if (!courseId || !studentUid) return null;
+  try {
+    const snap = await getDoc(doc(db, 'courses', courseId, 'studentFeedback', studentUid));
+    if (!snap.exists()) return null;
+    return mapStudentFeedback(snap.id, snap.data(), courseId);
+  } catch {
+    return null;
+  }
+}
+
+export async function getCourseInstructorProfile(
+  courseId: string
+): Promise<CourseInstructorProfileRecord | null> {
+  if (!courseId) return null;
+  try {
+    const snap = await getDoc(doc(db, 'courses', courseId, 'instructorProfile', 'current'));
+    if (!snap.exists()) return null;
+    const data = snap.data();
+    const name = String(data.instructorName ?? '').trim();
+    if (!name) return null;
+    return {
+      courseId: String(data.courseId ?? courseId),
+      instructorName: name,
+      instructorTitle:
+        typeof data.instructorTitle === 'string' && data.instructorTitle.trim()
+          ? data.instructorTitle.trim()
+          : undefined,
+      instructorBio:
+        typeof data.instructorBio === 'string' && data.instructorBio.trim()
+          ? data.instructorBio.trim()
+          : undefined,
+      createdAt: toDate(data.createdAt),
+      updatedAt: toDate(data.updatedAt),
+    };
+  } catch {
+    return null;
   }
 }

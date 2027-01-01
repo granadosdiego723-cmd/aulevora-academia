@@ -55,8 +55,8 @@ export function Footer({ onNavigate, onSelectSchool, onOpenLegalDoc }: FooterPro
               Aprende. Crea. Transforma.
             </p>
             <p className="text-sm text-[#C4CAD4] leading-relaxed max-w-md">
-              Academia digital con {COURSES.length} cursos oficiales en modalidad <strong className="text-[#FFFFFF]">100 % asíncrona</strong>:
-              sin clases en vivo ni horarios fijos. Aprende a tu propio ritmo desde cualquier dispositivo.
+              Academia digital con {COURSES.length} cursos oficiales <strong className="text-[#FFFFFF]">100 % a tu ritmo</strong>:
+              con clases en vivo opcionales y sin horarios obligatorios. Aprende desde cualquier dispositivo.
             </p>
               <a
                 href={waUrl}

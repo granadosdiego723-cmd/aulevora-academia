@@ -27,7 +27,10 @@ service cloud.firestore {
       return isVerifiedUser()
         && !isSuperAdmin()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['INSTRUCTOR', 'docente']
+        && (
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'INSTRUCTOR'
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'docente'
+        )
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'active';
     }
 
@@ -41,6 +44,7 @@ service cloud.firestore {
           || (
             'assignedCourses' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data
             && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.assignedCourses is list
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.assignedCourses.size() <= 30
             && courseId in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.assignedCourses
           )
         );
@@ -124,15 +128,15 @@ service cloud.firestore {
 
     function isValidUserProfile(data) {
       return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'status', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'role', 'assignedCourses', 'status', 'acceptedInviteId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'role', 'status', 'acceptedInviteId', 'assignedCourses', 'createdAt', 'updatedAt'])
         && isValidId(data.uid)
         && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
         && isValidEmail(data.email)
         && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
         && data.role is string && data.role in ['SUPER_ADMIN', 'INSTRUCTOR', 'docente', 'STUDENT']
-        && (!('assignedCourses' in data) || (data.assignedCourses is list && data.assignedCourses.size() <= 50))
         && data.status is string && data.status in ['active', 'suspended']
         && (!('acceptedInviteId' in data) || isValidId(data.acceptedInviteId))
+        && (!('assignedCourses' in data) || (data.assignedCourses is list && data.assignedCourses.size() <= 30 && (data.assignedCourses.size() == 0 || data.assignedCourses[0] is string)))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -273,7 +277,7 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'courseId', 'courseTitle', 'instructorUid', 'instructorName',
-          'title', 'summary', 'resourceType', 'resourceUrl', 'createdAt', 'updatedAt'
+          'title', 'summary', 'resourceType', 'resourceUrl', 'pinned', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
         && data.courseTitle is string && data.courseTitle.size() >= 3 && data.courseTitle.size() <= 140
@@ -283,6 +287,7 @@ service cloud.firestore {
         && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 1200
         && data.resourceType is string && data.resourceType in ['Guía de sesión', 'Ejercicio práctico', 'Aviso académico']
         && isSafeOptionalHttpsUrl(data, 'resourceUrl')
+        && (!('pinned' in data) || data.pinned is bool)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -372,7 +377,7 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'courseId', 'courseTitle', 'title', 'sessionType', 'scheduledDate',
-          'startTime', 'durationMinutes', 'meetingUrl', 'notes', 'status',
+          'startTime', 'durationMinutes', 'meetingUrl', 'recordingUrl', 'notes', 'status',
           'instructorUid', 'instructorName', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
@@ -383,10 +388,43 @@ service cloud.firestore {
         && data.startTime is string && data.startTime.size() >= 4 && data.startTime.size() <= 16
         && data.durationMinutes is number && data.durationMinutes >= 15 && data.durationMinutes <= 480
         && isSafeOptionalHttpsUrl(data, 'meetingUrl')
+        && isSafeOptionalHttpsUrl(data, 'recordingUrl')
         && (!('notes' in data) || (data.notes is string && data.notes.size() <= 600))
         && data.status is string && data.status in ['scheduled', 'live', 'completed', 'cancelled']
         && isValidId(data.instructorUid)
         && data.instructorName is string && data.instructorName.size() >= 1 && data.instructorName.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudentFeedback(data) {
+      return data.keys().hasAll([
+          'courseId', 'studentUid', 'studentName', 'message',
+          'instructorUid', 'instructorName', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'courseId', 'studentUid', 'studentName', 'message',
+          'instructorUid', 'instructorName', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
+        && isValidId(data.studentUid)
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
+        && data.message is string && data.message.size() >= 3 && data.message.size() <= 1000
+        && isValidId(data.instructorUid)
+        && data.instructorName is string && data.instructorName.size() >= 1 && data.instructorName.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCourseInstructorProfile(data) {
+      return data.keys().hasAll(['courseId', 'instructorName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'courseId', 'instructorName', 'instructorTitle', 'instructorBio', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
+        && data.instructorName is string && data.instructorName.size() >= 2 && data.instructorName.size() <= 180
+        && (!('instructorTitle' in data) || (data.instructorTitle is string && data.instructorTitle.size() <= 120))
+        && (!('instructorBio' in data) || (data.instructorBio is string && data.instructorBio.size() <= 400))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -1302,7 +1340,7 @@ service cloud.firestore {
           && (
             userId == request.auth.uid
             || isSuperAdmin()
-            || (resource != null && 'catalogCourseId' in existing() && isActiveInstructorForCourse(existing().catalogCourseId))
+            || isActiveInstructorForCourse(existing().catalogCourseId)
           );
         allow list: if isSignedIn()
           && isValidId(userId)
@@ -1469,12 +1507,12 @@ service cloud.firestore {
           && incoming().instructorUid == existing().instructorUid
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'summary', 'resourceType', 'resourceUrl', 'updatedAt'])
-          && (isSuperAdmin() || (isActiveInstructorForCourse(courseId) && existing().instructorUid == request.auth.uid));
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'summary', 'resourceType', 'resourceUrl', 'pinned', 'updatedAt'])
+          && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
         allow delete: if isVerifiedUser()
           && isValidId(courseId)
           && isValidId(resourceId)
-          && (isSuperAdmin() || (isActiveInstructorForCourse(courseId) && existing().instructorUid == request.auth.uid));
+          && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
       }
 
       // 2c. Course Modules & Lessons
@@ -1604,11 +1642,78 @@ service cloud.firestore {
           && incoming().instructorUid == existing().instructorUid
           && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'sessionType', 'scheduledDate', 'startTime', 'durationMinutes', 'meetingUrl', 'notes', 'status', 'updatedAt'])
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'sessionType', 'scheduledDate', 'startTime', 'durationMinutes', 'meetingUrl', 'recordingUrl', 'notes', 'status', 'updatedAt'])
           && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
         allow delete: if isVerifiedUser()
           && isValidId(courseId)
           && isValidId(sessionId)
+          && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
+      }
+
+      // 2g. Personalized Human Student Feedback (1:1 instructor accompaniment per course & student)
+      match /studentFeedback/{studentUid} {
+        allow get: if isSignedIn()
+          && isValidId(courseId)
+          && isValidId(studentUid)
+          && (
+            isSuperAdmin()
+            || isActiveInstructorForCourse(courseId)
+            || (isAuthorizedStudentForCourse(courseId) && request.auth.uid == studentUid)
+          );
+        allow list: if isSignedIn()
+          && isValidId(courseId)
+          && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
+        allow create: if isVerifiedUser()
+          && isValidId(courseId)
+          && isValidId(studentUid)
+          && isValidStudentFeedback(incoming())
+          && incoming().courseId == courseId
+          && incoming().studentUid == studentUid
+          && incoming().instructorUid == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
+        allow update: if isVerifiedUser()
+          && isValidId(courseId)
+          && isValidId(studentUid)
+          && isValidStudentFeedback(incoming())
+          && incoming().courseId == existing().courseId
+          && incoming().studentUid == existing().studentUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().instructorUid == request.auth.uid
+          && incoming().diff(existing()).affectedKeys().hasOnly(['studentName', 'message', 'instructorUid', 'instructorName', 'updatedAt'])
+          && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
+        allow delete: if isVerifiedUser()
+          && isValidId(courseId)
+          && isValidId(studentUid)
+          && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
+      }
+
+      // 2h. Public Course Instructor Display Profile (zero PII, single document 'current')
+      match /instructorProfile/{profileId} {
+        allow get: if isValidId(courseId) && profileId == 'current';
+        allow list: if false;
+        allow create: if isVerifiedUser()
+          && isValidId(courseId)
+          && profileId == 'current'
+          && isValidCourseInstructorProfile(incoming())
+          && incoming().courseId == courseId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
+        allow update: if isVerifiedUser()
+          && isValidId(courseId)
+          && profileId == 'current'
+          && isValidCourseInstructorProfile(incoming())
+          && incoming().courseId == existing().courseId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['instructorName', 'instructorTitle', 'instructorBio', 'updatedAt'])
+          && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
+        allow delete: if isVerifiedUser()
+          && isValidId(courseId)
+          && profileId == 'current'
           && (isSuperAdmin() || isActiveInstructorForCourse(courseId));
       }
     }
@@ -1627,7 +1732,7 @@ service cloud.firestore {
         && isValidInstructorAssignment(incoming())
         && assignmentId == (incoming().instructorUid + '_' + incoming().courseId)
         && exists(/databases/$(database)/documents/users/$(incoming().instructorUid))
-        && get(/databases/$(database)/documents/users/$(incoming().instructorUid)).data.role == 'INSTRUCTOR'
+        && get(/databases/$(database)/documents/users/$(incoming().instructorUid)).data.role in ['INSTRUCTOR', 'docente']
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isSuperAdmin()
@@ -2140,203 +2245,6 @@ service cloud.firestore {
           'revokedBy', 'revokedAt', 'updatedAt'
         ]);
       allow delete: if false;
-    }
-
-    // =========================================================================
-    // 11. ACOMPAÑAMIENTO DOCENTE Y CLASES EN VIVO OPCIONALES (100% AUTOGESTIVO)
-    // =========================================================================
-
-    function isValidCourseAnnouncement(data) {
-      return data.keys().hasAll([
-          'courseId', 'title', 'message', 'resourceUrl', 'pinned',
-          'authorUid', 'authorName', 'createdAt', 'updatedAt'
-        ])
-        && data.keys().hasOnly([
-          'courseId', 'title', 'message', 'resourceUrl', 'pinned',
-          'attachmentId', 'attachmentUrl', 'attachmentName', 'attachmentType',
-          'authorUid', 'authorName', 'createdAt', 'updatedAt'
-        ])
-        && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
-        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
-        && data.message is string && data.message.size() >= 5 && data.message.size() <= 1500
-        && isSafeOptionalHttpsUrl(data, 'resourceUrl')
-        && isSafeOptionalHttpsUrl(data, 'attachmentUrl')
-        && (!('attachmentId' in data) || (data.attachmentId is string && data.attachmentId.size() <= 128))
-        && (!('attachmentName' in data) || (data.attachmentName is string && data.attachmentName.size() <= 180))
-        && (!('attachmentType' in data) || (data.attachmentType is string && data.attachmentType in ['', 'pdf', 'image']))
-        && data.pinned is bool
-        && isValidId(data.authorUid)
-        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 120
-        && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
-    }
-
-    function isValidCourseAttachment(data) {
-      return data.keys().hasAll([
-          'courseId', 'uploaderUid', 'fileName', 'mimeType', 'attachmentType',
-          'dataBase64', 'sizeBytes', 'createdAt'
-        ])
-        && data.keys().hasOnly([
-          'courseId', 'uploaderUid', 'fileName', 'mimeType', 'attachmentType',
-          'dataBase64', 'sizeBytes', 'createdAt'
-        ])
-        && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
-        && isValidId(data.uploaderUid)
-        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 180
-        && data.mimeType is string && data.mimeType in ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
-        && data.attachmentType is string && data.attachmentType in ['pdf', 'image']
-        && data.dataBase64 is string && data.dataBase64.size() >= 10 && data.dataBase64.size() <= 960000
-        && data.sizeBytes is int && data.sizeBytes > 0 && data.sizeBytes <= 720000
-        && data.createdAt is timestamp;
-    }
-
-    function isValidOptionalLiveSession(data) {
-      return data.keys().hasAll([
-          'courseId', 'title', 'description', 'scheduledDate', 'startTime',
-          'meetingUrl', 'status', 'recordingUrl', 'instructorUid', 'instructorName',
-          'createdAt', 'updatedAt'
-        ])
-        && data.keys().hasOnly([
-          'courseId', 'title', 'description', 'scheduledDate', 'startTime',
-          'meetingUrl', 'status', 'recordingUrl', 'instructorUid', 'instructorName',
-          'createdAt', 'updatedAt'
-        ])
-        && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
-        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
-        && data.description is string && data.description.size() <= 600
-        && data.scheduledDate is string && data.scheduledDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
-        && data.startTime is string && data.startTime.matches('^\\d{2}:\\d{2}$')
-        && data.meetingUrl is string && data.meetingUrl.size() <= 500 && data.meetingUrl.matches('^https://[^\\s]+$')
-        && data.status is string && data.status in ['programada', 'en_vivo', 'finalizada']
-        && isSafeOptionalHttpsUrl(data, 'recordingUrl')
-        && isValidId(data.instructorUid)
-        && data.instructorName is string && data.instructorName.size() >= 1 && data.instructorName.size() <= 120
-        && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
-    }
-
-    function isValidStudentFeedback(data) {
-      return data.keys().hasAll([
-          'courseId', 'studentUid', 'studentName', 'message',
-          'instructorUid', 'instructorName', 'createdAt', 'updatedAt'
-        ])
-        && data.keys().hasOnly([
-          'courseId', 'studentUid', 'studentName', 'message',
-          'instructorUid', 'instructorName', 'createdAt', 'updatedAt'
-        ])
-        && isValidId(data.courseId) && data.courseId.size() >= 2 && data.courseId.size() <= 80
-        && isValidId(data.studentUid)
-        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 120
-        && data.message is string && data.message.size() >= 3 && data.message.size() <= 1200
-        && isValidId(data.instructorUid)
-        && data.instructorName is string && data.instructorName.size() >= 1 && data.instructorName.size() <= 120
-        && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
-    }
-
-    match /courseAnnouncements/{announcementId} {
-      allow get, list: if isSignedIn();
-      allow create: if isVerifiedUser()
-        && isValidId(announcementId)
-        && isValidCourseAnnouncement(incoming())
-        && incoming().authorUid == request.auth.uid
-        && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time
-        && (isSuperAdmin() || isActiveInstructorForCourse(incoming().courseId));
-      allow update: if isVerifiedUser()
-        && isValidId(announcementId)
-        && isValidCourseAnnouncement(incoming())
-        && incoming().courseId == existing().courseId
-        && incoming().authorUid == existing().authorUid
-        && incoming().createdAt == existing().createdAt
-        && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'title', 'message', 'resourceUrl', 'pinned',
-          'attachmentId', 'attachmentUrl', 'attachmentName', 'attachmentType', 'updatedAt'
-        ])
-        && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
-      allow delete: if isVerifiedUser()
-        && isValidId(announcementId)
-        && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
-    }
-
-    match /courseAttachments/{attachmentId} {
-      allow get: if isSignedIn() && isValidId(attachmentId);
-      allow list: if false;
-      allow create: if isVerifiedUser()
-        && isValidId(attachmentId)
-        && isValidCourseAttachment(incoming())
-        && incoming().uploaderUid == request.auth.uid
-        && incoming().createdAt == request.time
-        && (isSuperAdmin() || isActiveInstructorForCourse(incoming().courseId));
-      allow update: if false;
-      allow delete: if isVerifiedUser()
-        && isValidId(attachmentId)
-        && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
-    }
-
-    match /liveSessions/{sessionId} {
-      allow get, list: if isSignedIn();
-      allow create: if isVerifiedUser()
-        && isValidId(sessionId)
-        && isValidOptionalLiveSession(incoming())
-        && incoming().instructorUid == request.auth.uid
-        && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time
-        && (isSuperAdmin() || isActiveInstructorForCourse(incoming().courseId));
-      allow update: if isVerifiedUser()
-        && isValidId(sessionId)
-        && isValidOptionalLiveSession(incoming())
-        && incoming().courseId == existing().courseId
-        && incoming().instructorUid == existing().instructorUid
-        && incoming().createdAt == existing().createdAt
-        && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'title', 'description', 'scheduledDate', 'startTime',
-          'meetingUrl', 'status', 'recordingUrl', 'updatedAt'
-        ])
-        && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
-      allow delete: if isVerifiedUser()
-        && isValidId(sessionId)
-        && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
-    }
-
-    match /studentFeedback/{feedbackId} {
-      allow get: if isSignedIn()
-        && isValidCompoundId(feedbackId)
-        && (
-          isSuperAdmin()
-          || (resource != null && existing().studentUid == request.auth.uid)
-          || (resource != null && isActiveInstructorForCourse(existing().courseId))
-        );
-      allow list: if isSignedIn()
-        && (
-          isSuperAdmin()
-          || existing().studentUid == request.auth.uid
-          || isInstructor()
-        );
-      allow create: if isVerifiedUser()
-        && isValidCompoundId(feedbackId)
-        && feedbackId == incoming().courseId + '_' + incoming().studentUid
-        && isValidStudentFeedback(incoming())
-        && incoming().instructorUid == request.auth.uid
-        && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time
-        && (isSuperAdmin() || isActiveInstructorForCourse(incoming().courseId));
-      allow update: if isVerifiedUser()
-        && isValidCompoundId(feedbackId)
-        && isValidStudentFeedback(incoming())
-        && incoming().courseId == existing().courseId
-        && incoming().studentUid == existing().studentUid
-        && incoming().createdAt == existing().createdAt
-        && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'message', 'instructorUid', 'instructorName', 'updatedAt'
-        ])
-        && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
-      allow delete: if isVerifiedUser()
-        && isValidCompoundId(feedbackId)
-        && (isSuperAdmin() || isActiveInstructorForCourse(existing().courseId));
     }
   }
 }

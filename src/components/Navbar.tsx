@@ -24,7 +24,7 @@ const PRIMARY_LINKS: Array<{ route: PageRoute; label: string }> = [
 const PORTAL_CTA: Record<PortalRoute, { route: PortalRoute; label: string }> = {
   control: { route: 'control', label: 'AULEVORA CONTROL' },
   admin: { route: 'admin', label: 'AULEVORA ADMIN' },
-  faculty: { route: 'docente' as PortalRoute, label: 'PANEL DOCENTE' },
+  faculty: { route: 'faculty', label: 'PANEL DOCENTE' },
   campus: { route: 'campus', label: 'MI CAMPUS' },
 };
 
@@ -104,9 +104,9 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
           {user && rbacSession?.role === 'SUPER_ADMIN' && (
             <button
               type="button"
-              onClick={() => handleNav('docente')}
+              onClick={() => handleNav('faculty')}
               className={`hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                currentRoute === 'docente' || currentRoute === 'faculty'
+                currentRoute === 'faculty'
                   ? 'bg-[#1D4ED8]/30 text-[#FFFFFF] border border-[#60A5FA]'
                   : 'nexus-btn-secondary text-[#93C5FD]'
               }`}
@@ -190,16 +190,6 @@ export function Navbar({ currentRoute, onNavigate }: NavbarProps) {
               <div className="my-2 border-t border-[#243049] pt-3 space-y-2">
                 {user && rbacSession ? (
                   <>
-                    {rbacSession.role === 'SUPER_ADMIN' && (
-                      <button
-                        type="button"
-                        onClick={() => handleNav('docente')}
-                        className="w-full flex items-center gap-2 text-left px-3.5 py-3 rounded-xl text-base font-semibold text-[#FFFFFF] bg-[#1D4ED8]/25 border border-[#60A5FA]/45 min-h-[44px]"
-                      >
-                        <GraduationCap className="w-4 h-4 text-[#60A5FA]" />
-                        Panel Docente (Clases en vivo y avisos)
-                      </button>
-                    )}
                     {rbacSession.role === 'SUPER_ADMIN' && (
                       <button
                         type="button"

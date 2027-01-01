@@ -1,14 +1,20 @@
 import crypto from 'node:crypto';
 import type { Express } from 'express';
 import { getCourseById } from '../data/academyData.ts';
+import { getBridgeByCatalogCourseId } from '../data/collectionBridge.ts';
 import type { AuditActionType } from '../types/academy.ts';
 import {
   firestoreDocName,
   firestoreRestCommit,
   firestoreRestDelete,
   firestoreRestGet,
+  firestoreRestList,
   makeAuditLogWrite,
+  readFsMapNumber,
+  readFsNumber,
   readFsString,
+  readFsStringArray,
+  readFsTimestamp,
   requireAuth,
   requireRoles,
   toFsNumber,
@@ -79,7 +85,10 @@ async function verifyInstructorOwnsCourse(
     `instructorAssignments/${rbac.uid}_${courseId}`,
     rbac.bearerToken
   );
-  return Boolean(assignment && readFsString(assignment, 'status') === 'active');
+  if (assignment && readFsString(assignment, 'status') === 'active') return true;
+  const userDoc = await firestoreRestGet(`users/${rbac.uid}`, rbac.bearerToken);
+  const assignedCourses = readFsStringArray(userDoc, 'assignedCourses');
+  return assignedCourses.includes(courseId);
 }
 
 function sanitizeOptionalHttpsUrl(raw: unknown): { ok: boolean; value: string } {
@@ -1450,6 +1459,7 @@ export function registerSprint4Routes(app: Express): void {
           typeof req.body?.startTime === 'string' ? req.body.startTime.trim().slice(0, 16) : '';
         const durationMinutes = Number(req.body?.durationMinutes ?? 60);
         const meetingCheck = sanitizeOptionalHttpsUrl(req.body?.meetingUrl);
+        const recordingCheck = sanitizeOptionalHttpsUrl(req.body?.recordingUrl);
         const notes = typeof req.body?.notes === 'string' ? req.body.notes.trim().slice(0, 600) : '';
         const status = typeof req.body?.status === 'string' ? req.body.status.trim() : 'scheduled';
 
@@ -1472,6 +1482,12 @@ export function registerSprint4Routes(app: Express): void {
         if (!meetingCheck.ok) {
           res.status(400).json({
             error: 'El enlace de sesión LIVE debe comenzar con https://.',
+          });
+          return;
+        }
+        if (!recordingCheck.ok) {
+          res.status(400).json({
+            error: 'El enlace de grabación debe comenzar con https://.',
           });
           return;
         }
@@ -1526,6 +1542,7 @@ export function registerSprint4Routes(app: Express): void {
                     startTime: toFsString(startTime),
                     durationMinutes: toFsNumber(Math.round(durationMinutes)),
                     meetingUrl: toFsString(meetingCheck.value),
+                    recordingUrl: toFsString(recordingCheck.value),
                     notes: toFsString(notes),
                     status: toFsString(status),
                   },
@@ -1538,6 +1555,7 @@ export function registerSprint4Routes(app: Express): void {
                     'startTime',
                     'durationMinutes',
                     'meetingUrl',
+                    'recordingUrl',
                     'notes',
                     'status',
                   ],
@@ -1559,6 +1577,7 @@ export function registerSprint4Routes(app: Express): void {
                     startTime: toFsString(startTime),
                     durationMinutes: toFsNumber(Math.round(durationMinutes)),
                     meetingUrl: toFsString(meetingCheck.value),
+                    recordingUrl: toFsString(recordingCheck.value),
                     notes: toFsString(notes),
                     status: toFsString(status),
                     instructorUid: toFsString(rbac.uid),
@@ -1607,6 +1626,469 @@ export function registerSprint4Routes(app: Express): void {
       } catch (err) {
         res.status(500).json({
           error: err instanceof Error ? err.message : 'Error eliminando sesión.',
+        });
+      }
+    }
+  );
+
+  // =========================================================================
+  // 5. HUMAN ACCOMPANIMENT — PERSONALIZED STUDENT FEEDBACK & PROGRESS SUMMARY
+  // =========================================================================
+  app.get(
+    '/api/faculty/course-students/:courseId',
+    requireAuth,
+    requireRoles('INSTRUCTOR', 'SUPER_ADMIN'),
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const courseId = String(req.params.courseId || '').trim();
+        if (!SAFE_ID_REGEX.test(courseId)) {
+          res.status(400).json({ error: 'Curso inválido.' });
+          return;
+        }
+        if (!(await verifyInstructorOwnsCourse(rbac, courseId))) {
+          res.status(403).json({ error: 'Sin asignación activa en este curso.' });
+          return;
+        }
+
+        const bridge = getBridgeByCatalogCourseId(courseId);
+        const collectionCode = bridge?.collectionCode ?? null;
+        const [rosterDocs, feedbackDocs] = await Promise.all([
+          firestoreRestList(`courses/${courseId}/authorizations`, rbac.bearerToken, 150).catch(
+            () => []
+          ),
+          firestoreRestList(`courses/${courseId}/studentFeedback`, rbac.bearerToken, 150).catch(
+            () => []
+          ),
+        ]);
+
+        const feedbackByUid = new Map<
+          string,
+          { message: string; instructorName: string; updatedAt: string | null }
+        >();
+        for (const doc of feedbackDocs) {
+          const sUid = readFsString(doc, 'studentUid');
+          if (!sUid) continue;
+          feedbackByUid.set(sUid, {
+            message: readFsString(doc, 'message') ?? '',
+            instructorName: readFsString(doc, 'instructorName') ?? 'Docente',
+            updatedAt: readFsTimestamp(doc, 'updatedAt'),
+          });
+        }
+
+        const students = await Promise.all(
+          rosterDocs.map(async (authDoc) => {
+            const studentUid = readFsString(authDoc, 'studentUid') ?? '';
+            const studentName = readFsString(authDoc, 'studentName') || 'Estudiante';
+            const status = readFsString(authDoc, 'status') === 'revoked' ? 'revoked' : 'active';
+            const source = readFsString(authDoc, 'source') || 'direct';
+            const authorizedAt = readFsTimestamp(authDoc, 'createdAt');
+
+            let progressPercent = 0;
+            let completedModulesCount = 0;
+            let finalQuizScore: number | null = null;
+            let lastActivityAt: string | null = authorizedAt;
+
+            if (collectionCode && studentUid && SAFE_ID_REGEX.test(studentUid)) {
+              const progDoc = await firestoreRestGet(
+                `users/${studentUid}/courseProgress/${collectionCode}`,
+                rbac.bearerToken
+              ).catch(() => null);
+              if (progDoc) {
+                progressPercent = Math.round(readFsNumber(progDoc, 'progressPercent') || 0);
+                completedModulesCount = readFsStringArray(progDoc, 'completedModules').length;
+                finalQuizScore = readFsMapNumber(progDoc, 'quizScores', 'EXAMEN_FINAL');
+                lastActivityAt = readFsTimestamp(progDoc, 'updatedAt') ?? lastActivityAt;
+              }
+            }
+
+            return {
+              studentUid,
+              studentName,
+              status,
+              source,
+              authorizedAt,
+              progressPercent,
+              completedModulesCount,
+              totalModules: 6,
+              finalQuizScore,
+              lastActivityAt,
+              feedback: studentUid ? feedbackByUid.get(studentUid) ?? null : null,
+            };
+          })
+        );
+
+        students.sort((a, b) => a.studentName.localeCompare(b.studentName));
+        res.json({ ok: true, students });
+      } catch (err) {
+        res.status(500).json({
+          error:
+            err instanceof Error
+              ? err.message
+              : 'Error consultando el seguimiento de estudiantes del curso.',
+        });
+      }
+    }
+  );
+
+  app.post(
+    '/api/faculty/student-feedback',
+    requireAuth,
+    requireRoles('INSTRUCTOR', 'SUPER_ADMIN'),
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const courseId = typeof req.body?.courseId === 'string' ? req.body.courseId.trim() : '';
+        const studentUid =
+          typeof req.body?.studentUid === 'string' ? req.body.studentUid.trim() : '';
+        const studentNameInput =
+          typeof req.body?.studentName === 'string'
+            ? req.body.studentName.trim().slice(0, 120)
+            : '';
+        const message =
+          typeof req.body?.message === 'string' ? req.body.message.trim().slice(0, 1000) : '';
+
+        if (!SAFE_ID_REGEX.test(courseId) || !SAFE_ID_REGEX.test(studentUid)) {
+          res.status(400).json({ error: 'Identificadores de curso o estudiante inválidos.' });
+          return;
+        }
+        if (message.length < 3) {
+          res.status(400).json({
+            error: 'Escribe un mensaje de acompañamiento de al menos 3 caracteres.',
+          });
+          return;
+        }
+        if (!(await verifyInstructorOwnsCourse(rbac, courseId))) {
+          res.status(403).json({ error: 'Sin asignación activa en este curso.' });
+          return;
+        }
+
+        const [rosterDoc, existing] = await Promise.all([
+          firestoreRestGet(`courses/${courseId}/authorizations/${studentUid}`, rbac.bearerToken),
+          firestoreRestGet(`courses/${courseId}/studentFeedback/${studentUid}`, rbac.bearerToken),
+        ]);
+        const resolvedStudentName =
+          studentNameInput ||
+          (rosterDoc ? readFsString(rosterDoc, 'studentName') : '') ||
+          'Estudiante';
+
+        const writes: FirestoreCommitWrite[] = existing
+          ? [
+              {
+                currentDocument: { exists: true },
+                update: {
+                  name: firestoreDocName(`courses/${courseId}/studentFeedback/${studentUid}`),
+                  fields: {
+                    studentName: toFsString(resolvedStudentName.slice(0, 120)),
+                    message: toFsString(message),
+                    instructorUid: toFsString(rbac.uid),
+                    instructorName: toFsString(rbac.displayName.slice(0, 120)),
+                  },
+                },
+                updateMask: {
+                  fieldPaths: ['studentName', 'message', 'instructorUid', 'instructorName'],
+                },
+                updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+              },
+            ]
+          : [
+              {
+                currentDocument: { exists: false },
+                update: {
+                  name: firestoreDocName(`courses/${courseId}/studentFeedback/${studentUid}`),
+                  fields: {
+                    courseId: toFsString(courseId),
+                    studentUid: toFsString(studentUid),
+                    studentName: toFsString(resolvedStudentName.slice(0, 120)),
+                    message: toFsString(message),
+                    instructorUid: toFsString(rbac.uid),
+                    instructorName: toFsString(rbac.displayName.slice(0, 120)),
+                  },
+                },
+                updateTransforms: [
+                  { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+                  { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+                ],
+              },
+            ];
+
+        await firestoreRestCommit(writes, rbac.bearerToken);
+        res.json({ ok: true, id: studentUid });
+      } catch (err) {
+        res.status(500).json({
+          error:
+            err instanceof Error
+              ? err.message
+              : 'Error guardando retroalimentación personalizada.',
+        });
+      }
+    }
+  );
+
+  app.delete(
+    '/api/faculty/student-feedback/:courseId/:studentUid',
+    requireAuth,
+    requireRoles('INSTRUCTOR', 'SUPER_ADMIN'),
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const courseId = String(req.params.courseId || '').trim();
+        const studentUid = String(req.params.studentUid || '').trim();
+        if (!SAFE_ID_REGEX.test(courseId) || !SAFE_ID_REGEX.test(studentUid)) {
+          res.status(400).json({ error: 'Identificadores inválidos.' });
+          return;
+        }
+        if (!(await verifyInstructorOwnsCourse(rbac, courseId))) {
+          res.status(403).json({ error: 'Sin asignación activa en este curso.' });
+          return;
+        }
+        await firestoreRestDelete(
+          `courses/${courseId}/studentFeedback/${studentUid}`,
+          rbac.bearerToken
+        );
+        res.json({ ok: true });
+      } catch (err) {
+        res.status(500).json({
+          error:
+            err instanceof Error ? err.message : 'Error eliminando retroalimentación.',
+        });
+      }
+    }
+  );
+
+  app.post(
+    '/api/faculty/course-instructor',
+    requireAuth,
+    requireRoles('INSTRUCTOR', 'SUPER_ADMIN'),
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const courseId = typeof req.body?.courseId === 'string' ? req.body.courseId.trim() : '';
+        const instructorName =
+          typeof req.body?.instructorName === 'string'
+            ? req.body.instructorName.trim().slice(0, 180)
+            : '';
+        const instructorTitle =
+          typeof req.body?.instructorTitle === 'string'
+            ? req.body.instructorTitle.trim().slice(0, 120)
+            : '';
+        const instructorBio =
+          typeof req.body?.instructorBio === 'string'
+            ? req.body.instructorBio.trim().slice(0, 400)
+            : '';
+
+        if (!SAFE_ID_REGEX.test(courseId) || courseId.length < 2 || courseId.length > 80) {
+          res.status(400).json({ error: 'Identificador de curso inválido.' });
+          return;
+        }
+        if (instructorName.length < 2) {
+          res.status(400).json({
+            error: 'Escribe el nombre completo del maestro (mínimo 2 caracteres).',
+          });
+          return;
+        }
+        if (!(await verifyInstructorOwnsCourse(rbac, courseId))) {
+          res.status(403).json({ error: 'Sin asignación activa en este curso.' });
+          return;
+        }
+
+        const docPath = `courses/${courseId}/instructorProfile/current`;
+        const existing = await firestoreRestGet(docPath, rbac.bearerToken);
+
+        const writes: FirestoreCommitWrite[] = existing
+          ? [
+              {
+                currentDocument: { exists: true },
+                update: {
+                  name: firestoreDocName(docPath),
+                  fields: {
+                    instructorName: toFsString(instructorName),
+                    instructorTitle: toFsString(instructorTitle),
+                    instructorBio: toFsString(instructorBio),
+                  },
+                },
+                updateMask: {
+                  fieldPaths: ['instructorName', 'instructorTitle', 'instructorBio'],
+                },
+                updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+              },
+            ]
+          : [
+              {
+                currentDocument: { exists: false },
+                update: {
+                  name: firestoreDocName(docPath),
+                  fields: {
+                    courseId: toFsString(courseId),
+                    instructorName: toFsString(instructorName),
+                    instructorTitle: toFsString(instructorTitle),
+                    instructorBio: toFsString(instructorBio),
+                  },
+                },
+                updateTransforms: [
+                  { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+                  { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+                ],
+              },
+            ];
+
+        await firestoreRestCommit(writes, rbac.bearerToken);
+        res.json({ ok: true, courseId, instructorName });
+      } catch (err) {
+        res.status(500).json({
+          error:
+            err instanceof Error
+              ? err.message
+              : 'Error guardando el nombre del maestro del curso.',
+        });
+      }
+    }
+  );
+
+  // Backfill / sync all existing active instructorAssignments & users.assignedCourses into public courses/{courseId}/instructorProfile/current
+  app.post(
+    '/api/admin/sync-course-instructors',
+    requireAuth,
+    requireRoles('SUPER_ADMIN'),
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const forceOverwrite = Boolean(req.body?.forceOverwrite);
+
+        const [assignmentDocs, userDocs, inviteDocs] = await Promise.all([
+          firestoreRestList('instructorAssignments', rbac.bearerToken, 200).catch(() => []),
+          firestoreRestList('users', rbac.bearerToken, 200).catch(() => []),
+          firestoreRestList('instructorInvitations', rbac.bearerToken, 200).catch(() => []),
+        ]);
+
+        // Map email -> specialty from invitations for richer titles
+        const specialtyByEmail = new Map<string, string>();
+        for (const inv of inviteDocs) {
+          const email = (readFsString(inv, 'email') ?? '').trim().toLowerCase();
+          const specialty = (readFsString(inv, 'specialty') ?? '').trim();
+          if (email && specialty) specialtyByEmail.set(email, specialty);
+        }
+
+        // Group active teachers by courseId from BOTH instructorAssignments and users.assignedCourses
+        const teachersByCourse = new Map<
+          string,
+          Array<{ name: string; specialty?: string }>
+        >();
+
+        const addTeacherForCourse = (courseId: string, name: string, email?: string) => {
+          const cleanCourseId = courseId.trim();
+          const cleanName = name.trim();
+          if (!SAFE_ID_REGEX.test(cleanCourseId) || cleanName.length < 2) return;
+          const list = teachersByCourse.get(cleanCourseId) ?? [];
+          if (!list.some((t) => t.name.toLowerCase() === cleanName.toLowerCase())) {
+            const spec = email ? specialtyByEmail.get(email.trim().toLowerCase()) : undefined;
+            list.push({ name: cleanName, specialty: spec });
+            teachersByCourse.set(cleanCourseId, list);
+          }
+        };
+
+        for (const docItem of assignmentDocs) {
+          if (readFsString(docItem, 'status') !== 'active') continue;
+          const courseId = readFsString(docItem, 'courseId') ?? '';
+          const instructorName = readFsString(docItem, 'instructorName') ?? '';
+          const instructorEmail = readFsString(docItem, 'instructorEmail') ?? '';
+          addTeacherForCourse(courseId, instructorName, instructorEmail);
+        }
+
+        for (const userDoc of userDocs) {
+          const roleUpper = (readFsString(userDoc, 'role') ?? '').trim().toUpperCase();
+          const status = (readFsString(userDoc, 'status') ?? 'active').trim();
+          if ((roleUpper !== 'INSTRUCTOR' && roleUpper !== 'DOCENTE') || status !== 'active') {
+            continue;
+          }
+          const displayName = readFsString(userDoc, 'displayName') ?? '';
+          const email = readFsString(userDoc, 'email') ?? '';
+          const assignedCourses = readFsStringArray(userDoc, 'assignedCourses');
+          for (const courseId of assignedCourses) {
+            addTeacherForCourse(courseId, displayName, email);
+          }
+        }
+
+        const writes: FirestoreCommitWrite[] = [];
+        const syncedProfiles: Record<string, { instructorName: string; instructorTitle: string }> =
+          {};
+
+        for (const [courseId, teachers] of teachersByCourse.entries()) {
+          const combinedName = teachers
+            .map((t) => t.name)
+            .join(' · ')
+            .slice(0, 180);
+          const specialties = Array.from(
+            new Set(teachers.map((t) => t.specialty).filter(Boolean) as string[])
+          );
+          const combinedTitle = (
+            specialties.length > 0
+              ? specialties.join(' · ')
+              : teachers.length > 1
+              ? 'Docentes titulares'
+              : 'Docente titular'
+          ).slice(0, 120);
+
+          const docPath = `courses/${courseId}/instructorProfile/current`;
+          const existing = await firestoreRestGet(docPath, rbac.bearerToken);
+
+          if (!existing) {
+            writes.push({
+              currentDocument: { exists: false },
+              update: {
+                name: firestoreDocName(docPath),
+                fields: {
+                  courseId: toFsString(courseId),
+                  instructorName: toFsString(combinedName),
+                  instructorTitle: toFsString(combinedTitle),
+                  instructorBio: toFsString(''),
+                },
+              },
+              updateTransforms: [
+                { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+                { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+              ],
+            });
+            syncedProfiles[courseId] = {
+              instructorName: combinedName,
+              instructorTitle: combinedTitle,
+            };
+          } else if (forceOverwrite) {
+            writes.push({
+              currentDocument: { exists: true },
+              update: {
+                name: firestoreDocName(docPath),
+                fields: {
+                  instructorName: toFsString(combinedName),
+                  instructorTitle: toFsString(combinedTitle),
+                },
+              },
+              updateMask: { fieldPaths: ['instructorName', 'instructorTitle'] },
+              updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+            });
+            syncedProfiles[courseId] = {
+              instructorName: combinedName,
+              instructorTitle: combinedTitle,
+            };
+          }
+        }
+
+        if (writes.length > 0) {
+          await firestoreRestCommit(writes, rbac.bearerToken);
+        }
+
+        res.json({
+          ok: true,
+          syncedCourses: Object.keys(syncedProfiles).length,
+          totalCoursesWithTeachers: teachersByCourse.size,
+          profiles: syncedProfiles,
+        });
+      } catch (err) {
+        res.status(500).json({
+          error:
+            err instanceof Error
+              ? err.message
+              : 'Error sincronizando maestros asignados con los cursos.',
         });
       }
     }

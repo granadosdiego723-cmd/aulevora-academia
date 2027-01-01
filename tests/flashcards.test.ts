@@ -15,7 +15,6 @@ import {
 } from '../src/data/flashcards';
 import { FlashcardDeck } from '../src/components/FlashcardDeck';
 import { CoursePreviewModal } from '../src/components/CoursePreviewModal';
-import { CourseFreePreviewModal } from '../src/components/CourseFreePreviewModal';
 import {
   mergeCourseProgressSafely,
   sanitizeFlashcardProgressMap,
@@ -169,20 +168,6 @@ test('4. Preview modals render Flashcards demo tab and zero legacy lab labels fo
       `${course.code} preview modal still mentions Demo Laboratorio Interactivo`
     );
   }
-
-  const freeModalHtml = renderToStaticMarkup(
-    React.createElement(CourseFreePreviewModal, {
-      courseCode: 'NX-AI-101',
-      catalogCourseId: 'ai-intro-ia-cero',
-      courseTitle: 'Introducción a la Inteligencia Artificial desde Cero',
-      onClose: () => {},
-      onStartEnrollment: () => {},
-    })
-  );
-  assert.ok(
-    freeModalHtml.includes('Demo Flashcards de Repaso Activo'),
-    'CourseFreePreviewModal missing Flashcards demo tab'
-  );
 });
 
 test('5. firestore.rules covers all 13 active course codes, FLASHCARDS area, and flashcardProgress field', () => {

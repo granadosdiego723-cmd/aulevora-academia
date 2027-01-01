@@ -22,11 +22,13 @@ import {
   firestoreRestCommit,
   firestoreRestDelete,
   firestoreRestGet,
+  firestoreRestList,
   getServiceAccountAccessToken,
   hasServiceAccountConfigured,
   isAuthorizedOwnerEmail,
   makeAuditLogWrite,
   readFsString,
+  readFsStringArray,
   requireAuth,
   requireRoles,
   toFsBool,
@@ -263,12 +265,12 @@ async function startServer() {
           "base-uri 'self'",
           "object-src 'none'",
           "frame-ancestors 'none'",
-          "script-src 'self' https://apis.google.com https://accounts.google.com https://www.gstatic.com",
+          "script-src 'self' 'unsafe-inline' https://apis.google.com https://accounts.google.com https://www.gstatic.com https://www.googletagmanager.com",
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
           "font-src 'self' data: https://fonts.gstatic.com",
-          "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com",
-          "connect-src 'self' https://*.googleapis.com https://accounts.google.com https://*.firebaseio.com https://*.firebaseapp.com https://*.web.app https://securetoken.googleapis.com https://identitytoolkit.googleapis.com wss://*.firebaseio.com",
-          "frame-src 'self' https://*.firebaseapp.com https://*.web.app https://accounts.google.com",
+          "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com",
+          "connect-src 'self' https://*.googleapis.com https://accounts.google.com https://*.firebaseio.com https://*.firebaseapp.com https://*.web.app https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com wss://*.firebaseio.com",
+          "frame-src 'self' https://*.firebaseapp.com https://*.web.app https://accounts.google.com https://www.googletagmanager.com",
           "form-action 'self'",
           'upgrade-insecure-requests',
         ].join('; ')
@@ -928,7 +930,7 @@ async function startServer() {
           return;
         }
         const instructorRole = readFsString(instructorDoc, 'role');
-        if (status === 'active' && instructorRole !== 'INSTRUCTOR') {
+        if (status === 'active' && instructorRole !== 'INSTRUCTOR' && instructorRole !== 'docente') {
           res.status(400).json({
             error: 'El usuario debe tener rol INSTRUCTOR antes de asignarle cursos.',
           });
@@ -938,10 +940,11 @@ async function startServer() {
         const instructorName = readFsString(instructorDoc, 'displayName') || 'Docente';
         const instructorEmail = readFsString(instructorDoc, 'email') || '';
         const assignmentId = `${instructorUid}_${course.id}`;
-        const existingAssignment = await firestoreRestGet(
-          `instructorAssignments/${assignmentId}`,
-          rbac.bearerToken
-        );
+        const [existingAssignment, allAssignmentsDocs, existingProfile] = await Promise.all([
+          firestoreRestGet(`instructorAssignments/${assignmentId}`, rbac.bearerToken),
+          firestoreRestList('instructorAssignments', rbac.bearerToken, 200).catch(() => []),
+          firestoreRestGet(`courses/${course.id}/instructorProfile/current`, rbac.bearerToken),
+        ]);
 
         const writes: FirestoreCommitWrite[] = [];
         if (existingAssignment) {
@@ -983,6 +986,58 @@ async function startServer() {
               { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
             ],
           });
+        }
+
+        // Compute combined active teachers for this course so multiple assigned teachers stay visible
+        const activeNames = new Set<string>();
+        for (const docItem of allAssignmentsDocs) {
+          if (readFsString(docItem, 'courseId') !== course.id) continue;
+          const uid = readFsString(docItem, 'instructorUid');
+          if (uid === instructorUid) continue;
+          if (readFsString(docItem, 'status') === 'active') {
+            const name = readFsString(docItem, 'instructorName')?.trim();
+            if (name) activeNames.add(name);
+          }
+        }
+        if (status === 'active') {
+          activeNames.add(instructorName.trim());
+        }
+
+        if (activeNames.size > 0) {
+          const combinedName = Array.from(activeNames).join(' · ').slice(0, 180);
+          const profilePath = `courses/${course.id}/instructorProfile/current`;
+          if (existingProfile) {
+            writes.push({
+              currentDocument: { exists: true },
+              update: {
+                name: firestoreDocName(profilePath),
+                fields: {
+                  instructorName: toFsString(combinedName),
+                },
+              },
+              updateMask: { fieldPaths: ['instructorName'] },
+              updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+            });
+          } else {
+            writes.push({
+              currentDocument: { exists: false },
+              update: {
+                name: firestoreDocName(profilePath),
+                fields: {
+                  courseId: toFsString(course.id),
+                  instructorName: toFsString(combinedName),
+                  instructorTitle: toFsString(
+                    activeNames.size > 1 ? 'Docentes titulares' : 'Docente titular'
+                  ),
+                  instructorBio: toFsString(''),
+                },
+              },
+              updateTransforms: [
+                { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+                { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+              ],
+            });
+          }
         }
 
         writes.push(
@@ -1174,7 +1229,13 @@ async function startServer() {
             `instructorAssignments/${rbac.uid}_${course.id}`,
             rbac.bearerToken
           );
-          if (!assignment || readFsString(assignment, 'status') !== 'active') {
+          let hasAccess = Boolean(assignment && readFsString(assignment, 'status') === 'active');
+          if (!hasAccess) {
+            const userDoc = await firestoreRestGet(`users/${rbac.uid}`, rbac.bearerToken);
+            const assignedCourses = readFsStringArray(userDoc, 'assignedCourses');
+            hasAccess = assignedCourses.includes(course.id);
+          }
+          if (!hasAccess) {
             res.status(403).json({
               error: 'No tienes una asignación docente activa para este curso.',
             });
@@ -1188,9 +1249,10 @@ async function startServer() {
           res.status(400).json({ error: 'El enlace del recurso debe comenzar con https://.' });
           return;
         }
+        const pinned = Boolean(req.body?.pinned);
 
         const resourceId = `res_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
-        const resourceFields: Record<string, ReturnType<typeof toFsString>> = {
+        const resourceFields: Record<string, unknown> = {
           courseId: toFsString(course.id),
           courseTitle: toFsString(course.title),
           instructorUid: toFsString(rbac.uid),
@@ -1198,6 +1260,7 @@ async function startServer() {
           title: toFsString(title),
           summary: toFsString(summary),
           resourceType: toFsString(resourceType),
+          pinned: toFsBool(pinned),
         };
         if (resourceUrlRaw) {
           resourceFields.resourceUrl = toFsString(resourceUrlRaw);
@@ -1208,7 +1271,7 @@ async function startServer() {
             currentDocument: { exists: false },
             update: {
               name: firestoreDocName(`courses/${course.id}/resources/${resourceId}`),
-              fields: resourceFields,
+              fields: resourceFields as Record<string, ReturnType<typeof toFsString>>,
             },
             updateTransforms: [
               { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
@@ -1218,9 +1281,60 @@ async function startServer() {
         ];
 
         await firestoreRestCommit(writes, rbac.bearerToken);
-        res.json({ ok: true, id: resourceId, courseId: course.id });
+        res.json({ ok: true, id: resourceId, courseId: course.id, pinned });
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'Error publicando material docente.';
+        res.status(500).json({ error: msg });
+      }
+    }
+  );
+
+  // 8b. NEXUS FACULTY — Pin / Unpin Course Resource or Announcement
+  app.patch(
+    '/api/faculty/resources/:courseId/:resourceId/pin',
+    requireAuth,
+    requireRoles('INSTRUCTOR', 'SUPER_ADMIN'),
+    async (req: AuthenticatedRequest, res) => {
+      try {
+        const rbac = req.rbac!;
+        const courseId = String(req.params.courseId || '').trim();
+        const resourceId = String(req.params.resourceId || '').trim();
+        const pinned = Boolean(req.body?.pinned);
+        if (!SAFE_ID_REGEX.test(courseId) || !SAFE_ID_REGEX.test(resourceId)) {
+          res.status(400).json({ error: 'Identificadores inválidos.' });
+          return;
+        }
+        if (rbac.role === 'INSTRUCTOR') {
+          const assignment = await firestoreRestGet(
+            `instructorAssignments/${rbac.uid}_${courseId}`,
+            rbac.bearerToken
+          );
+          let hasAccess = Boolean(assignment && readFsString(assignment, 'status') === 'active');
+          if (!hasAccess) {
+            const userDoc = await firestoreRestGet(`users/${rbac.uid}`, rbac.bearerToken);
+            const assignedCourses = readFsStringArray(userDoc, 'assignedCourses');
+            hasAccess = assignedCourses.includes(courseId);
+          }
+          if (!hasAccess) {
+            res.status(403).json({ error: 'No tienes una asignación docente activa para este curso.' });
+            return;
+          }
+        }
+        const writes: FirestoreCommitWrite[] = [
+          {
+            currentDocument: { exists: true },
+            update: {
+              name: firestoreDocName(`courses/${courseId}/resources/${resourceId}`),
+              fields: { pinned: toFsBool(pinned) },
+            },
+            updateMask: { fieldPaths: ['pinned'] },
+            updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+          },
+        ];
+        await firestoreRestCommit(writes, rbac.bearerToken);
+        res.json({ ok: true, id: resourceId, pinned });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Error actualizando aviso fijado.';
         res.status(500).json({ error: msg });
       }
     }

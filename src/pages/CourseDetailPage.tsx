@@ -1,15 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Eye, FileDown, ShoppingBag, Wrench } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Eye, FileDown, GraduationCap, ShoppingBag, Wrench } from 'lucide-react';
 import { getCourseById, getSchoolById } from '../data/academyData';
 import { getBridgeByCatalogCourseId, type CollectionCourseCode } from '../data/collectionBridge';
 import { getProgramProfile, openToolsGuidePdf } from '../data/programProfiles';
 import { SchoolMediaFrame } from '../components/SchoolMediaFrame';
 import { MaskedEditorialHeading, NEXUS_EASE } from '../components/MotionPrimitives';
 import { DisciplineVisualArtwork } from '../components/DisciplineVisualArtwork';
-import { CourseFreePreviewModal } from '../components/CourseFreePreviewModal';
+import { CoursePreviewModal } from '../components/CoursePreviewModal';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { buildCourseWhatsAppMessage, buildWhatsAppUrl } from '../config/aulevoraConfig';
+import { useAuth } from '../context/AuthContext';
+import { getCourseInstructorProfile } from '../services/lmsFirebase';
+import { ensureCourseInstructorsSyncedOnce } from '../services/rbacService';
+import type { CourseInstructorProfileRecord } from '../types/academy';
 
 interface CourseDetailPageProps {
   courseId: string;
@@ -26,9 +30,31 @@ export function CourseDetailPage({
   onAskAssistant,
   onOpenCollectionCourse,
 }: CourseDetailPageProps) {
+  const { rbacSession } = useAuth();
   const course = getCourseById(courseId);
   const [openModule, setOpenModule] = useState<number | null>(0);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [instructorProfile, setInstructorProfile] =
+    useState<CourseInstructorProfileRecord | null>(null);
+
+  useEffect(() => {
+    if (!course?.id) {
+      setInstructorProfile(null);
+      return;
+    }
+    let cancelled = false;
+    const loadProfile = async () => {
+      if (rbacSession?.role === 'SUPER_ADMIN') {
+        await ensureCourseInstructorsSyncedOnce();
+      }
+      const profile = await getCourseInstructorProfile(course.id).catch(() => null);
+      if (!cancelled) setInstructorProfile(profile);
+    };
+    void loadProfile();
+    return () => {
+      cancelled = true;
+    };
+  }, [course?.id, rbacSession?.role]);
 
   if (!course) {
     return (
@@ -85,6 +111,26 @@ export function CourseDetailPage({
               <p className="text-base text-[#9BA3BE] leading-relaxed max-w-[62ch]">
                 {course.description}
               </p>
+
+              {/* Maestro del curso */}
+              <div className="inline-flex flex-wrap items-center gap-3 rounded-xl bg-[#0D1224]/90 hairline-border px-4 py-3 max-w-full">
+                <div className="w-9 h-9 rounded-lg bg-[#16203E] flex items-center justify-center shrink-0">
+                  <GraduationCap className="w-4 h-4 text-[#00E5FF]" />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-mono-tabular text-[10px] uppercase tracking-wider text-[#00E5FF]">
+                    {instructorProfile?.instructorName?.includes(' · ')
+                      ? 'Maestros del curso'
+                      : 'Maestro del curso'}
+                  </p>
+                  <p className="text-sm font-semibold text-[#F4F5FA]">
+                    {instructorProfile?.instructorName || 'Equipo Docente Aulevora'}
+                  </p>
+                  {instructorProfile?.instructorTitle && (
+                    <p className="text-xs text-[#9BA3BE]">{instructorProfile.instructorTitle}</p>
+                  )}
+                </div>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -362,7 +408,7 @@ export function CourseDetailPage({
                 </span>
               </div>
               <p className="text-sm text-[#C4CAD4] leading-relaxed">
-                Modalidad 100 % asíncrona, sin clases en vivo ni horarios fijos. Inicia sesión con Google para pagar mediante enlace oficial y activar tu acceso en AULEVORA CAMPUS.
+                Modalidad 100 % a tu ritmo, con clases en vivo opcionales sin horarios obligatorios. Inicia sesión con Google para pagar mediante enlace oficial y activar tu acceso en AULEVORA CAMPUS.
               </p>
               <button
                 type="button"
@@ -378,12 +424,11 @@ export function CourseDetailPage({
           </aside>
         </section>
       </div>
-      <CourseFreePreviewModal
-        courseCode={previewOpen && collectionBridge ? collectionBridge.collectionCode : null}
-        catalogCourseId={course.id}
-        courseTitle={course.title}
+      <CoursePreviewModal
+        course={previewOpen ? course : null}
         onClose={() => setPreviewOpen(false)}
-        onStartEnrollment={onStartEnrollment}
+        onEnroll={onStartEnrollment}
+        onViewFullDetail={() => setPreviewOpen(false)}
       />
     </div>
   );
