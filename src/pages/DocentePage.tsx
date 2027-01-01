@@ -3,6 +3,8 @@ import {
   Bell,
   CalendarDays,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Edit3,
   ExternalLink,
@@ -18,8 +20,10 @@ import {
   Plus,
   RefreshCw,
   Save,
+  Search,
   Sparkles,
   Trash2,
+  UserCheck,
   Users,
   Video,
   X,
@@ -33,12 +37,14 @@ import {
   deleteOptionalLiveSession,
   getDocenteAccessibleCourseIds,
   listCourseAnnouncements,
+  listCoursesWithDetectedInstructors,
   listCourseStudentsWithProgress,
   listOptionalLiveSessions,
   saveStudentFeedback,
   toggleAnnouncementPin,
   updateOptionalLiveSession,
   type CourseAnnouncementRecord,
+  type CourseGroupDirectoryRow,
   type OptionalLiveSessionRecord,
   type OptionalLiveSessionStatus,
   type StudentTrackingRow,
@@ -89,6 +95,9 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
   const isSuperAdmin = rbacSession?.role === 'SUPER_ADMIN';
 
   const [accessibleCourseIds, setAccessibleCourseIds] = useState<string[]>([]);
+  const [groupDirectory, setGroupDirectory] = useState<CourseGroupDirectoryRow[]>([]);
+  const [directoryExpanded, setDirectoryExpanded] = useState(true);
+  const [directorySearch, setDirectorySearch] = useState('');
   const [selectedCourseId, setSelectedCourseId] = useState<string>('');
   const [activeTab, setActiveTab] = useState<DocenteTab>('live');
 
@@ -135,7 +144,7 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
     [availableCourses, selectedCourseId]
   );
 
-  // Resolve docente accessible courses
+  // Resolve docente accessible courses & smart teacher-by-group directory
   useEffect(() => {
     if (!user || !isAuthorizedDocente) {
       setLoadingCourses(false);
@@ -143,10 +152,14 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
     }
     let cancelled = false;
     setLoadingCourses(true);
-    getDocenteAccessibleCourseIds(user.uid, isSuperAdmin)
-      .then((ids) => {
+    Promise.all([
+      getDocenteAccessibleCourseIds(user.uid, isSuperAdmin),
+      listCoursesWithDetectedInstructors(user.uid, isSuperAdmin),
+    ])
+      .then(([ids, dirRows]) => {
         if (cancelled) return;
         setAccessibleCourseIds(ids);
+        setGroupDirectory(dirRows);
         setSelectedCourseId((prev) => (prev && ids.includes(prev) ? prev : ids[0] ?? ''));
       })
       .finally(() => {
@@ -156,6 +169,26 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
       cancelled = true;
     };
   }, [user, isAuthorizedDocente, isSuperAdmin]);
+
+  const filteredDirectory = useMemo(() => {
+    const q = directorySearch.trim().toLowerCase();
+    if (!q) return groupDirectory;
+    return groupDirectory.filter(
+      (row) =>
+        row.courseCode.toLowerCase().includes(q) ||
+        row.courseTitle.toLowerCase().includes(q) ||
+        row.instructors.some(
+          (i) =>
+            i.name.toLowerCase().includes(q) ||
+            i.email.toLowerCase().includes(q)
+        )
+    );
+  }, [groupDirectory, directorySearch]);
+
+  const selectedGroupRow = useMemo(
+    () => groupDirectory.find((r) => r.courseId === selectedCourseId) ?? null,
+    [groupDirectory, selectedCourseId]
+  );
 
   const loadCourseWorkspace = useCallback(async (courseId: string) => {
     if (!courseId) return;
@@ -455,6 +488,147 @@ export function DocentePage({ onNavigate }: DocentePageProps) {
         </div>
       ) : (
         <>
+          {/* Smart Teacher-by-Group Directory List */}
+          {groupDirectory.length > 0 && (
+            <section
+              aria-label="Lista inteligente de maestros por grupo"
+              className="rounded-2xl bg-[#0F1629]/95 border border-[#243049] overflow-hidden"
+            >
+              <button
+                type="button"
+                onClick={() => setDirectoryExpanded((prev) => !prev)}
+                aria-expanded={directoryExpanded}
+                className="w-full min-h-[44px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left hover:bg-[#141D35] transition-colors cursor-pointer"
+              >
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <UserCheck className="w-4 h-4 text-[#60A5FA]" />
+                  <span className="text-sm font-bold text-white">
+                    Maestros detectados por grupo ({groupDirectory.length}{' '}
+                    {groupDirectory.length === 1 ? 'curso' : 'cursos'})
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1D4ED8]/20 text-[#93C5FD] border border-[#3B82F6]/35">
+                    Detección automática en tiempo real
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-[#93C5FD]">
+                  {directoryExpanded ? 'Ocultar lista' : 'Ver lista'}
+                  {directoryExpanded ? (
+                    <ChevronUp className="w-4 h-4" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4" />
+                  )}
+                </span>
+              </button>
+
+              {directoryExpanded && (
+                <div className="px-5 pb-5 pt-2 border-t border-[#243049]/70 space-y-3">
+                  {groupDirectory.length > 3 && (
+                    <div className="relative max-w-md">
+                      <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="search"
+                        value={directorySearch}
+                        onChange={(e) => setDirectorySearch(e.target.value)}
+                        placeholder="Buscar por curso, código o nombre de maestro..."
+                        className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-[#0A1020] border border-[#243049] text-xs sm:text-sm text-white placeholder-[#64748B] focus:outline-none focus:border-[#60A5FA]"
+                      />
+                    </div>
+                  )}
+
+                  <div className="divide-y divide-[#243049]/70 rounded-xl border border-[#243049] bg-[#0A1020]/80 overflow-hidden">
+                    {filteredDirectory.map((row) => {
+                      const isCurrent = row.courseId === selectedCourseId;
+                      return (
+                        <div
+                          key={row.courseId}
+                          className={`px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+                            isCurrent ? 'bg-[#13203B]/90' : 'hover:bg-[#10192E]'
+                          }`}
+                        >
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#1D4ED8]/25 text-[#93C5FD] border border-[#3B82F6]/35">
+                                {row.courseCode}
+                              </span>
+                              <span className="text-xs sm:text-sm font-semibold text-white truncate">
+                                {row.courseTitle}
+                              </span>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {row.instructors.length > 0 ? (
+                                row.instructors.map((inst) => (
+                                  <span
+                                    key={inst.uid}
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-200 border border-emerald-400/35"
+                                  >
+                                    <GraduationCap className="w-3 h-3 text-emerald-300" />
+                                    {inst.name}
+                                    {isSuperAdmin && inst.email ? (
+                                      <span className="text-emerald-300/75 hidden sm:inline">
+                                        ({inst.email})
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                ))
+                              ) : (
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] text-[#9BA3BE] bg-[#161F36] border border-[#243049]">
+                                  Sin maestro asignado (solo administración)
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedCourseId(row.courseId);
+                              resetSessionForm();
+                              setEditingStudentUid(null);
+                            }}
+                            className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                              isCurrent
+                                ? 'bg-[#1D4ED8]/35 text-white border border-[#60A5FA]'
+                                : 'nexus-btn-secondary text-[#93C5FD]'
+                            }`}
+                          >
+                            {isCurrent ? 'Grupo seleccionado' : 'Gestionar grupo'}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Selected Group Active Teacher Strip */}
+          {selectedGroupRow && (
+            <div className="rounded-xl bg-[#101628] border border-[#243049] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[#9BA3BE]">Grupo activo:</span>
+                <span className="font-bold text-white">
+                  {selectedGroupRow.courseCode} · {selectedGroupRow.courseTitle}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[#9BA3BE]">Maestro(s):</span>
+                {selectedGroupRow.instructors.length > 0 ? (
+                  selectedGroupRow.instructors.map((inst) => (
+                    <span
+                      key={inst.uid}
+                      className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-200 border border-emerald-400/30 font-semibold"
+                    >
+                      {inst.name}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-[#AEB8C6]">Administración general</span>
+                )}
+              </div>
+            </div>
+          )}
           {/* Alerts */}
           {errorMsg && (
             <div className="rounded-xl bg-red-500/15 border border-red-400/40 px-4 py-3 text-sm text-red-200 flex items-center justify-between gap-3">

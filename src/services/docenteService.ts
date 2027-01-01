@@ -72,6 +72,20 @@ export interface StudentTrackingRow {
   feedback: StudentFeedbackRecord | null;
 }
 
+export interface DetectedCourseInstructor {
+  uid: string;
+  name: string;
+  email: string;
+  source: 'assignment' | 'profile';
+}
+
+export interface CourseGroupDirectoryRow {
+  courseId: string;
+  courseCode: string;
+  courseTitle: string;
+  instructors: DetectedCourseInstructor[];
+}
+
 function toDate(val: unknown): Date | null {
   if (val instanceof Timestamp) return val.toDate();
   if (typeof val === 'string' && val.trim()) {
@@ -134,6 +148,108 @@ export async function getDocenteAccessibleCourseIds(
   }
 
   return Array.from(allowed);
+}
+
+/**
+ * Intelligently detects which active docente(s) / maestro(s) are assigned to each course/group
+ * by combining `instructorAssignments` (status === 'active') and `users.assignedCourses`.
+ */
+export async function listCoursesWithDetectedInstructors(
+  uid: string,
+  isSuperAdmin: boolean
+): Promise<CourseGroupDirectoryRow[]> {
+  const mapByCourse = new Map<string, Map<string, DetectedCourseInstructor>>();
+
+  const addInstructor = (courseId: string, inst: DetectedCourseInstructor) => {
+    if (!courseId || !inst.uid) return;
+    let bucket = mapByCourse.get(courseId);
+    if (!bucket) {
+      bucket = new Map<string, DetectedCourseInstructor>();
+      mapByCourse.set(courseId, bucket);
+    }
+    if (!bucket.has(inst.uid)) {
+      bucket.set(inst.uid, inst);
+    }
+  };
+
+  // 1. Read active instructorAssignments
+  try {
+    const q = isSuperAdmin
+      ? query(collection(db, 'instructorAssignments'), limit(300))
+      : query(
+          collection(db, 'instructorAssignments'),
+          where('instructorUid', '==', uid),
+          limit(60)
+        );
+    const snap = await getDocs(q);
+    for (const d of snap.docs) {
+      const data = d.data();
+      if (data.status !== 'active') continue;
+      const cid = typeof data.courseId === 'string' ? data.courseId.trim() : '';
+      const iUid = typeof data.instructorUid === 'string' ? data.instructorUid.trim() : '';
+      if (!cid || !iUid) continue;
+      addInstructor(cid, {
+        uid: iUid,
+        name: String(data.instructorName || 'Docente AULEVORA').trim(),
+        email: typeof data.instructorEmail === 'string' ? data.instructorEmail.trim() : '',
+        source: 'assignment',
+      });
+    }
+  } catch (err) {
+    console.warn('Could not scan instructorAssignments for directory:', err);
+  }
+
+  // 2. Read users with role INSTRUCTOR/docente and assignedCourses[]
+  try {
+    if (isSuperAdmin) {
+      const uSnap = await getDocs(query(collection(db, 'users'), limit(300)));
+      for (const d of uSnap.docs) {
+        const data = d.data();
+        const role = String(data.role ?? '');
+        const status = String(data.status ?? '');
+        if ((role !== 'INSTRUCTOR' && role !== 'docente') || status !== 'active') continue;
+        if (!Array.isArray(data.assignedCourses)) continue;
+        for (const rawCid of data.assignedCourses) {
+          if (typeof rawCid !== 'string' || !rawCid.trim()) continue;
+          addInstructor(rawCid.trim(), {
+            uid: d.id,
+            name: String(data.displayName || 'Docente AULEVORA').trim(),
+            email: typeof data.email === 'string' ? data.email.trim() : '',
+            source: 'profile',
+          });
+        }
+      }
+    } else {
+      const selfSnap = await getDoc(doc(db, 'users', uid));
+      if (selfSnap.exists()) {
+        const data = selfSnap.data();
+        if (Array.isArray(data.assignedCourses)) {
+          for (const rawCid of data.assignedCourses) {
+            if (typeof rawCid !== 'string' || !rawCid.trim()) continue;
+            addInstructor(rawCid.trim(), {
+              uid,
+              name: String(data.displayName || 'Docente AULEVORA').trim(),
+              email: typeof data.email === 'string' ? data.email.trim() : '',
+              source: 'profile',
+            });
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('Could not scan users.assignedCourses for directory:', err);
+  }
+
+  const targetCourses = isSuperAdmin
+    ? COURSES
+    : COURSES.filter((c) => mapByCourse.has(c.id));
+
+  return targetCourses.map((c) => ({
+    courseId: c.id,
+    courseCode: c.code,
+    courseTitle: c.title,
+    instructors: Array.from(mapByCourse.get(c.id)?.values() ?? []),
+  }));
 }
 
 // =========================================================================
