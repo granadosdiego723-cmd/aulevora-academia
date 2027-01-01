@@ -6,10 +6,9 @@ import {
   getDocs,
   limit,
   query,
+  runTransaction,
   serverTimestamp,
-  setDoc,
   Timestamp,
-  updateDoc,
 } from 'firebase/firestore';
 import { auth, db, syncUserProfile } from './firebase';
 import {
@@ -201,10 +200,23 @@ function writePendingOfflineSnapshot(
 
 function clearPendingOfflineSnapshot(
   userId: string,
-  courseCode: CollectionCourseCode
+  courseCode: CollectionCourseCode,
+  syncedSnapshot?: MergeableProgressSnapshot
 ): void {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return;
+    const latestPending = readPendingOfflineSnapshot(userId, courseCode);
+    // A newer offline edit may have been written while the transaction was running.
+    // Keep that newer snapshot queued instead of deleting it after an older sync.
+    if (
+      syncedSnapshot &&
+      latestPending &&
+      (latestPending.updatedAtMs > syncedSnapshot.updatedAtMs ||
+        (latestPending.updatedAtMs === syncedSnapshot.updatedAtMs &&
+          JSON.stringify(latestPending) !== JSON.stringify(syncedSnapshot)))
+    ) {
+      return;
+    }
     window.localStorage.removeItem(pendingStorageKey(userId, courseCode));
   } catch {
     // Ignore storage errors
@@ -583,117 +595,129 @@ export async function saveStudentCourseProgress(
     };
   }
 
-  try {
-    await withControlledRetries(async () => {
-      // Ensure profile exists before writing subcollection; never abort if profile already exists
-      await syncUserProfile(user).catch((profileErr) => {
-        console.warn('[AULEVORA Progress] Profile pre-sync warning:', profileErr);
-      });
-
-      const ref = doc(db, 'users', user.uid, 'courseProgress', courseCode);
-      const existing = await getDoc(ref);
-
-      if (!existing.exists()) {
-        await setDoc(ref, {
-          userId: user.uid,
-          courseCode,
-          catalogCourseId,
-          completedUnits,
-          visitedUnits,
-          completedModules,
-          moduleCompletedAt: sanitizedCompletedAt,
-          quizScores: preservedQuizScores,
-          flashcardProgress: sanitizedFlashcards,
-          lastArea,
-          lastSubtopicIndex,
-          readingMode,
-          projectNotes,
-          projectSubmissionUrl,
-          progressPercent,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-      } else {
-        // Preserve authoritative quizScores already stored in Firestore and avoid losing visitedUnits or module timestamps
-        const existingData = existing.data() as Record<string, unknown>;
-        const storedScores = sanitizeQuizScoresMap(existingData.quizScores);
-        const existingVisited = Array.isArray(existingData.visitedUnits)
-          ? (existingData.visitedUnits as string[])
-          : [];
-        const existingCompletedAt = sanitizeModuleCompletedAtMap(existingData.moduleCompletedAt);
-        const mergedCompletedAt: Record<string, string> = {
-          ...sanitizedCompletedAt,
-          ...existingCompletedAt,
-        };
-        for (const modKey of completedModules) {
-          if (!mergedCompletedAt[modKey]) {
-            mergedCompletedAt[modKey] = nowIso;
-          }
-        }
-        const mergedVisited = dedupeCanonicalUnits([
-          ...existingVisited,
-          ...visitedUnits,
-          ...completedUnits,
-        ]);
-        const nextFlashcards =
-          input.flashcardProgress !== undefined
-            ? sanitizedFlashcards
-            : sanitizeFlashcardProgressMap(existingData.flashcardProgress);
-        const safeProgressPercent = calculateStudentProgressPercent(
-          completedModules,
-          storedScores,
-          projectNotes,
-          projectSubmissionUrl,
-          getModuleCountForCourse(courseCode)
-        );
-        await updateDoc(ref, {
-          completedUnits,
-          visitedUnits: mergedVisited,
-          completedModules,
-          moduleCompletedAt: mergedCompletedAt,
-          flashcardProgress: nextFlashcards,
-          lastArea,
-          lastSubtopicIndex,
-          readingMode,
-          projectNotes,
-          projectSubmissionUrl,
-          progressPercent: safeProgressPercent,
-          updatedAt: serverTimestamp(),
-        });
-        localRecord.visitedUnits = mergedVisited;
-        localRecord.moduleCompletedAt = mergedCompletedAt;
-        localRecord.quizScores = storedScores;
-        localRecord.flashcardProgress = nextFlashcards;
-        localRecord.progressPercent = safeProgressPercent;
-      }
-    }, 3);
-
-    clearPendingOfflineSnapshot(user.uid, courseCode);
-    return {
-      record: { ...localRecord, hasPendingLocalChanges: false },
-      syncedToCloud: true,
-      syncStatus: 'saved',
-    };
-  } catch (err) {
-    const rawMsg = err instanceof Error ? err.message : '';
-    const isPermDenied = /permission|PERMISSION_DENIED/i.test(rawMsg);
-    if (!isPermDenied) {
-      writePendingOfflineSnapshot(user.uid, courseCode, pendingSnapshot);
-      return {
-        record: { ...localRecord, hasPendingLocalChanges: true },
-        syncedToCloud: false,
-        syncStatus: 'pending_offline',
-        errorMessage:
-          'Fallo temporal de conexión con la nube. Cambio conservado en cola local para reintentar automáticamente al reconectar.',
-      };
-    }
-
+  const authenticatedUid = auth.currentUser?.uid;
+  if (!authenticatedUid || authenticatedUid !== user.uid) {
+    writePendingOfflineSnapshot(user.uid, courseCode, pendingSnapshot);
     return {
       record: { ...localRecord, hasPendingLocalChanges: true },
       syncedToCloud: false,
       syncStatus: 'error',
       errorMessage:
-        'Las reglas de Firestore en Firebase Console aún deben desplegarse para permitir el guardado en la nube de courseProgress.',
+        'Tu avance se conservó en este dispositivo, pero no se envió a la nube porque la sesión de usuario no coincide. Vuelve a iniciar sesión para sincronizarlo.',
+    };
+  }
+
+  try {
+    // Keep profile setup outside the transaction callback: Firestore may retry that callback.
+    await syncUserProfile(user).catch((profileErr) => {
+      console.warn('[AULEVORA Progress] Profile pre-sync warning:', profileErr);
+    });
+
+    const committed = await withControlledRetries(
+      () =>
+        runTransaction(db, async (transaction) => {
+          const ref = doc(db, 'users', user.uid, 'courseProgress', courseCode);
+          const existing = await transaction.get(ref);
+          const existingData = existing.exists()
+            ? (existing.data() as Record<string, unknown>)
+            : null;
+          const cloudRecord = existingData
+            ? normalizeRecord(user.uid, courseCode, existingData)
+            : null;
+          const cloudSnapshot = cloudRecord ? recordToMergeSnapshot(cloudRecord) : null;
+
+          // Serialize concurrent tabs/devices and merge completion monotonically.
+          // Firestore quiz scores remain authoritative over stale local snapshots.
+          const mergedSnapshot = mergeCourseProgressSafely(
+            cloudSnapshot,
+            pendingSnapshot,
+            getModuleCountForCourse(courseCode)
+          );
+
+          transaction.set(
+            ref,
+            {
+              userId: user.uid,
+              courseCode,
+              catalogCourseId,
+              completedUnits: mergedSnapshot.completedUnits,
+              visitedUnits: mergedSnapshot.visitedUnits,
+              completedModules: mergedSnapshot.completedModules,
+              moduleCompletedAt: mergedSnapshot.moduleCompletedAt,
+              quizScores: mergedSnapshot.quizScores,
+              flashcardProgress: mergedSnapshot.flashcardProgress ?? {},
+              lastArea: mergedSnapshot.lastArea,
+              lastSubtopicIndex: mergedSnapshot.lastSubtopicIndex,
+              readingMode: mergedSnapshot.readingMode,
+              projectNotes: mergedSnapshot.projectNotes,
+              projectSubmissionUrl: mergedSnapshot.projectSubmissionUrl,
+              progressPercent: mergedSnapshot.progressPercent,
+              createdAt: existingData?.createdAt ?? serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            },
+            { merge: true }
+          );
+
+          return {
+            snapshot: mergedSnapshot,
+            createdAt: toDate(existingData?.createdAt) ?? localRecord.createdAt,
+          };
+        }),
+      3
+    );
+
+    const syncedRecord: StudentCourseProgressRecord = {
+      ...localRecord,
+      completedUnits: committed.snapshot.completedUnits,
+      visitedUnits: committed.snapshot.visitedUnits,
+      completedModules: committed.snapshot.completedModules,
+      moduleCompletedAt: committed.snapshot.moduleCompletedAt,
+      quizScores: committed.snapshot.quizScores,
+      flashcardProgress: committed.snapshot.flashcardProgress,
+      lastArea: committed.snapshot.lastArea,
+      lastSubtopicIndex: committed.snapshot.lastSubtopicIndex,
+      readingMode: committed.snapshot.readingMode,
+      projectNotes: committed.snapshot.projectNotes,
+      projectSubmissionUrl: committed.snapshot.projectSubmissionUrl,
+      progressPercent: committed.snapshot.progressPercent,
+      createdAt: committed.createdAt,
+      updatedAt: new Date(),
+      hasPendingLocalChanges: false,
+    };
+
+    clearPendingOfflineSnapshot(user.uid, courseCode, pendingSnapshot);
+    return {
+      record: syncedRecord,
+      syncedToCloud: true,
+      syncStatus: 'saved',
+    };
+  } catch (err) {
+    const rawMsg = err instanceof Error ? err.message : String(err);
+    const errorCode =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code)
+        : 'unknown';
+    const isPermDenied =
+      /permission|PERMISSION_DENIED/i.test(rawMsg) ||
+      errorCode.toLowerCase().includes('permission-denied');
+
+    // Keep a recovery snapshot for every failure, including permission-denied.
+    writePendingOfflineSnapshot(user.uid, courseCode, pendingSnapshot);
+    console.error('[StudentProgress] Firestore transaction failed; local backup retained.', {
+      courseCode,
+      userIdSuffix: user.uid.slice(-6),
+      errorCode,
+      operation: 'runTransaction(users/{uid}/courseProgress/{courseCode})',
+      error: err,
+    });
+
+    return {
+      record: { ...localRecord, hasPendingLocalChanges: true },
+      syncedToCloud: false,
+      syncStatus: isPermDenied ? 'error' : 'pending_offline',
+      errorMessage: isPermDenied
+        ? 'No se pudo sincronizar tu avance por permisos o autorización del curso. Tu avance quedó respaldado en este dispositivo; revisa las reglas de Firestore y el acceso al curso.'
+        : 'No fue posible sincronizar con la nube. Tu avance quedó guardado temporalmente en este dispositivo y se reintentará al recuperar la conexión.',
     };
   }
 }

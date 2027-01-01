@@ -1,6 +1,12 @@
 import crypto from 'node:crypto';
-import type { Express, RequestHandler } from 'express';
+import type { Express, RequestHandler, Response } from 'express';
 import { COURSES } from '../data/academyData.ts';
+import {
+  formatCdmxFullDateTime,
+  getCohortConfigForCourse,
+  getFinalAssessmentUnlockDateIso,
+  isFinalAssessmentUnlockedAt,
+} from '../config/cohortConfig.ts';
 import {
   COLLECTION_TO_CATALOG_ID,
   COURSE_MODULE_COUNTS,
@@ -102,6 +108,7 @@ export interface StudentProgressSnapshot {
 }
 
 export interface FinalCertificationRouteDeps {
+  getNow?: () => Date;
   requireAuth?: RequestHandler;
   requireSuperAdmin?: RequestHandler;
   checkStudentCourseAuthorization?: (
@@ -661,6 +668,38 @@ export function registerFinalCertificationRoutes(
     deps.persistFinalQuizAndCertificate ?? defaultPersistFinalQuizAndCertificate;
   const readPublicFolio =
     deps.readPublicCertificateByFolio ?? defaultReadPublicCertificateByFolio;
+  const getNow = deps.getNow ?? (() => new Date());
+
+  /**
+   * The final assessment and certificate eligibility are tied to the cohort's
+   * last week. This server-side check is authoritative and cannot be bypassed
+   * by client clock changes or the admin-only browser simulator.
+   */
+  function requireFinalAssessmentWindow(
+    courseCode: CollectionCourseCode,
+    res: Response
+  ): boolean {
+    const cohort = getCohortConfigForCourse(OFFICIAL_AU_CODES[courseCode] ?? courseCode);
+    const unlockAt = getFinalAssessmentUnlockDateIso(cohort);
+    const unlockAtMs = Date.parse(unlockAt);
+    if (!Number.isFinite(unlockAtMs)) {
+      res.status(503).json({
+        code: 'FINAL_ASSESSMENT_SCHEDULE_UNAVAILABLE',
+        error: 'La fecha de apertura de la evaluación final no está configurada correctamente. Contacta al equipo académico.',
+      });
+      return false;
+    }
+
+    if (!isFinalAssessmentUnlockedAt(cohort, getNow().getTime())) {
+      res.status(403).json({
+        code: 'FINAL_ASSESSMENT_LOCKED',
+        unlockAt,
+        error: `La evaluación final se habilitará durante la última semana, el ${formatCdmxFullDateTime(unlockAt)}.`,
+      });
+      return false;
+    }
+    return true;
+  }
 
   async function hasCourseAccess(
     rbac: NonNullable<AuthenticatedRequest['rbac']>,
@@ -672,7 +711,7 @@ export function registerFinalCertificationRoutes(
 
   // =========================================================================
   // 1. GET FINAL QUIZ (10 shuffled questions, ZERO answer keys)
-  //    Strictly blocked until ALL modules of the program are completed.
+  //    Strictly blocked until the cohort's last week AND all modules are complete.
   // =========================================================================
   app.get(
     '/api/programs/:courseCode/final-quiz',
@@ -703,6 +742,8 @@ export function registerFinalCertificationRoutes(
           });
           return;
         }
+
+        if (!requireFinalAssessmentWindow(internalCode, res)) return;
 
         const progress = await readProgress(rbac.uid, internalCode, rbac.bearerToken);
         const requiredModules = getRequiredModuleKeys(internalCode);
@@ -782,6 +823,8 @@ export function registerFinalCertificationRoutes(
           return;
         }
 
+        if (!requireFinalAssessmentWindow(internalCode, res)) return;
+
         const progress = await readProgress(rbac.uid, internalCode, rbac.bearerToken);
         const requiredModules = getRequiredModuleKeys(internalCode);
         const completedSet = new Set(progress.completedModules);
@@ -851,6 +894,14 @@ export function registerFinalCertificationRoutes(
           quizSignature,
           existingCertificate,
         });
+
+        if (!persisted.persisted) {
+          res.status(503).json({
+            code: 'FINAL_QUIZ_SAVE_FAILED',
+            error: 'La evaluación fue calificada, pero no pudimos confirmar el guardado de tu resultado. No cierres esta pantalla; vuelve a intentarlo en unos momentos.',
+          });
+          return;
+        }
 
         res.json({
           ...grading.result,
@@ -962,6 +1013,9 @@ export function registerFinalCertificationRoutes(
         res.json({ certificate: existingCert, alreadyExisted: true });
         return;
       }
+
+      // Do not issue a new certificate from an old/legacy pass before the cohort's final week.
+      if (!requireFinalAssessmentWindow(internalCode, res)) return;
 
       // Strictly require a server-verified passing EXAMEN_FINAL attempt before minting any new certificate
       const verifiedFinalAttempt = await hasPassedFinalAttempt(

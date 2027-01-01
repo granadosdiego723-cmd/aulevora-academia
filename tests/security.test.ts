@@ -22,6 +22,15 @@ import {
 } from '../src/data/academyData.ts';
 import { getDecisionSimulation, getPedagogicalKit } from '../src/data/pedagogicalVisuals.ts';
 import { registerCollectionRoutes } from '../src/server/collectionRoutes.ts';
+import {
+  getRequiredModuleKeys,
+  registerFinalCertificationRoutes,
+} from '../src/server/finalCertificationRoutes.ts';
+import {
+  getCohortConfigForCourse,
+  getFinalAssessmentUnlockDateIso,
+  isFinalAssessmentUnlockedAt,
+} from '../src/config/cohortConfig.ts';
 import { registerSalesRoutes } from '../src/server/salesRoutes.ts';
 import { registerSmartLabRoutes } from '../src/server/smartLabRoutes.ts';
 import type {
@@ -1431,6 +1440,122 @@ test('AULEVORA Admin Payment Links Hardening: blocks internal SSRF URLs, card PA
       body: JSON.stringify({ ...basePayload, id: 'general_default' }),
     });
     assert.equal(reservedRes.status, 400);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('AULEVORA Final Assessment: last-week release is enforced by GET and POST server routes, including on_start module overrides', async () => {
+  const cohortWithEarlyModules = getCohortConfigForCourse('AU-AI-101', 'on_start');
+  const cohortStartMs = Date.parse(cohortWithEarlyModules.startDate);
+  const finalUnlockMs = Date.parse(getFinalAssessmentUnlockDateIso(cohortWithEarlyModules));
+  assert.equal(isFinalAssessmentUnlockedAt(cohortWithEarlyModules, cohortStartMs), false);
+  assert.equal(isFinalAssessmentUnlockedAt(cohortWithEarlyModules, finalUnlockMs - 1), false);
+  assert.equal(isFinalAssessmentUnlockedAt(cohortWithEarlyModules, finalUnlockMs), true);
+  assert.equal(getFinalAssessmentUnlockDateIso(cohortWithEarlyModules), cohortWithEarlyModules.class3Date);
+
+  const courseCode = 'NX-AI-101';
+  const completedModules = getRequiredModuleKeys(courseCode);
+  let cohortNow = new Date('2027-01-30T09:59:59-06:00');
+  let persistCalls = 0;
+
+  const app = express();
+  app.use(express.json());
+  registerFinalCertificationRoutes(app, {
+    getNow: () => new Date(cohortNow),
+    requireAuth: (req, _res, next) => {
+      (req as AuthenticatedRequest).rbac = TEST_USERS.student_a;
+      next();
+    },
+    checkStudentCourseAuthorization: async () => true,
+    readStudentCourseProgress: async () => ({
+      completedModules,
+      completedUnits: [],
+      visitedUnits: [],
+      quizScores: { EXAMEN_FINAL: 80 },
+      moduleCompletedAt: {},
+      lastArea: 'PROJECT_EVAL',
+      lastSubtopicIndex: 0,
+      readingMode: 'subtopics',
+      projectNotes: '',
+      projectSubmissionUrl: '',
+      progressPercent: 80,
+      exists: true,
+    }),
+    readExistingCertificate: async () => null,
+    hasPassedFinalQuizAttempt: async () => true,
+    persistFinalQuizAndCertificate: async () => {
+      persistCalls += 1;
+      return { persisted: true, attemptNumber: persistCalls, certificate: null };
+    },
+  });
+
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  assert(addr && typeof addr === 'object');
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    // One second before the third session: both loading and submitting the exam are denied.
+    const earlyGet = await fetch(`${baseUrl}/api/programs/AU-AI-101/final-quiz`, {
+      headers: { Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}` },
+    });
+    assert.equal(earlyGet.status, 403);
+    const earlyGetBody = (await earlyGet.json()) as { code?: string; unlockAt?: string };
+    assert.equal(earlyGetBody.code, 'FINAL_ASSESSMENT_LOCKED');
+    assert.equal(earlyGetBody.unlockAt, '2027-01-30T10:00:00-06:00');
+
+    const earlyPost = await fetch(`${baseUrl}/api/programs/AU-AI-101/final-quiz/submit`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ answers: {} }),
+    });
+    assert.equal(earlyPost.status, 403);
+    const earlyPostBody = (await earlyPost.json()) as { code?: string };
+    assert.equal(earlyPostBody.code, 'FINAL_ASSESSMENT_LOCKED');
+
+    // A legacy passing score must not be used to mint a new certificate early.
+    const earlyEnsure = await fetch(`${baseUrl}/api/certificates/ensure`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ courseCode: 'AU-AI-101' }),
+    });
+    assert.equal(earlyEnsure.status, 403);
+    const earlyEnsureBody = (await earlyEnsure.json()) as { code?: string };
+    assert.equal(earlyEnsureBody.code, 'FINAL_ASSESSMENT_LOCKED');
+    assert.equal(persistCalls, 0, 'No early request or certificate may be persisted');
+
+    // Exact scheduled opening: the exam becomes available and its result is persisted.
+    cohortNow = new Date('2027-01-30T10:00:00-06:00');
+    const openGet = await fetch(`${baseUrl}/api/programs/AU-AI-101/final-quiz`, {
+      headers: { Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}` },
+    });
+    assert.equal(openGet.status, 200);
+    const openBody = (await openGet.json()) as {
+      questions: Array<{ id: string; options: Array<{ key: string }> }>;
+    };
+    assert.equal(openBody.questions.length, 10);
+    const answers = Object.fromEntries(openBody.questions.map((q) => [q.id, q.options[0].key]));
+
+    const submit = await fetch(`${baseUrl}/api/programs/AU-AI-101/final-quiz/submit`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${TEST_USERS.student_a.bearerToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ answers }),
+    });
+    assert.equal(submit.status, 200);
+    const submitBody = (await submit.json()) as { persistedToFirestore?: boolean };
+    assert.equal(submitBody.persistedToFirestore, true);
+    assert.equal(persistCalls, 1);
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }

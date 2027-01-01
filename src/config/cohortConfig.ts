@@ -176,6 +176,23 @@ export function getModuleUnlockDateIso(config: CohortConfig, moduleNumber: numbe
   return config.class3Date;
 }
 
+/**
+ * The final assessment is always reserved for the last week (class 3),
+ * even when a course override unlocks learning modules all at once.
+ */
+export function getFinalAssessmentUnlockDateIso(config: CohortConfig): string {
+  return config.class3Date;
+}
+
+/**
+ * Fail closed when the cohort schedule is missing or malformed.
+ * The server and client use this same rule for the final assessment.
+ */
+export function isFinalAssessmentUnlockedAt(config: CohortConfig, nowMs: number): boolean {
+  const unlockMs = Date.parse(getFinalAssessmentUnlockDateIso(config));
+  return Number.isFinite(unlockMs) && Number.isFinite(nowMs) && nowMs >= unlockMs;
+}
+
 export function isCohortStartedAt(config: CohortConfig, nowMs: number): boolean {
   const startMs = Date.parse(config.startDate);
   if (!Number.isFinite(startMs)) return true;
